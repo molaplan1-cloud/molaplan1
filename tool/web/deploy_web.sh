@@ -18,6 +18,12 @@ if [ "$branch" != preview ] && [ "${SKIP_ASSET_WAIT:-}" != 1 ]; then
   "$root/tool/web/wait_release_assets.sh" "$ver"
 fi
 WRANGLER=${WRANGLER:-$root/relay/node_modules/.bin/wrangler}
-tmp=$(mktemp -d) && mkdir -p "$tmp/node_modules" && cd "$tmp"   # no wrangler.jsonc here: a plain Pages upload
-bash -lc "cd '$tmp' && CLOUDFLARE_API_TOKEN=\"\$MOLAPLAN_CLOUDFLARE_TOKEN\" CLOUDFLARE_ACCOUNT_ID=289dfd5c3dad74a2c9632406634f1e80 '$WRANGLER' pages deploy '$out' --project-name molaplan --branch $branch --commit-dirty=true"
-rm -rf "$tmp"
+# Prefer an explicitly supplied API token, but allow the authenticated Wrangler OAuth session
+# when the operator has already run `wrangler login` for the intended Cloudflare account.
+if [ -n "${MOLAPLAN_CLOUDFLARE_TOKEN:-}" ]; then
+  export CLOUDFLARE_API_TOKEN="$MOLAPLAN_CLOUDFLARE_TOKEN"
+else
+  unset CLOUDFLARE_API_TOKEN
+fi
+export CLOUDFLARE_ACCOUNT_ID=289dfd5c3dad74a2c9632406634f1e80
+"$WRANGLER" pages deploy "$out" --project-name molaplan --branch "$branch" --commit-dirty=true

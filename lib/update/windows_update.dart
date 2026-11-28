@@ -177,12 +177,26 @@ UpdateOutcome? readUpdateOutcome({required String running, Directory? work}) {
     try {
       r = jsonDecode(File(p.join(dir.path, 'result.json')).readAsStringSync()) as Map<String, dynamic>;
     } catch (_) {}
+    final log = '${r['log'] ?? p.join(dir.path, 'update.log')}';
+    var detail = '${r['detail'] ?? ''}';
+    if (detail.isEmpty) {
+      try {
+        final f = File(log);
+        if (f.existsSync()) {
+          final lines = f.readAsLinesSync();
+          detail = lines.skip(lines.length > 18 ? lines.length - 18 : 0).join('\n');
+        }
+      } catch (_) {}
+      if (detail.isEmpty) {
+        detail = 'The updater did not write a result or a log. It may not have started.';
+      }
+    }
     out = UpdateOutcome(
       '${r['status'] ?? 'unknown'}',
       from: from,
       to: to,
-      detail: '${r['detail'] ?? ''}',
-      log: '${r['log'] ?? p.join(dir.path, 'update.log')}',
+      detail: detail,
+      log: log,
     );
   }
   try {
@@ -272,6 +286,11 @@ Future<void> launchUpdater(
 }) async {
   try {
     s.work.createSync(recursive: true);
+    final log = File(p.join(s.work.path, 'update.log'));
+    log.writeAsStringSync(
+      '${DateTime.now().toIso8601String()} updater launch requested: $current -> ${s.version}\n',
+      mode: FileMode.write,
+    );
     final script = File(p.join(s.work.path, 'molaplan-update.ps1'));
     // The script is ASCII; a BOM makes Windows PowerShell 5.1 read it as UTF-8 anyway.
     final text = await rootBundle.loadString(updaterAsset);
@@ -284,12 +303,25 @@ Future<void> launchUpdater(
       p.join(s.work.path, 'installing.json'),
     ).writeAsStringSync(jsonEncode(InstallMarker(from: current, to: s.version, at: DateTime.now()).toJson()));
     final args = updaterArguments(s, script: script.path, pid: pid, current: current);
+    final systemRoot = Platform.environment['SystemRoot'];
+    final systemPowerShell = systemRoot == null || systemRoot.isEmpty
+        ? null
+        : p.join(systemRoot, 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
+    final powershell = systemPowerShell != null && File(systemPowerShell).existsSync()
+        ? systemPowerShell
+        : 'powershell.exe';
     if (start != null) {
-      await start('powershell.exe', args);
+      await start(powershell, args);
     } else {
-      await Process.start('powershell.exe', args, mode: ProcessStartMode.detached);
+      await Process.start(powershell, args, mode: ProcessStartMode.detached);
     }
   } catch (e) {
+    try {
+      File(p.join(s.work.path, 'update.log')).writeAsStringSync(
+        '${DateTime.now().toIso8601String()} updater launch failed: $e\n',
+        mode: FileMode.append,
+      );
+    } catch (_) {}
     throw UpdateFailure('launch', '$e');
   }
 }

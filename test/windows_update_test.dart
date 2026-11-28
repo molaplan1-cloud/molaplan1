@@ -447,13 +447,16 @@ void main() {
           args = a;
         },
       );
-      expect(exe, 'powershell.exe');
+      expect(exe.toLowerCase(), endsWith('powershell.exe'));
+      expect(File(p.join(work.path, 'update.log')).readAsStringSync(), contains('updater launch requested'));
       expect(File(p.join(work.path, 'molaplan-update.ps1')).readAsBytesSync().take(3), [0xEF, 0xBB, 0xBF]);
       expect(File(p.join(work.path, 'installing.json')).existsSync(), isTrue);
       expect(args, containsAllInOrder(['-AppPid', '99', '-AppDir']));
 
       // the old version is still running: no outcome, no marker consumed for "ok"
-      expect(readUpdateOutcome(running: '0.20.24', work: work)!.status, 'unknown');
+      final incomplete = readUpdateOutcome(running: '0.20.24', work: work)!;
+      expect(incomplete.status, 'unknown');
+      expect(incomplete.detail, contains('updater launch requested'));
       expect(File(p.join(work.path, 'installing.json')).existsSync(), isFalse);
 
       await launchUpdater(staged, pid: 99, current: '0.20.24', start: (_, _) async {});
