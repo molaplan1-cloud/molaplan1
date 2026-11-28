@@ -33,7 +33,7 @@ void main() {
         find.descendant(of: find.byKey(const ValueKey('control-view')), matching: find.text('Koti')),
         findsOneWidget,
       );
-      expect(find.descendant(of: find.byType(AppBar), matching: find.text('Kaikki paikat')), findsOneWidget);
+      expect(find.descendant(of: find.byType(AppBar), matching: find.text('Kaikki')), findsOneWidget);
       expect(
         find.descendant(of: find.byKey(const ValueKey('control-view')), matching: find.text('Takkahuone')),
         findsOneWidget,
@@ -41,15 +41,16 @@ void main() {
     });
   }
 
-  testWidgets('a single view: its name in the app bar only, no section header', (tester) async {
+  testWidgets('all places keeps its title with one or several views', (tester) async {
     final st = await _state(['Koti']);
     await tester.pumpWidget(MolaplanApp(state: st));
     await tester.pumpAndSettle();
-    expect(find.text('Koti'), findsOneWidget);
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Kaikki')), findsOneWidget);
+    expect(find.text('Kaikki'), findsOneWidget);
     final st2 = await _state(['Olohuone', 'Keittiö']);
     await tester.pumpWidget(MolaplanApp(state: st2));
     await tester.pumpAndSettle();
-    expect(find.text('Kaikki paikat'), findsOneWidget, reason: 'app bar');
+    expect(find.text('Kaikki'), findsOneWidget, reason: 'app bar');
     expect(find.text('Olohuone'), findsOneWidget);
     expect(find.text('Keittiö'), findsOneWidget);
   });

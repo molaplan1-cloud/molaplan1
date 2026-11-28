@@ -184,10 +184,11 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('remote-advanced')));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('remote-unpair'), skipOffstage: false), findsOneWidget);
-      expect(find.byKey(const ValueKey('remote-copy'), skipOffstage: false), findsOneWidget);
+      expect(find.byKey(const ValueKey('remote-copy-main'), skipOffstage: false), findsOneWidget);
       await st.remote.markCopied(fakeHome().home);
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('remote-show-home')), findsNothing);
+      // Keep the import action available so a user can restore deleted rooms and tiles later.
+      expect(find.byKey(const ValueKey('remote-show-home')), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     });
   });

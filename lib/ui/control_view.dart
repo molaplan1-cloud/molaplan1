@@ -60,7 +60,9 @@ class ControlView extends StatelessWidget {
         : (only == null || selectedDash.isEmpty ? all : selectedDash);
     final single = groups.length == 1;
     final title = place == null
-        ? (single ? groups.first.name : tx(context, 'Kaikki paikat', 'All places'))
+        ? (only == null
+              ? tx(context, 'Kaikki', 'All')
+              : (single ? groups.first.name : tx(context, 'Kaikki', 'All')))
         : st.placeName(place);
     // t147u: never "Koti" in the app bar and again as the first section header.
     bool sameAsTitle(Dashboard d) =>

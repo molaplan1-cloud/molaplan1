@@ -103,6 +103,9 @@ ConnectionConfig? awayLanConnection(AppState st, TileConfig t, [NetHealth? healt
   for (final id in ids) {
     final c = st.connection(id);
     if (c == null || isServiceConnection(c)) continue;
+    // This connection was found/configured on the bridge's LAN. The current PC's LAN can be
+    // different; RemoteRouter sends it through the bridge, so don't grey it out as local-only.
+    if (c.settings['viaBridge'] == true && st.remote.isPaired) continue;
     if (h.awayFromLan(connectionHost(c.settings))) return c;
   }
   return null;

@@ -276,8 +276,8 @@ class _RemoteHubPageState extends State<RemoteHubPage> {
               const SizedBox(height: 12),
               if (hasHome) ...[
                 const OwnBridgesCard(),
-                // t232u: paired with a home whose views are not on this device yet.
-                if (p != null && !r.copiedHomes.contains(p.home)) ...[
+                // Keep restore available: people can delete rooms/tiles after the first copy.
+                if (p != null) ...[
                   const SizedBox(height: 12),
                   Card(
                     key: const ValueKey('remote-show-home'),
@@ -288,15 +288,15 @@ class _RemoteHubPageState extends State<RemoteHubPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            tx(context, 'Näytä kodin ${p.name} laitteet täällä', 'Show the devices of ${p.name} here'),
+                            tx(context, 'Kodissa ${p.name} olevat laitteet', 'Devices at ${p.name}'),
                             style: text.titleMedium,
                           ),
                           const SizedBox(height: 6),
                           Text(
                             tx(
                               context,
-                              'Kopioi kotisillan näkymät tähän laitteeseen. Lukemat ja ohjaukset kulkevat sen jälkeen kotisillan kautta.',
-                              "Copy the home bridge's dashboards to this device. Readings and controls then go through the home bridge.",
+                              'Tuo kotisillan huoneet ja laitteet tähän laitteeseen. Palauta samalla puuttuvat näkymät ja laitteet; nykyisiä muokkauksia ei korvata.',
+                              "Import the bridge's rooms and devices here. Missing views and devices are restored; existing edits are kept.",
                             ),
                           ),
                           const SizedBox(height: 10),
@@ -304,7 +304,7 @@ class _RemoteHubPageState extends State<RemoteHubPage> {
                             key: const ValueKey('remote-copy-main'),
                             onPressed: () => copyHomeSetup(context),
                             icon: const Icon(Icons.download_outlined),
-                            label: Text(tx(context, 'Kopioi kodin näkymät', 'Copy home dashboards')),
+                            label: Text(tx(context, 'Tuo / palauta laitteet', 'Import / restore devices')),
                           ),
                         ],
                       ),
@@ -387,17 +387,11 @@ class _RemoteHubPageState extends State<RemoteHubPage> {
                                 : const Icon(Icons.wifi_tethering),
                             label: Text(tx(context, 'Testaa etäyhteys', 'Test remote access')),
                           ),
-                          FilledButton.tonalIcon(
-                            key: const ValueKey('remote-copy'),
-                            onPressed: () => copyHomeSetup(context),
-                            icon: const Icon(Icons.download_outlined),
-                            label: Text(tx(context, 'Kopioi kodin näkymät', 'Copy home dashboards')),
-                          ),
                           OutlinedButton.icon(
                             key: const ValueKey('remote-unpair'),
                             onPressed: () => _unpair(context),
                             icon: const Icon(Icons.link_off),
-                            label: Text(tx(context, 'Poista etäyhteys', 'Remove remote access')),
+                            label: Text(tx(context, 'Katkaise tämän laitteen yhteys', 'Disconnect this device')),
                           ),
                         ],
                       ),
@@ -708,6 +702,40 @@ class _OwnBridgesCardState extends State<OwnBridgesCard> {
     }
   }
 
+  Future<void> _forget(OwnBridge b) async {
+    final st = AppScope.read(context);
+    final forget = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tx(c, 'Poista vanha kotisilta?', 'Remove old home bridge?')),
+        content: Text(tx(
+          c,
+          '${b.name} poistetaan tämän tilin kotisiltalistasta. Paikan huoneet, laitteet ja yhteydet säilyvät. Aktiivisia kotisiltoja ei muuteta.',
+          '${b.name} will be removed from this account’s bridge list. Place rooms, devices and connections stay. Active bridges are not changed.',
+        )),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tx(c, 'Peruuta', 'Cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tx(c, 'Poista listalta', 'Remove from list'))),
+        ],
+      ),
+    );
+    if (forget != true || !mounted) return;
+    final removed = await st.account.forgetBridgeRegistration(b.home);
+    if (removed) {
+      for (final p in st.config.places.where((p) => p.bridgeHome == b.home).toList()) {
+        await st.unlinkPlaceBridge(p);
+      }
+    }
+    if (mounted) {
+      showSnack(
+        context,
+        removed
+            ? tx(context, 'Vanha kotisilta poistettu listalta. Paikan laitteet ja yhteydet säilyivät.', 'Old bridge removed from the list. Place devices and connections stayed.')
+            : tx(context, 'Kotisiltaa ei voitu poistaa tililtä. Päivitä lista ja yritä uudelleen.', 'Could not remove the bridge from the account. Refresh the list and try again.'),
+      );
+    }
+  }
+
   /// t230u: "model · platform · Molaplan version · päällä".
   String _line(BuildContext context, OwnBridge b) {
     final i = _info[b.home];
@@ -850,6 +878,16 @@ class _OwnBridgesCardState extends State<OwnBridgesCard> {
                               onPressed: () => _isOld(b) ? _oldHelp(b) : _update(b),
                               child: Text(tx(context, 'Päivitä', 'Update')),
                             ),
+                          if (!b.self &&
+                              b.known != null &&
+                              st.remote.paired?.home != b.home &&
+                              _info[b.home]?['online'] == false)
+                            IconButton(
+                              key: ValueKey('own-bridge-forget-${b.home}'),
+                              tooltip: tx(context, 'Poista vanha kotisilta tililtä', 'Remove old bridge from account'),
+                              onPressed: () => _forget(b),
+                              icon: const Icon(Icons.delete_outline),
+                            ),
                         ],
                       ),
               ),
@@ -888,7 +926,7 @@ Future<void> copyHomeSetup(BuildContext context) async {
     final home = st.remote.paired?.home;
     if (home != null) await st.remote.markCopied(home);
     if (context.mounted) {
-      showSnack(context, tx(context, 'Kopioitu: $n näkymää', 'Copied: $n dashboards'));
+      showSnack(context, tx(context, 'Tarkistettu ja palautettu: $n huonenäkymää', 'Checked and restored: $n room views'));
     }
   } catch (e) {
     if (context.mounted) showSnack(context, friendlyText(context, e), error: true);
