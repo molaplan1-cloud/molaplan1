@@ -315,7 +315,8 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
     locals = await (widget.locals ?? localIPv4s)();
     final localRes = <Candidate>[], bridgeRes = <Candidate>[];
     AddDeviceError? err;
-    final viaBridge = st.remote.isPaired && !st.remote.bridgeOn;
+    // This device can host its own bridge and still be paired to another site's bridge.
+    final viaBridge = st.remote.isPaired;
     // R558: BOTH at once – this device's own network (where the platform allows it) and, when one
     // is set up, the home bridge's network – then merged into one list.
     await Future.wait([
@@ -940,7 +941,7 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
     // The browser cannot search the home network itself: that is not "no Wi-Fi".
     final noWifi =
         !searching && locals.isEmpty && !st.remote.isPaired && !Plat.isWeb;
-    final bridge = st.remote.isPaired && !st.remote.bridgeOn;
+    final bridge = st.remote.isPaired;
     return [
       _title(
         context,

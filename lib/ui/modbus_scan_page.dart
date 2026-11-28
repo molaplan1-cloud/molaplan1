@@ -23,15 +23,24 @@ Future<(List<ModbusFound>, bool)> defaultModbusScan(
 }) async {
   final st = AppScope.read(context);
   final locals = await localIPv4s();
-  final viaBridge = st.remote.isPaired && !st.remote.bridgeOn && locals.isEmpty;
-  if (viaBridge) {
-    final v = await st.remote.router.viaRemote(
-      (c) => c.call('modbus_scan', spec: {'port': ?port}, timeout: const Duration(seconds: 90)),
-    );
-    final l = [for (final m in (v is List ? v : const []).whereType<Map>()) ModbusFound.fromJson(m, viaBridge: true)];
-    return (l, true);
+  final viaBridge = st.remote.isPaired;
+  final results = await Future.wait([
+    if (locals.isNotEmpty)
+      scanModbus(locals: locals, extraPort: port, onFound: onFound).catchError((_) => <ModbusFound>[]),
+    if (viaBridge)
+      st.remote.router
+          .viaRemote((c) => c.call('modbus_scan', spec: {'port': ?port}, timeout: const Duration(seconds: 90)))
+          .then((v) => [
+                for (final m in (v is List ? v : const []).whereType<Map>())
+                  ModbusFound.fromJson(m, viaBridge: true),
+              ])
+          .catchError((_) => <ModbusFound>[]),
+  ]);
+  final found = results.expand((list) => list).toList();
+  for (final device in found.where((d) => d.viaBridge)) {
+    onFound?.call(device);
   }
-  return (await scanModbus(locals: locals, extraPort: port, onFound: onFound), false);
+  return (found, viaBridge && locals.isEmpty);
 }
 
 /// Test hook.

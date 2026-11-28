@@ -26,7 +26,8 @@ bool autoNetworkScan = !Plat.isFlutterTest;
 Future<(List<ScanHit>, bool)> defaultNetworkScan(BuildContext context) async {
   final st = AppScope.read(context);
   final locals = await localIPv4s();
-  final viaBridge = st.remote.isPaired && !st.remote.bridgeOn;
+  // Scan both networks when this installation is also hosting a bridge.
+  final viaBridge = st.remote.isPaired;
   final router = st.remote.router;
   final r = await Future.wait([
     if (locals.isNotEmpty) scanNetwork(locals: locals).catchError((_) => <ScanHit>[]),

@@ -153,13 +153,60 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Future<void> _renamePlace(PlaceConfig p) async {
-    if (p.bridgeHome != null) {
-      await Navigator.push(context, MaterialPageRoute(builder: (_) => const RemoteHubPage()));
-      return;
-    }
     final name = await promptText(context, tx(context, 'Nimeä paikka', 'Rename place'), initial: p.name);
     if (!mounted) return;
     if (name != null && name.trim().isNotEmpty) await AppScope.read(context).renamePlace(p, name);
+  }
+
+  Future<void> _unlinkPlaceBridge(PlaceConfig p) async {
+    final unlink = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(tx(context, 'Irrota kotisilta?', 'Unlink home bridge?')),
+        content: Text(tx(
+          context,
+          'Paikka, huoneet ja laitteet säilyvät. Etäohjaus tämän kotisillan kautta poistuu tältä paikalta.',
+          'The place, rooms and devices will remain. Remote control through this home bridge will be disconnected from this place.',
+        )),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tx(context, 'Peruuta', 'Cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tx(context, 'Irrota', 'Unlink'))),
+        ],
+      ),
+    );
+    if (unlink == true && mounted) await AppScope.read(context).unlinkPlaceBridge(p);
+  }
+
+  Future<void> _deletePlace(PlaceConfig p) async {
+    final st = AppScope.read(context);
+    final views = st.config.dashboards.where((d) => d.placeId == p.id).toList();
+    if (views.any((d) => d.tiles.isNotEmpty)) {
+      showSnack(context, tx(context, 'Poista ensin paikan laitteet tai siirrä ne toiseen paikkaan.', 'Remove or move this place’s devices first.'));
+      return;
+    }
+    final remove = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(tx(context, 'Poista paikka?', 'Delete place?')),
+        content: Text(tx(
+          context,
+          'Paikka ja sen tyhjät huonenäkymät poistetaan. Yhteydet ja muiden paikkojen laitteet säilyvät.',
+          'This place and its empty room views will be removed. Connections and devices at other places will remain.',
+        )),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tx(context, 'Peruuta', 'Cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tx(context, 'Poista', 'Delete'))),
+        ],
+      ),
+    );
+    if (remove == true && mounted) {
+      final removed = await AppScope.read(context).removeEmptyPlace(p);
+      if (!removed && mounted) {
+        showSnack(context, tx(context, 'Paikkaan on lisätty laitteita. Siirrä tai poista ne ensin.', 'This place has devices. Move or remove them first.'));
+      } else if (mounted && _viewFilter == 'place:${p.id}') {
+        setState(() => _viewFilter = null);
+      }
+    }
   }
 
   Future<void> _addDevice() async {
@@ -401,28 +448,39 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 for (final p in st.config.places) ...[
                   ListTile(
                     key: ValueKey('nav-place-${p.id}'),
-                    selected: control && _viewFilter == 'place:${p.id}',
+                    selected: control
+                        ? _viewFilter == 'place:${p.id}'
+                        : (_viewFilter == 'place:${p.id}' ||
+                              (_viewFilter == null && cur.placeId == p.id)),
                     selectedTileColor: cs.secondaryContainer.withValues(alpha: 0.5),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     leading: const Icon(Icons.home_work_outlined),
                     title: Text(st.placeName(p), overflow: TextOverflow.ellipsis),
-                    subtitle: p.bridgeHome == null
-                        ? Text(tx(context, 'Suora yhteys / pilvi', 'Direct address / cloud'))
-                        : Text(tx(context, 'Kotisilta', 'Home bridge')),
+                    subtitle: Text(p.bridgeHome == null
+                        ? tx(context, 'Paikka', 'Place')
+                        : tx(context, 'Paikka · kotisilta yhdistetty', 'Place · home bridge linked')),
                     trailing: PopupMenuButton<String>(
                       tooltip: tx(context, 'Paikan asetukset', 'Place options'),
                       onSelected: (v) {
                         if (v == 'rename') _renamePlace(p);
+                        if (v == 'unlink') _unlinkPlaceBridge(p);
+                        if (v == 'delete') _deletePlace(p);
                       },
                       itemBuilder: (_) => [
                         PopupMenuItem(value: 'rename', child: Text(tx(context, 'Nimeä', 'Rename'))),
+                        if (p.bridgeHome != null)
+                          PopupMenuItem(value: 'unlink', child: Text(tx(context, 'Irrota kotisilta', 'Unlink home bridge'))),
+                        if (p.bridgeHome == null &&
+                            p.id != st.remote.bridge?.home &&
+                            p.id != st.remote.paired?.home)
+                          PopupMenuItem(value: 'delete', child: Text(tx(context, 'Poista tyhjä paikka', 'Delete empty place'))),
                       ],
                     ),
                     onTap: () {
                       final first = st.config.dashboards.where((d) => d.placeId == p.id).firstOrNull;
                       setState(() {
-                        if (first != null) _dashId = first.id;
-                        if (control) _viewFilter = 'place:${p.id}';
+                        _dashId = first?.id;
+                        _viewFilter = 'place:${p.id}';
                       });
                       close();
                     },
@@ -433,7 +491,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       child: ListTile(
                         key: ValueKey('nav-view-${d.id}'),
                         dense: true,
-                        selected: control ? _viewFilter == d.id : d.id == cur.id,
+                        selected: control
+                            ? _viewFilter == d.id
+                            : (_viewFilter == d.id || (_viewFilter == null && d.id == cur.id)),
                         selectedTileColor: cs.secondaryContainer.withValues(alpha: 0.5),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         leading: const Icon(Icons.meeting_room_outlined),
@@ -441,7 +501,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                         onTap: () {
                           setState(() {
                             _dashId = d.id;
-                            if (control) _viewFilter = d.id;
+                            _viewFilter = d.id;
                           });
                           close();
                         },
@@ -451,7 +511,9 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 for (final d in st.config.dashboards.where((d) => d.placeId == null))
                   ListTile(
                     key: ValueKey('nav-view-${d.id}'),
-                    selected: control ? _viewFilter == d.id : d.id == cur.id,
+                    selected: control
+                        ? _viewFilter == d.id
+                        : (_viewFilter == d.id || (_viewFilter == null && d.id == cur.id)),
                     selectedTileColor: cs.secondaryContainer.withValues(alpha: 0.5),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     leading: const Icon(Icons.space_dashboard_outlined),
@@ -459,7 +521,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     onTap: () {
                       setState(() {
                         _dashId = d.id;
-                        if (control) _viewFilter = d.id;
+                        _viewFilter = d.id;
                       });
                       close();
                     },
@@ -640,7 +702,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             : null,
         onAddDevice: _addDevice,
         onEdit: (d) => setState(() {
-          _dashId ??= d.id;
+          _dashId = d.id;
+          _viewFilter = d.id;
           _editing = true;
         }),
         onSettings: _openSettings,
@@ -665,6 +728,57 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           ),
           const VerticalDivider(width: 1),
           Expanded(child: cv),
+        ],
+      );
+    }
+    final selectedPlaceId = _viewFilter?.startsWith('place:') == true
+        ? _viewFilter!.substring(6)
+        : null;
+    final selectedPlace = st.place(selectedPlaceId);
+    if (_editing && selectedPlace != null &&
+        !st.config.dashboards.any((d) => d.placeId == selectedPlace.id)) {
+      final wide = MediaQuery.sizeOf(context).width >= 900;
+      final cs = Theme.of(context).colorScheme;
+      final empty = Scaffold(
+        drawer: wide ? null : Drawer(child: _nav(context, drawer: true)),
+        appBar: AppBar(
+          title: Text(st.placeName(selectedPlace)),
+          actions: [
+            FilledButton.icon(
+              onPressed: () => setState(() => _editing = false),
+              icon: const Icon(Icons.check),
+              label: Text(tx(context, 'Valmis', 'Done')),
+            ),
+            const SizedBox(width: 12),
+          ],
+        ),
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(tx(context, 'Tässä kohteessa ei ole huoneita.', 'This place has no rooms yet.')),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                onPressed: _addDashboard,
+                icon: const Icon(Icons.add),
+                label: Text(tx(context, 'Lisää huone', 'Add room')),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (!wide) return empty;
+      return Row(
+        children: [
+          SizedBox(
+            width: 260,
+            child: Material(
+              color: cs.surfaceContainerLowest,
+              child: _nav(context, drawer: false),
+            ),
+          ),
+          const VerticalDivider(width: 1),
+          Expanded(child: empty),
         ],
       );
     }

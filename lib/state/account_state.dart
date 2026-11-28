@@ -510,6 +510,15 @@ class AccountState extends ChangeNotifier {
   List<Map<String, dynamic>> get accountBridges =>
       vaultBridges.values.toList()..sort((a, b) => '${a['name']}'.compareTo('${b['name']}'));
 
+  /// Removes a disabled bridge's stale account listing. Its home data and connections are separate.
+  Future<bool> forgetBridgeRegistration(String home) async {
+    if (vaultBridges.remove(home) == null) return false;
+    notifyListeners();
+    localChanged();
+    unawaited(syncNow(quiet: true));
+    return true;
+  }
+
   Future<Map<String, Map<String, dynamic>>> _bridgesForVault() async {
     final out = {for (final e in vaultBridges.entries) e.key: e.value};
     Map<String, dynamic>? own;
