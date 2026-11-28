@@ -112,7 +112,7 @@ String rtspNetworkNote({
 }) {
   final bridge = bridgeConfigured ? 'configured' : 'none';
   if (cameraAnsweredHere) {
-    return "network: bridge $bridge, camera answered over the active connection route; check the RTSP response above";
+    return "network: bridge $bridge, camera answered on this device's network";
   }
   if (awayFromBridge) {
     return "network: bridge $bridge, this device is not on the home bridge's network";

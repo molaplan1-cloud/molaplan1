@@ -25568,4 +25568,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
     'that was used.',
   );
+  String get sa9b5ce3739;
+  String get s9343a762d5;
+  String get sa1700c7db8;
+  String get sfe46346396;
 }

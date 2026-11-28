@@ -14343,4 +14343,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s06444f278d => 'position (100 = closed)';
+  @override
+  String get sa9b5ce3739 => 'PLACES AND ROOMS';
+  @override
+  String get s9343a762d5 => 'New place';
+  @override
+  String get sa1700c7db8 => 'Optional: make this device a home bridge (only for an always-on device at home)';
+  @override
+  String get sfe46346396 => 'Schedules need a home bridge or another always-on controller. The heating device can be elsewhere if it is reachable through its cloud service or a remote address.';
 }

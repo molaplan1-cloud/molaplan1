@@ -13384,5 +13384,9 @@
  "s06444f278d": "asukoht (100 = suletud)",
  "@s06444f278d": {
   "x-mt": true
- }
+ },
+ "sa9b5ce3739": "KOHAD JA TOAD",
+ "s9343a762d5": "Uus asukoht",
+ "sa1700c7db8": "Valikuline: määra see seade kodusillaks (ainult kodus alati sisse lülitatud seadmele)",
+ "sfe46346396": "Ajakavad vajavad kodusilda või muud alati töötavat kontrollerit. Kütteseade võib asuda mujal, kui sellele pääseb ligi pilveteenuse või kaug-aadressi kaudu."
 }

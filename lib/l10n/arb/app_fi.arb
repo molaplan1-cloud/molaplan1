@@ -4234,5 +4234,9 @@
  "s73824fc3d0": "Paina nyt Dirigera-keskuksen pohjassa olevaa toimintopainiketta (pieni painike) kerran. Odota tässä.",
  "s92d24d0543": "Sälekaihdin",
  "s7727759a28": "Ilmanpuhdistin",
- "s06444f278d": "asento (100 = kiinni)"
+ "s06444f278d": "asento (100 = kiinni)",
+ "sa9b5ce3739": "PAIKAT JA HUONEET",
+ "s9343a762d5": "Uusi paikka",
+ "sa1700c7db8": "Valinnainen: tee tästä laitteesta kotisilta (vain aina päällä olevalle kotilaitteelle)",
+ "sfe46346396": "Tarvitsee kotisillan tai muun aina päällä olevan ohjaimen ajastuksiin. Lämmityslaite voi olla eri paikassa, jos siihen saa yhteyden pilven tai etäosoitteen kautta."
 }

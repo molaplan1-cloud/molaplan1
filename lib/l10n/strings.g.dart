@@ -4237,6 +4237,10 @@ const l10nFi = <String>[
   'Sälekaihdin',
   'Ilmanpuhdistin',
   'asento (100 = kiinni)',
+  'PAIKAT JA HUONEET',
+  'Uusi paikka',
+  'Valinnainen: tee tästä laitteesta kotisilta (vain aina päällä olevalle kotilaitteelle)',
+  'Tarvitsee kotisillan tai muun aina päällä olevan ohjaimen ajastuksiin. Lämmityslaite voi olla eri paikassa, jos siihen saa yhteyden pilven tai etäosoitteen kautta.',
 ];
 
 const l10nEn = <String>[
@@ -8475,6 +8479,10 @@ const l10nEn = <String>[
   'Blind',
   'Air purifier',
   'position (100 = closed)',
+  'PLACES AND ROOMS',
+  'New place',
+  'Optional: make this device a home bridge (only for an always-on device at home)',
+  'Schedules need a home bridge or another always-on controller. The heating device can be elsewhere if it is reachable through its cloud service or a remote address.',
 ];
 
 const l10nSv = <String>[
@@ -12713,6 +12721,10 @@ const l10nSv = <String>[
   'Blind',
   'Luftrenare',
   'position (100 = stängd)',
+  'PLATSER OCH RUM',
+  'Ny plats',
+  'Valfritt: gör den här enheten till hemcentral (endast för en enhet hemma som alltid är på)',
+  'Scheman behöver en hemcentral eller en annan styrenhet som alltid är på. Värmenheten kan finnas på en annan plats om den nås via molntjänsten eller en fjärradress.',
 ];
 
 const l10nEt = <String>[
@@ -16951,6 +16963,10 @@ const l10nEt = <String>[
   'Pime',
   'Õhupuhasti',
   'asukoht (100 = suletud)',
+  'KOHAD JA TOAD',
+  'Uus asukoht',
+  'Valikuline: määra see seade kodusillaks (ainult kodus alati sisse lülitatud seadmele)',
+  'Ajakavad vajavad kodusilda või muud alati töötavat kontrollerit. Kütteseade võib asuda mujal, kui sellele pääseb ligi pilveteenuse või kaug-aadressi kaudu.',
 ];
 
 const l10nEs = <String>[
@@ -21189,6 +21205,10 @@ const l10nEs = <String>[
   'Blind',
   'Purificador de aire',
   'posición (100 = cerrada)',
+  'LUGARES Y HABITACIONES',
+  'Lugar nuevo',
+  'Opcional: convertir este dispositivo en puente doméstico (solo para un dispositivo que esté siempre encendido en casa)',
+  'Los horarios necesitan un puente doméstico u otro controlador siempre encendido. El dispositivo de calefacción puede estar en otro lugar si se puede acceder a él mediante su servicio en la nube o una dirección remota.',
 ];
 
 const l10nTables = <String, List<String>>{'sv': l10nSv, 'et': l10nEt, 'es': l10nEs};

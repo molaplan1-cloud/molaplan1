@@ -14489,4 +14489,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get s06444f278d => 'posición (100 = cerrada)';
+  @override
+  String get sa9b5ce3739 => 'LUGARES Y HABITACIONES';
+  @override
+  String get s9343a762d5 => 'Lugar nuevo';
+  @override
+  String get sa1700c7db8 => 'Opcional: convertir este dispositivo en puente doméstico (solo para un dispositivo que esté siempre encendido en casa)';
+  @override
+  String get sfe46346396 => 'Los horarios necesitan un puente doméstico u otro controlador siempre encendido. El dispositivo de calefacción puede estar en otro lugar si se puede acceder a él mediante su servicio en la nube o una dirección remota.';
 }

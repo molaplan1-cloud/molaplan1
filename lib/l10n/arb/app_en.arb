@@ -23341,5 +23341,25 @@
  "@s06444f278d": {
   "description": "fi: asento (100 = kiinni)",
   "x-where": "devices/dirigera.dart:319"
+ },
+ "sa9b5ce3739": "PLACES AND ROOMS",
+ "@sa9b5ce3739": {
+  "description": "fi: PAIKAT JA HUONEET",
+  "x-where": "R release UI"
+ },
+ "s9343a762d5": "New place",
+ "@s9343a762d5": {
+  "description": "fi: Uusi paikka",
+  "x-where": "R release UI"
+ },
+ "sa1700c7db8": "Optional: make this device a home bridge (only for an always-on device at home)",
+ "@sa1700c7db8": {
+  "description": "fi: Valinnainen: tee tästä laitteesta kotisilta (vain aina päällä olevalle kotilaitteelle)",
+  "x-where": "R release UI"
+ },
+ "sfe46346396": "Schedules need a home bridge or another always-on controller. The heating device can be elsewhere if it is reachable through its cloud service or a remote address.",
+ "@sfe46346396": {
+  "description": "fi: Tarvitsee kotisillan tai muun aina päällä olevan ohjaimen ajastuksiin. Lämmityslaite voi olla eri paikassa, jos siihen s",
+  "x-where": "R release UI"
  }
 }

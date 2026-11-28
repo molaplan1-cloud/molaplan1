@@ -265,8 +265,8 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
                   where == null
                       ? tx(
                           context,
-                          'Ajastus tarvitsee aina päällä olevan ohjaimen. Kotisilta voi olla muualla, jos lämmityslaite tavoitetaan sieltä pilven tai etäosoitteen kautta.',
-                          'Schedules need an always-on controller. Its home bridge can be elsewhere if the heating device is reachable there through its cloud service or a remote address.',
+                          'Tarvitsee kotisillan tai muun aina päällä olevan ohjaimen ajastuksiin. Lämmityslaite voi olla eri paikassa, jos siihen saa etäyhteyden pilven tai osoitteen kautta.',
+                          'Schedules need a home bridge or another always-on controller. The heating device can be elsewhere if it is reachable through its cloud service or a remote address.',
                         )
                       : st.heatingBridgeOld
                       ? tx(

@@ -22,7 +22,7 @@ Future<AppState> _state(List<String> groups) async {
 
 void main() {
   for (final size in [const Size(380, 800), const Size(1280, 800)]) {
-    testWidgets('"Koti" only once at ${size.width.toInt()} px (app bar), other sections keep headers', (tester) async {
+    testWidgets('all views show their section names at ${size.width.toInt()} px', (tester) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -33,7 +33,7 @@ void main() {
         find.descendant(of: find.byKey(const ValueKey('control-view')), matching: find.text('Koti')),
         findsOneWidget,
       );
-      expect(find.descendant(of: find.byType(AppBar), matching: find.text('Koti')), findsOneWidget);
+      expect(find.descendant(of: find.byType(AppBar), matching: find.text('Kaikki paikat')), findsOneWidget);
       expect(
         find.descendant(of: find.byKey(const ValueKey('control-view')), matching: find.text('Takkahuone')),
         findsOneWidget,
@@ -49,7 +49,7 @@ void main() {
     final st2 = await _state(['Olohuone', 'Keittiö']);
     await tester.pumpWidget(MolaplanApp(state: st2));
     await tester.pumpAndSettle();
-    expect(find.text('Koti'), findsOneWidget, reason: 'app bar');
+    expect(find.text('Kaikki paikat'), findsOneWidget, reason: 'app bar');
     expect(find.text('Olohuone'), findsOneWidget);
     expect(find.text('Keittiö'), findsOneWidget);
   });

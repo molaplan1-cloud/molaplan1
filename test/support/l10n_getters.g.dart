@@ -4237,4 +4237,8 @@ final l10nGetters = <String Function(AppLocalizations)>[
   (l) => l.s92d24d0543,
   (l) => l.s7727759a28,
   (l) => l.s06444f278d,
+  (l) => l.sa9b5ce3739,
+  (l) => l.s9343a762d5,
+  (l) => l.sa1700c7db8,
+  (l) => l.sfe46346396,
 ];

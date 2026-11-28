@@ -14329,4 +14329,12 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s06444f278d => 'asukoht (100 = suletud)';
+  @override
+  String get sa9b5ce3739 => 'KOHAD JA TOAD';
+  @override
+  String get s9343a762d5 => 'Uus asukoht';
+  @override
+  String get sa1700c7db8 => 'Valikuline: määra see seade kodusillaks (ainult kodus alati sisse lülitatud seadmele)';
+  @override
+  String get sfe46346396 => 'Ajakavad vajavad kodusilda või muud alati töötavat kontrollerit. Kütteseade võib asuda mujal, kui sellele pääseb ligi pilveteenuse või kaug-aadressi kaudu.';
 }

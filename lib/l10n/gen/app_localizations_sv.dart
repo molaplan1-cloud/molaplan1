@@ -14355,4 +14355,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s06444f278d => 'position (100 = stängd)';
+  @override
+  String get sa9b5ce3739 => 'PLATSER OCH RUM';
+  @override
+  String get s9343a762d5 => 'Ny plats';
+  @override
+  String get sa1700c7db8 => 'Valfritt: gör den här enheten till hemcentral (endast för en enhet hemma som alltid är på)';
+  @override
+  String get sfe46346396 => 'Scheman behöver en hemcentral eller en annan styrenhet som alltid är på. Värmenheten kan finnas på en annan plats om den nås via molntjänsten eller en fjärradress.';
 }

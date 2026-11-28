@@ -13336,5 +13336,9 @@
  "s06444f278d": "position (100 = stängd)",
  "@s06444f278d": {
   "x-mt": true
- }
+ },
+ "sa9b5ce3739": "PLATSER OCH RUM",
+ "s9343a762d5": "Ny plats",
+ "sa1700c7db8": "Valfritt: gör den här enheten till hemcentral (endast för en enhet hemma som alltid är på)",
+ "sfe46346396": "Scheman behöver en hemcentral eller en annan styrenhet som alltid är på. Värmenheten kan finnas på en annan plats om den nås via molntjänsten eller en fjärradress."
 }
