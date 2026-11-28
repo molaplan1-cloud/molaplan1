@@ -41,10 +41,11 @@ void main() {
     });
   }
 
-  testWidgets('a single view: its name in the app bar only, no section header', (tester) async {
+  testWidgets('all places keeps its title with one or several views', (tester) async {
     final st = await _state(['Koti']);
     await tester.pumpWidget(MolaplanApp(state: st));
     await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Kaikki paikat')), findsOneWidget);
     expect(find.text('Koti'), findsOneWidget);
     final st2 = await _state(['Olohuone', 'Keittiö']);
     await tester.pumpWidget(MolaplanApp(state: st2));

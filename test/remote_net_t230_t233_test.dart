@@ -184,7 +184,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('remote-advanced')));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('remote-unpair'), skipOffstage: false), findsOneWidget);
-      expect(find.byKey(const ValueKey('remote-copy'), skipOffstage: false), findsOneWidget);
+      expect(find.byKey(const ValueKey('remote-copy-main'), skipOffstage: false), findsOneWidget);
       await st.remote.markCopied(fakeHome().home);
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('remote-show-home')), findsNothing);

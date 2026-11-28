@@ -515,7 +515,6 @@ class AccountState extends ChangeNotifier {
     if (vaultBridges.remove(home) == null) return false;
     notifyListeners();
     localChanged();
-    unawaited(syncNow(quiet: true));
     return true;
   }
 
