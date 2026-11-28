@@ -14334,7 +14334,7 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get s9343a762d5 => 'Uus asukoht';
   @override
-  String get sa1700c7db8 => 'Valikuline: määra see seade kodusillaks (ainult kodus alati sisse lülitatud seadmele)';
-  @override
   String get sfe46346396 => 'Ajakavad vajavad kodusilda või muud alati töötavat kontrollerit. Kütteseade võib asuda mujal, kui sellele pääseb ligi pilveteenuse või kaug-aadressi kaudu.';
+  @override
+  String get sfe11a829aa => 'Valikuline: määra see seade sillaks (ainult kodus alati sisse lülitatud seadmele)';
 }

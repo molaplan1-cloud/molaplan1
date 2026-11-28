@@ -4239,8 +4239,8 @@ const l10nFi = <String>[
   'asento (100 = kiinni)',
   'PAIKAT JA HUONEET',
   'Uusi paikka',
-  'Valinnainen: tee tästä laitteesta kotisilta (vain aina päällä olevalle kotilaitteelle)',
   'Tarvitsee kotisillan tai muun aina päällä olevan ohjaimen ajastuksiin. Lämmityslaite voi olla eri paikassa, jos siihen saa yhteyden pilven tai etäosoitteen kautta.',
+  'Valinnainen: tee tästä laitteesta kotisilta (vain aina päällä olevalle kotilaitteelle)',
 ];
 
 const l10nEn = <String>[
@@ -8481,8 +8481,8 @@ const l10nEn = <String>[
   'position (100 = closed)',
   'PLACES AND ROOMS',
   'New place',
-  'Optional: make this device a home bridge (only for an always-on device at home)',
   'Schedules need a home bridge or another always-on controller. The heating device can be elsewhere if it is reachable through its cloud service or a remote address.',
+  'Optional: make this device the bridge (only for a device that stays on at home)',
 ];
 
 const l10nSv = <String>[
@@ -12723,8 +12723,8 @@ const l10nSv = <String>[
   'position (100 = stängd)',
   'PLATSER OCH RUM',
   'Ny plats',
-  'Valfritt: gör den här enheten till hemcentral (endast för en enhet hemma som alltid är på)',
   'Scheman behöver en hemcentral eller en annan styrenhet som alltid är på. Värmenheten kan finnas på en annan plats om den nås via molntjänsten eller en fjärradress.',
+  'Valfritt: gör den här enheten till hemcentral (endast för en enhet som alltid är på hemma)',
 ];
 
 const l10nEt = <String>[
@@ -16965,8 +16965,8 @@ const l10nEt = <String>[
   'asukoht (100 = suletud)',
   'KOHAD JA TOAD',
   'Uus asukoht',
-  'Valikuline: määra see seade kodusillaks (ainult kodus alati sisse lülitatud seadmele)',
   'Ajakavad vajavad kodusilda või muud alati töötavat kontrollerit. Kütteseade võib asuda mujal, kui sellele pääseb ligi pilveteenuse või kaug-aadressi kaudu.',
+  'Valikuline: määra see seade sillaks (ainult kodus alati sisse lülitatud seadmele)',
 ];
 
 const l10nEs = <String>[
@@ -21207,8 +21207,8 @@ const l10nEs = <String>[
   'posición (100 = cerrada)',
   'LUGARES Y HABITACIONES',
   'Lugar nuevo',
-  'Opcional: convertir este dispositivo en puente doméstico (solo para un dispositivo que esté siempre encendido en casa)',
   'Los horarios necesitan un puente doméstico u otro controlador siempre encendido. El dispositivo de calefacción puede estar en otro lugar si se puede acceder a él mediante su servicio en la nube o una dirección remota.',
+  'Opcional: convertir este dispositivo en puente (solo para un dispositivo que siempre esté encendido en casa)',
 ];
 
 const l10nTables = <String, List<String>>{'sv': l10nSv, 'et': l10nEt, 'es': l10nEs};

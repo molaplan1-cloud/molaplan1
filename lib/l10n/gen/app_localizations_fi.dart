@@ -14409,7 +14409,7 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get s9343a762d5 => 'Uusi paikka';
   @override
-  String get sa1700c7db8 => 'Valinnainen: tee tästä laitteesta kotisilta (vain aina päällä olevalle kotilaitteelle)';
-  @override
   String get sfe46346396 => 'Tarvitsee kotisillan tai muun aina päällä olevan ohjaimen ajastuksiin. Lämmityslaite voi olla eri paikassa, jos siihen saa yhteyden pilven tai etäosoitteen kautta.';
+  @override
+  String get sfe11a829aa => 'Valinnainen: tee tästä laitteesta kotisilta (vain aina päällä olevalle kotilaitteelle)';
 }

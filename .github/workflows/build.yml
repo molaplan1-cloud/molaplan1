@@ -42,14 +42,9 @@ jobs:
         run: npm ci && npx tsc --noEmit
       - run: flutter pub get
       - run: flutter analyze
-      - run: flutter test --update-goldens
+      - run: flutter test
         env:
           MQTT_TEST_PORT: '18883'
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: refreshed-goldens
-          path: test/goldens/*.png
 
   # R215–R217: Supabase migrations + RLS tests on a throw-away Postgres (runner has PostgreSQL).
   rls:
