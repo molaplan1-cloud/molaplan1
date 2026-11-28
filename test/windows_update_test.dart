@@ -447,7 +447,8 @@ void main() {
           args = a;
         },
       );
-      expect(exe.toLowerCase(), endsWith('powershell.exe'));
+      expect(exe, isNotNull);
+      expect(exe!.toLowerCase(), endsWith('powershell.exe'));
       expect(File(p.join(work.path, 'update.log')).readAsStringSync(), contains('updater launch requested'));
       expect(File(p.join(work.path, 'molaplan-update.ps1')).readAsBytesSync().take(3), [0xEF, 0xBB, 0xBF]);
       expect(File(p.join(work.path, 'installing.json')).existsSync(), isTrue);
