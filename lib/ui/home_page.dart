@@ -158,6 +158,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       return;
     }
     final name = await promptText(context, tx(context, 'Nimeä paikka', 'Rename place'), initial: p.name);
+    if (!mounted) return;
     if (name != null && name.trim().isNotEmpty) await AppScope.read(context).renamePlace(p, name);
   }
 
@@ -177,6 +178,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       d = st.config.dashboards.where((x) => x.id == filter).firstOrNull;
     }
     d ??= _current();
+    if (!mounted) return;
     await ConnectionsPage.addNew(context, dashboard: d);
   }
 
