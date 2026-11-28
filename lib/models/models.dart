@@ -639,9 +639,32 @@ int _lerpArgb(int a, int b, double f) {
   return ch(24) | ch(16) | ch(8) | ch(0);
 }
 
+/// A named physical site. [bridgeHome] links it to a home bridge when one is available;
+/// sites controlled through a cloud API or a reachable address do not need a bridge.
+class PlaceConfig {
+  PlaceConfig({String? id, required this.name, this.bridgeHome}) : id = id ?? newId();
+  String id;
+  String name;
+  String? bridgeHome;
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    if (bridgeHome != null) 'bridgeHome': bridgeHome,
+  };
+
+  factory PlaceConfig.fromJson(Map<String, dynamic> j) => PlaceConfig(
+    id: j['id'] as String?,
+    name: (j['name'] ?? '') as String,
+    bridgeHome: j['bridgeHome'] as String?,
+  );
+}
+
 class Dashboard {
   String id;
   String name;
+  /// Place containing this room/view. Null keeps older unassigned views working.
+  String? placeId;
   List<TileConfig> tiles;
 
   /// Room photo shown as the view's header (v0.7.2, R132): image name in the tile image store
@@ -660,6 +683,7 @@ class Dashboard {
   Dashboard({
     String? id,
     required this.name,
+    this.placeId,
     List<TileConfig>? tiles,
     this.headerImage,
     this.headerScrim = 0.45,
@@ -672,6 +696,7 @@ class Dashboard {
   Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,
+    if (placeId != null) 'placeId': placeId,
     'headerImage': ?headerImage,
     if (headerImage != null) 'headerScrim': headerScrim,
     if (photoMode != 'header') 'photoMode': photoMode,
@@ -683,6 +708,7 @@ class Dashboard {
   factory Dashboard.fromJson(Map<String, dynamic> j) => Dashboard(
     id: j['id'] as String?,
     name: (j['name'] ?? '') as String,
+    placeId: j['placeId'] as String?,
     headerImage: j['headerImage'] as String?,
     headerScrim: (j['headerScrim'] as num?)?.toDouble() ?? 0.45,
     photoMode: j['photoMode'] == 'background' ? 'background' : 'header',
@@ -698,6 +724,7 @@ class AppConfig {
   static const formatVersion = 1;
   List<ConnectionConfig> connections;
   List<Dashboard> dashboards;
+  List<PlaceConfig> places;
 
   /// 'auto' (device language) or one of fi, en, sv, et, es.
   String language;
@@ -785,6 +812,7 @@ class AppConfig {
   AppConfig({
     List<ConnectionConfig>? connections,
     List<Dashboard>? dashboards,
+    List<PlaceConfig>? places,
     this.language = 'auto',
     this.onboardingDone = false,
     this.bridgeMode = false,
@@ -825,7 +853,8 @@ class AppConfig {
        rules = rules ?? [],
        energy = energy ?? EnergySettings(),
        connections = connections ?? [],
-       dashboards = dashboards ?? [];
+       dashboards = dashboards ?? [],
+       places = places ?? [];
 
   Map<String, dynamic> toJson({bool includeSecrets = false}) => {
     'app': 'molaplan',
@@ -861,6 +890,7 @@ class AppConfig {
     'connections': connections
         .map((c) => c.toJson(includeSecrets: includeSecrets))
         .toList(),
+    if (places.isNotEmpty) 'places': [for (final p in places) p.toJson()],
     'dashboards': dashboards.map((d) => d.toJson()).toList(),
     if (rules.isNotEmpty) 'rules': rules.map((r) => r.toJson()).toList(),
     if (!energy.isEmpty) 'energy': energy.toJson(),
@@ -916,6 +946,9 @@ class AppConfig {
           .toList(),
       dashboards: ((j['dashboards'] as List?) ?? [])
           .map((e) => Dashboard.fromJson(_map(e)))
+          .toList(),
+      places: ((j['places'] as List?) ?? [])
+          .map((e) => PlaceConfig.fromJson(_map(e)))
           .toList(),
       rules: ((j['rules'] as List?) ?? [])
           .map((e) => PriceRule.fromJson(_map(e)))

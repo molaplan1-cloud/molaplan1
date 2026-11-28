@@ -221,6 +221,13 @@ class _CameraViewState extends State<CameraView> {
         final copy = rtspUnsupportedCodecCopy(f.codec);
         return tx(context, copy.$1, copy.$2);
       case RtspFailKind.noVideo:
+        if (f.status == 454) {
+          return tx(
+            context,
+            'Kamera vastasi, mutta hylkäsi RTSP-osoitteen (454). Tarkista, että kameran merkille ja mallille oikea päävirran osoite on käytössä ja että RTSP-tunnukset ovat kameran asetuksista.',
+            'The camera answered but rejected this RTSP resource (454). Check that the main-stream URL matches the camera brand and model, and that the RTSP login comes from the camera settings.',
+          );
+        }
         return f.status == 200
             ? tx(
                 context,
@@ -343,7 +350,7 @@ class _CameraViewState extends State<CameraView> {
                 rtspNetworkNote(
                   bridgeConfigured: router.enabled,
                   awayFromBridge: router.preferRemote || router.awayFromBridge,
-                  cameraAnsweredHere: f.status == 200,
+                  cameraAnsweredHere: f.status > 0,
                 ),
               );
               setState(() {

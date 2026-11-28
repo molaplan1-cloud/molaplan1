@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/models.dart';
+import '../state/app_state.dart';
 import 'account_nudge.dart';
 import 'app_scope.dart';
 import 'automation_pages.dart';
@@ -51,13 +52,16 @@ class ControlView extends StatelessWidget {
   Widget build(BuildContext context) {
     final st = AppScope.of(context);
     final all = st.config.dashboards.where((d) => d.tiles.isNotEmpty).toList();
-    final groups = only == null
-        ? all
-        : (all.where((d) => d.id == only).toList().isEmpty
-              ? all
-              : all.where((d) => d.id == only).toList());
+    final placeId = only?.startsWith('place:') == true ? only!.substring(6) : null;
+    final place = st.place(placeId);
+    final selectedDash = all.where((d) => d.id == only).toList();
+    final groups = placeId != null
+        ? all.where((d) => d.placeId == placeId).toList()
+        : (only == null || selectedDash.isEmpty ? all : selectedDash);
     final single = groups.length == 1;
-    final title = single ? groups.first.name : tx(context, 'Koti', 'Home');
+    final title = place == null
+        ? (single ? groups.first.name : tx(context, 'Kaikki paikat', 'All places'))
+        : st.placeName(place);
     // t147u: never "Koti" in the app bar and again as the first section header.
     bool sameAsTitle(Dashboard d) =>
         d.name.trim().toLowerCase() == title.trim().toLowerCase();
@@ -90,7 +94,32 @@ class ControlView extends StatelessWidget {
           const NoAccountBanner(),
           const WebNoticeBanner(),
           Expanded(
-            child: ListenableBuilder(
+            child: groups.isEmpty && placeId != null
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.meeting_room_outlined, size: 48),
+                          const SizedBox(height: 12),
+                          Text(tx(context, 'Tässä paikassa ei ole huoneita vielä.', 'This place has no rooms yet.')),
+                          const SizedBox(height: 8),
+                          FilledButton.icon(
+                            icon: const Icon(Icons.add),
+                            label: Text(tx(context, 'Luo huone', 'Add a room')),
+                            onPressed: () async {
+                              final name = await promptText(context, tx(context, 'Uusi huone', 'New room'));
+                              if (name != null && name.trim().isNotEmpty) {
+                                await st.addDashboard(name.trim(), placeId: placeId);
+                              }
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                : ListenableBuilder(
               listenable: Listenable.merge([NetHealth.instance, browserHide]),
               builder: (context, _) => LayoutBuilder(
                 builder: (context, box) {
@@ -256,6 +285,19 @@ class ControlView extends StatelessWidget {
     );
   }
 
+  String? _heatingHome(AppState st) {
+    final selected = st.config.dashboards.where((d) => d.id == only).firstOrNull;
+    final placeId = only?.startsWith('place:') == true
+        ? only!.substring(6)
+        : selected?.placeId;
+    return st.place(placeId)?.bridgeHome;
+  }
+
+  String? _heatingPlace(AppState st) {
+    final selected = st.config.dashboards.where((d) => d.id == only).firstOrNull;
+    return only?.startsWith('place:') == true ? only!.substring(6) : selected?.placeId;
+  }
+
   Widget _menu(BuildContext context, List<Dashboard> groups) {
     final st = AppScope.of(context);
     if (st.viewLocked) {
@@ -275,7 +317,7 @@ class ControlView extends StatelessWidget {
           case 'add':
             onAddDevice();
           case 'edit':
-            onEdit(groups.first);
+            if (groups.isNotEmpty) onEdit(groups.first);
           case 'energy':
             onEnergy?.call();
           case 'automations':
@@ -286,7 +328,7 @@ class ControlView extends StatelessWidget {
           case 'heating':
             await Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => const SmartHeatingPage()),
+              MaterialPageRoute(builder: (_) => SmartHeatingPage(home: _heatingHome(st), placeId: _heatingPlace(st))),
             );
           case 'reminders':
             await Navigator.push(

@@ -167,6 +167,11 @@ class _ConnectionEditorState extends State<ConnectionEditor> {
   @override
   void initState() {
     super.initState();
+    // Older forms wrote the plain MQTT port as an explicit value. Show the TLS default
+    // when editing those saved connections, and persist it on the next save.
+    if (c.type == 'mqtt' && values['tls'] == true && values['port'] == 1883) {
+      values['port'] = 8883;
+    }
     if (c.type == 'homeassistant') syncHaFieldsFromSettings(values);
   }
 

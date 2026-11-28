@@ -37,7 +37,13 @@ class MqttDriver extends Driver {
     create: MqttDriver.new,
     connectionFields: [
       FieldSpec('host', 'Välittäjän osoite', 'Broker host', hint: '192.168.x.x', required: true),
-      FieldSpec('port', 'Portti', 'Port', kind: FieldKind.number, defaultValue: 1883, hint: '1883 / 8883 (TLS)'),
+      FieldSpec(
+        'port',
+        'Portti',
+        'Port',
+        kind: FieldKind.number,
+        hint: 'Tyhjä: 1883 (TLS: 8883) / Empty: 1883 (TLS: 8883)',
+      ),
       FieldSpec('tls', 'TLS', 'TLS', kind: FieldKind.boolean),
       FieldSpec(
         'allowSelfSigned',
@@ -81,7 +87,11 @@ class MqttDriver extends Driver {
     final tls = s.flag('tls');
     if (ws && !host.startsWith('ws')) host = '${tls ? 'wss' : 'ws'}://$host';
     final cid = s.str('clientId', 'molaplan-${newId()}');
-    final client = MqttServerClient.withPort(host, cid, s.integer('port', tls ? 8883 : 1883));
+    // Old versions prefilled 1883 even with TLS enabled. Treat that legacy default as
+    // automatic so existing TLS connections are corrected without editing their settings.
+    final savedPort = s.integer('port', tls ? 8883 : 1883);
+    final port = tls && savedPort == 1883 ? 8883 : savedPort;
+    final client = MqttServerClient.withPort(host, cid, port);
     client.logging(on: false);
     client.keepAlivePeriod = s.integer('keepAlive', 30);
     client.connectTimeoutPeriod = 5000;

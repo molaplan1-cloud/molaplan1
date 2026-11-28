@@ -157,6 +157,24 @@ class _RtspViewState extends State<RtspView> {
     _target = t;
     final pre = t.preflight;
     if (pre.codec.isNotEmpty) _codec = pre.codec;
+    if (pre.status == 454 && pre.server.toLowerCase().contains('sonoff')) {
+      final u = Uri.tryParse(url);
+      if (u != null) {
+        for (final path in const ['/av_stream/ch0', '/av_stream0/sec', '/av_stream1/sec']) {
+          final alias = u.replace(path: path).toString();
+          if (!_queue.contains(alias)) _queue.add(alias);
+        }
+      }
+    }
+    if (pre.status == 454) {
+      if (_try + 1 < _queue.length) {
+        _try++;
+        await _open();
+        return;
+      }
+      _fail('RTSP 454 Session Not Found');
+      return;
+    }
     if (pre.unreachable || pre.status == 401 || pre.status == 404) {
       // A fallback address that does not answer: try the next one when this was not the first.
       if (_try > 0 && _try + 1 < _queue.length) {

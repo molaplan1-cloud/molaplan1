@@ -13,6 +13,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/models.dart';
+import '../state/app_state.dart';
 import 'account_nudge.dart';
 import 'add_sheet.dart';
 import 'app_scope.dart';
@@ -128,11 +129,68 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       hint: tx(context, 'esim. Mökki', 'e.g. Cottage'),
     );
     if (name == null || name.isEmpty) return;
-    final d = await st.addDashboard(name);
+    final selectedPlace = _viewFilter?.startsWith('place:') == true
+        ? _viewFilter!.substring(6)
+        : _current().placeId;
+    final d = await st.addDashboard(name, placeId: selectedPlace);
     setState(() {
       _dashId = d.id;
       _editing = true;
     });
+  }
+
+  Future<void> _addPlace() async {
+    final st = AppScope.read(context);
+    final name = await promptText(
+      context,
+      tx(context, 'Uusi paikka', 'New place'),
+      hint: tx(context, 'esim. Koti, Mökki tai Varasto', 'e.g. Home, Cottage or Warehouse'),
+    );
+    if (name == null || name.trim().isEmpty) return;
+    final p = await st.addPlace(name.trim());
+    if (!mounted) return;
+    setState(() => _viewFilter = 'place:${p.id}');
+  }
+
+  Future<void> _renamePlace(PlaceConfig p) async {
+    if (p.bridgeHome != null) {
+      await Navigator.push(context, MaterialPageRoute(builder: (_) => const RemoteHubPage()));
+      return;
+    }
+    final name = await promptText(context, tx(context, 'Nimeä paikka', 'Rename place'), initial: p.name);
+    if (name != null && name.trim().isNotEmpty) await AppScope.read(context).renamePlace(p, name);
+  }
+
+  Future<void> _addDevice() async {
+    final st = AppScope.read(context);
+    Dashboard? d;
+    final filter = _viewFilter;
+    if (filter?.startsWith('place:') == true) {
+      final placeId = filter!.substring(6);
+      d = st.config.dashboards.where((x) => x.placeId == placeId).firstOrNull;
+      if (d == null) {
+        final name = await promptText(context, tx(context, 'Uusi huone', 'New room'));
+        if (name == null || name.trim().isEmpty || !mounted) return;
+        d = await st.addDashboard(name.trim(), placeId: placeId);
+      }
+    } else if (filter != null) {
+      d = st.config.dashboards.where((x) => x.id == filter).firstOrNull;
+    }
+    d ??= _current();
+    await ConnectionsPage.addNew(context, dashboard: d);
+  }
+
+  String? _selectedHome(AppState st) {
+    final selected = st.config.dashboards.where((d) => d.id == _viewFilter).firstOrNull ?? _current();
+    final placeId = _viewFilter?.startsWith('place:') == true
+        ? _viewFilter!.substring(6)
+        : selected.placeId;
+    return st.place(placeId)?.bridgeHome;
+  }
+
+  String? _selectedPlaceId(AppState st) {
+    final selected = st.config.dashboards.where((d) => d.id == _viewFilter).firstOrNull ?? _current();
+    return _viewFilter?.startsWith('place:') == true ? _viewFilter!.substring(6) : selected.placeId;
   }
 
   Future<void> _renameDashboard(Dashboard d) async {
@@ -313,7 +371,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
             child: Text(
-              tx(context, 'NÄKYMÄT', 'DASHBOARDS'),
+              tx(context, 'PAIKAT JA HUONEET', 'PLACES AND ROOMS'),
               style: Theme.of(context).textTheme.labelSmall,
             ),
           ),
@@ -338,16 +396,62 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       close();
                     },
                   ),
-                for (final d in st.config.dashboards)
+                for (final p in st.config.places) ...[
+                  ListTile(
+                    key: ValueKey('nav-place-${p.id}'),
+                    selected: control && _viewFilter == 'place:${p.id}',
+                    selectedTileColor: cs.secondaryContainer.withValues(alpha: 0.5),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    leading: const Icon(Icons.home_work_outlined),
+                    title: Text(st.placeName(p), overflow: TextOverflow.ellipsis),
+                    subtitle: p.bridgeHome == null
+                        ? Text(tx(context, 'Suora yhteys / pilvi', 'Direct address / cloud'))
+                        : Text(tx(context, 'Kotisilta', 'Home bridge')),
+                    trailing: PopupMenuButton<String>(
+                      tooltip: tx(context, 'Paikan asetukset', 'Place options'),
+                      onSelected: (v) {
+                        if (v == 'rename') _renamePlace(p);
+                      },
+                      itemBuilder: (_) => [
+                        PopupMenuItem(value: 'rename', child: Text(tx(context, 'Nimeä', 'Rename'))),
+                      ],
+                    ),
+                    onTap: () {
+                      final first = st.config.dashboards.where((d) => d.placeId == p.id).firstOrNull;
+                      setState(() {
+                        if (first != null) _dashId = first.id;
+                        if (control) _viewFilter = 'place:${p.id}';
+                      });
+                      close();
+                    },
+                  ),
+                  for (final d in st.config.dashboards.where((d) => d.placeId == p.id))
+                    Padding(
+                      padding: const EdgeInsets.only(left: 20),
+                      child: ListTile(
+                        key: ValueKey('nav-view-${d.id}'),
+                        dense: true,
+                        selected: control ? _viewFilter == d.id : d.id == cur.id,
+                        selectedTileColor: cs.secondaryContainer.withValues(alpha: 0.5),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        leading: const Icon(Icons.meeting_room_outlined),
+                        title: Text(d.name, overflow: TextOverflow.ellipsis),
+                        onTap: () {
+                          setState(() {
+                            _dashId = d.id;
+                            if (control) _viewFilter = d.id;
+                          });
+                          close();
+                        },
+                      ),
+                    ),
+                ],
+                for (final d in st.config.dashboards.where((d) => d.placeId == null))
                   ListTile(
                     key: ValueKey('nav-view-${d.id}'),
                     selected: control ? _viewFilter == d.id : d.id == cur.id,
-                    selectedTileColor: cs.secondaryContainer.withValues(
-                      alpha: 0.5,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
+                    selectedTileColor: cs.secondaryContainer.withValues(alpha: 0.5),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     leading: const Icon(Icons.space_dashboard_outlined),
                     title: Text(d.name, overflow: TextOverflow.ellipsis),
                     onTap: () {
@@ -358,6 +462,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       close();
                     },
                   ),
+                ListTile(
+                  key: const ValueKey('nav-add-place'),
+                  leading: const Icon(Icons.add_home_work_outlined),
+                  title: Text(tx(context, 'Uusi paikka', 'New place')),
+                  onTap: () {
+                    close();
+                    _addPlace();
+                  },
+                ),
                 ListTile(
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
@@ -440,7 +553,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => const SmartHeatingPage(),
+                        builder: (_) => SmartHeatingPage(home: _selectedHome(st), placeId: _selectedPlaceId(st)),
                       ),
                     );
                   },
@@ -523,8 +636,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         drawer: showNav && !wideCv
             ? Drawer(child: _nav(context, drawer: true, control: true))
             : null,
-        onAddDevice: () =>
-            ConnectionsPage.addNew(context, dashboard: _current()),
+        onAddDevice: _addDevice,
         onEdit: (d) => setState(() {
           _dashId ??= d.id;
           _editing = true;

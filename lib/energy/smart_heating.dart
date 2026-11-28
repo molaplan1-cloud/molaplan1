@@ -242,6 +242,7 @@ class HeatLoad {
     this.minOffMinutes = 0,
     this.priceLimit,
     this.home,
+    this.placeId,
     this.waterTarget,
     this.waterMin,
     this.windowStart,
@@ -307,6 +308,9 @@ class HeatLoad {
   /// R635: the home bridge (home id) that runs this program. null = the bridge this device is
   /// paired to (or is), as before; the app stamps it when the account has two or more bridges.
   String? home;
+
+  /// Physical location using this program. Independent from [home], which chooses its runner.
+  String? placeId;
 
   /// R720: domestic hot water (type `water_heater`). All of these are optional: an existing
   /// program without them keeps the previous time-based behaviour.
@@ -387,6 +391,7 @@ class HeatLoad {
     if (minOffMinutes != 0) 'minOffMinutes': minOffMinutes,
     'priceLimit': ?priceLimit,
     'home': ?home,
+    'placeId': ?placeId,
     'waterTarget': ?waterTarget,
     'waterMin': ?waterMin,
     'windowStart': ?windowStart,
@@ -426,6 +431,7 @@ class HeatLoad {
     minOffMinutes: ((j['minOffMinutes'] as num?)?.toInt() ?? 0).clamp(0, 240),
     priceLimit: (j['priceLimit'] as num?)?.toDouble(),
     home: (j['home'] is String && (j['home'] as String).isNotEmpty) ? j['home'] as String : null,
+    placeId: (j['placeId'] is String && (j['placeId'] as String).isNotEmpty) ? j['placeId'] as String : null,
     waterTarget: (j['waterTarget'] as num?)?.toDouble(),
     waterMin: (j['waterMin'] as num?)?.toDouble(),
     windowStart: ((j['windowStart'] as num?)?.toInt())?.clamp(0, 23),
@@ -507,6 +513,10 @@ class SmartHeatingConfig {
   SmartHeatingConfig({
     this.enabled = true,
     SiteSurvey? site,
+    Map<String, SiteSurvey>? siteProfiles,
+    Map<String, HeatingSafety>? safetyProfiles,
+    Map<String, HolidayMode>? holidayProfiles,
+    Map<String, bool>? enabledProfiles,
     List<HeatLoad>? loads,
     HeatingSafety? safety,
     HolidayMode? holiday,
@@ -517,11 +527,44 @@ class SmartHeatingConfig {
     this.notify = true,
     this.homeTileDone = false,
   }) : site = site ?? SiteSurvey(),
+       siteProfiles = siteProfiles ?? {},
+       safetyProfiles = safetyProfiles ?? {},
+       holidayProfiles = holidayProfiles ?? {},
+       enabledProfiles = enabledProfiles ?? {},
        loads = loads ?? [],
        safety = safety ?? HeatingSafety(),
        holiday = holiday ?? HolidayMode();
   bool enabled;
   SiteSurvey site;
+  /// Separate settings per physical place ID. [site] remains the legacy/default profile.
+  Map<String, SiteSurvey> siteProfiles;
+  Map<String, HeatingSafety> safetyProfiles;
+  Map<String, HolidayMode> holidayProfiles;
+  Map<String, bool> enabledProfiles;
+  SiteSurvey siteFor(String? placeId) =>
+      placeId == null ? site : (siteProfiles[placeId] ?? site);
+  HeatingSafety safetyFor(String? placeId) =>
+      placeId == null ? safety : (safetyProfiles[placeId] ?? safety);
+  HolidayMode holidayFor(String? placeId) =>
+      placeId == null ? holiday : (holidayProfiles[placeId] ?? holiday);
+  bool enabledFor(String? placeId) =>
+      placeId == null ? enabled : (enabledProfiles[placeId] ?? enabled);
+  void setSiteFor(String? placeId, SiteSurvey value) {
+    if (placeId == null) {
+      site = value;
+    } else {
+      siteProfiles[placeId] = value;
+    }
+  }
+  void setSafetyFor(String? placeId, HeatingSafety value) {
+    if (placeId == null) { safety = value; } else { safetyProfiles[placeId] = value; }
+  }
+  void setHolidayFor(String? placeId, HolidayMode value) {
+    if (placeId == null) { holiday = value; } else { holidayProfiles[placeId] = value; }
+  }
+  void setEnabledFor(String? placeId, bool value) {
+    if (placeId == null) { enabled = value; } else { enabledProfiles[placeId] = value; }
+  }
   List<HeatLoad> loads;
   HeatingSafety safety;
   HolidayMode holiday;
@@ -582,6 +625,13 @@ class SmartHeatingConfig {
     'enabled': enabled,
     if (pushedHomes.isNotEmpty) 'pushedHomes': pushedHomes.toList()..sort(),
     'site': site.toJson(),
+    if (siteProfiles.isNotEmpty)
+      'siteProfiles': {for (final e in siteProfiles.entries) e.key: e.value.toJson()},
+    if (safetyProfiles.isNotEmpty)
+      'safetyProfiles': {for (final e in safetyProfiles.entries) e.key: e.value.toJson()},
+    if (holidayProfiles.isNotEmpty)
+      'holidayProfiles': {for (final e in holidayProfiles.entries) e.key: e.value.toJson()},
+    if (enabledProfiles.isNotEmpty) 'enabledProfiles': enabledProfiles,
     'loads': [for (final l in loads) l.toJson()],
     'safety': safety.toJson(),
     'holiday': holiday.toJson(),
@@ -598,6 +648,22 @@ class SmartHeatingConfig {
     return SmartHeatingConfig(
       enabled: j['enabled'] != false,
       site: SiteSurvey.fromJson(j['site']),
+      siteProfiles: {
+        for (final e in (j['siteProfiles'] as Map? ?? const {}).entries)
+          if (e.value is Map) '${e.key}': SiteSurvey.fromJson(e.value),
+      },
+      safetyProfiles: {
+        for (final e in (j['safetyProfiles'] as Map? ?? const {}).entries)
+          if (e.value is Map) '${e.key}': HeatingSafety.fromJson(e.value),
+      },
+      holidayProfiles: {
+        for (final e in (j['holidayProfiles'] as Map? ?? const {}).entries)
+          if (e.value is Map) '${e.key}': HolidayMode.fromJson(e.value),
+      },
+      enabledProfiles: {
+        for (final e in (j['enabledProfiles'] as Map? ?? const {}).entries)
+          if (e.value is bool) '${e.key}': e.value as bool,
+      },
       loads: [
         for (final l in (j['loads'] as List? ?? const []))
           if (l is Map) HeatLoad.fromJson(Map<String, dynamic>.from(l)),
@@ -893,8 +959,9 @@ List<(DateTime, double)>? dhwCycleCosts(HeatLoad l, HeatInputs x) {
 
 /// The hours a DHW program heats in this cycle (cheapest [n], then the cap and the minimum time).
 Set<DateTime> dhwSchedule(SmartHeatingConfig c, HeatLoad l, HeatInputs x) {
-  final rec = recommend(l.type, c.site, control: l.control);
-  final n = slotsFromHours(loadHours(l, c.site, l.template ?? rec.template, x), x.slotMinutes);
+  final site = c.siteFor(l.placeId);
+  final rec = recommend(l.type, site, control: l.control);
+  final n = slotsFromHours(loadHours(l, site, l.template ?? rec.template, x), x.slotMinutes);
   final day = dhwCycleCosts(l, x);
   if (day == null || day.isEmpty) return {};
   var chosen = cheapestHours(day, n);
@@ -1007,8 +1074,8 @@ List<(DateTime, DateTime)> heatPlan(SmartHeatingConfig c, HeatLoad l, HeatInputs
       now: t,
       cost: base.cost,
       outdoor: base.outdoor,
-      holiday: c.holiday.activeAt(t),
-      holidayEnd: c.holiday.to ?? base.holidayEnd,
+      holiday: c.holidayFor(l.placeId).activeAt(t),
+      holidayEnd: c.holidayFor(l.placeId).to ?? base.holidayEnd,
       fireplace: base.fireplace,
       slotMinutes: step,
     );
@@ -1040,11 +1107,13 @@ double priceShift(SmartHeatingConfig c, HeatLoad l, HeatInputs x) {
   if (l.expensiveDrop == 0 && l.cheapBoost == 0) return 0;
   final day = dayCosts(x.now, x.cost, slotMinutes: x.slotMinutes);
   if (day == null) return 0;
-  final rec = recommend(l.type, c.site, control: l.control);
+  final site = c.siteFor(l.placeId);
+  final safety = c.safetyFor(l.placeId);
+  final rec = recommend(l.type, site, control: l.control);
   final h = slotOf(x.now, x.slotMinutes);
-  final maxOff = l.maxOffHours ?? c.safety.maxOffHours ?? rec.maxOff;
+  final maxOff = l.maxOffHours ?? safety.maxOffHours ?? rec.maxOff;
   if (l.cheapBoost > 0 &&
-      cheapestHours(day, slotsFromHours(loadHours(l, c.site, 'cheapest', x), x.slotMinutes)).contains(h)) {
+      cheapestHours(day, slotsFromHours(loadHours(l, site, 'cheapest', x), x.slotMinutes)).contains(h)) {
     return l.cheapBoost;
   }
   if (l.expensiveDrop > 0 &&
@@ -1072,22 +1141,24 @@ HeatDecision _decideByTemperature(SmartHeatingConfig c, HeatLoad l, HeatInputs x
 
 HeatDecision _decideSwitch(SmartHeatingConfig c, HeatLoad l, HeatInputs x) {
   if (l.isDhw) return decideDhw(c, l, x);
-  final s = c.site;
+  final s = c.siteFor(l.placeId);
+  final safety = c.safetyFor(l.placeId);
+  final holiday = c.holidayFor(l.placeId);
   final rec = recommend(l.type, s, control: l.control);
   final template = l.template ?? rec.template;
   final space = l.info.space;
   final t = x.temp;
   // Safety first (space heating with a sensor).
   if (space && t != null) {
-    if (c.safety.frost && t < c.safety.frostTemp) return HeatDecision(on: true, reason: 'frost', safety: true);
-    if (t < c.safety.minTemp) return HeatDecision(on: true, reason: 'min_temp', safety: true);
+    if (safety.frost && t < safety.frostTemp) return HeatDecision(on: true, reason: 'frost', safety: true);
+    if (t < safety.minTemp) return HeatDecision(on: true, reason: 'min_temp', safety: true);
   }
   // R612: a manual override beats everything but the safety limits above.
   if (x.manualOn != null) {
     return HeatDecision(on: x.manualOn, reason: x.manualOn! ? 'manual_on' : 'manual_off', until: x.manualUntil);
   }
   if (x.fireplace && l.followsFireplace) return HeatDecision(on: false, reason: 'fireplace');
-  final maxOff = l.maxOffHours ?? c.safety.maxOffHours ?? rec.maxOff;
+  final maxOff = l.maxOffHours ?? safety.maxOffHours ?? rec.maxOff;
   if (l.tempControl && space && !x.holiday) {
     if (t != null) return _decideByTemperature(c, l, x, t);
     // The sensor is silent: the fallback rule decides.
@@ -1102,7 +1173,7 @@ HeatDecision _decideSwitch(SmartHeatingConfig c, HeatLoad l, HeatInputs x) {
         return HeatDecision(on: false, reason: 'holiday');
       }
     } else if (t != null) {
-      final keep = math.max(c.holiday.temp, c.safety.minTemp);
+      final keep = math.max(holiday.temp, safety.minTemp);
       return HeatDecision(on: t < keep, reason: 'holiday');
     }
   }
@@ -1155,10 +1226,12 @@ HeatDecision decideThermostat(
       until: d.until,
     );
   }
-  final s = c.site;
+  final s = c.siteFor(l.placeId);
+  final safety = c.safetyFor(l.placeId);
+  final holiday = c.holidayFor(l.placeId);
   final rec = recommend(l.type, s, control: l.control);
   final template = l.template ?? rec.template;
-  final floor = math.max(c.safety.minTemp, c.safety.frost ? c.safety.frostTemp : -50);
+  final floor = math.max(safety.minTemp, safety.frost ? safety.frostTemp : -50);
   HeatDecision done(double v, String r) {
     final safe = v < floor;
     return HeatDecision(target: (math.max(v, floor) * 2).round() / 2, reason: safe ? 'min_temp' : r, safety: safe);
@@ -1168,7 +1241,7 @@ HeatDecision decideThermostat(
   if (x.manualOn != null) {
     return done(x.manualOn! ? comfort + s.swing : comfort - s.swing, x.manualOn! ? 'manual_on' : 'manual_off');
   }
-  if (x.holiday) return done(math.max(c.holiday.temp, c.safety.minTemp), 'holiday');
+  if (x.holiday) return done(math.max(holiday.temp, safety.minTemp), 'holiday');
   var target = comfort;
   var reason = 'normal';
   final day = dayCosts(x.now, x.cost, slotMinutes: x.slotMinutes);
@@ -1195,7 +1268,7 @@ HeatDecision decideThermostat(
   } else if (day == null) {
     reason = 'noprice';
   } else if (template == 'skip_expensive') {
-    final maxOff = l.maxOffHours ?? c.safety.maxOffHours ?? rec.maxOff;
+    final maxOff = l.maxOffHours ?? c.safetyFor(l.placeId).maxOffHours ?? rec.maxOff;
     if (expensiveHours(
       day,
       slotsFromHours(l.skipHours ?? rec.skipHours, x.slotMinutes),
@@ -1218,7 +1291,7 @@ HeatDecision decideThermostat(
 
 /// Plan settings for a thermostat load's 'weather' template.
 HeatingPlanSettings weatherPlanSettings(SmartHeatingConfig c, HeatLoad l) =>
-    HeatingPlanSettings(enabled: true, preset: l.info.planPreset, upper: c.site.swing / 2, lower: c.site.swing / 2);
+    HeatingPlanSettings(enabled: true, preset: l.info.planPreset, upper: c.siteFor(l.placeId).swing / 2, lower: c.siteFor(l.placeId).swing / 2);
 
 // ------------------------------------------------------------------ notices
 
@@ -1300,7 +1373,8 @@ class SmartHeatingJob {
   final String lang;
 
   Map<String, dynamic> toJson() => {
-    'config': config.toJson()..remove('pushedHomes'),
+    'config': config.toJson()
+      ..remove('pushedHomes'),
     'on': {for (final e in on.entries) e.key: e.value.toJson()},
     'off': {for (final e in off.entries) e.key: e.value.toJson()},
     if (set.isNotEmpty) 'set': {for (final e in set.entries) e.key: e.value.toJson()},
@@ -1689,7 +1763,9 @@ class SmartHeatingRunner {
     _timer = null;
   }
 
-  bool get _active => job != null && job!.config.enabled;
+  bool get _active => job != null && job!.config.loads.any(
+    (l) => job!.config.enabledFor(l.placeId) && l.enabled,
+  );
 
   int get slotMinutes => slotMinutesOf(_series);
 
@@ -1795,7 +1871,7 @@ class SmartHeatingRunner {
   double? thermostatTarget(ThermostatConfig c, DateTime now, double base, double? temp) {
     if (!_active || c.mode == 'off' || c.mode == 'cool' || !c.enabled) return null;
     final l = job!.config.loads
-        .where((x) => x.enabled && x.control == 'thermostat' && x.thermostatId == c.id)
+        .where((x) => x.enabled && job!.config.enabledFor(x.placeId) && x.control == 'thermostat' && x.thermostatId == c.id)
         .firstOrNull;
     if (l == null) return null;
     // Weather plan from the thermostat's own setpoint (rebuilt every 15 min or when it changes).
@@ -1841,13 +1917,15 @@ class SmartHeatingRunner {
   HeatInputs _inputs(DateTime now, double? temp, {String? loadId, bool? lastOn}) {
     final c = job!.config;
     final m = loadId == null ? null : manualFor(loadId, now);
+    final load = loadId == null ? null : c.loads.where((l) => l.id == loadId).firstOrNull;
+    final holiday = c.holidayFor(load?.placeId);
     return HeatInputs(
       now: now,
       cost: cost,
       outdoor: outdoor,
       temp: temp,
-      holiday: c.holiday.activeAt(now),
-      holidayEnd: c.holiday.to,
+      holiday: holiday.activeAt(now),
+      holidayEnd: holiday.to,
       fireplace: fireplace.activeAt(now),
       manualOn: m?.on,
       manualUntil: m?.until,
@@ -1912,13 +1990,13 @@ class SmartHeatingRunner {
         }
       }
       // Holiday transitions.
-      final hol = c.holiday.activeAt(now);
+      final hol = c.loads.any((l) => c.holidayFor(l.placeId).activeAt(now));
       if (_holidayWas != null && hol != _holidayWas) {
         hol
             ? _notice(
                 'holiday_on',
-                'Lomatila alkoi: lämpö pidetään ${c.holiday.temp.toStringAsFixed(0)} °C:ssa.',
-                'Holiday mode started: rooms kept at ${c.holiday.temp.toStringAsFixed(0)} °C.',
+                'Lomatila alkoi yhdellä tai useammalla paikalla.',
+                'Holiday mode started at one or more places.',
                 every: Duration.zero,
               )
             : _notice(
@@ -1930,7 +2008,7 @@ class SmartHeatingRunner {
       }
       _holidayWas = hol;
       for (final l in c.loads) {
-        if (!l.enabled || (l.control != 'switch' && l.control != 'setpoint')) continue;
+        if (!l.enabled || !c.enabledFor(l.placeId) || (l.control != 'switch' && l.control != 'setpoint')) continue;
         final st = loads.putIfAbsent(l.id, LoadStatus.new);
         final hasSensor = j.sensors.containsKey(l.id);
         final temp = await _readTemp(l.id, j.sensors[l.id], now);
@@ -1964,7 +2042,8 @@ class SmartHeatingRunner {
         final x = _inputs(now, temp, loadId: l.id, lastOn: st.on);
         var d = decideSwitch(c, l, x);
         // Max-off guard: never off longer than allowed (not in fireplace mode – the fire heats).
-        final maxOff = l.maxOffHours ?? c.safety.maxOffHours ?? recommend(l.type, c.site, control: l.control).maxOff;
+        final safety = c.safetyFor(l.placeId);
+        final maxOff = l.maxOffHours ?? safety.maxOffHours ?? recommend(l.type, c.siteFor(l.placeId), control: l.control).maxOff;
         final tempOff = d.reason == 'warm' || d.reason.startsWith('temp_') || d.reason == 'manual_off';
         if (st.forcedUntil != null && now.isBefore(st.forcedUntil!) && d.on == false && !tempOff) {
           d = HeatDecision(on: true, reason: 'max_off', safety: true);
@@ -2099,8 +2178,8 @@ class SmartHeatingRunner {
         now: t,
         cost: cost,
         outdoor: outdoor,
-        holiday: c.holiday.activeAt(t),
-        holidayEnd: c.holiday.to,
+        holiday: c.holidayFor(l.placeId).activeAt(t),
+        holidayEnd: c.holidayFor(l.placeId).to,
         fireplace: fireplace.activeAt(t),
         slotMinutes: step,
       );

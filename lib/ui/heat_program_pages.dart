@@ -67,7 +67,7 @@ double heatDefaultLimit(AppState st) {
 /// What the program does, in a few words: '8 h a day', 'up to 12.5 c/kWh', '21 °C'.
 String heatModeSummary(BuildContext context, HeatLoad l, SmartHeatingConfig c) {
   final x = HeatText(langOf(context));
-  final rec = recommend(l.type, c.site, control: l.control);
+  final rec = recommend(l.type, c.siteFor(l.placeId), control: l.control);
   final template = l.template ?? rec.template;
   switch (l.mode) {
     case 'price':
@@ -104,7 +104,7 @@ class HeatMainSetting extends StatelessWidget {
     final st = AppScope.of(context);
     final c = st.smartHeating!;
     final l = load;
-    final rec = recommend(l.type, c.site, control: l.control);
+    final rec = recommend(l.type, c.siteFor(l.placeId), control: l.control);
     final template = l.template ?? rec.template;
     final x = HeatText(st.lang);
     final text = Theme.of(context).textTheme;
@@ -540,7 +540,9 @@ class HeatProgramCard extends StatelessWidget {
 
 /// 'Lisää ohjelma': device → mode → one main setting.
 class HeatProgramWizard extends StatefulWidget {
-  const HeatProgramWizard({super.key});
+  const HeatProgramWizard({super.key, this.home, this.placeId});
+  final String? home;
+  final String? placeId;
   @override
   State<HeatProgramWizard> createState() => _HeatProgramWizardState();
 }
@@ -555,6 +557,12 @@ class _HeatProgramWizardState extends State<HeatProgramWizard> {
   HeatLoad? draft;
   bool saving = false;
 
+  @override
+  void initState() {
+    super.initState();
+    home = widget.home;
+  }
+
   HeatLoad _make(AppState st) {
     final c = st.smartHeating!;
     final thermo = thermostatId != null;
@@ -564,9 +572,10 @@ class _HeatProgramWizardState extends State<HeatProgramWizard> {
       control: thermo ? 'thermostat' : (isSet ? 'setpoint' : 'switch'),
       tileId: thermo ? null : tileId,
       thermostatId: thermo ? thermostatId : null,
-      home: home,
+      home: home ?? widget.home,
+      placeId: widget.placeId,
     );
-    final rec = recommend(l.type, c.site, control: l.control);
+    final rec = recommend(l.type, c.siteFor(l.placeId), control: l.control);
     l.template = 'cheapest';
     l.hours = rec.hours;
     l.comfort = 21;
@@ -584,6 +593,9 @@ class _HeatProgramWizardState extends State<HeatProgramWizard> {
   List<(String, String, String, bool, String?)> _devices(AppState st) {
     final c = st.smartHeating!;
     final out = <(String, String, String, bool, String?)>[];
+    bool belongs(String id) => widget.placeId == null || st.config.dashboards.any(
+      (d) => d.placeId == widget.placeId && d.tiles.any((t) => t.id == id),
+    );
     String? usedBy(String key) {
       final l = c.loads.where((x) => x.deviceKey == key).firstOrNull;
       return l == null
@@ -591,13 +603,14 @@ class _HeatProgramWizardState extends State<HeatProgramWizard> {
           : (loadNameIn(st.config, l).isEmpty ? heatingTypeLabel(context, l.type) : loadNameIn(st.config, l));
     }
 
-    for (final t in switchTiles(st.config)) {
+    for (final t in switchTiles(st.config).where((t) => belongs(t.id))) {
       out.add(('tile:${t.id}', t.title.isEmpty ? t.id : t.title, 'tile', true, usedBy('tile:${t.id}')));
     }
     for (final t in st.config.energy.thermostats) {
+      if (widget.placeId != null && !t.sources.any((s) => belongs(s.tileId))) continue;
       out.add(('th:${t.id}', t.name.isEmpty ? t.id : t.name, 'thermo', true, usedBy('th:${t.id}')));
     }
-    for (final t in setpointTiles(st.config)) {
+    for (final t in setpointTiles(st.config).where((t) => belongs(t.id))) {
       out.add(('tile:${t.id}', t.title.isEmpty ? t.id : t.title, 'setpoint', true, usedBy('tile:${t.id}')));
     }
     return out;

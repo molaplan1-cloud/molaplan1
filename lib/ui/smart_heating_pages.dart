@@ -112,13 +112,21 @@ List<TileConfig> tempTiles(AppConfig c) {
 // ------------------------------------------------------------------ main page
 
 class SmartHeatingPage extends StatefulWidget {
-  const SmartHeatingPage({super.key});
+  const SmartHeatingPage({super.key, this.home, this.placeId});
+  final String? home;
+  final String? placeId;
   @override
   State<SmartHeatingPage> createState() => _SmartHeatingPageState();
 }
 
 class _SmartHeatingPageState extends State<SmartHeatingPage> {
   Timer? _poll;
+
+  String? _targetHome(AppState st) {
+    if (widget.home != null) return widget.home;
+    final loads = st.smartHeating?.loads.where((l) => widget.placeId == null || l.placeId == widget.placeId) ?? const <HeatLoad>[];
+    return loads.map((l) => l.home).whereType<String>().firstOrNull ?? st.remote.myHome;
+  }
 
   @override
   void initState() {
@@ -130,7 +138,11 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
   void _refresh() {
     if (!mounted) return;
     final st = AppScope.read(context);
-    if (st.smartHeating != null && st.rulesRunWhere != null) unawaited(st.refreshHeatingStatus());
+    final home = _targetHome(st);
+    final reachable = home == null
+        ? st.rulesRunWhere != null
+        : st.ownBridges.any((b) => b.home == home && (b.self || b.grant?['token'] != null));
+    if (st.smartHeating != null && reachable) unawaited(st.refreshHeatingStatus());
   }
 
   @override
@@ -142,10 +154,11 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
   Future<void> _fireplace() async {
     final st = AppScope.read(context);
     final c = st.smartHeating!;
-    final active = st.heatingStatus?['mode'] == 'fireplace';
+    final home = _targetHome(st);
+    final active = st.heatingStatusFor(home)?['mode'] == 'fireplace';
     try {
       if (active) {
-        await st.fireplace(stop: true);
+        await st.fireplace(home: home, stop: true);
         return;
       }
       final r = await showDialog<(int, bool)>(
@@ -153,7 +166,7 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
         builder: (_) => FireplaceDialog(config: c),
       );
       if (r == null) return;
-      await st.fireplace(hours: r.$1, untilCool: r.$2);
+      await st.fireplace(home: home, hours: r.$1, untilCool: r.$2);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(heatingErrorText(context, e))));
@@ -187,22 +200,36 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
               key: const ValueKey('sh-start'),
               icon: const Icon(Icons.checklist),
               label: Text(tx(context, 'Aloita kartoitus', 'Start the survey')),
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HeatingSurveyPage())),
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => HeatingSurveyPage(home: _targetHome(st), placeId: widget.placeId))),
             ),
           ],
         ),
       );
     }
-    final s = st.heatingStatus;
-    final mode = '${s?['mode'] ?? (c.enabled ? 'normal' : 'off')}';
+    final home = _targetHome(st);
+    final site = c.siteFor(widget.placeId);
+    final selectedPlace = st.place(widget.placeId);
+    final pageTitle = widget.placeId == null
+        ? tx(context, 'Älykäs lämmitys', 'Smart heating')
+        : '${selectedPlace == null ? tx(context, 'Paikka', 'Place') : st.placeName(selectedPlace)} · ${tx(context, 'Lämmitys', 'Heating')}';
+    final s = st.heatingStatusFor(home);
+    final mode = widget.placeId == null
+        ? '${s?['mode'] ?? (c.enabledFor(null) ? 'normal' : 'off')}'
+        : (!c.enabledFor(widget.placeId)
+              ? 'off'
+              : (c.holidayFor(widget.placeId).activeAt(DateTime.now())
+                    ? 'holiday'
+                    : (s?['mode'] == 'fireplace' ? 'fireplace' : 'normal')));
     final fire = FireplaceState.fromJson(s?['fireplace']);
     final notices = [
       for (final n in (s?['notices'] as List? ?? const []))
         if (n is Map) HeatingNotice.fromJson(Map<String, dynamic>.from(n)),
     ];
-    final where = st.rulesRunWhere;
+    final where = home == null
+        ? st.rulesRunWhere
+        : (st.ownBridges.any((b) => b.home == home && (b.self || b.grant?['token'] != null)) ? 'bridge' : null);
     return Scaffold(
-      appBar: AppBar(title: Text(tx(context, 'Älykäs lämmitys', 'Smart heating'))),
+      appBar: AppBar(title: Text(pageTitle)),
       body: RefreshIndicator(
         onRefresh: st.refreshHeatingStatus,
         child: ListView(
@@ -237,8 +264,8 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
                   where == null
                       ? tx(
                           context,
-                          'Tarvitsee kotisillan: ota etäyhteys käyttöön kotona olevalla laitteella (Asetukset → Etäkäyttö).',
-                          'Needs a home bridge: set up remote access on a device at home (Settings → Remote access).',
+                          'Ajastus tarvitsee aina päällä olevan ohjaimen. Kotisilta voi olla muualla, jos lämmityslaite tavoitetaan sieltä pilven tai etäosoitteen kautta.',
+                          'Schedules need an always-on controller. Its home bridge can be elsewhere if the heating device is reachable there through its cloud service or a remote address.',
                         )
                       : st.heatingBridgeOld
                       ? tx(
@@ -257,7 +284,7 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
             const SizedBox(height: 8),
             Row(
               children: [
-                if (c.site.fireplace)
+                if (site.fireplace)
                   Expanded(
                     child: FilledButton.tonalIcon(
                       key: const ValueKey('sh-fireplace'),
@@ -270,24 +297,24 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
                       onPressed: where == null ? null : _fireplace,
                     ),
                   ),
-                if (c.site.fireplace) const SizedBox(width: 8),
+                if (site.fireplace) const SizedBox(width: 8),
                 Expanded(
                   child: FilledButton.tonalIcon(
                     key: const ValueKey('sh-holiday'),
                     icon: const Icon(Icons.luggage),
                     label: Text(
-                      c.holiday.on
+                      c.holidayFor(widget.placeId).on
                           ? tx(context, 'Lomatila: muokkaa', 'Holiday: edit')
                           : tx(context, 'Lomatila', 'Holiday mode'),
                     ),
-                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HolidayPage())),
+                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => HolidayPage(placeId: widget.placeId))),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 12),
             Text(tx(context, 'Tilannekuva', 'Situation'), style: text.titleMedium, key: const ValueKey('sh-situation')),
-            for (final l in c.loads)
+            for (final l in c.loads.where((l) => widget.placeId != null ? l.placeId == widget.placeId : (widget.home == null || l.home == widget.home)))
               _SnapshotFor(
                 key: ValueKey('sh-snap-${l.id}'),
                 load: l,
@@ -326,8 +353,8 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
                 style: text.bodySmall,
               ),
             ),
-            for (final l in c.loads) HeatProgramCard(load: l),
-            if (c.loads.isEmpty)
+            for (final l in c.loads.where((l) => widget.placeId != null ? l.placeId == widget.placeId : (widget.home == null || l.home == widget.home))) HeatProgramCard(load: l),
+            if (c.loads.where((l) => widget.placeId != null ? l.placeId == widget.placeId : (widget.home == null || l.home == widget.home)).isEmpty)
               Padding(
                 padding: const EdgeInsets.all(8),
                 child: Text(tx(context, 'Ei ohjelmia vielä.', 'No programs yet.')),
@@ -338,7 +365,7 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
                 key: const ValueKey('program-add'),
                 icon: const Icon(Icons.add),
                 label: Text(tx(context, 'Lisää ohjelma', 'Add a program')),
-                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HeatProgramWizard())),
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => HeatProgramWizard(home: home, placeId: widget.placeId))),
               ),
             ),
             if (notices.isNotEmpty) ...[
@@ -360,7 +387,7 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
               ),
             ],
             const SizedBox(height: 8),
-            _Advanced(config: c),
+            _Advanced(config: c, home: home, placeId: widget.placeId),
           ],
         ),
       ),
@@ -488,14 +515,22 @@ class _SnapshotFor extends StatelessWidget {
 }
 
 class _Advanced extends StatelessWidget {
-  const _Advanced({required this.config});
+  const _Advanced({required this.config, this.home, this.placeId});
   final SmartHeatingConfig config;
+  final String? home;
+  final String? placeId;
 
   @override
   Widget build(BuildContext context) {
     final st = AppScope.of(context);
     final c = config;
-    final temps = tempTiles(st.config);
+    final site = c.siteFor(placeId);
+    final safety = placeId == null
+        ? c.safety
+        : c.safetyProfiles.putIfAbsent(placeId!, () => HeatingSafety.fromJson(c.safety.toJson()));
+    final temps = tempTiles(st.config).where((t) => placeId == null || st.config.dashboards.any(
+      (d) => d.placeId == placeId && d.tiles.any((x) => x.id == t.id),
+    )).toList();
     Future<void> save() => st.saveSmartHeating(c);
     return Card(
       child: ExpansionTile(
@@ -508,9 +543,9 @@ class _Advanced extends StatelessWidget {
             key: const ValueKey('sh-enabled'),
             contentPadding: EdgeInsets.zero,
             title: Text(tx(context, 'Älykäs lämmitys käytössä', 'Smart heating on')),
-            value: c.enabled,
+            value: c.enabledFor(placeId),
             onChanged: (v) {
-              c.enabled = v;
+              c.setEnabledFor(placeId, v);
               save();
             },
           ),
@@ -519,22 +554,22 @@ class _Advanced extends StatelessWidget {
             leading: const Icon(Icons.checklist),
             title: Text(tx(context, 'Muokkaa kartoitusta', 'Edit the survey')),
             subtitle: Text(
-              '${c.site.types.map((t) => heatingTypeLabel(context, t)).join(', ')} · ${c.site.area.round()} m²',
+              '${site.types.map((t) => heatingTypeLabel(context, t)).join(', ')} · ${site.area.round()} m²',
             ),
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => HeatingSurveyPage(existing: c))),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => HeatingSurveyPage(existing: c, home: home, placeId: placeId))),
           ),
           const Divider(),
           Text(tx(context, 'Turvarajat', 'Safety limits'), style: Theme.of(context).textTheme.titleSmall),
           HeatNumRow(
             key: const ValueKey('sh-min-temp'),
             label: tx(context, 'Vähimmäislämpötila', 'Minimum temperature'),
-            value: c.safety.minTemp,
+            value: safety.minTemp,
             min: 5,
             max: 22,
             step: 0.5,
             unit: '°C',
             onChanged: (v) {
-              c.safety.minTemp = v;
+              safety.minTemp = v;
               save();
             },
           ),
@@ -544,26 +579,26 @@ class _Advanced extends StatelessWidget {
             subtitle: Text(
               tx(
                 context,
-                'Lämmitys aina päälle alle ${c.safety.frostTemp.toStringAsFixed(0)} °C:ssa.',
-                'Heating always on below ${c.safety.frostTemp.toStringAsFixed(0)} °C.',
+                'Lämmitys aina päälle alle ${safety.frostTemp.toStringAsFixed(0)} °C:ssa.',
+                'Heating always on below ${safety.frostTemp.toStringAsFixed(0)} °C.',
               ),
             ),
-            value: c.safety.frost,
+            value: safety.frost,
             onChanged: (v) {
-              c.safety.frost = v;
+              safety.frost = v;
               save();
             },
           ),
           HeatNumRow(
             label: tx(context, 'Pisin sallittu tauko (kaikki)', 'Longest allowed break (all)'),
-            value: c.safety.maxOffHours ?? 0,
+            value: safety.maxOffHours ?? 0,
             min: 0,
             max: 24,
             step: 0.5,
             unit: 'h',
             zeroLabel: tx(context, 'laitteen mukaan', 'per device'),
             onChanged: (v) {
-              c.safety.maxOffHours = v == 0 ? null : v;
+              safety.maxOffHours = v == 0 ? null : v;
               save();
             },
           ),
@@ -575,7 +610,7 @@ class _Advanced extends StatelessWidget {
             ),
             style: Theme.of(context).textTheme.bodySmall,
           ),
-          if (c.site.fireplace) ...[
+          if (site.fireplace) ...[
             const Divider(),
             Text(tx(context, 'Takka', 'Fireplace'), style: Theme.of(context).textTheme.titleSmall),
             HeatNumRow(
@@ -772,7 +807,8 @@ class _FireplaceDialogState extends State<FireplaceDialog> {
 // ------------------------------------------------------------------ holiday
 
 class HolidayPage extends StatefulWidget {
-  const HolidayPage({super.key});
+  const HolidayPage({super.key, this.placeId});
+  final String? placeId;
   @override
   State<HolidayPage> createState() => _HolidayPageState();
 }
@@ -784,7 +820,7 @@ class _HolidayPageState extends State<HolidayPage> {
   void initState() {
     super.initState();
     final c = AppScope.read(context).smartHeating!;
-    h = HolidayMode.fromJson(c.holiday.toJson());
+    h = HolidayMode.fromJson(c.holidayFor(widget.placeId).toJson());
     h.from ??= DateTime.now();
     h.to ??= DateTime.now().add(const Duration(days: 7));
   }
@@ -857,7 +893,7 @@ class _HolidayPageState extends State<HolidayPage> {
           FilledButton(
             key: const ValueKey('hol-save'),
             onPressed: () async {
-              final c = st.smartHeating!..holiday = h;
+              final c = st.smartHeating!..setHolidayFor(widget.placeId, h);
               await st.saveSmartHeating(c);
               if (context.mounted) Navigator.pop(context);
             },
@@ -875,7 +911,9 @@ class _HolidayPageState extends State<HolidayPage> {
 /// Assistant, Airthings, Bosch, Tuya …); null clears it.
 Future<void> pickHeatSensor(BuildContext context, HeatLoad l) async {
   final st = AppScope.read(context);
-  final temps = tempTiles(st.config);
+  final temps = tempTiles(st.config).where((t) => l.placeId == null || st.config.dashboards.any(
+    (d) => d.placeId == l.placeId && d.tiles.any((x) => x.id == t.id),
+  )).toList();
   final x = HeatText(st.lang);
   final picked = await showDialog<String>(
     context: context,
@@ -962,7 +1000,11 @@ class _HeatLoadPageState extends State<HeatLoadPage> {
   void _refresh() {
     if (!mounted) return;
     final st = AppScope.read(context);
-    if (st.smartHeating != null && st.rulesRunWhere != null) unawaited(st.refreshHeatingStatus());
+    final loadHome = st.smartHeating?.loads.where((x) => x.id == widget.loadId).firstOrNull?.home;
+    final reachable = loadHome == null
+        ? st.rulesRunWhere != null
+        : st.ownBridges.any((b) => b.home == loadHome && (b.self || b.grant?['token'] != null));
+    if (st.smartHeating != null && reachable) unawaited(st.refreshHeatingStatus());
   }
 
   @override
@@ -979,9 +1021,15 @@ class _HeatLoadPageState extends State<HeatLoadPage> {
     final c = st.smartHeating;
     final l = c?.loads.where((x) => x.id == widget.loadId).firstOrNull;
     if (c == null || l == null) return const Scaffold(body: SizedBox());
-    final rec = recommend(l.type, c.site, control: l.control);
+    final site = c.siteFor(l.placeId);
+    final safety = l.placeId == null
+        ? c.safety
+        : c.safetyProfiles.putIfAbsent(l.placeId!, () => HeatingSafety.fromJson(c.safety.toJson()));
+    final rec = recommend(l.type, site, control: l.control);
     final template = l.template ?? rec.template;
-    final temps = tempTiles(st.config);
+    final temps = tempTiles(st.config).where((t) => l.placeId == null || st.config.dashboards.any(
+      (d) => d.placeId == l.placeId && d.tiles.any((x) => x.id == t.id),
+    )).toList();
     Future<void> save() => st.saveSmartHeating(c);
     final name = loadName(_St(st.config), l);
     final x = HeatText(st.lang);
@@ -1179,13 +1227,13 @@ class _HeatLoadPageState extends State<HeatLoadPage> {
                         ),
                       HeatNumRow(
                         label: tx(context, 'Vähimmäislämpötila (turvaraja)', 'Minimum temperature (safety limit)'),
-                        value: c.safety.minTemp,
+                        value: safety.minTemp,
                         min: 5,
                         max: 22,
                         step: 0.5,
                         unit: '°C',
                         onChanged: (v) {
-                          c.safety.minTemp = v;
+                          safety.minTemp = v;
                           save();
                         },
                       ),
@@ -1195,13 +1243,13 @@ class _HeatLoadPageState extends State<HeatLoadPage> {
                         subtitle: Text(
                           tx(
                             context,
-                            'Lämmitys aina päälle alle ${c.safety.frostTemp.toStringAsFixed(0)} °C:ssa.',
-                            'Heating always on below ${c.safety.frostTemp.toStringAsFixed(0)} °C.',
+                            'Lämmitys aina päälle alle ${safety.frostTemp.toStringAsFixed(0)} °C:ssa.',
+                            'Heating always on below ${safety.frostTemp.toStringAsFixed(0)} °C.',
                           ),
                         ),
-                        value: c.safety.frost,
+                        value: safety.frost,
                         onChanged: (v) {
-                          c.safety.frost = v;
+                          safety.frost = v;
                           save();
                         },
                       ),
@@ -1339,7 +1387,7 @@ class _HeatLoadPageState extends State<HeatLoadPage> {
                     },
                   ),
                 ],
-                if (c.site.fireplace)
+                if (site.fireplace)
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text(tx(context, 'Vähennä takka-tilassa', 'Reduce in fireplace mode')),
@@ -1382,8 +1430,10 @@ class _HeatLoadPageState extends State<HeatLoadPage> {
 // ------------------------------------------------------------------ survey
 
 class HeatingSurveyPage extends StatefulWidget {
-  const HeatingSurveyPage({super.key, this.existing});
+  const HeatingSurveyPage({super.key, this.existing, this.home, this.placeId});
   final SmartHeatingConfig? existing;
+  final String? home;
+  final String? placeId;
   @override
   State<HeatingSurveyPage> createState() => _HeatingSurveyPageState();
 }
@@ -1400,9 +1450,9 @@ class _HeatingSurveyPageState extends State<HeatingSurveyPage> {
   void initState() {
     super.initState();
     final e = widget.existing;
-    site = SiteSurvey.fromJson(e?.site.toJson());
+    site = SiteSurvey.fromJson(e?.siteFor(widget.placeId).toJson());
     area = TextEditingController(text: site.area.round().toString());
-    for (final l in e?.loads ?? const <HeatLoad>[]) {
+    for (final l in (e?.loads ?? const <HeatLoad>[]).where((l) => widget.placeId != null ? l.placeId == widget.placeId : (widget.home == null ? l.home == null : l.home == widget.home))) {
       loads[l.type] = HeatLoad.fromJson(l.toJson());
     }
   }
@@ -1422,11 +1472,16 @@ class _HeatingSurveyPageState extends State<HeatingSurveyPage> {
   Future<void> _apply() async {
     final st = AppScope.read(context);
     final c = widget.existing ?? SmartHeatingConfig();
-    c.site = site..area = double.tryParse(area.text.replaceAll(',', '.')) ?? site.area;
-    c.loads = [
+    c.setSiteFor(widget.placeId, site..area = double.tryParse(area.text.replaceAll(',', '.')) ?? site.area);
+    final keep = c.loads.where((l) => widget.placeId != null ? l.placeId != widget.placeId : (widget.home == null ? l.home != null : l.home != widget.home)).toList();
+    final edited = [
       for (final t in site.types)
-        if (loads[t] != null && (loads[t]!.tileId != null || loads[t]!.thermostatId != null)) loads[t]!,
+        if (loads[t] != null && (loads[t]!.tileId != null || loads[t]!.thermostatId != null))
+          (loads[t]!
+            ..home = loads[t]!.home ?? widget.home
+            ..placeId = widget.placeId),
     ];
+    c.loads = [...keep, ...edited];
     await st.saveSmartHeating(c);
     // R613: the first time, a tile with the situation appears on the home screen.
     await ensureHeatingTile(st);
@@ -1509,9 +1564,14 @@ class _HeatingSurveyPageState extends State<HeatingSurveyPage> {
 
   Widget _devices() {
     final st = AppScope.read(context);
-    final sw = switchTiles(st.config);
-    final th = st.config.energy.thermostats;
-    final temps = tempTiles(st.config);
+    bool belongs(String id) => widget.placeId == null || st.config.dashboards.any(
+      (d) => d.placeId == widget.placeId && d.tiles.any((t) => t.id == id),
+    );
+    final sw = switchTiles(st.config).where((t) => belongs(t.id)).toList();
+    final th = st.config.energy.thermostats.where((t) =>
+      widget.placeId == null || t.sources.any((s) => belongs(s.tileId)),
+    ).toList();
+    final temps = tempTiles(st.config).where((t) => belongs(t.id)).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

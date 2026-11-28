@@ -75,7 +75,10 @@ const _h = <String, FieldHelp>{
     'MQTT-välittäjän (esim. Mosquitto) IP-osoite. Esim. 192.168.1.10',
     'IP of the MQTT broker (e.g. Mosquitto).',
   ),
-  'mqtt.conn.port': FieldHelp('Yleensä 1883 (tai 8883 TLS:llä).', 'Usually 1883 (8883 with TLS).'),
+  'mqtt.conn.port': FieldHelp(
+    'Jätä tyhjäksi käyttääksesi oletusta: 1883 ilman TLS:ää, 8883 TLS:llä. Vanha 1883-asetus TLS:n kanssa korjataan automaattisesti.',
+    'Leave empty for the default: 1883 without TLS, 8883 with TLS. A saved legacy 1883 value is corrected automatically when TLS is enabled.',
+  ),
   'mqtt.conn.tls': FieldHelp(
     'Salattu yhteys. Vain jos välittäjä on määritetty TLS:lle.',
     'Encrypted connection.',

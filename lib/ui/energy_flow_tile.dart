@@ -1627,7 +1627,8 @@ class _EnergyFlowDetailPageState extends State<EnergyFlowDetailPage> {
 Future<void> addEnergyFlowTile(BuildContext context, [Dashboard? d]) async {
   final st = AppScope.read(context);
   final dash = d ?? st.config.dashboards.first;
-  final c = suggestEnergyFlow(flowAllTiles(st), meters: st.config.energy.meters);
+  final sourceTiles = flowPlaceTiles(st, dash);
+  final c = suggestEnergyFlow(sourceTiles, meters: st.config.energy.meters);
   await Navigator.push(
     context,
     MaterialPageRoute(
@@ -1639,6 +1640,14 @@ Future<void> addEnergyFlowTile(BuildContext context, [Dashboard? d]) async {
     ),
   );
 }
+
+/// Energy-flow sources are limited to the selected place, so a cottage diagram cannot
+/// accidentally combine readings from the main home.
+List<TileConfig> flowPlaceTiles(AppState st, Dashboard dashboard) => [
+  for (final d in st.config.dashboards)
+    if (dashboard.placeId == null || d.placeId == dashboard.placeId)
+      ...d.tiles,
+];
 
 /// R595: the tile editor – one picker per part, sign inversion in Advanced, a live preview.
 class EnergyFlowEditor extends StatefulWidget {
@@ -1664,7 +1673,11 @@ class _EnergyFlowEditorState extends State<EnergyFlowEditor> {
 
   List<TileConfig> get _all => [
     for (final x in flowAllTiles(AppScope.read(context)))
-      if (x.id != t.id && !isEnergyFlowTile(x)) x,
+      if (x.id != t.id && !isEnergyFlowTile(x) &&
+          (widget.dashboard.placeId == null ||
+              AppScope.read(context).config.dashboards.any((d) =>
+                  d.placeId == widget.dashboard.placeId && d.tiles.any((tile) => tile.id == x.id))))
+        x,
   ];
 
   List<TileConfig> get _power => [

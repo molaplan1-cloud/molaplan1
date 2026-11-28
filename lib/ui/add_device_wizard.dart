@@ -836,27 +836,24 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
       ),
       ...cloud,
       if (!Plat.isWeb)
-        _bigChoice(
-          context,
-          key: const ValueKey('wiz-make-bridge'),
-          icon: Icons.router_outlined,
-          title: tx(
-            context,
-            'Tämä laite jää aina kotiin – tee siitä kotisilta',
-            'This device always stays home – make it the bridge',
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: OutlinedButton.icon(
+            key: const ValueKey('wiz-make-bridge'),
+            icon: const Icon(Icons.router_outlined),
+            label: Text(tx(
+              context,
+              'Valinnainen: tee tästä laitteesta kotisilta (vain aina päällä olevalle kotilaitteelle)',
+              'Optional: make this device the bridge (only for a device that stays on at home)',
+            )),
+            onPressed: () async {
+              await st.setBridgeMode(true);
+              await keepScreenOn(true);
+              if (!mounted) return;
+              _go(WizStep.find);
+              unawaited(_search());
+            },
           ),
-          body: tx(
-            context,
-            'Pidä laite laturissa ja Molaplan auki. Muut laitteet yhdistetään siihen QR-koodilla tai kirjautumalla samalle tilille.',
-            'Keep it charging with Molaplan open. Other devices connect with a QR code or by signing in to the same account.',
-          ),
-          onTap: () async {
-            await st.setBridgeMode(true);
-            await keepScreenOn(true);
-            if (!mounted) return;
-            _go(WizStep.find);
-            unawaited(_search());
-          },
         ),
       _bigChoice(
         context,
@@ -1714,8 +1711,8 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
                     ))
             : tx(
                 context,
-                'Ruudut toimivat nyt kotiverkossa. Jotta voit ohjata kotia mistä tahansa, ota kotisilta käyttöön.',
-                'The tiles work on your home network. To control from anywhere, set up the home bridge.',
+                'Ruudut toimivat nyt tässä verkossa. Etäohjaus onnistuu laitteen omalla pilvipalvelulla tai etäosoitteella. Kotisilta tarvitaan vain, jos laite vaatii yhteyden paikallisverkkoon; silloin sillan pitää olla aina päällä samassa paikassa.',
+                'The tiles work on this network. Remote control can use the device’s own cloud service or a reachable remote address. A home bridge is only needed for devices that require local network access; that bridge must stay on at the site.',
               ),
       ),
       if (!remoteOk)
@@ -1727,7 +1724,7 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
           ),
           icon: const Icon(Icons.cloud_outlined),
           label: Text(
-            tx(context, 'Ota etäkäyttö käyttöön', 'Set up remote access'),
+            tx(context, 'Etäkäyttö: pilvi, osoite tai kotisilta', 'Remote access: cloud, address or bridge'),
           ),
         ),
     ];

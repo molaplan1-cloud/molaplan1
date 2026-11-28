@@ -103,9 +103,8 @@ bool isRtspCodecError(String e) {
   );
 }
 
-/// Secret-free network line for technical details. [cameraAnsweredHere] is true when this device
-/// already got a successful RTSP DESCRIBE: being off the home bridge's network is then not the
-/// reason the picture failed.
+/// Secret-free network line for technical details. Any RTSP status response proves that the
+/// camera answered from this device's network, even if the stream URL or session was rejected.
 String rtspNetworkNote({
   required bool bridgeConfigured,
   required bool awayFromBridge,
@@ -113,7 +112,7 @@ String rtspNetworkNote({
 }) {
   final bridge = bridgeConfigured ? 'configured' : 'none';
   if (cameraAnsweredHere) {
-    return "network: bridge $bridge, camera answered on this device's network";
+    return "network: bridge $bridge, camera answered over the active connection route; check the RTSP response above";
   }
   if (awayFromBridge) {
     return "network: bridge $bridge, this device is not on the home bridge's network";

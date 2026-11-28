@@ -608,6 +608,11 @@ class AppState extends ChangeNotifier implements SyncHost {
   /// last reported per program (shown with the age while a bridge is offline).
   final Set<String> heatingOfflineHomes = {};
   final Map<String, Map<String, dynamic>> _heatOtherLast = {};
+  final Map<String, Map<String, dynamic>> _heatOtherStatus = {};
+  Map<String, dynamic>? heatingStatusFor(String? home) {
+    if (home == null || home == remote.myHome) return heatingStatus;
+    return _heatOtherStatus[home];
+  }
 
   /// R635: bridges that did not take their programs at the last push (home -> reason); retried.
   final Map<String, String> heatingPushIssues = {};
@@ -711,6 +716,7 @@ class AppState extends ChangeNotifier implements SyncHost {
             'loads': loads,
             'at': DateTime.now().toIso8601String(),
           };
+          _heatOtherStatus[home] = {...got, 'loads': loads};
         } else {
           heatingOfflineHomes.add(home);
           final last = _heatOtherLast[home]?['loads'];
@@ -765,6 +771,7 @@ class AppState extends ChangeNotifier implements SyncHost {
 
   /// 'Takka lämmitetty': fireplace mode on the bridge for [hours] (12–24) or until the room cools.
   Future<void> fireplace({
+    String? home,
     bool stop = false,
     int? hours,
     bool? untilCool,
@@ -772,8 +779,13 @@ class AppState extends ChangeNotifier implements SyncHost {
     final f = stop
         ? {'stop': true}
         : {'start': true, 'hours': ?hours, 'untilCool': ?untilCool};
+    final targetHome = home ?? remote.myHome;
     final b = remote.bridge;
-    if (b != null) {
+    if (targetHome != null && targetHome != remote.myHome) {
+      final other = ownBridges.where((x) => x.home == targetHome).firstOrNull;
+      if (other == null) throw StateError('bridge_unknown');
+      await remote.callHome(other, (c) => c.call('rules', spec: {'fireplace': f}));
+    } else if (b != null) {
       b.fireplaceOp(f);
     } else {
       final c = remote.router.client;
@@ -982,6 +994,20 @@ class AppState extends ChangeNotifier implements SyncHost {
       await remote.load(startBridge: config.bridgeMode);
     } catch (e) {
       debugPrint('remote load failed: $e');
+    }
+    // Give legacy dashboards an explicit site when this installation is its own bridge.
+    // A portable phone paired to a home is left alone until that home's setup is copied.
+    final localHome = remote.bridge?.home;
+    if (localHome != null && !config.places.any((p) => p.bridgeHome == localHome)) {
+      config.places.add(PlaceConfig(
+        id: localHome,
+        name: remote.bridge!.homeName,
+        bridgeHome: localHome,
+      ));
+      for (final d in config.dashboards) {
+        d.placeId ??= localHome;
+      }
+      unawaited(configStore.save(jsonEncode(config.toJson())));
     }
     // Bridge mode on (also after an update from a version without the service) → service on.
     if (config.bridgeMode) unawaited(bridgeService.setEnabled(true));
@@ -1778,8 +1804,33 @@ class AppState extends ChangeNotifier implements SyncHost {
   static String pinKey(String tileId) => 'molaplan.pin.$tileId';
 
   // ---- dashboards / tiles
-  Future<Dashboard> addDashboard(String name) async {
-    final d = Dashboard(name: name);
+  PlaceConfig? place(String? id) =>
+      id == null ? null : config.places.where((p) => p.id == id).firstOrNull;
+
+  String placeName(PlaceConfig p) => p.bridgeHome == null
+      ? p.name
+      : (ownBridges.where((b) => b.home == p.bridgeHome).firstOrNull?.name ?? p.name);
+
+  Future<PlaceConfig> addPlace(String name, {String? bridgeHome}) async {
+    final existing = bridgeHome == null
+        ? null
+        : config.places.where((p) => p.bridgeHome == bridgeHome).firstOrNull;
+    if (existing != null) return existing;
+    final p = PlaceConfig(id: bridgeHome, name: name.trim(), bridgeHome: bridgeHome);
+    config.places.add(p);
+    await save();
+    notifyListeners();
+    return p;
+  }
+
+  Future<void> renamePlace(PlaceConfig p, String name) async {
+    p.name = name.trim();
+    await save();
+    notifyListeners();
+  }
+
+  Future<Dashboard> addDashboard(String name, {String? placeId}) async {
+    final d = Dashboard(name: name, placeId: placeId);
     config.dashboards.add(d);
     await save();
     notifyListeners();
@@ -2381,6 +2432,17 @@ class AppState extends ChangeNotifier implements SyncHost {
       }
     }
     String m(String? id) => id == null ? '' : (remap[id] ?? id);
+    final pairedHome = remote.paired;
+    if (pairedHome != null) {
+      var p = config.places.where((x) => x.bridgeHome == pairedHome.home).firstOrNull;
+      if (p == null) {
+        p = PlaceConfig(id: pairedHome.home, name: pairedHome.name, bridgeHome: pairedHome.home);
+        config.places.add(p);
+      }
+      for (final d in other.dashboards) {
+        d.placeId ??= p.id;
+      }
+    }
     for (final d in other.dashboards) {
       for (final t in d.tiles) {
         if (t.connectionId != null) t.connectionId = m(t.connectionId);
