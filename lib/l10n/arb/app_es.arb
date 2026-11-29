@@ -13369,5 +13369,11 @@
  "s56881dea1d": "Nombre del nuevo lugar",
  "s885f66977f": "¿Cambiar el puente doméstico del lugar?",
  "s1bb8347275": "El puente seleccionado se asignará aquí. El actual se desvinculará; las habitaciones y los dispositivos se conservarán.",
- "sec76a8e4ad": "Restaurado en el lugar seleccionado: {p0} habitaciones"
+ "sec76a8e4ad": "Restaurado en el lugar seleccionado: {p0} habitaciones",
+ "sf360abb500": "A través de puentes",
+ "sab1c3db144": "Tarjetas",
+ "s471dd9b52f": "a través del puente",
+ "s8bce6fe492": "tarjetas",
+ "sbb14cf86c8": "Contraer menú lateral",
+ "s5b92930a9d": "Se encontraron {p0} dispositivos reconocidos; se pueden añadir {p1}. Elige uno y Molaplan buscará sus tarjetas."
 }

@@ -67,7 +67,8 @@ void main() {
     expect(find.byKey(const ValueKey('add-placeholder')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('add-placeholder')));
     await tester.pumpAndSettle();
-    expect(find.text('Valitse ruudun tyyppi'), findsOneWidget, reason: 'advanced: the tile type sheet');
+    expect(find.text('Lisää sisältöä näkymään'), findsOneWidget, reason: 'advanced: the add choices are clearly titled');
+    expect(find.byKey(const ValueKey('add-card-library')), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 }

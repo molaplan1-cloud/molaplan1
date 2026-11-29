@@ -140,7 +140,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('scan-start')));
     await settle(tester);
     expect(find.text('Sauna'), findsOneWidget);
-    expect(find.text('Löytyi 5. Lisää napauttamalla.'), findsOneWidget);
+    expect(find.textContaining('Löytyi 5 tunnettua laitetta'), findsOneWidget);
     expect(find.byKey(const ValueKey('scan-add-192.168.88.90')), findsNothing); // HomeKit: not controllable
     expect(find.textContaining('ei vielä ohjattavissa'), findsOneWidget);
     expect(find.text('Muut laitteet verkossa (2)'), findsOneWidget);

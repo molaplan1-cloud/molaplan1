@@ -4279,5 +4279,11 @@
  "s56881dea1d": "Uuden paikan nimi",
  "s885f66977f": "Vaihda paikan kotisilta?",
  "s1bb8347275": "Valittu kotisilta liitetään tähän paikkaan. Nykyinen kotisilta irrotetaan, mutta huoneet ja laitteet säilyvät.",
- "sec76a8e4ad": "Palautettu valittuun paikkaan: {p0} huonetta"
+ "sec76a8e4ad": "Palautettu valittuun paikkaan: {p0} huonetta",
+ "sf360abb500": "Kotisillan kautta",
+ "sab1c3db144": "Kortteja",
+ "s471dd9b52f": "sillan kautta",
+ "s8bce6fe492": "kortteja",
+ "sbb14cf86c8": "Kutista sivuvalikko",
+ "s5b92930a9d": "Löytyi {p0} tunnettua laitetta; {p1} voi lisätä. Valitse laite, niin Molaplan hakee sen kortit."
 }

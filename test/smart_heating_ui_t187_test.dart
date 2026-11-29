@@ -54,7 +54,7 @@ void main() {
     final st = await _state();
     await tester.pumpWidget(MolaplanApp(key: UniqueKey(), state: st));
     await _settle(tester);
-    // Simple mode: the home menu has it right after Automaatiot.
+    // Features remain available from the gear menu.
     await tester.tap(find.byKey(const ValueKey('control-menu')));
     await _settle(tester);
     expect(find.byKey(const ValueKey('control-heating')), findsOneWidget);
@@ -156,7 +156,7 @@ void main() {
     await tester.pump(const Duration(minutes: 3));
   });
 
-  testWidgets('edit mode: side navigation has its own entry next to Automaatiot', (tester) async {
+  testWidgets('edit mode: smart heating stays available from the settings menu', (tester) async {
     tester.view.physicalSize = const Size(1200, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -169,7 +169,9 @@ void main() {
     await _settle(tester);
     await tester.tap(find.byKey(const ValueKey('control-edit')));
     await _settle(tester);
-    await tester.tap(find.byKey(const ValueKey('nav-smart-heating')));
+    await tester.tap(find.byKey(const ValueKey('home-settings-menu')));
+    await _settle(tester);
+    await tester.tap(find.text('Älykäs lämmitys'));
     await _settle(tester);
     expect(find.text('Aloita kartoitus'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());

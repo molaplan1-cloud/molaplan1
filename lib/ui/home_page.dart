@@ -43,7 +43,9 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   String? _dashId;
   bool _editing = false;
+  bool _navCollapsed = false;
   bool _pickedGallery = false;
+  bool _pickedCardLibrary = false;
   Timer? _hourly;
 
   @override
@@ -596,7 +598,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   Future<void> _addTile(Dashboard d) async {
     if (!AppScope.read(context).config.advanced) {
-      await ConnectionsPage.addNew(context, dashboard: d);
+      await showAddSheet(context, dashboard: d);
       return;
     }
     final type = await showModalBottomSheet<TileType>(
@@ -609,36 +611,37 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Text(
-                tx(context, 'Valitse ruudun tyyppi', 'Choose tile type'),
+                tx(context, 'Lisää sisältöä näkymään', 'Add to this dashboard'),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
             ListTile(
               leading: const Icon(Icons.auto_awesome_outlined),
-              title: Text(
-                tx(
-                  context,
-                  'Uusi laite valmiilla ruuduilla',
-                  'New device with ready tiles',
-                ),
-              ),
-              subtitle: Text(
-                tx(
-                  context,
-                  'Helpoin tapa: Shelly, ESP32-CAM, Home Assistant, IV-kone…',
-                  'Easiest: Shelly, ESP32-CAM, Home Assistant…',
-                ),
-              ),
+              title: Text(tx(context, 'Uusi laite valmiilla ruuduilla', 'New device with ready tiles')),
+              subtitle: Text(tx(context, 'Hae lähiverkosta tai lisää yhteys.', 'Find devices on your network or add a connection.')),
               onTap: () {
                 _pickedGallery = true;
-                Navigator.pop(c, null);
+                Navigator.pop(c);
+              },
+              trailing: const Icon(Icons.chevron_right),
+            ),
+            ListTile(
+              key: const ValueKey('add-card-library'),
+              leading: const Icon(Icons.dashboard_customize_outlined),
+              title: Text(tx(context, 'Lisää kortti tai palvelu…', 'Add a card or service…')),
+              subtitle: Text(tx(context, 'Otsikko, teksti, päiväys, kello, sää, sähköhinta ja muut kortit.', 'Heading, text, date, clock, weather, electricity price and other cards.')),
+              onTap: () {
+                _pickedCardLibrary = true;
+                Navigator.pop(c);
               },
               trailing: const Icon(Icons.chevron_right),
             ),
             const Divider(),
-            for (final t in TileType.values.where(
-              (x) => x != TileType.thermostat,
-            ))
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+              child: Text(tx(context, 'Laitteen kortti', 'Device card'), style: Theme.of(context).textTheme.labelLarge),
+            ),
+            for (final t in TileType.values.where((x) => x != TileType.thermostat))
               ListTile(
                 leading: Icon(tileTypeIcon(t)),
                 title: Text(tileTypeLabel(context, t)),
@@ -650,14 +653,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       ),
     );
     if (!mounted) return;
-    if (type == null) {
-      // dismissed or "new device" chosen: distinguish by a flag
-      if (_pickedGallery) {
-        _pickedGallery = false;
-        await ConnectionsPage.addNew(context, dashboard: d);
-      }
+    if (_pickedGallery) {
+      _pickedGallery = false;
+      await ConnectionsPage.addNew(context, dashboard: d);
       return;
     }
+    if (_pickedCardLibrary) {
+      _pickedCardLibrary = false;
+      await showServiceTileSheet(context, d);
+      return;
+    }
+    if (type == null) return;
     final tile = TileConfig(
       type: type,
       colSpan: type == TileType.camera ? 2 : (type == TileType.slider ? 2 : 1),
@@ -665,9 +671,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
     await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => TileEditor(dashboard: d, initial: tile, isNew: true),
-      ),
+      MaterialPageRoute(builder: (_) => TileEditor(dashboard: d, initial: tile, isNew: true)),
     );
   }
 
@@ -719,6 +723,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     BuildContext context, {
     required bool drawer,
     bool control = false,
+    bool compact = false,
   }) {
     final st = AppScope.of(context);
     final cs = Theme.of(context).colorScheme;
@@ -752,54 +757,34 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         return settings['viaBridge'] == true;
       }).length;
     }
-    String placeSubtitle(PlaceConfig p) {
+    String placeSummary(PlaceConfig p) {
       final bridge = st.ownBridges.where((b) => b.home == p.bridgeHome).firstOrNull;
       final model = bridge?.known?['model'];
       final bridgeText = p.bridgeHome == null
           ? tx(context, 'Ei kotisiltaa', 'No home bridge')
           : bridge == null
-              ? tx(context, 'Kotisilta yhdistetty tähän paikkaan', 'Home bridge linked to this place')
+              ? tx(context, 'Kotisilta yhdistetty', 'Home bridge linked')
               : '${tx(context, 'Kotisilta', 'Home bridge')}: ${bridge.name}${model is String && model.isNotEmpty ? ' · $model' : ''}';
-      return '$bridgeText\n${tx(context, 'Huoneita', 'Rooms')}: ${placeRooms(p).length} · '
+      return '${st.placeName(p)} · $bridgeText · '
+          '${tx(context, 'Huoneita', 'Rooms')}: ${placeRooms(p).length} · '
           '${tx(context, 'Laitteita', 'Devices')}: ${placeConnections(p).length} · '
-          '${tx(context, 'Kotisillan kautta', 'Through the home bridge')}: ${bridgeConnectionCount(p)} · '
-          '${tx(context, 'Ruutuja', 'Tiles')}: ${placeTiles(p)}';
+          '${tx(context, 'sillan kautta', 'through bridge')}: ${bridgeConnectionCount(p)} · '
+          '${tx(context, 'kortteja', 'cards')}: ${placeTiles(p)}';
     }
     void close() {
       if (drawer) Navigator.pop(context);
     }
-    void openFeature(String feature) {
-      if (!drawer) {
-        unawaited(_openFeature(feature, st));
-        return;
-      }
-      close();
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) unawaited(_openFeature(feature, st));
-      });
-    }
-    void openConnections() {
-      if (!drawer) {
-        unawaited(Navigator.push(context, MaterialPageRoute(builder: (_) => const ConnectionsPage())));
-        return;
-      }
-      close();
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) unawaited(Navigator.push(context, MaterialPageRoute(builder: (_) => const ConnectionsPage())));
-      });
-    }
-
     return SafeArea(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 18, 12, 12),
+            padding: EdgeInsets.fromLTRB(compact ? 10 : 20, 18, compact ? 4 : 8, 12),
             child: Row(
               children: [
                 Container(
-                  width: 34,
-                  height: 34,
+                  width: compact ? 28 : 34,
+                  height: compact ? 28 : 34,
                   decoration: BoxDecoration(
                     color: cs.primary,
                     borderRadius: BorderRadius.circular(10),
@@ -810,16 +795,28 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     size: 20,
                   ),
                 ),
-                const SizedBox(width: 10),
-                Text(
-                  'Molaplan',
-                  style: Theme.of(context).textTheme.titleLarge
-                      ?.copyWith(fontWeight: FontWeight.w700),
-                ),
+                if (!compact) ...[
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Molaplan',
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ] else
+                  const Spacer(),
+                if (!drawer)
+                  IconButton(
+                    key: const ValueKey('nav-collapse-toggle'),
+                    tooltip: compact ? tx(context, 'Avaa sivuvalikko', 'Expand sidebar') : tx(context, 'Kutista sivuvalikko', 'Collapse sidebar'),
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () => setState(() => _navCollapsed = !compact),
+                    icon: Icon(compact ? Icons.chevron_right : Icons.chevron_left),
+                  ),
               ],
             ),
           ),
-          Padding(
+          if (!compact) Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
             child: Text(
               tx(context, 'PAIKAT', 'PLACES'),
@@ -836,24 +833,25 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                   selectedTileColor: cs.secondaryContainer.withValues(alpha: 0.5),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   leading: const Icon(Icons.home_outlined),
-                  title: Text(tx(context, 'Kaikki paikat', 'All places')),
+                  title: compact ? null : Text(tx(context, 'Kaikki paikat', 'All places')),
                   onTap: () {
                     setState(() => _viewFilter = null);
                     close();
                   },
                 ),
                 for (final p in st.config.places) ...[
-                  ListTile(
-                    key: ValueKey('nav-place-${p.id}'),
-                    selected: _viewFilter == 'place:${p.id}' ||
-                        st.config.dashboards.any((d) => d.id == _viewFilter && d.placeId == p.id) ||
-                        (!control && _viewFilter == null && cur.placeId == p.id),
-                    selectedTileColor: cs.secondaryContainer.withValues(alpha: 0.5),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                    leading: const Icon(Icons.home_work_outlined),
-                    title: Text(st.placeName(p), overflow: TextOverflow.ellipsis),
-                    subtitle: Text(placeSubtitle(p)),
-                    trailing: PopupMenuButton<String>(
+                  Tooltip(
+                    message: st.placeName(p),
+                    child: ListTile(
+                      key: ValueKey('nav-place-${p.id}'),
+                      selected: _viewFilter == 'place:${p.id}' ||
+                          st.config.dashboards.any((d) => d.id == _viewFilter && d.placeId == p.id) ||
+                          (!control && _viewFilter == null && cur.placeId == p.id),
+                      selectedTileColor: cs.secondaryContainer.withValues(alpha: 0.5),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      leading: const Icon(Icons.home_work_outlined),
+                      title: compact ? null : Text(st.placeName(p), overflow: TextOverflow.ellipsis),
+                      trailing: compact ? null : PopupMenuButton<String>(
                       key: ValueKey('nav-place-menu-${p.id}'),
                       tooltip: tx(context, 'Valikko', 'Menu'),
                       onSelected: (v) {
@@ -883,19 +881,20 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                           PopupMenuItem(value: 'unlink', child: Text(tx(context, 'Irrota kotisilta', 'Unlink home bridge'))),
                         PopupMenuItem(value: 'delete', child: Text(tx(context, 'Poista tyhjä paikka', 'Delete empty place'))),
                       ],
+                      ),
+                      onTap: () {
+                        final first = st.config.dashboards.where((d) => d.placeId == p.id).firstOrNull;
+                        setState(() {
+                          _dashId = first?.id;
+                          _viewFilter = 'place:${p.id}';
+                        });
+                        close();
+                      },
                     ),
-                    onTap: () {
-                      final first = st.config.dashboards.where((d) => d.placeId == p.id).firstOrNull;
-                      setState(() {
-                        _dashId = first?.id;
-                        _viewFilter = 'place:${p.id}';
-                      });
-                      close();
-                    },
                   ),
                 ],
-                const Divider(height: 24),
-                Padding(
+                if (!compact) const Divider(height: 24),
+                if (!compact) Padding(
                   padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -905,45 +904,16 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       Text(
                         '${tx(context, 'Paikkoja', 'Places')}: ${st.config.places.length} · '
                         '${tx(context, 'Huoneita', 'Rooms')}: $totalRooms\n'
-                        '${tx(context, 'Ruutuja', 'Tiles')}: $totalTiles',
+                        '${tx(context, 'Laitteita', 'Devices')}: ${st.config.places.fold<int>(0, (sum, p) => sum + placeConnections(p).length)} · '
+                        '${tx(context, 'Kotisillan kautta', 'Through bridges')}: ${st.config.places.fold<int>(0, (sum, p) => sum + bridgeConnectionCount(p))} · '
+                        '${tx(context, 'Kortteja', 'Cards')}: $totalTiles\n\n'
+                        '${st.config.places.map(placeSummary).join('\n')}',
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
                   ),
                 ),
-                const Divider(height: 24),
-                ListTile(
-                  key: const ValueKey('nav-connections'),
-                  leading: const Icon(Icons.device_hub_outlined),
-                  title: Text(tx(context, 'Yhteydet', 'Connections')),
-                  trailing: Text('${st.config.connections.length}', style: Theme.of(context).textTheme.labelSmall),
-                  onTap: openConnections,
-                ),
-                ListTile(
-                  key: const ValueKey('nav-automations'),
-                  leading: const Icon(Icons.auto_mode_outlined),
-                  title: Text(tx(context, 'Automaatiot', 'Automations')),
-                  onTap: () => openFeature('automations'),
-                ),
-                ListTile(
-                  key: const ValueKey('nav-smart-heating'),
-                  leading: const Icon(Icons.local_fire_department_outlined),
-                  title: Text(tx(context, 'Älykäs lämmitys', 'Smart heating')),
-                  onTap: () => openFeature('heating'),
-                ),
-                ListTile(
-                  key: const ValueKey('nav-reminders'),
-                  leading: const Icon(Icons.notifications_active_outlined),
-                  title: Text(tx(context, 'Ilmoitukset ja muistutukset', 'Notifications and reminders')),
-                  onTap: () => openFeature('reminders'),
-                ),
-                if (st.config.energy.meters.isNotEmpty)
-                  ListTile(
-                    key: const ValueKey('nav-energy'),
-                    leading: const Icon(Icons.bolt_outlined),
-                    title: Text(tx(context, 'Energia', 'Energy')),
-                    onTap: () => openFeature('energy'),
-                  ),
+                if (!compact) const SizedBox(height: 8),
               ],
             ),
           ),
@@ -991,10 +961,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         children: [
           SizedBox(
             key: const ValueKey('side-nav'),
-            width: 260,
+                    width: _navCollapsed ? 96 : 260,
             child: Material(
               color: cs0.surfaceContainerLowest,
-              child: _nav(context, drawer: false, control: true),
+              child: _nav(context, drawer: false, control: true, compact: _navCollapsed),
             ),
           ),
           const VerticalDivider(width: 1),
@@ -1068,10 +1038,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       return Row(
         children: [
           SizedBox(
-            width: 260,
+            width: _navCollapsed ? 96 : 260,
             child: Material(
               color: cs.surfaceContainerLowest,
-              child: _nav(context, drawer: false),
+              child: _nav(context, drawer: false, compact: _navCollapsed),
             ),
           ),
           const VerticalDivider(width: 1),
@@ -1175,10 +1145,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     return Row(
       children: [
         SizedBox(
-          width: 260,
+          width: _navCollapsed ? 96 : 260,
           child: Material(
             color: cs.surfaceContainerLowest,
-            child: _nav(context, drawer: false),
+            child: _nav(context, drawer: false, compact: _navCollapsed),
           ),
         ),
         const VerticalDivider(width: 1),
@@ -1285,37 +1255,18 @@ class _DashboardGridState extends State<_DashboardGrid> {
               SizedBox(
                 width: 320,
                 height: 64,
-                child: st.config.connections.isEmpty || !st.config.advanced
-                    ? FilledButton.icon(
-                        key: const ValueKey('empty-add-device'),
-                        onPressed: () => ConnectionsPage.addNew(
-                          context,
-                          dashboard: dashboard,
-                        ),
-                        icon: const Icon(Icons.add, size: 28),
-                        label: Text(
-                          st.config.connections.isEmpty
-                              ? tx(
-                                  context,
-                                  'Lisää ensimmäinen laite',
-                                  'Add your first device',
-                                )
-                              : tx(context, 'Lisää laite', 'Add device'),
-                          style: const TextStyle(fontSize: 18),
-                        ),
-                      )
-                    : FilledButton.icon(
-                        key: const ValueKey('empty-add-tile'),
-                        onPressed: () {
-                          widget.onStartEditing();
-                          widget.onAddTile();
-                        },
-                        icon: const Icon(Icons.add, size: 28),
-                        label: Text(
-                          tx(context, 'Lisää ruutu', 'Add a tile'),
-                          style: const TextStyle(fontSize: 18),
-                        ),
-                      ),
+                child: FilledButton.icon(
+                  key: const ValueKey('empty-add-tile'),
+                  onPressed: () {
+                    widget.onStartEditing();
+                    widget.onAddTile();
+                  },
+                  icon: const Icon(Icons.add, size: 28),
+                  label: Text(
+                    tx(context, 'Lisää laite tai kortti', 'Add a device or card'),
+                    style: const TextStyle(fontSize: 18),
+                  ),
+                ),
               ),
             ],
           ),
@@ -1331,7 +1282,11 @@ class _DashboardGridState extends State<_DashboardGrid> {
             box.maxWidth,
             AppScope.of(context).config.tileDensity,
           );
-          final byId = {for (final t in dashboard.tiles) t.id: t};
+          final groupedIds = {
+            for (final group in dashboard.tiles.where(isLayoutGroupCard))
+              ...layoutGroupChildren(group),
+          };
+          final byId = {for (final t in dashboard.tiles.where((t) => !groupedIds.contains(t.id))) t.id: t};
           final rawIds = _order ?? [for (final t in dashboard.tiles) t.id];
           final seenIds = <String>{};
           final ids = [

@@ -110,7 +110,7 @@ void main() {
       expect(h('1.1.1.1').hint, '');
     });
 
-    testWidgets('grouped by source; local-only devices not offered; panel → command device', (tester) async {
+    testWidgets('grouped by source; local devices can be added to their own place; panel → command device', (tester) async {
       tester.view.physicalSize = const Size(1000, 2400);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -139,7 +139,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('scan-group-local')), findsOneWidget);
       expect(find.text('Mökki (HTC 5G Hub) – kotisillan kautta'), findsOneWidget);
-      expect(find.byKey(const ValueKey('scan-add-192.168.77.10')), findsNothing, reason: 'not added to the remote home');
+      expect(find.byKey(const ValueKey('scan-add-192.168.77.10')), findsOneWidget, reason: 'local devices can be added to a selected local place');
       expect(find.text('ESP32-laite'), findsOneWidget);
       expect(find.byKey(const ValueKey('scan-ntfy-192.168.1.80')), findsOneWidget);
       expect(find.byKey(const ValueKey('scan-hit-10.20.30.4')), findsNothing);
