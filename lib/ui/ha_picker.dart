@@ -244,6 +244,7 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
                 child: Text(tx(context, 'Peruuta', 'Cancel')),
               ),
               FilledButton(
+                key: const ValueKey('ha-presentation-continue'),
                 onPressed: () => Navigator.pop(dialogContext, Map<String, String>.of(choices)),
                 child: Text(tx(context, 'Jatka', 'Continue')),
               ),
