@@ -528,6 +528,11 @@ class AutomationEngine {
         if (loc == null) return false;
         final st = sunTimes(now, loc.$1, loc.$2);
         if (st == null) return false;
+        if (c.args['when'] == 'twilight') {
+          final daylightStarts = st.$1.add(const Duration(minutes: 30));
+          final daylightEnds = st.$2.subtract(const Duration(minutes: 30));
+          return now.isBefore(daylightStarts) || now.isAfter(daylightEnds);
+        }
         final light = now.isAfter(st.$1) && now.isBefore(st.$2);
         return c.args['when'] == 'light' ? light : !light;
     }
@@ -772,6 +777,46 @@ class AutomationTemplate {
       'wb_twilight',
     ),
     AutomationTemplate(
+      'motion_dark_lights',
+      'Liikkeestä valot päälle pimeällä',
+      'Motion turns lights on in the dark',
+      'Valitut valot syttyvät liiketunnistimesta hämärässä ja pimeässä. Vaatii kodin sijainnin.',
+      'Chosen lights turn on when the motion sensor detects movement at dusk or in the dark. Requires a home location.',
+      'motion',
+    ),
+    AutomationTemplate(
+      'fan_speed_night',
+      'Puhallin hiljaiselle illalla',
+      'Lower the fan speed at night',
+      'Valitun puhaltimen nopeus asetetaan arvoon 25 % klo 22. Aikaa ja nopeutta voi muuttaa automaation asetuksista.',
+      'Sets the selected fan to 25% at 22:00. Change the time and speed in the automation settings.',
+      'fan',
+    ),
+    AutomationTemplate(
+      'heating_setback',
+      'Laske lämmitystä yöksi',
+      'Lower the heating setpoint at night',
+      'Valitun termostaatin asetusarvo lasketaan 18 asteeseen klo 22. Aikaa ja arvoa voi muuttaa automaation asetuksista.',
+      'Sets the selected thermostat to 18° at 22:00. Change the time and temperature in the automation settings.',
+      'thermostat',
+    ),
+    AutomationTemplate(
+      'heating_off_night',
+      'Lämmitys pois yöksi',
+      'Turn the heating off at night',
+      'Sammuttaa valitun lämmityslaitteen klo 23. Aikaa voi muuttaa automaation asetuksista.',
+      'Turns the selected heating device off at 23:00. Change the time in the automation settings.',
+      'power',
+    ),
+    AutomationTemplate(
+      'heating_on_morning',
+      'Lämmitys päälle aamulla',
+      'Turn the heating on in the morning',
+      'Käynnistää valitun lämmityslaitteen klo 6. Aikaa voi muuttaa automaation asetuksista.',
+      'Turns the selected heating device on at 06:00. Change the time in the automation settings.',
+      'thermostat',
+    ),
+    AutomationTemplate(
       'night_off',
       'Kaikki pois klo 23',
       'Everything off at 23:00',
@@ -863,6 +908,48 @@ class AutomationTemplate {
           template: id,
           trigger: Trigger('sun', {'event': 'sunset', 'offset': 0}),
           actions: [for (final t in targets) ActionStep.tile(t, 'on')],
+        );
+      case 'motion_dark_lights':
+        final motion = targets.isEmpty ? '' : targets.first;
+        return Automation(
+          name: tr(lang, fi, en),
+          template: id,
+          trigger: Trigger('state', {'tileId': motion, 'to': 'on'}),
+          conditions: [Condition('sun', {'when': 'twilight'})],
+          actions: [for (final t in targets.skip(1)) ActionStep.tile(t, 'on')],
+          notifyPriority: 0,
+        );
+      case 'fan_speed_night':
+        return Automation(
+          name: tr(lang, fi, en),
+          template: id,
+          trigger: Trigger('time', {'at': '22:00'}),
+          actions: [for (final t in targets) ActionStep.tile(t, 'set', 25)],
+          notifyPriority: 0,
+        );
+      case 'heating_setback':
+        return Automation(
+          name: tr(lang, fi, en),
+          template: id,
+          trigger: Trigger('time', {'at': '22:00'}),
+          actions: [for (final t in targets) ActionStep.tile(t, 'set', 18)],
+          notifyPriority: 0,
+        );
+      case 'heating_off_night':
+        return Automation(
+          name: tr(lang, fi, en),
+          template: id,
+          trigger: Trigger('time', {'at': '23:00'}),
+          actions: [for (final t in targets) ActionStep.tile(t, 'off')],
+          notifyPriority: 0,
+        );
+      case 'heating_on_morning':
+        return Automation(
+          name: tr(lang, fi, en),
+          template: id,
+          trigger: Trigger('time', {'at': '06:00'}),
+          actions: [for (final t in targets) ActionStep.tile(t, 'on')],
+          notifyPriority: 0,
         );
       case 'night_off':
         return Automation(

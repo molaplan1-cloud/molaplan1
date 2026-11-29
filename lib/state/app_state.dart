@@ -1994,6 +1994,14 @@ class AppState extends ChangeNotifier implements SyncHost {
     notifyListeners();
   }
 
+  /// Assigns a room/view to a physical place. Used when HA areas are imported as Molaplan rooms.
+  Future<void> setDashboardPlace(Dashboard d, String? placeId) async {
+    if (d.placeId == placeId || !config.dashboards.any((x) => x.id == d.id)) return;
+    d.placeId = placeId;
+    await save();
+    notifyListeners();
+  }
+
   Future<void> setDashboardLayout(Dashboard d, String layout) async {
     if (!const {'grid', 'horizontal', 'vertical'}.contains(layout) ||
         d.layout == layout) {
