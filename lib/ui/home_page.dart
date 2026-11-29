@@ -1109,14 +1109,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         actions: [
           if (!_editing) const RemoteStatusChip(),
           if (_editing) ...[
-            TextButton.icon(
+            IconButton(
               key: const ValueKey('dashboard-layout'),
+              tooltip: tx(context, 'Muokkaa näkymää', 'Edit the view'),
               icon: Icon(switch (d.layout) {
                 'horizontal' => Icons.view_week_outlined,
                 'vertical' => Icons.view_agenda_outlined,
                 _ => Icons.grid_view_rounded,
               }),
-              label: Text(tx(context, 'Asettelu', 'Layout')),
               onPressed: () => _chooseDashboardLayout(d),
             ),
             IconButton(
