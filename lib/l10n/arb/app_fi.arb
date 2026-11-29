@@ -4285,5 +4285,45 @@
  "s471dd9b52f": "sillan kautta",
  "s8bce6fe492": "kortteja",
  "sbb14cf86c8": "Kutista sivuvalikko",
- "s5b92930a9d": "Löytyi {p0} tunnettua laitetta; {p1} voi lisätä. Valitse laite, niin Molaplan hakee sen kortit."
+ "s5b92930a9d": "Löytyi {p0} tunnettua laitetta; {p1} voi lisätä. Valitse laite, niin Molaplan hakee sen kortit.",
+ "s18d768c11c": "Liikkeestä valot päälle pimeällä",
+ "@s18d768c11c": {
+  "description": "fi: Liikkeestä valot päälle pimeällä"
+ },
+ "s4cb2376dd6": "Valitut valot syttyvät liiketunnistimesta hämärässä ja pimeässä. Vaatii kodin sijainnin.",
+ "@s4cb2376dd6": {
+  "description": "fi: Valitut valot syttyvät liiketunnistimesta hämärässä ja pimeässä. Vaatii kodin sijainnin."
+ },
+ "sadbf396c75": "Puhallin hiljaiselle illalla",
+ "@sadbf396c75": {
+  "description": "fi: Puhallin hiljaiselle illalla"
+ },
+ "s9827d9f568": "Valitun puhaltimen nopeus asetetaan arvoon 25 % klo 22. Aikaa ja nopeutta voi muuttaa automaation asetuksista.",
+ "@s9827d9f568": {
+  "description": "fi: Valitun puhaltimen nopeus asetetaan arvoon 25 % klo 22. Aikaa ja nopeutta voi muuttaa automaation asetuksista."
+ },
+ "scc2712019f": "Laske lämmitystä yöksi",
+ "@scc2712019f": {
+  "description": "fi: Laske lämmitystä yöksi"
+ },
+ "sb35c8c0de2": "Valitun termostaatin asetusarvo lasketaan 18 asteeseen klo 22. Aikaa ja arvoa voi muuttaa automaation asetuksista.",
+ "@sb35c8c0de2": {
+  "description": "fi: Valitun termostaatin asetusarvo lasketaan 18 asteeseen klo 22. Aikaa ja arvoa voi muuttaa automaation asetuksista."
+ },
+ "s341fcbe7d3": "Lämmitys pois yöksi",
+ "@s341fcbe7d3": {
+  "description": "fi: Lämmitys pois yöksi"
+ },
+ "s009ac6a65d": "Sammuttaa valitun lämmityslaitteen klo 23. Aikaa voi muuttaa automaation asetuksista.",
+ "@s009ac6a65d": {
+  "description": "fi: Sammuttaa valitun lämmityslaitteen klo 23. Aikaa voi muuttaa automaation asetuksista."
+ },
+ "sca658746b0": "Lämmitys päälle aamulla",
+ "@sca658746b0": {
+  "description": "fi: Lämmitys päälle aamulla"
+ },
+ "s17f1d27c34": "Käynnistää valitun lämmityslaitteen klo 6. Aikaa voi muuttaa automaation asetuksista.",
+ "@s17f1d27c34": {
+  "description": "fi: Käynnistää valitun lämmityslaitteen klo 6. Aikaa voi muuttaa automaation asetuksista."
+ }
 }

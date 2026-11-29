@@ -13435,5 +13435,15 @@
  "s471dd9b52f": "silla kaudu",
  "s8bce6fe492": "kaarte",
  "sbb14cf86c8": "Ahenda külgmenüü",
- "s5b92930a9d": "Leiti {p0} tuntud seadet; {p1} saab lisada. Vali seade ja Molaplan otsib selle kaardid."
+ "s5b92930a9d": "Leiti {p0} tuntud seadet; {p1} saab lisada. Vali seade ja Molaplan otsib selle kaardid.",
+ "s18d768c11c": "Liikumine lülitab pimedas tuled sisse",
+ "s4cb2376dd6": "Valitud tuled lülituvad sisse, kui liikumisandur tuvastab hämaras või pimedas liikumise. Vajab kodu asukohta.",
+ "sadbf396c75": "Vähenda öösel ventilaatori kiirust",
+ "s9827d9f568": "Seab valitud ventilaatori kiiruseks kell 22.00 25%. Muuda aega ja kiirust automaatika seadetes.",
+ "scc2712019f": "Alanda öösel kütte sihttemperatuuri",
+ "sb35c8c0de2": "Seab valitud termostaadi seadearvuks kell 22.00 18°. Muuda aega ja temperatuuri automaatika seadetes.",
+ "s341fcbe7d3": "Lülita küte ööseks välja",
+ "s009ac6a65d": "Lülitab valitud kütteseadme kell 23.00 välja. Muuda aega automaatika seadetes.",
+ "sca658746b0": "Lülita küte hommikul sisse",
+ "s17f1d27c34": "Lülitab valitud kütteseadme kell 06.00 sisse. Muuda aega automaatika seadetes."
 }

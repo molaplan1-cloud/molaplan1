@@ -13375,5 +13375,15 @@
  "s471dd9b52f": "a través del puente",
  "s8bce6fe492": "tarjetas",
  "sbb14cf86c8": "Contraer menú lateral",
- "s5b92930a9d": "Se encontraron {p0} dispositivos reconocidos; se pueden añadir {p1}. Elige uno y Molaplan buscará sus tarjetas."
+ "s5b92930a9d": "Se encontraron {p0} dispositivos reconocidos; se pueden añadir {p1}. Elige uno y Molaplan buscará sus tarjetas.",
+ "s18d768c11c": "El movimiento enciende las luces cuando está oscuro",
+ "s4cb2376dd6": "Las luces elegidas se encienden cuando el sensor detecta movimiento al anochecer o de noche. Requiere la ubicación del hogar.",
+ "sadbf396c75": "Bajar la velocidad del ventilador por la noche",
+ "s9827d9f568": "Ajusta el ventilador seleccionado al 25 % a las 22:00. Cambia la hora y la velocidad en los ajustes de automatización.",
+ "scc2712019f": "Bajar la temperatura de consigna por la noche",
+ "sb35c8c0de2": "Ajusta el termostato seleccionado a 18° a las 22:00. Cambia la hora y la temperatura en los ajustes de automatización.",
+ "s341fcbe7d3": "Apagar la calefacción por la noche",
+ "s009ac6a65d": "Apaga el dispositivo de calefacción seleccionado a las 23:00. Cambia la hora en los ajustes de automatización.",
+ "sca658746b0": "Encender la calefacción por la mañana",
+ "s17f1d27c34": "Enciende el dispositivo de calefacción seleccionado a las 06:00. Cambia la hora en los ajustes de automatización."
 }

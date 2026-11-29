@@ -23442,5 +23442,45 @@
     "type": "String"
    }
   }
+ },
+ "s18d768c11c": "Motion turns lights on in the dark",
+ "@s18d768c11c": {
+  "description": "fi: Liikkeestä valot päälle pimeällä"
+ },
+ "s4cb2376dd6": "Chosen lights turn on when the motion sensor detects movement at dusk or in the dark. Requires a home location.",
+ "@s4cb2376dd6": {
+  "description": "fi: Valitut valot syttyvät liiketunnistimesta hämärässä ja pimeässä. Vaatii kodin sijainnin."
+ },
+ "sadbf396c75": "Lower the fan speed at night",
+ "@sadbf396c75": {
+  "description": "fi: Puhallin hiljaiselle illalla"
+ },
+ "s9827d9f568": "Sets the selected fan to 25% at 22:00. Change the time and speed in the automation settings.",
+ "@s9827d9f568": {
+  "description": "fi: Valitun puhaltimen nopeus asetetaan arvoon 25 % klo 22. Aikaa ja nopeutta voi muuttaa automaation asetuksista."
+ },
+ "scc2712019f": "Lower the heating setpoint at night",
+ "@scc2712019f": {
+  "description": "fi: Laske lämmitystä yöksi"
+ },
+ "sb35c8c0de2": "Sets the selected thermostat to 18° at 22:00. Change the time and temperature in the automation settings.",
+ "@sb35c8c0de2": {
+  "description": "fi: Valitun termostaatin asetusarvo lasketaan 18 asteeseen klo 22. Aikaa ja arvoa voi muuttaa automaation asetuksista."
+ },
+ "s341fcbe7d3": "Turn the heating off at night",
+ "@s341fcbe7d3": {
+  "description": "fi: Lämmitys pois yöksi"
+ },
+ "s009ac6a65d": "Turns the selected heating device off at 23:00. Change the time in the automation settings.",
+ "@s009ac6a65d": {
+  "description": "fi: Sammuttaa valitun lämmityslaitteen klo 23. Aikaa voi muuttaa automaation asetuksista."
+ },
+ "sca658746b0": "Turn the heating on in the morning",
+ "@sca658746b0": {
+  "description": "fi: Lämmitys päälle aamulla"
+ },
+ "s17f1d27c34": "Turns the selected heating device on at 06:00. Change the time in the automation settings.",
+ "@s17f1d27c34": {
+  "description": "fi: Käynnistää valitun lämmityslaitteen klo 6. Aikaa voi muuttaa automaation asetuksista."
  }
 }

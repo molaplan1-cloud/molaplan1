@@ -4288,6 +4288,16 @@ const l10nFi = <String>[
   'kortteja',
   'Kutista sivuvalikko',
   'Löytyi {p0} tunnettua laitetta; {p1} voi lisätä. Valitse laite, niin Molaplan hakee sen kortit.',
+  'Liikkeestä valot päälle pimeällä',
+  'Valitut valot syttyvät liiketunnistimesta hämärässä ja pimeässä. Vaatii kodin sijainnin.',
+  'Puhallin hiljaiselle illalla',
+  'Valitun puhaltimen nopeus asetetaan arvoon 25 % klo 22. Aikaa ja nopeutta voi muuttaa automaation asetuksista.',
+  'Laske lämmitystä yöksi',
+  'Valitun termostaatin asetusarvo lasketaan 18 asteeseen klo 22. Aikaa ja arvoa voi muuttaa automaation asetuksista.',
+  'Lämmitys pois yöksi',
+  'Sammuttaa valitun lämmityslaitteen klo 23. Aikaa voi muuttaa automaation asetuksista.',
+  'Lämmitys päälle aamulla',
+  'Käynnistää valitun lämmityslaitteen klo 6. Aikaa voi muuttaa automaation asetuksista.',
 ];
 
 const l10nEn = <String>[
@@ -8577,6 +8587,16 @@ const l10nEn = <String>[
   'cards',
   'Collapse sidebar',
   'Found {p0} recognised devices; {p1} can be added. Choose one and Molaplan will find its cards.',
+  'Motion turns lights on in the dark',
+  'Chosen lights turn on when the motion sensor detects movement at dusk or in the dark. Requires a home location.',
+  'Lower the fan speed at night',
+  'Sets the selected fan to 25% at 22:00. Change the time and speed in the automation settings.',
+  'Lower the heating setpoint at night',
+  'Sets the selected thermostat to 18° at 22:00. Change the time and temperature in the automation settings.',
+  'Turn the heating off at night',
+  'Turns the selected heating device off at 23:00. Change the time in the automation settings.',
+  'Turn the heating on in the morning',
+  'Turns the selected heating device on at 06:00. Change the time in the automation settings.',
 ];
 
 const l10nSv = <String>[
@@ -12866,6 +12886,16 @@ const l10nSv = <String>[
   'kort',
   'Minimera sidomenyn',
   'Hittade {p0} kända enheter; {p1} kan läggas till. Välj en enhet så hämtar Molaplan dess kort.',
+  'Rörelse tänder lamporna när det är mörkt',
+  'Valda lampor tänds när rörelsesensorn upptäcker rörelse i skymning eller mörker. Kräver en hemposition.',
+  'Sänk fläkthastigheten på natten',
+  'Ställer in den valda fläkten på 25 % kl. 22. Ändra tid och hastighet i automationsinställningarna.',
+  'Sänk värmens börvärde på natten',
+  'Ställer in den valda termostaten på 18° kl. 22. Ändra tid och temperatur i automationsinställningarna.',
+  'Stäng av värmen på natten',
+  'Stänger av den valda värmeenheten kl. 23. Ändra tiden i automationsinställningarna.',
+  'Slå på värmen på morgonen',
+  'Slår på den valda värmeenheten kl. 06. Ändra tiden i automationsinställningarna.',
 ];
 
 const l10nEt = <String>[
@@ -17155,6 +17185,16 @@ const l10nEt = <String>[
   'kaarte',
   'Ahenda külgmenüü',
   'Leiti {p0} tuntud seadet; {p1} saab lisada. Vali seade ja Molaplan otsib selle kaardid.',
+  'Liikumine lülitab pimedas tuled sisse',
+  'Valitud tuled lülituvad sisse, kui liikumisandur tuvastab hämaras või pimedas liikumise. Vajab kodu asukohta.',
+  'Vähenda öösel ventilaatori kiirust',
+  'Seab valitud ventilaatori kiiruseks kell 22.00 25%. Muuda aega ja kiirust automaatika seadetes.',
+  'Alanda öösel kütte sihttemperatuuri',
+  'Seab valitud termostaadi seadearvuks kell 22.00 18°. Muuda aega ja temperatuuri automaatika seadetes.',
+  'Lülita küte ööseks välja',
+  'Lülitab valitud kütteseadme kell 23.00 välja. Muuda aega automaatika seadetes.',
+  'Lülita küte hommikul sisse',
+  'Lülitab valitud kütteseadme kell 06.00 sisse. Muuda aega automaatika seadetes.',
 ];
 
 const l10nEs = <String>[
@@ -21444,6 +21484,16 @@ const l10nEs = <String>[
   'tarjetas',
   'Contraer menú lateral',
   'Se encontraron {p0} dispositivos reconocidos; se pueden añadir {p1}. Elige uno y Molaplan buscará sus tarjetas.',
+  'El movimiento enciende las luces cuando está oscuro',
+  'Las luces elegidas se encienden cuando el sensor detecta movimiento al anochecer o de noche. Requiere la ubicación del hogar.',
+  'Bajar la velocidad del ventilador por la noche',
+  'Ajusta el ventilador seleccionado al 25 % a las 22:00. Cambia la hora y la velocidad en los ajustes de automatización.',
+  'Bajar la temperatura de consigna por la noche',
+  'Ajusta el termostato seleccionado a 18° a las 22:00. Cambia la hora y la temperatura en los ajustes de automatización.',
+  'Apagar la calefacción por la noche',
+  'Apaga el dispositivo de calefacción seleccionado a las 23:00. Cambia la hora en los ajustes de automatización.',
+  'Encender la calefacción por la mañana',
+  'Enciende el dispositivo de calefacción seleccionado a las 06:00. Cambia la hora en los ajustes de automatización.',
 ];
 
 const l10nTables = <String, List<String>>{'sv': l10nSv, 'et': l10nEt, 'es': l10nEs};

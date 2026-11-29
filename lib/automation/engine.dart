@@ -916,7 +916,9 @@ class AutomationTemplate {
           template: id,
           trigger: Trigger('state', {'tileId': motion, 'to': 'on'}),
           conditions: [Condition('sun', {'when': 'twilight'})],
-          actions: [for (final t in targets.skip(1)) ActionStep.tile(t, 'on')],
+          actions: targets.length > 1
+              ? [for (final t in targets.skip(1)) ActionStep.tile(t, 'on')]
+              : [ActionStep.notify('Choose a light', 'Add at least one light to this automation.')],
           notifyPriority: 0,
         );
       case 'fan_speed_night':
