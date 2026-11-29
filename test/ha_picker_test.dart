@@ -62,6 +62,24 @@ void main() {
       (num.type, num.min, num.max, num.step),
       (TileType.slider, 5.0, 30.0, 0.5),
     );
+    final fan = haTilesForPicked(
+      [e('fan.ventilation', {'percentage': 35, 'percentage_step': 5})],
+      'c',
+      'fi',
+      presentationByEntity: {'fan.ventilation': 'slider'},
+    ).single;
+    expect(fan.type, TileType.slider);
+    expect(fan.read['attribute'], 'percentage');
+    expect(fan.commands.single.spec['service'], 'fan.set_percentage');
+    final cover = haTilesForPicked(
+      [e('cover.blinds', {'current_position': 65})],
+      'c',
+      'fi',
+      presentationByEntity: {'cover.blinds': 'slider'},
+    ).single;
+    expect(cover.type, TileType.slider);
+    expect(cover.read['attribute'], 'current_position');
+    expect(cover.commands.single.spec['service'], 'cover.set_cover_position');
   });
 
   testWidgets(
@@ -211,6 +229,61 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
     },
   );
+
+  testWidgets('picker can add into an existing room and offers numeric displays for generic sensors', (tester) async {
+    tester.view.physicalSize = const Size(800, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final s = AppState(configStore: MemoryConfigStore(), secretStore: MemorySecretStore());
+    await s.load();
+    await s.setOnboardingDone(true);
+    final place = await s.addPlace('Koti');
+    final room = await s.addDashboard('Varasto', placeId: place.id);
+    final conn = ConnectionConfig(
+      name: 'Home Assistant',
+      type: 'homeassistant',
+      settings: {'baseUrl': 'http://ha:8123'},
+      secrets: {'token': 't'},
+    );
+    s.config.connections.add(conn);
+    final cat = HaCatalog([
+      HaEntity(
+        entityId: 'sensor.phase_a_power',
+        name: 'Vaihe A teho',
+        unit: 'W',
+        state: '248.8',
+      ),
+    ], const []);
+    await tester.pumpWidget(AppScope(
+      state: s,
+      child: MaterialApp(
+        theme: molaplanTheme(),
+        home: HaEntityPickerPage(connection: conn, loader: () async => cat),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('ha-destination')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Koti · Varasto').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('ha-sensor.phase_a_power')));
+    await tester.tap(find.byKey(const ValueKey('ha-add')));
+    await tester.pumpAndSettle();
+    // A generic HA sensor with a unit is numeric and must offer its measurement card styles.
+    await tester.tap(find.byKey(const ValueKey('ha-presentation-sensor.phase_a_power')));
+    await tester.pumpAndSettle();
+    expect(find.text('Mittari'), findsOneWidget);
+    await tester.tap(find.text('Mittari').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('ha-presentation-continue')));
+    await tester.pumpAndSettle();
+
+    expect(s.config.dashboards, hasLength(2));
+    expect(room.tiles, hasLength(1));
+    expect(room.tiles.single.read['entityId'], 'sensor.phase_a_power');
+    expect(room.tiles.single.display, 'gauge');
+  });
 
   testWidgets(
     'picker: 30 Hue lights via HA → offer the direct Hue Bridge (t140u)',

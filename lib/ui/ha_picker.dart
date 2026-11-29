@@ -52,14 +52,20 @@ List<(String, String)> haPresentationOptions(BuildContext context, HaEntity e) {
       ('value', tx(context, 'Tila tekstinä · päälle tai pois', 'State text · on or off')),
     ];
   }
-  if (e.domain == 'binary_sensor' || (e.domain == 'sensor' && e.deviceClass == '')) {
+  if (e.domain == 'binary_sensor' ||
+      (e.domain == 'sensor' &&
+          e.unit.isEmpty &&
+          double.tryParse(e.state.replaceAll(',', '.')) == null)) {
     return [
       ('default', tx(context, 'Anturikortti', 'Sensor tile')),
       ('icon', tx(context, 'Tilakuvake · oma kuvake kummallekin tilalle', 'State icon · different icon for each state')),
       ('value', tx(context, 'Tila tekstinä', 'State as text')),
     ];
   }
-  if (e.domain == 'sensor' && (e.deviceClass == 'temperature' || e.unit.isNotEmpty)) {
+  if (e.domain == 'sensor' &&
+      (e.deviceClass == 'temperature' ||
+          e.unit.isNotEmpty ||
+          double.tryParse(e.state.replaceAll(',', '.')) != null)) {
     return [
       ('value', tx(context, 'Numero', 'Number')),
       ('gauge', tx(context, 'Mittari', 'Gauge')),
@@ -70,7 +76,30 @@ List<(String, String)> haPresentationOptions(BuildContext context, HaEntity e) {
   if (e.domain == 'switch' || e.domain == 'input_boolean') {
     return [
       ('switch', tx(context, 'Kytkin · ohjaa päälle ja pois', 'Switch · control on and off')),
+      ('button', tx(context, 'Painike · kytke päälle', 'Button · turn on')),
       ('icon', tx(context, 'Tilakuvake · oma kuvake päälle ja pois -tiloille', 'State icon · different icons for on and off')),
+      ('value', tx(context, 'Tila tekstinä', 'State as text')),
+    ];
+  }
+  if (e.domain == 'fan') {
+    final supportsSpeed = e.attributes['percentage'] != null ||
+        e.attributes['percentage_step'] != null ||
+        e.attributes['percentageStep'] != null;
+    return [
+      ('switch', tx(context, 'Kytkin · puhallin päälle ja pois', 'Switch · fan on and off')),
+      if (supportsSpeed) ('slider', tx(context, 'Nopeus · liukusäädin', 'Speed · slider')),
+      ('icon', tx(context, 'Tilakuvake · oma kuvake päälle ja pois -tiloille', 'State icon · different icon for each state')),
+      ('value', tx(context, 'Tila tekstinä', 'State as text')),
+    ];
+  }
+  if (e.domain == 'cover') {
+    final features = (e.attributes['supported_features'] as num?)?.toInt() ?? 0;
+    final supportsPosition =
+        e.attributes['current_position'] != null || (features & 4) != 0;
+    return [
+      ('switch', tx(context, 'Avaa ja sulje', 'Open and close')),
+      if (supportsPosition) ('slider', tx(context, 'Asento · liukusäädin', 'Position · slider')),
+      ('icon', tx(context, 'Tilakuvake · auki tai kiinni', 'State icon · open or closed')),
       ('value', tx(context, 'Tila tekstinä', 'State as text')),
     ];
   }
@@ -406,57 +435,77 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
           : SafeArea(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: Row(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: DropdownButtonFormField<String>(
-                        key: const ValueKey('ha-destination'),
-                        initialValue: destination,
-                        isExpanded: true,
-                        decoration: InputDecoration(
-                          labelText: tx(context, 'Molaplanin huone', 'Molaplan room'),
-                          isDense: true,
-                        ),
-                        items: [
-                          DropdownMenuItem(
-                            value: _haAreasDestination,
-                            child: Text(
-                              tx(
+                    Row(
+                      children: [
+                        Expanded(
+                          child: DropdownButtonFormField<String>(
+                            key: const ValueKey('ha-destination'),
+                            initialValue: destination,
+                            isExpanded: true,
+                            decoration: InputDecoration(
+                              labelText: tx(
                                 context,
-                                'HA-alueen mukaan',
-                                'Match Home Assistant areas',
+                                'Lisää valitut laitteet huoneeseen',
+                                'Add selected devices to a room',
                               ),
-                              overflow: TextOverflow.ellipsis,
+                              isDense: true,
+                            ),
+                            items: [
+                              DropdownMenuItem(
+                                value: _haAreasDestination,
+                                child: Text(
+                                  tx(
+                                    context,
+                                    'HA-alueen mukaan',
+                                    'Match Home Assistant areas',
+                                  ),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              for (final room in molaplanRooms)
+                                DropdownMenuItem(
+                                  value: room.id,
+                                  key: ValueKey('ha-destination-room-${room.id}'),
+                                  child: Text(
+                                    room.placeId == null
+                                        ? room.name
+                                        : '${st.place(room.placeId)?.name ?? ''} · ${room.name}',
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                            ],
+                            onChanged: (v) {
+                              if (v != null) setState(() => destination = v);
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        FilledButton.icon(
+                          key: const ValueKey('ha-add'),
+                          onPressed: selected.isEmpty || adding ? null : _add,
+                          icon: const Icon(Icons.add),
+                          label: Text(
+                            tx(
+                              context,
+                              'Lisää ${selected.length}',
+                              'Add ${selected.length}',
                             ),
                           ),
-                          for (final room in molaplanRooms)
-                            DropdownMenuItem(
-                              value: room.id,
-                              child: Text(
-                                room.placeId == null
-                                    ? room.name
-                                    : '${st.place(room.placeId)?.name ?? ''} · ${room.name}',
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                        ],
-                        onChanged: (v) {
-                          if (v != null) setState(() => destination = v);
-                        },
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    FilledButton.icon(
-                      key: const ValueKey('ha-add'),
-                      onPressed: selected.isEmpty || adding ? null : _add,
-                      icon: const Icon(Icons.add),
-                      label: Text(
-                        tx(
-                          context,
-                          'Lisää ${selected.length}',
-                          'Add ${selected.length}',
                         ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      tx(
+                        context,
+                        'Voit valita olemassa olevan huoneen. HA-alueen mukaan tuo laitteet vastaavaan huoneeseen ja luo huoneen vain, jos sitä ei vielä ole.',
+                        'You can choose an existing room. Matching Home Assistant areas reuses matching rooms and creates one only when needed.',
                       ),
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ],
                 ),

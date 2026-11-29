@@ -117,6 +117,35 @@ void main() {
     expect(env.sent, hasLength(1));
   });
 
+  test('live state edges ignore duplicate same-state events but keep rapid real pulses', () async {
+    eng = AutomationEngine(env, eventDrivenStates: true);
+    eng.update(
+      AutomationSettings(
+        automations: [
+          Automation(
+            name: 'Ovikello',
+            trigger: Trigger('state', {'tileId': 'bell', 'to': 'on'}),
+            actions: [ActionStep.notify('Ovikello', '')],
+            cooldownMin: 0,
+          ),
+        ],
+      ),
+    );
+
+    // The initial state is only a baseline. TileRuntime and AutomationState can both observe a
+    // LAN event; repeating the same value from both sources must not run it twice.
+    await eng.onTileState('bell', 'off');
+    await eng.onTileState('bell', 'on');
+    await eng.onTileState('bell', 'on');
+    await eng.onTileState('bell', 'on');
+    expect(env.sent, ['Ovikello||3|']);
+
+    // A genuine off→on pulse, even immediately after the previous one, is a new press.
+    await eng.onTileState('bell', 'off');
+    await eng.onTileState('bell', 'on');
+    expect(env.sent, ['Ovikello||3|', 'Ovikello||3|']);
+  });
+
   test('time trigger fires once per day, respects weekdays and condition', () async {
     eng.update(
       AutomationSettings(

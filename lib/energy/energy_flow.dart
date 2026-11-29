@@ -406,9 +406,26 @@ int? phaseIndexOf(TileConfig t) {
     return i < 0 ? null : i + 1;
   }
 
-  final fields = [t.read['jsonPath'], t.read['field'], t.read['key'], t.read['path']].whereType<String>().join(' ');
+  // HA entities commonly encode the phase only in the entity id, for example
+  // sensor.meter_phase_a_active_power or sensor.meter_l2_power. Include it so
+  // imported entities participate in the same phase suggestions as native meters.
+  final fields = [
+    t.read['entityId'],
+    t.read['jsonPath'],
+    t.read['field'],
+    t.read['key'],
+    t.read['path'],
+  ].whereType<String>().join(' ');
   final f = RegExp(r'(?:^|[^a-z])([abc])_(?:act_|active_)?power').firstMatch(fields.toLowerCase());
   if (f != null) return abc(f.group(1)!);
+  final namedField = RegExp(
+    r'(?:^|[^a-z0-9])(?:l|phase|ph|vaihe|channel|ch)[\s_.-]*([1-3abc])(?:$|[^a-z0-9])',
+    caseSensitive: false,
+  ).firstMatch(fields);
+  if (namedField != null) {
+    final n = abc(namedField.group(1)!) ?? int.tryParse(namedField.group(1)!);
+    if (n != null && n >= 1 && n <= 3) return n;
+  }
   final comp = t.read['comp'];
   if (comp is String) {
     final c = RegExp(r':([abc])$').firstMatch(comp);

@@ -202,6 +202,22 @@ class HomeAssistantDriver extends Driver {
     return coerce(state['state']);
   }
 
+  bool _sameValue(Object? a, Object? b) {
+    if (identical(a, b) || a == b) return true;
+    // Decoded JSON collections have new identities on every websocket frame.
+    try {
+      return jsonEncode(a) == jsonEncode(b);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  bool _isNoopStateEvent(Map<String, dynamic> event, Map<String, dynamic> spec) {
+    final old = event['old_state'];
+    if (old is! Map) return false; // A newly created entity has no previous state.
+    return _sameValue(_pick(Map<String, dynamic>.from(old), spec), _pick(event, spec));
+  }
+
   Future<Map<String, dynamic>> _getState(String entity) async {
     final r = await client
         .get(Uri.parse('$_base/api/states/$entity'), headers: _headers)
@@ -254,12 +270,40 @@ class HomeAssistantDriver extends Driver {
     final entity = spec.str('entityId');
     late StreamController<Object?> out;
     StreamSubscription? sub;
+    final duringStartup = <Map<String, dynamic>>[];
+    var ready = false;
     out = StreamController<Object?>(
       onListen: () async {
-        sub = _events.stream.where((e) => e['entity_id'] == entity).listen((e) => out.add(_pick(e, spec)));
+        // Subscribe to state_changed before taking the initial REST snapshot. Taking the snapshot
+        // first leaves a gap in which a short doorbell/motion pulse can go by unnoticed. Buffer
+        // events until the snapshot arrives, then seed the stream from the first event's old_state
+        // and replay every new_state in order.
+        sub = _events.stream.where((e) => e['entity_id'] == entity).listen((e) {
+          // HA emits state_changed for attribute-only changes too. Ignore them when this tile's
+          // selected value did not change, so an unrelated update cannot re-arm an edge trigger.
+          if (_isNoopStateEvent(e, spec)) return;
+          if (ready) {
+            out.add(_pick(e, spec));
+          } else {
+            // A very busy entity should not be able to grow this startup buffer without bound.
+            if (duringStartup.length == 256) duringStartup.removeAt(0);
+            duringStartup.add(e);
+          }
+        });
         try {
-          out.add(_pick(await _getState(entity), spec));
           await _ensureWs();
+          final initial = await _getState(entity);
+          if (duringStartup.isEmpty) {
+            out.add(_pick(initial, spec));
+          } else {
+            final old = duringStartup.first['old_state'];
+            out.add(_pick(old is Map ? Map<String, dynamic>.from(old) : initial, spec));
+            for (final event in duringStartup) {
+              out.add(_pick(event, spec));
+            }
+          }
+          duringStartup.clear();
+          ready = true;
         } catch (e) {
           out.addError(e);
         }
@@ -297,8 +341,10 @@ class HomeAssistantDriver extends Driver {
             if (data != null && ns is Map) {
               final st = Map<String, dynamic>.from(ns);
               st['entity_id'] = data['entity_id'];
+              // Keep old_state only as event metadata for watch() to establish the correct edge
+              // baseline when an event arrives while its initial snapshot is being fetched.
               _states[data['entity_id'] as String] = st;
-              _events.add(st);
+              _events.add({...st, 'old_state': data['old_state']});
             }
         }
       },

@@ -258,6 +258,10 @@ void main() {
       expect(ix('Grid', {'jsonPath': 'b_act_power'}), 2);
       expect(ix('Meter', {'path': '/emeter/2', 'jsonPath': 'power'}), 3);
       expect(ix('Meter', {'comp': 'em:0:a'}), 1);
+      expect(ix('Grid phase A', {'entityId': 'sensor.grid_phase_a_active_power'}), 1);
+      expect(ix('Grid phase B', {'entityId': 'sensor.grid_phase_b_active_power'}), 2);
+      expect(ix('Grid phase C', {'entityId': 'sensor.grid_phase_c_active_power'}), 3);
+      expect(ix('Grid L1', {'entityId': 'sensor.grid_l1_power'}), 1);
       expect(ix('Yhteensä'), isNull);
       expect(ix('Total power L1'), isNull);
       expect(ix('Sauna'), isNull);
@@ -277,6 +281,16 @@ void main() {
       expect(c.length, 1);
       expect(c.single.ids, ['p1', 'p2', 'p3']);
       expect(c.single.connectionId, 'x');
+
+      final haPhases = [
+        _v('ha1', 'Verkon teho A', conn: 'ha', read: {'entityId': 'sensor.grid_phase_a_active_power'}),
+        _v('ha2', 'Verkon teho B', conn: 'ha', read: {'entityId': 'sensor.grid_phase_b_active_power'}),
+        _v('ha3', 'Verkon teho C', conn: 'ha', read: {'entityId': 'sensor.grid_phase_c_active_power'}),
+      ];
+      final haCandidates = phaseCandidates(haPhases);
+      expect(haCandidates, hasLength(1));
+      expect(haCandidates.single.ids, ['ha1', 'ha2', 'ha3']);
+      expect(haPhases.every((t) => isFlowMeterTile(t)), isTrue);
     });
   });
 
@@ -394,6 +408,36 @@ void main() {
       expect(saved.gridSum.phases, isTrue);
       expect(saved.gridSum.ids, ['l1', 'l2', 'l3']);
       expect(saved.solarSum.parts.length, 2);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('editor: Home Assistant phase entity IDs can fill the whole-site grid', (tester) async {
+      final st = await appState(tester);
+      final s = _seed(st, phases: false);
+      final phaseIds = [
+        'sensor.whole_home_phase_a_active_power',
+        'sensor.whole_home_phase_b_active_power',
+        'sensor.whole_home_phase_c_active_power',
+      ];
+      for (var i = 0; i < 3; i++) {
+        s.tiles[i]
+          ..title = 'Verkon tehonmittaus ${i + 1}'
+          ..read = {'entityId': phaseIds[i]};
+      }
+      tester.view.physicalSize = const Size(600, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_host(st, EnergyFlowEditor(dashboard: s.d, initial: s.flow.copy())));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('flow-grid-suggest-0')), findsOneWidget);
+      expect(find.text('Mittari 3-vaihe'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('flow-grid-fill-0')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('flow-save')));
+      await tester.pumpAndSettle();
+      final saved = EnergyFlowConfig.fromRead(s.d.tiles.firstWhere((t) => t.id == s.flow.id).read);
+      expect(saved.gridSum.phases, isTrue);
+      expect(saved.gridSum.ids, ['l1', 'l2', 'l3']);
       await tester.pumpWidget(const SizedBox());
     });
 

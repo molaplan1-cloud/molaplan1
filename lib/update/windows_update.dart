@@ -313,10 +313,13 @@ Future<void> launchUpdater(
     if (start != null) {
       await start(powershell, args);
     } else {
-      // Keep stderr/stdout connected while the old app is still open. On Windows a PowerShell
-      // policy/argument error happens before the bundled script can write to update.log; detached
-      // mode discards that only useful diagnostic and leaves us with a misleading timeout.
-      final process = await Process.start(powershell, args, mode: ProcessStartMode.detachedWithStdio);
+      // Use a normal hidden child process, not ProcessStartMode.detachedWithStdio. On Windows,
+      // detached process creation can return a process that immediately exits without executing
+      // powershell.exe (reproduced with the same script and arguments). The script's own
+      // -WindowStyle Hidden keeps it out of sight, and Windows does not terminate child processes
+      // when Molaplan exits. Keep stdout/stderr connected until the updater confirms its startup so
+      // an execution-policy or argument failure is captured in update.log.
+      final process = await Process.start(powershell, args, mode: ProcessStartMode.normal);
       var stdoutClosed = false;
       var stderrClosed = false;
       void capture(Stream<List<int>> stream, String name, void Function() onDone) {
