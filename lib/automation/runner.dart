@@ -22,6 +22,7 @@ class AutomationHost {
     this.saveReminders,
     this.onNotice,
     this.listenCommands = true,
+    this.eventDrivenStates = false,
     PriceService? prices,
     DateTime Function()? clock,
   }) : push = push ?? NtfyPush() {
@@ -41,6 +42,7 @@ class AutomationHost {
       onChange: () => _changes.add(null),
       onReminderState: (st) => saveReminders?.call(jsonEncode(st)),
       onNotice: (n, r) => onNotice?.call(n, r),
+      eventDrivenStates: eventDrivenStates,
     );
   }
 
@@ -62,6 +64,7 @@ class AutomationHost {
   final Future<void> Function(String title, String body, int priority, String? tileId)? fallbackNotify;
   final void Function(String json)? saveHistory;
   final bool listenCommands;
+  final bool eventDrivenStates;
   late final PackageEnv env;
   late final AutomationEngine engine;
   final _changes = StreamController<void>.broadcast();

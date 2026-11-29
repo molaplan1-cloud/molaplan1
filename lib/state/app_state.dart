@@ -74,6 +74,7 @@ class AppState extends ChangeNotifier implements SyncHost {
        energyStore = energyStore ?? MemoryConfigStore(),
        historyStore = historyStore ?? MemoryConfigStore() {
     TileRuntime.observer = onTileValue;
+    TileRuntime.eventObserver = onTileEvent;
     TileRuntime.onIssue = (t, err) {
       if (!Plat.isWeb) return;
       browserHide.ping();
@@ -528,6 +529,13 @@ class AppState extends ChangeNotifier implements SyncHost {
       unitPriceAt,
     );
     _energySaveTimer ??= Timer(const Duration(seconds: 60), saveEnergy);
+  }
+
+  /// A live watch value is an edge event, unlike the regular observer which also handles reads
+  /// made by polling and log backfill. AutomationState further checks that this app actually
+  /// observed the connection on its own LAN before running local state rules.
+  void onTileEvent(TileConfig t, Object? v, [DateTime? at]) {
+    automations.onTileEvent(t, v, at);
   }
 
   /// R680 (t337u): energy flow nodes are recorded here whether or not the tile is shown.
@@ -2700,6 +2708,7 @@ class AppState extends ChangeNotifier implements SyncHost {
       TileRuntime.needsPrefill = null;
       TileRuntime.paused = null;
     }
+    if (TileRuntime.eventObserver == onTileEvent) TileRuntime.eventObserver = null;
     if (NtfyDeviceDriver.applySettings == _applyNtfyDeviceSettings) {
       NtfyDeviceDriver.applySettings = null;
       NtfyDeviceDriver.onEvent = null;

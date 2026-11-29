@@ -50,6 +50,8 @@ const tileIcons = <String, IconData>{
   'stop': Icons.stop_rounded,
   'pause': Icons.pause_rounded,
   'blinds': Icons.blinds_outlined,
+  'check': Icons.check_circle_outline,
+  'warning': Icons.warning_amber_rounded,
 };
 
 /// Names shown in the icon picker (fi, en).
@@ -120,6 +122,22 @@ IconData iconFor(TileConfig t) {
     case TileType.thermostat:
       return Icons.thermostat;
   }
+}
+
+/// HA status tiles may select a different icon for each live state (`read.stateIcons`).
+IconData iconForValue(TileConfig t, Object? value) {
+  final icons = t.read['stateIcons'];
+  if (icons is Map && value != null) {
+    final raw = '$value'.trim().toLowerCase();
+    final state = switch (raw) {
+      'true' || '1' || 'on' || 'open' || 'detected' || 'locked' => 'on',
+      'false' || '0' || 'off' || 'closed' || 'clear' || 'unlocked' => 'off',
+      _ => raw,
+    };
+    final icon = icons[raw] ?? icons[state];
+    if (icon is String && tileIcons[icon] != null) return tileIcons[icon]!;
+  }
+  return iconFor(t);
 }
 
 const palette = <int>[

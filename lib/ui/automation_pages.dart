@@ -369,6 +369,65 @@ Future<void> showRunHistory(BuildContext context, {String? onlyId}) => showModal
 
 // ---------------------------------------------------------------------------- templates
 
+Future<int?> _pickMotionOffDelay(BuildContext context) async {
+  final value = TextEditingController(text: '2');
+  var unit = 'min';
+  final seconds = await showDialog<int>(
+    context: context,
+    builder: (c) => StatefulBuilder(
+      builder: (c, set) => AlertDialog(
+        title: Text(tx(c, 'Milloin valot sammutetaan?', 'When should the lights turn off?')),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tx(c, 'Kun liikettä ei ole havaittu tämän ajan verran.', 'After no motion has been detected for this long.')),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    key: const ValueKey('motion-off-delay-value'),
+                    controller: value,
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(labelText: tx(c, 'Viive', 'Delay')),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    key: ValueKey('motion-off-delay-unit-$unit'),
+                    initialValue: unit,
+                    decoration: InputDecoration(labelText: tx(c, 'Yksikkö', 'Unit')),
+                    items: [
+                      DropdownMenuItem(value: 's', child: Text(tx(c, 'sekuntia', 'seconds'))),
+                      DropdownMenuItem(value: 'min', child: Text(tx(c, 'minuuttia', 'minutes'))),
+                    ],
+                    onChanged: (v) { if (v != null) set(() => unit = v); },
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(tx(c, 'Peruuta', 'Cancel'))),
+          FilledButton(
+            onPressed: () {
+              final n = int.tryParse(value.text.trim());
+              if (n == null || n < 1) return;
+              Navigator.pop(c, n * (unit == 'min' ? 60 : 1));
+            },
+            child: Text(tx(c, 'Jatka', 'Continue')),
+          ),
+        ],
+      ),
+    ),
+  );
+  value.dispose();
+  return seconds;
+}
+
 Future<void> showTemplatePicker(BuildContext context) async {
   final st = AppScope.read(context);
   final pick = await showModalBottomSheet<AutomationTemplate>(
@@ -439,9 +498,13 @@ Future<void> showTemplatePicker(BuildContext context) async {
       title: tx(context, 'Valitse syttyvät valot', 'Choose the lights to turn on'),
     );
     if (selectedLights == null || selectedLights.isEmpty || !context.mounted) return;
+    final offDelay = await _pickMotionOffDelay(context);
+    if (offDelay == null || !context.mounted) return;
+    final targets = [motion.first, ...selectedLights];
     await openAutomationEditor(
       context,
-      existing: pick.build([motion.first, ...selectedLights], lang: langOf(context)),
+      existing: pick.build(targets, lang: langOf(context)),
+      companions: [pick.buildMotionLightsOff(targets, offDelay, lang: langOf(context))],
       isNew: true,
     );
     return;
@@ -568,16 +631,22 @@ Future<List<String>?> pickTiles(
 
 // ---------------------------------------------------------------------------- automation editor
 
-Future<void> openAutomationEditor(BuildContext context, {Automation? existing, bool isNew = false}) => Navigator.push(
+Future<void> openAutomationEditor(
+  BuildContext context, {
+  Automation? existing,
+  List<Automation> companions = const [],
+  bool isNew = false,
+}) => Navigator.push(
   context,
   MaterialPageRoute(
-    builder: (_) => AutomationEditor(initial: existing, isNew: isNew || existing == null),
+    builder: (_) => AutomationEditor(initial: existing, companions: companions, isNew: isNew || existing == null),
   ),
 );
 
 class AutomationEditor extends StatefulWidget {
-  const AutomationEditor({super.key, this.initial, this.isNew = true});
+  const AutomationEditor({super.key, this.initial, this.companions = const [], this.isNew = true});
   final Automation? initial;
+  final List<Automation> companions;
   final bool isNew;
 
   @override
@@ -733,6 +802,9 @@ class _AutomationEditorState extends State<AutomationEditor> {
                   onPressed: () async {
                     _fillName(st);
                     await st.automations.saveAutomation(a);
+                    for (final companion in widget.companions) {
+                      await st.automations.saveAutomation(companion);
+                    }
                     if (context.mounted) Navigator.pop(context);
                   },
                   child: Text(tx(context, 'Tallenna', 'Save'), overflow: TextOverflow.ellipsis),
@@ -813,6 +885,17 @@ Widget _field(
 
 num? _num(String s) => num.tryParse(s.replaceAll(',', '.').trim());
 
+String _triggerDelayUnit(Map<String, dynamic> args) {
+  if (args['forUnit'] == 's' || args['forUnit'] == 'min') return '${args['forUnit']}';
+  final seconds = (args['forSeconds'] as num?)?.toInt() ?? 0;
+  return seconds >= 60 && seconds % 60 == 0 ? 'min' : 's';
+}
+
+int _triggerDelayValue(Map<String, dynamic> args) {
+  final seconds = (args['forSeconds'] as num?)?.toInt() ?? 0;
+  return _triggerDelayUnit(args) == 'min' ? seconds ~/ 60 : seconds;
+}
+
 List<(String, String)> _tileItems(BuildContext context, AppState st, {bool Function(TileConfig)? where}) {
   final l = [
     for (final t in _allTiles(st))
@@ -887,6 +970,36 @@ class TriggerEditor extends StatelessWidget {
             ('on', tx(context, 'päälle / hälyttää', 'on / alarm')),
             ('off', tx(context, 'pois / rauhoittuu', 'off / calm')),
           ], (v) => set('to', v)),
+          Row(
+            children: [
+              Expanded(
+                child: _field(
+                  'trigger-for-value',
+                  tx(context, 'Viive', 'Delay'),
+                  _triggerDelayValue(a),
+                  (v) => set('forSeconds', (int.tryParse(v.trim()) ?? 0) * _triggerDelayFactor(a)),
+                  number: true,
+                  helper: tx(context, 'Pidä tilaa näin kauan ennen käynnistystä.', 'Keep this state for this long before triggering.'),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _drop<String>(
+                  'trigger-for-unit',
+                  tx(context, 'Yksikkö', 'Unit'),
+                  _triggerDelayUnit(a),
+                  [
+                    ('s', tx(context, 'sekuntia', 'seconds')),
+                    ('min', tx(context, 'minuuttia', 'minutes')),
+                  ],
+                  (u) {
+                    final n = _triggerDelayValue(a);
+                    onChanged(Trigger(trigger.kind, {...a, 'forUnit': u, 'forSeconds': n * (u == 'min' ? 60 : 1)}));
+                  },
+                ),
+              ),
+            ],
+          ),
         ]);
       case 'time':
         fields.addAll([

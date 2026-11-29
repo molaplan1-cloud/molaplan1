@@ -1097,7 +1097,7 @@ class _TileWidgetState extends State<TileWidget> {
       _ when t.sensor != null => null,
       _ => '${_format(r.value)}${t.unit.isEmpty || r.value == null ? '' : ' ${t.unit}'}',
     };
-    final icon = Icon(iconFor(t), color: accent);
+    final icon = Icon(iconForValue(t, r.value), color: accent);
     return MotionCard(
       key: ValueKey('mini-${t.id}'),
       color: t.type == TileType.toggle && on
@@ -1359,7 +1359,7 @@ class _TileWidgetState extends State<TileWidget> {
                 height: compact ? 26 : null,
                 child: Row(
                   children: [
-                    Icon(iconFor(t), size: compact ? 18 : 22, color: accent ?? cs.onSurfaceVariant),
+                    Icon(iconForValue(t, r.value), size: compact ? 18 : 22, color: accent ?? cs.onSurfaceVariant),
                     const Spacer(),
                     if (canMoveToRoom)
                       PopupMenuButton<String>(

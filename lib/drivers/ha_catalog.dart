@@ -655,6 +655,16 @@ List<TileConfig> haTilesForPicked(
       }
     }
     used.add(e.entityId);
+    if (e.domain == 'light' && presentationByEntity[e.entityId] == 'button') {
+      out.add(TileConfig(
+        type: TileType.button,
+        title: e.name,
+        icon: 'lightbulb',
+        connectionId: connId,
+        commands: [CommandStep(connectionId: connId, spec: {'service': 'light.turn_on', 'entityId': e.entityId})],
+      ));
+      continue;
+    }
     if (e.domain == 'light' && presentationByEntity[e.entityId] == 'slider') {
       out.add(
         TileConfig(
@@ -697,6 +707,35 @@ List<TileConfig> haTilesForPicked(
       continue;
     }
     out.addAll(haTilesFor(e, connId, lang, cameraConnId: cameraConnId));
+  }
+  // R611: imported Home Assistant entities keep their selected presentation in the tile config,
+  // so it can be changed later without reconnecting the integration.
+  final entityById = {for (final e in {...all, ...picked}) e.entityId: e};
+  for (final tile in out) {
+    final entityId = '${tile.read['entityId'] ?? ''}';
+    final e = entityById[entityId];
+    final presentation = presentationByEntity[entityId];
+    if (e == null || presentation == null) continue;
+    if (presentation == 'gauge' || presentation == 'trend' || presentation == 'gauge_trend') {
+      if (tile.type == TileType.value) tile.display = presentation;
+    } else if (presentation == 'value') {
+      if (tile.type == TileType.toggle || tile.sensor != null) {
+        tile.type = TileType.value;
+        tile.sensor = null;
+        tile.onCommand = null;
+        tile.offCommand = null;
+        tile.commands = [];
+        tile.valueMap = tr(lang, 'on=Päällä;off=Pois', 'on=On;off=Off');
+      }
+      tile.display = 'value';
+    } else if (presentation == 'icon') {
+      tile.read = {
+        ...tile.read,
+        'stateIcons': e.domain == 'binary_sensor'
+            ? {'on': 'warning', 'off': 'check', 'true': 'warning', 'false': 'check'}
+            : {'on': 'lightbulb', 'off': 'power', 'true': 'lightbulb', 'false': 'power'},
+      };
+    }
   }
   return out;
 }
