@@ -1686,7 +1686,16 @@ class AppState extends ChangeNotifier implements SyncHost {
   List<OwnBridge> get ownBridges => remote.ownBridges(
     vault: account.accountBridges,
     accountHome: account.vaultHome,
+    bridgeNames: config.bridgeNames,
   );
+
+  Future<void> renameBridge(OwnBridge bridge, String name) async {
+    final cleaned = name.trim();
+    if (cleaned.isEmpty) return;
+    config.bridgeNames[bridge.home] = cleaned;
+    await save();
+    notifyListeners();
+  }
 
   Future<void> _persistSecrets(ConnectionConfig c) async {
     for (final k in descriptorFor(c.type).secretKeys) {
@@ -2003,6 +2012,22 @@ class AppState extends ChangeNotifier implements SyncHost {
     }
     await save();
     notifyListeners();
+  }
+
+  /// Moves a device tile to another room in the same physical place.
+  Future<bool> moveTileToRoom(
+    TileConfig tile, {
+    required Dashboard from,
+    required Dashboard to,
+  }) async {
+    if (from.id == to.id || from.placeId != to.placeId) return false;
+    final index = from.tiles.indexWhere((candidate) => candidate.id == tile.id);
+    if (index < 0 || to.tiles.any((candidate) => candidate.id == tile.id)) return false;
+    final moved = from.tiles.removeAt(index);
+    to.tiles.add(moved);
+    await save();
+    notifyListeners();
+    return true;
   }
 
   Future<void> deleteTile(Dashboard d, String tileId) async {

@@ -120,6 +120,7 @@ void main() {
       );
       final cfg = AppConfig(
         connections: [c],
+        bridgeNames: {'bridge-1': 'Varaston kotisilta'},
         dashboards: [
           Dashboard(name: 'Koti', tiles: [tile]),
         ],
@@ -127,6 +128,7 @@ void main() {
       final j = jsonEncode(cfg.toJson());
       expect(j.contains('"password"'), isFalse);
       final back = AppConfig.fromJson(jsonDecode(j));
+      expect(back.bridgeNames['bridge-1'], 'Varaston kotisilta');
       expect(back.connections.single.settings['host'], '1.2.3.4');
       final t = back.dashboards.single.tiles.single;
       expect(t.type, TileType.toggle);

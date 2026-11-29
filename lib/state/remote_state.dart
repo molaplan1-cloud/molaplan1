@@ -388,6 +388,7 @@ class RemoteState extends ChangeNotifier {
   List<OwnBridge> ownBridges({
     List<Map<String, dynamic>> vault = const [],
     Map<String, dynamic>? accountHome,
+    Map<String, String> bridgeNames = const {},
   }) {
     final out = <String, OwnBridge>{};
     void add(Map<String, dynamic>? grant, {Map<String, dynamic>? known}) {
@@ -396,8 +397,7 @@ class RemoteState extends ChangeNotifier {
       final had = out[home];
       out[home] = OwnBridge(
         home: home,
-        name:
-            '${known?['name'] ?? had?.known?['name'] ?? grant?['name'] ?? had?.name ?? 'Koti'}',
+        name: '${bridgeNames[home] ?? known?['name'] ?? had?.known?['name'] ?? grant?['name'] ?? had?.name ?? 'Koti'}',
         grant: grant!['token'] == null ? had?.grant : grant,
         known: known ?? had?.known,
       );
@@ -419,7 +419,7 @@ class RemoteState extends ChangeNotifier {
       final had = out[me.home];
       out[me.home] = OwnBridge(
         home: me.home,
-        name: me.homeName,
+        name: bridgeNames[me.home] ?? me.homeName,
         grant: had?.grant,
         known: had?.known,
         self: true,

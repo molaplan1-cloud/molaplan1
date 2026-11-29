@@ -224,8 +224,9 @@ Future<void> showAwaySheet(
 );
 
 class TileWidget extends StatefulWidget {
-  const TileWidget({super.key, required this.tile, this.editing = false, this.control = false});
+  const TileWidget({super.key, required this.tile, this.dashboard, this.editing = false, this.control = false});
   final TileConfig tile;
+  final Dashboard? dashboard;
   final bool editing;
 
   /// Shown in the control view: no details dialog when the view is locked.
@@ -838,6 +839,45 @@ class _TileWidgetState extends State<TileWidget> {
     );
   }
 
+  Future<void> _moveToRoom() async {
+    final from = widget.dashboard;
+    if (from == null) return;
+    final st = AppScope.read(context);
+    final destinations = st.config.dashboards
+        .where((room) => room.placeId == from.placeId && room.id != from.id)
+        .toList();
+    if (destinations.isEmpty) {
+      showSnack(context, tx(context, 'Lisää ensin toinen huone tai alue tähän paikkaan.', 'Add another room or area to this place first.'));
+      return;
+    }
+    final destination = await showDialog<Dashboard>(
+      context: context,
+      builder: (dialog) => SimpleDialog(
+        title: Text(tx(context, 'Siirrä huoneeseen tai alueelle', 'Move to room or area')),
+        children: [
+          for (final room in destinations)
+            SimpleDialogOption(
+              key: ValueKey('tile-move-room-${t.id}-${room.id}'),
+              onPressed: () => Navigator.pop(dialog, room),
+              child: Row(
+                children: [
+                  const Icon(Icons.meeting_room_outlined),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(room.name)),
+                  const Icon(Icons.chevron_right),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+    if (destination == null || !mounted) return;
+    final moved = await st.moveTileToRoom(t, from: from, to: destination);
+    if (moved && mounted) {
+      showSnack(context, tx(context, 'Laite siirretty huoneeseen ${destination.name}.', 'Device moved to ${destination.name}.'));
+    }
+  }
+
   double? _brightDrag;
 
   @override
@@ -1147,6 +1187,13 @@ class _TileWidgetState extends State<TileWidget> {
         : connection?.settings['viaBridge'] == true
         ? st.remote.paired?.name
         : null;
+    final room = widget.dashboard;
+    final canMoveToRoom = !widget.editing &&
+        !(widget.control && st.viewLocked) &&
+        room != null &&
+        st.config.dashboards.any(
+          (candidate) => candidate.placeId == room.placeId && candidate.id != room.id,
+        );
     return Material(
       type: MaterialType.transparency,
       child: InkWell(
@@ -1163,6 +1210,30 @@ class _TileWidgetState extends State<TileWidget> {
                   children: [
                     Icon(iconFor(t), size: compact ? 18 : 22, color: accent ?? cs.onSurfaceVariant),
                     const Spacer(),
+                    if (canMoveToRoom)
+                      PopupMenuButton<String>(
+                        key: ValueKey('tile-menu-${t.id}'),
+                        tooltip: tx(context, 'Laitteen valikko', 'Device menu'),
+                        padding: EdgeInsets.zero,
+                        constraints: const BoxConstraints(minWidth: 26, minHeight: 26),
+                        iconSize: 18,
+                        onSelected: (action) {
+                          if (action == 'move-room') _moveToRoom();
+                        },
+                        itemBuilder: (menu) => [
+                          PopupMenuItem(
+                            key: ValueKey('tile-menu-move-room-${t.id}'),
+                            value: 'move-room',
+                            child: Row(
+                              children: [
+                                const Icon(Icons.drive_file_move_outlined),
+                                const SizedBox(width: 10),
+                                Text(tx(menu, 'Siirrä huoneeseen/alueelle', 'Move to room/area')),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
                     if (bridgeLabel != null)
                       Tooltip(
                         key: ValueKey('tile-bridge-route-${t.id}'),

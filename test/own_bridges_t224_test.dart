@@ -92,6 +92,7 @@ void main() {
     test('one row per home: vault bridges, account home and the paired home; grants kept', () {
       final r = RemoteState(store: MemorySecretStore())..paired = fakeHome(); // home 000…, 'Mökki'
       final list = r.ownBridges(
+        bridgeNames: {varasto: 'Varaston silta'},
         vault: [
           {
             'home': varasto,
@@ -105,7 +106,7 @@ void main() {
         ],
         accountHome: grantFor(mokki, 'Kesämökki'),
       );
-      expect(list.map((b) => b.name), ['Kesämökki', 'Koti', 'Varasto']);
+      expect(list.map((b) => b.name), ['Kesämökki', 'Koti', 'Varaston silta']);
       expect(list.firstWhere((b) => b.home == varasto).grant!['token'], 'tok-$varasto');
       expect(list.firstWhere((b) => b.home == koti).grant!['token'], 't', reason: 'paired credential');
       expect(list.firstWhere((b) => b.home == koti).known!['app'], '0.9.1');
