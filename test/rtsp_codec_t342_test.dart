@@ -159,7 +159,7 @@ void main() {
       );
       expect(
         rtspNetworkNote(bridgeConfigured: false, awayFromBridge: false, cameraAnsweredHere: false),
-        'network: bridge none, on the bridge network or unknown',
+        'network: bridge none, camera network is local or not yet checked',
       );
     });
   });
