@@ -1205,7 +1205,7 @@ class _TileWidgetState extends State<TileWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(
-                height: compact ? 32 : null,
+                height: compact ? 26 : null,
                 child: Row(
                   children: [
                     Icon(iconFor(t), size: compact ? 18 : 22, color: accent ?? cs.onSurfaceVariant),
@@ -1215,7 +1215,7 @@ class _TileWidgetState extends State<TileWidget> {
                         key: ValueKey('tile-menu-${t.id}'),
                         tooltip: tx(context, 'Laitteen valikko', 'Device menu'),
                         padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                        constraints: const BoxConstraints(minWidth: 26, minHeight: 26),
                         iconSize: 18,
                         onSelected: (action) {
                           if (action == 'move-room') _moveToRoom();
