@@ -13429,5 +13429,10 @@
  "s56881dea1d": "Uue asukoha nimi",
  "s885f66977f": "Kas muuta selle asukoha kodusilda?",
  "s1bb8347275": "Valitud kodusild määratakse siia. Praegune kodusild eemaldatakse, kuid ruumid ja seadmed jäävad alles.",
- "sec76a8e4ad": "Taastati valitud asukohta: {p0} ruumi"
+ "sec76a8e4ad": "Taastati valitud asukohta: {p0} ruumi",
+ "sf360abb500": "Kodussilla kaudu",
+ "sab1c3db144": "Kaardid",
+ "s471dd9b52f": "silla kaudu",
+ "s8bce6fe492": "kaarte",
+ "sbb14cf86c8": "Ahenda külgmenüü"
 }

@@ -4282,6 +4282,11 @@ const l10nFi = <String>[
   'Vaihda paikan kotisilta?',
   'Valittu kotisilta liitetään tähän paikkaan. Nykyinen kotisilta irrotetaan, mutta huoneet ja laitteet säilyvät.',
   'Palautettu valittuun paikkaan: {p0} huonetta',
+  'Kotisillan kautta',
+  'Kortteja',
+  'sillan kautta',
+  'kortteja',
+  'Kutista sivuvalikko',
 ];
 
 const l10nEn = <String>[
@@ -8565,6 +8570,11 @@ const l10nEn = <String>[
   'Change this place’s home bridge?',
   'The selected bridge will be assigned here. The current bridge will be unlinked; rooms and devices will remain.',
   'Restored to the selected place: {p0} rooms',
+  'Through bridges',
+  'Cards',
+  'through bridge',
+  'cards',
+  'Collapse sidebar',
 ];
 
 const l10nSv = <String>[
@@ -12848,6 +12858,11 @@ const l10nSv = <String>[
   'Byta hemcentral för platsen?',
   'Den valda hemcentralen kopplas hit. Den nuvarande kopplas bort; rum och enheter finns kvar.',
   'Återställde till vald plats: {p0} rum',
+  'Via hembron',
+  'Kort',
+  'via bron',
+  'kort',
+  'Minimera sidomenyn',
 ];
 
 const l10nEt = <String>[
@@ -17131,6 +17146,11 @@ const l10nEt = <String>[
   'Kas muuta selle asukoha kodusilda?',
   'Valitud kodusild määratakse siia. Praegune kodusild eemaldatakse, kuid ruumid ja seadmed jäävad alles.',
   'Taastati valitud asukohta: {p0} ruumi',
+  'Kodussilla kaudu',
+  'Kaardid',
+  'silla kaudu',
+  'kaarte',
+  'Ahenda külgmenüü',
 ];
 
 const l10nEs = <String>[
@@ -21414,6 +21434,11 @@ const l10nEs = <String>[
   '¿Cambiar el puente doméstico del lugar?',
   'El puente seleccionado se asignará aquí. El actual se desvinculará; las habitaciones y los dispositivos se conservarán.',
   'Restaurado en el lugar seleccionado: {p0} habitaciones',
+  'A través de puentes',
+  'Tarjetas',
+  'a través del puente',
+  'tarjetas',
+  'Contraer menú lateral',
 ];
 
 const l10nTables = <String, List<String>>{'sv': l10nSv, 'et': l10nEt, 'es': l10nEs};

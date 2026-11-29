@@ -23405,6 +23405,30 @@
  "sec76a8e4ad": "Restored to the selected place: {p0} rooms",
  "@sec76a8e4ad": {
   "description": "fi: Palautettu valittuun paikkaan: {p0} huonetta",
-  "placeholders": {"p0": {"type": "String"}}
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "sf360abb500": "Through bridges",
+ "@sf360abb500": {
+  "description": "fi: Kotisillan kautta"
+ },
+ "sab1c3db144": "Cards",
+ "@sab1c3db144": {
+  "description": "fi: Kortteja"
+ },
+ "s471dd9b52f": "through bridge",
+ "@s471dd9b52f": {
+  "description": "fi: sillan kautta"
+ },
+ "s8bce6fe492": "cards",
+ "@s8bce6fe492": {
+  "description": "fi: kortteja"
+ },
+ "sbb14cf86c8": "Collapse sidebar",
+ "@sbb14cf86c8": {
+  "description": "fi: Kutista sivuvalikko"
  }
 }

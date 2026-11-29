@@ -486,11 +486,17 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
                         'Molaplan etsii kotiverkosta laitteet, jotka se tunnistaa.',
                         'Molaplan looks for devices it recognises on your home network.',
                       )
-                    : known.isEmpty
+                    : known.isEmpty && addableCount == 0
                     ? tx(
                         context,
                         'Tunnettuja laitteita ei löytynyt. Valitse merkki alta.',
                         'No known devices found. Pick the brand below.',
+                      )
+                    : known.isEmpty
+                    ? tx(
+                        context,
+                        'Löytyi $addableCount lisättävää laitetta. Valitse laite, niin Molaplan hakee sen kortit.',
+                        'Found $addableCount devices that can be added. Choose one and Molaplan will find its cards.',
                       )
                     : tx(context, 'Löytyi $known.length tunnettua laitetta; $addableCount voi lisätä. Valitse laite, niin Molaplan hakee sen kortit.', 'Found $known.length recognised devices; $addableCount can be added. Choose one and Molaplan will find its cards.'),
               ),

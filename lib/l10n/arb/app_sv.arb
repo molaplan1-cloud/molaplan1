@@ -13381,5 +13381,10 @@
  "s56881dea1d": "Namn på den nya platsen",
  "s885f66977f": "Byta hemcentral för platsen?",
  "s1bb8347275": "Den valda hemcentralen kopplas hit. Den nuvarande kopplas bort; rum och enheter finns kvar.",
- "sec76a8e4ad": "Återställde till vald plats: {p0} rum"
+ "sec76a8e4ad": "Återställde till vald plats: {p0} rum",
+ "sf360abb500": "Via hembron",
+ "sab1c3db144": "Kort",
+ "s471dd9b52f": "via bron",
+ "s8bce6fe492": "kort",
+ "sbb14cf86c8": "Minimera sidomenyn"
 }

@@ -29,7 +29,7 @@ void _size(WidgetTester tester, Size s) {
 }
 
 void main() {
-  testWidgets('t245u wide: places stay left, rooms are selected at the top, feature navigation remains visible', (
+  testWidgets('t245u wide: places stay left, rooms are selected at the top, features are behind the gear menu', (
     tester,
   ) async {
     _size(tester, const Size(1280, 800));
@@ -39,8 +39,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('control-view')), findsOneWidget);
     expect(find.byKey(const ValueKey('side-nav')), findsOneWidget);
-    expect(find.byKey(const ValueKey('nav-connections')), findsOneWidget);
-    expect(find.byKey(const ValueKey('nav-automations')), findsOneWidget);
+    expect(find.byKey(const ValueKey('nav-connections')), findsNothing);
+    expect(find.byKey(const ValueKey('nav-automations')), findsNothing);
     // Pick a place in the side menu, then a room at the top.
     final place = st.place(k.placeId)!;
     await tester.tap(find.byKey(ValueKey('nav-place-${place.id}')));
@@ -53,7 +53,9 @@ void main() {
     await tester.tap(find.byKey(ValueKey('room-tab-all-${place.id}')));
     await tester.pumpAndSettle();
     expect(find.text('Valot'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('nav-connections')));
+    await tester.tap(find.byKey(const ValueKey('home-settings-menu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Yhteydet').last);
     await tester.pumpAndSettle();
     expect(find.byType(ConnectionsPage), findsOneWidget);
   });
@@ -113,8 +115,8 @@ void main() {
     await tester.tap(burger);
     await tester.pumpAndSettle();
     expect(find.byType(Drawer), findsOneWidget);
-    expect(find.byKey(const ValueKey('nav-connections')), findsOneWidget);
-    expect(find.byKey(const ValueKey('nav-smart-heating')), findsOneWidget);
+    expect(find.byKey(const ValueKey('nav-connections')), findsNothing);
+    expect(find.byKey(const ValueKey('nav-smart-heating')), findsNothing);
   });
 
   testWidgets('t245u: Asetukset → Yhteydet without Edistyneet', (tester) async {

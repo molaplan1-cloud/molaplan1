@@ -339,7 +339,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('onboarding-skip')));
       await tester.pumpAndSettle();
       expect(st.config.onboardingDone, isTrue);
-      expect(find.byKey(const ValueKey('empty-add-device')), findsOneWidget);
+      expect(find.byKey(const ValueKey('empty-add-tile')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('home-settings-menu')));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Asetukset'));
