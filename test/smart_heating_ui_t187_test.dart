@@ -54,13 +54,11 @@ void main() {
     final st = await _state();
     await tester.pumpWidget(MolaplanApp(key: UniqueKey(), state: st));
     await _settle(tester);
-    // Simple mode: the home menu has it right after Automaatiot.
+    // Features remain available from the gear menu.
     await tester.tap(find.byKey(const ValueKey('control-menu')));
     await _settle(tester);
     expect(find.byKey(const ValueKey('control-heating')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('home-settings-menu')));
-    await _settle(tester);
-    await tester.tap(find.text('Älykäs lämmitys'));
+    await tester.tap(find.byKey(const ValueKey('control-heating')));
     await _settle(tester);
     expect(find.text('Aloita kartoitus'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('sh-start')));
@@ -171,7 +169,7 @@ void main() {
     await _settle(tester);
     await tester.tap(find.byKey(const ValueKey('control-edit')));
     await _settle(tester);
-    await tester.tap(find.byKey(const ValueKey('control-heating')));
+    await tester.tap(find.text('Älykäs lämmitys'));
     await _settle(tester);
     expect(find.text('Aloita kartoitus'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());

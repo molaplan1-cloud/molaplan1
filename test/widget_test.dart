@@ -14,7 +14,7 @@ void main() {
     await st.setOnboardingDone(true);
     await st.setAdvanced(true);
     await st.upsertConnection(ConnectionConfig(name: 'API', type: 'http', settings: {'baseUrl': 'http://127.0.0.1:9'}));
-    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.physicalSize = const Size(1200, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MolaplanApp(state: st));
