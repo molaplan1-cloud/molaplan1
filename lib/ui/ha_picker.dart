@@ -55,6 +55,7 @@ class HaEntityPickerPage extends StatefulWidget {
 }
 
 class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
+  static const _haAreasDestination = '__ha_areas__';
   HaCatalog? cat;
   String? error;
   String query = '';
@@ -62,7 +63,7 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
   String? domain;
   bool showAll = false;
   bool showAlreadyAdded = false;
-  bool byRoom = true;
+  String destination = _haAreasDestination;
   final selected = <String>{};
   bool adding = false;
   late final _searchCtl = TextEditingController(
@@ -139,6 +140,81 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
     final picked = c.entities
         .where((e) => selected.contains(e.entityId))
         .toList();
+    final dimmableLights = picked.where((e) {
+      if (e.domain != 'light') return false;
+      final modes = e.attributes['supported_color_modes'];
+      return (modes is List && modes.any((m) => m != 'onoff')) ||
+          e.attributes['brightness'] != null;
+    }).toList();
+    final presentationByEntity = <String, String>{};
+    if (dimmableLights.isNotEmpty) {
+      final choices = {for (final e in dimmableLights) e.entityId: 'switch'};
+      final selectedChoices = await showDialog<Map<String, String>>(
+        context: context,
+        builder: (dialogContext) => StatefulBuilder(
+          builder: (context, setDialogState) => AlertDialog(
+            title: Text(tx(context, 'Valitse valojen ohjaus', 'Choose how to control lights')),
+            content: SizedBox(
+              width: 440,
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(tx(
+                      context,
+                      'Valitse jokaiselle himmennettävälle valolle kytkin tai kirkkauden liukusäädin.',
+                      'Choose a switch or brightness slider for each dimmable light.',
+                    )),
+                  ),
+                  for (final light in dimmableLights)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: DropdownButtonFormField<String>(
+                        key: ValueKey('ha-light-presentation-${light.entityId}'),
+                        initialValue: choices[light.entityId],
+                        isExpanded: true,
+                        decoration: InputDecoration(
+                          labelText: light.name,
+                          isDense: true,
+                        ),
+                        items: [
+                          DropdownMenuItem(
+                            value: 'switch',
+                            child: Text(tx(context, 'Kytkin · päälle ja pois', 'Switch · on and off')),
+                          ),
+                          DropdownMenuItem(
+                            value: 'slider',
+                            child: Text(tx(context, 'Himmennin · kirkkauden liukusäädin', 'Dimmer · brightness slider')),
+                          ),
+                        ],
+                        onChanged: (value) {
+                          if (value != null) setDialogState(() => choices[light.entityId] = value);
+                        },
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: Text(tx(context, 'Peruuta', 'Cancel')),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, Map<String, String>.of(choices)),
+                child: Text(tx(context, 'Jatka', 'Continue')),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (selectedChoices == null || !mounted) {
+        if (mounted) setState(() => adding = false);
+        return;
+      }
+      presentationByEntity.addAll(selectedChoices);
+    }
     final cam = picked.any((e) => e.domain == 'camera')
         ? ConnectionConfig(
             name: 'Home Assistant – ${tx(context, 'kamerat', 'cameras')}',
@@ -150,11 +226,6 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
             secrets: {'token': widget.connection.secrets['token'] ?? ''},
           )
         : null;
-    final groups = <String?, List<HaEntity>>{};
-    for (final e in picked) {
-      groups.putIfAbsent(byRoom ? e.areaName : null, () => []).add(e);
-    }
-    var count = 0;
     // Entities without an area go to the view the user came from (or 'Koti') – never to a new
     // integration-named view (t138u).
     final home =
@@ -163,24 +234,52 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
             .where((x) => x.name == tx(context, 'Koti', 'Home'))
             .firstOrNull ??
         st.config.dashboards.first;
+    final chosenRoom = destination == _haAreasDestination
+        ? null
+        : st.config.dashboards.where((x) => x.id == destination).firstOrNull;
+    final groups = <String?, List<HaEntity>>{};
+    for (final e in picked) {
+      groups.putIfAbsent(
+        chosenRoom != null ? null : e.areaName,
+        () => [],
+      ).add(e);
+    }
+    var count = 0;
     final created = <Dashboard>[];
     for (final g in groups.entries) {
-      Dashboard? d = home;
-      if (g.key != null) {
+      Dashboard? d = chosenRoom ?? home;
+      if (chosenRoom == null && g.key != null) {
+        final areaName = g.key!.trim();
         d = st.config.dashboards
-            .where((x) => x.name.toLowerCase() == g.key!.toLowerCase())
+            .where((x) =>
+                x.placeId == home.placeId &&
+                x.name.trim().toLowerCase() == areaName.toLowerCase())
             .firstOrNull;
+        // Older imports created a dashboard from the HA area name without assigning it to a
+        // physical place. Attach that room to this import's place so it appears in the room row,
+        // stays editable, and its devices are visible in the place view.
         if (d == null) {
-          final only =
-              st.config.dashboards.length == 1 &&
+          final legacy = st.config.dashboards
+              .where((x) =>
+                  x.placeId == null &&
+                  x.name.trim().toLowerCase() == areaName.toLowerCase())
+              .firstOrNull;
+          if (legacy != null && home.placeId != null) {
+            await st.setDashboardPlace(legacy, home.placeId);
+            d = legacy;
+          }
+        }
+        if (d == null) {
+          final only = st.config.dashboards.length == 1 &&
               st.config.dashboards.first.tiles.isEmpty &&
+              st.config.dashboards.first.placeId == home.placeId &&
               !groups.containsKey(null);
           if (only) {
-            // The empty default view becomes the first room.
+            // Reuse the empty default room as the first imported HA room.
             d = st.config.dashboards.first;
-            await st.renameDashboard(d, g.key!);
+            await st.renameDashboard(d, areaName);
           } else {
-            d = await st.addDashboard(g.key!);
+            d = await st.addDashboard(areaName, placeId: home.placeId);
             created.add(d);
           }
         }
@@ -191,6 +290,7 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
         lang,
         cameraConnId: cam?.id,
         all: c.entities,
+        presentationByEntity: presentationByEntity,
       );
       count += tiles.length;
       await st.applyTemplate(TemplateResult([?cam], tiles), into: d);
@@ -210,6 +310,8 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final st = AppScope.of(context);
+    final molaplanRooms = st.config.dashboards;
     final c = cat;
     return Scaffold(
       appBar: AppBar(
@@ -263,26 +365,43 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
                 child: Row(
                   children: [
-                    if (c.areas.isNotEmpty)
-                      Flexible(
-                        child: CheckboxListTile(
-                          key: const ValueKey('ha-by-room'),
-                          contentPadding: EdgeInsets.zero,
-                          controlAffinity: ListTileControlAffinity.leading,
-                          dense: true,
-                          value: byRoom,
-                          onChanged: (v) => setState(() => byRoom = v == true),
-                          title: Text(
-                            tx(
-                              context,
-                              'Huoneittain omiin näkymiin',
-                              'One view per room',
+                    Expanded(
+                      child: DropdownButtonFormField<String>(
+                        key: const ValueKey('ha-destination'),
+                        initialValue: destination,
+                        isExpanded: true,
+                        decoration: InputDecoration(
+                          labelText: tx(context, 'Molaplanin huone', 'Molaplan room'),
+                          isDense: true,
+                        ),
+                        items: [
+                          DropdownMenuItem(
+                            value: _haAreasDestination,
+                            child: Text(
+                              tx(
+                                context,
+                                'HA-alueen mukaan',
+                                'Match Home Assistant areas',
+                              ),
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
-                        ),
-                      )
-                    else
-                      const Spacer(),
+                          for (final room in molaplanRooms)
+                            DropdownMenuItem(
+                              value: room.id,
+                              child: Text(
+                                room.placeId == null
+                                    ? room.name
+                                    : '${st.place(room.placeId)?.name ?? ''} · ${room.name}',
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                        ],
+                        onChanged: (v) {
+                          if (v != null) setState(() => destination = v);
+                        },
+                      ),
+                    ),
                     const SizedBox(width: 8),
                     FilledButton.icon(
                       key: const ValueKey('ha-add'),
@@ -352,11 +471,11 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
                   child: DropdownButton<String?>(
                     key: const ValueKey('ha-area'),
                     value: area,
-                    hint: Text(tx(context, 'Kaikki huoneet', 'All rooms')),
+                    hint: Text(tx(context, 'HA-alue: kaikki', 'HA area: all')),
                     items: [
                       DropdownMenuItem(
                         value: null,
-                        child: Text(tx(context, 'Kaikki huoneet', 'All rooms')),
+                        child: Text(tx(context, 'HA-alue: kaikki', 'HA area: all')),
                       ),
                       for (final a in c.areas)
                         DropdownMenuItem(value: a.id, child: Text(a.name)),

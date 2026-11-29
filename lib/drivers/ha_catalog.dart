@@ -544,6 +544,7 @@ List<TileConfig> haTilesForPicked(
   String lang, {
   String? cameraConnId,
   List<HaEntity> all = const [],
+  Map<String, String> presentationByEntity = const {},
 }) {
   bool isTemp(HaEntity e) => e.domain == 'sensor' && (e.deviceClass == 'temperature' || e.unit.contains('°'));
   bool isHum(HaEntity e) => e.domain == 'sensor' && e.deviceClass == 'humidity';
@@ -654,6 +655,47 @@ List<TileConfig> haTilesForPicked(
       }
     }
     used.add(e.entityId);
+    if (e.domain == 'light' && presentationByEntity[e.entityId] == 'slider') {
+      out.add(
+        TileConfig(
+          type: TileType.slider,
+          title: e.name,
+          icon: 'lightbulb',
+          colSpan: 2,
+          unit: '%',
+          decimals: 0,
+          connectionId: connId,
+          read: {
+            'entityId': e.entityId,
+            'attribute': 'brightness',
+            'scale': 100 / 255,
+            'zeroWhenOff': true,
+          },
+          min: 0,
+          max: 100,
+          step: 1,
+          onCommand: CommandStep(
+            connectionId: connId,
+            spec: {'service': 'light.turn_on', 'entityId': e.entityId},
+          ),
+          offCommand: CommandStep(
+            connectionId: connId,
+            spec: {'service': 'light.turn_off', 'entityId': e.entityId},
+          ),
+          commands: [
+            CommandStep(
+              connectionId: connId,
+              spec: {
+                'service': 'light.turn_on',
+                'entityId': e.entityId,
+                'data': '{"brightness_pct": {{value}}}',
+              },
+            ),
+          ],
+        ),
+      );
+      continue;
+    }
     out.addAll(haTilesFor(e, connId, lang, cameraConnId: cameraConnId));
   }
   return out;

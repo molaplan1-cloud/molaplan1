@@ -66,7 +66,7 @@ class Trigger {
 /// Only if (Jos). kind:
 /// 'time'    from 'HH:MM', to 'HH:MM' (may wrap midnight) · 'days' days [1..7] ·
 /// 'tile'    tileId, cmp, value (or state on/off) · 'price' cmp, value c/kWh · 'weather' cmp, value ·
-/// 'sun'     when 'dark' | 'light'
+/// 'sun'     when 'dark' | 'light' | 'twilight' (civil dusk/dawn ±30 min)
 class Condition {
   Condition(this.kind, [Map<String, dynamic>? args]) : args = args ?? {};
   final String kind;

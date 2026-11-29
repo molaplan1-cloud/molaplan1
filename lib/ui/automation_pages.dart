@@ -210,6 +210,17 @@ String triggerText(BuildContext context, AppState st, Trigger t) {
   return t.kind;
 }
 
+String conditionSummary(BuildContext context, Condition condition) {
+  if (condition.kind == 'sun') {
+    return switch (condition.args['when']) {
+      'light' => tx(context, 'valoisaa', 'daylight'),
+      'twilight' => tx(context, 'hämärää tai pimeää', 'twilight or dark'),
+      _ => tx(context, 'pimeää', 'dark'),
+    };
+  }
+  return condition.kind;
+}
+
 IconData _triggerIcon(String kind) => switch (kind) {
   'time' => Icons.schedule,
   'sun' => Icons.wb_twilight,
@@ -291,7 +302,8 @@ class _AutomationList extends StatelessWidget {
               leading: Icon(_triggerIcon(x.trigger.kind)),
               title: Text(x.name.isEmpty ? tx(context, 'Nimetön', 'Untitled') : x.name),
               subtitle: Text(
-                '${tx(context, 'Kun', 'When')}: ${triggerText(context, st, x.trigger)}\n'
+                '${tx(context, 'Kun', 'When')}: ${triggerText(context, st, x.trigger)}'
+                '${x.conditions.isEmpty ? '' : '\n${tx(context, 'Vain kun', 'Only when')}: ${x.conditions.map((c) => conditionSummary(context, c)).join(', ')}'}\n'
                 '${tx(context, 'Viimeksi', 'Last')}: ${_when(context, a.lastRun(x.id))}',
               ),
               isThreeLine: true,
@@ -387,10 +399,53 @@ Future<void> showTemplatePicker(BuildContext context) async {
     ),
   );
   if (pick == null || !context.mounted) return;
-  // Which devices? Leak / offline / temperature: one; lights: any number of switches.
-  final one = const {'leak_alarm', 'offline_alert', 'temp_low', 'ev_cheap'}.contains(pick.id);
+  // Which devices? Some templates use one source device and any number of targets.
+  final one = const {
+    'leak_alarm',
+    'offline_alert',
+    'temp_low',
+    'ev_cheap',
+    'fan_speed_night',
+    'heating_setback',
+    'heating_off_night',
+    'heating_on_morning',
+  }.contains(pick.id);
   final none = const {'price_high', 'frost', 'morning'}.contains(pick.id);
   var targets = <String>[];
+  if (pick.id == 'motion_dark_lights') {
+    final all = _allTiles(st);
+    final motionTiles = all.where((t) => t.sensor == 'motion').toList();
+    if (motionTiles.isEmpty) {
+      showSnack(context, tx(context, 'Lisää ensin liiketunnistin huoneeseen.', 'Add a motion sensor to a room first.'));
+      return;
+    }
+    final motion = await pickTiles(
+      context,
+      motionTiles,
+      single: true,
+      title: tx(context, 'Valitse liiketunnistin', 'Choose a motion sensor'),
+    );
+    if (motion == null || motion.isEmpty || !context.mounted) return;
+    final lights = all.where((t) =>
+        t.type == TileType.toggle &&
+        (t.icon == 'lightbulb' || RegExp(r'valo|lamppu|light', caseSensitive: false).hasMatch(t.title))).toList();
+    if (lights.isEmpty) {
+      showSnack(context, tx(context, 'Lisää ensin ohjattava valaisin.', 'Add a controllable light first.'));
+      return;
+    }
+    final selectedLights = await pickTiles(
+      context,
+      lights,
+      title: tx(context, 'Valitse syttyvät valot', 'Choose the lights to turn on'),
+    );
+    if (selectedLights == null || selectedLights.isEmpty || !context.mounted) return;
+    await openAutomationEditor(
+      context,
+      existing: pick.build([motion.first, ...selectedLights], lang: langOf(context)),
+      isNew: true,
+    );
+    return;
+  }
   if (pick.id == 'ev_surplus') {
     // R289: two picks – the grid power tile (+ import / − export), then the charger on/off tile.
     final all = _allTiles(st);
@@ -419,12 +474,35 @@ Future<void> showTemplatePicker(BuildContext context) async {
       'temp_low' => t.type == TileType.value && t.unit.contains('°'),
       'offline_alert' => t.connectionId != null && t.connectionId != autoConnId,
       'ev_cheap' => t.type == TileType.toggle && t.read['ev'] == 'charging',
+      'fan_speed_night' => t.type == TileType.slider &&
+          (t.icon == 'fan' || RegExp(r'puhallin|fan', caseSensitive: false).hasMatch(t.title)),
+      'heating_setback' => t.type == TileType.thermostat,
+      'heating_off_night' || 'heating_on_morning' =>
+          t.type == TileType.toggle &&
+              RegExp(r'lämmit|lämpöpum|ilp|heater|heating|heat pump', caseSensitive: false).hasMatch(t.title),
       _ => t.type == TileType.toggle,
     };
     final cands = _allTiles(st).where(fits).toList();
+    if (cands.isEmpty &&
+        const {'heating_off_night', 'heating_on_morning'}.contains(pick.id)) {
+      showSnack(
+        context,
+        tx(
+          context,
+          'Lämmitykselle ei löytynyt päälle/pois-ohjausta. Lisää tai nimeä lämmityksen ohjausruutu ensin.',
+          'No heating on/off control was found. Add or rename a heating control tile first.',
+        ),
+      );
+      return;
+    }
+    final fallback = switch (pick.id) {
+      'fan_speed_night' => _allTiles(st).where((t) => t.type == TileType.slider).toList(),
+      'heating_setback' => _allTiles(st).where((t) => t.type == TileType.thermostat).toList(),
+      _ => _allTiles(st),
+    };
     final picked = await pickTiles(
       context,
-      cands.isEmpty ? _allTiles(st) : cands,
+      cands.isEmpty ? fallback : cands,
       single: one,
       title: one
           ? tx(context, 'Valitse laite', 'Choose the device')
@@ -1070,6 +1148,7 @@ class ConditionEditor extends StatelessWidget {
         fields.add(
           _drop('cond-sun', tx(context, 'Kun', 'When'), '${a['when'] ?? 'dark'}', [
             ('dark', tx(context, 'pimeää', 'dark')),
+            ('twilight', tx(context, 'hämärää tai pimeää', 'twilight or dark')),
             ('light', tx(context, 'valoisaa', 'light')),
           ], (v) => set('when', v)),
         );

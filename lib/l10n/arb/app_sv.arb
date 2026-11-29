@@ -13387,5 +13387,15 @@
  "s471dd9b52f": "via bron",
  "s8bce6fe492": "kort",
  "sbb14cf86c8": "Minimera sidomenyn",
- "s5b92930a9d": "Hittade {p0} kända enheter; {p1} kan läggas till. Välj en enhet så hämtar Molaplan dess kort."
+ "s5b92930a9d": "Hittade {p0} kända enheter; {p1} kan läggas till. Välj en enhet så hämtar Molaplan dess kort.",
+ "s18d768c11c": "Rörelse tänder lamporna när det är mörkt",
+ "s4cb2376dd6": "Valda lampor tänds när rörelsesensorn upptäcker rörelse i skymning eller mörker. Kräver en hemposition.",
+ "sadbf396c75": "Sänk fläkthastigheten på natten",
+ "s9827d9f568": "Ställer in den valda fläkten på 25 % kl. 22. Ändra tid och hastighet i automationsinställningarna.",
+ "scc2712019f": "Sänk värmens börvärde på natten",
+ "sb35c8c0de2": "Ställer in den valda termostaten på 18° kl. 22. Ändra tid och temperatur i automationsinställningarna.",
+ "s341fcbe7d3": "Stäng av värmen på natten",
+ "s009ac6a65d": "Stänger av den valda värmeenheten kl. 23. Ändra tiden i automationsinställningarna.",
+ "sca658746b0": "Slå på värmen på morgonen",
+ "s17f1d27c34": "Slår på den valda värmeenheten kl. 06. Ändra tiden i automationsinställningarna."
 }

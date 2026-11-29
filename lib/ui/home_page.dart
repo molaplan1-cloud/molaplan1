@@ -34,6 +34,20 @@ import 'tile_widget.dart';
 import 'update_ui.dart';
 import 'windows_update_ui.dart' show showUpdateOutcome;
 
+IconData _roomIcon(String name) {
+  final n = name.toLowerCase();
+  if (n.contains('keitti') || n.contains('kitchen')) return Icons.kitchen_outlined;
+  if (n.contains('olohuon') || n.contains('living')) return Icons.weekend_outlined;
+  if (n.contains('makuuhuon') || n.contains('bedroom')) return Icons.bed_outlined;
+  if (n.contains('kylpy') || n.contains('pesu') || n.contains('bath')) return Icons.bathtub_outlined;
+  if (n.contains('sauna')) return Icons.hot_tub_outlined;
+  if (n.contains('piha') || n.contains('yard')) return Icons.yard_outlined;
+  if (n.contains('autotall') || n.contains('garage')) return Icons.garage_outlined;
+  if (n.contains('varasto') || n.contains('store')) return Icons.inventory_2_outlined;
+  if (n.contains('työ') || n.contains('office')) return Icons.work_outline;
+  return Icons.meeting_room_outlined;
+}
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
   @override
@@ -478,6 +492,63 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
+  Future<void> _editRoom() async {
+    final st = AppScope.read(context);
+    final selected = _viewFilter == null || _viewFilter!.startsWith('place:')
+        ? null
+        : st.config.dashboards.where((d) => d.id == _viewFilter).firstOrNull;
+    Dashboard? room = selected;
+    if (room == null) {
+      final placeId = _viewFilter?.startsWith('place:') == true
+          ? _viewFilter!.substring(6)
+          : _current().placeId;
+      final rooms = st.config.dashboards
+          .where((d) => placeId == null || d.placeId == placeId)
+          .toList();
+      if (rooms.isEmpty) {
+        showSnack(context, tx(context, 'Lisää ensin huone tähän paikkaan.', 'Add a room to this place first.'));
+        return;
+      }
+      if (rooms.length == 1) {
+        room = rooms.first;
+      } else {
+        room = await showDialog<Dashboard>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: Text(tx(context, 'Valitse muokattava huone', 'Choose a room to edit')),
+            content: SizedBox(
+              width: 420,
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  for (final candidate in rooms)
+                    ListTile(
+                      leading: Icon(_roomIcon(candidate.name)),
+                      title: Text(candidate.name),
+                      onTap: () => Navigator.pop(context, candidate),
+                    ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(tx(context, 'Peruuta', 'Cancel')),
+              ),
+            ],
+          ),
+        );
+      }
+    }
+    final selectedRoom = room;
+    if (selectedRoom == null || !mounted) return;
+    setState(() {
+      _dashId = selectedRoom.id;
+      _viewFilter = selectedRoom.id;
+      _editing = true;
+    });
+  }
+
   Future<void> _deleteDashboard(Dashboard d) async {
     final st = AppScope.read(context);
     final ok = await confirmDialog(
@@ -525,6 +596,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         : selected?.placeId ?? _current().placeId;
     if (placeId == null) return null;
     final rooms = st.config.dashboards.where((d) => d.placeId == placeId).toList();
+    final selectedRoom = rooms.where((d) => d.id == _viewFilter).firstOrNull;
     final cs = Theme.of(context).colorScheme;
     return SizedBox(
       key: ValueKey('room-navigation-$placeId'),
@@ -537,10 +609,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               padding: const EdgeInsets.only(left: 8, right: 12, top: 8, bottom: 8),
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: ChoiceChip(
+                  padding: const EdgeInsets.only(right: 4),
+                  child: Tooltip(
+                    message: tx(context, 'Kaikki huoneet', 'All rooms'),
+                    child: ChoiceChip(
                     key: ValueKey('room-tab-all-$placeId'),
-                    label: Text(tx(context, 'Kaikki huoneet', 'All rooms')),
+                    label: const Icon(Icons.grid_view_rounded, size: 18),
                     selected: _viewFilter == 'place:$placeId',
                     onSelected: (_) {
                       setState(() {
@@ -548,45 +622,43 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                         _dashId = rooms.firstOrNull?.id ?? _dashId;
                       });
                     },
+                    ),
                   ),
                 ),
                 for (final room in rooms)
                   Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        ChoiceChip(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: Tooltip(
+                      message: room.name,
+                      child: ChoiceChip(
                           key: ValueKey('room-tab-${room.id}'),
-                          avatar: const Icon(Icons.meeting_room_outlined, size: 18),
-                          label: Text(room.name),
+                          label: Icon(_roomIcon(room.name), size: 18),
                           selected: _viewFilter == room.id,
                           onSelected: (_) => setState(() {
                             _dashId = room.id;
                             _viewFilter = room.id;
                           }),
-                        ),
-                        PopupMenuButton<String>(
-                          key: ValueKey('room-tab-menu-${room.id}'),
-                          tooltip: tx(context, 'Huoneen asetukset', 'Room options'),
-                          onSelected: (action) {
-                            if (action == 'rename') _renameDashboard(room);
-                            if (action == 'delete') _deleteDashboard(room);
-                          },
-                          itemBuilder: (_) => [
-                            PopupMenuItem(value: 'rename', child: Text(tx(context, 'Nimeä huone', 'Rename room'))),
-                            PopupMenuItem(value: 'delete', child: Text(tx(context, 'Poista huone', 'Delete room'))),
-                          ],
-                        ),
-                      ],
+                      ),
                     ),
                   ),
-                TextButton.icon(
+                if (selectedRoom != null)
+                  PopupMenuButton<String>(
+                    key: ValueKey('room-tab-menu-${selectedRoom.id}'),
+                    tooltip: tx(context, 'Huoneen asetukset', 'Room options'),
+                    onSelected: (action) {
+                      if (action == 'rename') _renameDashboard(selectedRoom);
+                      if (action == 'delete') _deleteDashboard(selectedRoom);
+                    },
+                    itemBuilder: (_) => [
+                      PopupMenuItem(value: 'rename', child: Text(tx(context, 'Nimeä huone', 'Rename room'))),
+                      PopupMenuItem(value: 'delete', child: Text(tx(context, 'Poista huone', 'Delete room'))),
+                    ],
+                  ),
+                IconButton(
                   key: ValueKey('room-tab-add-$placeId'),
+                  tooltip: tx(context, 'Lisää huone', 'Add room'),
                   onPressed: () => _addRoom(placeId),
-                  icon: const Icon(Icons.add),
-                  label: Text(tx(context, 'Lisää huone', 'Add room')),
-                  style: TextButton.styleFrom(foregroundColor: cs.primary),
+                  icon: Icon(Icons.add, color: cs.primary),
                 ),
               ],
             ),
@@ -1114,7 +1186,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               if (action == 'place') _addPlace();
               if (action == 'connections') Navigator.push(context, MaterialPageRoute(builder: (_) => const ConnectionsPage()));
               if (action == 'settings') _openSettings();
-              if (action == 'edit') setState(() => _editing = true);
+              if (action == 'edit') _editRoom();
               if (const {'energy', 'automations', 'heating', 'reminders', 'logs'}.contains(action)) {
                 unawaited(_openFeature(action, st));
               }
