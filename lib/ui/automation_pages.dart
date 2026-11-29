@@ -891,6 +891,9 @@ String _triggerDelayUnit(Map<String, dynamic> args) {
   return seconds >= 60 && seconds % 60 == 0 ? 'min' : 's';
 }
 
+int _triggerDelayFactor(Map<String, dynamic> args) =>
+    _triggerDelayUnit(args) == 'min' ? 60 : 1;
+
 int _triggerDelayValue(Map<String, dynamic> args) {
   final seconds = (args['forSeconds'] as num?)?.toInt() ?? 0;
   return _triggerDelayUnit(args) == 'min' ? seconds ~/ 60 : seconds;
