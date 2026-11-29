@@ -479,7 +479,7 @@ Future<void> showTemplatePicker(BuildContext context) async {
       'heating_setback' => t.type == TileType.thermostat,
       'heating_off_night' || 'heating_on_morning' =>
           t.type == TileType.toggle &&
-              RegExp(r'lämmit|lämpöpum|ilp|heater|heating|heat pump', caseSensitive: false).hasMatch(t.title)),
+              RegExp(r'lämmit|lämpöpum|ilp|heater|heating|heat pump', caseSensitive: false).hasMatch(t.title),
       _ => t.type == TileType.toggle,
     };
     final cands = _allTiles(st).where(fits).toList();
