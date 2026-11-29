@@ -689,9 +689,15 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     int bridgeConnectionCount(PlaceConfig p) {
       final home = p.bridgeHome;
       if (home == null) return 0;
-      return placeConnections(p)
-          .where((id) => st.connection(id)?.settings['bridgeHome'] == home)
-          .length;
+      return placeConnections(p).where((id) {
+        final settings = st.connection(id)?.settings;
+        if (settings == null) return false;
+        final connectionHome = settings['bridgeHome'];
+        if (connectionHome is String && connectionHome.isNotEmpty) return connectionHome == home;
+        // Older saved connections only stored `viaBridge: true`; their bridge is the one
+        // assigned to this place. Count those too so existing homes do not misleadingly show 0.
+        return settings['viaBridge'] == true;
+      }).length;
     }
     String placeSubtitle(PlaceConfig p) {
       final bridge = st.ownBridges.where((b) => b.home == p.bridgeHome).firstOrNull;
