@@ -728,6 +728,16 @@ class Dashboard {
   );
 }
 
+/// Container cards group existing room cards without duplicating their configuration.
+bool isLayoutGroupCard(TileConfig tile) =>
+    const {'horizontal_stack', 'vertical_stack', 'grid'}.contains(tile.read['card']);
+
+List<String> layoutGroupChildren(TileConfig tile) => [
+  if (tile.read['children'] is List)
+    for (final id in tile.read['children'] as List)
+      if (id is String) id,
+];
+
 class AppConfig {
   static const formatVersion = 1;
   List<ConnectionConfig> connections;

@@ -19,6 +19,7 @@ import 'template_gallery.dart';
 import 'tile_editor.dart';
 import 'weather_tile.dart';
 import 'energy_flow_tile.dart' show addEnergyFlowTile;
+import 'log_pages.dart' show LogsPage;
 
 Future<void> showAddSheet(BuildContext context, {Dashboard? dashboard}) async {
   final d = dashboard ?? AppScope.read(context).config.dashboards.first;
@@ -86,14 +87,48 @@ Future<void> showAddSheet(BuildContext context, {Dashboard? dashboard}) async {
 }
 
 class _ServiceTile {
-  const _ServiceTile(this.id, this.icon, this.color, this.fi, this.en, this.descFi, this.descEn);
+  const _ServiceTile(this.id, this.icon, this.color, this.fi, this.en, this.descFi, this.descEn, {this.group = 'service'});
   final String id;
   final IconData icon;
   final Color color;
   final String fi, en, descFi, descEn;
+  final String group;
 }
 
 const _serviceTiles = [
+  _ServiceTile(
+    'entity', Icons.sensors_outlined, Color(0xFF8FA8C7),
+    'Entiteetti / sensori', 'Entity / sensor',
+    'Näytä laitteen tila, lämpötila, teho tai muu mittaus.',
+    'Show a device state, temperature, power or another measurement.',
+    group: 'device',
+  ),
+  _ServiceTile(
+    'toggle', Icons.toggle_on_outlined, Color(0xFF65AFA5),
+    'Kytkin / valo', 'Switch / light',
+    'Ohjaa laitteen virtaa tai valoa.', 'Control a device switch or light.',
+    group: 'device',
+  ),
+  _ServiceTile(
+    'button', Icons.touch_app_outlined, Color(0xFF65AFA5),
+    'Painike', 'Button',
+    'Suorita komento, tilanne tai automaatio.', 'Run a command, scene or automation.',
+    group: 'device',
+  ),
+  _ServiceTile(
+    'slider', Icons.tune, Color(0xFF65AFA5),
+    'Liukusäädin', 'Slider',
+    'Säädä laitteen arvoa, kuten lämpötilaa tai puhallusta.',
+    'Adjust a device value such as temperature or fan speed.',
+    group: 'device',
+  ),
+  _ServiceTile(
+    'thermostat', Icons.thermostat_outlined, Color(0xFFE0703C),
+    'Termostaatti', 'Thermostat',
+    'Näytä lämpötila ja säädä lämmityksen asetusarvoa.',
+    'Show the temperature and adjust the heating setpoint.',
+    group: 'device',
+  ),
   _ServiceTile(
     'price',
     Icons.bolt,
@@ -167,6 +202,76 @@ const _serviceTiles = [
     'Laite, jota ohjataan ntfy-viesteillä (esim. valvontapaneeli): kytkimet, tila ja PIN.',
     'A device controlled with ntfy messages (e.g. a security panel): switches, state and PIN.',
   ),
+  _ServiceTile(
+    'activity', Icons.list_alt_outlined, Color(0xFF8FA8C7),
+    'Aktiviteetti', 'Activity',
+    'Luo tapahtumaloki valitun laitteen tilan muutoksista.',
+    'Create an event log for changes to a selected device.',
+  ),
+  _ServiceTile(
+    'history_graph', Icons.show_chart, Color(0xFF5E9E7C),
+    'Historiakuvaaja', 'History graph',
+    'Luo valitun mittauksen trendikuvaaja ja lisää se näkymään.',
+    'Create a trend chart for a selected measurement and add it to the dashboard.',
+  ),
+  _ServiceTile(
+    'heading',
+    Icons.title,
+    Color(0xFF8FA8C7),
+    'Otsikko',
+    'Heading',
+    'Lisää huoneeseen selkeä otsikko tai ohjeteksti.',
+    'Add a clear heading or instruction to the room.',
+    group: 'content',
+  ),
+  _ServiceTile(
+    'markdown',
+    Icons.notes,
+    Color(0xFF8FA8C7),
+    'Teksti',
+    'Text',
+    'Näytä oma teksti ja yksinkertainen Markdown-muotoilu.',
+    'Show your own text with simple Markdown formatting.',
+    group: 'content',
+  ),
+  _ServiceTile(
+    'date',
+    Icons.calendar_today_outlined,
+    Color(0xFF8FA8C7),
+    'Päiväys',
+    'Date',
+    'Näytä tämän päivän päivämäärä.',
+    'Show today’s date.',
+    group: 'content',
+  ),
+  _ServiceTile(
+    'clock',
+    Icons.schedule,
+    Color(0xFF8FA8C7),
+    'Kello',
+    'Clock',
+    'Näytä kellonaika huoneen näytöllä.',
+    'Show the current time on the room dashboard.',
+    group: 'content',
+  ),
+  _ServiceTile(
+    'horizontal_stack', Icons.view_week_outlined, Color(0xFF8FA8C7),
+    'Vaakapino', 'Horizontal stack',
+    'Ryhmitä valitsemasi kortit samaan riviin.', 'Group selected cards in one row.',
+    group: 'layout',
+  ),
+  _ServiceTile(
+    'vertical_stack', Icons.view_agenda_outlined, Color(0xFF8FA8C7),
+    'Pystypino', 'Vertical stack',
+    'Ryhmitä valitsemasi kortit samaan sarakkeeseen.', 'Group selected cards in one column.',
+    group: 'layout',
+  ),
+  _ServiceTile(
+    'grid', Icons.grid_view_outlined, Color(0xFF8FA8C7),
+    'Ruudukko', 'Grid',
+    'Ryhmitä valitsemasi kortit omaan ruudukkoon.', 'Group selected cards in a grid.',
+    group: 'layout',
+  ),
 ];
 
 Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
@@ -180,25 +285,44 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(tx(c, 'Lisää ruutu', 'Add a tile'), style: Theme.of(c).textTheme.titleLarge),
+            Text(tx(c, 'Lisää kortti näkymään', 'Add a card to the dashboard'), style: Theme.of(c).textTheme.titleLarge),
             const SizedBox(height: 12),
-            LayoutBuilder(
-              builder: (c, box) {
-                final cols = box.maxWidth >= 560 ? 3 : 2;
-                final w = (box.maxWidth - 10 * (cols - 1)) / cols;
-                return Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
-                  children: [
-                    for (final s in _serviceTiles)
-                      SizedBox(
-                        width: w,
-                        child: _Preview(key: ValueKey('add-tile-${s.id}'), s: s, onTap: () => Navigator.pop(c, s.id)),
-                      ),
-                  ],
-                );
-              },
-            ),
+            for (final group in ['device', 'service', 'content', 'layout']) ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(2, 10, 2, 8),
+                child: Text(
+                  tx(context, switch (group) {
+                    'device' => 'Laitteet ja ohjaus',
+                    'content' => 'Teksti ja perustiedot',
+                    'layout' => 'Korttien ryhmittely',
+                    _ => 'Palvelut ja erikoiskortit',
+                  }, switch (group) {
+                    'device' => 'Devices and controls',
+                    'content' => 'Text and basic information',
+                    'layout' => 'Group cards',
+                    _ => 'Services and special cards',
+                  }),
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+              ),
+              LayoutBuilder(
+                builder: (c, box) {
+                  final cols = box.maxWidth >= 560 ? 3 : 2;
+                  final w = (box.maxWidth - 10 * (cols - 1)) / cols;
+                  return Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: [
+                      for (final s in _serviceTiles.where((s) => s.group == group))
+                        SizedBox(
+                          width: w,
+                          child: _Preview(key: ValueKey('add-tile-${s.id}'), s: s, onTap: () => Navigator.pop(c, s.id)),
+                        ),
+                    ],
+                  );
+                },
+              ),
+            ],
           ],
         ),
       ),
@@ -212,6 +336,77 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
   }
 
   switch (id) {
+    case 'entity':
+    case 'toggle':
+    case 'button':
+    case 'slider':
+    case 'thermostat':
+      final type = switch (id) {
+        'toggle' => TileType.toggle,
+        'button' => TileType.button,
+        'slider' => TileType.slider,
+        'thermostat' => TileType.thermostat,
+        _ => TileType.value,
+      };
+      await Navigator.push<void>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => TileEditor(
+            dashboard: d,
+            isNew: true,
+            initial: TileConfig(
+              type: type,
+              title: tx(context, switch (id) {
+                'entity' => 'Entiteetti / sensori',
+                'toggle' => 'Kytkin / valo',
+                'button' => 'Painike',
+                'thermostat' => 'Termostaatti',
+                _ => 'Liukusäädin',
+              }, switch (id) {
+                'entity' => 'Entity / sensor',
+                'toggle' => 'Switch / light',
+                'button' => 'Button',
+                'thermostat' => 'Thermostat',
+                _ => 'Slider',
+              }),
+              colSpan: id == 'slider' || id == 'thermostat' ? 2 : 1,
+              rowSpan: id == 'thermostat' ? 2 : 1,
+            ),
+          ),
+        ),
+      );
+    case 'heading':
+    case 'markdown':
+    case 'date':
+    case 'clock':
+    case 'horizontal_stack':
+    case 'vertical_stack':
+    case 'grid':
+      final labels = {
+        'heading': tx(context, 'Otsikko', 'Heading'),
+        'markdown': tx(context, 'Teksti', 'Text'),
+        'date': tx(context, 'Päiväys', 'Date'),
+        'clock': tx(context, 'Kello', 'Clock'),
+        'horizontal_stack': tx(context, 'Vaakapino', 'Horizontal stack'),
+        'vertical_stack': tx(context, 'Pystypino', 'Vertical stack'),
+        'grid': tx(context, 'Ruudukko', 'Grid'),
+      };
+      await Navigator.push<void>(
+        context,
+        MaterialPageRoute(
+          builder: (_) => TileEditor(
+            dashboard: d,
+            isNew: true,
+            initial: TileConfig(
+              type: TileType.value,
+              title: labels[id]!,
+              read: {'card': id, if (id.endsWith('_stack') || id == 'grid') 'children': <String>[]},
+              colSpan: id == 'markdown' || id == 'heading' || id.endsWith('_stack') || id == 'grid' ? 2 : 1,
+              rowSpan: id == 'markdown' || id.endsWith('_stack') || id == 'grid' ? 2 : 1,
+            ),
+          ),
+        ),
+      );
     case 'price':
       await template('electricity_price');
     case 'weather':
@@ -264,6 +459,12 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
       await template('ntfy');
     case 'ntfy_device':
       await template('ntfy_device');
+    case 'activity':
+    case 'history_graph':
+      await Navigator.push<void>(
+        context,
+        MaterialPageRoute(builder: (_) => const LogsPage()),
+      );
   }
 }
 

@@ -122,6 +122,7 @@ class _TileEditorState extends State<TileEditor> {
   late final _unit = TextEditingController(text: t.unit);
   late final _valueMap = TextEditingController(text: t.valueMap);
   late final _onValue = TextEditingController(text: t.onValue);
+  late final _cardContent = TextEditingController(text: '${t.read['content'] ?? ''}');
   int _readKey = 0;
 
   /// t164u: Edistyneet › "Raaka yhdistelmä" – any tile type on any connection, with a warning.
@@ -134,9 +135,17 @@ class _TileEditorState extends State<TileEditor> {
   String? _testResult;
   Object? _testError;
 
-  bool get _hasRead => t.type != TileType.button;
+  String? get _contentCard => t.read['card'] is String ? t.read['card'] as String : null;
+  late final List<String> _cardChildren = layoutGroupChildren(t);
+  bool get _hasRead => t.type != TileType.button && _contentCard == null;
 
   Future<void> _save() async {
+    if (isLayoutGroupCard(t) && _cardChildren.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(tx(context, 'Valitse pinoon tai ruudukkoon vähintään yksi kortti.', 'Choose at least one card for this stack or grid.'))),
+      );
+      return;
+    }
     if (!_rangesValid) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -156,12 +165,28 @@ class _TileEditorState extends State<TileEditor> {
         .normalized()
         .toThresholds();
     t.title = _title.text.trim().isEmpty
-        ? tileTypeLabel(context, t.type)
+        ? (_contentCard == null ? tileTypeLabel(context, t.type) : switch (_contentCard) {
+            'heading' => tx(context, 'Otsikko', 'Heading'),
+            'markdown' => tx(context, 'Teksti', 'Text'),
+            'date' => tx(context, 'Päiväys', 'Date'),
+            'clock' => tx(context, 'Kello', 'Clock'),
+            'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
+            'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
+            'grid' => tx(context, 'Ruudukko', 'Grid'),
+            _ => tx(context, 'Ruutu', 'Tile'),
+          })
         : _title.text.trim();
     t.unit = _unit.text.trim();
     t.valueMap = _valueMap.text.trim();
     t.onValue = _onValue.text.trim();
-    if (!_hasRead) {
+    if (_contentCard != null) {
+      t.connectionId = null;
+      t.read = {
+        'card': _contentCard,
+        if (_contentCard == 'markdown') 'content': _cardContent.text,
+        if (isLayoutGroupCard(t)) 'children': _cardChildren,
+      };
+    } else if (!_hasRead) {
       t.connectionId = null;
       // t173u: a button keeps what it runs (script / scene / controlled tile).
       final k = t.read['kind'];
@@ -477,6 +502,7 @@ class _TileEditorState extends State<TileEditor> {
         isNew: widget.isNew,
       );
     }
+    if (_contentCard != null) return _buildContentCardEditor(context);
     final st = AppScope.of(context);
     final text = Theme.of(context).textTheme;
     return Scaffold(
@@ -1071,9 +1097,109 @@ class _TileEditorState extends State<TileEditor> {
     );
   }
 
+  Widget _buildContentCardEditor(BuildContext context) {
+    final title = Theme.of(context).textTheme;
+    final kind = _contentCard!;
+    final isText = kind == 'markdown';
+    final isGroup = isLayoutGroupCard(t);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.isNew ? tx(context, 'Uusi kortti', 'New card') : tx(context, 'Muokkaa korttia', 'Edit card')),
+        actions: [
+          FilledButton(onPressed: _save, child: Text(tx(context, 'Tallenna', 'Save'))),
+          const SizedBox(width: 12),
+        ],
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 680),
+          child: ListView(
+            padding: const EdgeInsets.all(20),
+            children: [
+              Text(switch (kind) {
+                'heading' => tx(context, 'Otsikkokortti', 'Heading card'),
+                'markdown' => tx(context, 'Tekstikortti', 'Text card'),
+                'date' => tx(context, 'Päiväyskortti', 'Date card'),
+                'clock' => tx(context, 'Kellokortti', 'Clock card'),
+                'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
+                'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
+                'grid' => tx(context, 'Ruudukko', 'Grid'),
+                _ => tx(context, 'Kortti', 'Card'),
+              }, style: title.titleLarge),
+              const SizedBox(height: 8),
+              Text(switch (kind) {
+                'heading' => tx(context, 'Näyttää otsikon huoneen laitteiden ja korttien joukossa.', 'Shows a heading among the room’s devices and cards.'),
+                'markdown' => tx(context, 'Kirjoita huoneeseen oma ohje tai viesti. Voit käyttää **lihavoitua** tekstiä ja luettelomerkkiä -.', 'Write a note or instructions for this room. You can use **bold** text and - list items.'),
+                'date' => tx(context, 'Päivämäärä päivittyy automaattisesti.', 'The date updates automatically.'),
+                'clock' => tx(context, 'Kellonaika päivittyy automaattisesti.', 'The time updates automatically.'),
+                'horizontal_stack' => tx(context, 'Valitse kortit, jotka näytetään vierekkäin.', 'Choose cards to show side by side.'),
+                'vertical_stack' => tx(context, 'Valitse kortit, jotka näytetään samassa sarakkeessa.', 'Choose cards to show in one column.'),
+                'grid' => tx(context, 'Valitse kortit, jotka näytetään tässä omassa ruudukossa.', 'Choose cards to show in this grid.'),
+                _ => '',
+              }),
+              const SizedBox(height: 20),
+              TextField(controller: _title, decoration: InputDecoration(labelText: tx(context, 'Nimi', 'Name'))),
+              if (isGroup) ...[
+                const SizedBox(height: 12),
+                Builder(builder: (context) {
+                  final occupied = <String>{
+                    for (final other in AppScope.read(context).config.dashboards.expand((d) => d.tiles))
+                      if (other.id != t.id && isLayoutGroupCard(other)) ...layoutGroupChildren(other),
+                  };
+                  final options = widget.dashboard.tiles.where((x) =>
+                    x.id != t.id && !isLayoutGroupCard(x) && !occupied.contains(x.id)
+                  ).toList();
+                  final selectedNames = [
+                    for (final id in _cardChildren)
+                      widget.dashboard.tiles.where((x) => x.id == id).firstOrNull?.title ?? '',
+                  ].where((name) => name.isNotEmpty).join(', ');
+                  return ListTile(
+                    key: const ValueKey('layout-group-children'),
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.dashboard_customize_outlined),
+                    title: Text(tx(context, 'Kortit tässä ryhmässä', 'Cards in this group')),
+                    subtitle: Text(selectedNames.isEmpty ? tx(context, 'Valitse vähintään yksi kortti.', 'Choose at least one card.') : selectedNames),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () async {
+                      final selected = await pickTiles(
+                        context,
+                        options,
+                        title: tx(context, 'Valitse ryhmään kortit', 'Choose cards for this group'),
+                        initial: _cardChildren,
+                      );
+                      if (selected != null && mounted) {
+                        setState(() {
+                          _cardChildren..clear()..addAll(selected);
+                        });
+                      }
+                    },
+                  );
+                }),
+              ],
+              if (isText) ...[
+                const SizedBox(height: 16),
+                TextField(
+                  controller: _cardContent,
+                  minLines: 5,
+                  maxLines: 12,
+                  decoration: InputDecoration(
+                    labelText: tx(context, 'Teksti', 'Text'),
+                    hintText: tx(context, 'Kirjoita tähän…', 'Write here…'),
+                    border: const OutlineInputBorder(),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   void dispose() {
     _nominal.dispose();
+    _cardContent.dispose();
     super.dispose();
   }
 

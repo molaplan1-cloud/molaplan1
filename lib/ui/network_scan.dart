@@ -187,27 +187,117 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
     });
   }
 
+  Future<Dashboard?> _targetRoom(ScanHit hit) async {
+    final st = AppScope.read(context);
+    PlaceConfig? place;
+    if (hit.viaBridge && hit.bridgeHome != null) {
+      place = st.config.places.where((p) => p.bridgeHome == hit.bridgeHome).firstOrNull;
+    }
+    final selected = widget.dashboard;
+    final selectedPlace = st.place(selected?.placeId);
+    // The scan can return both networks at once while the bridge is reachable.
+    // In that case `remote` is false, but a local hit still must not silently
+    // land in the selected place if that place belongs to a different bridge.
+    final foundAtAnotherSite = !hit.viaBridge &&
+        st.remote.router.sameNetwork != true &&
+        selectedPlace?.bridgeHome != null &&
+        selectedPlace?.bridgeHome == st.remote.paired?.home;
+    if (place == null && selected != null && !foundAtAnotherSite) return selected;
+    if (place == null && st.config.places.length == 1) place = st.config.places.single;
+    if (place == null) {
+      final choice = await showDialog<String>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(tx(c, 'Mihin paikkaan lisätään?', 'Where should it be added?')),
+          content: SizedBox(
+            width: 420,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final p in st.config.places)
+                  ListTile(
+                    leading: const Icon(Icons.home_work_outlined),
+                    title: Text(p.name),
+                    subtitle: Text(p.bridgeHome == null ? tx(c, 'Ei kotisiltaa', 'No home bridge') : tx(c, 'Kotisilta liitetty', 'Home bridge linked')),
+                    onTap: () => Navigator.pop(c, p.id),
+                  ),
+                ListTile(
+                  leading: const Icon(Icons.add_home_outlined),
+                  title: Text(tx(c, 'Luo uusi paikka', 'Create a place')),
+                  onTap: () => Navigator.pop(c, '__new_place__'),
+                ),
+              ],
+            ),
+          ),
+          actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(tx(c, 'Peruuta', 'Cancel'))) ],
+        ),
+      );
+      if (!mounted || choice == null) return null;
+      if (choice == '__new_place__') {
+        final name = await promptText(context, tx(context, 'Uusi paikka', 'New place'), hint: tx(context, 'esim. Koti, Mökki tai Varasto', 'e.g. Home, Cottage or Warehouse'));
+        if (name == null || name.trim().isEmpty || !mounted) return null;
+        place = await st.addPlace(name.trim());
+        if (!mounted) return null;
+      } else {
+        place = st.place(choice);
+      }
+    }
+    if (place == null) return null;
+
+    final rooms = st.config.dashboards.where((d) => d.placeId == place!.id).toList();
+    if (rooms.length == 1) return rooms.single;
+    String? roomId;
+    if (rooms.length > 1) {
+      roomId = await showDialog<String>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(tx(c, 'Mihin huoneeseen?', 'Which room?')),
+          content: SizedBox(
+            width: 420,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final room in rooms)
+                  ListTile(leading: const Icon(Icons.meeting_room_outlined), title: Text(room.name), onTap: () => Navigator.pop(c, room.id)),
+                ListTile(leading: const Icon(Icons.add), title: Text(tx(c, 'Luo uusi huone', 'Create a room')), onTap: () => Navigator.pop(c, '__new_room__')),
+              ],
+            ),
+          ),
+          actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(tx(c, 'Peruuta', 'Cancel'))) ],
+        ),
+      );
+      if (roomId == null || !mounted) return null;
+      if (roomId != '__new_room__') return rooms.where((r) => r.id == roomId).firstOrNull;
+    }
+    if (!mounted) return null;
+    final name = await promptText(context, tx(context, 'Lisää huone', 'Add room'), hint: tx(context, 'esim. Olohuone tai keittiö', 'e.g. Living room or kitchen'));
+    if (name == null || name.trim().isEmpty || !mounted) return null;
+    return st.addDashboard(name.trim(), placeId: place.id);
+  }
+
   Future<void> _add(ScanHit h) async {
     final flow = h.addFlow;
     if (flow == null) return;
+    final dashboard = await _targetRoom(h);
+    if (dashboard == null || !mounted) return;
     Widget? page;
     if (flow.$1 == 'provider') {
       final p = providerById(flow.$2) ?? providerById('camera_onvif');
       if (p == null) return;
-      page = AddDeviceWizard(provider: p, dashboard: widget.dashboard, initial: h.candidate(p.id));
+      page = AddDeviceWizard(provider: p, dashboard: dashboard, initial: h.candidate(p.id));
     } else {
       final t = deviceTemplates.where((t) => t.id == flow.$2).firstOrNull;
       if (t == null) return;
       // Cloud-only devices (Airthings) have no address to fill.
       final initial = t.id == 'airthings' ? const <String, dynamic>{} : {'address': h.address, if (h.name.isNotEmpty) 'name': h.name};
       if (t.id == 'homeassistant') {
-        final ok = await openTemplateSetup(context, t, dashboard: widget.dashboard, initialValues: initial);
+        final ok = await openTemplateSetup(context, t, dashboard: dashboard, initialValues: initial);
         if (ok == true) widget.onAdded?.call(false);
         return;
       }
       page = TemplateSetupPage(
         template: t,
-        dashboard: widget.dashboard,
+        dashboard: dashboard,
         initialValues: initial,
       );
     }
@@ -216,13 +306,15 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
   }
 
   Future<void> _addNtfy(ScanHit h) async {
+    final dashboard = await _targetRoom(h);
+    if (dashboard == null || !mounted) return;
     final t = deviceTemplates.where((t) => t.id == 'ntfy_device').firstOrNull;
     if (t == null) return;
     final best = scanTitle(context, h, AppScope.read(context).config.scanNames);
     final ok = await Navigator.push<bool>(
       context,
       MaterialPageRoute(
-        builder: (_) => TemplateSetupPage(template: t, dashboard: widget.dashboard, initialValues: {...ntfyKvPanelPreset, 'preset': 'kv_panel', 'name': best}),
+        builder: (_) => TemplateSetupPage(template: t, dashboard: dashboard, initialValues: {...ntfyKvPanelPreset, 'preset': 'kv_panel', 'name': best}),
       ),
     );
     if (ok == true) widget.onAdded?.call(false);
@@ -317,7 +409,7 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
           ? FilledButton.tonal(
               key: ValueKey('scan-add-${h.ip}'),
               onPressed: () => _add(h),
-              child: Text(tx(context, 'Lisää', 'Add')),
+              child: Text(tx(context, 'Lisää näkymään', 'Add to view')),
             )
           : ntfy
           // t233u: an ESP32 panel (e.g. 'kamera valvonta') is controlled over ntfy, not by IP.
@@ -364,6 +456,7 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
     final adv = st.config.advanced;
     final known = hits.where((h) => h.known).toList();
     final unknown = hits.where((h) => !h.known).toList();
+    final addableCount = hits.where((h) => h.addFlow != null || (!h.known && h.hint.isNotEmpty)).length;
     final theme = Theme.of(context);
     // t233u: paired with a home elsewhere -> 'Tämä verkko' and '<home> (<bridge>) – kotisillan kautta'.
     int order(ScanHit h) => h.role == 'self' ? 0 : (h.known ? 1 : (h.hint.isNotEmpty ? 2 : 3));
@@ -399,7 +492,7 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
                         'Tunnettuja laitteita ei löytynyt. Valitse merkki alta.',
                         'No known devices found. Pick the brand below.',
                       )
-                    : tx(context, 'Löytyi ${known.length}. Lisää napauttamalla.', 'Found ${known.length}. Tap to add.'),
+                    : tx(context, 'Löytyi $known.length tunnettua laitetta; $addableCount voi lisätä. Valitse laite, niin Molaplan hakee sen kortit.', 'Found $known.length recognised devices; $addableCount can be added. Choose one and Molaplan will find its cards.'),
               ),
               trailing: scanning
                   ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
@@ -412,6 +505,18 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
                     ),
             ),
             if (scanning) const LinearProgressIndicator(),
+            if (addableCount > 0)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: Text(
+                  tx(
+                    context,
+                    'Laite avataan ensin tunnistusta varten. Sen jälkeen näet erikseen, mitkä ohjaukset ja mittaukset voi lisätä näkymään. Molaplan pyytää tarvittaessa tunnuksen, hyväksynnän tai parituskoodin ja näyttää ohjeet.',
+                    'First, Molaplan identifies the device. Then you choose which controls and readings to add to the dashboard. If needed, it asks for credentials, approval or a pairing code and shows instructions.',
+                  ),
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               child: Align(
@@ -474,13 +579,13 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
                       child: Text(
                         tx(
                           context,
-                          'Nämä ovat tämän laitteen omassa verkossa, eivät kodissa ${st.remote.paired?.name ?? ''}. Niitä ei lisätä siihen kotiin.',
-                          'These are on this device\'s own network, not at ${st.remote.paired?.name ?? ''}. They are not added to that home.',
+                          'Nämä löytyivät tämän laitteen lähiverkosta. Valitse niille oma paikka; niitä ei lisätä etäkotisillan paikkaan.',
+                          'These were found on this device’s local network. Choose their place; they will not be added to the remote bridge’s place.',
                         ),
                         style: theme.textTheme.bodySmall,
                       ),
                     ),
-                  for (final h in g.$2) _tile(context, h, adv, addable: g.$1),
+                  for (final h in g.$2) _tile(context, h, adv, addable: true),
                 ],
             ] else ...[
             for (final h in known) _tile(context, h, adv),

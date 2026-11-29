@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:intl/intl.dart';
 
 import '../drivers/ntfy_device.dart';
 import '../core/template.dart';
@@ -240,11 +241,17 @@ class _TileWidgetState extends State<TileWidget> {
   TileRuntime? rt;
   String _sig = '';
   double? _sliderDrag;
+  Timer? _contentRefresh;
 
   @override
   void initState() {
     super.initState();
     NetHealth.instance.addListener(_changed);
+    if (const {'clock', 'date'}.contains(widget.tile.read['card'])) {
+      _contentRefresh = Timer.periodic(const Duration(seconds: 20), (_) {
+        if (mounted) setState(() {});
+      });
+    }
     // t134u: find out once whether a light can do colours (shows the colour sheet on tap).
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || widget.editing || !isLightTile(widget.tile)) return;
@@ -272,11 +279,25 @@ class _TileWidgetState extends State<TileWidget> {
   @override
   void didUpdateWidget(covariant TileWidget old) {
     super.didUpdateWidget(old);
+    if (old.tile.read['card'] != widget.tile.read['card']) {
+      _contentRefresh?.cancel();
+      if (const {'clock', 'date'}.contains(widget.tile.read['card'])) {
+        _contentRefresh = Timer.periodic(const Duration(seconds: 20), (_) {
+          if (mounted) setState(() {});
+        });
+      }
+    }
     _ensureRuntime();
   }
 
   void _ensureRuntime() {
     final st = AppScope.of(context);
+    if (widget.tile.read['card'] is String) {
+      rt?.dispose();
+      rt = null;
+      _sig = 'content:${widget.tile.id}';
+      return;
+    }
     final con = st.connection(widget.tile.connectionId);
     final sig = jsonEncode([widget.tile.toJson(), con?.toJson(includeSecrets: true)]);
     if (sig == _sig && rt != null) return;
@@ -292,6 +313,7 @@ class _TileWidgetState extends State<TileWidget> {
 
   @override
   void dispose() {
+    _contentRefresh?.cancel();
     _replyTimer?.cancel();
     _resultTimer?.cancel();
     _dialTimer?.cancel();
@@ -890,6 +912,7 @@ class _TileWidgetState extends State<TileWidget> {
   }
 
   Widget _build(BuildContext context) {
+    if (t.read['card'] is String) return _contentCard(context);
     // t144u: 0,5-size tiles get a compact variant (icon + value, one button, a mini toggle).
     if (isLogViewTile(t)) return LogTileView(tile: t, editing: widget.editing); // R486
     if (isHeatingTile(t)) return HeatingTile(tile: t, editing: widget.editing); // R610
@@ -913,6 +936,134 @@ class _TileWidgetState extends State<TileWidget> {
       editing: widget.editing,
       child: body,
     );
+  }
+
+  Widget _contentCard(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final kind = '${t.read['card']}';
+    final title = t.title;
+    final content = '${t.read['content'] ?? ''}';
+    final isGroup = isLayoutGroupCard(t);
+    return Card(
+      key: ValueKey('content-card-${t.id}'),
+      clipBehavior: Clip.antiAlias,
+      color: cs.surfaceContainer,
+      child: Padding(
+        padding: EdgeInsets.all(isGroup ? 8 : 16),
+        child: switch (kind) {
+          'heading' => Align(
+            alignment: Alignment.centerLeft,
+            child: Text(title, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600)),
+          ),
+          'date' => Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: cs.onSurfaceVariant)),
+              Text(DateFormat.yMMMMEEEEd(AppScope.of(context).lang).format(DateTime.now()), style: Theme.of(context).textTheme.titleLarge),
+            ],
+          ),
+          'clock' => Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: cs.onSurfaceVariant)),
+              Text(DateFormat.Hm(AppScope.of(context).lang).format(DateTime.now()), style: Theme.of(context).textTheme.displaySmall),
+            ],
+          ),
+          'markdown' => SingleChildScrollView(child: _simpleMarkdown(context, title, content)),
+          'horizontal_stack' || 'vertical_stack' || 'grid' => _layoutGroup(context, kind),
+          _ => Text(title),
+        },
+      ),
+    );
+  }
+
+  Widget _layoutGroup(BuildContext context, String kind) {
+    final dashboard = widget.dashboard;
+    final childrenById = {for (final child in dashboard?.tiles ?? const <TileConfig>[]) child.id: child};
+    final children = [
+      for (final id in layoutGroupChildren(t))
+        if (childrenById[id] != null) childrenById[id]!,
+    ];
+    Widget child(TileConfig item) => TileWidget(
+      key: ValueKey('group-${t.id}-${item.id}'),
+      tile: item,
+      dashboard: dashboard,
+      editing: widget.editing,
+      control: widget.control,
+    );
+    if (children.isEmpty) {
+      return Center(
+        child: Text(tx(context, 'Muokkaa korttia ja lisää tähän kortteja.', 'Edit this card to add cards to the group.'), textAlign: TextAlign.center),
+      );
+    }
+    return switch (kind) {
+      'horizontal_stack' => Row(
+        children: [for (final item in children) Expanded(child: Padding(padding: const EdgeInsets.all(3), child: child(item)))],
+      ),
+      'vertical_stack' => Column(
+        children: [for (final item in children) Expanded(child: Padding(padding: const EdgeInsets.all(3), child: child(item)))],
+      ),
+      _ => GridView.count(
+        crossAxisCount: 2,
+        primary: false,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.zero,
+        childAspectRatio: 1.25,
+        children: [for (final item in children) Padding(padding: const EdgeInsets.all(3), child: child(item))],
+      ),
+    };
+  }
+
+  Widget _simpleMarkdown(BuildContext context, String title, String content) {
+    final lines = content.split('\n');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8),
+        for (final line in lines)
+          if (line.trim().isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: SelectableText.rich(
+                TextSpan(
+                  children: _markdownSpans(
+                    line.startsWith('- ') ? '•  ${line.substring(2)}' : line.startsWith('# ') ? line.substring(2) : line,
+                    Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      fontWeight: line.startsWith('# ') ? FontWeight.w600 : FontWeight.normal,
+                      fontSize: line.startsWith('# ') ? 18 : null,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+      ],
+    );
+  }
+
+  List<InlineSpan> _markdownSpans(String text, TextStyle? style) {
+    final spans = <InlineSpan>[];
+    final pattern = RegExp(r'\*\*(.+?)\*\*|\*(.+?)\*|~~(.+?)~~');
+    var offset = 0;
+    for (final match in pattern.allMatches(text)) {
+      if (match.start > offset) spans.add(TextSpan(text: text.substring(offset, match.start), style: style));
+      final bold = match.group(1);
+      final italic = match.group(2);
+      final strike = match.group(3);
+      spans.add(TextSpan(
+        text: bold ?? italic ?? strike ?? '',
+        style: style?.copyWith(
+          fontWeight: bold != null ? FontWeight.bold : null,
+          fontStyle: italic != null ? FontStyle.italic : null,
+          decoration: strike != null ? TextDecoration.lineThrough : null,
+        ),
+      ));
+      offset = match.end;
+    }
+    if (offset < text.length) spans.add(TextSpan(text: text.substring(offset), style: style));
+    return spans;
   }
 
   Widget _mini(BuildContext context) {
