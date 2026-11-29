@@ -1994,6 +1994,16 @@ class AppState extends ChangeNotifier implements SyncHost {
     notifyListeners();
   }
 
+  Future<void> setDashboardLayout(Dashboard d, String layout) async {
+    if (!const {'grid', 'horizontal', 'vertical'}.contains(layout) ||
+        d.layout == layout) {
+      return;
+    }
+    d.layout = layout;
+    await save();
+    notifyListeners();
+  }
+
   Future<void> deleteDashboard(Dashboard d) async {
     config.dashboards.remove(d);
     if (config.dashboards.isEmpty) {

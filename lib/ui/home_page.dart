@@ -122,6 +122,52 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     return ds.firstWhere((d) => d.id == _dashId, orElse: () => ds.first);
   }
 
+  Future<void> _chooseDashboardLayout(Dashboard dashboard) async {
+    final st = AppScope.read(context);
+    final selected = await showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text(tx(context, 'Näkymän asettelu', 'Dashboard layout')),
+        children: [
+          for (final option in const [
+            ('grid', Icons.grid_view_rounded),
+            ('horizontal', Icons.view_week_outlined),
+            ('vertical', Icons.view_agenda_outlined),
+          ])
+            RadioListTile<String>(
+              value: option.$1,
+              groupValue: dashboard.layout,
+              secondary: Icon(option.$2),
+              title: Text(switch (option.$1) {
+                'horizontal' => tx(context, 'Vaakapino', 'Horizontal stack'),
+                'vertical' => tx(context, 'Pystypino', 'Vertical stack'),
+                _ => tx(context, 'Ruudukko', 'Grid'),
+              }),
+              subtitle: Text(switch (option.$1) {
+                'horizontal' => tx(
+                  context,
+                  'Kortit vierekkäin. Voit selata riviä sivusuunnassa.',
+                  'Cards side by side. Scroll the row horizontally.',
+                ),
+                'vertical' => tx(
+                  context,
+                  'Yksi kortti rivillä. Helppo lukea puhelimella ja tabletilla.',
+                  'One card per row. Easy to read on phones and tablets.',
+                ),
+                _ => tx(
+                  context,
+                  'Kortit asettuvat näytön leveyden mukaan riveihin.',
+                  'Cards flow into rows to fit the screen.',
+                ),
+              }),
+              onChanged: (value) => Navigator.pop(context, value),
+            ),
+        ],
+      ),
+    );
+    if (selected != null) await st.setDashboardLayout(dashboard, selected);
+  }
+
   Future<void> _addRoom(String placeId) async {
     final st = AppScope.read(context);
     final name = await promptText(
@@ -1056,6 +1102,16 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         actions: [
           if (!_editing) const RemoteStatusChip(),
           if (_editing) ...[
+            TextButton.icon(
+              key: const ValueKey('dashboard-layout'),
+              icon: Icon(switch (d.layout) {
+                'horizontal' => Icons.view_week_outlined,
+                'vertical' => Icons.view_agenda_outlined,
+                _ => Icons.grid_view_rounded,
+              }),
+              label: Text(tx(context, 'Asettelu', 'Layout')),
+              onPressed: () => _chooseDashboardLayout(d),
+            ),
             IconButton(
               tooltip: tx(context, 'Nimeä', 'Rename'),
               icon: const Icon(Icons.drive_file_rename_outline),
@@ -1292,32 +1348,7 @@ class _DashboardGridState extends State<_DashboardGrid> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Wrap(
-                    spacing: g.gap,
-                    runSpacing: g.gap,
-                    children: [
-                      for (final id in ids)
-                        if (byId[id] != null &&
-                            (widget.editing ||
-                                !st.config.hideAwayTiles ||
-                                awayLanConnection(st, byId[id]!) == null) &&
-                            (widget.editing ||
-                                !st.hideTileInBrowser(byId[id]!)))
-                          _sized(context, byId[id]!, g),
-                      // R598 (t329u): always the last tile, also while editing (the only add button).
-                      SizedBox(
-                        width: g.width(1),
-                        height: g.height(1),
-                        child: AddPlaceholderTile(
-                          key: const ValueKey('add-placeholder'),
-                          onTap: widget.editing && st.config.advanced
-                              ? widget.onAddTile
-                              : () =>
-                                    showAddSheet(context, dashboard: dashboard),
-                        ),
-                      ),
-                    ],
-                  ),
+                  _dashboardTiles(context, st, g, ids, byId),
                   if (!widget.editing)
                     BrowserHiddenTilesRow(
                       tiles: hidden,
@@ -1356,9 +1387,84 @@ class _DashboardGridState extends State<_DashboardGrid> {
     );
   }
 
-  Widget _sized(BuildContext context, TileConfig t, TileGridMetrics g) {
+  Widget _dashboardTiles(
+    BuildContext context,
+    AppState st,
+    TileGridMetrics g,
+    List<String> ids,
+    Map<String, TileConfig> byId,
+  ) {
+    final tiles = [
+      for (final id in ids)
+        if (byId[id] != null &&
+            (widget.editing ||
+                !st.config.hideAwayTiles ||
+                awayLanConnection(st, byId[id]!) == null) &&
+            (widget.editing || !st.hideTileInBrowser(byId[id]!)))
+          _sized(context, byId[id]!, g, layout: dashboard.layout),
+    ];
+    final add = SizedBox(
+      width: g.width(1),
+      height: g.height(1),
+      child: AddPlaceholderTile(
+        key: const ValueKey('add-placeholder'),
+        onTap: widget.editing && st.config.advanced
+            ? widget.onAddTile
+            : () => showAddSheet(context, dashboard: dashboard),
+      ),
+    );
+    final stackHeight2 = [
+      2,
+      for (final id in ids)
+        if (byId[id] != null) byId[id]!.h2,
+    ].reduce((a, b) => a > b ? a : b);
+    return switch (dashboard.layout) {
+      'horizontal' => SizedBox(
+        height: g.height(stackHeight2 / 2),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final tile in tiles) ...[
+                tile,
+                SizedBox(width: g.gap),
+              ],
+              add,
+            ],
+          ),
+        ),
+      ),
+      'vertical' => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final tile in tiles) ...[
+            tile,
+            SizedBox(height: g.gap),
+          ],
+          add,
+        ],
+      ),
+      _ => Wrap(
+        spacing: g.gap,
+        runSpacing: g.gap,
+        children: [...tiles, add],
+      ),
+    };
+  }
+
+  Widget _sized(
+    BuildContext context,
+    TileConfig t,
+    TileGridMetrics g, {
+    required String layout,
+  }) {
     final r = _resize != null && _resize!.$1 == t.id ? _resize : null;
-    final w = g.widthOf(r?.$2 ?? t.w2);
+    final w = switch (layout) {
+      'vertical' => g.rowWidth,
+      'horizontal' => t.fullWidth ? g.width(2) : g.widthOf(r?.$2 ?? t.w2),
+      _ => g.widthOf(r?.$2 ?? t.w2),
+    };
     final h = g.height((r?.$3 ?? t.h2) / 2);
     final tile = AnimatedContainer(
       duration: const Duration(milliseconds: 120),
@@ -1393,6 +1499,7 @@ class _DashboardGridState extends State<_DashboardGrid> {
         }
       },
       onResizeEnd: _commitResize,
+      resizable: layout == 'grid',
       child: tile,
     );
   }
@@ -1411,6 +1518,7 @@ class _EditableTile extends StatefulWidget {
     required this.onDragEnd,
     required this.onResize,
     required this.onResizeEnd,
+    required this.resizable,
     required this.child,
   });
   final Dashboard dashboard;
@@ -1423,6 +1531,7 @@ class _EditableTile extends StatefulWidget {
   final VoidCallback onDragEnd;
   final void Function(double dx, double dy) onResize;
   final VoidCallback onResizeEnd;
+  final bool resizable;
   final Widget child;
 
   @override
@@ -1575,7 +1684,7 @@ class _EditableTileState extends State<_EditableTile> {
           clipBehavior: Clip.none,
           children: [
             drag(overlay),
-            handle,
+            if (widget.resizable) handle,
             if (hovering)
               Positioned.fill(
                 key: ValueKey('tile-drop-${t.id}'),
