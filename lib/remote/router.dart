@@ -389,7 +389,9 @@ class RoutedDriver extends Driver {
         (v) {
           router.markLocalHere(config.id);
           final pairedHome = router.client?.paired.home;
-          if (pairedHome == null || bridgeHome == pairedHome) router.markHome();
+          if (bridgeHome == null || pairedHome == null || bridgeHome == pairedHome) {
+            router.markHome();
+          }
           out.add(v);
         },
         onError: (Object e) {
@@ -421,7 +423,9 @@ class RoutedDriver extends Driver {
     return stream.map((value) {
       router.markLocalHere(config.id);
       final pairedHome = router.client?.paired.home;
-      if (pairedHome == null || bridgeHome == pairedHome) router.markHome();
+      if (bridgeHome == null || pairedHome == null || bridgeHome == pairedHome) {
+        router.markHome();
+      }
       return value;
     });
   }

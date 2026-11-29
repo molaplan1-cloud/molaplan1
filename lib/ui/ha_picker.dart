@@ -39,7 +39,8 @@ bool _haDimmable(HaEntity e) {
       ((modes is List && modes.any((m) => m != 'onoff')) || e.attributes['brightness'] != null);
 }
 
-String _defaultHaPresentation(HaEntity e) => e.domain == 'light' ? 'switch' : 'default';
+String _defaultHaPresentation(BuildContext context, HaEntity e) =>
+    haPresentationOptions(context, e).first.$1;
 
 List<(String, String)> haPresentationOptions(BuildContext context, HaEntity e) {
   if (e.domain == 'light') {
@@ -194,7 +195,10 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
     final presentationEntities = picked.where((e) => haPresentationOptions(context, e).length > 1).toList();
     final presentationByEntity = <String, String>{};
     if (presentationEntities.isNotEmpty) {
-      final choices = {for (final e in presentationEntities) e.entityId: _defaultHaPresentation(e)};
+      final choices = {
+        for (final e in presentationEntities)
+          e.entityId: _defaultHaPresentation(context, e),
+      };
       final selectedChoices = await showDialog<Map<String, String>>(
         context: context,
         builder: (dialogContext) => StatefulBuilder(
