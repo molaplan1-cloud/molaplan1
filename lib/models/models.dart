@@ -787,6 +787,9 @@ class AppConfig {
   /// Own names for devices the network scan found (key: MAC or IP).
   Map<String, String> scanNames;
 
+  /// User-facing names for registered home bridges, keyed by their stable home id.
+  Map<String, String> bridgeNames;
+
   /// v0.7.0: scenes, automations, scripts and push settings (synced with the account).
   AutomationSettings automation;
 
@@ -835,6 +838,7 @@ class AppConfig {
     Map<String, String>? tileBrowserVisibility,
     List<String>? favoriteColors,
     Map<String, String>? scanNames,
+    Map<String, String>? bridgeNames,
     AutomationSettings? automation,
     this.autoLocal = true,
     this.notifyInApp = true,
@@ -849,6 +853,7 @@ class AppConfig {
            favoriteColors ??
            ['#FF8A3D', '#FFD166', '#4D96FF', '#C77DFF', 'K2700', 'K5000'],
        scanNames = scanNames ?? {},
+       bridgeNames = bridgeNames ?? {},
        tileBrowserVisibility = tileBrowserVisibility ?? {},
        rules = rules ?? [],
        energy = energy ?? EnergySettings(),
@@ -874,6 +879,7 @@ class AppConfig {
       'tileBrowserVisibility': tileBrowserVisibility,
     'favoriteColors': favoriteColors,
     if (scanNames.isNotEmpty) 'scanNames': scanNames,
+    if (bridgeNames.isNotEmpty) 'bridgeNames': bridgeNames,
     'automation': automation.toJson(),
     if (!autoLocal) 'autoLocal': false,
     if (!notifyInApp) 'notifyInApp': false,
@@ -926,6 +932,10 @@ class AppConfig {
           : null,
       scanNames: {
         for (final e in _map(j['scanNames'] ?? const {}).entries)
+          e.key: '${e.value}',
+      },
+      bridgeNames: {
+        for (final e in _map(j['bridgeNames'] ?? const {}).entries)
           e.key: '${e.value}',
       },
       automation: AutomationSettings.fromJson(j['automation']),

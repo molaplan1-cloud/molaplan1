@@ -157,6 +157,25 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (name != null && name.trim().isNotEmpty) await AppScope.read(context).renamePlace(p, name);
   }
 
+  Future<void> _renamePlaceBridge(PlaceConfig p) async {
+    final st = AppScope.read(context);
+    final home = p.bridgeHome;
+    if (home == null) return;
+    final bridge = st.ownBridges.where((b) => b.home == home).firstOrNull;
+    if (bridge == null) {
+      showSnack(context, tx(context, 'Kotisiltaa ei löydy tililtä.', 'This home bridge is not on the account.'));
+      return;
+    }
+    final name = await promptText(
+      context,
+      tx(context, 'Nimeä kotisilta', 'Rename home bridge'),
+      hint: tx(context, 'esim. Varaston kotisilta', 'e.g. Warehouse bridge'),
+      initial: bridge.name,
+    );
+    if (!mounted || name == null || name.trim().isEmpty) return;
+    await st.renameBridge(bridge, name);
+  }
+
   Future<void> _unlinkPlaceBridge(PlaceConfig p) async {
     final unlink = await showDialog<bool>(
       context: context,
@@ -776,15 +795,23 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     title: Text(st.placeName(p), overflow: TextOverflow.ellipsis),
                     subtitle: Text(placeSubtitle(p)),
                     trailing: PopupMenuButton<String>(
+                      key: ValueKey('nav-place-menu-${p.id}'),
                       tooltip: tx(context, 'Valikko', 'Menu'),
                       onSelected: (v) {
                         if (v == 'rename') _renamePlace(p);
+                        if (v == 'rename-bridge') _renamePlaceBridge(p);
                         if (v == 'link') _linkPlaceBridge(p);
                         if (v == 'unlink') _unlinkPlaceBridge(p);
                         if (v == 'delete') _deletePlace(p);
                       },
                       itemBuilder: (_) => [
                         PopupMenuItem(value: 'rename', child: Text(tx(context, 'Nimeä paikka', 'Rename place'))),
+                        if (p.bridgeHome != null)
+                          PopupMenuItem(
+                            key: ValueKey('rename-place-bridge-${p.id}'),
+                            value: 'rename-bridge',
+                            child: Text(tx(context, 'Nimeä kotisilta', 'Rename home bridge')),
+                          ),
                         PopupMenuItem(
                           value: 'link',
                           child: Text(tx(
@@ -1306,6 +1333,7 @@ class _DashboardGridState extends State<_DashboardGrid> {
                                   child: TileWidget(
                                     key: ValueKey('hidden-live-${t.id}'),
                                     tile: t,
+                                    dashboard: dashboard,
                                   ),
                                 ),
                             ],
@@ -1330,7 +1358,12 @@ class _DashboardGridState extends State<_DashboardGrid> {
       duration: const Duration(milliseconds: 120),
       width: w,
       height: h,
-      child: TileWidget(key: ValueKey(t.id), tile: t, editing: widget.editing),
+      child: TileWidget(
+        key: ValueKey(t.id),
+        tile: t,
+        dashboard: dashboard,
+        editing: widget.editing,
+      ),
     );
     if (!widget.editing) return tile;
     return _EditableTile(

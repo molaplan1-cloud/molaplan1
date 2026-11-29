@@ -268,6 +268,7 @@ class ControlView extends StatelessWidget {
                   child: TileWidget(
                     key: ValueKey('cv-${t.id}'),
                     tile: t,
+                    dashboard: d,
                     control: true,
                   ),
                 ),
@@ -300,6 +301,7 @@ class ControlView extends StatelessWidget {
                         child: TileWidget(
                           key: ValueKey('hidden-live-${t.id}'),
                           tile: t,
+                          dashboard: d,
                           control: true,
                         ),
                       ),

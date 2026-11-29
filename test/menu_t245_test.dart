@@ -58,6 +58,50 @@ void main() {
     expect(find.byType(ConnectionsPage), findsOneWidget);
   });
 
+  testWidgets('device menu moves a tile to another room in the same place', (tester) async {
+    _size(tester, const Size(1280, 900));
+    final (st, destination) = await _state();
+    final source = st.config.dashboards.first;
+    final tile = source.tiles.first;
+    await tester.pumpWidget(MolaplanApp(state: st));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(ValueKey('tile-menu-${tile.id}')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(ValueKey('tile-menu-move-room-${tile.id}')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(ValueKey('tile-move-room-${tile.id}-${destination.id}')));
+    await tester.pumpAndSettle();
+
+    expect(source.tiles.any((t) => t.id == tile.id), isFalse);
+    expect(destination.tiles.any((t) => t.id == tile.id), isTrue);
+  });
+
+  testWidgets('place menu renames its linked bridge and keeps the alias', (tester) async {
+    _size(tester, const Size(1280, 900));
+    final (st, _) = await _state();
+    final place = st.config.places.first;
+    place.bridgeHome = 'test-home-bridge';
+    st.account.vaultBridges['test-home-bridge'] = {
+      'home': 'test-home-bridge',
+      'name': 'Koti',
+    };
+    await st.save();
+    await tester.pumpWidget(MolaplanApp(state: st));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(ValueKey('nav-place-menu-${place.id}')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(ValueKey('rename-place-bridge-${place.id}')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Varaston kotisilta');
+    await tester.tap(find.widgetWithText(FilledButton, 'OK'));
+    await tester.pumpAndSettle();
+
+    expect(st.ownBridges.single.name, 'Varaston kotisilta');
+    expect(st.config.bridgeNames['test-home-bridge'], 'Varaston kotisilta');
+  });
+
   testWidgets('t245u narrow: ☰ opens the main menu in normal mode', (tester) async {
     _size(tester, const Size(400, 800));
     final (st, _) = await _state();
