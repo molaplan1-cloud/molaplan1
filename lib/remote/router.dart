@@ -98,6 +98,10 @@ class RemoteRouter {
     return t != null && DateTime.now().isBefore(t);
   }
 
+  /// A live push from the inner driver proves that this connection is reachable on this
+  /// device's LAN. Do not call [markHome]: the paired bridge may belong to a different place.
+  void markLocalHere(String key) => _localHere[key] = DateTime.now().add(const Duration(minutes: 10));
+
   void _status(LinkStatus s) {
     if (status == s) return;
     status = s;
@@ -383,7 +387,11 @@ class RoutedDriver extends Driver {
       if (s == null) return;
       sub = s.listen(
         (v) {
-          router.markHome();
+          router.markLocalHere(config.id);
+          final pairedHome = router.client?.paired.home;
+          if (bridgeHome == null || pairedHome == null || bridgeHome == pairedHome) {
+            router.markHome();
+          }
           out.add(v);
         },
         onError: (Object e) {
@@ -405,6 +413,21 @@ class RoutedDriver extends Driver {
       },
     );
     return out.stream;
+  }
+
+  /// LAN push events only. Automation triggers use this while their dashboard may be unmounted;
+  /// unlike [watch], this never falls back to relay polling.
+  Stream<Object?>? watchLocal(Map<String, dynamic> spec) {
+    final stream = inner.watch(spec);
+    if (stream == null) return null;
+    return stream.map((value) {
+      router.markLocalHere(config.id);
+      final pairedHome = router.client?.paired.home;
+      if (bridgeHome == null || pairedHome == null || bridgeHome == pairedHome) {
+        router.markHome();
+      }
+      return value;
+    });
   }
 
   @override
@@ -570,4 +593,5 @@ class RoutedCameraDriver extends CameraDriver {
     );
     return out.stream;
   }
+
 }

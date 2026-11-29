@@ -77,7 +77,12 @@ class TileRuntime extends ChangeNotifier {
     final stream = d.watch(tile.read);
     if (stream != null) {
       _sub = stream.listen(
-        (v) => _set(v, null),
+        (v) {
+          _set(v, null);
+          // Keep automation edge handling separate from the normal observer: this callback is
+          // only for values delivered by a watch stream, never history backfill or read polling.
+          eventObserver?.call(tile, v, DateTime.now());
+        },
         onError: (Object e) {
           NetHealth.instance.report(e);
           _set(value, e.toString());
@@ -143,6 +148,10 @@ class TileRuntime extends ChangeNotifier {
   /// Every fresh value of every visible tile (energy meters are logged from here).
   static void Function(TileConfig tile, Object? value, [DateTime? at])?
   observer;
+
+  /// Live watch-stream values only. Used for event-driven automations; [observer] also receives
+  /// polling reads and historical backfill for logs and widgets.
+  static void Function(TileConfig tile, Object? value, [DateTime? at])? eventObserver;
 
   /// R622 (t334u): a tile's error or recovery changed (browser auto-hide listens).
   static void Function(TileConfig tile, String? error)? onIssue;

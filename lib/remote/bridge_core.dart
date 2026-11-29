@@ -345,7 +345,7 @@ class BridgeCore {
   }
 
   /// "automations" op: {package:{…}} replaces the set · {run:{kind,id}} runs a scene/script/
-  /// automation here · always returns the status (history, running scripts, last runs).
+  /// automation here · {event:{tileId,value}} forwards a live device state · always returns status.
   Future<Map<String, dynamic>> _automationsOp(Map<String, dynamic> r) async {
     final id = r['id'];
     final spec = Map<String, dynamic>.from((r['spec'] as Map?) ?? const {});
@@ -357,6 +357,11 @@ class BridgeCore {
       if (spec['run'] is Map) {
         final run = spec['run'] as Map;
         out = await automations.run('${run['kind']}', '${run['id']}');
+      }
+      if (spec['event'] is Map) {
+        final event = Map<String, dynamic>.from(spec['event'] as Map);
+        final tileId = '${event['tileId'] ?? ''}';
+        if (tileId.isNotEmpty) await automations.engine.onTileState(tileId, event['value']);
       }
       return {
         'id': id,

@@ -33,6 +33,58 @@ String haDomainLabel(BuildContext context, String d) => switch (d) {
   _ => d,
 };
 
+bool _haDimmable(HaEntity e) {
+  final modes = e.attributes['supported_color_modes'];
+  return e.domain == 'light' &&
+      ((modes is List && modes.any((m) => m != 'onoff')) || e.attributes['brightness'] != null);
+}
+
+String _defaultHaPresentation(BuildContext context, HaEntity e) =>
+    haPresentationOptions(context, e).first.$1;
+
+List<(String, String)> haPresentationOptions(BuildContext context, HaEntity e) {
+  if (e.domain == 'light') {
+    return [
+      ('switch', tx(context, 'Kytkin · päälle ja pois', 'Switch · on and off')),
+      if (_haDimmable(e)) ('slider', tx(context, 'Himmennin · kirkkauden liukusäädin', 'Dimmer · brightness slider')),
+      ('button', tx(context, 'Painike · sytytä valo', 'Button · turn the light on')),
+      ('icon', tx(context, 'Tilakuvake · oma kuvake päälle ja pois -tiloille', 'State icon · different icons for on and off')),
+      ('value', tx(context, 'Tila tekstinä · päälle tai pois', 'State text · on or off')),
+    ];
+  }
+  if (e.domain == 'binary_sensor' || (e.domain == 'sensor' && e.deviceClass == '')) {
+    return [
+      ('default', tx(context, 'Anturikortti', 'Sensor tile')),
+      ('icon', tx(context, 'Tilakuvake · oma kuvake kummallekin tilalle', 'State icon · different icon for each state')),
+      ('value', tx(context, 'Tila tekstinä', 'State as text')),
+    ];
+  }
+  if (e.domain == 'sensor' && (e.deviceClass == 'temperature' || e.unit.isNotEmpty)) {
+    return [
+      ('value', tx(context, 'Numero', 'Number')),
+      ('gauge', tx(context, 'Mittari', 'Gauge')),
+      ('trend', tx(context, 'Trendi', 'Trend')),
+      ('gauge_trend', tx(context, 'Mittari ja trendi', 'Gauge and trend')),
+    ];
+  }
+  if (e.domain == 'switch' || e.domain == 'input_boolean') {
+    return [
+      ('switch', tx(context, 'Kytkin · ohjaa päälle ja pois', 'Switch · control on and off')),
+      ('icon', tx(context, 'Tilakuvake · oma kuvake päälle ja pois -tiloille', 'State icon · different icons for on and off')),
+      ('value', tx(context, 'Tila tekstinä', 'State as text')),
+    ];
+  }
+  if (e.domain == 'number' || e.domain == 'input_number') {
+    return [
+      ('slider', tx(context, 'Liukusäädin', 'Slider')),
+      ('value', tx(context, 'Numero', 'Number')),
+      ('gauge', tx(context, 'Mittari', 'Gauge')),
+      ('trend', tx(context, 'Trendi', 'Trend')),
+    ];
+  }
+  return const [];
+}
+
 /// Pick Home Assistant entities -> tiles. Searchable, filter by room and type, suggestions first.
 /// Never imports everything; can be reopened later (Settings → Home Assistant).
 class HaEntityPickerPage extends StatefulWidget {
@@ -140,22 +192,20 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
     final picked = c.entities
         .where((e) => selected.contains(e.entityId))
         .toList();
-    final dimmableLights = picked.where((e) {
-      if (e.domain != 'light') return false;
-      final modes = e.attributes['supported_color_modes'];
-      return (modes is List && modes.any((m) => m != 'onoff')) ||
-          e.attributes['brightness'] != null;
-    }).toList();
+    final presentationEntities = picked.where((e) => haPresentationOptions(context, e).length > 1).toList();
     final presentationByEntity = <String, String>{};
-    if (dimmableLights.isNotEmpty) {
-      final choices = {for (final e in dimmableLights) e.entityId: 'switch'};
+    if (presentationEntities.isNotEmpty) {
+      final choices = {
+        for (final e in presentationEntities)
+          e.entityId: _defaultHaPresentation(context, e),
+      };
       final selectedChoices = await showDialog<Map<String, String>>(
         context: context,
         builder: (dialogContext) => StatefulBuilder(
           builder: (context, setDialogState) => AlertDialog(
-            title: Text(tx(context, 'Valitse valojen ohjaus', 'Choose how to control lights')),
+            title: Text(tx(context, 'Valitse ruudun esitystapa', 'Choose how each tile is shown')),
             content: SizedBox(
-              width: 440,
+              width: 500,
               child: ListView(
                 shrinkWrap: true,
                 children: [
@@ -163,33 +213,25 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
                     padding: const EdgeInsets.only(bottom: 12),
                     child: Text(tx(
                       context,
-                      'Valitse jokaiselle himmennettävälle valolle kytkin tai kirkkauden liukusäädin.',
-                      'Choose a switch or brightness slider for each dimmable light.',
+                      'Valinta määrittää, näytetäänkö tieto tekstinä, kuvakkeena, mittarina vai trendinä.',
+                      'Choose whether the information appears as text, an icon, a gauge or a trend.',
                     )),
                   ),
-                  for (final light in dimmableLights)
+                  for (final entity in presentationEntities)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12),
                       child: DropdownButtonFormField<String>(
-                        key: ValueKey('ha-light-presentation-${light.entityId}'),
-                        initialValue: choices[light.entityId],
+                        key: ValueKey('ha-presentation-${entity.entityId}'),
+                        initialValue: choices[entity.entityId],
                         isExpanded: true,
                         decoration: InputDecoration(
-                          labelText: light.name,
+                          labelText: entity.name,
                           isDense: true,
                         ),
-                        items: [
-                          DropdownMenuItem(
-                            value: 'switch',
-                            child: Text(tx(context, 'Kytkin · päälle ja pois', 'Switch · on and off')),
-                          ),
-                          DropdownMenuItem(
-                            value: 'slider',
-                            child: Text(tx(context, 'Himmennin · kirkkauden liukusäädin', 'Dimmer · brightness slider')),
-                          ),
-                        ],
+                        items: [for (final (value, label) in haPresentationOptions(context, entity))
+                          DropdownMenuItem(value: value, child: Text(label))],
                         onChanged: (value) {
-                          if (value != null) setDialogState(() => choices[light.entityId] = value);
+                          if (value != null) setDialogState(() => choices[entity.entityId] = value);
                         },
                       ),
                     ),
@@ -202,6 +244,7 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
                 child: Text(tx(context, 'Peruuta', 'Cancel')),
               ),
               FilledButton(
+                key: const ValueKey('ha-presentation-continue'),
                 onPressed: () => Navigator.pop(dialogContext, Map<String, String>.of(choices)),
                 child: Text(tx(context, 'Jatka', 'Continue')),
               ),

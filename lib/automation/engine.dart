@@ -145,6 +145,8 @@ class _AState {
   bool? last; // previous truth of an edge trigger
   String? firedKey; // time/sun/price-hour key already fired
   DateTime? lastRun;
+  DateTime? stateSince;
+  bool stateDelayFired = false;
   DateTime? offlineSince;
   bool offlineFired = false;
 }
@@ -157,6 +159,7 @@ class AutomationEngine {
     this.maxHistory = 200,
     this.onReminderState,
     this.onNotice,
+    this.eventDrivenStates = false,
   });
 
   /// v0.11.0: persist reminder state (what was already notified + the notice list).
@@ -165,6 +168,10 @@ class AutomationEngine {
   /// A reminder was delivered (the app shows the ones that were not pushed via ntfy).
   final void Function(Notice n, Reminder r)? onNotice;
 
+  /// App-side engines can rely on LAN push events for state transitions. Bridge/CLI engines keep
+  /// their polling fallback, because they may not own a live driver stream.
+  final bool eventDrivenStates;
+
   /// Delivered reminder notifications, newest first (the general list).
   final notices = <Notice>[];
 
@@ -172,6 +179,7 @@ class AutomationEngine {
   final remFired = <String, String>{};
   final _remLastRun = <String, DateTime>{};
   final _remOffline = <String, DateTime>{};
+  final _tileEventQueues = <String, Future<void>>{};
   DateTime? _remLastTick;
   DateTime? _remSlowAt;
   static const maxNotices = 100;
@@ -188,6 +196,8 @@ class AutomationEngine {
   final running = <String, ScriptCancel>{};
   Timer? _timer;
   bool _ticking = false;
+  bool _started = false;
+  Duration _baseEvery = const Duration(seconds: 30);
 
   void update(AutomationSettings s) {
     settings = s;
@@ -195,20 +205,92 @@ class AutomationEngine {
     final ids = {for (final r in s.reminders) r.id};
     remFired.removeWhere((k, _) => !ids.contains(k.startsWith('edge:') ? k.substring(5) : k));
     _remSlowAt = null; // re-check prices / forecast at once after a change
+    _configureTimer();
   }
 
   void start({Duration every = const Duration(seconds: 30)}) {
-    _timer?.cancel();
-    _timer = Timer.periodic(every, (_) => tick());
+    _started = true;
+    _baseEvery = every;
+    _configureTimer();
     unawaited(tick());
   }
 
+  /// Only sustained-state triggers need a faster timer to measure their configured hold time.
+  /// Immediate state automations and device reminders are driven by live tile events instead of
+  /// polling every second, so brief doorbell and motion pulses are not lost between reads.
+  void _configureTimer() {
+    if (!_started) return;
+    final watchesDelay = settings.automations.any(
+      (a) => a.enabled && a.trigger.kind == 'state' && ((a.trigger.args['forSeconds'] as num?)?.toInt() ?? 0) > 0,
+    );
+    final every = watchesDelay && _baseEvery > const Duration(seconds: 1)
+        ? const Duration(seconds: 1)
+        : _baseEvery;
+    _timer?.cancel();
+    _timer = Timer.periodic(every, (_) => tick());
+  }
+
   void stop() {
+    _started = false;
     _timer?.cancel();
     _timer = null;
     for (final c in running.values) {
       c.cancel();
     }
+  }
+
+  /// Handles a state update already observed by a live tile (for example, a Home Assistant
+  /// websocket event). State triggers and device reminders must react to the transition itself;
+  /// periodic reads can miss short doorbell and motion pulses.
+  Future<void> onTileState(String tileId, Object? value) {
+    final previous = _tileEventQueues[tileId] ?? Future<void>.value();
+    late final Future<void> current;
+    current = previous
+        .catchError((Object _) {})
+        .then((_) => _handleTileState(tileId, value))
+        .whenComplete(() {
+          if (identical(_tileEventQueues[tileId], current)) _tileEventQueues.remove(tileId);
+        });
+    _tileEventQueues[tileId] = current;
+    return current;
+  }
+
+  Future<void> _handleTileState(String tileId, Object? value) async {
+    final now = env.now();
+    for (final a in List.of(settings.automations)) {
+      if (!a.enabled || a.trigger.kind != 'state' || a.trigger.tileId != tileId) continue;
+      final s = _st(a.id);
+      final on = env.isOn(tileId, value);
+      final matches = a.trigger.args['to'] == 'off' ? !on : on;
+      final forSeconds = (a.trigger.args['forSeconds'] as num?)?.toInt() ?? 0;
+      var fire = false;
+      if (forSeconds <= 0) {
+        fire = _edge(s, matches);
+      } else if (!matches) {
+        s.stateSince = null;
+        s.stateDelayFired = false;
+        s.last = false;
+      } else {
+        s.last = true;
+        s.stateSince ??= now;
+        if (!s.stateDelayFired && now.difference(s.stateSince!) >= Duration(seconds: forSeconds)) {
+          s.stateDelayFired = true;
+          fire = true;
+        }
+      }
+      if (fire) await runAutomation(a);
+    }
+    for (final r in List.of(settings.reminders)) {
+      if (!r.enabled || (r.kind != 'device' && r.kind != 'sensor') || r.tileId != tileId || r.args['state'] == 'offline') {
+        continue;
+      }
+      final hit = await _stateHit(r, now, observedValue: value, hasObservedValue: true);
+      if (hit == null || remFired[r.id] == hit.key) continue;
+      remFired[r.id] = hit.key;
+      await _deliver(r, hit.vars);
+      _saveReminders();
+    }
+    _saveReminders();
   }
 
   DateTime? lastRun(String automationId) =>
@@ -318,7 +400,14 @@ class AutomationEngine {
           case 'arrival':
             hit = checkArrival(r, now);
           case 'sensor' || 'device':
-            hit = await _stateHit(r, now);
+            // Live tile events handle ordinary state transitions. Polling here could consume a
+            // short pulse before the websocket event reaches onTileState. Offline reminders are
+            // the exception: they need a periodic reachability check, not a state edge.
+            if (!eventDrivenStates || (r.kind == 'device' && r.args['state'] == 'offline')) {
+              hit = await _stateHit(r, now);
+            } else {
+              continue;
+            }
         }
         if (hit == null || remFired[r.id] == hit.key) continue;
         remFired[r.id] = hit.key;
@@ -330,7 +419,7 @@ class AutomationEngine {
 
   /// Sensor value / device state: notifies when the condition becomes true (not on the very first
   /// look, so a restart does not repeat it; the last state is kept in [remFired]).
-  Future<ReminderHit?> _stateHit(Reminder r, DateTime now) async {
+  Future<ReminderHit?> _stateHit(Reminder r, DateTime now, {Object? observedValue, bool hasObservedValue = false}) async {
     final id = r.tileId;
     if (id.isEmpty) return null;
     bool ok;
@@ -348,7 +437,7 @@ class AutomationEngine {
       }
       value = tr(lang, 'ei vastaa ($mins min)', 'not answering ($mins min)');
     } else {
-      final v = await env.read(id);
+      final v = hasObservedValue ? observedValue : await env.read(id);
       if (r.kind == 'device') {
         final on = env.isOn(id, v);
         ok = (r.args['state'] ?? 'on') == 'on' ? on : !on;
@@ -374,7 +463,22 @@ class AutomationEngine {
     final title = test ? '${tr(lang, 'Kokeilu', 'Test')}: ${r.name}' : r.name;
     var pushed = false;
     if (r.push) {
-      pushed = await sendNotification(title, body, priority: r.priority, tileId: r.tileId.isEmpty ? null : r.tileId);
+      try {
+        pushed = await sendNotification(title, body, priority: r.priority, tileId: r.tileId.isEmpty ? null : r.tileId);
+      } catch (e) {
+        // Keep the reminder visible even when the bridge cannot reach ntfy. Previously this
+        // exception escaped to tickReminders' silent catch, so it looked as if no rule fired.
+        _log(
+          RunEntry(
+            at: env.now(),
+            kind: 'notify',
+            id: r.tileId,
+            name: title,
+            ok: false,
+            msg: 'Puhelinilmoituksen lähetys epäonnistui: $e',
+          ),
+        );
+      }
     } else {
       _log(RunEntry(at: env.now(), kind: 'notify', id: r.id, name: title, msg: body));
     }
@@ -489,7 +593,23 @@ class AutomationEngine {
       case 'state':
         final v = await env.read(t.tileId);
         final on = env.isOn(t.tileId, v);
-        return _edge(s, t.args['to'] == 'off' ? !on : on);
+        final matches = t.args['to'] == 'off' ? !on : on;
+        final forSeconds = (t.args['forSeconds'] as num?)?.toInt() ?? 0;
+        // Immediate state triggers are event-only. A polling read can observe a pulsed state
+        // before its websocket event is handled and incorrectly consume the transition.
+        if (forSeconds <= 0 && eventDrivenStates) return false;
+        if (forSeconds <= 0) return _edge(s, matches);
+        if (!matches) {
+          s.stateSince = null;
+          s.stateDelayFired = false;
+          s.last = false;
+          return false;
+        }
+        s.last = true;
+        s.stateSince ??= now;
+        if (s.stateDelayFired || now.difference(s.stateSince!) < Duration(seconds: forSeconds)) return false;
+        s.stateDelayFired = true;
+        return true;
       case 'value':
         final v = await env.read(t.tileId);
         return _edge(s, compare(v, '${t.args['cmp'] ?? '>'}', t.args['value']));
@@ -552,7 +672,12 @@ class AutomationEngine {
     try {
       await runSteps(a.actions, source: a.name);
       _log(RunEntry(at: now, kind: 'automation', id: a.id, name: a.name));
-      await _notifyAutomationRun(a);
+      try {
+        await _notifyAutomationRun(a);
+      } catch (e) {
+        // A push outage must not turn a successfully executed automation into a failed run.
+        _log(RunEntry(at: env.now(), kind: 'notify', id: a.id, name: a.name, ok: false, msg: '$e'));
+      }
       return true;
     } catch (e) {
       _log(RunEntry(at: now, kind: 'automation', id: a.id, name: a.name, ok: false, msg: '$e'));
@@ -1043,5 +1168,17 @@ class AutomationTemplate {
           ],
         );
     }
+  }
+
+  /// Companion rule for the motion-light template: the sensor must remain calm for [seconds].
+  Automation buildMotionLightsOff(List<String> targets, int seconds, {required String lang}) {
+    final motion = targets.isEmpty ? '' : targets.first;
+    return Automation(
+      name: tr(lang, 'Liikevalot pois viiveellä', 'Turn motion lights off after a delay'),
+      template: id,
+      trigger: Trigger('state', {'tileId': motion, 'to': 'off', 'forSeconds': seconds}),
+      actions: [for (final t in targets.skip(1)) ActionStep.tile(t, 'off')],
+      notifyPriority: 0,
+    );
   }
 }

@@ -18,7 +18,9 @@ import '../automation/reminders.dart';
 import '../automation/runner.dart';
 import '../core/template.dart';
 import '../l10n/l10n.dart';
+import '../models/models.dart' show TileConfig;
 import '../remote/protocol.dart' show RemoteUnavailable;
+import '../remote/router.dart' show RoutedDriver;
 import '../ui/notify.dart';
 import '../notify/ntfy_listen.dart';
 import 'app_state.dart';
@@ -52,11 +54,12 @@ class AutomationState extends ChangeNotifier {
       saveHistory: (j) => unawaited(app.secretStore.write(historyKey, j)),
       saveReminders: (j) => unawaited(app.secretStore.write(reminderKey, j)),
       // In-app delivery of a reminder that is not pushed via ntfy (pushed ones come back through
-      // the ntfy subscription like every other notification).
+      // the ntfy subscription like every other notification). If push fails, show it here too.
       onNotice: (n, r) {
-        if (!r.push) _show(n.title, n.body, n.priority, null);
+        if (!r.push || !n.pushed) _show(n.title, n.body, n.priority, null);
       },
       listenCommands: true,
+      eventDrivenStates: true,
       push: pushClient,
     );
     local.changes.listen((_) => notifyListeners());
@@ -97,6 +100,9 @@ class AutomationState extends ChangeNotifier {
   String? _sent;
   StreamSubscription? _sub;
   String? _subKey;
+  final Map<String, StreamSubscription<Object?>> _localEventSubs = {};
+  final Map<String, String> _localEventKeys = {};
+  final Set<String> _localEventStarting = {};
 
   Future<void> start() async {
     if (_started) return;
@@ -126,6 +132,7 @@ class AutomationState extends ChangeNotifier {
     local.update(_localPackage());
     _localBusy() ? local.start() : local.stop();
     _subscribe();
+    _syncLocalEventWatches();
   }
 
   /// v0.11.0: reminders run in this app when no home bridge evaluates them (no bridge, or the
@@ -139,8 +146,111 @@ class AutomationState extends ChangeNotifier {
   bool remindersBridgeOld = false;
 
   bool _localBusy() {
-    final autos = where == 'local' && (settings.automations.any((a) => a.enabled) || settings.scripts.any((x) => x.remote));
-    return autos || (remindersHere && settings.reminders.any((r) => r.enabled));
+    final localTiles = _localOtherPlaceTileIds;
+    final autos = (where == 'local' && (settings.automations.any((a) => a.enabled) || settings.scripts.any((x) => x.remote))) ||
+        (where == 'bridge' && settings.automations.any((a) => a.enabled && a.trigger.kind == 'state' && localTiles.contains(a.trigger.tileId)));
+    final localReminders = where == 'bridge' && !remindersBridgeOld
+        ? settings.reminders.any(
+            (r) => r.enabled && (r.kind == 'device' || r.kind == 'sensor') && localTiles.contains(r.tileId),
+          )
+        : remindersHere && settings.reminders.any((r) => r.enabled);
+    return autos || localReminders;
+  }
+
+  /// State tiles confirmed by a push stream on this device's LAN, where the paired bridge belongs
+  /// to a different place. Only these rules need a local event runner; all other rules stay on the
+  /// bridge.
+  Set<String> get _localOtherPlaceTileIds {
+    final pairedHome = app.remote.router.client?.paired.home;
+    if (pairedHome == null) return const {};
+    final out = <String>{};
+    for (final db in app.config.dashboards) {
+      for (final t in db.tiles) {
+        final connId = t.connectionId;
+        if (connId == null || !app.remote.router.localHere(connId)) continue;
+        final connectionHome = app.connection(connId)?.settings['bridgeHome'];
+        final home = connectionHome is String && connectionHome.isNotEmpty
+            ? connectionHome
+            : app.place(db.placeId)?.bridgeHome;
+        if (home != pairedHome) out.add(t.id);
+      }
+    }
+    return out;
+  }
+
+  /// Keeps event listeners for configured triggers even when their dashboard is not mounted.
+  /// Only the LAN side of RoutedDriver is used here: no relay polling is started for these
+  /// listeners. TileRuntime may independently display the same stream; engine edge state
+  /// suppresses duplicate effects.
+  void _syncLocalEventWatches() {
+    final wantedIds = <String>{};
+    final w = where;
+    if (w == 'local' || w == 'bridge' || w == 'self') {
+      wantedIds.addAll(
+        settings.automations
+            .where((a) => a.enabled && a.trigger.kind == 'state')
+            .map((a) => a.trigger.tileId)
+            .where((id) => id.isNotEmpty),
+      );
+    }
+    if (w == 'off' || w == 'local' || w == 'self' || (w == 'bridge' && remindersBridgeOld)) {
+      wantedIds.addAll(
+        settings.reminders
+            .where((r) => r.enabled && (r.kind == 'device' || r.kind == 'sensor'))
+            .map((r) => r.tileId)
+            .where((id) => id.isNotEmpty),
+      );
+    } else if (w == 'bridge') {
+      wantedIds.addAll(
+        settings.reminders
+            .where((r) => r.enabled && (r.kind == 'device' || r.kind == 'sensor'))
+            .map((r) => r.tileId)
+            .where((id) => id.isNotEmpty),
+      );
+    }
+
+    final wanted = <String, TileConfig>{};
+    for (final db in app.config.dashboards) {
+      for (final tile in db.tiles) {
+        if (!wantedIds.contains(tile.id) || tile.connectionId == null || tile.read.isEmpty) continue;
+        final localCandidate = switch (w) {
+          'local' || 'off' || 'self' => true,
+          // Watch HA/local state sources on this device in either case: another-place rules run
+          // here, while same-place events are forwarded to the paired bridge for immediate use.
+          'bridge' => true,
+          _ => false,
+        };
+        if (localCandidate) wanted[tile.id] = tile;
+      }
+    }
+
+    final signatures = <String, String>{
+      for (final entry in wanted.entries)
+        entry.key: jsonEncode([entry.value.connectionId, entry.value.read]),
+    };
+    for (final id in _localEventSubs.keys.toList()) {
+      if (signatures[id] == _localEventKeys[id]) continue;
+      unawaited(_localEventSubs.remove(id)?.cancel());
+      _localEventKeys.remove(id);
+    }
+    for (final entry in wanted.entries) {
+      final id = entry.key;
+      final signature = signatures[id]!;
+      if (_localEventSubs.containsKey(id) || !_localEventStarting.add(id)) continue;
+      try {
+        final driver = app.driverFor(entry.value.connectionId);
+        if (driver is! RoutedDriver) continue;
+        final stream = driver.watchLocal(entry.value.read);
+        if (stream == null) continue;
+        _localEventKeys[id] = signature;
+        _localEventSubs[id] = stream.listen(
+          (value) => onTileEvent(entry.value, value),
+          onError: (Object e) => debugPrint('local automation watch failed for $id: $e'),
+        );
+      } finally {
+        _localEventStarting.remove(id);
+      }
+    }
   }
 
   /// What this app's own engine runs: everything in local mode; only the reminders when it is just
@@ -148,8 +258,17 @@ class AutomationState extends ChangeNotifier {
   AutomationPackage _localPackage() {
     final pkg = AutomationPackage.fromConfig(app.config, lang: app.lang);
     if (where == 'local') return pkg;
-    final s = pkg.settings.copy()..automations.clear();
-    if (!remindersHere) s.reminders.clear();
+    final localTiles = _localOtherPlaceTileIds;
+    final s = pkg.settings.copy()
+      ..scripts.clear()
+      ..automations.removeWhere((a) => !(
+        where == 'bridge' && a.trigger.kind == 'state' && localTiles.contains(a.trigger.tileId)
+      ));
+    if (where == 'bridge' && !remindersBridgeOld) {
+      s.reminders.removeWhere((r) => !((r.kind == 'device' || r.kind == 'sensor') && localTiles.contains(r.tileId)));
+    } else if (!remindersHere) {
+      s.reminders.clear();
+    }
     return AutomationPackage(
       settings: s,
       tiles: pkg.tiles,
@@ -159,6 +278,73 @@ class AutomationState extends ChangeNotifier {
       lang: pkg.lang,
       hourly: pkg.hourly,
     );
+  }
+
+  /// Handle a live tile update. TileRuntime calls this only for watch-stream values, and the
+  /// router marks a connection local only when that stream came from this device's LAN. Reads made
+  /// by the bridge's periodic automation poll never enter this path.
+  void onTileEvent(TileConfig tile, Object? value, [DateTime? at]) {
+    final w = where;
+    if (w == 'self') {
+      if (tile.connectionId == null || !app.remote.router.localHere(tile.connectionId)) return;
+      final engine = app.remote.bridge?.automations.engine;
+      if (engine != null) unawaited(engine.onTileState(tile.id, value));
+      return;
+    }
+    if (w == 'local') {
+      if (tile.connectionId == null || !app.remote.router.localHere(tile.connectionId)) return;
+      final hasRule = settings.automations.any(
+            (a) => a.enabled && a.trigger.kind == 'state' && a.trigger.tileId == tile.id,
+          ) ||
+          settings.reminders.any((r) => r.enabled && (r.kind == 'device' || r.kind == 'sensor') && r.tileId == tile.id);
+      if (hasRule) unawaited(local.engine.onTileState(tile.id, value));
+      return;
+    }
+    if (w == 'off') {
+      if (tile.connectionId == null || !app.remote.router.localHere(tile.connectionId)) return;
+      final hasReminder = settings.reminders.any(
+        (r) => r.enabled && (r.kind == 'device' || r.kind == 'sensor') && r.tileId == tile.id,
+      );
+      if (hasReminder) unawaited(local.engine.onTileState(tile.id, value));
+      return;
+    }
+    final localTiles = _localOtherPlaceTileIds;
+    if (w == 'bridge' && remindersBridgeOld && !localTiles.contains(tile.id)) {
+      final hasReminder = settings.reminders.any(
+        (r) => r.enabled && (r.kind == 'device' || r.kind == 'sensor') && r.tileId == tile.id,
+      );
+      if (hasReminder) unawaited(local.engine.onTileState(tile.id, value));
+      return;
+    }
+    if (w != 'bridge' || tile.connectionId == null) return;
+    final hasRule =
+        settings.automations.any((a) => a.enabled && a.trigger.kind == 'state' && a.trigger.tileId == tile.id) ||
+        (settings.reminders.any(
+          (r) => r.enabled && (r.kind == 'device' || r.kind == 'sensor') && r.tileId == tile.id,
+        ));
+    if (!hasRule) return;
+    if (!localTiles.contains(tile.id)) {
+      // This device is on the same place as its bridge. Send the exact observed state to the
+      // bridge's engine, so a brief LAN pulse doesn't have to wait for the polling interval.
+      final client = app.remote.router.client;
+      if (client != null) {
+        unawaited(
+          client
+              .call('automations', spec: {'event': {'tileId': tile.id, 'value': value}})
+              .catchError((Object e) {
+                debugPrint('forward automation event failed for ${tile.id}: $e');
+                return <String, dynamic>{};
+              }),
+        );
+      }
+      return;
+    }
+    // Move only the confirmed local rules off the other-place bridge. Its other rules remain
+    // untouched. The local engine receives the exact observed value so short pulses are not lost.
+    _applyLocal();
+    unawaited(local.engine.onTileState(tile.id, value));
+    _pushTimer?.cancel();
+    _pushTimer = Timer(const Duration(milliseconds: 100), _apply);
   }
 
   void _apply() {
@@ -180,12 +366,13 @@ class AutomationState extends ChangeNotifier {
       );
     }
     _subscribe();
+    _syncLocalEventWatches();
     notifyListeners();
   }
 
   /// Sends the package (with connections, end-to-end encrypted) to the bridge.
   Future<bool> push({bool force = false}) async {
-    final pkg = AutomationPackage.fromConfig(app.config, withConnections: true, lang: app.lang);
+    final pkg = _bridgePackage();
     final j = jsonEncode(pkg.toJson());
     if (!force && j == _sent) return false;
     final b = app.remote.bridge;
@@ -216,6 +403,25 @@ class AutomationState extends ChangeNotifier {
       notifyListeners();
     }
     return true;
+  }
+
+  AutomationPackage _bridgePackage() {
+    final pkg = AutomationPackage.fromConfig(app.config, withConnections: true, lang: app.lang);
+    if (where != 'bridge') return pkg;
+    final localTiles = _localOtherPlaceTileIds;
+    final s = pkg.settings.copy()
+      ..automations.removeWhere((a) => a.trigger.kind == 'state' && localTiles.contains(a.trigger.tileId))
+      ..reminders.removeWhere((r) => (r.kind == 'device' || r.kind == 'sensor') && localTiles.contains(r.tileId));
+    return AutomationPackage(
+      settings: s,
+      tiles: pkg.tiles,
+      conns: pkg.conns,
+      zone: pkg.zone,
+      vat: pkg.vat,
+      location: pkg.location,
+      lang: pkg.lang,
+      hourly: pkg.hourly,
+    );
   }
 
   /// Fresh status (history etc.) from where automations run.
@@ -658,6 +864,12 @@ class AutomationState extends ChangeNotifier {
   void dispose() {
     _pushTimer?.cancel();
     unawaited(_sub?.cancel());
+    for (final sub in _localEventSubs.values) {
+      unawaited(sub.cancel());
+    }
+    _localEventSubs.clear();
+    _localEventKeys.clear();
+    _localEventStarting.clear();
     unawaited(local.dispose());
     unawaited(_inApp.close());
     super.dispose();
