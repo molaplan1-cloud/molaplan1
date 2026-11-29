@@ -151,7 +151,7 @@ void main() {
       );
       expect(
         rtspNetworkNote(bridgeConfigured: true, awayFromBridge: true, cameraAnsweredHere: false),
-        "network: bridge configured, this device is not on the home bridge's network",
+        "network: bridge configured, this device is away from the camera's local network",
       );
       expect(
         rtspNetworkNote(bridgeConfigured: true, awayFromBridge: true, cameraAnsweredHere: true),

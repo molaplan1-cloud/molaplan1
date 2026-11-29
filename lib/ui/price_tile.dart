@@ -306,11 +306,7 @@ class _PriceTileBodyState extends State<PriceTileBody> {
         'c/kWh',
         stale
             ? tx(context, 'Vanha tieto', 'Old data')
-            : (includeVat && includeMargin
-                  ? (ownSpotContract
-                      ? tx(context, 'Hinta nyt', 'Price now')
-                      : tx(context, 'Hinta nyt (kokonaishinta)', 'Price now (total)'))
-                  : tx(context, 'Hinta nyt', 'Price now')),
+            : tx(context, 'Hinta nyt', 'Price now'),
         null,
       ),
       stat(

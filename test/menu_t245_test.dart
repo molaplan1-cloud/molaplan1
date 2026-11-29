@@ -17,7 +17,7 @@ Future<(AppState, Dashboard)> _state() async {
   final d = st.config.dashboards.first;
   await st.renameDashboard(d, 'Olohuone');
   await st.upsertTile(d, TileConfig(type: TileType.toggle, title: 'Valot'));
-  final k = await st.addDashboard('Keittiö');
+  final k = await st.addDashboard('Keittiö', placeId: d.placeId);
   await st.upsertTile(k, TileConfig(type: TileType.toggle, title: 'Kahvinkeitin'));
   return (st, k);
 }
