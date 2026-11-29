@@ -268,6 +268,7 @@ void main() {
     await tester.tap(find.text('Koti · Varasto').last);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('ha-sensor.phase_a_power')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('ha-add')));
     await tester.pumpAndSettle();
     // A generic HA sensor with a unit is numeric and must offer its measurement card styles.
