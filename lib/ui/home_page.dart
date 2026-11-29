@@ -540,10 +540,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         );
       }
     }
-    if (room == null || !mounted) return;
+    final selectedRoom = room;
+    if (selectedRoom == null || !mounted) return;
     setState(() {
-      _dashId = room.id;
-      _viewFilter = room.id;
+      _dashId = selectedRoom.id;
+      _viewFilter = selectedRoom.id;
       _editing = true;
     });
   }
