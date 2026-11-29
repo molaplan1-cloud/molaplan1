@@ -943,7 +943,7 @@ Future<void> copyHomeSetup(BuildContext context) async {
             children: [
               for (final place in st.config.places)
                 ListTile(
-                  key: ValueKey('copy-setup-place-' + place.id),
+                  key: ValueKey('copy-setup-place-${place.id}'),
                   leading: Icon(place.bridgeHome == home.home ? Icons.router : Icons.home_work_outlined),
                   title: Text(place.name),
                   subtitle: Text(

@@ -92,7 +92,7 @@ class Candidate {
       model: model ?? this.model,
       name: name ?? this.name,
       viaBridge: b && !l,
-      bridgeHome: bridgeHome ?? this.bridgeHome,
+      bridgeHome: this.bridgeHome,
       local: l,
       bridge: b,
     );

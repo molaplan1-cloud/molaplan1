@@ -433,10 +433,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       ),
       () async {
         await st.restoreDashboard(d, index);
-        if (mounted) setState(() {
-          _dashId = d.id;
-          _viewFilter = d.id;
-        });
+        if (mounted) {
+          setState(() {
+            _dashId = d.id;
+            _viewFilter = d.id;
+          });
+        }
       },
     );
   }
@@ -658,8 +660,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final cur = _current();
     final totalRooms = st.config.dashboards.where((d) => d.placeId != null).length;
     final totalTiles = st.config.dashboards.fold<int>(0, (sum, d) => sum + d.tiles.length);
-    final placeRooms = (PlaceConfig p) => st.config.dashboards.where((d) => d.placeId == p.id).toList();
-    final placeTiles = (PlaceConfig p) => placeRooms(p).fold<int>(0, (sum, d) => sum + d.tiles.length);
+    List<Dashboard> placeRooms(PlaceConfig p) =>
+        st.config.dashboards.where((d) => d.placeId == p.id).toList();
+    int placeTiles(PlaceConfig p) =>
+        placeRooms(p).fold<int>(0, (sum, d) => sum + d.tiles.length);
     Set<String> placeConnections(PlaceConfig p) => {
       for (final d in placeRooms(p))
         for (final t in d.tiles) ...[
@@ -950,7 +954,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
     final body = Column(
       children: [
-        if (roomNavigation != null) roomNavigation,
+        ?roomNavigation,
         const UpdateBanner(),
         const OfflineBanner(),
         const AwayNoBridgeBanner(),

@@ -97,7 +97,7 @@ class ControlView extends StatelessWidget {
       // floating button, no app-bar '+'); the gear menu keeps "Lisää laite".
       body: Column(
         children: [
-          if (roomNavigation != null) roomNavigation!,
+          ?roomNavigation,
           const UpdateBanner(),
           const OfflineBanner(),
           const AwayNoBridgeBanner(),
