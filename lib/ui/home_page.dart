@@ -129,39 +129,46 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       builder: (context) => SimpleDialog(
         title: Text(tx(context, 'Näkymän asettelu', 'Dashboard layout')),
         children: [
-          for (final option in const [
-            ('grid', Icons.grid_view_rounded),
-            ('horizontal', Icons.view_week_outlined),
-            ('vertical', Icons.view_agenda_outlined),
-          ])
-            RadioListTile<String>(
-              value: option.$1,
-              groupValue: dashboard.layout,
-              secondary: Icon(option.$2),
-              title: Text(switch (option.$1) {
-                'horizontal' => tx(context, 'Vaakapino', 'Horizontal stack'),
-                'vertical' => tx(context, 'Pystypino', 'Vertical stack'),
-                _ => tx(context, 'Ruudukko', 'Grid'),
-              }),
-              subtitle: Text(switch (option.$1) {
-                'horizontal' => tx(
-                  context,
-                  'Kortit vierekkäin. Voit selata riviä sivusuunnassa.',
-                  'Cards side by side. Scroll the row horizontally.',
-                ),
-                'vertical' => tx(
-                  context,
-                  'Yksi kortti rivillä. Helppo lukea puhelimella ja tabletilla.',
-                  'One card per row. Easy to read on phones and tablets.',
-                ),
-                _ => tx(
-                  context,
-                  'Kortit asettuvat näytön leveyden mukaan riveihin.',
-                  'Cards flow into rows to fit the screen.',
-                ),
-              }),
-              onChanged: (value) => Navigator.pop(context, value),
+          RadioGroup<String>(
+            groupValue: dashboard.layout,
+            onChanged: (value) => Navigator.pop(context, value),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final option in const [
+                  ('grid', Icons.grid_view_rounded),
+                  ('horizontal', Icons.view_week_outlined),
+                  ('vertical', Icons.view_agenda_outlined),
+                ])
+                  RadioListTile<String>(
+                    value: option.$1,
+                    secondary: Icon(option.$2),
+                    title: Text(switch (option.$1) {
+                      'horizontal' => tx(context, 'Vaakapino', 'Horizontal stack'),
+                      'vertical' => tx(context, 'Pystypino', 'Vertical stack'),
+                      _ => tx(context, 'Ruudukko', 'Grid'),
+                    }),
+                    subtitle: Text(switch (option.$1) {
+                      'horizontal' => tx(
+                        context,
+                        'Kortit vierekkäin. Voit selata riviä sivusuunnassa.',
+                        'Cards side by side. Scroll the row horizontally.',
+                      ),
+                      'vertical' => tx(
+                        context,
+                        'Yksi kortti rivillä. Helppo lukea puhelimella ja tabletilla.',
+                        'One card per row. Easy to read on phones and tablets.',
+                      ),
+                      _ => tx(
+                        context,
+                        'Kortit asettuvat näytön leveyden mukaan riveihin.',
+                        'Cards flow into rows to fit the screen.',
+                      ),
+                    }),
+                  ),
+              ],
             ),
+          ),
         ],
       ),
     );
