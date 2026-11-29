@@ -120,7 +120,8 @@ bool isPriceChartTile(TileConfig t) => t.type == TileType.value && t.read['field
 
 /// Tiles that carry no value to log (buttons, cameras, weather, other log tiles).
 bool canLogTile(TileConfig t) {
-  if (t.read['kind'] == 'log' ||
+  if (t.read['card'] is String ||
+      t.read['kind'] == 'log' ||
       t.read['kind'] == 'weather' ||
       t.read['kind'] == 'heating' ||
       t.read['kind'] == 'climate') {

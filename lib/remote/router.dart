@@ -330,6 +330,19 @@ class RoutedDriver extends Driver {
     bridgeHome: bridgeHome,
   );
 
+  /// Reads directly from this device's LAN, never from the paired bridge. Event-trigger
+  /// fallbacks use this only for drivers without a push stream, so a relay snapshot can never
+  /// masquerade as a local state transition.
+  Future<Object?> readLocal(Map<String, dynamic> spec) async {
+    final value = await inner.read(spec);
+    router.markLocalHere(config.id);
+    final pairedHome = router.client?.paired.home;
+    if (bridgeHome == null || pairedHome == null || bridgeHome == pairedHome) {
+      router.markHome();
+    }
+    return value;
+  }
+
   @override
   Future<Object?> send(Map<String, dynamic> spec, {Object? value}) => router.run(
     () => inner.send(spec, value: value),
@@ -351,9 +364,15 @@ class RoutedDriver extends Driver {
 
   /// Push streams on the LAN; polling through the relay when away.
   @override
-  Stream<Object?>? watch(Map<String, dynamic> spec) {
+  Stream<Object?>? watch(Map<String, dynamic> spec) =>
+      watchWithSource(spec)?.map((event) => event.value);
+
+  /// Same display stream as [watch], with the origin of each value. Dashboard consumers need
+  /// remote snapshots while away, but automations must only receive values produced by the local
+  /// driver push stream; a relay poll is not a sensor edge.
+  Stream<RoutedWatchEvent>? watchWithSource(Map<String, dynamic> spec) {
     if (inner.watch(spec) == null) return null; // probe only: a fresh stream is made on listen
-    late StreamController<Object?> out;
+    late StreamController<RoutedWatchEvent> out;
     StreamSubscription? sub;
     Timer? poll;
     var closed = false;
@@ -363,7 +382,7 @@ class RoutedDriver extends Driver {
       try {
         final v = await read(spec);
         if (closed) return;
-        out.add(v);
+        out.add(RoutedWatchEvent(v, localPush: false));
         if ((!router.preferRemote && router.status == LinkStatus.home) || router.localHere(config.id)) {
           poll?.cancel();
           poll = null;
@@ -392,7 +411,7 @@ class RoutedDriver extends Driver {
           if (bridgeHome == null || pairedHome == null || bridgeHome == pairedHome) {
             router.markHome();
           }
-          out.add(v);
+          out.add(RoutedWatchEvent(v, localPush: true));
         },
         onError: (Object e) {
           if (router.enabled && isNetworkError(e)) {
@@ -404,7 +423,7 @@ class RoutedDriver extends Driver {
       );
     };
 
-    out = StreamController<Object?>(
+    out = StreamController<RoutedWatchEvent>(
       onListen: () => router.preferRemote && !router.localHere(config.id) ? startRemote() : startLocal(),
       onCancel: () async {
         closed = true;
@@ -432,6 +451,12 @@ class RoutedDriver extends Driver {
 
   @override
   Future<void> dispose() => inner.dispose();
+}
+
+class RoutedWatchEvent {
+  const RoutedWatchEvent(this.value, {required this.localPush});
+  final Object? value;
+  final bool localPush;
 }
 
 /// Camera: MJPEG on the LAN, throttled snapshots through the relay.

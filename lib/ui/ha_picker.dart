@@ -155,6 +155,9 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
   void initState() {
     super.initState();
     query = widget.initialQuery ?? '';
+    // If the picker was opened from a Molaplan room, keep imported entities in that room by
+    // default. HA areas remain available as an explicit destination for users who want them.
+    destination = widget.dashboard?.id ?? _haAreasDestination;
     _load();
   }
 

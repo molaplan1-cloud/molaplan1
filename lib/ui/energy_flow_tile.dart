@@ -1111,6 +1111,27 @@ class _EnergyFlowTileState extends State<EnergyFlowTile> {
     final text = Theme.of(context).textTheme;
     final f = _f;
     final s = flowSnapshotOf(st, f);
+    final consumerStatus = f.isEmpty
+        ? null
+        : f.consumers.isEmpty
+        ? tx(
+            context,
+            'Yksittäisiä kulutuslaitteita ei ole valittu. Muokkaa Energiavirtaa ja valitse laitteet.',
+            'No individual loads are selected. Edit Energy Flow and choose devices.',
+          )
+        : s.consumers.length < f.consumers.length
+        ? tx(
+            context,
+            'Osa valituista laitteista ei ole käytettävissä. Tarkista laitteen valinta.',
+            'Some selected devices are unavailable. Check the device selection.',
+          )
+        : s.consumers.any((c) => c.w == null)
+        ? tx(
+            context,
+            'Osalta laitteista puuttuu tehomittaus tai nimellisteho. Kytkimen tila näkyy; mittaamaton osuus näkyy Muu kulutus -arviona, kun kodin kokonaiskulutus tunnetaan.',
+            'Some devices have no power measurement or nominal wattage. Their switch state is shown; the unmeasured share appears as estimated Other use when total home use is known.',
+          )
+        : null;
     final Widget body = f.isEmpty
         ? Center(
             child: Text(
@@ -1161,7 +1182,27 @@ class _EnergyFlowTileState extends State<EnergyFlowTile> {
                 style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 4),
-              Expanded(child: body),
+              Expanded(
+                child: Column(
+                  children: [
+                    Expanded(child: body),
+                    if (consumerStatus != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            consumerStatus,
+                            key: const ValueKey('flow-consumer-status'),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
@@ -1191,7 +1232,7 @@ const flowPeriods = ['today', 'yesterday', 'week', 'month', 'year'];
 
 /// One row of the details: a node's energy id, name, colour, power now, whether it earns (sold).
 class _FlowRow {
-  const _FlowRow(this.id, this.label, this.color, {this.w, this.estimated = false, this.money = true, this.sold = false, this.value = false});
+  const _FlowRow(this.id, this.label, this.color, {this.w, this.estimated = false, this.money = true, this.sold = false, this.value = false, this.on});
   final String id;
   final String label;
   final Color color;
@@ -1202,6 +1243,7 @@ class _FlowRow {
   final bool money;
   final bool sold;
   final bool value;
+  final bool? on;
 }
 
 /// R680–R686 (t337u): power now and, for the chosen period (Tänään, Eilen, Tällä viikolla,
@@ -1284,6 +1326,7 @@ class _EnergyFlowDetailPageState extends State<EnergyFlowDetailPage> {
     final sty = FlowStyle(f.look, Theme.of(context).colorScheme);
     final evs = s?.evs ?? const <FlowLoad>[];
     final cons = s?.consumers ?? const <FlowLoad>[];
+    FlowLoad? consumer(String id) => cons.where((x) => x.tileId == id).firstOrNull;
     return [
       if (!f.gridSum.isEmpty) ...[
         _FlowRow('grid_in', tx(context, 'Ostettu verkosta', 'Imported from the grid'), sty.node(FlowNodeId.grid), w: s?.gridW == null ? null : s!.gridImport),
@@ -1304,9 +1347,18 @@ class _EnergyFlowDetailPageState extends State<EnergyFlowDetailPage> {
             'c:$c',
             flowNameOf(st, c),
             sty.node('c:$c'),
-            w: cons.where((x) => x.tileId == c).firstOrNull?.w,
-            estimated: cons.where((x) => x.tileId == c).firstOrNull?.estimated ?? false,
+            w: consumer(c)?.w,
+            estimated: consumer(c)?.estimated ?? false,
+            on: consumer(c)?.on,
           ),
+      if (s == null || s.other != null || !f.gridSum.isEmpty || !f.homeSum.isEmpty)
+        _FlowRow(
+          'other',
+          tx(context, 'Muu kulutus', 'Other use'),
+          sty.node('other'),
+          w: s?.other,
+          estimated: true,
+        ),
     ];
   }
 
@@ -1513,6 +1565,7 @@ class _EnergyFlowDetailPageState extends State<EnergyFlowDetailPage> {
               final x = b(r.id);
               final ns = notes(x, r);
               final pn = partialNow(r.id);
+              final noEnergyData = x.cov <= 0 && x.kwh <= 0;
               final money = !r.money
                   ? null
                   : r.sold
@@ -1525,9 +1578,16 @@ class _EnergyFlowDetailPageState extends State<EnergyFlowDetailPage> {
                 leading: CircleAvatar(radius: 6, backgroundColor: r.color),
                 minLeadingWidth: 14,
                 title: Text(r.label),
-                subtitle: r.id == 'home' || pn != null || ns.isNotEmpty
+                subtitle: r.id == 'home' || r.id == 'other' || (r.id.startsWith('c:') && (r.w == null || r.on != null)) || pn != null || ns.isNotEmpty
                     ? Text(
-                        [if (r.id == 'home') homeHow, ?pn, ...ns].join(' · '),
+                        [
+                          if (r.id == 'home') homeHow,
+                          if (r.id == 'other') tx(context, 'Kodin kulutus miinus yksittäin näytetyt laitteet; ei oma mittaus.', 'Home use minus individually shown devices; not a separate measurement.'),
+                          if (r.id.startsWith('c:') && r.on != null) r.on! ? tx(context, 'Kytkin päällä', 'Switch on') : tx(context, 'Kytkin pois', 'Switch off'),
+                          if (r.id.startsWith('c:') && r.w == null) tx(context, 'Ei tehomittausta tai asetettua nimellistehoa.', 'No power measurement or nominal wattage is available.'),
+                          ?pn,
+                          ...ns,
+                        ].join(' · '),
                         style: pn != null ? TextStyle(color: cs.error) : null,
                       )
                     : null,
@@ -1535,9 +1595,15 @@ class _EnergyFlowDetailPageState extends State<EnergyFlowDetailPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    if (today) Text(formatPower(r.w, lang: lang, estimated: r.estimated), style: text.bodyMedium),
+                    if (today)
+                      Text(
+                        r.w == null && r.on != null
+                            ? '${r.on! ? tx(context, 'Päällä', 'On') : tx(context, 'Pois', 'Off')} · ${tx(context, 'ei tehomittausta', 'no power measurement')}'
+                            : formatPower(r.w, lang: lang, estimated: r.estimated),
+                        style: text.bodyMedium,
+                      ),
                     Text(
-                      '${x.estimated || (today && r.estimated) ? '≈ ' : ''}${kwh(x.kwh)}${money == null ? '' : ' · $money'}',
+                      '${!noEnergyData && (x.estimated || (today && r.estimated)) ? '≈ ' : ''}${noEnergyData ? tx(context, 'ei tietoja', 'no data') : kwh(x.kwh)}${money == null ? '' : ' · $money'}',
                       key: ValueKey('flow-kwh-${r.id}'),
                       style: (today ? text.bodySmall : text.bodyMedium)?.copyWith(
                         color: today ? cs.onSurfaceVariant : null,
@@ -1588,16 +1654,6 @@ class _EnergyFlowDetailPageState extends State<EnergyFlowDetailPage> {
                 ),
               ),
           ],
-          if (today && s.other != null && (s.evs.isNotEmpty || s.consumers.isNotEmpty))
-            ListTile(
-              key: const ValueKey('flow-row-other'),
-              dense: true,
-              contentPadding: EdgeInsets.zero,
-              leading: CircleAvatar(radius: 6, backgroundColor: sty.cs.outline),
-              minLeadingWidth: 14,
-              title: Text(tx(context, 'Muu kulutus', 'Other use')),
-              trailing: Text(formatPower(s.other, lang: lang), style: text.bodyMedium),
-            ),
           const SizedBox(height: 12),
           Text(priceNote, key: const ValueKey('flow-price-note'), style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
           const SizedBox(height: 6),
@@ -1710,7 +1766,8 @@ class _EnergyFlowEditorState extends State<EnergyFlowEditor> {
       for (final x in _power)
         if (!used.contains(x.id) || f.consumers.contains(x.id)) x,
       for (final x in _all)
-        if (estimatesPower(x, connType: st.connection(x.connectionId)?.type)) x,
+        if (x.type == TileType.toggle && tileHasRuntimeState(x) &&
+            (!used.contains(x.id) || f.consumers.contains(x.id))) x,
     ];
   }
 
@@ -1726,7 +1783,10 @@ class _EnergyFlowEditorState extends State<EnergyFlowEditor> {
       );
     }
     if (x.type == TileType.toggle) {
-      return '≈ ${formatPower(x.nominalW, lang: st.lang)} ${tx(context, 'päällä ollessa (arvio)', 'while on (estimate)')}';
+      if (estimatesPower(x, connType: st.connection(x.connectionId)?.type)) {
+        return '≈ ${formatPower(x.nominalW, lang: st.lang)} ${tx(context, 'päällä ollessa (arvio)', 'while on (estimate)')}';
+      }
+      return tx(context, 'Tilatieto. Tehoa ei mitata eikä arvioida.', 'State only. Power is neither measured nor estimated.');
     }
     return tx(context, 'Mitattu teho', 'Measured power');
   }

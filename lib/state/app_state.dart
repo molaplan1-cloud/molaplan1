@@ -534,8 +534,8 @@ class AppState extends ChangeNotifier implements SyncHost {
   /// A live watch value is an edge event, unlike the regular observer which also handles reads
   /// made by polling and log backfill. AutomationState further checks that this app actually
   /// observed the connection on its own LAN before running local state rules.
-  void onTileEvent(TileConfig t, Object? v, [DateTime? at]) {
-    automations.onTileEvent(t, v, at);
+  void onTileEvent(TileConfig t, Object? v, DateTime? at, bool localEvent) {
+    automations.onTileEvent(t, v, at, localEvent);
   }
 
   /// R680 (t337u): energy flow nodes are recorded here whether or not the tile is shown.
@@ -1775,6 +1775,7 @@ class AppState extends ChangeNotifier implements SyncHost {
     await _persistSecrets(c);
     await save();
     notifyListeners();
+    automations.changed();
   }
 
   Future<void> deleteConnection(String id) async {
@@ -1787,6 +1788,7 @@ class AppState extends ChangeNotifier implements SyncHost {
     }
     await save();
     notifyListeners();
+    automations.changed();
   }
 
   /// t237u: merges identical Home Assistant connections; drops the extras' stored secrets.

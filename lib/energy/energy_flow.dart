@@ -455,27 +455,52 @@ int? phaseIndexOf(TileConfig t) {
   return null;
 }
 
-/// Three power tiles of one device (one connection) that look like L1, L2 and L3.
+/// Three power tiles of one device (within one connection) that look like L1, L2 and L3.
 class PhaseCandidate {
-  const PhaseCandidate(this.ids, this.connectionId);
+  const PhaseCandidate(this.ids, this.connectionId, [this.deviceId]);
   final List<String> ids;
   final String? connectionId;
+  final String? deviceId;
 }
 
 /// R661: every device offering three phase channels (W / kW tiles), in tile order.
 List<PhaseCandidate> phaseCandidates(Iterable<TileConfig> tiles) {
-  final groups = <String, Map<int, TileConfig>>{};
+  final groups = <(String?, String?), Map<int, TileConfig>>{};
   for (final t in tiles) {
     if (isEnergyFlowTile(t) || t.type != TileType.value || !isPowerUnit(t.unit)) continue;
     final i = phaseIndexOf(t);
     if (i == null) continue;
-    groups.putIfAbsent(t.connectionId ?? '', () => {}).putIfAbsent(i, () => t);
+    // HA hosts several physical sites under one connection. Use the HA registry device id
+    // when available; legacy/native channels without it retain connection-level grouping.
+    groups.putIfAbsent((t.connectionId, _physicalDeviceKey(t)), () => {}).putIfAbsent(i, () => t);
   }
   return [
     for (final e in groups.entries)
       if (e.value.length == 3)
-        PhaseCandidate([for (var i = 1; i <= 3; i++) e.value[i]!.id], e.key.isEmpty ? null : e.key),
+        PhaseCandidate(
+          [for (var i = 1; i <= 3; i++) e.value[i]!.id],
+          e.key.$1,
+          e.key.$2,
+        ),
   ];
+}
+
+/// Registry identity for HA entities. A connection identifies the whole HA server, not one
+/// physical meter, so it must never be used as evidence that unrelated entities are the meter.
+String? _physicalDeviceKey(TileConfig tile) {
+  final value = tile.read['deviceId'] ?? tile.read['device_id'] ?? tile.read['physicalDeviceId'];
+  if (value is! String || value.trim().isEmpty) return null;
+  return value.trim();
+}
+
+bool _samePhysicalDevice(TileConfig a, TileConfig b) {
+  final aKey = _physicalDeviceKey(a);
+  final bKey = _physicalDeviceKey(b);
+  return a.connectionId != null &&
+      a.connectionId == b.connectionId &&
+      aKey != null &&
+      bKey != null &&
+      aKey == bKey;
 }
 
 /// R718: whether [t] is an energy meter (site or phase meter), not a consuming device.
@@ -510,8 +535,12 @@ bool isFlowMeterTile(TileConfig? t, {MeterInfo? meter, Iterable<TileConfig>? all
   if (meter != null) return true;
   if (isFlowMeterTitle(t.title) || isFlowMeterRead(t)) return true;
   if (t.type == TileType.value && isPowerUnit(t.unit) && phaseIndexOf(t) != null) return true;
-  if (all != null && t.connectionId != null) {
-    return phaseCandidates(all).any((c) => c.connectionId == t.connectionId);
+  if (all != null) {
+    final byId = {for (final tile in all) tile.id: tile};
+    return phaseCandidates(all).any((c) => c.ids.any((id) {
+      final phase = byId[id];
+      return phase != null && _samePhysicalDevice(t, phase);
+    }));
   }
   return false;
 }
@@ -520,16 +549,21 @@ bool isFlowMeterTile(TileConfig? t, {MeterInfo? meter, Iterable<TileConfig>? all
 bool meterFeedsGrid(TileConfig t, EnergyFlowConfig f, Iterable<TileConfig> all) {
   final ids = f.gridSum.ids;
   if (ids.contains(t.id)) return true;
-  if (t.connectionId == null) return false;
-  return phaseCandidates(all).any(
-    (c) => c.connectionId == t.connectionId && c.ids.any(ids.contains),
-  );
+  final byId = {for (final tile in all) tile.id: tile};
+  return phaseCandidates(all).any((c) => c.ids.any((id) {
+    final phase = byId[id];
+    return ids.contains(id) && phase != null && _samePhysicalDevice(t, phase);
+  }));
 }
 
 /// R718: use [meter] as the grid reading (its three phases when they are found).
 void applyMeterAsGrid(EnergyFlowConfig f, TileConfig meter, Iterable<TileConfig> all) {
+  final byId = {for (final tile in all) tile.id: tile};
   final cand = phaseCandidates(all)
-      .where((c) => c.ids.contains(meter.id) || (meter.connectionId != null && c.connectionId == meter.connectionId))
+      .where((c) => c.ids.contains(meter.id) || c.ids.any((id) {
+        final phase = byId[id];
+        return phase != null && _samePhysicalDevice(meter, phase);
+      }))
       .firstOrNull;
   f.gridSum = cand != null ? PowerSum.threePhase(cand.ids) : PowerSum.single(meter.id);
   f.consumers.remove(meter.id);

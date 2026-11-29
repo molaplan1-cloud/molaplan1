@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../drivers/ntfy_device.dart';
 import '../core/template.dart';
@@ -972,10 +973,103 @@ class _TileWidgetState extends State<TileWidget> {
             ],
           ),
           'markdown' => SingleChildScrollView(child: _simpleMarkdown(context, title, content)),
+          'image' => _imageCardContent(context),
+          'conditional' => _conditionalGroup(context),
           'horizontal_stack' || 'vertical_stack' || 'grid' => _layoutGroup(context, kind),
           _ => Text(title),
         },
       ),
+    );
+  }
+
+  Widget _imageCardContent(BuildContext context) {
+    final url = '${t.read['imageUrl'] ?? ''}'.trim();
+    final link = '${t.read['linkUrl'] ?? ''}'.trim();
+    final alt = '${t.read['alt'] ?? ''}'.trim();
+    final accessibleName = alt.isEmpty ? t.title : alt;
+    final imageUri = Uri.tryParse(url);
+    final linkUri = Uri.tryParse(link);
+    final validImage = imageUri != null &&
+        imageUri.hasScheme &&
+        const {'http', 'https'}.contains(imageUri.scheme.toLowerCase()) &&
+        imageUri.host.isNotEmpty;
+    final validLink = linkUri != null &&
+        linkUri.hasScheme &&
+        const {'http', 'https'}.contains(linkUri.scheme.toLowerCase()) &&
+        linkUri.host.isNotEmpty;
+
+    Widget state(String message) => Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.image_outlined, size: 34, color: Theme.of(context).colorScheme.onSurfaceVariant),
+          const SizedBox(height: 8),
+          Text(message, textAlign: TextAlign.center),
+        ],
+      ),
+    );
+
+    Widget picture;
+    if (url.isEmpty) {
+      picture = state(tx(context, 'Lisää kuvan URL muokkaamalla korttia.', 'Edit the card to add an image URL.'));
+    } else if (!validImage) {
+      picture = state(tx(context, 'Kuvan URL-osoite ei kelpaa.', 'The image URL is invalid.'));
+    } else {
+      picture = Image.network(
+        url,
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => state(tx(context, 'Kuvaa ei voitu ladata.', 'The image could not be loaded.')),
+        loadingBuilder: (context, child, frame) => frame != null
+            ? child
+            : const Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (t.title.trim().isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(
+              children: [
+                Expanded(child: Text(t.title, style: Theme.of(context).textTheme.titleSmall)),
+                if (validLink)
+                  Tooltip(
+                    message: tx(context, 'Avaa linkki', 'Open link'),
+                    child: const Icon(Icons.open_in_new, size: 16),
+                  ),
+              ],
+            ),
+          ),
+        Expanded(
+          child: InkWell(
+            key: ValueKey('picture-open-${t.id}'),
+            onTap: !validLink || widget.editing
+                ? null
+                : () => launchUrl(linkUri!, mode: LaunchMode.externalApplication),
+            child: Semantics(
+              image: true,
+              label: accessibleName.isEmpty ? tx(context, 'Kuva', 'Image') : accessibleName,
+              child: SizedBox.expand(child: picture),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _conditionalGroup(BuildContext context) {
+    if (widget.editing) return _layoutGroup(context, 'vertical_stack');
+    final source = t.read['conditionTile'];
+    if (source is! String || source.isEmpty) return const SizedBox.shrink();
+    final sourceTile = widget.dashboard?.tiles.where((tile) => tile.id == source).firstOrNull;
+    return ValueListenableBuilder<Object?>(
+      valueListenable: TileRuntime.valueSignal(source),
+      builder: (context, value, _) => conditionalCardMatches(t, value, onValue: sourceTile?.onValue)
+          ? _layoutGroup(context, 'vertical_stack')
+          : const SizedBox.shrink(),
     );
   }
 

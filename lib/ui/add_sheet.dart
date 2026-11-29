@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../devices/registry.dart';
 import '../models/models.dart';
+import '../log/log_def.dart' show LogKind;
 import '../templates/device_templates.dart';
 import 'add_device_wizard.dart';
 import 'app_scope.dart';
@@ -19,7 +20,7 @@ import 'template_gallery.dart';
 import 'tile_editor.dart';
 import 'weather_tile.dart';
 import 'energy_flow_tile.dart' show addEnergyFlowTile;
-import 'log_pages.dart' show LogsPage;
+import 'log_pages.dart' show addDashboardLog;
 
 Future<void> showAddSheet(BuildContext context, {Dashboard? dashboard}) async {
   final d = dashboard ?? AppScope.read(context).config.dashboards.first;
@@ -301,6 +302,16 @@ const _serviceTiles = [
     group: 'content',
   ),
   _ServiceTile(
+    'image',
+    Icons.image_outlined,
+    Color(0xFF8FA8C7),
+    'Kuva',
+    'Picture',
+    'Näytä URL-osoitteesta ladattu kuva ja halutessasi avaa linkki kuvaa napauttamalla.',
+    'Show an image from a URL, optionally opening a link when tapped.',
+    group: 'content',
+  ),
+  _ServiceTile(
     'date',
     Icons.calendar_today_outlined,
     Color(0xFF8FA8C7),
@@ -336,6 +347,12 @@ const _serviceTiles = [
     'grid', Icons.grid_view_outlined, Color(0xFF8FA8C7),
     'Ruudukko', 'Grid',
     'Ryhmitä valitsemasi kortit omaan ruudukkoon.', 'Group selected cards in a grid.',
+    group: 'layout',
+  ),
+  _ServiceTile(
+    'conditional', Icons.filter_alt_outlined, Color(0xFF8FA8C7),
+    'Ehdollinen', 'Conditional',
+    'Näytä valitut kortit vain, kun laitteen tila täsmää.', 'Show selected cards only when a device state matches.',
     group: 'layout',
   ),
 ];
@@ -443,19 +460,23 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
       );
     case 'heading':
     case 'markdown':
+    case 'image':
     case 'date':
     case 'clock':
     case 'horizontal_stack':
     case 'vertical_stack':
     case 'grid':
+    case 'conditional':
       final labels = {
         'heading': tx(context, 'Otsikko', 'Heading'),
         'markdown': tx(context, 'Teksti', 'Text'),
+        'image': tx(context, 'Kuva', 'Picture'),
         'date': tx(context, 'Päiväys', 'Date'),
         'clock': tx(context, 'Kello', 'Clock'),
         'horizontal_stack': tx(context, 'Vaakapino', 'Horizontal stack'),
         'vertical_stack': tx(context, 'Pystypino', 'Vertical stack'),
         'grid': tx(context, 'Ruudukko', 'Grid'),
+        'conditional': tx(context, 'Ehdollinen', 'Conditional'),
       };
       await Navigator.push<void>(
         context,
@@ -466,9 +487,13 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
             initial: TileConfig(
               type: TileType.value,
               title: labels[id]!,
-              read: {'card': id, if (id.endsWith('_stack') || id == 'grid') 'children': <String>[]},
-              colSpan: id == 'markdown' || id == 'heading' || id.endsWith('_stack') || id == 'grid' ? 2 : 1,
-              rowSpan: id == 'markdown' || id.endsWith('_stack') || id == 'grid' ? 2 : 1,
+              read: {
+                'card': id,
+                if (id == 'image') 'imageUrl': '',
+                if (id.endsWith('_stack') || id == 'grid' || id == 'conditional') 'children': <String>[],
+              },
+              colSpan: id == 'markdown' || id == 'image' || id == 'heading' || id.endsWith('_stack') || id == 'grid' || id == 'conditional' ? 2 : 1,
+              rowSpan: id == 'markdown' || id == 'image' || id.endsWith('_stack') || id == 'grid' || id == 'conditional' ? 2 : 1,
             ),
           ),
         ),
@@ -526,11 +551,9 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
     case 'ntfy_device':
       await template('ntfy_device');
     case 'activity':
+      await addDashboardLog(context, d, kind: LogKind.events);
     case 'history_graph':
-      await Navigator.push<void>(
-        context,
-        MaterialPageRoute(builder: (_) => const LogsPage()),
-      );
+      await addDashboardLog(context, d, kind: LogKind.trend);
   }
 }
 

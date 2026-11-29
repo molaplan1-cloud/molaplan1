@@ -162,6 +162,28 @@ void main() {
       eng = AutomationEngine(env, onNotice: (n, r) => delivered.add(n.body));
     });
 
+    test('device reminder defaults to event-driven edges with no long cooldown', () async {
+      final bell = Reminder(name: 'Ovikello', kind: 'device', args: {'tileId': 'bell', 'state': 'on'});
+      expect(bell.cooldownMin, 0);
+      expect(Reminder.fromJson({'id': 'old-bell', 'name': 'Ovikello', 'kind': 'device', 'args': {'tileId': 'bell', 'state': 'on'}}).cooldownMin, 0);
+      expect(Reminder(name: 'Kylmä', kind: 'sensor').cooldownMin, 60);
+      eng = AutomationEngine(env, eventDrivenStates: true, onNotice: (n, r) => delivered.add(n.body));
+      eng.update(AutomationSettings(reminders: [bell]));
+
+      // A periodic check cannot fire an immediate device reminder. The first observation is only
+      // a baseline; each distinct off→on press after that generates exactly one notification.
+      env.values['bell'] = true;
+      await eng.tick();
+      expect(delivered, isEmpty);
+      await eng.onTileState('bell', 'off');
+      await eng.onTileState('bell', 'on');
+      await eng.onTileState('bell', 'on'); // duplicated same-value event is a no-op
+      await eng.onTileState('bell', 'off');
+      await eng.onTileState('bell', 'on'); // a quick, distinct press is not debounced
+      expect(delivered, hasLength(2));
+      expect(env.sent, hasLength(2));
+    });
+
     test("tomorrow's prices: notified once when published, with the message filled; pushed via ntfy", () async {
       eng.update(AutomationSettings(reminders: [reminderFromTemplate('fireplace_tomorrow')]));
       await eng.tick();
@@ -325,5 +347,46 @@ void main() {
       ).isEmpty,
       isFalse,
     );
+  });
+
+  test('host local notification fallback runs only when ntfy publish fails', () async {
+    final fallback = <String>[];
+    var successPublishes = 0;
+    final successHost = AutomationHost(
+      read: (c, s) async => null,
+      send: (c, s, v) async => null,
+      listenCommands: false,
+      push: NtfyPush(
+        client: MockClient((_) async {
+          successPublishes++;
+          return http.Response('ok', 200);
+        }),
+      ),
+      fallbackNotify: (title, body, priority, tileId) async => fallback.add(title),
+    )..update(AutomationPackage(settings: AutomationSettings(), tiles: const {}));
+
+    expect(await successHost.engine.sendNotification('Doorbell', 'Pressed'), isTrue);
+    expect(successPublishes, 1);
+    expect(fallback, isEmpty, reason: 'the ntfy subscription delivers successful publishes');
+    await successHost.dispose();
+
+    var failedPublishes = 0;
+    final failedHost = AutomationHost(
+      read: (c, s) async => null,
+      send: (c, s, v) async => null,
+      listenCommands: false,
+      push: NtfyPush(
+        client: MockClient((_) async {
+          failedPublishes++;
+          return http.Response('unavailable', 503);
+        }),
+      ),
+      fallbackNotify: (title, body, priority, tileId) async => fallback.add(title),
+    )..update(AutomationPackage(settings: AutomationSettings(), tiles: const {}));
+
+    expect(await failedHost.engine.sendNotification('Doorbell', 'Pressed'), isTrue);
+    expect(failedPublishes, 1);
+    expect(fallback, ['Doorbell']);
+    await failedHost.dispose();
   });
 }

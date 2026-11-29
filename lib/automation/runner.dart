@@ -131,13 +131,17 @@ class AutomationHost {
 
   Future<void> _notify(String title, String body, int priority, String? tileId) async {
     final n = env.pkg.settings.notify;
+    var delivered = false;
     try {
       await push.send(n, title, body, priority: priority, tileId: tileId);
+      delivered = true;
     } catch (e) {
       log?.call('ntfy failed: $e');
       if (fallbackNotify == null) rethrow;
     }
-    await fallbackNotify?.call(title, body, priority, tileId);
+    // The app's local notification is a fallback only. On success, the ntfy subscription on
+    // this device (and native Android listener when backgrounded) delivers the same message.
+    if (!delivered) await fallbackNotify?.call(title, body, priority, tileId);
   }
 
   /// Status for the app's Automaatiot page.

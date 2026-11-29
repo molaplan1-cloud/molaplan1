@@ -409,7 +409,7 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
           ? FilledButton.tonal(
               key: ValueKey('scan-add-${h.ip}'),
               onPressed: () => _add(h),
-              child: Text(tx(context, 'Lisää näkymään', 'Add to view')),
+              child: Text(tx(context, 'Lisää laite', 'Add device')),
             )
           : ntfy
           // t233u: an ESP32 panel (e.g. 'kamera valvonta') is controlled over ntfy, not by IP.
@@ -483,8 +483,8 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
                     : !scanned
                     ? tx(
                         context,
-                        'Molaplan etsii kotiverkosta laitteet, jotka se tunnistaa.',
-                        'Molaplan looks for devices it recognises on your home network.',
+                        'Home Assistantia ei tarvita. Molaplan etsii suoraan tämän lähiverkon laitteita.',
+                        'Home Assistant is optional. Molaplan searches this local network directly.',
                       )
                     : known.isEmpty && addableCount == 0
                     ? tx(
@@ -517,8 +517,8 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
                 child: Text(
                   tx(
                     context,
-                    'Laite avataan ensin tunnistusta varten. Sen jälkeen näet erikseen, mitkä ohjaukset ja mittaukset voi lisätä näkymään. Molaplan pyytää tarvittaessa tunnuksen, hyväksynnän tai parituskoodin ja näyttää ohjeet.',
-                    'First, Molaplan identifies the device. Then you choose which controls and readings to add to the dashboard. If needed, it asks for credentials, approval or a pairing code and shows instructions.',
+                    'Valitse Lisää laite. Seuraavaksi valitset paikan ja huoneen sekä laitteesta tuotavat ohjaukset ja mittaukset. Jos tarvitaan tunnus, hyväksyntä, parituskoodi tai portti, Molaplan pyytää sitä ja näyttää ohjeet.',
+                    'Choose Add device. Next, choose a place and room, then the controls and readings to add. If credentials, approval, a pairing code or a port are needed, Molaplan will ask and show instructions.',
                   ),
                   style: theme.textTheme.bodySmall,
                 ),
@@ -609,8 +609,8 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
                 subtitle: Text(
                   tx(
                     context,
-                    'Näitä Molaplan ei ohjaa. iPhonet näkyvät nimellä vain hereillä ollessaan.',
-                    'Molaplan does not control these. iPhones show their name only while awake.',
+                    'Näitä laitteita ei vielä voi lisätä suoraan. Valitse laitteen merkki alta, jos se puuttuu listasta. iPhone näkyy nimellä vain hereillä ollessaan.',
+                    'These devices cannot be added directly yet. Choose the brand below if it is missing from the list. iPhones show their name only while awake.',
                   ),
                 ),
                 children: [for (final h in unknown) _tile(context, h, adv)],

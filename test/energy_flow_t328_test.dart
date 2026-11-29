@@ -407,12 +407,81 @@ void main() {
       await tester.pump();
       expect(find.text('Verkko'), findsOneWidget);
       expect(find.text('Koti'), findsOneWidget);
+      expect(find.byKey(const ValueKey('flow-consumer-status')), findsOneWidget);
+      expect(find.textContaining('Yksittäisiä kulutuslaitteita ei ole valittu'), findsOneWidget);
       expect(find.text('Aurinko'), findsNothing);
       expect(find.text('Akku'), findsNothing);
       // Nothing chosen: a hint.
       await tester.pumpWidget(_host(st, Scaffold(body: EnergyFlowTile(tile: energyFlowTileConfig('E')))));
       await tester.pump();
       expect(find.byKey(const ValueKey('flow-empty')), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('selected on device without watts remains visible with an explanation', (tester) async {
+      final st = await appState(tester);
+      final d = st.config.dashboards.first;
+      final grid = TileConfig(id: 'grid', type: TileType.value, title: 'Verkkomittari', unit: 'W');
+      final plug = TileConfig(id: 'plug', type: TileType.toggle, title: 'Pistorasia');
+      final flow = energyFlowTileConfig(
+        'Energiavirta',
+        EnergyFlowConfig(grid: 'grid', consumers: ['plug']),
+      );
+      d.tiles.addAll([grid, plug, flow]);
+      final now = DateTime.now();
+      st.onTileValue(grid, 1200, now);
+      st.onTileValue(plug, true, now);
+      tester.view.physicalSize = const Size(720, 540);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(_host(st, Scaffold(body: EnergyFlowTile(tile: flow))));
+      await tester.pump();
+
+      expect(find.text('Pistorasia'), findsOneWidget);
+      expect(find.text('Päällä'), findsOneWidget);
+      expect(find.byKey(const ValueKey('flow-consumer-status')), findsOneWidget);
+      expect(find.textContaining('Osalta laitteista puuttuu tehomittaus tai nimellisteho'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('energy flow editor offers unmetered switches as state-only consumers', (tester) async {
+      final st = await appState(tester);
+      final d = st.config.dashboards.first;
+      final grid = TileConfig(id: 'grid', type: TileType.value, title: 'Verkkomittari', unit: 'W');
+      final switchTile = TileConfig(id: 'doorbell', type: TileType.toggle, title: 'Ovikello');
+      final flow = energyFlowTileConfig('Energiavirta', EnergyFlowConfig(grid: 'grid'));
+      d.tiles.addAll([grid, switchTile, flow]);
+      await tester.pumpWidget(_host(st, EnergyFlowEditor(dashboard: d, initial: flow)));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('flow-consumer-doorbell')), findsOneWidget);
+      expect(find.text('Tilatieto. Tehoa ei mitata eikä arvioida.'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('flow-consumer-doorbell')));
+      await tester.pump();
+      expect(
+        tester.widget<CheckboxListTile>(find.byKey(const ValueKey('flow-consumer-doorbell'))).value,
+        isTrue,
+      );
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('unselected devices leave the measured remainder visible as Other use', (tester) async {
+      final st = await appState(tester);
+      final s = _seed(st);
+      final now = DateTime(2026, 11, 28, 10, 30);
+      st.onTileValue(s.d.tiles.firstWhere((t) => t.id == 'grid'), 5190, now);
+      tester.view.physicalSize = const Size(600, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(_host(st, EnergyFlowDetailPage(
+        tile: energyFlowTileConfig('Vain verkkomittaus', EnergyFlowConfig(grid: 'grid')),
+        now: now,
+      )));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('flow-row-other')), findsOneWidget);
+      expect(find.textContaining('Kodin kulutus miinus yksittäin näytetyt laitteet'), findsOneWidget);
+      expect(find.textContaining('5,19 kW'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     });
 

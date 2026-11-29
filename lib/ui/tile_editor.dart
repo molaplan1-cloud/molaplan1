@@ -123,6 +123,10 @@ class _TileEditorState extends State<TileEditor> {
   late final _valueMap = TextEditingController(text: t.valueMap);
   late final _onValue = TextEditingController(text: t.onValue);
   late final _cardContent = TextEditingController(text: '${t.read['content'] ?? ''}');
+  late final _imageUrl = TextEditingController(text: '${t.read['imageUrl'] ?? ''}');
+  late final _imageLink = TextEditingController(text: '${t.read['linkUrl'] ?? ''}');
+  late final _imageAlt = TextEditingController(text: '${t.read['alt'] ?? ''}');
+  late final _conditionValue = TextEditingController(text: '${t.read['conditionValue'] ?? ''}');
   int _readKey = 0;
 
   /// t164u: Edistyneet › "Raaka yhdistelmä" – any tile type on any connection, with a warning.
@@ -137,7 +141,20 @@ class _TileEditorState extends State<TileEditor> {
 
   String? get _contentCard => t.read['card'] is String ? t.read['card'] as String : null;
   late final List<String> _cardChildren = layoutGroupChildren(t);
+  late String? _conditionTile = t.read['conditionTile'] as String?;
+  late String _conditionOp = t.read['conditionOp'] is String ? t.read['conditionOp'] as String : 'on';
   bool get _hasRead => t.type != TileType.button && _contentCard == null;
+
+  Set<String> _tilesHiddenInsideConditionalGroups() => {
+    for (final group in AppScope.read(context).config.dashboards.expand((d) => d.tiles))
+      if (group.id != t.id && isConditionalCard(group)) ...layoutGroupChildren(group),
+  };
+
+  bool _canUseAsConditionSource(TileConfig tile) =>
+      tile.id != t.id &&
+      !_cardChildren.contains(tile.id) &&
+      !_tilesHiddenInsideConditionalGroups().contains(tile.id) &&
+      tileHasRuntimeState(tile);
 
   Future<void> _addDeviceToLayoutGroup() async {
     final before = widget.dashboard.tiles.map((x) => x.id).toSet();
@@ -162,10 +179,92 @@ class _TileEditorState extends State<TileEditor> {
     );
   }
 
+  Future<void> _addValueCardToLayoutGroup() async {
+    final choice = await showModalBottomSheet<(TileType, String, IconData)>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            ListTile(title: Text(tx(context, 'Lisää laite- tai arvokortti', 'Add a device or value card'))),
+            for (final (type, nameFi, nameEn, icon) in [
+              (TileType.value, 'Entiteetti / sensori', 'Entity / sensor', Icons.sensors_outlined),
+              (TileType.toggle, 'Kytkin / valo', 'Switch / light', Icons.toggle_on_outlined),
+              (TileType.button, 'Painike', 'Button', Icons.touch_app_outlined),
+              (TileType.slider, 'Liukusäädin', 'Slider', Icons.tune),
+              (TileType.thermostat, 'Termostaatti', 'Thermostat', Icons.thermostat_outlined),
+            ])
+              ListTile(
+                key: ValueKey('group-child-type-${type.name}'),
+                leading: Icon(icon),
+                title: Text(tx(context, nameFi, nameEn)),
+                onTap: () => Navigator.pop(context, (type, tx(context, nameFi, nameEn), icon)),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (choice == null || !mounted) return;
+    final (type, title, _) = choice;
+    final before = widget.dashboard.tiles.map((tile) => tile.id).toSet();
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => TileEditor(
+          dashboard: widget.dashboard,
+          isNew: true,
+          initial: TileConfig(
+            type: type,
+            title: title,
+            colSpan: type == TileType.slider || type == TileType.thermostat ? 2 : 1,
+            rowSpan: type == TileType.thermostat ? 2 : 1,
+          ),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    final occupied = <String>{
+      for (final group in AppScope.read(context).config.dashboards.expand((d) => d.tiles))
+        if (group.id != t.id && isLayoutGroupCard(group)) ...layoutGroupChildren(group),
+    };
+    final newTiles = widget.dashboard.tiles.where((tile) =>
+      !before.contains(tile.id) && !isLayoutGroupCard(tile) && !occupied.contains(tile.id)
+    ).toList();
+    if (newTiles.isEmpty) return;
+    setState(() => _cardChildren.addAll(newTiles.map((tile) => tile.id)));
+  }
+
   Future<void> _save() async {
+    bool isWebUrl(String value) {
+      final uri = Uri.tryParse(value.trim());
+      return uri != null &&
+          uri.hasScheme &&
+          const {'http', 'https'}.contains(uri.scheme.toLowerCase()) &&
+          uri.host.isNotEmpty;
+    }
+
+    if (_contentCard == 'image' &&
+        ((_imageUrl.text.trim().isNotEmpty && !isWebUrl(_imageUrl.text)) ||
+            (_imageLink.text.trim().isNotEmpty && !isWebUrl(_imageLink.text)))) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(tx(context, 'Tarkista kuvan ja linkin verkko-osoitteet.', 'Check the image and link web addresses.'))),
+      );
+      return;
+    }
     if (isLayoutGroupCard(t) && _cardChildren.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tx(context, 'Valitse pinoon tai ruudukkoon vähintään yksi kortti.', 'Choose at least one card for this stack or grid.'))),
+        SnackBar(content: Text(tx(context, 'Valitse tähän korttiin vähintään yksi laite tai ruutu.', 'Choose at least one device or tile for this card.'))),
+      );
+      return;
+    }
+    final conditionSourceExists = widget.dashboard.tiles.any((x) =>
+      x.id == _conditionTile && _canUseAsConditionSource(x)
+    );
+    if (isConditionalCard(t) &&
+        (!conditionSourceExists || (_conditionOp == 'equals' && _conditionValue.text.trim().isEmpty))) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(tx(context, 'Valitse ehdon laite ja tila.', 'Choose a device and state for the condition.'))),
       );
       return;
     }
@@ -191,11 +290,13 @@ class _TileEditorState extends State<TileEditor> {
         ? (_contentCard == null ? tileTypeLabel(context, t.type) : switch (_contentCard) {
             'heading' => tx(context, 'Otsikko', 'Heading'),
             'markdown' => tx(context, 'Teksti', 'Text'),
+            'image' => tx(context, 'Kuva', 'Picture'),
             'date' => tx(context, 'Päiväys', 'Date'),
             'clock' => tx(context, 'Kello', 'Clock'),
             'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
             'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
             'grid' => tx(context, 'Ruudukko', 'Grid'),
+            'conditional' => tx(context, 'Ehdollinen', 'Conditional'),
             _ => tx(context, 'Ruutu', 'Tile'),
           })
         : _title.text.trim();
@@ -207,12 +308,23 @@ class _TileEditorState extends State<TileEditor> {
       t.read = {
         'card': _contentCard,
         if (_contentCard == 'markdown') 'content': _cardContent.text,
+        if (_contentCard == 'image') ...{
+          'imageUrl': _imageUrl.text.trim(),
+          if (_imageLink.text.trim().isNotEmpty) 'linkUrl': _imageLink.text.trim(),
+          if (_imageAlt.text.trim().isNotEmpty) 'alt': _imageAlt.text.trim(),
+        },
         if (isLayoutGroupCard(t)) 'children': _cardChildren,
+        if (isConditionalCard(t)) ...{
+          'conditionTile': _conditionTile,
+          'conditionOp': _conditionOp,
+          if (_conditionOp == 'equals') 'conditionValue': _conditionValue.text.trim(),
+        },
       };
       if (isLayoutGroupCard(t)) {
         final count = _cardChildren.length;
         switch (_contentCard) {
           case 'vertical_stack':
+          case 'conditional':
             t.rowSpan = count.clamp(1, 6).toInt();
           case 'grid':
             t.rowSpan = ((count + 1) ~/ 2).clamp(1, 6).toInt();
@@ -975,6 +1087,7 @@ class _TileEditorState extends State<TileEditor> {
                   const SizedBox(height: 10),
                   TextField(
                     controller: _valueMap,
+                    onChanged: (_) => setState(() {}),
                     decoration: InputDecoration(
                       labelText: tx(context, 'Arvojen nimet', 'Value names'),
                       hintText: tx(
@@ -984,6 +1097,51 @@ class _TileEditorState extends State<TileEditor> {
                       ),
                     ),
                   ),
+                  if (_stateIconOptions().isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      tx(context, 'Tilakohtaiset kuvakkeet', 'Icons for each state'),
+                      style: text.titleSmall,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      tx(
+                        context,
+                        'Valitse kuvake jokaiselle nimetylle tilalle. Tyhjä valinta käyttää ruudun yleistä kuvaketta.',
+                        'Choose an icon for each named state. The automatic choice uses the tile’s main icon.',
+                      ),
+                      style: text.bodySmall,
+                    ),
+                    for (final entry in _stateIconOptions())
+                      ListTile(
+                        key: ValueKey('state-icon-row-${entry.$1}'),
+                        contentPadding: EdgeInsets.zero,
+                        dense: true,
+                        title: Text(entry.$2),
+                        subtitle: Text(entry.$1),
+                        trailing: Icon(_stateIcon(entry.$1)),
+                        onTap: () async {
+                          final current = _stateIconKey(entry.$1);
+                          final pickerTile = t.copy()..icon = current ?? t.icon;
+                          final selected = await pickTileIcon(context, pickerTile);
+                          if (selected == null) return;
+                          setState(() {
+                            final icons = Map<String, dynamic>.from(t.read['stateIcons'] as Map? ?? const {});
+                            if (selected == 'auto') {
+                              icons.remove(entry.$1);
+                            } else {
+                              icons[entry.$1] = selected;
+                            }
+                            t.read = {...t.read};
+                            if (icons.isEmpty) {
+                              t.read.remove('stateIcons');
+                            } else {
+                              t.read['stateIcons'] = icons;
+                            }
+                          });
+                        },
+                      ),
+                  ],
                   // The price chart has its own ranges in the price section (t318u).
                   if (t.type == TileType.value && t.read['field'] != 'chart')
                     _thresholds(text),
@@ -1135,6 +1293,7 @@ class _TileEditorState extends State<TileEditor> {
     final title = Theme.of(context).textTheme;
     final kind = _contentCard!;
     final isText = kind == 'markdown';
+    final isImage = kind == 'image';
     final isGroup = isLayoutGroupCard(t);
     return Scaffold(
       appBar: AppBar(
@@ -1153,26 +1312,93 @@ class _TileEditorState extends State<TileEditor> {
               Text(switch (kind) {
                 'heading' => tx(context, 'Otsikkokortti', 'Heading card'),
                 'markdown' => tx(context, 'Tekstikortti', 'Text card'),
+                'image' => tx(context, 'Kuvakortti', 'Picture card'),
                 'date' => tx(context, 'Päiväyskortti', 'Date card'),
                 'clock' => tx(context, 'Kellokortti', 'Clock card'),
                 'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
                 'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
                 'grid' => tx(context, 'Ruudukko', 'Grid'),
+                'conditional' => tx(context, 'Ehdollinen', 'Conditional'),
                 _ => tx(context, 'Kortti', 'Card'),
               }, style: title.titleLarge),
               const SizedBox(height: 8),
               Text(switch (kind) {
                 'heading' => tx(context, 'Näyttää otsikon huoneen laitteiden ja korttien joukossa.', 'Shows a heading among the room’s devices and cards.'),
                 'markdown' => tx(context, 'Kirjoita huoneeseen oma ohje tai viesti. Voit käyttää **lihavoitua** tekstiä ja luettelomerkkiä -.', 'Write a note or instructions for this room. You can use **bold** text and - list items.'),
+                'image' => tx(context, 'Näytä kuva verkko-osoitteesta. Linkki on valinnainen; saavutettava nimi kertoo kuvan sisällön ruudunlukijalle.', 'Show an image from a web address. The link is optional; the accessible name describes the image to screen readers.'),
                 'date' => tx(context, 'Päivämäärä päivittyy automaattisesti.', 'The date updates automatically.'),
                 'clock' => tx(context, 'Kellonaika päivittyy automaattisesti.', 'The time updates automatically.'),
                 'horizontal_stack' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän riviin; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this row; the rest of the dashboard stays as it is.'),
                 'vertical_stack' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän sarakkeeseen; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this column; the rest of the dashboard stays as it is.'),
                 'grid' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän ruudukkoon; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this grid; the rest of the dashboard stays as it is.'),
+                'conditional' => tx(context, 'Valitse laite, jonka tila ohjaa näkymistä, ja kortit, jotka näytetään vain ehdon täyttyessä.', 'Choose a device whose state controls visibility, then the cards shown only while the condition matches.'),
                 _ => '',
               }),
               const SizedBox(height: 20),
-              TextField(controller: _title, decoration: InputDecoration(labelText: tx(context, 'Nimi', 'Name'))),
+              TextField(
+                key: const ValueKey('content-card-title'),
+                controller: _title,
+                onChanged: isImage ? (_) => setState(() {}) : null,
+                decoration: InputDecoration(labelText: tx(context, 'Nimi', 'Name')),
+              ),
+              if (isConditionalCard(t)) ...[
+                const SizedBox(height: 12),
+                Builder(builder: (context) {
+                  final options = widget.dashboard.tiles.where(_canUseAsConditionSource).toList();
+                  final selected = options.where((x) => x.id == _conditionTile).firstOrNull;
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ListTile(
+                        key: const ValueKey('conditional-source'),
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.sensors_outlined),
+                        title: Text(tx(context, 'Ehdon laite', 'Condition device')),
+                        subtitle: Text(selected?.title ?? tx(context, 'Valitse laite tästä näkymästä', 'Choose a device from this dashboard')),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () async {
+                          final ids = await pickTiles(
+                            context,
+                            options,
+                            single: true,
+                            title: tx(context, 'Minkä laitteen tilaa seurataan?', 'Which device state should be checked?'),
+                            initial: [if (_conditionTile != null) _conditionTile!],
+                          );
+                          if (ids != null && mounted) setState(() => _conditionTile = ids.firstOrNull);
+                        },
+                      ),
+                      Wrap(
+                        key: const ValueKey('conditional-op'),
+                        spacing: 8,
+                        runSpacing: 4,
+                        children: [
+                          for (final (value, label) in [
+                            ('on', tx(context, 'Päällä / aktiivinen', 'On / active')),
+                            ('off', tx(context, 'Pois / rauhallinen', 'Off / clear')),
+                            ('equals', tx(context, 'Täsmälleen', 'Equals')),
+                          ])
+                            ChoiceChip(
+                              label: Text(label),
+                              selected: _conditionOp == value,
+                              onSelected: (_) => setState(() => _conditionOp = value),
+                            ),
+                        ],
+                      ),
+                      if (_conditionOp == 'equals') ...[
+                        const SizedBox(height: 12),
+                        TextField(
+                          key: const ValueKey('conditional-value'),
+                          controller: _conditionValue,
+                          decoration: InputDecoration(
+                            labelText: tx(context, 'Laitteen tarkka tila', 'Exact device state'),
+                            helperText: tx(context, 'Kirjoita laitteen raaka tila, esim. armed_away tai 23.5.', 'Enter the raw device state, e.g. armed_away or 23.5.'),
+                          ),
+                        ),
+                      ],
+                    ],
+                  );
+                }),
+              ],
               if (isGroup) ...[
                 const SizedBox(height: 12),
                 Builder(builder: (context) {
@@ -1217,9 +1443,57 @@ class _TileEditorState extends State<TileEditor> {
                         icon: const Icon(Icons.add),
                         label: Text(tx(context, 'Lisää uusi laite tähän ryhmään', 'Add a new device to this group')),
                       ),
+                      OutlinedButton.icon(
+                        key: const ValueKey('layout-group-add-value-card'),
+                        onPressed: _addValueCardToLayoutGroup,
+                        icon: const Icon(Icons.add_box_outlined),
+                        label: Text(tx(context, 'Lisää laite- tai arvokortti tähän ryhmään', 'Add a device or value card to this group')),
+                      ),
                     ],
                   );
                 }),
+              ],
+              if (isImage) ...[
+                const SizedBox(height: 16),
+                TextField(
+                  key: const ValueKey('picture-url'),
+                  controller: _imageUrl,
+                  keyboardType: TextInputType.url,
+                  onChanged: (_) => setState(() {}),
+                  decoration: InputDecoration(
+                    labelText: tx(context, 'Kuvan URL-osoite', 'Image URL'),
+                    hintText: 'https://esimerkki.fi/kuva.jpg',
+                    helperText: tx(context, 'Kuvan pitää olla saatavilla tällä laitteella verkon kautta.', 'The image must be reachable over the network from this device.'),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  key: const ValueKey('picture-link'),
+                  controller: _imageLink,
+                  keyboardType: TextInputType.url,
+                  decoration: InputDecoration(
+                    labelText: tx(context, 'Avattava linkki (valinnainen)', 'Tap link (optional)'),
+                    hintText: 'https://esimerkki.fi',
+                    helperText: tx(context, 'Kuvan napautus avaa tämän osoitteen.', 'Tapping the image opens this address.'),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  key: const ValueKey('picture-alt'),
+                  controller: _imageAlt,
+                  onChanged: (_) => setState(() {}),
+                  decoration: InputDecoration(
+                    labelText: tx(context, 'Kuvan saavutettava nimi', 'Accessible image name'),
+                    helperText: tx(context, 'Kerro lyhyesti, mitä kuvassa näkyy. Tyhjänä käytetään kortin nimeä.', 'Briefly describe the image. The card title is used if this is empty.'),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text(tx(context, 'Esikatselu', 'Preview'), style: title.titleSmall),
+                const SizedBox(height: 6),
+                Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: SizedBox(height: 220, width: double.infinity, child: _picturePreview(context)),
+                ),
               ],
               if (isText) ...[
                 const SizedBox(height: 16),
@@ -1241,10 +1515,52 @@ class _TileEditorState extends State<TileEditor> {
     );
   }
 
+  Widget _picturePreview(BuildContext context) {
+    final url = _imageUrl.text.trim();
+    if (url.isEmpty) {
+      return _picturePlaceholder(context, tx(context, 'Lisää kuvan URL-osoite esikatselua varten.', 'Enter an image URL to preview it.'));
+    }
+    final uri = Uri.tryParse(url);
+    if (uri == null || !uri.hasScheme || !const {'http', 'https'}.contains(uri.scheme.toLowerCase()) || uri.host.isEmpty) {
+      return _picturePlaceholder(context, tx(context, 'Kuvan URL-osoite ei kelpaa.', 'The image URL is invalid.'));
+    }
+    final alt = _imageAlt.text.trim().isEmpty ? _title.text.trim() : _imageAlt.text.trim();
+    return Semantics(
+      image: true,
+      label: alt.isEmpty ? tx(context, 'Kuva', 'Image') : alt,
+      child: Image.network(
+        url,
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => _picturePlaceholder(context, tx(context, 'Kuvaa ei voitu ladata.', 'The image could not be loaded.')),
+        loadingBuilder: (context, child, frame) => frame != null
+            ? child
+            : const Center(child: CircularProgressIndicator()),
+      ),
+    );
+  }
+
+  Widget _picturePlaceholder(BuildContext context, String message) => Container(
+    color: Theme.of(context).colorScheme.surfaceContainerHighest,
+    alignment: Alignment.center,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(Icons.image_outlined, size: 34, color: Theme.of(context).colorScheme.onSurfaceVariant),
+        const SizedBox(height: 8),
+        Text(message, textAlign: TextAlign.center),
+      ],
+    ),
+  );
+
   @override
   void dispose() {
     _nominal.dispose();
     _cardContent.dispose();
+    _imageUrl.dispose();
+    _imageLink.dispose();
+    _imageAlt.dispose();
+    _conditionValue.dispose();
     super.dispose();
   }
 
@@ -2089,6 +2405,33 @@ class _TileEditorState extends State<TileEditor> {
       gradient: LinearGradient(colors: [for (final x in th) Color(x.color)]),
     ),
   );
+
+  List<(String, String)> _stateIconOptions() {
+    final options = <String, String>{};
+    for (final part in _valueMap.text.split(RegExp(r'[;\n]'))) {
+      final at = part.indexOf('=');
+      if (at <= 0) continue;
+      final key = part.substring(0, at).trim();
+      final label = part.substring(at + 1).trim();
+      if (key.isNotEmpty) options.putIfAbsent(key, () => label.isEmpty ? key : label);
+    }
+    if (options.isEmpty && t.type == TileType.toggle) {
+      options['on'] = tx(context, 'Päällä', 'On');
+      options['off'] = tx(context, 'Pois', 'Off');
+    }
+    return options.entries.map((e) => (e.key, e.value)).toList();
+  }
+
+  String? _stateIconKey(String state) {
+    final icons = t.read['stateIcons'];
+    if (icons is! Map) return null;
+    final value = icons[state] ?? icons.entries
+        .where((entry) => '${entry.key}'.trim().toLowerCase() == state.trim().toLowerCase())
+        .firstOrNull?.value;
+    return value is String && tileIcons.containsKey(value) ? value : null;
+  }
+
+  IconData _stateIcon(String state) => tileIcons[_stateIconKey(state)] ?? iconFor(t);
 
   /// t318u (R520): any numeric tile's colours as ordered ranges (stored as ≥ thresholds).
   Widget _thresholds(TextTheme text) => Padding(

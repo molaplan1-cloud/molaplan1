@@ -265,7 +265,10 @@ String _svc(String domain, String fallback) =>
 /// Tiles for one entity ([cameraConnId]: a bearer-auth camera connection to the same HA).
 List<TileConfig> haTilesFor(HaEntity e, String connId, String lang, {String? cameraConnId}) {
   final id = e.entityId;
-  final read = {'entityId': id};
+  // Keep HA's stable physical-device identity with the imported entity. Energy-flow meter
+  // detection can then associate a relay/measurement with its own phase entities without
+  // treating every tile on this HA connection as one meter.
+  final read = {'entityId': id, if (e.deviceId != null) 'deviceId': e.deviceId};
   TileConfig toggle({
     String icon = 'auto',
     required String on,
@@ -399,7 +402,9 @@ List<TileConfig> haTilesFor(HaEntity e, String connId, String lang, {String? cam
     // R324: TVs, speakers, robot vacuums, valves and humidifiers through Home Assistant.
     case 'media_player':
       final feats = (e.attributes['supported_features'] as num?)?.toInt() ?? 0;
-      bool has(int bit) => feats == 0 || feats & bit != 0;
+      // Unknown capabilities must not be treated as every capability: that creates dead power,
+      // volume and playback controls for entities whose integration omitted the feature mask.
+      bool has(int bit) => feats != 0 && feats & bit != 0;
       TileConfig btn(String fi, String en, String icon, String svc) => TileConfig(
         type: TileType.button,
         title: '${e.name} – ${tr(lang, fi, en)}',
@@ -501,7 +506,35 @@ List<TileConfig> haTilesFor(HaEntity e, String connId, String lang, {String? cam
         ),
       ];
     case 'humidifier':
-      return [toggle(icon: 'auto', on: 'humidifier.turn_on', off: 'humidifier.turn_off')];
+      final min = (e.attributes['min_humidity'] as num?)?.toDouble();
+      final max = (e.attributes['max_humidity'] as num?)?.toDouble();
+      return [
+        toggle(icon: 'auto', on: 'humidifier.turn_on', off: 'humidifier.turn_off'),
+        if (min != null && max != null && max > min)
+          TileConfig(
+            type: TileType.slider,
+            title: '${e.name} – ${tr(lang, 'tavoitekosteus', 'target humidity')}',
+            icon: 'auto',
+            colSpan: 2,
+            unit: '%',
+            decimals: 0,
+            connectionId: connId,
+            read: {...read, 'attribute': 'humidity'},
+            min: min,
+            max: max,
+            step: 1,
+            commands: [
+              CommandStep(
+                connectionId: connId,
+                spec: {
+                  'service': 'humidifier.set_humidity',
+                  'entityId': id,
+                  'data': '{"humidity": {{value}}}',
+                },
+              ),
+            ],
+          ),
+      ];
     case 'camera':
       if (cameraConnId == null) break;
       return [
@@ -773,9 +806,17 @@ List<TileConfig> haTilesForPicked(
     final presentation = presentationByEntity[entityId];
     if (e == null || presentation == null) continue;
     if (presentation == 'gauge' || presentation == 'trend' || presentation == 'gauge_trend') {
+      // Number helpers are created as sliders by default. If the user chose a read-only
+      // presentation, turn that entity into a value tile before applying its display mode.
+      // Otherwise the picker promises a gauge/trend but silently leaves the slider in place.
+      if (tile.type == TileType.slider && (e.domain == 'number' || e.domain == 'input_number')) {
+        tile.type = TileType.value;
+        tile.commands = [];
+      }
       if (tile.type == TileType.value) tile.display = presentation;
     } else if (presentation == 'value') {
-      if (tile.type == TileType.toggle || tile.sensor != null) {
+      if (tile.type == TileType.toggle || tile.sensor != null ||
+          (tile.type == TileType.slider && (e.domain == 'number' || e.domain == 'input_number'))) {
         tile.type = TileType.value;
         tile.sensor = null;
         tile.onCommand = null;

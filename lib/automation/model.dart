@@ -106,10 +106,11 @@ class Automation {
     this.enabled = true,
     List<Condition>? conditions,
     List<ActionStep>? actions,
-    this.cooldownMin = 1,
+    int? cooldownMin,
     this.template,
     this.notifyPriority,
   }) : id = id ?? newAutoId('a'),
+       cooldownMin = cooldownMin ?? (trigger.kind == 'state' ? 0 : 1),
        conditions = conditions ?? [],
        actions = actions ?? [];
   final String id;
@@ -133,7 +134,7 @@ class Automation {
     'trigger': trigger.toJson(),
     if (conditions.isNotEmpty) 'conditions': [for (final c in conditions) c.toJson()],
     'actions': [for (final a in actions) a.toJson()],
-    if (cooldownMin != 1) 'cooldownMin': cooldownMin,
+    if (cooldownMin != _defaultAutomationCooldown(trigger)) 'cooldownMin': cooldownMin,
     'template': ?template,
     if (notifyPriority != null) 'notifyPriority': notifyPriority,
   };
@@ -144,11 +145,13 @@ class Automation {
     trigger: Trigger.fromJson(_m(j['trigger'])),
     conditions: [for (final e in _l(j['conditions'])) Condition.fromJson(e)],
     actions: [for (final e in _l(j['actions'])) ActionStep.fromJson(e)],
-    cooldownMin: (j['cooldownMin'] as num?)?.toInt() ?? 1,
+    cooldownMin: (j['cooldownMin'] as num?)?.toInt(),
     template: j['template'] as String?,
     notifyPriority: (j['notifyPriority'] as num?)?.toInt(),
   );
 }
+
+int _defaultAutomationCooldown(Trigger trigger) => trigger.kind == 'state' ? 0 : 1;
 
 /// Simple script = ordered steps; advanced script = [code] in the sandboxed Molaplan language.
 class Script {

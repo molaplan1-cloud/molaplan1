@@ -247,6 +247,12 @@ void recordFlow(AppState st, TileConfig flow, DateTime now) {
     if (counter('c:${c.tileId}', f.consumerSum(c.tileId).parts, (_) => false)) continue;
     power('c:${c.tileId}', c.w, est: c.estimated, partial: c.partial);
   }
+  // The remainder is the home's total minus the individually measured/estimated loads. It is
+  // useful when switches are on but have no meter or configured nominal wattage; do not invent
+  // device-level watts, but preserve the unexplained share as an explicitly estimated node.
+  if (s.other != null) {
+    power('other', s.other, est: true, partial: s.partial.contains(FlowNodeId.home));
+  }
 }
 
 /// R680/R683: runs [recordFlow] for every energy flow tile every [interval], keeping its own

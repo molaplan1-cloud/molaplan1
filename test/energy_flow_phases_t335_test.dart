@@ -292,6 +292,68 @@ void main() {
       expect(haCandidates.single.ids, ['ha1', 'ha2', 'ha3']);
       expect(haPhases.every((t) => isFlowMeterTile(t)), isTrue);
     });
+
+    test('same HA connection does not classify normal consumer tiles as a meter', () {
+      final phases = [
+        _v('ha1', 'Verkon teho A', conn: 'ha', read: {'entityId': 'sensor.grid_phase_a_active_power'}),
+        _v('ha2', 'Verkon teho B', conn: 'ha', read: {'entityId': 'sensor.grid_phase_b_active_power'}),
+        _v('ha3', 'Verkon teho C', conn: 'ha', read: {'entityId': 'sensor.grid_phase_c_active_power'}),
+      ];
+      final load = _v('load', 'Lämpöpumpun teho', conn: 'ha', read: {'entityId': 'sensor.heat_pump_power'});
+      final switch = TileConfig(
+        id: 'switch',
+        type: TileType.toggle,
+        title: 'Ovikello',
+        connectionId: 'ha',
+        read: {'entityId': 'switch.doorbell'},
+      );
+      final all = [...phases, load, switch];
+      expect(phaseCandidates(all).single.ids, ['ha1', 'ha2', 'ha3']);
+      expect(isFlowMeterTile(load, all: all), isFalse);
+      expect(isFlowMeterTile(switch, all: all), isFalse);
+      expect(meterFeedsGrid(load, EnergyFlowConfig(gridSum: PowerSum.threePhase(['ha1', 'ha2', 'ha3'])), all), isFalse);
+
+      final snapshot = snapshotFor(
+        EnergyFlowConfig(
+          gridSum: PowerSum.threePhase(['ha1', 'ha2', 'ha3']),
+          consumers: ['load', 'switch'],
+        ),
+        tileOf: (id) => all.where((tile) => tile.id == id).firstOrNull,
+        reading: (id) => id == 'load' ? const PowerReading(640) : null,
+        soc: (_) => null,
+        onOf: (id) => id == 'switch' ? true : null,
+        all: all,
+      );
+      expect(snapshot.consumers.map((consumer) => consumer.tileId), ['load', 'switch']);
+      expect(snapshot.consumers.first.w, 640);
+      expect(snapshot.consumers.last.on, isTrue);
+    });
+
+    test('separate HA devices keep two sites phase groups separate', () {
+      final tiles = [
+        for (final site in ['home', 'cabin']) ...[
+          for (final phase in ['a', 'b', 'c'])
+            _v(
+              '$site-$phase',
+              'Verkon teho ${phase.toUpperCase()}',
+              conn: 'same-ha',
+              read: {
+                'entityId': 'sensor.${site}_grid_phase_${phase}_active_power',
+                'deviceId': '$site-meter-device',
+              },
+            ),
+        ],
+      ];
+
+      final candidates = phaseCandidates(tiles);
+      expect(candidates, hasLength(2));
+      expect(candidates.map((candidate) => candidate.ids), [
+        ['home-a', 'home-b', 'home-c'],
+        ['cabin-a', 'cabin-b', 'cabin-c'],
+      ]);
+      expect(candidates.map((candidate) => candidate.connectionId), ['same-ha', 'same-ha']);
+      expect(candidates.map((candidate) => candidate.deviceId), ['home-meter-device', 'cabin-meter-device']);
+    });
   });
 
   group('the tile (R662, R663)', () {

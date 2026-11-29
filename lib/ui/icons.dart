@@ -134,7 +134,8 @@ IconData iconForValue(TileConfig t, Object? value) {
       'false' || '0' || 'off' || 'closed' || 'clear' || 'unlocked' => 'off',
       _ => raw,
     };
-    final icon = icons[raw] ?? icons[state];
+    final icon = icons[raw] ?? icons[state] ??
+        icons.entries.where((e) => '${e.key}'.trim().toLowerCase() == raw).firstOrNull?.value;
     if (icon is String && tileIcons[icon] != null) return tileIcons[icon]!;
   }
   return iconFor(t);

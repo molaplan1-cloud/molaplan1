@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:uuid/uuid.dart';
 
 import '../automation/model.dart';
+import '../core/template.dart' show isTruthy;
 import '../log/log_def.dart' show LogDef;
 import '../rules/price_rules.dart';
 
@@ -730,7 +731,26 @@ class Dashboard {
 
 /// Container cards group existing room cards without duplicating their configuration.
 bool isLayoutGroupCard(TileConfig tile) =>
-    const {'horizontal_stack', 'vertical_stack', 'grid'}.contains(tile.read['card']);
+    const {'horizontal_stack', 'vertical_stack', 'grid', 'conditional'}.contains(tile.read['card']);
+
+bool isConditionalCard(TileConfig tile) => tile.read['card'] == 'conditional';
+
+/// Whether a tile publishes a live state that another dashboard card can observe.
+bool tileHasRuntimeState(TileConfig tile) =>
+    (tile.type != TileType.button || tile.read['activeWhen'] != null) &&
+    tile.type != TileType.camera &&
+    tile.read.isNotEmpty &&
+    !const {'climate', 'weather', 'heating', 'energyflow', 'log'}.contains(tile.read['kind']);
+
+/// Whether a conditional dashboard card should currently be visible for [value].
+bool conditionalCardMatches(TileConfig tile, Object? value, {String? onValue}) {
+  if (!isConditionalCard(tile) || value == null) return false;
+  return switch (tile.read['conditionOp']) {
+    'off' => !isTruthy(value, onValue: onValue),
+    'equals' => '${tile.read['conditionValue'] ?? ''}'.trim().toLowerCase() == '$value'.trim().toLowerCase(),
+    _ => isTruthy(value, onValue: onValue),
+  };
+}
 
 List<String> layoutGroupChildren(TileConfig tile) => [
   if (tile.read['children'] is List)

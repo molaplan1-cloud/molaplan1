@@ -106,6 +106,45 @@ bool _b(Map<String, dynamic> v, String k, [bool d = false]) {
 
 String _t(String lang, String fi, String en) => tr(lang, fi, en);
 
+/// Builds backwards-compatible settings for the MQTT add wizards. Older connections
+/// store TLS and WebSocket as booleans, so keep writing those keys for the driver.
+Map<String, dynamic> mqttWizardSettings({
+  required Object? address,
+  required Object? transport,
+  required Object? port,
+}) {
+  final mode = (transport ?? 'tcp').toString();
+  final isTls = mode == 'tls';
+  final isWebSocket = mode == 'websocket';
+  if (mode != 'tcp' && !isTls && !isWebSocket) {
+    throw FormatException('Valitse MQTT-yhteystapa.');
+  }
+  final enteredPort = int.tryParse((port ?? '').toString().trim());
+  final effectivePort = enteredPort ?? (isTls ? 8883 : (isWebSocket ? 0 : 1883));
+  if (effectivePort < 1 || effectivePort > 65535) {
+    throw FormatException(
+      isWebSocket
+          ? 'Anna WebSocket-välittäjän portti (1–65535).'
+          : 'Anna portti väliltä 1–65535.',
+    );
+  }
+  return {
+    'host': normHost(address),
+    'port': effectivePort,
+    if (isTls) 'tls': true,
+    if (isWebSocket) 'websocket': true,
+  };
+}
+
+const _mqttTransportOptions = ['tcp', 'tls', 'websocket'];
+const _mqttTransportLabels = {
+  'tcp': ('TCP · 1883, salaamaton', 'TCP · 1883, unencrypted'),
+  'tls': ('TLS · 8883, salattu', 'TLS · 8883, encrypted'),
+  'websocket': ('WebSocket · oma portti', 'WebSocket · custom port'),
+};
+const _mqttPortHelpFi = 'Oletus: TCP 1883, TLS 8883. WebSocket-yhteydelle anna välittäjän WebSocket-portti.';
+const _mqttPortHelpEn = 'Defaults: TCP 1883, TLS 8883. For WebSocket, enter the broker’s WebSocket port.';
+
 FieldSpec _ip(String fiHelp, String enHelp, {String hint = '192.168.x.x'}) => FieldSpec(
   'address',
   'Laitteen IP-osoite',
@@ -574,6 +613,26 @@ final deviceTemplates = <DeviceTemplate>[
         helpEn: 'Machine running Mosquitto (often the HA box).',
       ),
       FieldSpec(
+        'transport',
+        'Yhteystapa',
+        'Transport',
+        kind: FieldKind.choice,
+        options: _mqttTransportOptions,
+        optionLabels: _mqttTransportLabels,
+        defaultValue: 'tcp',
+        helpFi: 'Valitse välittäjän käyttämä yhteystapa.',
+        helpEn: 'Choose the transport used by your broker.',
+      ),
+      FieldSpec(
+        'port',
+        'MQTT-portti',
+        'MQTT port',
+        kind: FieldKind.number,
+        hint: '1883 / 8883 / WebSocket-portti',
+        helpFi: _mqttPortHelpFi,
+        helpEn: _mqttPortHelpEn,
+      ),
+      FieldSpec(
         'username',
         'MQTT-tunnus',
         'MQTT username',
@@ -597,7 +656,10 @@ final deviceTemplates = <DeviceTemplate>[
       final c = ConnectionConfig(
         name: 'MQTT ${normHost(v['address'])}',
         type: 'mqtt',
-        settings: {'host': normHost(v['address']), 'port': 1883, if (user.isNotEmpty) 'username': user},
+        settings: {
+          ...mqttWizardSettings(address: v['address'], transport: v['transport'], port: v['port']),
+          if (user.isNotEmpty) 'username': user,
+        },
         secrets: {if (_s(v, 'password').isNotEmpty) 'password': _s(v, 'password')},
       );
       final base = _s(v, 'base').replaceAll(RegExp(r'/+$'), '');
@@ -1097,10 +1159,10 @@ final deviceTemplates = <DeviceTemplate>[
   ),
   DeviceTemplate(
     id: 'modbus_iv',
-    fi: 'IV-kone tai lämpöpumppu (Modbus TCP)',
-    en: 'Ventilation unit or heat pump (Modbus TCP)',
-    descFi: 'Lämpötilat, puhallinnopeus ja asetukset. Valmiit rekisterikartat merkeille (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia) – tarkista oman laitteesi ohjeesta.',
-    descEn: 'Temperatures, fan speed and settings. Ready register maps for brands (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia) – verify with your manual.',
+    fi: 'IV-kone tai lämpöpumppu (Modbus)',
+    en: 'Ventilation unit or heat pump (Modbus)',
+    descFi: 'Lämpötilat, puhallinnopeus ja asetukset. Valmiit rekisterikartat merkeille (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia ja Zehnder) – tarkista oman laitteesi ohjeesta.',
+    descEn: 'Temperatures, fan speed and settings. Ready register maps for Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia and Zehnder – verify with your manual.',
     icon: Icons.air,
     color: const Color(0xFF7E57C2),
     connectionType: 'modbus',
@@ -1162,6 +1224,7 @@ final deviceTemplates = <DeviceTemplate>[
     build: (v, lang) {
       final brand = ivProfiles.where((p) => p.brand == _s(v, 'profile')).firstOrNull;
       final name = _s(v, 'name', brand?.brand ?? _t(lang, 'IV-kone', 'Ventilation'));
+      final framing = _s(v, 'framing', brand != null && !brand.nativeTcp ? 'rtu' : 'tcp');
       final c = ConnectionConfig(
         name: name,
         type: 'modbus',
@@ -1169,7 +1232,7 @@ final deviceTemplates = <DeviceTemplate>[
           'host': normHost(v['address']),
           'port': int.tryParse(_s(v, 'port', '502')) ?? 502,
           'unitId': int.tryParse(_s(v, 'unitId', '1')) ?? 1,
-          if (_s(v, 'framing', 'tcp') == 'rtu') 'framing': 'rtu',
+          if (framing == 'rtu') 'framing': 'rtu',
         },
       );
       final p = ivProfiles.where((p) => p.brand == _s(v, 'profile')).firstOrNull;
@@ -1196,6 +1259,26 @@ final deviceTemplates = <DeviceTemplate>[
         hint: '192.168.x.x',
         helpFi: 'Kone, jolla MQTT-välittäjä (esim. Mosquitto) pyörii.',
         helpEn: 'Machine running the MQTT broker.',
+      ),
+      FieldSpec(
+        'transport',
+        'Yhteystapa',
+        'Transport',
+        kind: FieldKind.choice,
+        options: _mqttTransportOptions,
+        optionLabels: _mqttTransportLabels,
+        defaultValue: 'tcp',
+        helpFi: 'Valitse välittäjän käyttämä yhteystapa.',
+        helpEn: 'Choose the transport used by your broker.',
+      ),
+      FieldSpec(
+        'port',
+        'MQTT-portti',
+        'MQTT port',
+        kind: FieldKind.number,
+        hint: '1883 / 8883 / WebSocket-portti',
+        helpFi: _mqttPortHelpFi,
+        helpEn: _mqttPortHelpEn,
       ),
       FieldSpec(
         'username',
@@ -1251,7 +1334,10 @@ final deviceTemplates = <DeviceTemplate>[
       final c = ConnectionConfig(
         name: 'MQTT ${normHost(v['address'])}',
         type: 'mqtt',
-        settings: {'host': normHost(v['address']), 'port': 1883, if (user.isNotEmpty) 'username': user},
+        settings: {
+          ...mqttWizardSettings(address: v['address'], transport: v['transport'], port: v['port']),
+          if (user.isNotEmpty) 'username': user,
+        },
         secrets: {if (_s(v, 'password').isNotEmpty) 'password': _s(v, 'password')},
       );
       final name = _s(v, 'name', 'MQTT');
@@ -1936,7 +2022,7 @@ class IvProfile {
             ],
           ),
         );
-      } else if (r.unit == '°C' || r.unit == '%' || r.unit.isEmpty) {
+      } else {
         out.add(
           TileConfig(
             type: TileType.value,

@@ -20,6 +20,7 @@ import 'package:molaplan/ui/app_scope.dart';
 import 'package:molaplan/ui/measure_view.dart';
 import 'package:molaplan/ui/theme.dart';
 import 'package:molaplan/ui/tile_editor.dart';
+import 'package:molaplan/ui/icons.dart';
 
 class _Drv extends Driver {
   _Drv(this.v) : super(ConnectionConfig(id: 'x', name: 'x', type: 'http'));
@@ -138,6 +139,47 @@ void main() {
       final j = TileConfig.fromJson(_power('a', 'Teho', 'gauge_trend').toJson()..['trendHours'] = 6);
       expect((j.display, j.trendHours), ('gauge_trend', 6));
     });
+
+    test('a state icon overrides the default icon for its matching raw state', () {
+      final tile = TileConfig(
+        type: TileType.value,
+        icon: 'sensor',
+        read: {'path': 'state', 'stateIcons': {'open': 'door', 'closed': 'lock'}},
+      );
+      expect(iconForValue(tile, 'open'), Icons.door_front_door_outlined);
+      expect(iconForValue(tile, 'closed'), Icons.lock_outline);
+      tile.read['stateIcons'] = {'Open': 'door'};
+      expect(iconForValue(tile, 'open'), Icons.door_front_door_outlined);
+      expect(iconForValue(tile, 'unknown'), Icons.sensors);
+    });
+  });
+
+  testWidgets('editor lets each mapped state choose its own icon', (tester) async {
+    tester.view.physicalSize = const Size(800, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final st = AppState(configStore: MemoryConfigStore(), secretStore: MemorySecretStore());
+    await tester.runAsync(st.load);
+    final d = st.config.dashboards.first;
+    final t = _power('state', 'Ovi', 'auto')..valueMap = 'closed=Kiinni;open=Auki';
+    d.tiles.add(t);
+    await tester.pumpWidget(
+      AppScope(
+        state: st,
+        child: MaterialApp(theme: molaplanTheme(), home: TileEditor(dashboard: d, initial: t.copy())),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('state-icon-row-open')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('state-icon-row-open')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('icon-door')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tallenna'));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pumpAndSettle();
+    final saved = st.config.dashboards.first.tiles.firstWhere((x) => x.id == 'state');
+    expect((saved.read['stateIcons'] as Map)['open'], 'door');
   });
 
   testWidgets('editor: Näyttötapa in the basic screen, visual icon picker (no raw "bolt")', (tester) async {
