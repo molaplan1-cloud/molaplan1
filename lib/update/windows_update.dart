@@ -313,22 +313,52 @@ Future<void> launchUpdater(
     if (start != null) {
       await start(powershell, args);
     } else {
-      final process = await Process.start(powershell, args, mode: ProcessStartMode.detached);
+      // Keep stderr/stdout connected while the old app is still open. On Windows a PowerShell
+      // policy/argument error happens before the bundled script can write to update.log; detached
+      // mode discards that only useful diagnostic and leaves us with a misleading timeout.
+      final process = await Process.start(powershell, args, mode: ProcessStartMode.detachedWithStdio);
+      var stdoutClosed = false;
+      var stderrClosed = false;
+      void capture(Stream<List<int>> stream, String name, void Function() onDone) {
+        stream.listen(
+          (bytes) {
+            if (bytes.isEmpty) return;
+            final output = utf8.decode(bytes, allowMalformed: true);
+            log.writeAsStringSync(
+              '${DateTime.now().toIso8601String()} PowerShell $name: $output${output.endsWith('\n') ? '' : '\n'}',
+              mode: FileMode.append,
+            );
+          },
+          onError: (Object error) {
+            log.writeAsStringSync(
+              '${DateTime.now().toIso8601String()} PowerShell $name stream error: $error\n',
+              mode: FileMode.append,
+            );
+          },
+          onDone: onDone,
+          cancelOnError: false,
+        );
+      }
+
+      capture(process.stdout, 'stdout', () => stdoutClosed = true);
+      capture(process.stderr, 'stderr', () => stderrClosed = true);
       // Do not quit the app merely because Windows created a PowerShell process. The updater
-      // must first confirm that the script itself started; otherwise the user is left with an
-      // unexplained stale version and an empty log (the previous behavior).
+      // must first confirm that the script itself started. PowerShell can take longer on a first
+      // launch while Windows scans it, so allow 30 seconds and stop early if it exits.
       var started = false;
-      for (var attempt = 0; attempt < 40; attempt++) {
+      for (var attempt = 0; attempt < 120; attempt++) {
         if (log.existsSync() && log.readAsStringSync().contains('updater started (pid ')) {
           started = true;
           break;
         }
+        if (stdoutClosed && stderrClosed) break;
         await Future<void>.delayed(const Duration(milliseconds: 250));
       }
       if (!started) {
         try {
           process.kill();
         } catch (_) {}
+        await Future<void>.delayed(const Duration(milliseconds: 100));
         final detail = log.existsSync() ? log.readAsStringSync() : 'update log was not created';
         throw StateError('PowerShell updater did not confirm startup. $detail');
       }
