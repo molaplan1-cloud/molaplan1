@@ -72,7 +72,7 @@ class TileRuntime extends ChangeNotifier {
     final routed = d is RoutedDriver ? d.watchWithSource(tile.read) : null;
     final stream = routed == null && d is! RoutedDriver ? d.watch(tile.read) : null;
     if (routed != null || stream != null) {
-      _sub = (routed != null ? routed : stream!).listen(
+      _sub = (routed ?? stream!).listen(
         (item) {
           final v = item is RoutedWatchEvent ? item.value : item;
           final isLocalPush = item is! RoutedWatchEvent || item.localPush;

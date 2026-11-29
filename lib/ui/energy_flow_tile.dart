@@ -1382,7 +1382,6 @@ class _EnergyFlowDetailPageState extends State<EnergyFlowDetailPage> {
         '${plus && v > 0 ? '+' : ''}${v.toStringAsFixed(2)} €'.replaceAll('.', lang == 'en' ? '.' : ',');
     final c = st.contract;
     final sellKnown = c.sellType != 'none';
-    final sty = FlowStyle(f.look, cs);
     final rows = _rows(st, f, s);
     final homeHow = switch (s.homeSource) {
       HomeSource.measured => tx(context, 'mitattu', 'measured'),

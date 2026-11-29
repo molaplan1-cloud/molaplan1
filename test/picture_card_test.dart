@@ -6,7 +6,6 @@ import 'package:molaplan/state/storage.dart';
 import 'package:molaplan/ui/add_sheet.dart' show showServiceTileSheet;
 import 'package:molaplan/ui/app_scope.dart';
 import 'package:molaplan/ui/theme.dart';
-import 'package:molaplan/ui/tile_editor.dart';
 import 'package:molaplan/ui/tile_widget.dart';
 
 void main() {

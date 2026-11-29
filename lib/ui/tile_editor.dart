@@ -1362,7 +1362,7 @@ class _TileEditorState extends State<TileEditor> {
                             options,
                             single: true,
                             title: tx(context, 'Minkä laitteen tilaa seurataan?', 'Which device state should be checked?'),
-                            initial: [if (_conditionTile != null) _conditionTile!],
+                            initial: [? _conditionTile],
                           );
                           if (ids != null && mounted) setState(() => _conditionTile = ids.firstOrNull);
                         },

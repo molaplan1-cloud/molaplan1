@@ -1048,7 +1048,7 @@ class _TileWidgetState extends State<TileWidget> {
             key: ValueKey('picture-open-${t.id}'),
             onTap: !validLink || widget.editing
                 ? null
-                : () => launchUrl(linkUri!, mode: LaunchMode.externalApplication),
+                : () => launchUrl(linkUri, mode: LaunchMode.externalApplication),
             child: Semantics(
               image: true,
               label: accessibleName.isEmpty ? tx(context, 'Kuva', 'Image') : accessibleName,

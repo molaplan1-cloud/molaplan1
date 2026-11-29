@@ -300,31 +300,31 @@ void main() {
         _v('ha3', 'Verkon teho C', conn: 'ha', read: {'entityId': 'sensor.grid_phase_c_active_power'}),
       ];
       final load = _v('load', 'Lämpöpumpun teho', conn: 'ha', read: {'entityId': 'sensor.heat_pump_power'});
-      final switch = TileConfig(
+      final bell = TileConfig(
         id: 'switch',
         type: TileType.toggle,
         title: 'Ovikello',
         connectionId: 'ha',
         read: {'entityId': 'switch.doorbell'},
       );
-      final all = [...phases, load, switch];
+      final all = [...phases, load, bell];
       expect(phaseCandidates(all).single.ids, ['ha1', 'ha2', 'ha3']);
       expect(isFlowMeterTile(load, all: all), isFalse);
-      expect(isFlowMeterTile(switch, all: all), isFalse);
+      expect(isFlowMeterTile(bell, all: all), isFalse);
       expect(meterFeedsGrid(load, EnergyFlowConfig(gridSum: PowerSum.threePhase(['ha1', 'ha2', 'ha3'])), all), isFalse);
 
       final snapshot = snapshotFor(
         EnergyFlowConfig(
           gridSum: PowerSum.threePhase(['ha1', 'ha2', 'ha3']),
-          consumers: ['load', 'switch'],
+          consumers: ['load', 'bell'],
         ),
         tileOf: (id) => all.where((tile) => tile.id == id).firstOrNull,
         reading: (id) => id == 'load' ? const PowerReading(640) : null,
         soc: (_) => null,
-        onOf: (id) => id == 'switch' ? true : null,
+        onOf: (id) => id == 'bell' ? true : null,
         all: all,
       );
-      expect(snapshot.consumers.map((consumer) => consumer.tileId), ['load', 'switch']);
+      expect(snapshot.consumers.map((consumer) => consumer.tileId), ['load', 'bell']);
       expect(snapshot.consumers.first.w, 640);
       expect(snapshot.consumers.last.on, isTrue);
     });
