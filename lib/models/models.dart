@@ -667,6 +667,9 @@ class Dashboard {
   String? placeId;
   List<TileConfig> tiles;
 
+  /// Arrangement of the room's cards: responsive grid, horizontal stack, or vertical stack.
+  String layout;
+
   /// Room photo shown as the view's header (v0.7.2, R132): image name in the tile image store
   /// (synced like tile backgrounds) and the scrim that keeps the white title readable.
   String? headerImage;
@@ -685,6 +688,7 @@ class Dashboard {
     required this.name,
     this.placeId,
     List<TileConfig>? tiles,
+    this.layout = 'grid',
     this.headerImage,
     this.headerScrim = 0.45,
     this.photoMode = 'header',
@@ -697,6 +701,7 @@ class Dashboard {
     'id': id,
     'name': name,
     if (placeId != null) 'placeId': placeId,
+    if (layout != 'grid') 'layout': layout,
     'headerImage': ?headerImage,
     if (headerImage != null) 'headerScrim': headerScrim,
     if (photoMode != 'header') 'photoMode': photoMode,
@@ -709,6 +714,9 @@ class Dashboard {
     id: j['id'] as String?,
     name: (j['name'] ?? '') as String,
     placeId: j['placeId'] as String?,
+    layout: const {'grid', 'horizontal', 'vertical'}.contains(j['layout'])
+        ? j['layout'] as String
+        : 'grid',
     headerImage: j['headerImage'] as String?,
     headerScrim: (j['headerScrim'] as num?)?.toDouble() ?? 0.45,
     photoMode: j['photoMode'] == 'background' ? 'background' : 'header',
