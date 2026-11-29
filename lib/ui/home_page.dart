@@ -60,6 +60,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   bool _navCollapsed = false;
   bool _pickedGallery = false;
   bool _pickedCardLibrary = false;
+  bool _pickedLayoutGroup = false;
   Timer? _hourly;
 
   @override
@@ -708,6 +709,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               },
               trailing: const Icon(Icons.chevron_right),
             ),
+            ListTile(
+              key: const ValueKey('add-layout-group'),
+              leading: const Icon(Icons.view_quilt_outlined),
+              title: Text(tx(context, 'Ryhmitä laitteita', 'Group devices')),
+              subtitle: Text(tx(context, 'Luo ruudukko tai pino ja valitse vain siihen tulevat laitteet.', 'Create a grid or stack and choose only the devices that belong inside it.')),
+              onTap: () {
+                _pickedLayoutGroup = true;
+                Navigator.pop(c);
+              },
+              trailing: const Icon(Icons.chevron_right),
+            ),
             const Divider(),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
@@ -733,6 +745,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (_pickedCardLibrary) {
       _pickedCardLibrary = false;
       await showServiceTileSheet(context, d);
+      return;
+    }
+    if (_pickedLayoutGroup) {
+      _pickedLayoutGroup = false;
+      await showLayoutGroupSheet(context, d);
       return;
     }
     if (type == null) return;

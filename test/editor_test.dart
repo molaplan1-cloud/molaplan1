@@ -5,6 +5,7 @@ import 'package:molaplan/state/app_state.dart';
 import 'package:molaplan/state/examples.dart';
 import 'package:molaplan/state/storage.dart';
 import 'package:molaplan/ui/app_scope.dart';
+import 'package:molaplan/ui/add_sheet.dart' show showLayoutGroupSheet;
 import 'package:molaplan/ui/connections_page.dart';
 import 'package:molaplan/ui/theme.dart';
 import 'package:molaplan/ui/tile_editor.dart';
@@ -86,5 +87,57 @@ void main() {
     await tester.tap(find.text('Tallenna'));
     await tester.pumpAndSettle();
     expect(d.tiles.single.title, 'Ulkolämpö');
+  });
+
+  testWidgets('new layout group contains only the devices selected for it', (tester) async {
+    tester.view.physicalSize = const Size(1000, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final d = st.config.dashboards.first;
+    final devices = [
+      TileConfig(type: TileType.toggle, title: 'Pihavalo'),
+      TileConfig(type: TileType.value, title: 'Ulkolämpö'),
+      TileConfig(type: TileType.toggle, title: 'Sisävalo'),
+      TileConfig(type: TileType.value, title: 'Kosteus'),
+      TileConfig(type: TileType.toggle, title: 'Sireeni'),
+      TileConfig(type: TileType.value, title: 'Jätetään irralliseksi'),
+    ];
+    d.tiles
+      ..clear()
+      ..addAll(devices);
+
+    await tester.pumpWidget(
+      wrap(
+        Builder(
+          builder: (context) => TextButton(
+            key: const ValueKey('open-layout-group-flow'),
+            onPressed: () => showLayoutGroupSheet(context, d),
+            child: const Text('Lisää ryhmä'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('open-layout-group-flow')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('add-group-grid')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Valitse laitteet tai lisää uusi.'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('layout-group-children')));
+    await tester.pumpAndSettle();
+    for (final device in devices.take(5)) {
+      expect(find.byKey(ValueKey('pick-${device.id}')), findsOneWidget);
+      await tester.tap(find.byKey(ValueKey('pick-${device.id}')));
+    }
+    await tester.tap(find.byKey(const ValueKey('pick-ok')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Pihavalo'), findsOneWidget);
+
+    await tester.tap(find.text('Tallenna'));
+    await tester.pumpAndSettle();
+    final group = d.tiles.singleWhere((tile) => isLayoutGroupCard(tile));
+    expect(layoutGroupChildren(group), devices.take(5).map((x) => x.id).toList());
+    expect(group.rowSpan, 3);
+    expect(d.tiles, containsAll(devices));
   });
 }

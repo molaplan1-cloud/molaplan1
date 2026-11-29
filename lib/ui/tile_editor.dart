@@ -139,6 +139,29 @@ class _TileEditorState extends State<TileEditor> {
   late final List<String> _cardChildren = layoutGroupChildren(t);
   bool get _hasRead => t.type != TileType.button && _contentCard == null;
 
+  Future<void> _addDeviceToLayoutGroup() async {
+    final before = widget.dashboard.tiles.map((x) => x.id).toSet();
+    final added = await ConnectionsPage.addNew(context, dashboard: widget.dashboard);
+    if (!mounted || added != true) return;
+    final occupied = <String>{
+      for (final group in AppScope.read(context).config.dashboards.expand((d) => d.tiles))
+        if (group.id != t.id && isLayoutGroupCard(group)) ...layoutGroupChildren(group),
+    };
+    final newTiles = widget.dashboard.tiles.where((x) =>
+      !before.contains(x.id) && !isLayoutGroupCard(x) && !occupied.contains(x.id)
+    ).toList();
+    if (newTiles.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(tx(context, 'Uusia laiteruutuja ei löytynyt tästä huoneesta.', 'No new device tiles were found in this room.'))),
+      );
+      return;
+    }
+    setState(() => _cardChildren.addAll(newTiles.map((x) => x.id)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(tx(context, '${newTiles.length} laiteruutua lisätty ryhmään.', '${newTiles.length} device tiles added to the group.'))),
+    );
+  }
+
   Future<void> _save() async {
     if (isLayoutGroupCard(t) && _cardChildren.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -186,6 +209,17 @@ class _TileEditorState extends State<TileEditor> {
         if (_contentCard == 'markdown') 'content': _cardContent.text,
         if (isLayoutGroupCard(t)) 'children': _cardChildren,
       };
+      if (isLayoutGroupCard(t)) {
+        final count = _cardChildren.length;
+        switch (_contentCard) {
+          case 'vertical_stack':
+            t.rowSpan = count.clamp(1, 6).toInt();
+          case 'grid':
+            t.rowSpan = ((count + 1) ~/ 2).clamp(1, 6).toInt();
+          case 'horizontal_stack':
+            t.rowSpan = 1;
+        }
+      }
     } else if (!_hasRead) {
       t.connectionId = null;
       // t173u: a button keeps what it runs (script / scene / controlled tile).
@@ -1132,9 +1166,9 @@ class _TileEditorState extends State<TileEditor> {
                 'markdown' => tx(context, 'Kirjoita huoneeseen oma ohje tai viesti. Voit käyttää **lihavoitua** tekstiä ja luettelomerkkiä -.', 'Write a note or instructions for this room. You can use **bold** text and - list items.'),
                 'date' => tx(context, 'Päivämäärä päivittyy automaattisesti.', 'The date updates automatically.'),
                 'clock' => tx(context, 'Kellonaika päivittyy automaattisesti.', 'The time updates automatically.'),
-                'horizontal_stack' => tx(context, 'Valitse kortit, jotka näytetään vierekkäin.', 'Choose cards to show side by side.'),
-                'vertical_stack' => tx(context, 'Valitse kortit, jotka näytetään samassa sarakkeessa.', 'Choose cards to show in one column.'),
-                'grid' => tx(context, 'Valitse kortit, jotka näytetään tässä omassa ruudukossa.', 'Choose cards to show in this grid.'),
+                'horizontal_stack' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän riviin; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this row; the rest of the dashboard stays as it is.'),
+                'vertical_stack' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän sarakkeeseen; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this column; the rest of the dashboard stays as it is.'),
+                'grid' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän ruudukkoon; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this grid; the rest of the dashboard stays as it is.'),
                 _ => '',
               }),
               const SizedBox(height: 20),
@@ -1153,26 +1187,37 @@ class _TileEditorState extends State<TileEditor> {
                     for (final id in _cardChildren)
                       widget.dashboard.tiles.where((x) => x.id == id).firstOrNull?.title ?? '',
                   ].where((name) => name.isNotEmpty).join(', ');
-                  return ListTile(
-                    key: const ValueKey('layout-group-children'),
-                    contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.dashboard_customize_outlined),
-                    title: Text(tx(context, 'Kortit tässä ryhmässä', 'Cards in this group')),
-                    subtitle: Text(selectedNames.isEmpty ? tx(context, 'Valitse vähintään yksi kortti.', 'Choose at least one card.') : selectedNames),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () async {
-                      final selected = await pickTiles(
-                        context,
-                        options,
-                        title: tx(context, 'Valitse ryhmään kortit', 'Choose cards for this group'),
-                        initial: _cardChildren,
-                      );
-                      if (selected != null && mounted) {
-                        setState(() {
-                          _cardChildren..clear()..addAll(selected);
-                        });
-                      }
-                    },
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ListTile(
+                        key: const ValueKey('layout-group-children'),
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.dashboard_customize_outlined),
+                        title: Text(tx(context, 'Laitteet tässä ryhmässä', 'Devices in this group')),
+                        subtitle: Text(selectedNames.isEmpty ? tx(context, 'Valitse laitteet tai lisää uusi.', 'Choose devices or add a new one.') : selectedNames),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () async {
+                          final selected = await pickTiles(
+                            context,
+                            options,
+                            title: tx(context, 'Valitse laitteet tähän ryhmään', 'Choose devices for this group'),
+                            initial: _cardChildren,
+                          );
+                          if (selected != null && mounted) {
+                            setState(() {
+                              _cardChildren..clear()..addAll(selected);
+                            });
+                          }
+                        },
+                      ),
+                      OutlinedButton.icon(
+                        key: const ValueKey('layout-group-add-device'),
+                        onPressed: _addDeviceToLayoutGroup,
+                        icon: const Icon(Icons.add),
+                        label: Text(tx(context, 'Lisää uusi laite tähän ryhmään', 'Add a new device to this group')),
+                      ),
+                    ],
                   );
                 }),
               ],
