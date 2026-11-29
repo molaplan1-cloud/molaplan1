@@ -190,6 +190,9 @@ class HomeAssistantDriver extends Driver {
     if (attr != null) {
       final a = state['attributes'];
       final v = coerce(a is Map ? a[attr] : null);
+      // A light remembers its last brightness while switched off. For a brightness slider that
+      // also has a power switch, report zero while off so the switch and slider stay in sync.
+      if (spec['zeroWhenOff'] == true && state['state'] != 'on') return 0;
       // R324: {'scale': 100} turns 0–1 attributes (media_player volume_level) into %.
       final k = spec['scale'];
       final f = k is num ? k : num.tryParse('${k ?? ''}');

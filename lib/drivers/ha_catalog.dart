@@ -665,10 +665,23 @@ List<TileConfig> haTilesForPicked(
           unit: '%',
           decimals: 0,
           connectionId: connId,
-          read: {'entityId': e.entityId, 'attribute': 'brightness', 'scale': 100 / 255},
+          read: {
+            'entityId': e.entityId,
+            'attribute': 'brightness',
+            'scale': 100 / 255,
+            'zeroWhenOff': true,
+          },
           min: 0,
           max: 100,
           step: 1,
+          onCommand: CommandStep(
+            connectionId: connId,
+            spec: {'service': 'light.turn_on', 'entityId': e.entityId},
+          ),
+          offCommand: CommandStep(
+            connectionId: connId,
+            spec: {'service': 'light.turn_off', 'entityId': e.entityId},
+          ),
           commands: [
             CommandStep(
               connectionId: connId,

@@ -1428,6 +1428,15 @@ class _TileWidgetState extends State<TileWidget> {
                       )
                     else if (widget.editing)
                       const SizedBox(height: 24)
+                    else if (t.type == TileType.slider &&
+                        t.icon == 'lightbulb' &&
+                        t.onCommand != null &&
+                        t.offCommand != null)
+                      Switch(
+                        key: ValueKey('tile-dimmer-power-${t.id}'),
+                        value: on,
+                        onChanged: widget.editing ? null : (_) => _toggle(),
+                      )
                     else if (t.type == TileType.toggle && !light && !big)
                       IgnorePointer(
                         child: compact
