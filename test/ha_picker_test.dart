@@ -73,7 +73,11 @@ void main() {
       'fi',
     );
     expect(media.where((tile) => tile.type == TileType.slider), hasLength(1));
-    expect(media.where((tile) => tile.type == TileType.button), hasLength(2));
+    expect(
+      media.where((tile) => tile.type == TileType.button),
+      hasLength(1),
+      reason: 'only play/pause has a supported feature bit in this mask',
+    );
     final num = haTilesFor(
       e('number.x', {'min': 5, 'max': 30, 'step': 0.5}),
       'c',
@@ -372,6 +376,8 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('ha-switch.pihavalo')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('ha-add')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('ha-presentation-continue')));
       await tester.pumpAndSettle();
 
       expect(s.config.dashboards, hasLength(existingDashboardCount));

@@ -9,6 +9,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:molaplan/drivers/ha_catalog.dart';
 import 'package:molaplan/energy/contract.dart';
 import 'package:molaplan/energy/energy_flow.dart';
 import 'package:molaplan/models/models.dart';
@@ -293,6 +294,34 @@ void main() {
       expect(haPhases.every((t) => isFlowMeterTile(t)), isTrue);
     });
 
+    test('real HA imported phase entities retain physical device grouping', () {
+      final imported = [
+        for (final phase in ['a', 'b', 'c'])
+          ...haTilesFor(
+            HaEntity(
+              entityId: 'sensor.whole_home_phase_${phase}_active_power',
+              name: 'Whole home phase ${phase.toUpperCase()} active power',
+              unit: 'W',
+              deviceClass: 'power',
+              deviceId: 'whole-home-meter',
+            ),
+            'ha-home',
+            'fi',
+          ),
+      ];
+
+      expect(imported, hasLength(3));
+      expect(imported.every((tile) => tile.read['deviceId'] == 'whole-home-meter'), isTrue);
+      final candidates = phaseCandidates(imported);
+      expect(candidates, hasLength(1));
+      expect(candidates.single.ids, imported.map((tile) => tile.id).toList());
+
+      final config = EnergyFlowConfig(grid: 'other');
+      applyMeterAsGrid(config, imported.first, imported);
+      expect(config.gridSum.phases, isTrue);
+      expect(config.gridSum.ids, imported.map((tile) => tile.id).toList());
+    });
+
     test('same HA connection does not classify normal consumer tiles as a meter', () {
       final phases = [
         _v('ha1', 'Verkon teho A', conn: 'ha', read: {'entityId': 'sensor.grid_phase_a_active_power'}),
@@ -301,7 +330,7 @@ void main() {
       ];
       final load = _v('load', 'Lämpöpumpun teho', conn: 'ha', read: {'entityId': 'sensor.heat_pump_power'});
       final bell = TileConfig(
-        id: 'switch',
+        id: 'bell',
         type: TileType.toggle,
         title: 'Ovikello',
         connectionId: 'ha',

@@ -4325,5 +4325,19 @@
  "s17f1d27c34": "Käynnistää valitun lämmityslaitteen klo 6. Aikaa voi muuttaa automaation asetuksista.",
  "@s17f1d27c34": {
   "description": "fi: Käynnistää valitun lämmityslaitteen klo 6. Aikaa voi muuttaa automaation asetuksista."
- }
+ },
+ "s75b72141bd": "IV-kone tai lämpöpumppu (Modbus)",
+ "s46801b2f12": "Lämpötilat, puhallinnopeus ja asetukset. Valmiit rekisterikartat merkeille (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia ja Zehnder) – tarkista oman laitteesi ohjeesta.",
+ "sd9815d4223": "Home Assistantia ei tarvita. Molaplan etsii suoraan tämän lähiverkon laitteita.",
+ "sf78aafd0ec": "Tilojen nimet",
+ "sdfaa19b672": "Tilakohtaiset kuvakkeet",
+ "s3a5cf8303d": "Valitse kuvake jokaiselle nimetylle tilalle. Tyhjä valinta käyttää ruudun yleistä kuvaketta.",
+ "s95c9c32bdb": "Valitse välittäjän käyttämä yhteystapa.",
+ "sf0a8a9a3c7": "Oletus: TCP 1883, TLS 8883. WebSocket-yhteydelle anna välittäjän WebSocket-portti.",
+ "sf0c151d02c": "Yhteystapa",
+ "s65f3bdd9d0": "TCP · 1883, salaamaton",
+ "saba091e323": "TLS · 8883, salattu",
+ "s8a95fc316e": "WebSocket · oma portti",
+ "s6b0e0aeb3a": "Näytä useita laitteita tiiviinä tilalistana.",
+ "sc8ecca8d68": "Näytä valitut laitteet ja niiden tilat tiiviinä listana."
 }

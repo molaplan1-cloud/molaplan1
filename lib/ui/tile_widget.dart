@@ -975,7 +975,7 @@ class _TileWidgetState extends State<TileWidget> {
           'markdown' => SingleChildScrollView(child: _simpleMarkdown(context, title, content)),
           'image' => _imageCardContent(context),
           'conditional' => _conditionalGroup(context),
-          'horizontal_stack' || 'vertical_stack' || 'grid' => _layoutGroup(context, kind),
+          'horizontal_stack' || 'vertical_stack' || 'grid' || 'entities' => _layoutGroup(context, kind),
           _ => Text(title),
         },
       ),
@@ -1112,6 +1112,17 @@ class _TileWidgetState extends State<TileWidget> {
       ),
       'vertical_stack' => Column(
         children: [for (final item in children) Expanded(child: Padding(padding: const EdgeInsets.all(3), child: child(item)))],
+      ),
+      'entities' => Column(
+        children: [
+          for (final item in children)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: child(item),
+              ),
+            ),
+        ],
       ),
       _ => LayoutBuilder(
         builder: (context, box) {

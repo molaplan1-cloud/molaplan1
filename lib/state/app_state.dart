@@ -1097,6 +1097,7 @@ class AppState extends ChangeNotifier implements SyncHost {
       NtfyListen.sync(
         connections: config.connections,
         notify: config.automation.notify,
+        notifyInApp: config.notifyInApp,
         notifyFetchSuccess: config.notifyFetchSuccess,
       ),
     );
@@ -1187,6 +1188,7 @@ class AppState extends ChangeNotifier implements SyncHost {
       NtfyListen.sync(
         connections: config.connections,
         notify: config.automation.notify,
+        notifyInApp: config.notifyInApp,
         notifyFetchSuccess: config.notifyFetchSuccess,
       ),
     );

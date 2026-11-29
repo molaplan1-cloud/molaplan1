@@ -169,6 +169,7 @@ void main() {
       expect(Reminder(name: 'Kylmä', kind: 'sensor').cooldownMin, 60);
       eng = AutomationEngine(env, eventDrivenStates: true, onNotice: (n, r) => delivered.add(n.body));
       eng.update(AutomationSettings(reminders: [bell]));
+      env.names['Ovikello'] = 'bell';
 
       // A periodic check cannot fire an immediate device reminder. The first observation is only
       // a baseline; each distinct off→on press after that generates exactly one notification.

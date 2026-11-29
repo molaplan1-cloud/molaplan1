@@ -496,11 +496,14 @@ String? _physicalDeviceKey(TileConfig tile) {
 bool _samePhysicalDevice(TileConfig a, TileConfig b) {
   final aKey = _physicalDeviceKey(a);
   final bKey = _physicalDeviceKey(b);
-  return a.connectionId != null &&
-      a.connectionId == b.connectionId &&
-      aKey != null &&
-      bKey != null &&
-      aKey == bKey;
+  if (a.connectionId == null || a.connectionId != b.connectionId) return false;
+  if (aKey != null || bKey != null) return aKey != null && aKey == bKey;
+  // HA connections host many physical devices; their entity ids must not be grouped merely
+  // because they share the server. A direct/native device connection, however, is scoped to that
+  // device and its legacy meter relay may not carry a HA registry device id. Require the relay
+  // itself to identify as a meter before using that connection-scoped fallback.
+  if (a.read['entityId'] is String || b.read['entityId'] is String) return false;
+  return isFlowMeterTitle(a.title) || isFlowMeterRead(a);
 }
 
 /// R718: whether [t] is an energy meter (site or phase meter), not a consuming device.

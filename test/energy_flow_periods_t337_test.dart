@@ -145,6 +145,9 @@ void main() {
   group('energy log (R681–R683)', () {
     testWidgets('records the unassigned home remainder when a selected switch has no wattage', (tester) async {
       final st = await appState(tester);
+      // Recording still computes cost from the configured contract. Keep this fixture offline and
+      // deterministic instead of letting the default spot contract start a real price fetch.
+      st.config.energy.contract = _contract();
       final d = st.config.dashboards.first;
       final grid = _v('grid', 'Verkkomittari');
       final switchTile = TileConfig(id: 'relay', type: TileType.toggle, title: 'Etuoven valo');

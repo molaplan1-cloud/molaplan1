@@ -67,7 +67,7 @@ void main() {
           home: SizedBox(
             width: 400,
             height: 240,
-            child: TileWidget(tile: room.tiles.first, dashboard: room),
+            child: TileWidget(tile: room.tiles[1], dashboard: room),
           ),
         ),
       ),

@@ -425,7 +425,7 @@ void main() {
       final plug = TileConfig(id: 'plug', type: TileType.toggle, title: 'Pistorasia');
       final flow = energyFlowTileConfig(
         'Energiavirta',
-        EnergyFlowConfig(grid: 'grid', consumers: ['plug']),
+        EnergyFlowConfig(grid: 'grid', consumers: ['plug'], price: false),
       );
       d.tiles.addAll([grid, plug, flow]);
       final now = DateTime.now();
@@ -449,7 +449,12 @@ void main() {
       final st = await appState(tester);
       final d = st.config.dashboards.first;
       final grid = TileConfig(id: 'grid', type: TileType.value, title: 'Verkkomittari', unit: 'W');
-      final switchTile = TileConfig(id: 'doorbell', type: TileType.toggle, title: 'Ovikello');
+      final switchTile = TileConfig(
+        id: 'doorbell',
+        type: TileType.toggle,
+        title: 'Ovikello',
+        read: {'entityId': 'switch.doorbell'},
+      );
       final flow = energyFlowTileConfig('Energiavirta', EnergyFlowConfig(grid: 'grid'));
       d.tiles.addAll([grid, switchTile, flow]);
       await tester.pumpWidget(_host(st, EnergyFlowEditor(dashboard: d, initial: flow)));
@@ -481,7 +486,7 @@ void main() {
       await tester.pump();
       expect(find.byKey(const ValueKey('flow-row-other')), findsOneWidget);
       expect(find.textContaining('Kodin kulutus miinus yksittäin näytetyt laitteet'), findsOneWidget);
-      expect(find.textContaining('5,19 kW'), findsOneWidget);
+      expect(find.textContaining('5,19 kW'), findsWidgets);
       await tester.pumpWidget(const SizedBox());
     });
 

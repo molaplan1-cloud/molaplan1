@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:molaplan/models/models.dart';
+import 'package:molaplan/l10n/l10n.dart';
 import 'package:molaplan/state/app_state.dart';
 import 'package:molaplan/state/storage.dart';
 import 'package:molaplan/ui/add_sheet.dart' show showServiceTileSheet;
@@ -92,7 +93,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Lisää kuvan URL muokkaamalla korttia.'), findsOneWidget);
+    expect(
+      find.text(tr(state.lang, 'Lisää kuvan URL muokkaamalla korttia.', 'Edit the card to add an image URL.')),
+      findsOneWidget,
+    );
     expect(find.bySemanticsLabel('Etupihan näkymä'), findsOneWidget);
   });
 }

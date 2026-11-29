@@ -336,7 +336,7 @@ class AutomationSettings {
 class RunEntry {
   RunEntry({required this.at, required this.kind, required this.id, required this.name, this.ok = true, this.msg = ''});
   final DateTime at;
-  final String kind; // automation | script | scene | notify
+  final String kind; // automation | script | scene | notify | trigger
   final String id;
   final String name;
   final bool ok;

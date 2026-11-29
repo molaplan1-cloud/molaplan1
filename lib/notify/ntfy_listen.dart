@@ -137,16 +137,28 @@ class NtfyListen with WidgetsBindingObserver {
   static Future<void> sync({
     required List<ConnectionConfig> connections,
     required NotifySettings notify,
+    bool notifyInApp = true,
     bool notifyFetchSuccess = false,
   }) async {
     if (kIsWeb || !Plat.isAndroid || Plat.isFlutterTest) return;
-    await instance._sync(connections: connections, notify: notify, notifyFetchSuccess: notifyFetchSuccess);
+    await instance._sync(
+      connections: connections,
+      notify: notify,
+      notifyInApp: notifyInApp,
+      notifyFetchSuccess: notifyFetchSuccess,
+    );
   }
 
-  Future<void> _sync({required List<ConnectionConfig> connections, required NotifySettings notify, bool notifyFetchSuccess = false}) async {
+  Future<void> _sync({
+    required List<ConnectionConfig> connections,
+    required NotifySettings notify,
+    required bool notifyInApp,
+    bool notifyFetchSuccess = false,
+  }) async {
     final targets = ntfyListenTargets(connections: connections, notify: notify);
     final payload = jsonEncode({
       'topics': [for (final t in targets) t.toJson()],
+      'notifyInApp': notifyInApp,
       if (notify.quietFrom != null) 'quietFrom': notify.quietFrom,
       if (notify.quietTo != null) 'quietTo': notify.quietTo,
       if (notify.mutedUntil != null) 'mutedUntil': notify.mutedUntil,

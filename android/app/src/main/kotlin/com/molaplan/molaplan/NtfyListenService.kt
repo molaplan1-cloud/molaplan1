@@ -267,9 +267,14 @@ class NtfyListenService : Service() {
         val alarm = d.action == NtfyAlarmGate.Action.ALARM
         // R461 (t307u): real alarms go to the loud alarm channel and pass quiet hours like urgent messages.
         if (!allowedByQuiet(if (alarm) 5 else d.prio)) return
-        // Flutter already shows in-app banners for the automation topic while the UI is open
-        // (an alarm still sounds – the banner is silent).
-        if (t.kind == "notify" && appForeground && !alarm) return
+        // Flutter shows in-app banners for the automation topic while the UI is open when its
+        // device-local notification setting is enabled. Otherwise native must post it here.
+        if (NtfyAlarmGate.suppressForegroundNotifyTopic(
+                t.kind,
+                appForeground,
+                config().optBoolean("notifyInApp", true),
+                alarm,
+            )) return
         postNotification(
             d.title.ifBlank { "Molaplan" }, d.message, d.prio, d.click,
             alarm, rules?.optBoolean("insistent", false) ?: false

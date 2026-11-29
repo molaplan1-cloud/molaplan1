@@ -145,6 +145,34 @@ void main() {
     expect(env.sent, ['Ovikello||3|', 'Ovikello||3|']);
   });
 
+  test('state event history shows the observed transition and trigger decision', () async {
+    eng = AutomationEngine(env, eventDrivenStates: true);
+    eng.update(
+      AutomationSettings(
+        automations: [
+          Automation(
+            name: 'Liikevalo',
+            trigger: Trigger('state', {'tileId': 'motion', 'to': 'on'}),
+            actions: [ActionStep.tile('l1', 'on')],
+            cooldownMin: 0,
+          ),
+        ],
+      ),
+    );
+
+    await eng.onTileState('motion', 'off'); // initial baseline; must not run
+    await eng.onTileState('motion', 'on');
+
+    final trace = eng.history.where((entry) => entry.kind == 'trigger').toList();
+    expect(trace, hasLength(2));
+    expect(trace.first.name, 'Liikevalo');
+    expect(trace.first.msg, contains('Alkutila asetettu'));
+    expect(trace.last.msg, contains('Käynnistysehto täyttyi'));
+    expect(trace.any((entry) => entry.msg == 'Automaatio käynnistyi.'), isTrue);
+    expect(eng.history.any((entry) => entry.kind == 'automation' && entry.name == 'Liikevalo'), isTrue);
+    expect(env.acts, ['l1:on']);
+  });
+
   test('event-driven sustained state fires once after its configured delay and rearms', () async {
     eng = AutomationEngine(env, eventDrivenStates: true);
     eng.update(

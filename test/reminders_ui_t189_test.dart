@@ -156,6 +156,7 @@ void main() {
     expect(st.automations.local.engine.settings.reminders, hasLength(2));
     st.automations.local.stop();
     await tester.pumpWidget(const SizedBox());
+    st.dispose(); // also cancels the direct-device reminder watch/poll timer
     await tester.pump(const Duration(seconds: 3));
   });
 }

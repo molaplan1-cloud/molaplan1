@@ -215,7 +215,7 @@ void main() {
       expect(title('172.20.10.7'), 'Brother HL-L2350DW');
       expect(title('172.20.10.8'), 'Tuntematon laite');
       expect(find.textContaining('Puhelin · Apple'), findsOneWidget);
-      expect(find.textContaining('iPhonet näkyvät nimellä vain hereillä'), findsOneWidget);
+      expect(find.textContaining('iPhone näkyy nimellä vain hereillä'), findsOneWidget);
       // Sources only in advanced mode.
       expect(find.byKey(const ValueKey('scan-more-172.20.10.5')), adv ? findsOneWidget : findsNothing);
       if (adv) {

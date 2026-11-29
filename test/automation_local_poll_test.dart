@@ -78,6 +78,8 @@ Future<AppState> _makeApp() async {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('a poll-only LAN driver triggers state automation without using the relay', () async {
     final app = await _makeApp();
     final driver = _PollDriver();

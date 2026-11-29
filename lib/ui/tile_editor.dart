@@ -296,6 +296,7 @@ class _TileEditorState extends State<TileEditor> {
             'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
             'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
             'grid' => tx(context, 'Ruudukko', 'Grid'),
+            'entities' => tx(context, 'Entiteetit', 'Entities'),
             'conditional' => tx(context, 'Ehdollinen', 'Conditional'),
             _ => tx(context, 'Ruutu', 'Tile'),
           })
@@ -328,6 +329,9 @@ class _TileEditorState extends State<TileEditor> {
             t.rowSpan = count.clamp(1, 6).toInt();
           case 'grid':
             t.rowSpan = ((count + 1) ~/ 2).clamp(1, 6).toInt();
+          case 'entities':
+            // Dense state rows still need room for each child's icon, label and current value.
+            t.rowSpan = count.clamp(1, 6).toInt();
           case 'horizontal_stack':
             t.rowSpan = 1;
         }
@@ -829,6 +833,19 @@ class _TileEditorState extends State<TileEditor> {
                   ),
                 ],
               ),
+              if (!st.config.advanced && !widget.isNew &&
+                  (t.type == TileType.value || t.type == TileType.toggle)) ...[
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _valueMap,
+                  onChanged: (_) => setState(() {}),
+                  decoration: InputDecoration(
+                    labelText: tx(context, 'Tilojen nimet', 'State names'),
+                    hintText: tx(context, '0=Pois;1=Kotona;2=Poissa', '0=Off;1=Home;2=Away'),
+                  ),
+                ),
+                ..._stateIconsEditor(text),
+              ],
               ..._cameraStreams(text),
               if (t.type == TileType.value && t.read['field'] == 'chart')
                 ..._priceChartSettings(text),
@@ -1097,51 +1114,7 @@ class _TileEditorState extends State<TileEditor> {
                       ),
                     ),
                   ),
-                  if (_stateIconOptions().isNotEmpty) ...[
-                    const SizedBox(height: 12),
-                    Text(
-                      tx(context, 'Tilakohtaiset kuvakkeet', 'Icons for each state'),
-                      style: text.titleSmall,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      tx(
-                        context,
-                        'Valitse kuvake jokaiselle nimetylle tilalle. Tyhjä valinta käyttää ruudun yleistä kuvaketta.',
-                        'Choose an icon for each named state. The automatic choice uses the tile’s main icon.',
-                      ),
-                      style: text.bodySmall,
-                    ),
-                    for (final entry in _stateIconOptions())
-                      ListTile(
-                        key: ValueKey('state-icon-row-${entry.$1}'),
-                        contentPadding: EdgeInsets.zero,
-                        dense: true,
-                        title: Text(entry.$2),
-                        subtitle: Text(entry.$1),
-                        trailing: Icon(_stateIcon(entry.$1)),
-                        onTap: () async {
-                          final current = _stateIconKey(entry.$1);
-                          final pickerTile = t.copy()..icon = current ?? t.icon;
-                          final selected = await pickTileIcon(context, pickerTile);
-                          if (selected == null) return;
-                          setState(() {
-                            final icons = Map<String, dynamic>.from(t.read['stateIcons'] as Map? ?? const {});
-                            if (selected == 'auto') {
-                              icons.remove(entry.$1);
-                            } else {
-                              icons[entry.$1] = selected;
-                            }
-                            t.read = {...t.read};
-                            if (icons.isEmpty) {
-                              t.read.remove('stateIcons');
-                            } else {
-                              t.read['stateIcons'] = icons;
-                            }
-                          });
-                        },
-                      ),
-                  ],
+                  ..._stateIconsEditor(text),
                   // The price chart has its own ranges in the price section (t318u).
                   if (t.type == TileType.value && t.read['field'] != 'chart')
                     _thresholds(text),
@@ -1318,6 +1291,7 @@ class _TileEditorState extends State<TileEditor> {
                 'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
                 'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
                 'grid' => tx(context, 'Ruudukko', 'Grid'),
+                'entities' => tx(context, 'Entiteetit', 'Entities'),
                 'conditional' => tx(context, 'Ehdollinen', 'Conditional'),
                 _ => tx(context, 'Kortti', 'Card'),
               }, style: title.titleLarge),
@@ -1331,6 +1305,7 @@ class _TileEditorState extends State<TileEditor> {
                 'horizontal_stack' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän riviin; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this row; the rest of the dashboard stays as it is.'),
                 'vertical_stack' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän sarakkeeseen; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this column; the rest of the dashboard stays as it is.'),
                 'grid' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän ruudukkoon; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this grid; the rest of the dashboard stays as it is.'),
+                'entities' => tx(context, 'Näytä valitut laitteet ja niiden tilat tiiviinä listana. Vain valitut laitteet näkyvät tässä kortissa.', 'Show the selected devices and their states in a compact list. Only selected devices appear in this card.'),
                 'conditional' => tx(context, 'Valitse laite, jonka tila ohjaa näkymistä, ja kortit, jotka näytetään vain ehdon täyttyessä.', 'Choose a device whose state controls visibility, then the cards shown only while the condition matches.'),
                 _ => '',
               }),
@@ -2420,6 +2395,56 @@ class _TileEditorState extends State<TileEditor> {
       options['off'] = tx(context, 'Pois', 'Off');
     }
     return options.entries.map((e) => (e.key, e.value)).toList();
+  }
+
+  List<Widget> _stateIconsEditor(TextTheme text) {
+    final options = _stateIconOptions();
+    if (options.isEmpty) return const [];
+    return [
+      const SizedBox(height: 12),
+      Text(
+        tx(context, 'Tilakohtaiset kuvakkeet', 'Icons for each state'),
+        style: text.titleSmall,
+      ),
+      const SizedBox(height: 4),
+      Text(
+        tx(
+          context,
+          'Valitse kuvake jokaiselle nimetylle tilalle. Tyhjä valinta käyttää ruudun yleistä kuvaketta.',
+          'Choose an icon for each named state. The automatic choice uses the tile’s main icon.',
+        ),
+        style: text.bodySmall,
+      ),
+      for (final entry in options)
+        ListTile(
+          key: ValueKey('state-icon-row-${entry.$1}'),
+          contentPadding: EdgeInsets.zero,
+          dense: true,
+          title: Text(entry.$2),
+          subtitle: Text(entry.$1),
+          trailing: Icon(_stateIcon(entry.$1)),
+          onTap: () async {
+            final current = _stateIconKey(entry.$1);
+            final pickerTile = t.copy()..icon = current ?? t.icon;
+            final selected = await pickTileIcon(context, pickerTile);
+            if (selected == null) return;
+            setState(() {
+              final icons = Map<String, dynamic>.from(t.read['stateIcons'] as Map? ?? const {});
+              if (selected == 'auto') {
+                icons.remove(entry.$1);
+              } else {
+                icons[entry.$1] = selected;
+              }
+              t.read = {...t.read};
+              if (icons.isEmpty) {
+                t.read.remove('stateIcons');
+              } else {
+                t.read['stateIcons'] = icons;
+              }
+            });
+          },
+        ),
+    ];
   }
 
   String? _stateIconKey(String state) {

@@ -731,7 +731,7 @@ class Dashboard {
 
 /// Container cards group existing room cards without duplicating their configuration.
 bool isLayoutGroupCard(TileConfig tile) =>
-    const {'horizontal_stack', 'vertical_stack', 'grid', 'conditional'}.contains(tile.read['card']);
+    const {'horizontal_stack', 'vertical_stack', 'grid', 'entities', 'conditional'}.contains(tile.read['card']);
 
 bool isConditionalCard(TileConfig tile) => tile.read['card'] == 'conditional';
 

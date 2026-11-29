@@ -114,6 +114,7 @@ Future<void> showLayoutGroupSheet(BuildContext context, Dashboard dashboard) asy
             child: Text(tx(c, 'Millaisen ryhmän luot?', 'Choose a group layout'), style: Theme.of(c).textTheme.titleMedium),
           ),
           for (final (id, titleFi, titleEn, descFi, descEn, icon) in [
+            ('entities', 'Entiteetit', 'Entities', 'Näytä useita laitteita tiiviinä tilalistana.', 'Show several devices in a compact state list.', Icons.list_alt_outlined),
             ('grid', 'Ruudukko', 'Grid', 'Laitteet omiin ruutuihin vierekkäin.', 'Devices in their own cells.', Icons.grid_view_outlined),
             ('horizontal_stack', 'Vaakapino', 'Horizontal stack', 'Laitteet vierekkäin yhdellä rivillä.', 'Devices side by side in one row.', Icons.view_week_outlined),
             ('vertical_stack', 'Pystypino', 'Vertical stack', 'Laitteet allekkain samassa sarakkeessa.', 'Devices stacked in one column.', Icons.view_agenda_outlined),
@@ -131,6 +132,7 @@ Future<void> showLayoutGroupSheet(BuildContext context, Dashboard dashboard) asy
   );
   if (card == null || !context.mounted) return;
   final title = switch (card) {
+    'entities' => tx(context, 'Entiteetit', 'Entities'),
     'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
     'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
     _ => tx(context, 'Ruudukko', 'Grid'),
@@ -146,7 +148,7 @@ Future<void> showLayoutGroupSheet(BuildContext context, Dashboard dashboard) asy
           title: title,
           read: {'card': card, 'children': <String>[]},
           colSpan: 2,
-          rowSpan: card == 'grid' ? 2 : 1,
+          rowSpan: card == 'grid' || card == 'entities' ? 2 : 1,
         ),
       ),
     ),
@@ -332,6 +334,12 @@ const _serviceTiles = [
     group: 'content',
   ),
   _ServiceTile(
+    'entities', Icons.list_alt_outlined, Color(0xFF8FA8C7),
+    'Entiteetit', 'Entities',
+    'Näytä valitut laitteet ja niiden tilat tiiviinä listana.', 'Show selected devices and their states in a compact list.',
+    group: 'layout',
+  ),
+  _ServiceTile(
     'horizontal_stack', Icons.view_week_outlined, Color(0xFF8FA8C7),
     'Vaakapino', 'Horizontal stack',
     'Ryhmitä valitsemasi kortit samaan riviin.', 'Group selected cards in one row.',
@@ -466,6 +474,7 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
     case 'horizontal_stack':
     case 'vertical_stack':
     case 'grid':
+    case 'entities':
     case 'conditional':
       final labels = {
         'heading': tx(context, 'Otsikko', 'Heading'),
@@ -476,6 +485,7 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
         'horizontal_stack': tx(context, 'Vaakapino', 'Horizontal stack'),
         'vertical_stack': tx(context, 'Pystypino', 'Vertical stack'),
         'grid': tx(context, 'Ruudukko', 'Grid'),
+        'entities': tx(context, 'Entiteetit', 'Entities'),
         'conditional': tx(context, 'Ehdollinen', 'Conditional'),
       };
       await Navigator.push<void>(
@@ -490,10 +500,10 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
               read: {
                 'card': id,
                 if (id == 'image') 'imageUrl': '',
-                if (id.endsWith('_stack') || id == 'grid' || id == 'conditional') 'children': <String>[],
+                if (id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'conditional') 'children': <String>[],
               },
-              colSpan: id == 'markdown' || id == 'image' || id == 'heading' || id.endsWith('_stack') || id == 'grid' || id == 'conditional' ? 2 : 1,
-              rowSpan: id == 'markdown' || id == 'image' || id.endsWith('_stack') || id == 'grid' || id == 'conditional' ? 2 : 1,
+              colSpan: id == 'markdown' || id == 'image' || id == 'heading' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'conditional' ? 2 : 1,
+              rowSpan: id == 'markdown' || id == 'image' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'conditional' ? 2 : 1,
             ),
           ),
         ),
