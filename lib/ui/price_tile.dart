@@ -308,7 +308,7 @@ class _PriceTileBodyState extends State<PriceTileBody> {
             ? tx(context, 'Vanha tieto', 'Old data')
             : (includeVat && includeMargin
                   ? (ownSpotContract
-                      ? tx(context, 'Oman sopimuksen hinta nyt', 'Your contract price now')
+                      ? tx(context, 'Hinta nyt', 'Price now')
                       : tx(context, 'Hinta nyt (kokonaishinta)', 'Price now (total)'))
                   : tx(context, 'Hinta nyt', 'Price now')),
         null,

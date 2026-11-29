@@ -457,13 +457,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       height: 60,
       child: Row(
         children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 16, right: 4),
-            child: Text(
-              tx(context, 'HUONEET', 'ROOMS'),
-              style: Theme.of(context).textTheme.labelSmall,
-            ),
-          ),
           Expanded(
             child: ListView(
               scrollDirection: Axis.horizontal,
@@ -691,11 +684,31 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               : '${tx(context, 'Kotisilta', 'Home bridge')}: ${bridge.name}${model is String && model.isNotEmpty ? ' · $model' : ''}';
       return '$bridgeText\n${tx(context, 'Huoneita', 'Rooms')}: ${placeRooms(p).length} · '
           '${tx(context, 'Laitteita', 'Devices')}: ${placeConnections(p).length} · '
-          '${tx(context, 'Kotisillan kautta', 'Via bridge')}: ${bridgeConnectionCount(p)} · '
+          '${tx(context, 'Kotisillan kautta', 'Through the home bridge')}: ${bridgeConnectionCount(p)} · '
           '${tx(context, 'Ruutuja', 'Tiles')}: ${placeTiles(p)}';
     }
     void close() {
       if (drawer) Navigator.pop(context);
+    }
+    void openFeature(String feature) {
+      if (!drawer) {
+        unawaited(_openFeature(feature, st));
+        return;
+      }
+      close();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_openFeature(feature, st));
+      });
+    }
+    void openConnections() {
+      if (!drawer) {
+        unawaited(Navigator.push(context, MaterialPageRoute(builder: (_) => const ConnectionsPage())));
+        return;
+      }
+      close();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(Navigator.push(context, MaterialPageRoute(builder: (_) => const ConnectionsPage())));
+      });
     }
 
     return SafeArea(
@@ -763,7 +776,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     title: Text(st.placeName(p), overflow: TextOverflow.ellipsis),
                     subtitle: Text(placeSubtitle(p)),
                     trailing: PopupMenuButton<String>(
-                      tooltip: tx(context, 'Paikan asetukset', 'Place options'),
+                      tooltip: tx(context, 'Valikko', 'Menu'),
                       onSelected: (v) {
                         if (v == 'rename') _renamePlace(p);
                         if (v == 'link') _linkPlaceBridge(p);
@@ -812,6 +825,39 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                     ],
                   ),
                 ),
+                const Divider(height: 24),
+                ListTile(
+                  key: const ValueKey('nav-connections'),
+                  leading: const Icon(Icons.device_hub_outlined),
+                  title: Text(tx(context, 'Yhteydet', 'Connections')),
+                  trailing: Text('${st.config.connections.length}', style: Theme.of(context).textTheme.labelSmall),
+                  onTap: openConnections,
+                ),
+                ListTile(
+                  key: const ValueKey('nav-automations'),
+                  leading: const Icon(Icons.auto_mode_outlined),
+                  title: Text(tx(context, 'Automaatiot', 'Automations')),
+                  onTap: () => openFeature('automations'),
+                ),
+                ListTile(
+                  key: const ValueKey('nav-smart-heating'),
+                  leading: const Icon(Icons.local_fire_department_outlined),
+                  title: Text(tx(context, 'Älykäs lämmitys', 'Smart heating')),
+                  onTap: () => openFeature('heating'),
+                ),
+                ListTile(
+                  key: const ValueKey('nav-reminders'),
+                  leading: const Icon(Icons.notifications_active_outlined),
+                  title: Text(tx(context, 'Ilmoitukset ja muistutukset', 'Notifications and reminders')),
+                  onTap: () => openFeature('reminders'),
+                ),
+                if (st.config.energy.meters.isNotEmpty)
+                  ListTile(
+                    key: const ValueKey('nav-energy'),
+                    leading: const Icon(Icons.bolt_outlined),
+                    title: Text(tx(context, 'Energia', 'Energy')),
+                    onTap: () => openFeature('energy'),
+                  ),
               ],
             ),
           ),

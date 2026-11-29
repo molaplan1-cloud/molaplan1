@@ -147,7 +147,7 @@ void main() {
     test('a successful DESCRIBE is not described as away from the bridge', () {
       expect(
         rtspNetworkNote(bridgeConfigured: true, awayFromBridge: true, cameraAnsweredHere: true),
-        "network: bridge configured, camera answered on this device's network",
+          "network: bridge configured, camera answered on this device's local network",
       );
       expect(
         rtspNetworkNote(bridgeConfigured: true, awayFromBridge: true, cameraAnsweredHere: false),

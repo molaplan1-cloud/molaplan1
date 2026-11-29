@@ -340,6 +340,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(st.config.onboardingDone, isTrue);
       expect(find.byKey(const ValueKey('empty-add-device')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('home-settings-menu')));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Asetukset'));
       await tester.pumpAndSettle();
       // t162u: Ulkoasu made the page longer.

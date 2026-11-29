@@ -405,7 +405,7 @@ class ControlView extends StatelessWidget {
           value: 'edit',
           child: _item(
             const Icon(Icons.edit_outlined),
-              Text(tx(c, 'Muokkaa valittua huonetta', 'Edit the selected room')),
+              Text(tx(c, 'Muokkaa huonetta', 'Edit room')),
           ),
         ),
         PopupMenuItem(
