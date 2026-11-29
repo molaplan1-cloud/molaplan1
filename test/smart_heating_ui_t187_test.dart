@@ -169,6 +169,8 @@ void main() {
     await _settle(tester);
     await tester.tap(find.byKey(const ValueKey('control-edit')));
     await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('home-settings-menu')));
+    await _settle(tester);
     await tester.tap(find.text('Älykäs lämmitys'));
     await _settle(tester);
     expect(find.text('Aloita kartoitus'), findsOneWidget);
