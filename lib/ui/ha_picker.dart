@@ -140,6 +140,81 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
     final picked = c.entities
         .where((e) => selected.contains(e.entityId))
         .toList();
+    final dimmableLights = picked.where((e) {
+      if (e.domain != 'light') return false;
+      final modes = e.attributes['supported_color_modes'];
+      return (modes is List && modes.any((m) => m != 'onoff')) ||
+          e.attributes['brightness'] != null;
+    }).toList();
+    final presentationByEntity = <String, String>{};
+    if (dimmableLights.isNotEmpty) {
+      final choices = {for (final e in dimmableLights) e.entityId: 'switch'};
+      final selectedChoices = await showDialog<Map<String, String>>(
+        context: context,
+        builder: (dialogContext) => StatefulBuilder(
+          builder: (context, setDialogState) => AlertDialog(
+            title: Text(tx(context, 'Valitse valojen ohjaus', 'Choose how to control lights')),
+            content: SizedBox(
+              width: 440,
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Text(tx(
+                      context,
+                      'Valitse jokaiselle himmennettävälle valolle kytkin tai kirkkauden liukusäädin.',
+                      'Choose a switch or brightness slider for each dimmable light.',
+                    )),
+                  ),
+                  for (final light in dimmableLights)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: DropdownButtonFormField<String>(
+                        key: ValueKey('ha-light-presentation-${light.entityId}'),
+                        initialValue: choices[light.entityId],
+                        isExpanded: true,
+                        decoration: InputDecoration(
+                          labelText: light.name,
+                          isDense: true,
+                        ),
+                        items: [
+                          DropdownMenuItem(
+                            value: 'switch',
+                            child: Text(tx(context, 'Kytkin · päälle ja pois', 'Switch · on and off')),
+                          ),
+                          DropdownMenuItem(
+                            value: 'slider',
+                            child: Text(tx(context, 'Himmennin · kirkkauden liukusäädin', 'Dimmer · brightness slider')),
+                          ),
+                        ],
+                        onChanged: (value) {
+                          if (value != null) setDialogState(() => choices[light.entityId] = value);
+                        },
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext),
+                child: Text(tx(context, 'Peruuta', 'Cancel')),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, Map<String, String>.of(choices)),
+                child: Text(tx(context, 'Jatka', 'Continue')),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (selectedChoices == null || !mounted) {
+        if (mounted) setState(() => adding = false);
+        return;
+      }
+      presentationByEntity.addAll(selectedChoices);
+    }
     final cam = picked.any((e) => e.domain == 'camera')
         ? ConnectionConfig(
             name: 'Home Assistant – ${tx(context, 'kamerat', 'cameras')}',
@@ -215,6 +290,7 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
         lang,
         cameraConnId: cam?.id,
         all: c.entities,
+        presentationByEntity: presentationByEntity,
       );
       count += tiles.length;
       await st.applyTemplate(TemplateResult([?cam], tiles), into: d);
