@@ -13374,5 +13374,6 @@
  "sab1c3db144": "Tarjetas",
  "s471dd9b52f": "a través del puente",
  "s8bce6fe492": "tarjetas",
- "sbb14cf86c8": "Contraer menú lateral"
+ "sbb14cf86c8": "Contraer menú lateral",
+ "s5b92930a9d": "Se encontraron {p0} dispositivos reconocidos; se pueden añadir {p1}. Elige uno y Molaplan buscará sus tarjetas."
 }

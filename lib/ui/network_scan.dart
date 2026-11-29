@@ -498,7 +498,7 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
                         'Löytyi $addableCount lisättävää laitetta. Valitse laite, niin Molaplan hakee sen kortit.',
                         'Found $addableCount devices that can be added. Choose one and Molaplan will find its cards.',
                       )
-                    : tx(context, 'Löytyi $known.length tunnettua laitetta; $addableCount voi lisätä. Valitse laite, niin Molaplan hakee sen kortit.', 'Found $known.length recognised devices; $addableCount can be added. Choose one and Molaplan will find its cards.'),
+                    : tx(context, 'Löytyi ${known.length} tunnettua laitetta; $addableCount voi lisätä. Valitse laite, niin Molaplan hakee sen kortit.', 'Found ${known.length} recognised devices; $addableCount can be added. Choose one and Molaplan will find its cards.'),
               ),
               trailing: scanning
                   ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))

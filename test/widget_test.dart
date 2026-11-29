@@ -25,6 +25,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('empty-add-tile')));
     await tester.pumpAndSettle();
     expect(find.text('Uusi laite valmiilla ruuduilla'), findsOneWidget);
+    await tester.ensureVisible(find.text('Painike / pikakomento'));
     await tester.tap(find.text('Painike / pikakomento'));
     await tester.pumpAndSettle();
     expect(find.text('Uusi ruutu'), findsOneWidget);

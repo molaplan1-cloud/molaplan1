@@ -4284,5 +4284,6 @@
  "sab1c3db144": "Kortteja",
  "s471dd9b52f": "sillan kautta",
  "s8bce6fe492": "kortteja",
- "sbb14cf86c8": "Kutista sivuvalikko"
+ "sbb14cf86c8": "Kutista sivuvalikko",
+ "s5b92930a9d": "Löytyi {p0} tunnettua laitetta; {p1} voi lisätä. Valitse laite, niin Molaplan hakee sen kortit."
 }

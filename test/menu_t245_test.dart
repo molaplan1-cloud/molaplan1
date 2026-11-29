@@ -53,9 +53,9 @@ void main() {
     await tester.tap(find.byKey(ValueKey('room-tab-all-${place.id}')));
     await tester.pumpAndSettle();
     expect(find.text('Valot'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('home-settings-menu')));
+    await tester.tap(find.byKey(const ValueKey('control-menu')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Yhteydet').last);
+    await tester.tap(find.byKey(const ValueKey('control-connections')));
     await tester.pumpAndSettle();
     expect(find.byType(ConnectionsPage), findsOneWidget);
   });

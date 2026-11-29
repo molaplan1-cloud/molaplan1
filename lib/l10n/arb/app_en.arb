@@ -23430,5 +23430,17 @@
  "sbb14cf86c8": "Collapse sidebar",
  "@sbb14cf86c8": {
   "description": "fi: Kutista sivuvalikko"
+ },
+ "s5b92930a9d": "Found {p0} recognised devices; {p1} can be added. Choose one and Molaplan will find its cards.",
+ "@s5b92930a9d": {
+  "description": "fi: Löytyi {p0} tunnettua laitetta; {p1} voi lisätä. Valitse laite, niin Molaplan hakee sen kortit.",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   }
+  }
  }
 }

@@ -4287,6 +4287,7 @@ const l10nFi = <String>[
   'sillan kautta',
   'kortteja',
   'Kutista sivuvalikko',
+  'Löytyi {p0} tunnettua laitetta; {p1} voi lisätä. Valitse laite, niin Molaplan hakee sen kortit.',
 ];
 
 const l10nEn = <String>[
@@ -8575,6 +8576,7 @@ const l10nEn = <String>[
   'through bridge',
   'cards',
   'Collapse sidebar',
+  'Found {p0} recognised devices; {p1} can be added. Choose one and Molaplan will find its cards.',
 ];
 
 const l10nSv = <String>[
@@ -12863,6 +12865,7 @@ const l10nSv = <String>[
   'via bron',
   'kort',
   'Minimera sidomenyn',
+  'Hittade {p0} kända enheter; {p1} kan läggas till. Välj en enhet så hämtar Molaplan dess kort.',
 ];
 
 const l10nEt = <String>[
@@ -17151,6 +17154,7 @@ const l10nEt = <String>[
   'silla kaudu',
   'kaarte',
   'Ahenda külgmenüü',
+  'Leiti {p0} tuntud seadet; {p1} saab lisada. Vali seade ja Molaplan otsib selle kaardid.',
 ];
 
 const l10nEs = <String>[
@@ -21439,6 +21443,7 @@ const l10nEs = <String>[
   'a través del puente',
   'tarjetas',
   'Contraer menú lateral',
+  'Se encontraron {p0} dispositivos reconocidos; se pueden añadir {p1}. Elige uno y Molaplan buscará sus tarjetas.',
 ];
 
 const l10nTables = <String, List<String>>{'sv': l10nSv, 'et': l10nEt, 'es': l10nEs};

@@ -58,7 +58,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('control-menu')));
     await _settle(tester);
     expect(find.byKey(const ValueKey('control-heating')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('control-heating')));
+    await tester.tap(find.byKey(const ValueKey('home-settings-menu')));
+    await _settle(tester);
+    await tester.tap(find.text('Älykäs lämmitys'));
     await _settle(tester);
     expect(find.text('Aloita kartoitus'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('sh-start')));
