@@ -61,6 +61,18 @@ Future<void> showAddSheet(BuildContext context, {Dashboard? dashboard}) async {
             ),
             const SizedBox(height: 10),
             _Choice(
+              key: const ValueKey('add-choice-layout-group'),
+              icon: Icons.dashboard_customize_outlined,
+              title: tx(c, 'Ryhmitä laitteita', 'Group devices'),
+              desc: tx(
+                c,
+                'Luo oma ruudukko, vaakapino tai pystypino ja valitse laitteet sen sisään. Muut näkymän laitteet eivät siirry.',
+                'Create a grid, horizontal stack or vertical stack and choose the devices inside it. Other dashboard devices stay where they are.',
+              ),
+              onTap: () => Navigator.pop(c, 'layout-group'),
+            ),
+            const SizedBox(height: 10),
+            _Choice(
               key: const ValueKey('add-choice-automation'),
               icon: Icons.auto_mode,
               title: tx(c, 'Luo automaatio', 'Create automation'),
@@ -81,9 +93,63 @@ Future<void> showAddSheet(BuildContext context, {Dashboard? dashboard}) async {
     await ConnectionsPage.addNew(context, dashboard: d);
   } else if (pick == 'automation') {
     await showAutomationStart(context, dashboard: d);
+  } else if (pick == 'layout-group') {
+    await showLayoutGroupSheet(context, d);
   } else {
     await showServiceTileSheet(context, d);
   }
+}
+
+Future<void> showLayoutGroupSheet(BuildContext context, Dashboard dashboard) async {
+  final card = await showModalBottomSheet<String>(
+    context: context,
+    showDragHandle: true,
+    builder: (c) => SafeArea(
+      child: ListView(
+        shrinkWrap: true,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            child: Text(tx(c, 'Millaisen ryhmän luot?', 'Choose a group layout'), style: Theme.of(c).textTheme.titleMedium),
+          ),
+          for (final (id, titleFi, titleEn, descFi, descEn, icon) in [
+            ('grid', 'Ruudukko', 'Grid', 'Laitteet omiin ruutuihin vierekkäin.', 'Devices in their own cells.', Icons.grid_view_outlined),
+            ('horizontal_stack', 'Vaakapino', 'Horizontal stack', 'Laitteet vierekkäin yhdellä rivillä.', 'Devices side by side in one row.', Icons.view_week_outlined),
+            ('vertical_stack', 'Pystypino', 'Vertical stack', 'Laitteet allekkain samassa sarakkeessa.', 'Devices stacked in one column.', Icons.view_agenda_outlined),
+          ])
+            ListTile(
+              key: ValueKey('add-group-$id'),
+              leading: Icon(icon),
+              title: Text(tx(c, titleFi, titleEn)),
+              subtitle: Text(tx(c, descFi, descEn)),
+              onTap: () => Navigator.pop(c, id),
+            ),
+        ],
+      ),
+    ),
+  );
+  if (card == null || !context.mounted) return;
+  final title = switch (card) {
+    'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
+    'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
+    _ => tx(context, 'Ruudukko', 'Grid'),
+  };
+  await Navigator.push<void>(
+    context,
+    MaterialPageRoute(
+      builder: (_) => TileEditor(
+        dashboard: dashboard,
+        isNew: true,
+        initial: TileConfig(
+          type: TileType.value,
+          title: title,
+          read: {'card': card, 'children': <String>[]},
+          colSpan: 2,
+          rowSpan: card == 'grid' ? 2 : 1,
+        ),
+      ),
+    ),
+  );
 }
 
 class _ServiceTile {

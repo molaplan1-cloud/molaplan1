@@ -134,8 +134,12 @@ void main() {
     late HttpServer server;
     final calls = <String>[];
     WebSocket? socket;
+    var subscriptions = 0;
+    var emitOnSubscribe = false;
     setUp(() async {
       calls.clear();
+      subscriptions = 0;
+      emitOnSubscribe = false;
       server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       server.listen((req) async {
         if (req.headers.value('authorization') != 'Bearer good' && req.uri.path != '/api/websocket') {
@@ -152,7 +156,23 @@ void main() {
             if (j['type'] == 'auth') {
               ws.add(jsonEncode({'type': j['access_token'] == 'good' ? 'auth_ok' : 'auth_invalid'}));
             } else if (j['type'] == 'subscribe_events') {
+              subscriptions++;
               ws.add(jsonEncode({'id': j['id'], 'type': 'result', 'success': true}));
+              if (emitOnSubscribe) {
+                for (final (from, to) in [('off', 'on'), ('on', 'off')]) {
+                  ws.add(jsonEncode({
+                    'type': 'event',
+                    'event': {
+                      'event_type': 'state_changed',
+                      'data': {
+                        'entity_id': 'light.olohuone',
+                        'old_state': {'state': from, 'attributes': {}},
+                        'new_state': {'state': to, 'attributes': {}},
+                      },
+                    },
+                  }));
+                }
+              }
             }
           });
           return;
@@ -243,6 +263,97 @@ void main() {
       await sub.cancel();
       await d.dispose();
     });
+
+    test('short pulses during initial websocket handshake are delivered in order', () async {
+      emitOnSubscribe = true;
+      final d = HomeAssistantDriver(
+        conn('homeassistant', {'baseUrl': 'http://127.0.0.1:${server.port}'}, {'token': 'good'}),
+      );
+      final values = <Object?>[];
+      final sub = d.watch({'entityId': 'light.olohuone'})!.listen(values.add);
+      await _until(() => values.length >= 3);
+      expect(values.take(3), ['off', 'on', 'off']);
+      await sub.cancel();
+      await d.dispose();
+    });
+
+    test('same-value HA state_changed is ignored, real rapid off/on pulses are preserved', () async {
+      final d = HomeAssistantDriver(
+        conn('homeassistant', {'baseUrl': 'http://127.0.0.1:${server.port}'}, {'token': 'good'}),
+      );
+      final values = <Object?>[];
+      final sub = d.watch({'entityId': 'light.olohuone'})!.listen(values.add);
+      await _until(() => values.isNotEmpty && socket != null);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      void emit(String from, String to, {int? brightness}) => socket!.add(
+        jsonEncode({
+          'type': 'event',
+          'event': {
+            'event_type': 'state_changed',
+            'data': {
+              'entity_id': 'light.olohuone',
+              'old_state': {'state': from, 'attributes': {'brightness': 1}},
+              'new_state': {'state': to, 'attributes': {'brightness': brightness ?? 1}},
+            },
+          },
+        }),
+      );
+
+      emit('on', 'on', brightness: 2); // Attribute-only update: not a new state edge.
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(values, ['on']);
+
+      emit('on', 'off');
+      emit('off', 'on'); // Distinct rapid presses must not be debounced away.
+      await _until(() => values.length == 3);
+      expect(values, ['on', 'off', 'on']);
+      await sub.cancel();
+      await d.dispose();
+    });
+
+    test('websocket resubscribes after disconnect and continues forwarding state edges', () async {
+      final d = HomeAssistantDriver(
+        conn('homeassistant', {'baseUrl': 'http://127.0.0.1:${server.port}'}, {'token': 'good'}),
+      );
+      final values = <Object?>[];
+      final sub = d.watch({'entityId': 'light.olohuone'})!.listen(values.add);
+      await _until(() => values.isNotEmpty && socket != null && subscriptions == 1);
+      final firstSocket = socket!;
+      await firstSocket.close();
+      await _until(() => socket != null && !identical(socket, firstSocket) && subscriptions >= 2,
+          timeout: const Duration(seconds: 8));
+      socket!.add(
+        jsonEncode({
+          'type': 'event',
+          'event': {
+            'event_type': 'state_changed',
+            'data': {
+              'entity_id': 'light.olohuone',
+              'old_state': {'state': 'on', 'attributes': {}},
+              'new_state': {'state': 'off', 'attributes': {}},
+            },
+          },
+        }),
+      );
+      socket!.add(
+        jsonEncode({
+          'type': 'event',
+          'event': {
+            'event_type': 'state_changed',
+            'data': {
+              'entity_id': 'light.olohuone',
+              'old_state': {'state': 'off', 'attributes': {}},
+              'new_state': {'state': 'on', 'attributes': {}},
+            },
+          },
+        }),
+      );
+      await _until(() => values.length >= 3);
+      expect(values.take(3), ['on', 'off', 'on']);
+      await sub.cancel();
+      await d.dispose();
+    });
+
   });
 
   group('WebSocket', () {

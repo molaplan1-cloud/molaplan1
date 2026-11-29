@@ -999,19 +999,40 @@ class _TileWidgetState extends State<TileWidget> {
       );
     }
     return switch (kind) {
-      'horizontal_stack' => Row(
-        children: [for (final item in children) Expanded(child: Padding(padding: const EdgeInsets.all(3), child: child(item)))],
+      'horizontal_stack' => LayoutBuilder(
+        builder: (context, box) {
+          final itemWidth = (box.maxWidth - 6) / 2;
+          return SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final item in children)
+                  SizedBox(
+                    width: itemWidth,
+                    child: Padding(padding: const EdgeInsets.all(3), child: child(item)),
+                  ),
+              ],
+            ),
+          );
+        },
       ),
       'vertical_stack' => Column(
         children: [for (final item in children) Expanded(child: Padding(padding: const EdgeInsets.all(3), child: child(item)))],
       ),
-      _ => GridView.count(
-        crossAxisCount: 2,
-        primary: false,
-        physics: const NeverScrollableScrollPhysics(),
-        padding: EdgeInsets.zero,
-        childAspectRatio: 1.25,
-        children: [for (final item in children) Padding(padding: const EdgeInsets.all(3), child: child(item))],
+      _ => LayoutBuilder(
+        builder: (context, box) {
+          final rows = (children.length + 1) ~/ 2;
+          final cellHeight = ((box.maxHeight - 6 * rows) / rows).clamp(1.0, double.infinity);
+          final cellWidth = (box.maxWidth - 6) / 2;
+          return GridView.count(
+            crossAxisCount: 2,
+            primary: false,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.zero,
+            childAspectRatio: cellWidth / cellHeight,
+            children: [for (final item in children) Padding(padding: const EdgeInsets.all(3), child: child(item))],
+          );
+        },
       ),
     };
   }

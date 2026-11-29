@@ -655,6 +655,62 @@ List<TileConfig> haTilesForPicked(
       }
     }
     used.add(e.entityId);
+    if (e.domain == 'switch' && presentationByEntity[e.entityId] == 'button') {
+      out.add(TileConfig(
+        type: TileType.button,
+        title: e.name,
+        icon: 'outlet',
+        connectionId: connId,
+        commands: [CommandStep(connectionId: connId, spec: {'service': 'switch.turn_on', 'entityId': e.entityId})],
+      ));
+      continue;
+    }
+    if (e.domain == 'input_boolean' && presentationByEntity[e.entityId] == 'button') {
+      out.add(TileConfig(
+        type: TileType.button,
+        title: e.name,
+        icon: 'power',
+        connectionId: connId,
+        commands: [CommandStep(connectionId: connId, spec: {'service': 'input_boolean.turn_on', 'entityId': e.entityId})],
+      ));
+      continue;
+    }
+    if (e.domain == 'fan' && presentationByEntity[e.entityId] == 'slider') {
+      out.add(TileConfig(
+        type: TileType.slider,
+        title: e.name,
+        icon: 'fan',
+        unit: '%',
+        decimals: 0,
+        connectionId: connId,
+        read: {'entityId': e.entityId, 'attribute': 'percentage'},
+        min: 0,
+        max: 100,
+        step: (e.attributes['percentage_step'] as num?)?.toDouble() ?? 1,
+        onCommand: CommandStep(connectionId: connId, spec: {'service': 'fan.turn_on', 'entityId': e.entityId}),
+        offCommand: CommandStep(connectionId: connId, spec: {'service': 'fan.turn_off', 'entityId': e.entityId}),
+        commands: [CommandStep(connectionId: connId, spec: {'service': 'fan.set_percentage', 'entityId': e.entityId, 'data': '{"percentage": {{value}}}'})],
+      ));
+      continue;
+    }
+    if (e.domain == 'cover' && presentationByEntity[e.entityId] == 'slider') {
+      out.add(TileConfig(
+        type: TileType.slider,
+        title: e.name,
+        icon: 'window',
+        unit: '%',
+        decimals: 0,
+        connectionId: connId,
+        read: {'entityId': e.entityId, 'attribute': 'current_position'},
+        min: 0,
+        max: 100,
+        step: 1,
+        onCommand: CommandStep(connectionId: connId, spec: {'service': 'cover.open_cover', 'entityId': e.entityId}),
+        offCommand: CommandStep(connectionId: connId, spec: {'service': 'cover.close_cover', 'entityId': e.entityId}),
+        commands: [CommandStep(connectionId: connId, spec: {'service': 'cover.set_cover_position', 'entityId': e.entityId, 'data': '{"position": {{value}}}'})],
+      ));
+      continue;
+    }
     if (e.domain == 'light' && presentationByEntity[e.entityId] == 'button') {
       out.add(TileConfig(
         type: TileType.button,
