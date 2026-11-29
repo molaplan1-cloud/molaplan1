@@ -10,6 +10,7 @@ import '../remote/bridge_core.dart';
 import '../remote/protocol.dart';
 import '../remote/remote_client.dart';
 import '../remote/router.dart';
+import '../models/models.dart' show PlaceConfig;
 import '../state/app_state.dart' show AppState;
 import '../state/remote_state.dart' show OwnBridge;
 import 'add_bridge_page.dart';
@@ -913,6 +914,11 @@ String _bridgeText(BuildContext context, BridgeCore b) => switch (b.link) {
 Future<void> copyHomeSetup(BuildContext context) async {
   final st = AppScope.read(context);
   try {
+    final home = st.remote.paired;
+    if (home == null) {
+      showSnack(context, tx(context, 'Yhdistä ensin kotisiltaan.', 'Connect to a home bridge first.'));
+      return;
+    }
     final json = await st.remote.fetchHomeSetup();
     if (!context.mounted) return;
     if (json == null) {
@@ -922,11 +928,88 @@ Future<void> copyHomeSetup(BuildContext context) async {
       );
       return;
     }
-    final n = await st.adoptHomeSetup(json);
-    final home = st.remote.paired?.home;
-    if (home != null) await st.remote.markCopied(home);
+
+    // Copying a bridge setup is the first moment where the user has chosen to place that
+    // bridge's rooms here. Ask which physical place they belong to instead of inventing a
+    // place from the bridge name.
+    final selected = await showDialog<String>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tx(c, 'Mihin paikkaan nämä huoneet kuuluvat?', 'Which place do these rooms belong to?')),
+        content: SizedBox(
+          width: 420,
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              for (final place in st.config.places)
+                ListTile(
+                  key: ValueKey('copy-setup-place-${place.id}'),
+                  leading: Icon(place.bridgeHome == home.home ? Icons.router : Icons.home_work_outlined),
+                  title: Text(place.name),
+                  subtitle: Text(
+                    place.bridgeHome == null
+                        ? tx(c, 'Ei kotisiltaa liitetty', 'No bridge assigned')
+                        : place.bridgeHome == home.home
+                            ? tx(c, 'Tämän kotisillan paikka', 'This bridge’s place')
+                            : tx(c, 'Toinen kotisilta liitetty', 'Another bridge is assigned'),
+                  ),
+                  onTap: () => Navigator.pop(c, place.id),
+                ),
+              ListTile(
+                key: const ValueKey('copy-setup-create-place'),
+                leading: const Icon(Icons.add_home_work_outlined),
+                title: Text(tx(c, 'Luo uusi paikka', 'Create a new place')),
+                onTap: () => Navigator.pop(c, 'new'),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(tx(c, 'Peruuta', 'Cancel'))),
+        ],
+      ),
+    );
+    if (selected == null || !context.mounted) return;
+    PlaceConfig? destination;
+    if (selected == 'new') {
+      final name = await promptText(
+        context,
+        tx(context, 'Uuden paikan nimi', 'Name the new place'),
+        hint: tx(context, 'esim. Koti, mökki tai varasto', 'e.g. Home, cottage or warehouse'),
+      );
+      if (name == null || name.trim().isEmpty || !context.mounted) return;
+      destination = await st.addPlace(name.trim());
+    } else {
+      destination = st.config.places.where((p) => p.id == selected).firstOrNull;
+    }
+    if (destination == null || !context.mounted) return;
+    if (destination.bridgeHome != null && destination.bridgeHome != home.home) {
+      final move = await confirmDialog(
+        context,
+        tx(context, 'Vaihda paikan kotisilta?', 'Change this place’s home bridge?'),
+        tx(
+          context,
+          'Valittu kotisilta liitetään tähän paikkaan. Nykyinen kotisilta irrotetaan, mutta huoneet ja laitteet säilyvät.',
+          'The selected bridge will be assigned here. The current bridge will be unlinked; rooms and devices will remain.',
+        ),
+        ok: tx(context, 'Vaihda', 'Change'),
+      );
+      if (!move || !context.mounted) return;
+    }
+    if (destination.bridgeHome != home.home) {
+      await st.linkPlaceBridge(destination, home.home);
+    }
+    final n = await st.adoptHomeSetup(json, placeId: destination.id);
+    await st.remote.markCopied(home.home);
     if (context.mounted) {
-      showSnack(context, tx(context, 'Tarkistettu ja palautettu: $n huonenäkymää', 'Checked and restored: $n room views'));
+      showSnack(
+        context,
+        tx(
+          context,
+          'Palautettu valittuun paikkaan: $n huonetta',
+          'Restored to the selected place: $n rooms',
+        ),
+      );
     }
   } catch (e) {
     if (context.mounted) showSnack(context, friendlyText(context, e), error: true);

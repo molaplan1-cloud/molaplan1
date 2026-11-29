@@ -1138,6 +1138,15 @@ class _TileWidgetState extends State<TileWidget> {
     required bool big,
   }) {
     final mv = _measureView(context, r, err, accent);
+    final st = AppScope.read(context);
+    final connection = st.connection(t.connectionId);
+    final configuredHome = connection?.settings['bridgeHome'];
+    final bridgeLabel = configuredHome is String && configuredHome.isNotEmpty
+        ? st.ownBridges.where((b) => b.home == configuredHome).firstOrNull?.name ??
+            tx(context, 'Kotisilta', 'Home bridge')
+        : connection?.settings['viaBridge'] == true
+        ? st.remote.paired?.name
+        : null;
     return Material(
       type: MaterialType.transparency,
       child: InkWell(
@@ -1154,6 +1163,31 @@ class _TileWidgetState extends State<TileWidget> {
                   children: [
                     Icon(iconFor(t), size: compact ? 18 : 22, color: accent ?? cs.onSurfaceVariant),
                     const Spacer(),
+                    if (bridgeLabel != null)
+                      Tooltip(
+                        key: ValueKey('tile-bridge-route-${t.id}'),
+                        message: '${tx(context, 'Kotisillan kautta', 'Via home bridge')}: $bridgeLabel',
+                        child: compact
+                            ? Icon(Icons.router_outlined, size: 16, color: cs.primary)
+                            : Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: cs.secondaryContainer,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.router_outlined, size: 14, color: cs.onSecondaryContainer),
+                                    const SizedBox(width: 3),
+                                    Text(
+                                      tx(context, 'Kotisilta', 'Bridge'),
+                                      style: TextStyle(fontSize: 11, color: cs.onSecondaryContainer),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                      ),
                     if (r.busy)
                       const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
                     else if (!widget.editing && _needsPin)

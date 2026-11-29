@@ -58,9 +58,20 @@ List<Candidate> mergeCandidates(Iterable<Candidate> all) {
 }
 
 /// Asks the home bridge to search its LAN (works from anywhere).
-Future<List<Candidate>> findViaBridge(RemoteRouter router, DeviceProvider p) async {
-  final v = await router.viaRemote((c) => c.call('discover', spec: {'provider': p.id}));
-  return [for (final m in (v is List ? v : const []).whereType<Map>()) Candidate.fromJson(m, viaBridge: true)];
+Future<List<Candidate>> findViaBridge(
+  RemoteRouter router,
+  DeviceProvider p, {
+  String? bridgeHome,
+}) async {
+  final home = bridgeHome ?? router.client?.paired.home;
+  final v = await router.viaRemote(
+    (c) => c.call('discover', spec: {'provider': p.id}),
+    bridgeHome: home,
+  );
+  return [
+    for (final m in (v is List ? v : const []).whereType<Map>())
+      Candidate.fromJson(m, viaBridge: true, bridgeHome: home),
+  ];
 }
 
 /// Bridge side: the executor's discover hook (scan + mDNS).
@@ -71,7 +82,11 @@ Future<List<Map<String, dynamic>>> bridgeDiscover(String provider) async {
 }
 
 /// "Etsi laitteet" through the home bridge: the bridge scans its LAN and returns the list.
-Future<List<ScanHit>> scanViaBridge(RemoteRouter router) async {
-  final v = await router.viaRemote((c) => c.call('scan'));
-  return [for (final m in (v is List ? v : const []).whereType<Map>()) ScanHit.fromJson(m, viaBridge: true)];
+Future<List<ScanHit>> scanViaBridge(RemoteRouter router, {String? bridgeHome}) async {
+  final home = bridgeHome ?? router.client?.paired.home;
+  final v = await router.viaRemote((c) => c.call('scan'), bridgeHome: home);
+  return [
+    for (final m in (v is List ? v : const []).whereType<Map>())
+      ScanHit.fromJson(m, viaBridge: true, bridgeHome: home),
+  ];
 }

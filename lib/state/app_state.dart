@@ -49,6 +49,7 @@ import 'net_health.dart';
 import 'remote_state.dart';
 import '../sharing/share_api.dart';
 import '../sharing/share_state.dart';
+import '../remote/remote_client.dart';
 import '../remote/protocol.dart' show RemoteDeviceError, RemoteUnavailable;
 import 'storage.dart';
 import 'update_state.dart';
@@ -104,6 +105,11 @@ class AppState extends ChangeNotifier implements SyncHost {
       store: secretStore,
       configJson: () => exportJson(includeSecrets: true),
     );
+    remote.router.callHome = <T>(String home, Future<T> Function(RemoteClient c) request) {
+      final bridge = ownBridges.where((b) => b.home == home).firstOrNull;
+      if (bridge == null) return Future<T>.error(RemoteUnavailable('not_paired'));
+      return remote.callHome<T>(bridge, request);
+    };
     remote.flowEnergy = flowEnergyFor;
     remote.addListener(notifyListeners);
     this.bridgeService.listen((up) {
@@ -995,27 +1001,30 @@ class AppState extends ChangeNotifier implements SyncHost {
     } catch (e) {
       debugPrint('remote load failed: $e');
     }
-    // Places are physical locations; bridges are attached to those locations. Surface both
-    // this installation's bridge and the paired remote bridge in the place list, even before
-    // the remote setup has been copied. Copying its setup later adds its rooms/devices there.
-    final localHome = remote.bridge?.home;
+    // A bridge is not itself a physical place. Only a user's explicit bridge-to-place
+    // association belongs in the place list. Legacy rooms are still assigned below.
     var placesChanged = false;
-    void ensureBridgePlace(String home, String name) {
-      // A place previously unlinked from a bridge keeps its stable id, so do not recreate it.
-      if (config.places.any((p) => p.bridgeHome == home || p.id == home)) return;
-      config.places.add(PlaceConfig(id: home, name: name, bridgeHome: home));
-      placesChanged = true;
-    }
-
-    final localBridge = remote.bridge;
-    if (localBridge != null) ensureBridgePlace(localBridge.home, localBridge.homeName);
     final pairedHome = remote.paired;
-    if (pairedHome != null) ensureBridgePlace(pairedHome.home, pairedHome.name);
-    // Keep older unassigned dashboards at the physical site hosted by this bridge.
-    if (localHome != null) {
-      for (final d in config.dashboards) {
-        if (d.placeId == null) {
-          d.placeId = localHome;
+    // Older versions stored rooms without a physical place. Keep them visible by attaching
+    // them to the existing bridge-linked place, to the only place, or to a default place.
+    // Do not infer that a bridge is a place: users can now assign it explicitly.
+    final knownPlaceIds = config.places.map((p) => p.id).toSet();
+    final unassignedRooms = config.dashboards
+        .where((d) => d.placeId == null || !knownPlaceIds.contains(d.placeId))
+        .toList();
+    if (unassignedRooms.isNotEmpty) {
+      var legacyPlace = pairedHome == null
+          ? null
+          : config.places.where((p) => p.bridgeHome == pairedHome.home || p.id == pairedHome.home).firstOrNull;
+      legacyPlace ??= config.places.length == 1 ? config.places.first : null;
+      if (legacyPlace == null) {
+        legacyPlace = PlaceConfig(name: 'Koti');
+        config.places.add(legacyPlace);
+        placesChanged = true;
+      }
+      for (final d in unassignedRooms) {
+        if (d.placeId != legacyPlace.id) {
+          d.placeId = legacyPlace.id;
           placesChanged = true;
         }
       }
@@ -1837,7 +1846,9 @@ class AppState extends ChangeNotifier implements SyncHost {
         ? null
         : config.places.where((p) => p.bridgeHome == bridgeHome).firstOrNull;
     if (existing != null) return existing;
-    final p = PlaceConfig(id: bridgeHome, name: name.trim(), bridgeHome: bridgeHome);
+    // Place IDs are independent from bridge IDs; a site can exist without a bridge and
+    // bridges can move between sites without changing either identity.
+    final p = PlaceConfig(name: name.trim(), bridgeHome: bridgeHome);
     config.places.add(p);
     await save();
     notifyListeners();
@@ -1850,18 +1861,107 @@ class AppState extends ChangeNotifier implements SyncHost {
     notifyListeners();
   }
 
+  Set<String> _connectionIdsInPlace(String placeId) {
+    final ids = <String>{};
+    for (final d in config.dashboards.where((d) => d.placeId == placeId)) {
+      for (final t in d.tiles) {
+        if (t.connectionId != null) ids.add(t.connectionId!);
+        for (final c in [
+          if (t.onCommand != null) t.onCommand!,
+          if (t.offCommand != null) t.offCommand!,
+          ...t.commands,
+        ]) {
+          if (c.connectionId.isNotEmpty) ids.add(c.connectionId);
+        }
+      }
+    }
+    return ids;
+  }
+
+  Set<String> _placeIdsUsingConnection(String connectionId) {
+    final ids = <String>{};
+    for (final d in config.dashboards) {
+      final used = d.tiles.any((t) =>
+          t.connectionId == connectionId ||
+          t.onCommand?.connectionId == connectionId ||
+          t.offCommand?.connectionId == connectionId ||
+          t.commands.any((c) => c.connectionId == connectionId));
+      if (used && d.placeId != null) ids.add(d.placeId!);
+    }
+    return ids;
+  }
+
+  bool _usesPlaceLan(ConnectionConfig c) {
+    if (c.settings['viaBridge'] == true || c.settings['bridgeHome'] is String) return true;
+    String hostOfSettings() {
+      for (final key in const ['baseUrl', 'url', 'host', 'address', 'rtspUrl']) {
+        final raw = '${c.settings[key] ?? ''}'.trim();
+        if (raw.isEmpty) continue;
+        final uri = Uri.tryParse(raw.contains('://') ? raw : 'http://$raw');
+        if (uri != null && uri.host.isNotEmpty) return uri.host;
+      }
+      return '';
+    }
+
+    final host = hostOfSettings().toLowerCase();
+    final octets = host.split('.').map(int.tryParse).toList();
+    final private = octets.length == 4 && octets.every((v) => v != null) &&
+        (octets[0] == 10 ||
+            (octets[0] == 192 && octets[1] == 168) ||
+            (octets[0] == 172 && octets[1]! >= 16 && octets[1]! <= 31));
+    return private || host.endsWith('.local') || (host.isNotEmpty && !host.contains('.'));
+  }
+
+  void _setPlaceRoute(PlaceConfig place, {required String? home}) {
+    for (final id in _connectionIdsInPlace(place.id)) {
+      final c = connection(id);
+      if (c == null) continue;
+      var targetHome = home;
+      if (targetHome == null) {
+        final otherHomes = _placeIdsUsingConnection(id)
+            .where((placeId) => placeId != place.id)
+            .map((placeId) => this.place(placeId)?.bridgeHome)
+            .whereType<String>()
+            .toSet();
+        if (otherHomes.length == 1) targetHome = otherHomes.single;
+      }
+      final shouldRoute = targetHome != null && _usesPlaceLan(c);
+      final before = '${c.settings['bridgeHome']}|${c.settings['viaBridge']}';
+      if (shouldRoute) {
+        c.settings['bridgeHome'] = targetHome;
+      } else {
+        c.settings.remove('bridgeHome');
+        c.settings.remove('viaBridge');
+      }
+      final after = '${c.settings['bridgeHome']}|${c.settings['viaBridge']}';
+      if (before != after) unawaited(_drivers.remove(id)?.dispose());
+    }
+  }
+
   /// Disconnects a bridge from a physical place while preserving the place and its rooms.
   Future<void> unlinkPlaceBridge(PlaceConfig p) async {
+    _setPlaceRoute(p, home: null);
     p.bridgeHome = null;
+    await save();
+    notifyListeners();
+  }
+
+  /// Assigns an account bridge to a physical place. Moving a bridge only changes the
+  /// association; the former place, its rooms, and its devices are left untouched.
+  Future<void> linkPlaceBridge(PlaceConfig p, String home) async {
+    for (final other in config.places.where((x) => x.id != p.id && x.bridgeHome == home)) {
+      _setPlaceRoute(other, home: null);
+      other.bridgeHome = null;
+    }
+    if (p.bridgeHome != null && p.bridgeHome != home) _setPlaceRoute(p, home: null);
+    p.bridgeHome = home;
+    _setPlaceRoute(p, home: home);
     await save();
     notifyListeners();
   }
 
   /// Removes an empty place and its empty room views; device connections are independent.
   Future<bool> removeEmptyPlace(PlaceConfig p) async {
-    if (p.bridgeHome != null || p.id == remote.bridge?.home || p.id == remote.paired?.home) {
-      return false;
-    }
     final views = config.dashboards.where((d) => d.placeId == p.id).toList();
     if (views.any((d) => d.tiles.isNotEmpty)) return false;
     config.dashboards.removeWhere((d) => d.placeId == p.id);
@@ -2319,6 +2419,8 @@ class AppState extends ChangeNotifier implements SyncHost {
 
   static String _addrKey(ConnectionConfig c) {
     final s = c.settings;
+    final home = s['bridgeHome'];
+    final placeRoute = home is String && home.isNotEmpty ? '|home:$home' : '';
     if (c.type == 'homeassistant') {
       final urls = haUrlSet(c).toList()..sort();
       final a = urls.isEmpty
@@ -2327,7 +2429,7 @@ class AppState extends ChangeNotifier implements SyncHost {
               '',
             )
           : urls.join(',');
-      return 'homeassistant|$a';
+      return 'homeassistant|$a$placeRoute';
     }
     final a = (s['baseUrl'] ?? s['host'] ?? s['url'] ?? '')
         .toString()
@@ -2336,7 +2438,7 @@ class AppState extends ChangeNotifier implements SyncHost {
     final extra = c.type == 'ir'
         ? '|${s['entity'] ?? ''}|${s['topic'] ?? ''}'
         : '';
-    return '${c.type}|$a|${s['port'] ?? ''}|${s['unitId'] ?? ''}$extra';
+    return '${c.type}|$a|${s['port'] ?? ''}|${s['unitId'] ?? ''}$extra$placeRoute';
   }
 
   /// t173u: what a tile does, independent of ids – a script / scene button, a group, or the
@@ -2451,10 +2553,20 @@ class AppState extends ChangeNotifier implements SyncHost {
   /// Adds the home bridge's connections + dashboards (from a paired bridge).
   /// Device-local settings (language, bridge mode, relay) are not copied.
   /// Returns the number of dashboards added.
-  Future<int> adoptHomeSetup(String json) async {
+  Future<int> adoptHomeSetup(String json, {String? placeId}) async {
     final other = AppConfig.fromJson(
       Map<String, dynamic>.from(jsonDecode(json) as Map),
     );
+    final pairedHome = remote.paired;
+    PlaceConfig? destination;
+    if (pairedHome != null && placeId != null) {
+      destination = config.places.where((x) => x.id == placeId).firstOrNull;
+      if (destination == null) throw StateError('place_not_found');
+      destination.bridgeHome = pairedHome.home;
+      for (final c in other.connections.where(_usesPlaceLan)) {
+        c.settings['bridgeHome'] = pairedHome.home;
+      }
+    }
     final known = {for (final c in config.connections) _addrKey(c)};
     final remap = <String, String>{};
     final add = <ConnectionConfig>[];
@@ -2474,17 +2586,9 @@ class AppState extends ChangeNotifier implements SyncHost {
       }
     }
     String m(String? id) => id == null ? '' : (remap[id] ?? id);
-    final pairedHome = remote.paired;
-    if (pairedHome != null) {
-      var p = config.places
-          .where((x) => x.bridgeHome == pairedHome.home || x.id == pairedHome.home)
-          .firstOrNull;
-      if (p == null) {
-        p = PlaceConfig(id: pairedHome.home, name: pairedHome.name, bridgeHome: pairedHome.home);
-        config.places.add(p);
-      }
+    if (pairedHome != null && placeId != null) {
       for (final d in other.dashboards) {
-        d.placeId ??= p.id;
+        d.placeId = destination!.id;
       }
     }
     for (final d in other.dashboards) {
@@ -2510,7 +2614,7 @@ class AppState extends ChangeNotifier implements SyncHost {
         config.dashboards.add(incoming);
         continue;
       }
-      existing.placeId ??= incoming.placeId;
+      if (incoming.placeId != null) existing.placeId = incoming.placeId;
       final tileIds = existing.tiles.map((t) => t.id).toSet();
       existing.tiles.addAll(incoming.tiles.where((t) => tileIds.add(t.id)));
     }

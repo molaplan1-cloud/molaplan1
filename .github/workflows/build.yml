@@ -45,6 +45,13 @@ jobs:
       - run: flutter test
         env:
           MQTT_TEST_PORT: '18883'
+      - name: Collect changed golden screenshots for review
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-golden-failures
+          path: test/failures/**
+          if-no-files-found: ignore
 
   # R215–R217: Supabase migrations + RLS tests on a throw-away Postgres (runner has PostgreSQL).
   rls:

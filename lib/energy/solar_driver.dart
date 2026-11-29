@@ -119,8 +119,8 @@ class SolarDriver extends Driver {
         'Port',
         kind: FieldKind.number,
         advanced: true,
-        helpFi: 'Tyhjä = oletus (Modbus 502, SolarEdge 1502, Huawein invertterin oma wifi 6607).',
-        helpEn: 'Empty = default (Modbus 502, SolarEdge 1502, Huawei inverter Wi-Fi 6607).',
+        helpFi: 'Tyhjä = oletus. SolarEdge: kokeilee portteja 1502 ja 502; Huawei-invertterin oma Wi-Fi: 6607; muut Modbus-laitteet yleensä 502.',
+        helpEn: 'Empty = default. SolarEdge tries ports 1502 and 502; Huawei inverter Wi-Fi: 6607; other Modbus devices usually use 502.',
       ),
       FieldSpec(
         'unitId',

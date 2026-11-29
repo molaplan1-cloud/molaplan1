@@ -147,11 +147,11 @@ void main() {
     test('a successful DESCRIBE is not described as away from the bridge', () {
       expect(
         rtspNetworkNote(bridgeConfigured: true, awayFromBridge: true, cameraAnsweredHere: true),
-        "network: bridge configured, camera answered on this device's network",
+          "network: bridge configured, camera answered on this device's local network",
       );
       expect(
         rtspNetworkNote(bridgeConfigured: true, awayFromBridge: true, cameraAnsweredHere: false),
-        "network: bridge configured, this device is not on the home bridge's network",
+        "network: bridge configured, this device is away from the camera's local network",
       );
       expect(
         rtspNetworkNote(bridgeConfigured: true, awayFromBridge: true, cameraAnsweredHere: true),
@@ -159,7 +159,7 @@ void main() {
       );
       expect(
         rtspNetworkNote(bridgeConfigured: false, awayFromBridge: false, cameraAnsweredHere: false),
-        'network: bridge none, on the bridge network or unknown',
+        'network: bridge none, camera network is local or not yet checked',
       );
     });
   });

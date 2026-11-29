@@ -74,8 +74,10 @@ class MeterRoleEditor extends StatelessWidget {
 
 /// Consumption and costs: site total, device shares, other use; day / month; with and without VAT.
 class EnergyPage extends StatefulWidget {
-  const EnergyPage({super.key, this.now});
+  const EnergyPage({super.key, this.now, this.placeId});
   final DateTime? now;
+  /// When opened from a place, show only its meter tiles. Null means all places.
+  final String? placeId;
 
   @override
   State<EnergyPage> createState() => _EnergyPageState();
@@ -98,6 +100,7 @@ class _EnergyPageState extends State<EnergyPage> {
     final cs = Theme.of(context).colorScheme;
     final tiles = {
       for (final d in st.config.dashboards)
+        if (widget.placeId == null || d.placeId == widget.placeId)
         for (final t in d.tiles) t.id: t,
     };
     final meters = {
@@ -141,7 +144,9 @@ class _EnergyPageState extends State<EnergyPage> {
         : '${day.day}.${day.month}.${day.year}';
     return Scaffold(
       appBar: AppBar(
-        title: Text(tx(context, 'Energia ja kustannukset', 'Energy and costs')),
+        title: Text(widget.placeId == null
+            ? tx(context, 'Energia ja kustannukset', 'Energy and costs')
+            : '${st.place(widget.placeId)?.name ?? tx(context, 'Paikka', 'Place')} · ${tx(context, 'Energia', 'Energy')}'),
         actions: [
           IconButton(
             tooltip: tx(context, 'Sähkösopimus', 'Electricity contract'),

@@ -18,6 +18,7 @@ import 'app_scope.dart';
 import 'automation_pages.dart';
 import 'reminder_pages.dart';
 import 'smart_heating_pages.dart';
+import 'connections_page.dart';
 import 'home_header.dart';
 import 'tile_widget.dart';
 import 'remote_pages.dart';
@@ -33,9 +34,11 @@ class ControlView extends StatelessWidget {
     required this.onAddDevice,
     required this.onEdit,
     required this.onSettings,
+    this.onAddPlace,
     this.onEnergy,
     this.only,
     this.drawer,
+    this.roomNavigation,
   });
 
   /// t245u: show only this view (from the side menu); null = all views.
@@ -46,23 +49,27 @@ class ControlView extends StatelessWidget {
   final VoidCallback onAddDevice;
   final void Function(Dashboard d) onEdit;
   final VoidCallback onSettings;
-  final VoidCallback? onEnergy;
+  final VoidCallback? onAddPlace;
+  final ValueChanged<String?>? onEnergy;
+  final Widget? roomNavigation;
 
   @override
   Widget build(BuildContext context) {
     final st = AppScope.of(context);
     final all = st.config.dashboards.where((d) => d.tiles.isNotEmpty).toList();
     final placeId = only?.startsWith('place:') == true ? only!.substring(6) : null;
-    final place = st.place(placeId);
-    final selectedDash = all.where((d) => d.id == only).toList();
+    final selectedDash = st.config.dashboards.where((d) => d.id == only).toList();
+    final place = st.place(placeId ?? selectedDash.firstOrNull?.placeId);
     final groups = placeId != null
         ? all.where((d) => d.placeId == placeId).toList()
-        : (only == null || selectedDash.isEmpty ? all : selectedDash);
+        : (only == null || selectedDash.isEmpty
+              ? all
+              : selectedDash.where((d) => d.tiles.isNotEmpty).toList());
     final single = groups.length == 1;
     final title = place == null
         ? (only == null
-              ? tx(context, 'Kaikki', 'All')
-              : (single ? groups.first.name : tx(context, 'Kaikki', 'All')))
+              ? tx(context, 'Kaikki paikat', 'All places')
+              : (single ? groups.first.name : tx(context, 'Kaikki paikat', 'All places')))
         : st.placeName(place);
     // t147u: never "Koti" in the app bar and again as the first section header.
     bool sameAsTitle(Dashboard d) =>
@@ -90,32 +97,50 @@ class ControlView extends StatelessWidget {
       // floating button, no app-bar '+'); the gear menu keeps "Lisää laite".
       body: Column(
         children: [
+          ?roomNavigation,
           const UpdateBanner(),
           const OfflineBanner(),
           const AwayNoBridgeBanner(),
           const NoAccountBanner(),
           const WebNoticeBanner(),
           Expanded(
-            child: groups.isEmpty && placeId != null
+            child: groups.isEmpty && (placeId != null || selectedDash.isNotEmpty)
                 ? Center(
                     child: Padding(
                       padding: const EdgeInsets.all(24),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.meeting_room_outlined, size: 48),
+                          Icon(
+                            placeId != null || place != null
+                                ? Icons.meeting_room_outlined
+                                : Icons.devices_other_outlined,
+                            size: 48,
+                          ),
                           const SizedBox(height: 12),
-                          Text(tx(context, 'Tässä paikassa ei ole huoneita vielä.', 'This place has no rooms yet.')),
+                          Text(
+                            placeId != null && !st.config.dashboards.any((d) => d.placeId == placeId)
+                                ? tx(context, 'Tässä paikassa ei ole huoneita vielä.', 'This place has no rooms yet.')
+                                : selectedDash.isNotEmpty
+                                    ? tx(context, 'Tässä huoneessa ei ole laitteita vielä.', 'This room has no devices yet.')
+                                    : tx(context, 'Tässä paikassa ei ole laitteita vielä.', 'There are no devices at this place yet.'),
+                          ),
                           const SizedBox(height: 8),
                           FilledButton.icon(
                             icon: const Icon(Icons.add),
-                            label: Text(tx(context, 'Luo huone', 'Add a room')),
-                            onPressed: () async {
-                              final name = await promptText(context, tx(context, 'Uusi huone', 'New room'));
-                              if (name != null && name.trim().isNotEmpty) {
-                                await st.addDashboard(name.trim(), placeId: placeId);
-                              }
-                            },
+                            label: Text(
+                              placeId != null && !st.config.dashboards.any((d) => d.placeId == placeId)
+                                  ? tx(context, 'Luo huone', 'Add a room')
+                                  : tx(context, 'Lisää laite', 'Add device'),
+                            ),
+                            onPressed: placeId != null && !st.config.dashboards.any((d) => d.placeId == placeId)
+                                ? () async {
+                                    final name = await promptText(context, tx(context, 'Uusi huone', 'New room'));
+                                    if (name != null && name.trim().isNotEmpty) {
+                                      await st.addDashboard(name.trim(), placeId: placeId);
+                                    }
+                                  }
+                                : onAddDevice,
                           ),
                         ],
                       ),
@@ -321,7 +346,7 @@ class ControlView extends StatelessWidget {
           case 'edit':
             if (groups.isNotEmpty) onEdit(groups.first);
           case 'energy':
-            onEnergy?.call();
+            onEnergy?.call(_heatingPlace(st));
           case 'automations':
             await Navigator.push(
               context,
@@ -344,8 +369,15 @@ class ControlView extends StatelessWidget {
             );
           case 'room-photo':
             await showRoomPhotoSheet(context, st.config.dashboards);
+          case 'connections':
+            await Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const ConnectionsPage()),
+            );
           case 'settings':
             onSettings();
+          case 'place':
+            onAddPlace?.call();
           case 'lock':
             await lockFlow(context);
         }
@@ -359,12 +391,21 @@ class ControlView extends StatelessWidget {
             Text(tx(c, 'Lisää laite', 'Add device')),
           ),
         ),
+        if (onAddPlace != null)
+          PopupMenuItem(
+            key: const ValueKey('home-add-place'),
+            value: 'place',
+            child: _item(
+              const Icon(Icons.add_home_work_outlined),
+              Text(tx(c, 'Lisää paikka', 'Add a place')),
+            ),
+          ),
         PopupMenuItem(
           key: const ValueKey('control-edit'),
           value: 'edit',
           child: _item(
             const Icon(Icons.edit_outlined),
-            Text(tx(c, 'Muokkaa näkymää', 'Edit the view')),
+              Text(tx(c, 'Muokkaa huonetta', 'Edit room')),
           ),
         ),
         PopupMenuItem(
@@ -373,6 +414,14 @@ class ControlView extends StatelessWidget {
           child: _item(
             const Icon(Icons.photo_outlined),
             Text(tx(c, 'Huoneen kuva', 'Room photo')),
+          ),
+        ),
+        PopupMenuItem(
+          key: const ValueKey('control-connections'),
+          value: 'connections',
+          child: _item(
+            const Icon(Icons.device_hub),
+            Text(tx(c, 'Yhteydet', 'Connections')),
           ),
         ),
         // t231u: grouped – the view, then the smart parts, then settings.

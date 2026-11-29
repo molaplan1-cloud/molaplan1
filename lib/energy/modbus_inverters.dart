@@ -1,7 +1,7 @@
 /// R288: solar inverters over local Modbus TCP – no cloud.
 /// * Huawei SUN2000 (via SDongle / Smart Dongle port 502, or the inverter's own WLAN port 6607):
 ///   registers from Huawei's public "SUN2000MA V100R001 Modbus Interface Definitions".
-/// * SunSpec (SolarEdge port 1502, SMA, Fronius, Kostal… – any inverter that speaks SunSpec):
+/// * SunSpec (SolarEdge port 1502 or 502 depending on model, SMA, Fronius, Kostal…):
 ///   walks the model chain from 40000 (models 101–103 inverter, 201–204 meter, 124 storage,
 ///   SolarEdge battery block 0xE100). Models from the SunSpec Alliance specification.
 /// * SMA native Modbus (Sunny Boy / Tripower / Storage, unit 3): SMA's public Modbus lists.
@@ -135,7 +135,25 @@ class SunSpecBackend extends EnergyBackend {
   @override
   Future<EnergyInfo> read() async {
     final brand = '${s['brand'] ?? 'sunspec'}';
-    final mb = _Mb(_host(s), _port(s, brand == 'solaredge' ? 1502 : 502), _unit(s, brand == 'sma_sunspec' ? 126 : 1));
+    final explicitPort = s['port'] != null || RegExp(r':\d+$').hasMatch('${s['address'] ?? ''}');
+    final firstPort = _port(s, brand == 'solaredge' ? 1502 : 502);
+    if (brand != 'solaredge' || explicitPort) return _readAt(firstPort, brand);
+
+    // SolarEdge documentation differs by inverter generation: some default to 1502, others to
+    // 502. Keep the commonly documented 1502 first, then try 502 when the user did not specify.
+    Object? lastError;
+    for (final port in [firstPort, if (firstPort != 502) 502, if (firstPort != 1502) 1502]) {
+      try {
+        return await _readAt(port, brand);
+      } catch (e) {
+        lastError = e;
+      }
+    }
+    Error.throwWithStackTrace(lastError ?? DriverException('SolarEdge: no Modbus response'), StackTrace.current);
+  }
+
+  Future<EnergyInfo> _readAt(int port, String brand) async {
+    final mb = _Mb(_host(s), port, _unit(s, brand == 'sma_sunspec' ? 126 : 1));
     try {
       int? base;
       for (final b in const [40000, 0, 50000]) {

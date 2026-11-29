@@ -10,6 +10,7 @@ import '../drivers/camera_driver.dart';
 import '../models/models.dart';
 import '../core/plat.dart';
 import '../state/browser_tile_hide.dart';
+import '../state/net_health.dart';
 import 'app_scope.dart';
 import 'error_box.dart';
 import 'ptz_pad.dart';
@@ -91,10 +92,12 @@ class _CameraViewState extends State<CameraView> {
     final spec = widget.tile.read;
     final mode = spec.str('mode', 'mjpeg');
     final router = AppScope.read(context).remote.router;
-    final away = router.preferRemote;
-    // t333u: a camera on the home bridge's network must not be opened from this device.
-    final viaBridge = d.s['viaBridge'] == true;
     final url = d.rtspUrl(sub: !widget.live, stream: spec.integer('stream', 0));
+    final bridgeHome = d.s['bridgeHome'];
+    final cameraHost = url == null ? connectionHost(d.s) : (Uri.tryParse(url)?.host ?? '');
+    final cameraAway = bridgeHome is String && bridgeHome.isNotEmpty
+        ? NetHealth.instance.awayFromLan(cameraHost)
+        : router.preferRemote;
     // t331ua0: whether this device is "at home" is not decided from the home bridge's state: when
     // this device can reach the camera's RTSP port, the video plays here. The RtspView checks the
     // address first; only when the camera does not answer from here, the still pictures come
@@ -102,8 +105,7 @@ class _CameraViewState extends State<CameraView> {
     if (url != null &&
         (mode == 'rtsp' || widget.live) &&
         rtspSupported &&
-        !viaBridge &&
-        !(away && _skipLocalRtsp(url))) {
+        !(cameraAway && _skipLocalRtsp(url))) {
       setState(() => _rtsp = url);
       return;
     }
@@ -125,7 +127,7 @@ class _CameraViewState extends State<CameraView> {
       _startRtspStills(d);
       return;
     }
-    _startStill(d);
+    _startStill(d, forceRemote: cameraAway);
   }
 
   /// Cameras that did not answer from this device lately (while the app thinks it is away): their
@@ -267,14 +269,14 @@ class _CameraViewState extends State<CameraView> {
     );
   }
 
-  void _startStill(CameraDriver d) {
+  void _startStill(CameraDriver d, {bool forceRemote = false}) {
     final spec = widget.tile.read;
     if (spec.str('mode', 'mjpeg') == 'snapshot') {
       _snap(d);
       _timer = Timer.periodic(Duration(seconds: spec.integer('refreshSeconds', 2).clamp(1, 3600)), (_) => _snap(d));
     } else {
       _sub = d
-          .mjpeg(spec.str('path'))
+          .mjpeg(spec.str('path'), forceRemote: forceRemote)
           .listen(
             (f) {
               if (mounted) {
@@ -346,10 +348,15 @@ class _CameraViewState extends State<CameraView> {
                 ..clear()
                 ..addAll(f.tech);
               final router = AppScope.read(context).remote.router;
+              final bridgeHome = d?.s['bridgeHome'];
+              final hasBridgeRoute = router.enabled ||
+                  (bridgeHome is String && bridgeHome.isNotEmpty && router.callHome != null);
               _tech.add(
                 rtspNetworkNote(
-                  bridgeConfigured: router.enabled,
-                  awayFromBridge: router.preferRemote || router.awayFromBridge,
+                  bridgeConfigured: hasBridgeRoute,
+                  awayFromBridge: bridgeHome is String && bridgeHome.isNotEmpty
+                      ? NetHealth.instance.awayFromLan(host)
+                      : router.preferRemote || router.awayFromBridge,
                   cameraAnsweredHere: f.status > 0,
                 ),
               );
@@ -366,7 +373,7 @@ class _CameraViewState extends State<CameraView> {
               if (hasSnap) {
                 // Fall back to the still picture / MJPEG (e.g. RTSP switched off on the camera).
                 if (d != null) _startStill(d);
-              } else if (f.kind == RtspFailKind.unreachable && d != null && router.enabled) {
+              } else if (f.kind == RtspFailKind.unreachable && d != null && hasBridgeRoute) {
                 // Not reachable from here: stills through the home bridge.
                 _startRtspStills(d);
                 if (_error == null) setState(() => _plainNote = false);

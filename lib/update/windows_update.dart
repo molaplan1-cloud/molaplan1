@@ -313,7 +313,25 @@ Future<void> launchUpdater(
     if (start != null) {
       await start(powershell, args);
     } else {
-      await Process.start(powershell, args, mode: ProcessStartMode.detached);
+      final process = await Process.start(powershell, args, mode: ProcessStartMode.detached);
+      // Do not quit the app merely because Windows created a PowerShell process. The updater
+      // must first confirm that the script itself started; otherwise the user is left with an
+      // unexplained stale version and an empty log (the previous behavior).
+      var started = false;
+      for (var attempt = 0; attempt < 40; attempt++) {
+        if (log.existsSync() && log.readAsStringSync().contains('updater started (pid ')) {
+          started = true;
+          break;
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+      }
+      if (!started) {
+        try {
+          process.kill();
+        } catch (_) {}
+        final detail = log.existsSync() ? log.readAsStringSync() : 'update log was not created';
+        throw StateError('PowerShell updater did not confirm startup. $detail');
+      }
     }
   } catch (e) {
     try {
@@ -321,6 +339,10 @@ Future<void> launchUpdater(
         '${DateTime.now().toIso8601String()} updater launch failed: $e\n',
         mode: FileMode.append,
       );
+      for (final name in ['installing.json', 'started-ok.txt']) {
+        final marker = File(p.join(s.work.path, name));
+        if (marker.existsSync()) marker.deleteSync();
+      }
     } catch (_) {}
     throw UpdateFailure('launch', '$e');
   }

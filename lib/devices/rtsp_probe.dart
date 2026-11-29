@@ -112,12 +112,12 @@ String rtspNetworkNote({
 }) {
   final bridge = bridgeConfigured ? 'configured' : 'none';
   if (cameraAnsweredHere) {
-    return "network: bridge $bridge, camera answered on this device's network";
+    return "network: bridge $bridge, camera answered on this device's local network";
   }
   if (awayFromBridge) {
-    return "network: bridge $bridge, this device is not on the home bridge's network";
+    return "network: bridge $bridge, this device is away from the camera's local network";
   }
-  return 'network: bridge $bridge, on the bridge network or unknown';
+  return 'network: bridge $bridge, camera network is local or not yet checked';
 }
 
 String _rtspUrlOf(Uri u) => u.toString().replaceFirst('rtsp://@', 'rtsp://');
