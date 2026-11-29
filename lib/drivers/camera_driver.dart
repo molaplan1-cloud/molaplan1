@@ -278,7 +278,7 @@ class CameraDriver extends Driver {
   }
 
   /// Stream of JPEG frames. Cancel the subscription to stop.
-  Stream<Uint8List> mjpeg(String path) {
+  Stream<Uint8List> mjpeg(String path, {bool forceRemote = false}) {
     late StreamController<Uint8List> out;
     StreamSubscription? sub;
     final c = makeHttpClient(s.flag('allowSelfSigned'));

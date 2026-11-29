@@ -103,8 +103,15 @@ ConnectionConfig? awayLanConnection(AppState st, TileConfig t, [NetHealth? healt
   for (final id in ids) {
     final c = st.connection(id);
     if (c == null || isServiceConnection(c)) continue;
-    // This connection was found/configured on the bridge's LAN. The current PC's LAN can be
-    // different; RemoteRouter sends it through the bridge, so don't grey it out as local-only.
+    // A bridge route is tied to the connection's physical place, not just the one bridge this
+    // device happened to pair with. If the account has that bridge, it is remote-capable.
+    final home = c.settings['bridgeHome'];
+    if (home is String && home.isNotEmpty) {
+      final bridge = st.ownBridges.where((b) => b.home == home).firstOrNull;
+      if (bridge?.grant != null) continue;
+      if (bridge?.self == true && !h.awayFromLan(connectionHost(c.settings))) continue;
+    }
+    // Backward compatibility for configurations made before each connection stored its bridge.
     if (c.settings['viaBridge'] == true && st.remote.isPaired) continue;
     if (h.awayFromLan(connectionHost(c.settings))) return c;
   }

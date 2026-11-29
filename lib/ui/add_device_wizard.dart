@@ -302,7 +302,15 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
   AddContext _ctx() {
     if (widget.driverFor != null) return widget.driverFor!(context);
     final st = AppScope.read(context);
-    return AddContext(driver: st.remote.router.wrap, lang: st.lang);
+    return AddContext(
+      driver: (connection) {
+        final home = picked?.bridgeHome ?? st.place(widget.dashboard?.placeId)?.bridgeHome;
+        if (home != null) connection.settings['bridgeHome'] = home;
+        if (picked?.viaBridge == true) connection.settings['viaBridge'] = true;
+        return st.remote.router.wrap(connection);
+      },
+      lang: st.lang,
+    );
   }
 
   Future<void> _search() async {
@@ -316,15 +324,18 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
     final localRes = <Candidate>[], bridgeRes = <Candidate>[];
     AddDeviceError? err;
     // This device can host its own bridge and still be paired to another site's bridge.
-    final viaBridge = st.remote.isPaired;
+    final selectedHome = st.place(widget.dashboard?.placeId)?.bridgeHome;
+    final bridgeHome = selectedHome ?? st.remote.paired?.home;
+    final canSearchBridge = bridgeHome != null &&
+        st.ownBridges.any((b) => b.home == bridgeHome && b.grant != null);
     // R558: BOTH at once – this device's own network (where the platform allows it) and, when one
     // is set up, the home bridge's network – then merged into one list.
     await Future.wait([
       (widget.finder != null ? widget.finder!(p) : findLocal(p, locals: locals))
           .then(localRes.addAll)
           .catchError((_) {}),
-      if (viaBridge && widget.finder == null)
-        findViaBridge(st.remote.router, p).then(bridgeRes.addAll).catchError((
+      if (canSearchBridge && widget.finder == null)
+        findViaBridge(st.remote.router, p, bridgeHome: bridgeHome).then(bridgeRes.addAll).catchError((
           Object e,
         ) {
           err = explain(e);
@@ -338,7 +349,7 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
     ]);
     setState(() {
       searching = false;
-      searchedBridge = viaBridge;
+      searchedBridge = canSearchBridge;
       foundLocal = merged.where((c) => c.local).length;
       foundBridge = merged.where((c) => c.bridge).length;
       found = merged;
@@ -460,6 +471,7 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
     }
     final addr = addrCtl.text.trim();
     final via = st.remote.isPaired && addressOnOtherNetwork(addr, locals);
+    final placeHome = st.place(widget.dashboard?.placeId)?.bridgeHome;
     if (via && mounted) {
       showSnack(
         context,
@@ -471,7 +483,13 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
       );
     }
     await _pick(
-      Candidate(provider: p.id, address: addr, viaBridge: via, bridge: via),
+      Candidate(
+        provider: p.id,
+        address: addr,
+        viaBridge: via,
+        bridge: via,
+        bridgeHome: placeHome ?? (via ? st.remote.paired?.home : null),
+      ),
     );
   }
 
@@ -532,6 +550,10 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
       }
       final r = await p.connect(ctx, c, creds);
       if (!mounted || _cancel) return;
+      final placeHome = st.place(widget.dashboard?.placeId)?.bridgeHome;
+      final targetHome = c.bridgeHome ?? placeHome ?? (c.viaBridge ? st.remote.paired?.home : null);
+      if (targetHome != null) r.connection.settings['bridgeHome'] = targetHome;
+      if (c.viaBridge) r.connection.settings['viaBridge'] = true;
       connected = r;
       entities = wizEntities(p, r, AppScope.read(context).lang);
       alreadyKeys

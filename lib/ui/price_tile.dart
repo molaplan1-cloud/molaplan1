@@ -177,6 +177,7 @@ class _PriceTileBodyState extends State<PriceTileBody> {
     final zone = widget.tile.read['zone'] as String?;
     final includeVat = widget.tile.priceIncludeVat;
     final includeMargin = widget.tile.priceIncludeMargin;
+    final ownSpotContract = st.config.energy.contract?.energyType == 'spot';
     final pts = _pricePoints(
       widget.data,
       contract: (includeVat && includeMargin) ? st.contractPrices(zone) : null,
@@ -305,7 +306,11 @@ class _PriceTileBodyState extends State<PriceTileBody> {
         'c/kWh',
         stale
             ? tx(context, 'Vanha tieto', 'Old data')
-            : tx(context, 'Hinta nyt', 'Price now'),
+            : (includeVat && includeMargin
+                  ? (ownSpotContract
+                      ? tx(context, 'Oman sopimuksen hinta nyt', 'Your contract price now')
+                      : tx(context, 'Hinta nyt (kokonaishinta)', 'Price now (total)'))
+                  : tx(context, 'Hinta nyt', 'Price now')),
         null,
       ),
       stat(
@@ -513,6 +518,28 @@ class _PriceTileBodyState extends State<PriceTileBody> {
                   ],
                 ),
               ),
+              if (includeVat && includeMargin)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text(
+                    ownSpotContract
+                        ? tx(
+                            context,
+                            'Laskettu sähkösopimuksesi mukaan: pörssi + ALV + marginaali + siirto + vero',
+                            'Calculated from your electricity contract: spot + VAT + margin + transfer + tax',
+                          )
+                        : tx(
+                            context,
+                            'Kokonaishinta. Pörssihinta näkyy yläpalkissa erikseen.',
+                            'Total price. The spot price is shown separately in the top bar.',
+                          ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: text.labelSmall?.copyWith(
+                      color: cs.onSurfaceVariant,
+                    ),
+                  ),
+                ),
               SizedBox(height: short ? 2 : 8),
             ],
             Expanded(child: chart),

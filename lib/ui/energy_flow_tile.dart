@@ -1247,7 +1247,12 @@ class _EnergyFlowDetailPageState extends State<EnergyFlowDetailPage> {
   /// R684: the home bridge's totals (it records continuously); null = not available.
   Future<void> _fetch() async {
     final st = AppScope.read(context);
-    if (st.remote.bridge != null || st.remote.router.client == null) return;
+    final dashboard = st.config.dashboards
+        .where((d) => d.tiles.any((t) => t.id == widget.tile.id))
+        .firstOrNull;
+    final bridgeHome = st.place(dashboard?.placeId)?.bridgeHome ?? st.remote.myHome;
+    if (st.remote.bridge != null && st.remote.myHome == bridgeHome) return;
+    if (bridgeHome == null && st.remote.router.client == null) return;
     final n = ++_ask;
     final t0 = widget.now ?? DateTime.now();
     final (from, to) = flowPeriodRange(_period, t0);
@@ -1261,6 +1266,7 @@ class _EnergyFlowDetailPageState extends State<EnergyFlowDetailPage> {
           spec: {'tile': widget.tile.id, 'from': from.millisecondsSinceEpoch, 'to': to.millisecondsSinceEpoch, 'nodes': nodes},
           timeout: const Duration(seconds: 12),
         ),
+        bridgeHome: bridgeHome,
       );
       if (!mounted || n != _ask || v is! Map || v['nodes'] is! Map) return;
       setState(() {

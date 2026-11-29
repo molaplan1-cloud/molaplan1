@@ -29,6 +29,7 @@ class ScanHit {
     this.mac,
     this.vendor,
     this.viaBridge = false,
+    this.bridgeHome,
     this.type = '',
     this.maker = '',
     Map<String, String>? names,
@@ -110,6 +111,7 @@ class ScanHit {
   String? mac;
   String? vendor;
   final bool viaBridge;
+  String? bridgeHome;
 
   bool get known => kind != 'unknown' && kind != 'http';
 
@@ -151,6 +153,7 @@ class ScanHit {
     if (type.isEmpty) type = o.type;
     if (maker.isEmpty) maker = o.maker;
     if (role.isEmpty) role = o.role;
+    bridgeHome ??= o.bridgeHome;
     location ??= o.location;
     haUuid ??= o.haUuid;
   }
@@ -173,7 +176,7 @@ class ScanHit {
     if (role.isNotEmpty) 'role': role,
   };
 
-  factory ScanHit.fromJson(Map j, {bool viaBridge = false}) => ScanHit(
+  factory ScanHit.fromJson(Map j, {bool viaBridge = false, String? bridgeHome}) => ScanHit(
     ip: '${j['ip']}',
     kind: '${j['kind'] ?? 'unknown'}',
     name: '${j['name'] ?? ''}',
@@ -184,6 +187,7 @@ class ScanHit {
     mac: j['mac'] as String?,
     vendor: j['vendor'] as String?,
     viaBridge: viaBridge,
+    bridgeHome: bridgeHome ?? j['bridgeHome'] as String?,
     type: '${j['type'] ?? ''}',
     maker: '${j['maker'] ?? ''}',
     names: {for (final e in ((j['names'] as Map?) ?? const {}).entries) '${e.key}': '${e.value}'},
@@ -201,6 +205,7 @@ class ScanHit {
     model: kind == 'sonoff' && port == 8081 ? 'DIY' : (kind == 'tasmota' ? 'Tasmota' : model),
     name: name.isEmpty ? null : name,
     viaBridge: viaBridge,
+    bridgeHome: bridgeHome,
   );
 }
 

@@ -7,12 +7,19 @@ import '../drivers/camera_driver.dart';
 import '../drivers/driver.dart';
 import '../drivers/registry.dart';
 import '../models/models.dart';
+import '../devices/rtsp_still.dart';
 import 'protocol.dart';
 import 'remote_client.dart';
 
 /// Where requests currently go. [home] = straight to the devices on the LAN,
 /// [remote] = through the home bridge, [offline] = neither works.
 enum LinkStatus { home, remote, offline }
+
+/// Sends an operation through a specific account home rather than the one this device paired to.
+typedef RouterHomeCall = Future<T> Function<T>(
+  String home,
+  Future<T> Function(RemoteClient client) request,
+);
 
 /// R250: the web app cannot reach home-network devices itself (browsers block plain-HTTP LAN
 /// requests, raw TCP/UDP, Modbus, mDNS and Bluetooth). Such a tile works only in the Molaplan
@@ -43,6 +50,9 @@ class RemoteRouter {
   });
 
   RemoteClient? client;
+
+  /// Uses another bridge from the signed-in account when a connection belongs to another place.
+  RouterHomeCall? callHome;
 
   /// R250: no direct LAN access (the web app): everything goes through the home bridge; without
   /// a bridge a home-network device reports [AppOnlyError].
@@ -102,11 +112,41 @@ class RemoteRouter {
     onChange?.call();
   }
 
-  Future<T> run<T>(Future<T> Function() local, Future<T> Function(RemoteClient) remote, {String? key}) async {
+  Future<T> run<T>(
+    Future<T> Function() local,
+    Future<T> Function(RemoteClient) remote, {
+    String? key,
+    String? bridgeHome,
+  }) async {
     final c = client;
+    final clientMatchesHome = bridgeHome == null || c?.paired.home == bridgeHome;
     if (remoteOnly) {
+      if (bridgeHome != null && !clientMatchesHome) {
+        final call = callHome;
+        if (call == null) throw RemoteUnavailable('not_paired');
+        return call<T>(bridgeHome, remote);
+      }
       if (c == null) throw AppOnlyError('no bridge');
       return _viaRemote(c, remote, null);
+    }
+    // This location belongs to another bridge than the currently paired one. On native apps,
+    // first use the device's own LAN (it may be at that place); otherwise ask that exact bridge.
+    // The global "home/away" indicator describes the paired bridge and must not steer another site.
+    if (bridgeHome != null && !clientMatchesHome) {
+      Object localError;
+      try {
+        return await local().timeout(localTimeout);
+      } catch (e) {
+        if (!isNetworkError(e)) rethrow;
+        localError = e;
+      }
+      final call = callHome;
+      if (call == null) throw localError;
+      try {
+        return await call<T>(bridgeHome, remote);
+      } on RemoteUnavailable catch (e) {
+        throw e.reason == 'not_paired' ? localError : e;
+      }
     }
     if (c == null) return local();
     if (awayFromBridge) {
@@ -144,8 +184,17 @@ class RemoteRouter {
   }
 
   /// Straight through the relay (camera frames while away).
-  Future<T> viaRemote<T>(Future<T> Function(RemoteClient) remote) {
+  Future<T> viaRemote<T>(
+    Future<T> Function(RemoteClient) remote, {
+    String? bridgeHome,
+  }) {
     final c = client;
+    if (bridgeHome != null && c?.paired.home != bridgeHome) {
+      final call = callHome;
+      return call == null
+          ? Future.error(RemoteUnavailable('not_paired'))
+          : call<T>(bridgeHome, remote);
+    }
     if (c == null) return Future.error(remoteOnly ? AppOnlyError('no bridge') : RemoteUnavailable('not_paired'));
     return _viaRemote(c, remote, null);
   }
@@ -211,7 +260,17 @@ class RemoteRouter {
     if (internetOnlyTypes.contains(c.type) && (!remoteOnly || webInternetTypes.contains(c.type))) {
       return createDriver(c);
     }
-    if (remoteOnly && !webDirectTypes.contains(c.type)) return RoutedDriver(_NoLocalDriver(c), this);
+    final home = c.settings['bridgeHome'];
+    if (remoteOnly && !webDirectTypes.contains(c.type)) {
+      return RoutedDriver(
+        _NoLocalDriver(c),
+        this,
+        bridgeHome: home is String && home.isNotEmpty ? home : null,
+      );
+    }
+    if (home is String && home.isNotEmpty) {
+      return RoutedDriver(createDriver(c), this, bridgeHome: home);
+    }
     // t159u: a Bluetooth sensor read by the home bridge (it is the one near the sensor).
     if (c.settings['viaBridge'] == true && client != null) return BridgeOnlyDriver(createDriver(c), this);
     return RoutedDriver(createDriver(c), this);
@@ -254,15 +313,17 @@ class BridgeOnlyDriver extends Driver {
 }
 
 class RoutedDriver extends Driver {
-  RoutedDriver(this.inner, this.router) : super(inner.config);
+  RoutedDriver(this.inner, this.router, {this.bridgeHome}) : super(inner.config);
   final Driver inner;
   final RemoteRouter router;
+  final String? bridgeHome;
 
   @override
   Future<Object?> read(Map<String, dynamic> spec) => router.run(
     () => inner.read(spec),
     (c) => c.call('read', conn: _wire(config), spec: spec),
     key: config.id,
+    bridgeHome: bridgeHome,
   );
 
   @override
@@ -270,11 +331,17 @@ class RoutedDriver extends Driver {
     () => inner.send(spec, value: value),
     (c) => c.call('send', conn: _wire(config), spec: spec, value: value),
     key: config.id,
+    bridgeHome: bridgeHome,
   );
 
   @override
   Future<String> test() async {
-    final v = await router.run<Object?>(inner.test, (c) => c.call('test', conn: _wire(config)), key: config.id);
+    final v = await router.run<Object?>(
+      inner.test,
+      (c) => c.call('test', conn: _wire(config)),
+      key: config.id,
+      bridgeHome: bridgeHome,
+    );
     return router.status == LinkStatus.remote ? '$v (etäyhteys / remote)' : '$v';
   }
 
@@ -350,10 +417,17 @@ class RoutedCameraDriver extends CameraDriver {
   final RemoteRouter router;
 
   Map<String, dynamic> get _c => _wire(config);
+  String? get _bridgeHome {
+    final home = config.settings['bridgeHome'];
+    return home is String && home.isNotEmpty ? home : null;
+  }
+
+  bool get _hasHomeRoute => _bridgeHome != null && router.callHome != null;
 
   /// The camera lives on the home bridge's network (found or typed there): never probe it
   /// from this device, even if the app's "away" state is still unknown.
-  bool get _forceRemote => router.client != null && config.settings['viaBridge'] == true;
+  bool get _forceRemote =>
+      _bridgeHome == null && router.client != null && config.settings['viaBridge'] == true;
 
   @override
   Future<Uint8List> snapshot(String path) async {
@@ -362,18 +436,25 @@ class RoutedCameraDriver extends CameraDriver {
         : await router.run<Object?>(
             () => super.snapshot(path),
             (c) => c.call('snapshot', conn: _c, spec: {'mode': 'snapshot', 'path': path}),
+            bridgeHome: _bridgeHome,
           );
     return v as Uint8List;
   }
 
   @override
   Future<Object?> send(Map<String, dynamic> spec, {Object? value}) => _forceRemote
-      ? router.viaRemote((c) => c.call('send', conn: _c, spec: spec, value: value))
-      : router.run(() => super.send(spec, value: value), (c) => c.call('send', conn: _c, spec: spec, value: value));
+      ? router.viaRemote((c) => c.call('send', conn: _c, spec: spec, value: value), bridgeHome: _bridgeHome)
+      : router.run(
+          () => super.send(spec, value: value),
+          (c) => c.call('send', conn: _c, spec: spec, value: value),
+          bridgeHome: _bridgeHome,
+        );
 
   @override
   Future<String> test() async =>
-      '${await (_forceRemote ? router.viaRemote<Object?>((c) => c.call('test', conn: _c)) : router.run<Object?>(super.test, (c) => c.call('test', conn: _c)))}';
+      '${await (_forceRemote
+          ? router.viaRemote<Object?>((c) => c.call('test', conn: _c), bridgeHome: _bridgeHome)
+          : router.run<Object?>(super.test, (c) => c.call('test', conn: _c), bridgeHome: _bridgeHome))}';
 
   Stream<Uint8List> _remoteFrames(String path, {String mode = 'mjpeg', int stream = 0}) {
     late StreamController<Uint8List> out;
@@ -385,6 +466,7 @@ class RoutedCameraDriver extends CameraDriver {
       try {
         final f = await router.viaRemote<Object?>(
           (c) => c.call('snapshot', conn: _c, spec: {'mode': mode, 'path': path, if (mode == 'rtsp') 'stream': stream}),
+          bridgeHome: _bridgeHome,
         );
         if (!out.isClosed) out.add(f as Uint8List);
       } catch (e) {
@@ -404,26 +486,67 @@ class RoutedCameraDriver extends CameraDriver {
     return out.stream;
   }
 
+  /// Fetch one RTSP still by trying this device's LAN and then the exact bridge assigned to the
+  /// camera's place. The account's currently selected bridge can belong to a different place.
+  Stream<Uint8List> _routedRtspStills({int stream = 0, Duration every = const Duration(seconds: 3)}) {
+    late StreamController<Uint8List> out;
+    Timer? timer;
+    var busy = false;
+    Future<void> grab() async {
+      if (busy || out.isClosed) return;
+      busy = true;
+      try {
+        final url = rtspUrl(sub: true, stream: stream);
+        if (url == null) throw DriverException('No RTSP address');
+        final frame = await router.run<Object?>(
+          () => RtspStill.grab(url),
+          (c) => c.call('snapshot', conn: _c, spec: {'mode': 'rtsp', 'stream': stream}),
+          bridgeHome: _bridgeHome,
+        );
+        if (frame is! Uint8List) throw DriverException('Bridge returned no camera image');
+        if (!out.isClosed) out.add(frame);
+      } catch (e) {
+        if (!out.isClosed) out.addError(e);
+      } finally {
+        busy = false;
+      }
+    }
+
+    out = StreamController<Uint8List>(
+      onListen: () {
+        unawaited(grab());
+        timer = Timer.periodic(every, (_) => unawaited(grab()));
+      },
+      onCancel: () => timer?.cancel(),
+    );
+    return out.stream;
+  }
+
   @override
   Stream<Uint8List> rtspStills({int stream = 0, Duration every = const Duration(seconds: 3)}) {
     if (router.remoteOnly) {
       return router.enabled
           ? _remoteFrames('', mode: 'rtsp', stream: stream)
+          : _hasHomeRoute
+          ? _remoteFrames('', mode: 'rtsp', stream: stream)
           : Stream<Uint8List>.error(AppOnlyError('camera'));
     }
-    if (router.enabled && (_forceRemote || router.preferRemote)) {
+    if ((router.enabled || _hasHomeRoute) && (_forceRemote || router.preferRemote)) {
       return _remoteFrames('', mode: 'rtsp', stream: stream);
     }
+    if (_bridgeHome != null) return _routedRtspStills(stream: stream, every: every);
     return super.rtspStills(stream: stream, every: every);
   }
 
   @override
-  Stream<Uint8List> mjpeg(String path) {
+  Stream<Uint8List> mjpeg(String path, {bool forceRemote = false}) {
     if (router.remoteOnly) {
-      return router.enabled ? _remoteFrames(path) : Stream<Uint8List>.error(AppOnlyError('camera'));
+      return router.enabled || _hasHomeRoute
+          ? _remoteFrames(path)
+          : Stream<Uint8List>.error(AppOnlyError('camera'));
     }
-    if (!router.enabled) return super.mjpeg(path);
-    if (router.preferRemote || _forceRemote) return _remoteFrames(path);
+    if (!router.enabled && !_hasHomeRoute) return super.mjpeg(path);
+    if (forceRemote || router.preferRemote || _forceRemote) return _remoteFrames(path);
     late StreamController<Uint8List> out;
     StreamSubscription? sub;
     out = StreamController<Uint8List>(

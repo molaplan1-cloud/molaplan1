@@ -56,6 +56,7 @@ class RemoteState extends ChangeNotifier {
 
   /// Temporary clients for other homes of the account (swapped in tests).
   RemoteClient Function(PairedHome p) clientFactory = RemoteClient.new;
+  final _homeClients = <String, (String, RemoteClient)>{};
 
   PairedHome? paired;
   BridgeCore? bridge;
@@ -437,12 +438,15 @@ class RemoteState extends ChangeNotifier {
     if (p != null && c != null && p.home == b.home) return f(c);
     final g = b.grant;
     if (g == null) throw RemoteUnavailable('not_paired');
-    final tmp = clientFactory(PairedHome.fromJson(g));
-    try {
-      return await f(tmp);
-    } finally {
-      unawaited(tmp.dispose());
+    final grantKey = jsonEncode(g);
+    var entry = _homeClients[b.home];
+    if (entry == null || entry.$1 != grantKey) {
+      if (entry != null) unawaited(entry.$2.dispose());
+      final next = clientFactory(PairedHome.fromJson(g));
+      entry = (grantKey, next);
+      _homeClients[b.home] = entry;
     }
+    return f(entry.$2);
   }
 
   /// R635: runs [f] against one of the account's bridges (this device's paired one, or a temporary
@@ -538,6 +542,10 @@ class RemoteState extends ChangeNotifier {
     _clientSub?.cancel();
     _bridgeSub?.cancel();
     unawaited(router.client?.dispose());
+    for (final entry in _homeClients.values) {
+      unawaited(entry.$2.dispose());
+    }
+    _homeClients.clear();
     unawaited(bridge?.dispose());
     super.dispose();
   }

@@ -62,6 +62,7 @@ class Candidate {
     this.model = '',
     this.name,
     this.viaBridge = false,
+    this.bridgeHome,
     this.local = false,
     bool? bridge,
   }) : bridge = bridge ?? viaBridge;
@@ -73,6 +74,10 @@ class Candidate {
 
   /// Talk to it THROUGH the home bridge (it was found only there).
   final bool viaBridge;
+
+  /// Exact home that found this device; unlike [viaBridge], this stays useful if the same device
+  /// is also reachable directly from the current network.
+  final String? bridgeHome;
 
   /// R558: found on this device's own network / found by the home bridge. Both can be true (the
   /// same device seen from both); then the app talks to it directly.
@@ -87,6 +92,7 @@ class Candidate {
       model: model ?? this.model,
       name: name ?? this.name,
       viaBridge: b && !l,
+      bridgeHome: bridgeHome ?? this.bridgeHome,
       local: l,
       bridge: b,
     );
@@ -94,14 +100,22 @@ class Candidate {
 
   String get title => (name?.isNotEmpty ?? false) ? name! : (model.isNotEmpty ? model : address);
 
-  Map<String, dynamic> toJson() => {'provider': provider, 'address': address, 'id': id, 'model': model, 'name': ?name};
-  factory Candidate.fromJson(Map j, {bool viaBridge = false}) => Candidate(
+  Map<String, dynamic> toJson() => {
+    'provider': provider,
+    'address': address,
+    'id': id,
+    'model': model,
+    'name': ?name,
+    if (bridgeHome != null) 'bridgeHome': bridgeHome,
+  };
+  factory Candidate.fromJson(Map j, {bool viaBridge = false, String? bridgeHome}) => Candidate(
     provider: '${j['provider'] ?? ''}',
     address: '${j['address'] ?? ''}',
     id: '${j['id'] ?? ''}',
     model: '${j['model'] ?? ''}',
     name: j['name'] as String?,
     viaBridge: viaBridge,
+    bridgeHome: bridgeHome ?? j['bridgeHome'] as String?,
   );
 }
 
