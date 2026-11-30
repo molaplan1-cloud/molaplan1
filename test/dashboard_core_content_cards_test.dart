@@ -49,14 +49,21 @@ void main() {
     await tester.tap(find.text('Tallenna'));
     await tester.pumpAndSettle();
     expect(dashboard.tiles.single.read['url'], 'https://example.com');
+  });
 
+  testWidgets('iframe shows browser fallback in apps', (tester) async {
+    tester.view.physicalSize = const Size(600, 400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final dashboard = state.config.dashboards.first;
+    final card = TileConfig(type: TileType.value, title: 'Ohje', read: {'card': 'iframe', 'url': 'https://example.com'});
     await tester.pumpWidget(wrap(SizedBox(
       width: 400,
       height: 220,
-      child: TileWidget(tile: dashboard.tiles.single, dashboard: dashboard),
+      child: TileWidget(tile: card, dashboard: dashboard),
     )));
     await tester.pumpAndSettle();
-    expect(find.byKey(ValueKey('iframe-open-${dashboard.tiles.single.id}')), findsOneWidget);
+    expect(find.byKey(ValueKey('iframe-open-${card.id}')), findsOneWidget);
   });
 
   testWidgets('calendar card displays only upcoming dated events', (tester) async {

@@ -1192,7 +1192,11 @@ class _TileWidgetState extends State<TileWidget> {
           children: [for (final event in events.take(20)) ListTile(
             dense: true,
             contentPadding: EdgeInsets.zero,
-            leading: Text(DateFormat.MMMd(AppScope.of(context).lang).format(event.$1)),
+            leading: Text(
+              '${event.$1.year.toString().padLeft(4, '0')}-'
+              '${event.$1.month.toString().padLeft(2, '0')}-'
+              '${event.$1.day.toString().padLeft(2, '0')}',
+            ),
             title: Text(event.$2, maxLines: 2, overflow: TextOverflow.ellipsis),
           )],
         )),
