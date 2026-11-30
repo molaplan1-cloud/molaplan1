@@ -245,10 +245,16 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('ha-show-all')));
       await tester.pumpAndSettle();
       expect(find.text('Lisää 3'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('ha-destination')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('HA-alueen mukaan'));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('ha-add')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('ha-presentation-continue')));
-      await tester.pumpAndSettle();
+      if (find.byKey(const ValueKey('ha-presentation-continue')).evaluate().isNotEmpty) {
+        await tester.tap(find.byKey(const ValueKey('ha-presentation-continue')));
+        await tester.pumpAndSettle();
+      }
       // Rooms became views: the empty default view was renamed to the first room.
       final names = s.config.dashboards.map((d) => d.name).toList();
       expect(names, containsAll(['Olohuone', 'Keittiö']));

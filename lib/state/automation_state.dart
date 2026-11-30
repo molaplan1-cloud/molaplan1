@@ -100,6 +100,7 @@ class AutomationState extends ChangeNotifier with WidgetsBindingObserver {
   final received = <PushMessage>[];
 
   bool _started = false;
+  WidgetsBinding? _binding;
   Timer? _pushTimer;
   Timer? _nativeReceivedTimer;
   bool _nativeReceivedBusy = false;
@@ -119,9 +120,16 @@ class AutomationState extends ChangeNotifier with WidgetsBindingObserver {
   Future<void> start() async {
     if (_started) return;
     _started = true;
-    WidgetsBinding.instance.addObserver(this);
+    // AppState is also used by headless integrations and non-widget tests. Automation
+    // processing must still start there; lifecycle hooks are optional until Flutter binds.
+    try {
+      _binding = WidgetsBinding.instance;
+      _binding!.addObserver(this);
+    } catch (_) {
+      _binding = null;
+    }
     await _loadNativeReceived();
-    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+    if (_binding?.lifecycleState == AppLifecycleState.resumed) {
       _startNativeReceivedRefresh();
     }
     local.loadHistory(await app.secretStore.read(historyKey));
@@ -1127,7 +1135,8 @@ class AutomationState extends ChangeNotifier with WidgetsBindingObserver {
   void dispose() {
     if (_disposed) return;
     _disposed = true;
-    WidgetsBinding.instance.removeObserver(this);
+    _binding?.removeObserver(this);
+    _binding = null;
     _nativeReceivedTimer?.cancel();
     _nativeReceivedTimer = null;
     _pushTimer?.cancel();

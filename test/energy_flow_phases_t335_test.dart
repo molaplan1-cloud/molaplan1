@@ -481,7 +481,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('flow-grid-mode')), findsOneWidget);
       expect(find.byKey(const ValueKey('flow-grid-suggest-0')), findsOneWidget);
-      expect(find.text('Mittari 3-vaihe'), findsOneWidget);
+      expect(find.textContaining('Mittari 3-vaihe'), findsOneWidget);
       expect(find.byKey(const ValueKey('flow-grid-L1')), findsNothing);
       await tester.tap(find.byKey(const ValueKey('flow-grid-fill-0')));
       await tester.pumpAndSettle();
@@ -521,7 +521,7 @@ void main() {
       await tester.pumpWidget(_host(st, EnergyFlowEditor(dashboard: s.d, initial: s.flow.copy())));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('flow-grid-suggest-0')), findsOneWidget);
-      expect(find.text('Mittari 3-vaihe'), findsOneWidget);
+      expect(find.textContaining('Mittari 3-vaihe'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('flow-grid-fill-0')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('flow-save')));

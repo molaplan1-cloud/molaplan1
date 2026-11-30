@@ -477,7 +477,7 @@ List<PhaseCandidate> phaseCandidates(Iterable<TileConfig> tiles) {
     final device = _physicalDeviceKey(t);
     final entityStem = _phaseEntityStem(t);
     final group = device != null
-        ? 'device:$device${entityStem == null ? '' : '|entity:$entityStem'}'
+        ? 'device:$device'
         : entityStem != null
         ? 'entity:$entityStem'
         // Native device drivers often expose three tiles without entity/device ids. Group by

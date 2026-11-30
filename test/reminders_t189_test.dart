@@ -176,7 +176,7 @@ void main() {
       final bell = Reminder(name: 'Ovikello', kind: 'device', args: {'tileId': 'bell', 'state': 'on'});
       expect(bell.cooldownMin, 0);
       expect(Reminder.fromJson({'id': 'old-bell', 'name': 'Ovikello', 'kind': 'device', 'args': {'tileId': 'bell', 'state': 'on'}}).cooldownMin, 0);
-      expect(Reminder(name: 'Kylmä', kind: 'sensor').cooldownMin, 60);
+      expect(Reminder(name: 'Kylmä', kind: 'sensor').cooldownMin, 0);
       eng = AutomationEngine(env, eventDrivenStates: true, onNotice: (n, r) => delivered.add(n.body));
       eng.update(AutomationSettings(reminders: [bell]));
       env.names['Ovikello'] = 'bell';

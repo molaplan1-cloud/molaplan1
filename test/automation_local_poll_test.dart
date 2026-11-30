@@ -88,7 +88,8 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 100)); // seed the initial false state
 
     driver.motion = true;
-    await Future<void>.delayed(const Duration(milliseconds: 1250));
+    // Read-only LAN drivers without a change stream use the safe 10-second fallback.
+    await Future<void>.delayed(const Duration(milliseconds: 10250));
 
     expect(driver.actions, ['light']);
     expect(app.automations.local.engine.notices.map((n) => n.title), ['Liikettä havaittu']);

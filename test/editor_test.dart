@@ -117,7 +117,7 @@ void main() {
     )));
     await tester.pumpAndSettle();
 
-    expect(find.text('Valitse laitteet tai lisää uusi.'), findsOneWidget);
+    expect(find.text('Valitse kortit tai lisää uusi.'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('layout-group-children')));
     await tester.pumpAndSettle();
     for (final device in devices.take(5)) {
@@ -199,7 +199,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('layout-group-add-value-card')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('group-child-type-value')));
+    await tester.tap(find.byKey(const ValueKey('add-tile-entity')));
     await tester.pumpAndSettle();
     await tester.enterText(find.widgetWithText(TextField, 'Otsikko'), 'Uusi lämpötila');
     await tester.tap(find.text('Tallenna'));

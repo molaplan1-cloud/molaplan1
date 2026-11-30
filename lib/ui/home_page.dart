@@ -1647,7 +1647,7 @@ class _EditableTileState extends State<_EditableTile> {
               _moveMenu(context, d, t),
               if (!isLayoutGroupCard(t))
                 Tooltip(
-                  message: tx(context, 'Kortin tyyli ja ryhmät', 'Card style and groups'),
+                  message: tx(context, 'Kortin tyyli ja ryhmittely', 'Card style and groups'),
                   child: _mini(
                     context,
                     Icons.dashboard_customize_outlined,

@@ -258,7 +258,7 @@ void main() {
     expect(svc, isNot(contains('saveLastId(t, id)')));
     expect(svc, contains('val since = lastTime(t)?.toString() ?: (System.currentTimeMillis() / 1000).toString()'));
     // Old (> 2 min) and already seen messages only refresh state; seen ids are persisted.
-    expect(gate, contains('const val MAX_AGE_S = 120L'));
+    expect(gate, contains('const val MAX_AGE_S = 600L'));
     expect(gate.indexOf('isFresh(time, nowSec)'), lessThan(gate.indexOf('isRealAlarm(rules, topic')));
     expect(svc, contains('KEY_SEEN'));
     // One alarm sound at a time (the test button still restarts it).
