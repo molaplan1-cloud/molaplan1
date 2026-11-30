@@ -1068,6 +1068,10 @@ class _TileWidgetState extends State<TileWidget> {
         linkUri.hasScheme &&
         const {'http', 'https'}.contains(linkUri.scheme.toLowerCase()) &&
         linkUri.host.isNotEmpty;
+    final canOpenLink = validLink && !widget.editing;
+    void openLink() {
+      if (canOpenLink) unawaited(launchUrl(linkUri, mode: LaunchMode.externalApplication));
+    }
 
     Widget state(String message) => Center(
       child: Column(
@@ -1117,14 +1121,14 @@ class _TileWidgetState extends State<TileWidget> {
         Expanded(
           child: Semantics(
             container: true,
-            explicitChildNodes: true,
+            excludeSemantics: true,
             image: true,
             label: accessibleName.isEmpty ? tx(context, 'Kuva', 'Image') : accessibleName,
+            button: canOpenLink,
+            onTap: canOpenLink ? openLink : null,
             child: InkWell(
               key: ValueKey('picture-open-${t.id}'),
-              onTap: !validLink || widget.editing
-                  ? null
-                  : () => launchUrl(linkUri, mode: LaunchMode.externalApplication),
+              onTap: canOpenLink ? openLink : null,
               child: SizedBox.expand(child: picture),
             ),
           ),
