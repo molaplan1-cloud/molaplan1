@@ -480,7 +480,12 @@ List<PhaseCandidate> phaseCandidates(Iterable<TileConfig> tiles) {
         ? 'device:$device${entityStem == null ? '' : '|entity:$entityStem'}'
         : entityStem != null
         ? 'entity:$entityStem'
-        : 'tile:${t.id}';
+        // Native device drivers often expose three tiles without entity/device ids. Group by
+        // that driver connection; duplicate L1/L2/L3 channels remain ambiguous and are rejected
+        // by the per-phase uniqueness check below.
+        : t.connectionId == null
+        ? 'tile:${t.id}'
+        : 'connection';
     groups.putIfAbsent((t.connectionId, group), () => {})
         .putIfAbsent(i, () => <TileConfig>[])
         .add(t);

@@ -182,7 +182,9 @@ class _TileEditorState extends State<TileEditor> {
     final added = await ConnectionsPage.addNew(context, dashboard: widget.dashboard);
     if (!mounted || added != true) return;
     final occupied = <String>{
-      for (final group in AppScope.read(context).config.dashboards.expand((d) => d.tiles))
+      for (final group in AppScope.read(context).config.dashboards
+          .where((d) => d.placeId == widget.dashboard.placeId)
+          .expand((d) => d.tiles))
         if (group.id != t.id && isLayoutGroupCard(group)) ...layoutGroupChildren(group),
     };
     final newTiles = widget.dashboard.tiles.where((x) =>
@@ -1539,7 +1541,9 @@ class _TileEditorState extends State<TileEditor> {
                 const SizedBox(height: 12),
                 Builder(builder: (context) {
                   final occupied = <String>{
-                    for (final other in AppScope.read(context).config.dashboards.expand((d) => d.tiles))
+                    for (final other in AppScope.read(context).config.dashboards
+                        .where((d) => d.placeId == widget.dashboard.placeId)
+                        .expand((d) => d.tiles))
                       if (other.id != t.id && isLayoutGroupCard(other)) ...layoutGroupChildren(other),
                   };
                   final options = widget.dashboard.tiles.where((x) =>

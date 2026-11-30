@@ -37,6 +37,19 @@ Future<void> showTileCardOptions(BuildContext context, TileConfig tile, Dashboar
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(tile.title, style: Theme.of(sheet).textTheme.titleLarge),
+            ListTile(
+              dense: true,
+              leading: const Icon(Icons.edit_outlined),
+              title: Text(tx(sheet, 'Muokkaa tätä korttia', 'Edit this card')),
+              subtitle: Text(tx(sheet, 'Tila, kuvakkeet ja muut kortin asetukset.', 'State, icons and other card settings.')),
+              onTap: () {
+                Navigator.pop(sheet);
+                Navigator.push<void>(
+                  context,
+                  MaterialPageRoute(builder: (_) => TileEditor(dashboard: dashboard, initial: tile)),
+                );
+              },
+            ),
             if (isMeasurement) ...[
               const SizedBox(height: 8),
               Text(tx(sheet, 'Valitse, miten tämä mittaus näytetään.', 'Choose how to display this measurement.')),

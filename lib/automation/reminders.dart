@@ -38,7 +38,7 @@ class Reminder {
     this.template,
   }) : id = id ?? newAutoId('r'),
        args = args ?? {},
-       cooldownMin = cooldownMin ?? (kind == 'device' ? 0 : 60);
+       cooldownMin = cooldownMin ?? 0;
   final String id;
   String name;
   String kind;
@@ -68,7 +68,7 @@ class Reminder {
     if (!enabled) 'enabled': false,
     if (!push) 'push': false,
     if (priority != 3) 'priority': priority,
-    if (cooldownMin != _defaultReminderCooldown(kind)) 'cooldownMin': cooldownMin,
+    if (cooldownMin != _defaultReminderCooldown()) 'cooldownMin': cooldownMin,
     'template': ?template,
   };
 
@@ -88,7 +88,7 @@ class Reminder {
   Reminder copy() => Reminder.fromJson(toJson());
 }
 
-int _defaultReminderCooldown(String kind) => kind == 'device' ? 0 : 60;
+int _defaultReminderCooldown() => 0;
 
 /// One delivered notification for the general list. [source] 'reminder' or 'heating' (smart
 /// heating's own notices are merged into the same list in the app).

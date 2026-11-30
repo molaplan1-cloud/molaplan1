@@ -322,7 +322,7 @@ class NtfyListenService : Service() {
         seenIds.add(id)
         trimSeen()
         val sp = getSharedPreferences(PREFS, MODE_PRIVATE)
-        val list = (sp.getString(KEY_SEEN, "") ?: "").split(',').filter { it.isNotEmpty() && it != id }.takeLast(199) + id
+        val list = (sp.getString(KEY_SEEN, "") ?: "").split(',').filter { it.isNotEmpty() && it != id }.takeLast(999) + id
         sp.edit().putString(KEY_SEEN, list.joinToString(",")).apply()
     }
 
@@ -503,8 +503,8 @@ class NtfyListenService : Service() {
         @Volatile var appForeground: Boolean = false
 
         private fun trimSeen() {
-            if (seenIds.size > 400) {
-                val extra = seenIds.size - 200
+            if (seenIds.size > 2000) {
+                val extra = seenIds.size - 1000
                 val it = seenIds.iterator()
                 var i = 0
                 while (it.hasNext() && i < extra) { it.next(); it.remove(); i++ }

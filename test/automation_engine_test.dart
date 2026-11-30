@@ -222,6 +222,32 @@ void main() {
     expect(env.acts, ['l1:off', 'l1:off']);
   });
 
+  test('changing a pending state delay cancels the old timer', () async {
+    eng = AutomationEngine(env, eventDrivenStates: true);
+    final first = Automation(
+      name: 'Liikkeettömyys',
+      trigger: Trigger('state', {'tileId': 'motion', 'to': 'on', 'forSeconds': 1}),
+      actions: [ActionStep.tile('l1', 'on')],
+      cooldownMin: 0,
+    );
+    eng.update(AutomationSettings(automations: [first]));
+    await eng.onTileState('motion', 'off');
+    await eng.onTileState('motion', 'on');
+
+    eng.update(AutomationSettings(automations: [
+      Automation(
+        id: first.id,
+        name: first.name,
+        trigger: Trigger('state', {'tileId': 'motion', 'to': 'on', 'forSeconds': 3}),
+        actions: first.actions,
+        cooldownMin: 0,
+      ),
+    ]));
+    await Future<void>.delayed(const Duration(milliseconds: 1200));
+    expect(env.acts, isEmpty, reason: 'the previous one-second timer must not run the updated rule');
+    eng.stop();
+  });
+
   test('time trigger fires once per day, respects weekdays and condition', () async {
     eng.update(
       AutomationSettings(

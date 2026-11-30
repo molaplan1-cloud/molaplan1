@@ -53,7 +53,7 @@ class NtfyAlarmGateTest {
         var notifies = 0
         var n = 0
         for (round in 0 until 6) for ((title, msg, pt) in panel) {
-            val age = 600L + 7000L * round + 60L * n
+            val age = 601L + 7000L * round + 60L * n
             val d = decide(line("id${n++}", now - age, title, msg, pt.first, pt.second, title.startsWith("Hälytyskuva")))
             if (d.action == NtfyAlarmGate.Action.ALARM) alarms++
             if (d.action == NtfyAlarmGate.Action.NOTIFY) notifies++
@@ -95,8 +95,8 @@ class NtfyAlarmGateTest {
 
     @Test
     fun ageLimitAndClockSkew() {
-        assertTrue(NtfyAlarmGate.isFresh(now - 120, now))
-        assertFalse(NtfyAlarmGate.isFresh(now - 121, now))
+        assertTrue(NtfyAlarmGate.isFresh(now - 600, now))
+        assertFalse(NtfyAlarmGate.isFresh(now - 601, now))
         assertFalse(NtfyAlarmGate.isFresh(0, now))
         assertTrue(NtfyAlarmGate.isFresh(now + 60, now))
     }
@@ -144,7 +144,7 @@ class NtfyAlarmGateTest {
         assertTrue(NtfyAlarmGate.shouldRestartSound(playing = false, coalesce = true, msSinceUserSilenced = 61_000))
         assertTrue(NtfyAlarmGate.shouldRestartSound(playing = false, coalesce = true))
         // A replayed (stale) reminder never rings, a seen one never at all.
-        assertEquals(NtfyAlarmGate.Action.STATE_ONLY, decide(line("r2", now - 600, t, m, pt.first, pt.second)).action)
+        assertEquals(NtfyAlarmGate.Action.STATE_ONLY, decide(line("r2", now - 601, t, m, pt.first, pt.second)).action)
         assertEquals(NtfyAlarmGate.Action.STATE_ONLY, decide(line("r1", now - 3, t, m, pt.first, pt.second), seen = setOf("r1")).action)
     }
 

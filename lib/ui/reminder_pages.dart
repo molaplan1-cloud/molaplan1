@@ -848,18 +848,28 @@ class _ReminderEditPageState extends State<ReminderEditPage> {
                       onChanged: (v) => setState(() => r.priority = v ?? 3),
                     ),
                   ),
-                  if (r.kind == 'sensor' || r.kind == 'device')
-                    TextFormField(
-                      key: const ValueKey('rem-cooldown'),
-                      initialValue: '${r.cooldownMin}',
-                      keyboardType: TextInputType.number,
-                      decoration: InputDecoration(
-                        labelText: tx(context, 'Rajoita saman ehdon toistoa', 'Limit repeats of the same condition'),
-                        suffixText: 'min',
-                        helperText: tx(context, '0 = ei rajoitusta; jokainen uusi tilamuutos ilmoitetaan.', '0 = no limit; notify for every new state change.'),
-                      ),
-                      onChanged: (v) => r.cooldownMin = int.tryParse(v) ?? r.cooldownMin,
+                  if (r.kind == 'sensor' || r.kind == 'device') ...[
+                    SwitchListTile(
+                      key: const ValueKey('rem-cooldown-enabled'),
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(tx(context, 'Rajoita toistuvia ilmoituksia', 'Limit repeated notifications')),
+                      subtitle: Text(tx(context, 'Oletuksena jokainen uusi tilamuutos ilmoitetaan.', 'Off by default; every new state change is reported.')),
+                      value: r.cooldownMin > 0,
+                      onChanged: (enabled) => setState(() => r.cooldownMin = enabled ? 10 : 0),
                     ),
+                    if (r.cooldownMin > 0)
+                      TextFormField(
+                        key: const ValueKey('rem-cooldown'),
+                        initialValue: '${r.cooldownMin}',
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: tx(context, 'Odota ennen saman ilmoituksen toistoa', 'Wait before repeating the same notification'),
+                          suffixText: 'min',
+                          helperText: tx(context, 'Tilamuutos ilmoitetaan silti heti.', 'State changes are still reported immediately.'),
+                        ),
+                        onChanged: (v) => r.cooldownMin = int.tryParse(v) ?? r.cooldownMin,
+                      ),
+                  ],
                   if (r.kind == 'price' || r.kind == 'price_high' || r.kind == 'forecast')
                     ListTile(
                       key: const ValueKey('rem-after'),

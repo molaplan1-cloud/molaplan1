@@ -255,8 +255,9 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
           ? '${uri!.scheme.toLowerCase()}://${uri.host.toLowerCase()}:${uri.hasPort ? uri.port : (uri.scheme == 'https' ? 443 : 80)}'
           : '';
     }
-    final sameServer = origin(cameraConnection!.settings['baseUrl']) ==
-        origin(widget.connection.settings['baseUrl']);
+    final cameraOrigin = origin(cameraConnection!.settings['baseUrl']);
+    final haOrigin = origin(widget.connection.settings['baseUrl']);
+    final sameServer = cameraOrigin.isNotEmpty && cameraOrigin == haOrigin;
     final oldToken = cameraConnection.secrets['token'] ?? '';
     final haToken = widget.connection.secrets['token'] ?? '';
     return sameServer && oldToken.isNotEmpty && oldToken == haToken;

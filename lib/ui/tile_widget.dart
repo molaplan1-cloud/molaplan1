@@ -41,6 +41,7 @@ import '../core/plat.dart';
 import 'web_info.dart';
 import 'embedded_web_frame.dart';
 import 'tile_visuals.dart';
+import 'tile_card_options.dart' show showTileCardOptions;
 import 'weather_tile.dart';
 import 'log_pages.dart' show LogTileView, openTileLog;
 import '../log/log_def.dart' show canLogTile, isLogViewTile;
@@ -793,6 +794,16 @@ class _TileWidgetState extends State<TileWidget> {
                     ? tx(context, 'Lisää loki / trendi', 'Add log / trend')
                     : tx(context, 'Loki / trendi', 'Log / trend'),
               ),
+            ),
+          if (widget.dashboard != null)
+            TextButton.icon(
+              key: const ValueKey('tile-card-options'),
+              onPressed: () async {
+                Navigator.pop(c);
+                if (context.mounted) await showTileCardOptions(context, t, widget.dashboard!);
+              },
+              icon: const Icon(Icons.dashboard_customize_outlined),
+              label: Text(tx(context, 'Kortin tyyli ja ryhmittely', 'Card style and groups')),
             ),
           if (launcherSupported)
             TextButton(

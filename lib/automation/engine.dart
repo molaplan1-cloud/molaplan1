@@ -207,8 +207,40 @@ class AutomationEngine {
   Duration _baseEvery = const Duration(seconds: 30);
 
   void update(AutomationSettings s) {
+    final previous = settings.automations;
     settings = s;
     _state.removeWhere((k, _) => !s.automations.any((a) => a.id == k));
+    for (final id in List<String>.of(_stateDelayTimers.keys)) {
+      final oldRule = previous.where((a) => a.id == id).firstOrNull;
+      final newRule = s.automations.where((a) => a.id == id && a.enabled).firstOrNull;
+      final oldDelay = (oldRule?.trigger.args['forSeconds'] as num?)?.toInt() ?? 0;
+      final newDelay = (newRule?.trigger.args['forSeconds'] as num?)?.toInt() ?? 0;
+      final targetChanged = oldRule == null ||
+          newRule == null ||
+          oldRule.trigger.kind != newRule.trigger.kind ||
+          oldRule.trigger.tileId != newRule.trigger.tileId ||
+          oldRule.trigger.args['to'] != newRule.trigger.args['to'];
+      if (newRule == null || targetChanged || oldDelay != newDelay) {
+        _stateDelayTimers.remove(id)?.cancel();
+        final state = _state[id];
+        if (targetChanged && state != null) {
+          state
+            ..last = null
+            ..stateSince = null
+            ..stateDelayFired = false;
+        } else if (newRule != null &&
+            newDelay > 0 &&
+            state?.last == true &&
+            state?.stateSince != null &&
+            state?.stateDelayFired != true) {
+          _scheduleStateDelay(newRule, newRule.trigger.tileId, newDelay, state!.stateSince!);
+        } else if (newDelay <= 0 && state != null) {
+          state
+            ..stateSince = null
+            ..stateDelayFired = false;
+        }
+      }
+    }
     final ids = {for (final r in s.reminders) r.id};
     remFired.removeWhere((k, _) => !ids.contains(k.startsWith('edge:') ? k.substring(5) : k));
     _remSlowAt = null; // re-check prices / forecast at once after a change
@@ -348,6 +380,8 @@ class AutomationEngine {
       if (identical(_stateDelayTimers[automation.id], timer)) _stateDelayTimers.remove(automation.id);
       final current = settings.automations.where((a) => a.id == automation.id && a.enabled).firstOrNull;
       if (current == null || current.trigger.kind != 'state' || current.trigger.tileId != tileId) return;
+      final currentDelay = (current.trigger.args['forSeconds'] as num?)?.toInt() ?? 0;
+      if (currentDelay != seconds) return;
       final state = _st(current.id);
       if (state.stateDelayFired || state.stateSince != since) return;
       try {
