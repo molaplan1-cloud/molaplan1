@@ -1759,7 +1759,7 @@ class _EnergyFlowEditorState extends State<EnergyFlowEditor> {
       ...f.batterySum.ids,
       ...f.homeSum.ids,
       for (final e in f.evs) ...e.sum.ids,
-      for (final c in f.consumers) ...f.consumerSum(c).ids.skip(1),
+      for (final c in f.consumers) ...f.consumerSum(c).ids.where((id) => id != c),
     };
     return [
       for (final x in _power)
@@ -1936,8 +1936,9 @@ class _EnergyFlowEditorState extends State<EnergyFlowEditor> {
     final cands = phaseCandidates(power);
     String candName(PhaseCandidate c) {
       final conn = st.connection(c.connectionId)?.name.trim() ?? '';
-      if (conn.isNotEmpty) return conn;
-      return c.ids.map((id) => flowNameOf(st, id)).join(' / ');
+      final readings = c.ids.map((id) => flowNameOf(st, id)).join(' / ');
+      if (conn.isEmpty) return readings;
+      return '$conn · $readings';
     }
 
     return [
@@ -1962,12 +1963,12 @@ class _EnergyFlowEditorState extends State<EnergyFlowEditor> {
             child: ListTile(
               dense: true,
               leading: const Icon(Icons.auto_awesome_outlined),
-              title: Text(tx(context, 'Kolme vaihetta löytyi', 'Three phases found')),
+              title: Text(tx(context, 'Koko kohteen 3-vaihemittaus löytyi', 'Whole-site three-phase reading found')),
               subtitle: Text(candName(c), maxLines: 2, overflow: TextOverflow.ellipsis),
               trailing: FilledButton.tonal(
                 key: ValueKey('flow-grid-fill-$i'),
                 onPressed: () => setState(() => f.gridSum = PowerSum.threePhase(c.ids)),
-                child: Text(tx(context, 'Täytä L1–L3', 'Fill L1–L3')),
+                child: Text(tx(context, 'Käytä L1–L3 summana', 'Use L1–L3 total')),
               ),
             ),
           ),
@@ -1997,8 +1998,8 @@ class _EnergyFlowEditorState extends State<EnergyFlowEditor> {
           child: Text(
             tx(
               context,
-              'Verkon teho on vaiheiden summa. Jos jokin vaihe puuttuu tai ei päivity, summa näytetään osittaisena (*).',
-              'The grid power is the sum of the phases. If a phase is missing or does not update, the total is shown as partial (*).',
+              'Koko kohteen verkkoteho lasketaan L1-, L2- ja L3-vaiheen summana. Jos jokin vaihe puuttuu tai ei päivity, summa näytetään osittaisena (*).',
+              'Whole-site grid power is the sum of phases L1, L2 and L3. If a phase is missing or does not update, the total is shown as partial (*).',
             ),
             style: Theme.of(context).textTheme.bodySmall,
           ),
@@ -2196,11 +2197,11 @@ class _EnergyFlowEditorState extends State<EnergyFlowEditor> {
                     ),
                   ),
                 _section(
-                  tx(context, 'Laitteet', 'Devices'),
+                  tx(context, 'Laitteet · valittuja ${f.consumers.length}', 'Devices · ${f.consumers.length} selected'),
                   tx(
                     context,
-                    'Näytä yksittäisiä laitteita kodin vieressä. Vakiotehoiselle laitteelle (esim. lämmitin, sauna, pumppu) voit asettaa nimellistehon sen kytkinruudun asetuksissa (Lisäasetukset); sen kulutus näkyy silloin arviona (≈).',
-                    'Show single devices next to the home. For a constant-power device (e.g. a heater, sauna or pump) you can set a nominal power in its switch tile settings (Advanced); its use then shows as an estimate (≈).',
+                    'Valitse alla rastilla laitteet, jotka haluat näyttää omana kuluttajana. Valittu laite näkyy myös silloin, kun se on päällä. Vakiotehoiselle laitteelle (esim. lämmitin, sauna, pumppu) voit asettaa nimellistehon sen kytkinruudun asetuksissa (Lisäasetukset); kulutus näkyy silloin arviona (≈).',
+                    'Tick the devices you want to show as individual consumers. A selected device remains visible while it is on. For a constant-power device (e.g. heater, sauna, pump), set nominal power in its switch tile settings (Advanced); use then appears as an estimate (≈).',
                   ),
                 ),
                 if (consumers.isEmpty)
@@ -2235,7 +2236,19 @@ class _EnergyFlowEditorState extends State<EnergyFlowEditor> {
                         label: Text(tx(context, 'Käytä verkon mittauksena', 'Use as the grid measurement')),
                       ),
                     ),
-                  if (f.consumers.contains(x.id) && x.type == TileType.value)
+                  if (f.consumers.contains(x.id) && (x.type == TileType.value || x.type == TileType.toggle)) ...[
+                    if (x.type == TileType.toggle)
+                      Padding(
+                        padding: const EdgeInsets.only(left: 12, top: 4),
+                        child: Text(
+                          tx(
+                            context,
+                            'Erillinen W-anturi korvaa kytkimen nimellistehoarvion.',
+                            'A separate W sensor replaces the switch’s nominal power estimate.',
+                          ),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
                     ..._sumRows(
                       'flow-consumer-${x.id}',
                       '',
@@ -2244,6 +2257,7 @@ class _EnergyFlowEditorState extends State<EnergyFlowEditor> {
                       adv: adv,
                       withFirst: false,
                     ),
+                  ],
                 ],
                 // R673–R676 (t336u): appearance – the simple choices up front, the rest folded.
                 _section(tx(context, 'Ulkoasu', 'Appearance'), null),

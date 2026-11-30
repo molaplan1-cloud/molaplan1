@@ -62,18 +62,6 @@ Future<void> showAddSheet(BuildContext context, {Dashboard? dashboard}) async {
             ),
             const SizedBox(height: 10),
             _Choice(
-              key: const ValueKey('add-choice-layout-group'),
-              icon: Icons.dashboard_customize_outlined,
-              title: tx(c, 'Ryhmitä laitteita', 'Group devices'),
-              desc: tx(
-                c,
-                'Luo oma ruudukko, vaakapino tai pystypino ja valitse laitteet sen sisään. Muut näkymän laitteet eivät siirry.',
-                'Create a grid, horizontal stack or vertical stack and choose the devices inside it. Other dashboard devices stay where they are.',
-              ),
-              onTap: () => Navigator.pop(c, 'layout-group'),
-            ),
-            const SizedBox(height: 10),
-            _Choice(
               key: const ValueKey('add-choice-automation'),
               icon: Icons.auto_mode,
               title: tx(c, 'Luo automaatio', 'Create automation'),
@@ -94,67 +82,9 @@ Future<void> showAddSheet(BuildContext context, {Dashboard? dashboard}) async {
     await ConnectionsPage.addNew(context, dashboard: d);
   } else if (pick == 'automation') {
     await showAutomationStart(context, dashboard: d);
-  } else if (pick == 'layout-group') {
-    await showLayoutGroupSheet(context, d);
   } else {
     await showServiceTileSheet(context, d);
   }
-}
-
-Future<void> showLayoutGroupSheet(BuildContext context, Dashboard dashboard) async {
-  final card = await showModalBottomSheet<String>(
-    context: context,
-    showDragHandle: true,
-    builder: (c) => SafeArea(
-      child: ListView(
-        shrinkWrap: true,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-            child: Text(tx(c, 'Millaisen ryhmän luot?', 'Choose a group layout'), style: Theme.of(c).textTheme.titleMedium),
-          ),
-          for (final (id, titleFi, titleEn, descFi, descEn, icon) in [
-            ('entities', 'Entiteetit', 'Entities', 'Näytä useita laitteita tiiviinä tilalistana.', 'Show several devices in a compact state list.', Icons.list_alt_outlined),
-            ('entity_filter', 'Entiteettisuodatin', 'Entity filter', 'Näytä valitut laitteet vain niiden tilan mukaan.', 'Show selected devices only when their state matches.', Icons.filter_alt_outlined),
-            ('grid', 'Ruudukko', 'Grid', 'Laitteet omiin ruutuihin vierekkäin.', 'Devices in their own cells.', Icons.grid_view_outlined),
-            ('horizontal_stack', 'Vaakapino', 'Horizontal stack', 'Laitteet vierekkäin yhdellä rivillä.', 'Devices side by side in one row.', Icons.view_week_outlined),
-            ('vertical_stack', 'Pystypino', 'Vertical stack', 'Laitteet allekkain samassa sarakkeessa.', 'Devices stacked in one column.', Icons.view_agenda_outlined),
-          ])
-            ListTile(
-              key: ValueKey('add-group-$id'),
-              leading: Icon(icon),
-              title: Text(tx(c, titleFi, titleEn)),
-              subtitle: Text(tx(c, descFi, descEn)),
-              onTap: () => Navigator.pop(c, id),
-            ),
-        ],
-      ),
-    ),
-  );
-  if (card == null || !context.mounted) return;
-  final title = switch (card) {
-    'entities' => tx(context, 'Entiteetit', 'Entities'),
-    'entity_filter' => tx(context, 'Entiteettisuodatin', 'Entity filter'),
-    'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
-    'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
-    _ => tx(context, 'Ruudukko', 'Grid'),
-  };
-  await Navigator.push<void>(
-    context,
-    MaterialPageRoute(
-      builder: (_) => TileEditor(
-        dashboard: dashboard,
-        isNew: true,
-        initial: TileConfig(
-          type: TileType.value,
-          title: title,
-          read: {'card': card, 'children': <String>[]},
-          colSpan: 2,
-          rowSpan: card == 'grid' || card == 'entities' ? 2 : 1,
-        ),
-      ),
-    ),
-  );
 }
 
 class _ServiceTile {
@@ -376,44 +306,19 @@ const _serviceTiles = [
     group: 'content',
   ),
   _ServiceTile(
-    'entities', Icons.list_alt_outlined, Color(0xFF8FA8C7),
-    'Entiteetit', 'Entities',
-    'Näytä valitut laitteet ja niiden tilat tiiviinä listana.', 'Show selected devices and their states in a compact list.',
-    group: 'layout',
-  ),
-  _ServiceTile(
-    'entity_filter', Icons.filter_alt_outlined, Color(0xFF8FA8C7),
-    'Entiteettisuodatin', 'Entity filter',
-    'Näytä vain valitut laitteet, joiden tila on päällä tai pois.', 'Show only selected devices whose state is on or off.',
-    group: 'layout',
-  ),
-  _ServiceTile(
-    'horizontal_stack', Icons.view_week_outlined, Color(0xFF8FA8C7),
-    'Vaakapino', 'Horizontal stack',
-    'Ryhmitä valitsemasi kortit samaan riviin.', 'Group selected cards in one row.',
-    group: 'layout',
-  ),
-  _ServiceTile(
-    'vertical_stack', Icons.view_agenda_outlined, Color(0xFF8FA8C7),
-    'Pystypino', 'Vertical stack',
-    'Ryhmitä valitsemasi kortit samaan sarakkeeseen.', 'Group selected cards in one column.',
-    group: 'layout',
-  ),
-  _ServiceTile(
-    'grid', Icons.grid_view_outlined, Color(0xFF8FA8C7),
-    'Ruudukko', 'Grid',
-    'Ryhmitä valitsemasi kortit omaan ruudukkoon.', 'Group selected cards in a grid.',
-    group: 'layout',
-  ),
-  _ServiceTile(
     'conditional', Icons.filter_alt_outlined, Color(0xFF8FA8C7),
     'Ehdollinen', 'Conditional',
     'Näytä valitut kortit vain, kun laitteen tila täsmää.', 'Show selected cards only when a device state matches.',
-    group: 'layout',
+    group: 'service',
   ),
 ];
 
-Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
+Future<List<String>> showServiceTileSheet(
+  BuildContext context,
+  Dashboard d, {
+  bool insideGroup = false,
+}) async {
+  final before = d.tiles.map((tile) => tile.id).toSet();
   final id = await showModalBottomSheet<String>(
     context: context,
     showDragHandle: true,
@@ -426,19 +331,17 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
           children: [
             Text(tx(c, 'Lisää kortti näkymään', 'Add a card to the dashboard'), style: Theme.of(c).textTheme.titleLarge),
             const SizedBox(height: 12),
-            for (final group in ['device', 'service', 'content', 'layout']) ...[
+            for (final group in ['device', 'service', 'content']) ...[
               Padding(
                 padding: const EdgeInsets.fromLTRB(2, 10, 2, 8),
                 child: Text(
                   tx(context, switch (group) {
                     'device' => 'Laitteet ja ohjaus',
                     'content' => 'Teksti ja perustiedot',
-                    'layout' => 'Korttien ryhmittely',
                     _ => 'Palvelut ja erikoiskortit',
                   }, switch (group) {
                     'device' => 'Devices and controls',
                     'content' => 'Text and basic information',
-                    'layout' => 'Group cards',
                     _ => 'Services and special cards',
                   }),
                   style: Theme.of(context).textTheme.titleSmall,
@@ -467,7 +370,7 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
       ),
     ),
   );
-  if (!context.mounted || id == null) return;
+  if (!context.mounted || id == null) return const [];
   Future<void> template(String tid) async {
     final t = deviceTemplates.where((t) => t.id == tid).firstOrNull;
     if (t == null) return;
@@ -600,7 +503,7 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
       if (conn == null) {
         // Nothing to measure yet: a device first.
         await ConnectionsPage.addNew(context, dashboard: d);
-        return;
+        return _newTileIds(d, before, insideGroup);
       }
       await Navigator.push<bool>(
         context,
@@ -628,7 +531,13 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
     case 'history_graph':
       await addDashboardLog(context, d, kind: LogKind.trend);
   }
+  return _newTileIds(d, before, insideGroup);
 }
+
+List<String> _newTileIds(Dashboard dashboard, Set<String> before, bool insideGroup) => [
+  for (final tile in dashboard.tiles)
+    if (!before.contains(tile.id) && (!insideGroup || !isLayoutGroupCard(tile))) tile.id,
+];
 
 class _Choice extends StatelessWidget {
   const _Choice({super.key, required this.icon, required this.title, required this.desc, required this.onTap});

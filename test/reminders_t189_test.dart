@@ -36,6 +36,16 @@ void main() {
   final d25 = DateTime(2026, 11, 25), d26 = DateTime(2026, 11, 26);
 
   group('model and templates', () {
+    test('repeat limit is off by default for all reminder kinds and stays opt-in', () {
+      for (final kind in reminderKinds) {
+        final reminder = Reminder(name: 'x', kind: kind);
+        expect(reminder.cooldownMin, 0, reason: kind);
+        expect(Reminder.fromJson(reminder.toJson()).cooldownMin, 0, reason: kind);
+      }
+      final limited = Reminder.fromJson({'id': 'old', 'name': 'x', 'kind': 'device', 'cooldownMin': 5});
+      expect(limited.cooldownMin, 5, reason: 'an explicitly chosen repeat limit is retained');
+    });
+
     test('JSON round trip inside AutomationSettings; four templates', () {
       final r = reminderFromTemplate('fireplace_tomorrow', now: d25);
       final s = AutomationSettings(
@@ -166,7 +176,7 @@ void main() {
       final bell = Reminder(name: 'Ovikello', kind: 'device', args: {'tileId': 'bell', 'state': 'on'});
       expect(bell.cooldownMin, 0);
       expect(Reminder.fromJson({'id': 'old-bell', 'name': 'Ovikello', 'kind': 'device', 'args': {'tileId': 'bell', 'state': 'on'}}).cooldownMin, 0);
-      expect(Reminder(name: 'Kylmä', kind: 'sensor').cooldownMin, 60);
+      expect(Reminder(name: 'Kylmä', kind: 'sensor').cooldownMin, 0);
       eng = AutomationEngine(env, eventDrivenStates: true, onNotice: (n, r) => delivered.add(n.body));
       eng.update(AutomationSettings(reminders: [bell]));
       env.names['Ovikello'] = 'bell';

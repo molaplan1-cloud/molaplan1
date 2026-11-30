@@ -20,6 +20,7 @@ import 'package:molaplan/ui/app_scope.dart';
 import 'package:molaplan/ui/measure_view.dart';
 import 'package:molaplan/ui/theme.dart';
 import 'package:molaplan/ui/tile_editor.dart';
+import 'package:molaplan/ui/tile_card_options.dart';
 import 'package:molaplan/ui/icons.dart';
 
 class _Drv extends Driver {
@@ -196,21 +197,35 @@ void main() {
         state: st,
         child: MaterialApp(
           theme: molaplanTheme(),
-          home: TileEditor(dashboard: d, initial: t.copy()),
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () => showTileCardOptions(context, d.tiles.firstWhere((x) => x.id == 'p1'), d),
+                child: const Text('open card options'),
+              ),
+            ),
+          ),
         ),
       ),
     );
     await tester.pumpAndSettle();
     expect(st.config.advanced, isFalse);
-    expect(find.text('Näyttötapa'), findsOneWidget);
+    await tester.tap(find.text('open card options'));
+    await tester.pumpAndSettle();
+    expect(find.text('Valitse, miten tämä mittaus näytetään.'), findsOneWidget);
+    await tester.tap(find.text('Mittari ja trendi'));
+    await tester.pumpAndSettle();
+    expect(st.config.dashboards.first.tiles.firstWhere((x) => x.id == 'p1').display, 'gauge_trend');
+    await tester.tap(find.text('open card options'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Muokkaa tätä korttia'));
+    await tester.pumpAndSettle();
     expect(find.text('bolt'), findsNothing);
     expect(find.text('Sähkö / teho'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('icon-picker')));
     await tester.pumpAndSettle();
     expect(find.text('Lämpötila'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('icon-thermostat')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('display-gauge_trend')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('6 h'));
     await tester.pumpAndSettle();

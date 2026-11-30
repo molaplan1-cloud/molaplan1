@@ -268,6 +268,7 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
   int added = 0;
   Map<String, String> creds = {};
   bool _cancel = false;
+  String? targetDashboardId;
 
   bool get cloud => p.kind == ProviderKind.cloud;
   String get brand => p.name(AppScope.read(context).lang);
@@ -275,6 +276,7 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
   @override
   void initState() {
     super.initState();
+    targetDashboardId = widget.dashboard?.id;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final st = AppScope.read(context);
       if (widget.initial != null) {
@@ -320,9 +322,19 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
       searching = true;
       searchError = null;
     });
-    locals = await (widget.locals ?? localIPv4s)();
+    try {
+      locals = await (widget.locals ?? localIPv4s)();
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        searching = false;
+        manual = true;
+        searchError = explain(e);
+      });
+      return;
+    }
     final localRes = <Candidate>[], bridgeRes = <Candidate>[];
-    AddDeviceError? err;
+    AddDeviceError? localErr, bridgeErr;
     // This device can host its own bridge and still be paired to another site's bridge.
     final selectedHome = st.place(widget.dashboard?.placeId)?.bridgeHome;
     final bridgeHome = selectedHome ?? st.remote.paired?.home;
@@ -333,12 +345,14 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
     await Future.wait([
       (widget.finder != null ? widget.finder!(p) : findLocal(p, locals: locals))
           .then(localRes.addAll)
-          .catchError((_) {}),
+          .catchError((Object e) {
+            localErr = explain(e);
+          }),
       if (canSearchBridge && widget.finder == null)
         findViaBridge(st.remote.router, p, bridgeHome: bridgeHome).then(bridgeRes.addAll).catchError((
           Object e,
         ) {
-          err = explain(e);
+          bridgeErr = explain(e);
         }),
     ]);
     if (!mounted) return;
@@ -353,7 +367,7 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
       foundLocal = merged.where((c) => c.local).length;
       foundBridge = merged.where((c) => c.bridge).length;
       found = merged;
-      searchError = found.isEmpty ? err : null;
+      searchError = found.isEmpty ? localErr ?? bridgeErr : null;
       if (found.isEmpty) manual = true;
     });
   }
@@ -625,14 +639,15 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
       );
       return;
     }
-    final d = widget.dashboard ?? st.config.dashboards.first;
+    final requested = widget.dashboard ?? st.config.dashboards.first;
+    final d = st.config.dashboards.where((x) => x.id == targetDashboardId).firstOrNull ?? requested;
     if (!await confirmNoDuplicates(context, d, tiles, extra: [r.connection]) ||
         !mounted) {
       return;
     }
     await st.applyTemplate(
       TemplateResult([r.connection], tiles),
-      into: widget.dashboard,
+      into: d,
     );
     added = tiles.length;
     _go(WizStep.done);
@@ -1039,7 +1054,8 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
           icon: Icons.error_outline,
           color: Colors.orange,
           text:
-              '${problemText(context, searchError!.problem, brand: brand).$1}\n${problemText(context, searchError!.problem, brand: brand).$2}',
+              '${problemText(context, searchError!.problem, brand: brand).$1}\n${problemText(context, searchError!.problem, brand: brand).$2}'
+              '${searchError!.detail.isEmpty ? '' : '\n\n${searchError!.detail}'}',
         ),
       if (searching)
         Padding(
@@ -1510,7 +1526,15 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
 
   List<Widget> _choose(BuildContext context) {
     final r = connected!;
-    final lang = AppScope.read(context).lang;
+    final st = AppScope.read(context);
+    final lang = st.lang;
+    final initialDashboard = widget.dashboard ?? st.config.dashboards.first;
+    final destinationRooms = st.config.dashboards
+        .where((dashboard) => dashboard.placeId == initialDashboard.placeId)
+        .toList();
+    final selectedDashboardId = destinationRooms.any((dashboard) => dashboard.id == targetDashboardId)
+        ? targetDashboardId
+        : initialDashboard.id;
     final extrasList = entities.where((e) => e.index > 0).toList();
     final light = r.items.any((i) => i.kind == 'light');
     // t165u: devices with both get 'Mittaukset' and 'Ohjaukset' as separate groups.
@@ -1543,6 +1567,26 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
           'Pick what goes on the home view and name them.',
         ),
       ),
+      if (destinationRooms.length > 1) ...[
+        const SizedBox(height: 8),
+        DropdownButtonFormField<String>(
+          key: const ValueKey('wiz-destination-room'),
+          initialValue: selectedDashboardId,
+          decoration: InputDecoration(
+            labelText: tx(context, 'Lisää paikkaan ja huoneeseen', 'Add to place and room'),
+            helperText: tx(
+              context,
+              'Laitteet lisätään Molaplanin huoneeseen. Home Assistantin alueita ei luoda tänne automaattisesti.',
+              'Devices are added to a Molaplan room. Home Assistant areas are not created here automatically.',
+            ),
+          ),
+          items: [
+            for (final room in destinationRooms)
+              DropdownMenuItem(value: room.id, child: Text(room.name)),
+          ],
+          onChanged: (value) => setState(() => targetDashboardId = value),
+        ),
+      ],
       for (final w in (r.data['warnings'] as List?) ?? const [])
         _banner(
           context,

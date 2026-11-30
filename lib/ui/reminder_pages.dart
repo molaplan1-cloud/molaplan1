@@ -35,6 +35,57 @@ String reminderKindLabel(BuildContext context, String k) => switch (k) {
   _ => k,
 };
 
+List<(String, String)> _entityStateChoices(BuildContext context, TileConfig tile) {
+  if (tile.read['security'] == true) {
+    return [
+      ('disarmed', tx(context, 'Valvonta pois', 'Disarmed')),
+      ('exitDelay', tx(context, 'Poistumisviive', 'Exit delay')),
+      ('armed', tx(context, 'Valvonta päällä', 'Armed')),
+      ('armedHome', tx(context, 'Valvonta päällä kotona', 'Armed at home')),
+      ('entryDelay', tx(context, 'Tuloviive', 'Entry delay')),
+      ('triggered', tx(context, 'Hälytys', 'Alarm')),
+      ('offline', tx(context, 'Ei vastaa', 'Not responding')),
+    ];
+  }
+  final labels = <String, String>{};
+  for (final part in tile.valueMap.split(RegExp(r'[;\n]'))) {
+    final i = part.indexOf('=');
+    if (i <= 0) continue;
+    final value = part.substring(0, i).trim();
+    final label = part.substring(i + 1).trim();
+    if (value.isNotEmpty) labels[value] = label.isEmpty ? value : label;
+  }
+  // HA alarm_control_panel exposes these canonical states. Keep them available even on tiles
+  // created before their display labels were updated.
+  if ('${tile.read['entityId'] ?? ''}'.startsWith('alarm_control_panel.')) {
+    final alarmStates = {
+      'disarmed': tx(context, 'Pois', 'Disarmed'),
+      'armed_away': tx(context, 'Poissa', 'Armed away'),
+      'armed_home': tx(context, 'Kotona', 'Armed home'),
+      'armed_night': tx(context, 'Yö', 'Armed night'),
+      'armed_vacation': tx(context, 'Loma', 'Vacation'),
+      'armed_custom_bypass': tx(context, 'Ohitus', 'Custom bypass'),
+      'arming': tx(context, 'Poistumisviive', 'Exit delay'),
+      'pending': tx(context, 'Tuloviive', 'Entry delay'),
+      'triggered': tx(context, 'Hälytys', 'Alarm'),
+    };
+    for (final e in alarmStates.entries) {
+      labels.putIfAbsent(e.key, () => e.value);
+    }
+  }
+  return [
+    for (final e in labels.entries) (e.key, e.value),
+    ('offline', tx(context, 'Ei vastaa', 'Not responding')),
+  ];
+}
+
+bool _numericDeviceTile(TileConfig? tile) =>
+    tile != null &&
+    tile.type == TileType.value &&
+    tile.sensor == null &&
+    tile.read['security'] != true &&
+    tile.valueMap.trim().isEmpty;
+
 String _day(BuildContext context, Object? d) =>
     d == 'tomorrow' ? tx(context, 'huomenna', 'tomorrow') : tx(context, 'tänään', 'today');
 
@@ -77,7 +128,11 @@ String reminderSummary(BuildContext context, AppState st, Reminder r) {
           : 'min'} ${a['cmp'] ?? '<'} ${a['value']} °C',
     ),
     'sensor' => '${tile()} ${a['cmp'] ?? '>'} ${a['value']}',
-    'device' => switch (a['state']) {
+    'device' => a['condition'] == 'numeric'
+        ? '${tile()} ${a['cmp'] ?? '>'} ${a['value']}'
+        : a['state'] == 'specific'
+        ? '${tile()} ${_stateLabel(st, r)}'
+        : switch (a['state']) {
       'offline' => tx(
         context,
         '${tile()} ei vastaa ${a['minutes'] ?? 15} min',
@@ -96,6 +151,29 @@ String reminderSummary(BuildContext context, AppState st, Reminder r) {
       'arrival ${(a['arrive'] ?? '').toString().replaceAll('T', ' ')} · reminder ${a['leadHours'] ?? 24} h before · ${a['target'] ?? 21} °C',
     ),
     _ => r.kind,
+  };
+}
+
+String _stateLabel(AppState st, Reminder reminder) {
+  final target = '${reminder.args['stateValue'] ?? ''}';
+  final tile = _tilesWhere(st.config, (t) => t.id == reminder.tileId).firstOrNull;
+  if (tile == null) return target;
+  for (final part in tile.valueMap.split(RegExp(r'[;\n]'))) {
+    final i = part.indexOf('=');
+    if (i > 0 && part.substring(0, i).trim().toLowerCase() == target.toLowerCase()) {
+      return part.substring(i + 1).trim();
+    }
+  }
+  return switch (target) {
+    'pending' => st.lang == 'fi' ? 'Tuloviive' : 'Entry delay',
+    'arming' => st.lang == 'fi' ? 'Poistumisviive' : 'Exit delay',
+    'triggered' => st.lang == 'fi' ? 'Hälytys' : 'Alarm',
+    'disarmed' => st.lang == 'fi' ? 'Valvonta pois' : 'Disarmed',
+    'exitDelay' => st.lang == 'fi' ? 'Poistumisviive' : 'Exit delay',
+    'armed' => st.lang == 'fi' ? 'Valvonta päällä' : 'Armed',
+    'armedHome' => st.lang == 'fi' ? 'Valvonta päällä kotona' : 'Armed at home',
+    'entryDelay' => st.lang == 'fi' ? 'Tuloviive' : 'Entry delay',
+    _ => target,
   };
 }
 
@@ -349,7 +427,7 @@ class _ReminderEditPageState extends State<ReminderEditPage> {
         'price_high' => {'day': 'tomorrow', 'avg': 20, 'peak': 50, 'factor': 2.0},
         'forecast' => {'day': 'tomorrow', 'stat': 'min', 'cmp': '<', 'value': -15},
         'sensor' => {'cmp': '<', 'value': 18},
-        'device' => {'state': 'offline', 'minutes': 15},
+        'device' => {'state': 'on', 'minutes': 15},
         'time' => {'at': '08:00'},
         _ => reminderFromTemplate('cabin_arrival').args,
       };
@@ -413,7 +491,40 @@ class _ReminderEditPageState extends State<ReminderEditPage> {
     initialValue: tiles.any((t) => t.id == r.tileId) ? r.tileId : null,
     decoration: InputDecoration(labelText: tx(context, 'Laite', 'Device')),
     items: [for (final t in tiles) DropdownMenuItem(value: t.id, child: Text(t.title))],
-    onChanged: (v) => _set('tileId', v),
+    onChanged: (v) => setState(() {
+      if (v == null) {
+        a.remove('tileId');
+        return;
+      }
+      a['tileId'] = v;
+      final selected = tiles.where((t) => t.id == v).firstOrNull;
+      if (r.kind == 'device' && selected?.read['security'] == true) {
+        a
+          ..['condition'] = 'security'
+          ..['state'] = 'specific'
+          ..['stateValue'] = 'armed';
+      } else if (r.kind == 'device' && _numericDeviceTile(selected)) {
+        a
+          ..['condition'] = 'numeric'
+          ..putIfAbsent('cmp', () => '>')
+          ..putIfAbsent('value', () => 0);
+      } else if (r.kind == 'device' && selected != null && selected.valueMap.trim().isNotEmpty) {
+        a
+          ..remove('condition')
+          ..['state'] = 'specific'
+          ..['stateValue'] = selected.onValue.isNotEmpty
+              ? selected.onValue
+              : selected.valueMap.split(RegExp(r'[;\n]')).map((x) => x.split('=').first.trim()).firstWhere(
+                  (x) => x.isNotEmpty,
+                  orElse: () => 'on',
+                );
+      } else if (r.kind == 'device') {
+        a
+          ..remove('condition')
+          ..remove('stateValue')
+          ..putIfAbsent('state', () => 'on');
+      }
+    }),
   );
 
   Future<void> _pickArrival() async {
@@ -542,19 +653,65 @@ class _ReminderEditPageState extends State<ReminderEditPage> {
           ),
         ];
       case 'device':
+        final tiles = deviceTiles(st.config);
+        final selected = tiles.where((t) => t.id == r.tileId).firstOrNull;
+        if (_numericDeviceTile(selected)) {
+          return [
+            _tile(tiles),
+            const SizedBox(height: 8),
+            Text(tx(context, 'Ilmoita, kun mittaus ylittää tai alittaa rajan.', 'Notify when the measurement rises above or falls below a limit.')),
+            Row(
+              children: [
+                _cmp(),
+                const SizedBox(width: 12),
+                Expanded(child: _num('rem-value', tx(context, 'Raja', 'Limit'), 'value', suffix: selected!.unit)),
+              ],
+            ),
+          ];
+        }
+        final stateChoices = selected == null ? <(String, String)>[] : _entityStateChoices(context, selected);
+        final mapped = selected != null && (selected.valueMap.trim().isNotEmpty || selected.read['security'] == true);
+        final preferredState = selected == null
+            ? null
+            : selected.read['security'] == true
+            ? 'armed'
+            : stateChoices.where((e) => e.$1 == selected.onValue).firstOrNull?.$1 ?? stateChoices.firstOrNull?.$1;
         return [
-          _tile(deviceTiles(st.config)),
+          _tile(tiles),
           const SizedBox(height: 8),
-          _seg<String>(
-            'rem-state',
-            [
-              ('on', tx(context, 'Päälle', 'On')),
-              ('off', tx(context, 'Pois', 'Off')),
-              ('offline', tx(context, 'Ei vastaa', 'Offline')),
-            ],
-            '${a['state'] ?? 'on'}',
-            (v) => _set('state', v),
-          ),
+          if (mapped)
+            DropdownButtonFormField<String>(
+              key: ValueKey('rem-state-${selected.id}-${selected.valueMap}'),
+              initialValue: a['state'] == 'offline'
+                  ? 'offline'
+                  : stateChoices.any((e) => e.$1 == a['stateValue'])
+                  ? '${a['stateValue']}'
+                  : preferredState,
+              decoration: InputDecoration(labelText: tx(context, 'Ilmoita, kun tila on', 'Notify when state is')),
+              items: [for (final (value, label) in stateChoices) DropdownMenuItem(value: value, child: Text(label))],
+              onChanged: (v) => setState(() {
+                if (v == 'offline') {
+                  a
+                    ..['state'] = 'offline'
+                    ..remove('stateValue');
+                } else if (v != null) {
+                  a
+                    ..['state'] = 'specific'
+                    ..['stateValue'] = v;
+                }
+              }),
+            )
+          else
+            _seg<String>(
+              'rem-state',
+              [
+                ('on', tx(context, 'Päälle', 'On')),
+                ('off', tx(context, 'Pois', 'Off')),
+                ('offline', tx(context, 'Ei vastaa', 'Not responding')),
+              ],
+              '${a['state'] ?? 'on'}',
+              (v) => _set('state', v),
+            ),
           if (a['state'] == 'offline')
             _num('rem-minutes', tx(context, 'Kun ei vastaa', 'When offline for'), 'minutes', suffix: 'min'),
         ];
@@ -691,17 +848,28 @@ class _ReminderEditPageState extends State<ReminderEditPage> {
                       onChanged: (v) => setState(() => r.priority = v ?? 3),
                     ),
                   ),
-                  if (r.kind == 'sensor' || r.kind == 'device')
-                    TextFormField(
-                      key: const ValueKey('rem-cooldown'),
-                      initialValue: '${r.cooldownMin}',
-                      keyboardType: TextInputType.number,
-                      decoration: InputDecoration(
-                        labelText: tx(context, 'Ei uudelleen ennen', 'Not again within'),
-                        suffixText: 'min',
-                      ),
-                      onChanged: (v) => r.cooldownMin = int.tryParse(v) ?? r.cooldownMin,
+                  if (r.kind == 'sensor' || r.kind == 'device') ...[
+                    SwitchListTile(
+                      key: const ValueKey('rem-cooldown-enabled'),
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(tx(context, 'Rajoita toistuvia ilmoituksia', 'Limit repeated notifications')),
+                      subtitle: Text(tx(context, 'Oletuksena jokainen uusi tilamuutos ilmoitetaan.', 'Off by default; every new state change is reported.')),
+                      value: r.cooldownMin > 0,
+                      onChanged: (enabled) => setState(() => r.cooldownMin = enabled ? 10 : 0),
                     ),
+                    if (r.cooldownMin > 0)
+                      TextFormField(
+                        key: const ValueKey('rem-cooldown'),
+                        initialValue: '${r.cooldownMin}',
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: tx(context, 'Odota ennen saman ilmoituksen toistoa', 'Wait before repeating the same notification'),
+                          suffixText: 'min',
+                          helperText: tx(context, 'Tilamuutos ilmoitetaan silti heti.', 'State changes are still reported immediately.'),
+                        ),
+                        onChanged: (v) => r.cooldownMin = int.tryParse(v) ?? r.cooldownMin,
+                      ),
+                  ],
                   if (r.kind == 'price' || r.kind == 'price_high' || r.kind == 'forecast')
                     ListTile(
                       key: const ValueKey('rem-after'),

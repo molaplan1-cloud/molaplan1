@@ -13,20 +13,30 @@ import 'registry.dart';
 Future<List<Candidate>> findLocal(DeviceProvider p, {List<String>? locals}) async {
   final ips = locals ?? await localIPv4s();
   if (ips.isEmpty || p.kind == ProviderKind.cloud) return const [];
+  final failures = <Object>[];
+  Future<List<Candidate>> safely(Future<List<Candidate>> Function() search) async {
+    try {
+      return await search();
+    } catch (e) {
+      failures.add(e);
+      return const [];
+    }
+  }
   final results = await Future.wait([
-    p.scan(ips).catchError((_) => <Candidate>[]),
+    safely(() => p.scan(ips)),
     if (p.mdnsTypes.isNotEmpty)
-      discoverDevices(services: p.mdnsTypes, timeout: const Duration(seconds: 3))
+      safely(() async => discoverDevices(services: p.mdnsTypes, timeout: const Duration(seconds: 3))
           .then((r) {
             final (found, _) = r;
             return [
               for (final d in found)
                 if (p.id != 'shelly' || d.kind == 'shelly') ?p.fromMdns(d.address, d.label, d.service),
             ];
-          })
-          .catchError((_) => <Candidate>[]),
+          })),
   ]);
-  return mergeCandidates(results.expand((x) => x)).map((c) => c.copyWith(local: true)).toList();
+  final merged = mergeCandidates(results.expand((x) => x)).map((c) => c.copyWith(local: true)).toList();
+  if (merged.isEmpty && failures.isNotEmpty) throw failures.first;
+  return merged;
 }
 
 /// One entry per device. The same address found by this device's own network AND by the home

@@ -5,7 +5,6 @@ import 'package:molaplan/state/app_state.dart';
 import 'package:molaplan/state/examples.dart';
 import 'package:molaplan/state/storage.dart';
 import 'package:molaplan/ui/app_scope.dart';
-import 'package:molaplan/ui/add_sheet.dart' show showLayoutGroupSheet;
 import 'package:molaplan/ui/connections_page.dart';
 import 'package:molaplan/ui/theme.dart';
 import 'package:molaplan/ui/tile_editor.dart';
@@ -106,23 +105,19 @@ void main() {
       ..clear()
       ..addAll(devices);
 
-    await tester.pumpWidget(
-      wrap(
-        Builder(
-          builder: (context) => TextButton(
-            key: const ValueKey('open-layout-group-flow'),
-            onPressed: () => showLayoutGroupSheet(context, d),
-            child: const Text('Lisää ryhmä'),
-          ),
-        ),
+    await tester.pumpWidget(wrap(TileEditor(
+      dashboard: d,
+      isNew: true,
+      initial: TileConfig(
+        type: TileType.value,
+        title: 'Ruudukko',
+        colSpan: 2,
+        read: {'card': 'grid', 'children': <String>[]},
       ),
-    );
-    await tester.tap(find.byKey(const ValueKey('open-layout-group-flow')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('add-group-grid')));
+    )));
     await tester.pumpAndSettle();
 
-    expect(find.text('Valitse laitteet tai lisää uusi.'), findsOneWidget);
+    expect(find.text('Valitse kortit tai lisää uusi.'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('layout-group-children')));
     await tester.pumpAndSettle();
     for (final device in devices.take(5)) {
@@ -151,22 +146,16 @@ void main() {
       ..clear()
       ..add(lamp);
 
-    await tester.pumpWidget(
-      wrap(
-        Builder(
-          builder: (context) => TextButton(
-            key: const ValueKey('open-entities-group-flow'),
-            onPressed: () => showLayoutGroupSheet(context, d),
-            child: const Text('Lisää ryhmä'),
-          ),
-        ),
+    await tester.pumpWidget(wrap(TileEditor(
+      dashboard: d,
+      isNew: true,
+      initial: TileConfig(
+        type: TileType.value,
+        title: 'Entiteettilista',
+        read: {'card': 'entities', 'children': <String>[]},
       ),
-    );
-    await tester.tap(find.byKey(const ValueKey('open-entities-group-flow')));
+    )));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('add-group-entities')));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Vain valitut laitteet näkyvät tässä kortissa.'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('layout-group-children')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('pick-lamp-entity')));
@@ -210,7 +199,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('layout-group-add-value-card')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('group-child-type-value')));
+    await tester.tap(find.byKey(const ValueKey('add-tile-entity')));
     await tester.pumpAndSettle();
     await tester.enterText(find.widgetWithText(TextField, 'Otsikko'), 'Uusi lämpötila');
     await tester.tap(find.text('Tallenna'));

@@ -134,6 +134,9 @@ class BridgeCore {
     },
     saveHistory: (j) => unawaited(store.write('$storageKey.autolog', j)),
     saveReminders: (j) => unawaited(store.write('$storageKey.remstate', j)),
+    // This bridge keeps its own LAN watches alive, with a slow read fallback for drivers that
+    // cannot push events. Immediate triggers therefore never depend on the paired app being open.
+    eventDrivenStates: true,
   );
 
   final SecretStore store;
@@ -170,6 +173,12 @@ class BridgeCore {
   final _shareSeen = <String, DateTime>{};
   final _keys = <String, SecretKey>{};
   final _seen = <String, DateTime>{};
+  final _automationWatchSubs = <String, StreamSubscription<Object?>>{};
+  final _automationWatchTimers = <String, Timer>{};
+  final _automationRetryTimers = <String, Timer>{};
+  final _automationWatchSignatures = <String, String>{};
+  final _automationWatchStarting = <String>{};
+  final _automationPollBusy = <String>{};
 
   BridgeLink link = BridgeLink.off;
   String? lastError;
@@ -229,6 +238,7 @@ class BridgeCore {
       }
       automations.loadHistory(await store.read('$storageKey.autolog'));
       automations.loadReminders(await store.read('$storageKey.remstate'));
+      await _syncAutomationWatches();
       final hh = await store.read('$storageKey.heating');
       if (hh != null) {
         try {
@@ -342,6 +352,125 @@ class BridgeCore {
   Future<void> setAutomations(AutomationPackage p) async {
     await store.write('$storageKey.auto', jsonEncode(p.toJson()));
     automations.update(p);
+    await _syncAutomationWatches();
+  }
+
+  Future<void> _syncAutomationWatches() async {
+    final package = automations.package;
+    final wantedIds = <String>{
+      for (final a in package.settings.automations)
+        if (a.enabled && a.trigger.kind == 'state' && a.trigger.tileId.isNotEmpty) a.trigger.tileId,
+      for (final r in package.settings.reminders)
+        if (r.enabled && (r.kind == 'device' || r.kind == 'sensor') && r.tileId.isNotEmpty &&
+            !(r.kind == 'device' && r.args['state'] == 'offline'))
+          r.tileId,
+    };
+    final wanted = <String, AutoTile>{
+      for (final id in wantedIds)
+        if (package.tiles[id] case final tile? when tile.conn != null && tile.read.isNotEmpty) id: tile,
+    };
+    final signatures = <String, String>{
+      for (final entry in wanted.entries)
+        entry.key: jsonEncode([entry.value.conn, entry.value.read, package.conns[entry.value.conn]]),
+    };
+    for (final id in {
+      ..._automationWatchSubs.keys,
+      ..._automationWatchTimers.keys,
+      ..._automationRetryTimers.keys,
+      ..._automationWatchSignatures.keys,
+    }) {
+      if (signatures[id] == _automationWatchSignatures[id]) continue;
+      await _automationWatchSubs.remove(id)?.cancel();
+      _automationWatchTimers.remove(id)?.cancel();
+      _automationRetryTimers.remove(id)?.cancel();
+      _automationWatchSignatures.remove(id);
+    }
+    _automationWatchSignatures.addAll(signatures);
+    for (final entry in wanted.entries) {
+      final id = entry.key, signature = signatures[entry.key]!;
+      if (_automationWatchSubs.containsKey(id) || _automationWatchTimers.containsKey(id) ||
+          !_automationWatchStarting.add(id)) {
+        continue;
+      }
+      try {
+        final conn = package.conns[entry.value.conn];
+        if (conn == null) continue;
+        final stream = await executor.watch(conn, entry.value.read);
+        if (_automationWatchSignatures[id] != signature) {
+          // RemoteExecutor starts tracking the driver as soon as it creates a stream. Listen and
+          // cancel it here so a configuration change during startup releases that lease too.
+          if (stream != null) {
+            await stream.listen((_) {}).cancel();
+          }
+          continue;
+        }
+        if (stream == null) {
+          _startAutomationPolling(id, signature, entry.value);
+        } else {
+          _automationWatchSubs[id] = stream.listen(
+            (value) {
+              if (_automationWatchSignatures[id] == signature) {
+                unawaited(automations.engine.onTileState(id, value));
+              }
+            },
+            onError: (Object error) {
+              if (_automationWatchSignatures[id] != signature) return;
+              log?.call('automation watch failed for $id; using LAN polling: $error');
+              unawaited(_automationWatchSubs.remove(id)?.cancel());
+              _startAutomationPolling(id, signature, entry.value);
+              _retryAutomationWatch(id, signature);
+            },
+            onDone: () {
+              if (_automationWatchSignatures[id] != signature) return;
+              log?.call('automation watch ended for $id; using LAN polling');
+              _automationWatchSubs.remove(id);
+              _startAutomationPolling(id, signature, entry.value);
+              _retryAutomationWatch(id, signature);
+            },
+          );
+        }
+      } catch (error) {
+        log?.call('automation watch unavailable for $id; using LAN polling: $error');
+        _startAutomationPolling(id, signature, entry.value);
+        _retryAutomationWatch(id, signature);
+      } finally {
+        _automationWatchStarting.remove(id);
+        if (_automationWatchSignatures[id] != signature) unawaited(_syncAutomationWatches());
+      }
+    }
+  }
+
+  /// Keep a LAN polling fallback while periodically recovering an event stream that was dropped.
+  void _retryAutomationWatch(String id, String signature) {
+    _automationRetryTimers.remove(id)?.cancel();
+    _automationRetryTimers[id] = Timer(const Duration(seconds: 20), () {
+      _automationRetryTimers.remove(id);
+      if (_automationWatchSignatures[id] != signature || _automationWatchSubs.containsKey(id)) return;
+      _automationWatchTimers.remove(id)?.cancel();
+      unawaited(_syncAutomationWatches());
+    });
+  }
+
+  void _startAutomationPolling(String id, String signature, AutoTile tile) {
+    if (_automationWatchTimers.containsKey(id)) return;
+    Future<void> poll() async {
+      if (!_automationPollBusy.add(id)) return;
+      try {
+        final conn = automations.package.conns[tile.conn];
+        if (conn == null || _automationWatchSignatures[id] != signature) return;
+        final result = await executor.run({'id': 0, 'op': 'read', 'conn': conn, 'spec': tile.read});
+        if (result['ok'] == true && _automationWatchSignatures[id] == signature) {
+          await automations.engine.onTileState(id, result['v']);
+        }
+      } catch (error) {
+        log?.call('automation poll failed for $id: $error');
+      } finally {
+        _automationPollBusy.remove(id);
+      }
+    }
+
+    unawaited(poll());
+    _automationWatchTimers[id] = Timer.periodic(const Duration(seconds: 10), (_) => unawaited(poll()));
   }
 
   /// "automations" op: {package:{…}} replaces the set · {run:{kind,id}} runs a scene/script/
@@ -437,6 +566,7 @@ class BridgeCore {
     thermo.start();
     smart.start();
     automations.start();
+    unawaited(_syncAutomationWatches());
     if (_running) return;
     _running = true;
     _connect();
@@ -1030,6 +1160,19 @@ class BridgeCore {
     thermo.dispose();
     smart.dispose();
     await automations.dispose();
+    for (final sub in _automationWatchSubs.values) {
+      await sub.cancel();
+    }
+    _automationWatchSubs.clear();
+    for (final timer in _automationWatchTimers.values) {
+      timer.cancel();
+    }
+    _automationWatchTimers.clear();
+    for (final timer in _automationRetryTimers.values) {
+      timer.cancel();
+    }
+    _automationRetryTimers.clear();
+    _automationWatchSignatures.clear();
     await stop();
     await executor.dispose();
     await _changes.close();

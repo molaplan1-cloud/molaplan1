@@ -2044,13 +2044,13 @@ class AppState extends ChangeNotifier implements SyncHost {
     notifyListeners();
   }
 
-  /// Moves a device tile to another room in the same physical place.
+  /// Moves a device tile to another Molaplan room, including a different place.
   Future<bool> moveTileToRoom(
     TileConfig tile, {
     required Dashboard from,
     required Dashboard to,
   }) async {
-    if (from.id == to.id || from.placeId != to.placeId) return false;
+    if (from.id == to.id) return false;
     final index = from.tiles.indexWhere((candidate) => candidate.id == tile.id);
     if (index < 0 || to.tiles.any((candidate) => candidate.id == tile.id)) return false;
     final moved = from.tiles.removeAt(index);
@@ -2058,6 +2058,50 @@ class AppState extends ChangeNotifier implements SyncHost {
     await save();
     notifyListeners();
     return true;
+  }
+
+  /// Removes a moved tile from layout cards that remain in its previous room.
+  /// Empty layout groups and conditionals that lost their source are removed too.
+  Future<void> detachTileFromRoomGroups(
+    Dashboard room,
+    String movedTileId,
+  ) async {
+    final removedIds = <String>{movedTileId};
+    var changed = false;
+    var discovered = true;
+    while (discovered) {
+      discovered = false;
+      final removeGroups = <String>{};
+      final updates = <TileConfig>[];
+      for (final group in room.tiles.where(isLayoutGroupCard).toList()) {
+        final children = layoutGroupChildren(group);
+        final nextChildren = children
+            .where((id) => !removedIds.contains(id))
+            .toList();
+        final conditionLost = isConditionalCard(group) &&
+            removedIds.contains(group.read['conditionTile']);
+        if (nextChildren.length == children.length && !conditionLost) continue;
+        changed = true;
+        if (conditionLost || nextChildren.isEmpty) {
+          removeGroups.add(group.id);
+          if (removedIds.add(group.id)) discovered = true;
+        } else {
+          updates.add(
+            group.copy()..read = {...group.read, 'children': nextChildren},
+          );
+        }
+      }
+      if (removeGroups.isNotEmpty) {
+        room.tiles.removeWhere((tile) => removeGroups.contains(tile.id));
+      }
+      for (final updated in updates) {
+        final index = room.tiles.indexWhere((tile) => tile.id == updated.id);
+        if (index >= 0) room.tiles[index] = updated;
+      }
+    }
+    if (!changed) return;
+    await save();
+    notifyListeners();
   }
 
   Future<void> deleteTile(Dashboard d, String tileId) async {

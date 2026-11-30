@@ -17,7 +17,9 @@ import org.json.JSONObject
  * alarm pictures are never alarms (unless the user set the topic to "always alarm").
  */
 object NtfyAlarmGate {
-    const val MAX_AGE_S = 120L
+    // Allow a short network/Doze interruption to recover its queued doorbell or motion event.
+    // The persisted cursor and seen-id set prevent old replay bursts after a normal restart.
+    const val MAX_AGE_S = 600L
     private const val FUTURE_SKEW_S = 300L
 
     enum class Action { IGNORE, STATE_ONLY, NOTIFY, ALARM }

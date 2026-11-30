@@ -457,32 +457,86 @@ int? phaseIndexOf(TileConfig t) {
 
 /// Three power tiles of one device (within one connection) that look like L1, L2 and L3.
 class PhaseCandidate {
-  const PhaseCandidate(this.ids, this.connectionId, [this.deviceId]);
+  const PhaseCandidate(
+    this.ids,
+    this.connectionId, {
+    this.deviceId,
+    this.entityStem,
+  });
   final List<String> ids;
   final String? connectionId;
+
+  /// Physical HA registry device id, without the internal grouping prefix.
   final String? deviceId;
+
+  /// Fallback grouping key when HA did not provide a registry device id.
+  final String? entityStem;
 }
 
 /// R661: every device offering three phase channels (W / kW tiles), in tile order.
 List<PhaseCandidate> phaseCandidates(Iterable<TileConfig> tiles) {
-  final groups = <(String?, String?), Map<int, TileConfig>>{};
+  final groups = <(String?, String?), Map<int, List<TileConfig>>>{};
   for (final t in tiles) {
     if (isEnergyFlowTile(t) || t.type != TileType.value || !isPowerUnit(t.unit)) continue;
     final i = phaseIndexOf(t);
     if (i == null) continue;
-    // HA hosts several physical sites under one connection. Use the HA registry device id
-    // when available; legacy/native channels without it retain connection-level grouping.
-    groups.putIfAbsent((t.connectionId, _physicalDeviceKey(t)), () => {}).putIfAbsent(i, () => t);
+    // HA hosts several physical sites under one connection. Prefer its registry device id;
+    // if the registry did not return device ids, use the common entity-id stem (for example
+    // sensor.meter_l1_power / _l2_ / _l3_). Older native integrations have no entity id and
+    // remain scoped to their connection. Never group all unregistered HA entities by server.
+    final device = _physicalDeviceKey(t);
+    final entityStem = _phaseEntityStem(t);
+    final group = device != null
+        ? 'device:$device'
+        : entityStem != null
+        ? 'entity:$entityStem'
+        // Native device drivers often expose three tiles without entity/device ids. Group by
+        // that driver connection; duplicate L1/L2/L3 channels remain ambiguous and are rejected
+        // by the per-phase uniqueness check below.
+        : t.connectionId == null
+        ? 'tile:${t.id}'
+        : 'connection';
+    groups.putIfAbsent((t.connectionId, group), () => {})
+        .putIfAbsent(i, () => <TileConfig>[])
+        .add(t);
   }
   return [
     for (final e in groups.entries)
-      if (e.value.length == 3)
+      // Only suggest an automatic three-phase mapping when each phase is unambiguous. If a
+      // device exposes active and apparent power for the same phase, the user can still pick
+      // each channel manually without the app silently choosing the first one.
+      if (e.value.length == 3 && [1, 2, 3].every((phase) => e.value[phase]?.length == 1))
         PhaseCandidate(
-          [for (var i = 1; i <= 3; i++) e.value[i]!.id],
+          [for (var i = 1; i <= 3; i++) e.value[i]!.single.id],
           e.key.$1,
-          e.key.$2,
+          deviceId: e.key.$2?.startsWith('device:') == true
+              ? e.key.$2!.substring('device:'.length)
+              : null,
+          entityStem: e.key.$2?.startsWith('entity:') == true
+              ? e.key.$2!.substring('entity:'.length)
+              : null,
         ),
   ];
+}
+
+/// Stable grouping fallback for a HA power entity when its registry device id is unavailable.
+/// Only the entity id is considered: friendly names like "L1 power" are often reused by
+/// unrelated meters and are not enough evidence to combine readings.
+String? _phaseEntityStem(TileConfig tile) {
+  final entityId = tile.read['entityId'];
+  if (entityId is! String || entityId.trim().isEmpty) return null;
+  var value = entityId.trim().toLowerCase();
+  final before = value;
+  value = value.replaceAll(
+    RegExp(r'(^|[_.])(?:l|phase|ph|vaihe|channel|ch)[_.-]*[1-3abc](?=$|[_.])'),
+    r'$1',
+  );
+  value = value.replaceAll(
+    RegExp(r'(^|[_.])[abc]_(?:act_|active_)?power(?=$|[_.])'),
+    r'$1',
+  );
+  value = value.replaceAll(RegExp(r'[^a-z0-9]+'), '_').replaceAll(RegExp(r'^_+|_+$'), '');
+  return value == before || value.isEmpty ? null : value;
 }
 
 /// Registry identity for HA entities. A connection identifies the whole HA server, not one
@@ -537,14 +591,9 @@ bool isFlowMeterTile(TileConfig? t, {MeterInfo? meter, Iterable<TileConfig>? all
   if (t == null) return false;
   if (meter != null) return true;
   if (isFlowMeterTitle(t.title) || isFlowMeterRead(t)) return true;
+  // A relay may share a HA device registry id with the meter's phase entities. That only says
+  // they belong to the same physical appliance; it does not make the relay a grid meter.
   if (t.type == TileType.value && isPowerUnit(t.unit) && phaseIndexOf(t) != null) return true;
-  if (all != null) {
-    final byId = {for (final tile in all) tile.id: tile};
-    return phaseCandidates(all).any((c) => c.ids.any((id) {
-      final phase = byId[id];
-      return phase != null && _samePhysicalDevice(t, phase);
-    }));
-  }
   return false;
 }
 
@@ -552,6 +601,10 @@ bool isFlowMeterTile(TileConfig? t, {MeterInfo? meter, Iterable<TileConfig>? all
 bool meterFeedsGrid(TileConfig t, EnergyFlowConfig f, Iterable<TileConfig> all) {
   final ids = f.gridSum.ids;
   if (ids.contains(t.id)) return true;
+  // Do not suppress an ordinary consumer just because HA registered it on the same hardware id
+  // as a phase meter. Only a meter-labelled entity or one of the phase entities can stand for a
+  // selected phase group.
+  if (!isFlowMeterTile(t, all: all)) return false;
   final byId = {for (final tile in all) tile.id: tile};
   return phaseCandidates(all).any((c) => c.ids.any((id) {
     final phase = byId[id];
@@ -561,13 +614,28 @@ bool meterFeedsGrid(TileConfig t, EnergyFlowConfig f, Iterable<TileConfig> all) 
 
 /// R718: use [meter] as the grid reading (its three phases when they are found).
 void applyMeterAsGrid(EnergyFlowConfig f, TileConfig meter, Iterable<TileConfig> all) {
-  final byId = {for (final tile in all) tile.id: tile};
-  final cand = phaseCandidates(all)
-      .where((c) => c.ids.contains(meter.id) || c.ids.any((id) {
+  final tiles = all.toList();
+  final byId = {for (final tile in tiles) tile.id: tile};
+  final candidates = phaseCandidates(tiles);
+  final exact = candidates.where((c) => c.ids.contains(meter.id)).toList();
+  final stem = _phaseEntityStem(meter);
+  final stemMatches = stem == null
+      ? <PhaseCandidate>[]
+      : candidates.where((c) => c.entityStem == stem).toList();
+  final related = candidates.where((c) => c.ids.any((id) {
         final phase = byId[id];
         return phase != null && _samePhysicalDevice(meter, phase);
-      }))
-      .firstOrNull;
+      })).toList();
+  // Never guess between multiple valid L1/L2/L3 sets on the same HA device (e.g. active and
+  // apparent power). Expand only for an exact phase tile, a matching entity-id stem, or one sole
+  // physical-device candidate.
+  final cand = exact.length == 1
+      ? exact.single
+      : stemMatches.length == 1
+      ? stemMatches.single
+      : related.length == 1
+      ? related.single
+      : null;
   f.gridSum = cand != null ? PowerSum.threePhase(cand.ids) : PowerSum.single(meter.id);
   f.consumers.remove(meter.id);
   f.consumerSums.remove(meter.id);
@@ -981,7 +1049,19 @@ FlowSnapshot snapshotFor(
             () {
               final t = tileOf(id)!;
               final cs = f.consumerSum(id);
-              final x = sum(cs);
+              // A switch can have an extra real power sensor attached. In that case the switch
+              // contributes only its on/off state; counting its nominal estimate alongside the
+              // sensor both double counts load and marks a good sensor reading partial.
+              final hasSeparatePower = t.type == TileType.toggle && cs.parts.any((part) {
+                final sourceId = part.tile;
+                if (sourceId == null || sourceId == id) return false;
+                final source = tileOf(sourceId);
+                return source != null && source.type == TileType.value && isPowerUnit(source.unit);
+              });
+              final powerSum = hasSeparatePower
+                  ? PowerSum(cs.parts.where((part) => part.tile != id).toList())
+                  : cs;
+              final x = sum(powerSum);
               final meter = meterOf(t);
               return FlowLoad(
                 id: FlowNodeId.consumer(id),
@@ -989,7 +1069,7 @@ FlowSnapshot snapshotFor(
                 w: x.w,
                 estimated: x.estimated,
                 partial: x.partial,
-                parts: cs.parts.length > 1 ? x.parts : const [],
+                parts: powerSum.parts.length > 1 ? x.parts : const [],
                 on: onOf?.call(id),
                 meter: meter,
                 suggestGrid: meter && !feeds(t),

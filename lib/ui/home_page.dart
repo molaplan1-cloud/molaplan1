@@ -29,6 +29,7 @@ import 'onboarding_page.dart';
 import 'settings_page.dart';
 import 'edit_tile_drag.dart';
 import 'tile_editor.dart';
+import 'tile_card_options.dart' show showTileCardOptions;
 import 'tile_look.dart';
 import 'tile_visuals.dart' show RoomBackdrop;
 import 'tile_widget.dart';
@@ -61,7 +62,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   bool _navCollapsed = false;
   bool _pickedGallery = false;
   bool _pickedCardLibrary = false;
-  bool _pickedLayoutGroup = false;
   Timer? _hourly;
 
   @override
@@ -710,17 +710,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               },
               trailing: const Icon(Icons.chevron_right),
             ),
-            ListTile(
-              key: const ValueKey('add-layout-group'),
-              leading: const Icon(Icons.view_quilt_outlined),
-              title: Text(tx(context, 'Ryhmitä laitteita', 'Group devices')),
-              subtitle: Text(tx(context, 'Luo ruudukko tai pino ja valitse vain siihen tulevat laitteet.', 'Create a grid or stack and choose only the devices that belong inside it.')),
-              onTap: () {
-                _pickedLayoutGroup = true;
-                Navigator.pop(c);
-              },
-              trailing: const Icon(Icons.chevron_right),
-            ),
             const Divider(),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
@@ -746,11 +735,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (_pickedCardLibrary) {
       _pickedCardLibrary = false;
       await showServiceTileSheet(context, d);
-      return;
-    }
-    if (_pickedLayoutGroup) {
-      _pickedLayoutGroup = false;
-      await showLayoutGroupSheet(context, d);
       return;
     }
     if (type == null) return;
@@ -824,29 +808,33 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         st.config.dashboards.where((d) => d.placeId == p.id).toList();
     int placeTiles(PlaceConfig p) =>
         placeRooms(p).fold<int>(0, (sum, d) => sum + d.tiles.length);
-    Set<String> placeConnections(PlaceConfig p) => {
+    List<TileConfig> placeDeviceTiles(PlaceConfig p) => [
       for (final d in placeRooms(p))
-        for (final t in d.tiles) ...[
-          if (t.connectionId != null) t.connectionId!,
-          if (t.onCommand != null && t.onCommand!.connectionId.isNotEmpty) t.onCommand!.connectionId,
-          if (t.offCommand != null && t.offCommand!.connectionId.isNotEmpty) t.offCommand!.connectionId,
-          for (final command in t.commands)
-            if (command.connectionId.isNotEmpty) command.connectionId,
-        ],
-    };
+        for (final t in d.tiles)
+          if (t.connectionId != null && !isLayoutGroupCard(t) && t.read['card'] == null) t,
+    ];
+    String deviceKey(TileConfig tile) {
+      final registryId = tile.read['deviceId'] ?? tile.read['device_id'] ?? tile.read['physicalDeviceId'];
+      return '${tile.connectionId}:${registryId is String && registryId.isNotEmpty ? registryId : tile.id}';
+    }
     int bridgeConnectionCount(PlaceConfig p) {
       final home = p.bridgeHome;
       if (home == null) return 0;
-      return placeConnections(p).where((id) {
-        final settings = st.connection(id)?.settings;
+      return placeDeviceTiles(p).where((tile) {
+        final settings = st.connection(tile.connectionId)?.settings;
         if (settings == null) return false;
         final connectionHome = settings['bridgeHome'];
         if (connectionHome is String && connectionHome.isNotEmpty) return connectionHome == home;
         // Older saved connections only stored `viaBridge: true`; their bridge is the one
         // assigned to this place. Count those too so existing homes do not misleadingly show 0.
         return settings['viaBridge'] == true;
-      }).length;
+      }).map(deviceKey).toSet().length;
     }
+    int placeDeviceCount(PlaceConfig p) => placeDeviceTiles(p).map(deviceKey).toSet().length;
+    final totalDevices = st.config.places.fold<int>(
+      0,
+      (sum, place) => sum + placeDeviceCount(place),
+    );
     String placeSummary(PlaceConfig p) {
       final bridge = st.ownBridges.where((b) => b.home == p.bridgeHome).firstOrNull;
       final model = bridge?.known?['model'];
@@ -857,7 +845,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               : '${tx(context, 'Kotisilta', 'Home bridge')}: ${bridge.name}${model is String && model.isNotEmpty ? ' · $model' : ''}';
       return '${st.placeName(p)} · $bridgeText · '
           '${tx(context, 'Huoneita', 'Rooms')}: ${placeRooms(p).length} · '
-          '${tx(context, 'Laitteita', 'Devices')}: ${placeConnections(p).length} · '
+          '${tx(context, 'Laitteita', 'Devices')}: ${placeDeviceCount(p)} · '
           '${tx(context, 'sillan kautta', 'through bridge')}: ${bridgeConnectionCount(p)} · '
           '${tx(context, 'kortteja', 'cards')}: ${placeTiles(p)}';
     }
@@ -994,7 +982,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       Text(
                         '${tx(context, 'Paikkoja', 'Places')}: ${st.config.places.length} · '
                         '${tx(context, 'Huoneita', 'Rooms')}: $totalRooms\n'
-                        '${tx(context, 'Laitteita', 'Devices')}: ${st.config.places.fold<int>(0, (sum, p) => sum + placeConnections(p).length)} · '
+                        '${tx(context, 'Laitteita', 'Devices')}: $totalDevices · '
                         '${tx(context, 'Kotisillan kautta', 'Through bridges')}: ${st.config.places.fold<int>(0, (sum, p) => sum + bridgeConnectionCount(p))} · '
                         '${tx(context, 'Kortteja', 'Cards')}: $totalTiles\n\n'
                         '${st.config.places.map(placeSummary).join('\n')}',
@@ -1657,6 +1645,16 @@ class _EditableTileState extends State<_EditableTile> {
             mainAxisSize: MainAxisSize.min,
             children: [
               _moveMenu(context, d, t),
+              if (!isLayoutGroupCard(t))
+                Tooltip(
+                  message: tx(context, 'Kortin tyyli ja ryhmittely', 'Card style and groups'),
+                  child: _mini(
+                    context,
+                    Icons.dashboard_customize_outlined,
+                    () => showTileCardOptions(context, t, d),
+                    key: 'tile-card-options-${t.id}',
+                  ),
+                ),
               _mini(
                 context,
                 Icons.palette_outlined,

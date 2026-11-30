@@ -173,6 +173,22 @@ class LocalNotify {
     } catch (_) {}
   }
 
+  /// Messages received by Android's background ntfy listener while Flutter was not active.
+  /// The listener keeps a small local history so the app's own recent-notifications list can
+  /// show the same event after the user returns to Molaplan.
+  static Future<List<Map<String, Object?>>> recentReceived() async {
+    if (recorded != null || !_android) return const [];
+    try {
+      final rows = await _ch.invokeListMethod<Object?>('recentReceived');
+      return [
+        for (final row in rows ?? const [])
+          if (row is Map) Map<String, Object?>.from(row),
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
+
   /// Prompt once for a battery-optimization exemption so the listener survives Doze.
   static Future<void> maybeAskBatteryExemption() async {
     if (recorded != null || !_android) return;

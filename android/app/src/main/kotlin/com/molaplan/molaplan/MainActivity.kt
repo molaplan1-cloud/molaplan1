@@ -274,6 +274,7 @@ class MainActivity : FlutterActivity() {
                     NtfyListenService.applyConfig(this, """{"topics":[]}""")
                     result.success(true)
                 }
+                "recentReceived" -> result.success(NtfyListenService.recentReceived(this))
                 "listenForeground" -> {
                     NtfyListenService.appForeground = call.argument<Boolean>("value") ?: false
                     result.success(true)

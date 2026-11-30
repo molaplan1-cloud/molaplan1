@@ -23552,5 +23552,10 @@
  "@sc8ecca8d68": {
   "description": "fi: Näytä valitut laitteet ja niiden tilat tiiviinä listana.",
   "x-where": "Molaplan dashboard and device editor"
+ },
+ "s459297a847": "Card style and groups",
+ "@s459297a847": {
+  "description": "fi: Kortin tyyli ja ryhmittely.",
+  "x-where": "Molaplan dashboard tile actions"
  }
 }

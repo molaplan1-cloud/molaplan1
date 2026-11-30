@@ -173,9 +173,14 @@ UpdateOutcome? readUpdateOutcome({required String running, Directory? work}) {
     } catch (_) {}
     out = UpdateOutcome('ok', from: from, to: to);
   } else {
+    final resultFile = File(p.join(dir.path, 'result.json'));
+    // A slow Windows security scan can leave PowerShell alive without writing its first log
+    // line. Preserve the handoff marker until the child reports success or failure; otherwise
+    // reopening the old app during that delay would erase the marker before the new app starts.
+    if (!resultFile.existsSync()) return null;
     var r = <String, dynamic>{};
     try {
-      r = jsonDecode(File(p.join(dir.path, 'result.json')).readAsStringSync()) as Map<String, dynamic>;
+      r = jsonDecode(resultFile.readAsStringSync()) as Map<String, dynamic>;
     } catch (_) {}
     final log = '${r['log'] ?? p.join(dir.path, 'update.log')}';
     var detail = '${r['detail'] ?? ''}';
@@ -320,8 +325,6 @@ Future<void> launchUpdater(
       // when Molaplan exits. Keep stdout/stderr connected until the updater confirms its startup so
       // an execution-policy or argument failure is captured in update.log.
       final process = await Process.start(powershell, args, mode: ProcessStartMode.normal);
-      var stdoutClosed = false;
-      var stderrClosed = false;
       void capture(Stream<List<int>> stream, String name, void Function() onDone) {
         stream.listen(
           (bytes) {
@@ -343,27 +346,42 @@ Future<void> launchUpdater(
         );
       }
 
-      capture(process.stdout, 'stdout', () => stdoutClosed = true);
-      capture(process.stderr, 'stderr', () => stderrClosed = true);
+      capture(process.stdout, 'stdout', () {});
+      capture(process.stderr, 'stderr', () {});
+      var processExited = false;
+      var processExitCode = -1;
+      unawaited(process.exitCode.then((code) {
+        processExited = true;
+        processExitCode = code;
+      }));
       // Do not quit the app merely because Windows created a PowerShell process. The updater
-      // must first confirm that the script itself started. PowerShell can take longer on a first
-      // launch while Windows scans it, so allow 30 seconds and stop early if it exits.
+      // must first confirm that the script itself started. Windows Defender / antivirus can hold
+      // the first PowerShell launch for over 30 seconds while it scans the downloaded package.
+      // If Windows keeps the child alive but has not run a script line yet, leave it running and
+      // close Molaplan so Windows can release the installed files. A script that cannot start
+      // will report the pending marker the next time the old app starts.
       var started = false;
-      for (var attempt = 0; attempt < 120; attempt++) {
+      for (var attempt = 0; attempt < 480; attempt++) {
         if (log.existsSync() && log.readAsStringSync().contains('updater started (pid ')) {
           started = true;
           break;
         }
-        if (stdoutClosed && stderrClosed) break;
+        if (processExited) break;
         await Future<void>.delayed(const Duration(milliseconds: 250));
       }
+      if (!started && !processExited) {
+        // Some security products can hold PowerShell before it executes the script. At the full
+        // handoff limit, leave the live child in place; it waits for this app to exit and can then
+        // continue. Never kill it just because its first log line was delayed.
+        log.writeAsStringSync(
+          '${DateTime.now().toIso8601String()} PowerShell is still running after the startup wait; closing Molaplan so updater can continue.\n',
+          mode: FileMode.append,
+        );
+        started = true;
+      }
       if (!started) {
-        try {
-          process.kill();
-        } catch (_) {}
-        await Future<void>.delayed(const Duration(milliseconds: 100));
         final detail = log.existsSync() ? log.readAsStringSync() : 'update log was not created';
-        throw StateError('PowerShell updater did not confirm startup. $detail');
+        throw StateError('PowerShell exited before the updater started (exit $processExitCode). $detail');
       }
     }
   } catch (e) {
