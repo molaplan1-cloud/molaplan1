@@ -126,6 +126,14 @@ class _TileEditorState extends State<TileEditor> {
   late final _imageUrl = TextEditingController(text: '${t.read['imageUrl'] ?? ''}');
   late final _imageLink = TextEditingController(text: '${t.read['linkUrl'] ?? ''}');
   late final _imageAlt = TextEditingController(text: '${t.read['alt'] ?? ''}');
+  late final _webUrl = TextEditingController(text: '${t.read['url'] ?? ''}');
+  late final _mapLatitude = TextEditingController(text: '${t.read['latitude'] ?? ''}');
+  late final _mapLongitude = TextEditingController(text: '${t.read['longitude'] ?? ''}');
+  late final _calendarEvents = TextEditingController(
+    text: (t.read['events'] as List? ?? const []).whereType<Map>().map((event) =>
+      '${event['date'] ?? ''} | ${event['title'] ?? ''}'
+    ).join('\n'),
+  );
   late final _conditionValue = TextEditingController(text: '${t.read['conditionValue'] ?? ''}');
   late final List<Map<String, dynamic>> _tasks = [
     for (final item in (t.read['tasks'] as List? ?? const []))
@@ -275,6 +283,35 @@ class _TileEditorState extends State<TileEditor> {
       );
       return;
     }
+    if (_contentCard == 'iframe' && !isWebUrl(_webUrl.text)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(tx(context, 'Anna iFrame-kortille kelvollinen http- tai https-osoite.', 'Enter a valid http or https address for the iFrame card.'))),
+      );
+      return;
+    }
+    if (_contentCard == 'map') {
+      final lat = double.tryParse(_mapLatitude.text.trim().replaceAll(',', '.'));
+      final lon = double.tryParse(_mapLongitude.text.trim().replaceAll(',', '.'));
+      if (lat == null || lon == null || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(tx(context, 'Anna kelvollinen leveys- ja pituusaste (leveys −90…90, pituus −180…180).', 'Enter valid latitude and longitude (latitude −90…90, longitude −180…180).'))),
+        );
+        return;
+      }
+    }
+    if (_contentCard == 'calendar' && _calendarEvents.text.trim().isNotEmpty) {
+      final invalid = _calendarEvents.text.split('\n').any((line) {
+        if (line.trim().isEmpty) return false;
+        final parts = line.split('|');
+        return parts.length < 2 || DateTime.tryParse(parts.first.trim()) == null || parts.last.trim().isEmpty;
+      });
+      if (invalid) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(tx(context, 'Kirjoita jokainen tapahtuma muodossa VVVV-KK-PP | tapahtuman nimi.', 'Enter each event as YYYY-MM-DD | event name.'))),
+        );
+        return;
+      }
+    }
     if (isLayoutGroupCard(t) && _cardChildren.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(tx(context, 'Valitse tähän korttiin vähintään yksi laite tai ruutu.', 'Choose at least one device or tile for this card.'))),
@@ -314,6 +351,9 @@ class _TileEditorState extends State<TileEditor> {
             'heading' => tx(context, 'Otsikko', 'Heading'),
             'markdown' => tx(context, 'Teksti', 'Text'),
             'image' => tx(context, 'Kuva', 'Picture'),
+            'iframe' => 'iFrame',
+            'calendar' => tx(context, 'Kalenteri', 'Calendar'),
+            'map' => tx(context, 'Kartta', 'Map'),
             'date' => tx(context, 'Päiväys', 'Date'),
             'clock' => tx(context, 'Kello', 'Clock'),
             'task_list' => tx(context, 'Tehtävälista', 'Task list'),
@@ -345,6 +385,19 @@ class _TileEditorState extends State<TileEditor> {
           if (_imageLink.text.trim().isNotEmpty) 'linkUrl': _imageLink.text.trim(),
           if (_imageAlt.text.trim().isNotEmpty) 'alt': _imageAlt.text.trim(),
         },
+        if (_contentCard == 'iframe') 'url': _webUrl.text.trim(),
+        if (_contentCard == 'map') ...{
+          'latitude': double.parse(_mapLatitude.text.trim().replaceAll(',', '.')),
+          'longitude': double.parse(_mapLongitude.text.trim().replaceAll(',', '.')),
+        },
+        if (_contentCard == 'calendar') 'events': [
+          for (final line in _calendarEvents.text.split('\n'))
+            if (line.trim().isNotEmpty)
+              <String, dynamic>{
+                'date': line.split('|').first.trim(),
+                'title': line.split('|').skip(1).join('|').trim(),
+              },
+        ],
         if (isLayoutGroupCard(t)) 'children': _cardChildren,
         if (_contentCard == 'entity_filter') 'stateFilter': _entityStateFilter,
         if (isConditionalCard(t)) ...{
@@ -1301,6 +1354,9 @@ class _TileEditorState extends State<TileEditor> {
     final kind = _contentCard!;
     final isText = kind == 'markdown';
     final isImage = kind == 'image';
+    final isIframe = kind == 'iframe';
+    final isCalendar = kind == 'calendar';
+    final isMap = kind == 'map';
     final isTaskList = kind == 'task_list';
     final isGroup = isLayoutGroupCard(t);
     return Scaffold(
@@ -1321,6 +1377,9 @@ class _TileEditorState extends State<TileEditor> {
                 'heading' => tx(context, 'Otsikkokortti', 'Heading card'),
                 'markdown' => tx(context, 'Tekstikortti', 'Text card'),
                 'image' => tx(context, 'Kuvakortti', 'Picture card'),
+                'iframe' => 'iFrame',
+                'calendar' => tx(context, 'Kalenterikortti', 'Calendar card'),
+                'map' => tx(context, 'Karttakortti', 'Map card'),
                 'date' => tx(context, 'Päiväyskortti', 'Date card'),
                 'clock' => tx(context, 'Kellokortti', 'Clock card'),
                 'task_list' => tx(context, 'Tehtävälistakortti', 'Task list card'),
@@ -1336,6 +1395,9 @@ class _TileEditorState extends State<TileEditor> {
                 'heading' => tx(context, 'Näyttää otsikon huoneen laitteiden ja korttien joukossa.', 'Shows a heading among the room’s devices and cards.'),
                 'markdown' => tx(context, 'Kirjoita huoneeseen oma ohje tai viesti. Voit käyttää **lihavoitua** tekstiä ja luettelomerkkiä -.', 'Write a note or instructions for this room. You can use **bold** text and - list items.'),
                 'image' => tx(context, 'Näytä kuva verkko-osoitteesta. Linkki on valinnainen; saavutettava nimi kertoo kuvan sisällön ruudunlukijalle.', 'Show an image from a web address. The link is optional; the accessible name describes the image to screen readers.'),
+                'iframe' => tx(context, 'Sivu näytetään upotettuna verkkoversiossa. PC- ja Android-sovelluksessa se avataan selaimessa. Osa sivuista estää upottamisen.', 'The page is embedded in the web version. The PC and Android apps open it in a browser. Some sites block embedding.'),
+                'calendar' => tx(context, 'Lisää tapahtumat päivämäärineen. Tämä on Molaplanin oma tapahtumalista; Home Assistantin kalentereita ei vielä haeta automaattisesti.', 'Add dated events here. This is a Molaplan event list; Home Assistant calendars are not imported automatically yet.'),
+                'map' => tx(context, 'Näytä OpenStreetMap-kartta koordinaateista. Napautus avaa kartan selaimessa.', 'Show an OpenStreetMap from coordinates. Tapping opens the map in a browser.'),
                 'date' => tx(context, 'Päivämäärä päivittyy automaattisesti.', 'The date updates automatically.'),
                 'clock' => tx(context, 'Kellonaika päivittyy automaattisesti.', 'The time updates automatically.'),
                 'task_list' => tx(context, 'Muokkaa tehtävien nimiä tässä. Valmiiksi merkityt tehtävät tallentuvat ja näkyvät muilla laitteillasi.', 'Edit task names here. Completed tasks are saved and sync to your other devices.'),
@@ -1536,6 +1598,54 @@ class _TileEditorState extends State<TileEditor> {
                   child: SizedBox(height: 220, width: double.infinity, child: _picturePreview(context)),
                 ),
               ],
+              if (isIframe) ...[
+                const SizedBox(height: 16),
+                TextField(
+                  key: const ValueKey('iframe-url'),
+                  controller: _webUrl,
+                  keyboardType: TextInputType.url,
+                  decoration: InputDecoration(
+                    labelText: tx(context, 'Sivun URL-osoite', 'Page URL'),
+                    hintText: 'https://esimerkki.fi',
+                    helperText: tx(context, 'Vain http- ja https-osoitteet sallitaan.', 'Only http and https addresses are allowed.'),
+                  ),
+                ),
+              ],
+              if (isMap) ...[
+                const SizedBox(height: 16),
+                Text(tx(context, 'Sijainnin koordinaatit', 'Location coordinates'), style: title.titleSmall),
+                const SizedBox(height: 8),
+                Row(children: [
+                  Expanded(child: TextField(
+                    key: const ValueKey('map-latitude'), controller: _mapLatitude,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+                    decoration: InputDecoration(labelText: tx(context, 'Leveysaste', 'Latitude'), hintText: '60.1699'),
+                  )),
+                  const SizedBox(width: 12),
+                  Expanded(child: TextField(
+                    key: const ValueKey('map-longitude'), controller: _mapLongitude,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+                    decoration: InputDecoration(labelText: tx(context, 'Pituusaste', 'Longitude'), hintText: '24.9384'),
+                  )),
+                ]),
+                const SizedBox(height: 6),
+                Text(tx(context, 'Voit hakea koordinaatit karttapalvelusta. Sijaintia ei päätellä laitteesta.', 'You can get coordinates from a map service. The location is not inferred from a device.'), style: title.bodySmall),
+              ],
+              if (isCalendar) ...[
+                const SizedBox(height: 16),
+                TextField(
+                  key: const ValueKey('calendar-events'),
+                  controller: _calendarEvents,
+                  minLines: 4,
+                  maxLines: 10,
+                  decoration: InputDecoration(
+                    labelText: tx(context, 'Tapahtumat', 'Events'),
+                    hintText: '2026-12-24 | Jouluaatto\n2026-12-31 | Uusivuosi',
+                    helperText: tx(context, 'Yksi tapahtuma riville muodossa VVVV-KK-PP | nimi.', 'One event per line in the format YYYY-MM-DD | name.'),
+                    border: const OutlineInputBorder(),
+                  ),
+                ),
+              ],
               if (isText) ...[
                 const SizedBox(height: 16),
                 TextField(
@@ -1647,6 +1757,10 @@ class _TileEditorState extends State<TileEditor> {
     _imageUrl.dispose();
     _imageLink.dispose();
     _imageAlt.dispose();
+    _webUrl.dispose();
+    _mapLatitude.dispose();
+    _mapLongitude.dispose();
+    _calendarEvents.dispose();
     _conditionValue.dispose();
     super.dispose();
   }

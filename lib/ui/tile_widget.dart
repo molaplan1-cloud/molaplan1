@@ -39,6 +39,7 @@ import 'theme.dart';
 import 'tile_status.dart';
 import '../core/plat.dart';
 import 'web_info.dart';
+import 'embedded_web_frame.dart';
 import 'tile_visuals.dart';
 import 'weather_tile.dart';
 import 'log_pages.dart' show LogTileView, openTileLog;
@@ -975,6 +976,9 @@ class _TileWidgetState extends State<TileWidget> {
           'markdown' => SingleChildScrollView(child: _simpleMarkdown(context, title, content)),
           'task_list' => _taskListContent(context),
           'image' => _imageCardContent(context),
+          'iframe' => _iframeCardContent(context),
+          'calendar' => _calendarCardContent(context),
+          'map' => _mapCardContent(context),
           'conditional' => _conditionalGroup(context),
           'horizontal_stack' || 'vertical_stack' || 'grid' || 'entities' => _layoutGroup(context, kind),
           'entity_filter' => _entityFilterGroup(context),
@@ -1135,6 +1139,91 @@ class _TileWidgetState extends State<TileWidget> {
         ),
       ],
     );
+  }
+
+  Uri? _safeWebUri(Object? value) {
+    final uri = Uri.tryParse('${value ?? ''}'.trim());
+    if (uri == null || !uri.hasScheme || !const {'http', 'https'}.contains(uri.scheme.toLowerCase()) || uri.host.isEmpty) return null;
+    return uri;
+  }
+
+  Widget _iframeCardContent(BuildContext context) {
+    final uri = _safeWebUri(t.read['url']);
+    if (uri == null) {
+      return Center(child: Text(tx(context, 'Muokkaa korttia ja lisää kelvollinen sivun osoite.', 'Edit this card and enter a valid page address.'), textAlign: TextAlign.center));
+    }
+    if (widget.editing || !Plat.isWeb) {
+      return Center(
+        child: FilledButton.icon(
+          key: ValueKey('iframe-open-${t.id}'),
+          onPressed: widget.editing ? null : () => unawaited(launchUrl(uri, mode: LaunchMode.externalApplication)),
+          icon: const Icon(Icons.open_in_new),
+          label: Text(widget.editing
+              ? tx(context, 'Sivu avataan selaimessa sovelluksessa.', 'The page opens in a browser in the app.')
+              : tx(context, 'Avaa sivu selaimessa', 'Open page in browser')),
+        ),
+      );
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: buildEmbeddedWebFrame(uri.toString()),
+    );
+  }
+
+  Widget _calendarCardContent(BuildContext context) {
+    final now = DateUtils.dateOnly(DateTime.now());
+    final events = <(DateTime, String)>[];
+    for (final raw in (t.read['events'] as List? ?? const [])) {
+      if (raw is! Map) continue;
+      final date = DateTime.tryParse('${raw['date'] ?? ''}');
+      final title = '${raw['title'] ?? ''}'.trim();
+      if (date != null && title.isNotEmpty && !date.isBefore(now)) events.add((date, title));
+    }
+    events.sort((a, b) => a.$1.compareTo(b.$1));
+    if (events.isEmpty) {
+      return Center(child: Text(tx(context, 'Lisää tapahtumat muokkaamalla korttia. Home Assistant -kalentereita ei vielä tuoda tähän automaattisesti.', 'Edit this card to add events. Home Assistant calendars are not imported here automatically yet.'), textAlign: TextAlign.center));
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (t.title.trim().isNotEmpty) Text(t.title, style: Theme.of(context).textTheme.titleSmall),
+        Expanded(child: ListView(
+          padding: EdgeInsets.zero,
+          children: [for (final event in events.take(20)) ListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            leading: Text(DateFormat.MMMd(AppScope.of(context).lang).format(event.$1)),
+            title: Text(event.$2, maxLines: 2, overflow: TextOverflow.ellipsis),
+          )],
+        )),
+      ],
+    );
+  }
+
+  Widget _mapCardContent(BuildContext context) {
+    final lat = double.tryParse('${t.read['latitude'] ?? ''}');
+    final lon = double.tryParse('${t.read['longitude'] ?? ''}');
+    if (lat == null || lon == null || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+      return Center(child: Text(tx(context, 'Muokkaa korttia ja lisää sijainnin koordinaatit.', 'Edit this card and add location coordinates.'), textAlign: TextAlign.center));
+    }
+    final query = 'mlat=$lat&mlon=$lon';
+    final mapUri = Uri.parse('https://www.openstreetmap.org/?$query#map=15/$lat/$lon');
+    if (widget.editing || !Plat.isWeb) {
+      return Center(child: FilledButton.icon(
+        key: ValueKey('map-open-${t.id}'),
+        onPressed: widget.editing ? null : () => unawaited(launchUrl(mapUri, mode: LaunchMode.externalApplication)),
+        icon: const Icon(Icons.map_outlined),
+        label: Text(widget.editing
+            ? tx(context, 'Kartta avataan selaimessa sovelluksessa.', 'The map opens in a browser in the app.')
+            : tx(context, 'Avaa kartta', 'Open map')),
+      ));
+    }
+    final embed = Uri.https('www.openstreetmap.org', '/export/embed.html', {
+      'bbox': '${lon - 0.02},${lat - 0.01},${lon + 0.02},${lat + 0.01}',
+      'layer': 'mapnik',
+      'marker': '$lat,$lon',
+    });
+    return ClipRRect(borderRadius: BorderRadius.circular(12), child: buildEmbeddedWebFrame(embed.toString()));
   }
 
   Widget _conditionalGroup(BuildContext context) {

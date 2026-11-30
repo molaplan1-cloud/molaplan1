@@ -316,6 +316,36 @@ const _serviceTiles = [
     group: 'content',
   ),
   _ServiceTile(
+    'iframe',
+    Icons.web_outlined,
+    Color(0xFF8FA8C7),
+    'iFrame',
+    'iFrame',
+    'Upota verkkosivu tähän näkymään. Mobiili- ja työpöytäsovelluksessa sivu avataan selaimessa.',
+    'Embed a web page in this dashboard. On mobile and desktop, open it in a browser.',
+    group: 'content',
+  ),
+  _ServiceTile(
+    'calendar',
+    Icons.calendar_month_outlined,
+    Color(0xFF8FA8C7),
+    'Kalenteri',
+    'Calendar',
+    'Näytä tähän korttiin lisätyt tapahtumat. HA-kalentereita ei vielä tuoda automaattisesti.',
+    'Show events added to this card. Home Assistant calendars are not imported yet.',
+    group: 'content',
+  ),
+  _ServiceTile(
+    'map',
+    Icons.map_outlined,
+    Color(0xFF8FA8C7),
+    'Kartta',
+    'Map',
+    'Näytä valitun sijainnin kartta OpenStreetMapista.',
+    'Show a map of the selected location from OpenStreetMap.',
+    group: 'content',
+  ),
+  _ServiceTile(
     'date',
     Icons.calendar_today_outlined,
     Color(0xFF8FA8C7),
@@ -487,6 +517,9 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
     case 'heading':
     case 'markdown':
     case 'image':
+    case 'iframe':
+    case 'calendar':
+    case 'map':
     case 'date':
     case 'clock':
     case 'task_list':
@@ -500,6 +533,9 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
         'heading': tx(context, 'Otsikko', 'Heading'),
         'markdown': tx(context, 'Teksti', 'Text'),
         'image': tx(context, 'Kuva', 'Picture'),
+        'iframe': 'iFrame',
+        'calendar': tx(context, 'Kalenteri', 'Calendar'),
+        'map': tx(context, 'Kartta', 'Map'),
         'date': tx(context, 'Päiväys', 'Date'),
         'clock': tx(context, 'Kello', 'Clock'),
         'task_list': tx(context, 'Tehtävälista', 'Task list'),
@@ -522,12 +558,15 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
               read: {
                 'card': id,
                 if (id == 'image') 'imageUrl': '',
+                if (id == 'iframe') 'url': '',
+                if (id == 'map') ...{'latitude': '', 'longitude': ''},
+                if (id == 'calendar') 'events': <Map<String, dynamic>>[],
                 if (id == 'task_list') 'tasks': <Map<String, dynamic>>[],
                 if (id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional') 'children': <String>[],
                 if (id == 'entity_filter') 'stateFilter': 'all',
               },
-              colSpan: id == 'markdown' || id == 'image' || id == 'heading' || id == 'task_list' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional' ? 2 : 1,
-              rowSpan: id == 'markdown' || id == 'image' || id == 'task_list' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional' ? 2 : 1,
+              colSpan: id == 'markdown' || id == 'image' || id == 'iframe' || id == 'map' || id == 'calendar' || id == 'heading' || id == 'task_list' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional' ? 2 : 1,
+              rowSpan: id == 'markdown' || id == 'image' || id == 'iframe' || id == 'map' || id == 'calendar' || id == 'task_list' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional' ? 2 : 1,
             ),
           ),
         ),
