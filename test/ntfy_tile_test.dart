@@ -28,6 +28,7 @@ void main() {
         configStore: MemoryConfigStore()..data = jsonEncode(AppConfig(onboardingDone: true).toJson()),
         secretStore: MemorySecretStore(),
       );
+      addTearDown(st.dispose);
       await tester.runAsync(st.load);
       final tpl = deviceTemplates.firstWhere((t) => t.id == 'ntfy');
       final r = tpl.build({'topic': '${m.url}/koti-cmd-test', 'name': 'Päivitä'}, 'fi');
