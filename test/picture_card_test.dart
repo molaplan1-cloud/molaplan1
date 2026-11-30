@@ -91,6 +91,8 @@ void main() {
         ),
       ),
     );
+    final semantics = tester.ensureSemantics();
+    addTearDown(semantics.dispose);
     await tester.pumpAndSettle();
 
     expect(

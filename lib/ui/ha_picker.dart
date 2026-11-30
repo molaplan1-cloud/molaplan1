@@ -379,7 +379,9 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
       context,
       tx(context, '$count ruutua lisätty', '$count tiles added'),
     );
-    Navigator.pop(context, true);
+    // This page is normally pushed from a room, but keeping the picker usable as a root page
+    // (e.g. deep links/tests) must not assert when there is no route to pop.
+    if (Navigator.canPop(context)) Navigator.pop(context, true);
   }
 
   @override

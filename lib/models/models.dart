@@ -731,12 +731,13 @@ class Dashboard {
 
 /// Container cards group existing room cards without duplicating their configuration.
 bool isLayoutGroupCard(TileConfig tile) =>
-    const {'horizontal_stack', 'vertical_stack', 'grid', 'entities', 'conditional'}.contains(tile.read['card']);
+    const {'horizontal_stack', 'vertical_stack', 'grid', 'entities', 'entity_filter', 'conditional'}.contains(tile.read['card']);
 
 bool isConditionalCard(TileConfig tile) => tile.read['card'] == 'conditional';
 
 /// Whether a tile publishes a live state that another dashboard card can observe.
 bool tileHasRuntimeState(TileConfig tile) =>
+    tile.read['card'] == null &&
     (tile.type != TileType.button || tile.read['activeWhen'] != null) &&
     tile.type != TileType.camera &&
     tile.read.isNotEmpty &&
@@ -749,6 +750,20 @@ bool conditionalCardMatches(TileConfig tile, Object? value, {String? onValue}) {
     'off' => !isTruthy(value, onValue: onValue),
     'equals' => '${tile.read['conditionValue'] ?? ''}'.trim().toLowerCase() == '$value'.trim().toLowerCase(),
     _ => isTruthy(value, onValue: onValue),
+  };
+}
+
+/// Whether a child should appear in an Entity Filter card for its current state.
+bool entityFilterCardMatches(TileConfig tile, Object? value, {String? onValue}) {
+  if (tile.read['card'] != 'entity_filter') return false;
+  final state = '$value'.trim().toLowerCase();
+  if (value == null || state.isEmpty || const {'unknown', 'unavailable', 'none', 'null'}.contains(state)) {
+    return tile.read['stateFilter'] != 'on' && tile.read['stateFilter'] != 'off';
+  }
+  return switch (tile.read['stateFilter']) {
+    'on' => isTruthy(value, onValue: onValue),
+    'off' => !isTruthy(value, onValue: onValue),
+    _ => true,
   };
 }
 

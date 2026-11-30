@@ -164,10 +164,10 @@ void main() {
     await eng.onTileState('motion', 'on');
 
     final trace = eng.history.where((entry) => entry.kind == 'trigger').toList();
-    expect(trace, hasLength(2));
+    expect(trace, hasLength(3));
     expect(trace.first.name, 'Liikevalo');
-    expect(trace.first.msg, contains('Alkutila asetettu'));
-    expect(trace.last.msg, contains('Käynnistysehto täyttyi'));
+    expect(trace.any((entry) => entry.msg.contains('Alkutila asetettu')), isTrue);
+    expect(trace.any((entry) => entry.msg.contains('Käynnistysehto täyttyi')), isTrue);
     expect(trace.any((entry) => entry.msg == 'Automaatio käynnistyi.'), isTrue);
     expect(eng.history.any((entry) => entry.kind == 'automation' && entry.name == 'Liikevalo'), isTrue);
     expect(env.acts, ['l1:on']);

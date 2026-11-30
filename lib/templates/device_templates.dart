@@ -621,7 +621,7 @@ final deviceTemplates = <DeviceTemplate>[
         optionLabels: _mqttTransportLabels,
         defaultValue: 'tcp',
         helpFi: 'Valitse välittäjän käyttämä yhteystapa.',
-        helpEn: 'Choose the transport used by your broker.',
+        helpEn: 'Choose the transport used by the broker.',
       ),
       FieldSpec(
         'port',
@@ -1162,7 +1162,7 @@ final deviceTemplates = <DeviceTemplate>[
     fi: 'IV-kone tai lämpöpumppu (Modbus)',
     en: 'Ventilation unit or heat pump (Modbus)',
     descFi: 'Lämpötilat, puhallinnopeus ja asetukset. Valmiit rekisterikartat merkeille (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia ja Zehnder) – tarkista oman laitteesi ohjeesta.',
-    descEn: 'Temperatures, fan speed and settings. Ready register maps for Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia and Zehnder – verify with your manual.',
+    descEn: 'Temperatures, fan speed and settings. Register maps for Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia and Zehnder – check your device manual.',
     icon: Icons.air,
     color: const Color(0xFF7E57C2),
     connectionType: 'modbus',
@@ -1269,7 +1269,7 @@ final deviceTemplates = <DeviceTemplate>[
         optionLabels: _mqttTransportLabels,
         defaultValue: 'tcp',
         helpFi: 'Valitse välittäjän käyttämä yhteystapa.',
-        helpEn: 'Choose the transport used by your broker.',
+        helpEn: 'Choose the transport used by the broker.',
       ),
       FieldSpec(
         'port',

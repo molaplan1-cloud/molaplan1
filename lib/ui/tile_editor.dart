@@ -127,6 +127,15 @@ class _TileEditorState extends State<TileEditor> {
   late final _imageLink = TextEditingController(text: '${t.read['linkUrl'] ?? ''}');
   late final _imageAlt = TextEditingController(text: '${t.read['alt'] ?? ''}');
   late final _conditionValue = TextEditingController(text: '${t.read['conditionValue'] ?? ''}');
+  late final List<Map<String, dynamic>> _tasks = [
+    for (final item in (t.read['tasks'] as List? ?? const []))
+      if (item is Map)
+        <String, dynamic>{
+          'id': '${item['id'] ?? 'task-${DateTime.now().microsecondsSinceEpoch}'}',
+          'text': '${item['text'] ?? ''}',
+          'done': item['done'] == true,
+        },
+  ];
   int _readKey = 0;
 
   /// t164u: Edistyneet › "Raaka yhdistelmä" – any tile type on any connection, with a warning.
@@ -143,6 +152,7 @@ class _TileEditorState extends State<TileEditor> {
   late final List<String> _cardChildren = layoutGroupChildren(t);
   late String? _conditionTile = t.read['conditionTile'] as String?;
   late String _conditionOp = t.read['conditionOp'] is String ? t.read['conditionOp'] as String : 'on';
+  late String _entityStateFilter = t.read['stateFilter'] is String ? t.read['stateFilter'] as String : 'all';
   bool get _hasRead => t.type != TileType.button && _contentCard == null;
 
   Set<String> _tilesHiddenInsideConditionalGroups() => {
@@ -235,6 +245,19 @@ class _TileEditorState extends State<TileEditor> {
     setState(() => _cardChildren.addAll(newTiles.map((tile) => tile.id)));
   }
 
+  Future<void> _addTaskListToLayoutGroup() async {
+    final card = TileConfig(
+      type: TileType.value,
+      title: tx(context, 'Tehtävälista', 'Task list'),
+      colSpan: 2,
+      rowSpan: 2,
+      read: {'card': 'task_list', 'tasks': <Map<String, dynamic>>[]},
+    );
+    await AppScope.read(context).upsertTile(widget.dashboard, card);
+    if (!mounted) return;
+    setState(() => _cardChildren.add(card.id));
+  }
+
   Future<void> _save() async {
     bool isWebUrl(String value) {
       final uri = Uri.tryParse(value.trim());
@@ -293,10 +316,12 @@ class _TileEditorState extends State<TileEditor> {
             'image' => tx(context, 'Kuva', 'Picture'),
             'date' => tx(context, 'Päiväys', 'Date'),
             'clock' => tx(context, 'Kello', 'Clock'),
+            'task_list' => tx(context, 'Tehtävälista', 'Task list'),
             'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
             'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
             'grid' => tx(context, 'Ruudukko', 'Grid'),
             'entities' => tx(context, 'Entiteetit', 'Entities'),
+            'entity_filter' => tx(context, 'Entiteettisuodatin', 'Entity filter'),
             'conditional' => tx(context, 'Ehdollinen', 'Conditional'),
             _ => tx(context, 'Ruutu', 'Tile'),
           })
@@ -309,12 +334,19 @@ class _TileEditorState extends State<TileEditor> {
       t.read = {
         'card': _contentCard,
         if (_contentCard == 'markdown') 'content': _cardContent.text,
+        if (_contentCard == 'task_list')
+          'tasks': [
+            for (final task in _tasks)
+              if ('${task['text'] ?? ''}'.trim().isNotEmpty)
+                <String, dynamic>{...task, 'text': '${task['text']}'.trim()},
+          ],
         if (_contentCard == 'image') ...{
           'imageUrl': _imageUrl.text.trim(),
           if (_imageLink.text.trim().isNotEmpty) 'linkUrl': _imageLink.text.trim(),
           if (_imageAlt.text.trim().isNotEmpty) 'alt': _imageAlt.text.trim(),
         },
         if (isLayoutGroupCard(t)) 'children': _cardChildren,
+        if (_contentCard == 'entity_filter') 'stateFilter': _entityStateFilter,
         if (isConditionalCard(t)) ...{
           'conditionTile': _conditionTile,
           'conditionOp': _conditionOp,
@@ -331,6 +363,8 @@ class _TileEditorState extends State<TileEditor> {
             t.rowSpan = ((count + 1) ~/ 2).clamp(1, 6).toInt();
           case 'entities':
             // Dense state rows still need room for each child's icon, label and current value.
+            t.rowSpan = count.clamp(1, 6).toInt();
+          case 'entity_filter':
             t.rowSpan = count.clamp(1, 6).toInt();
           case 'horizontal_stack':
             t.rowSpan = 1;
@@ -1267,6 +1301,7 @@ class _TileEditorState extends State<TileEditor> {
     final kind = _contentCard!;
     final isText = kind == 'markdown';
     final isImage = kind == 'image';
+    final isTaskList = kind == 'task_list';
     final isGroup = isLayoutGroupCard(t);
     return Scaffold(
       appBar: AppBar(
@@ -1288,6 +1323,7 @@ class _TileEditorState extends State<TileEditor> {
                 'image' => tx(context, 'Kuvakortti', 'Picture card'),
                 'date' => tx(context, 'Päiväyskortti', 'Date card'),
                 'clock' => tx(context, 'Kellokortti', 'Clock card'),
+                'task_list' => tx(context, 'Tehtävälistakortti', 'Task list card'),
                 'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
                 'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
                 'grid' => tx(context, 'Ruudukko', 'Grid'),
@@ -1302,10 +1338,12 @@ class _TileEditorState extends State<TileEditor> {
                 'image' => tx(context, 'Näytä kuva verkko-osoitteesta. Linkki on valinnainen; saavutettava nimi kertoo kuvan sisällön ruudunlukijalle.', 'Show an image from a web address. The link is optional; the accessible name describes the image to screen readers.'),
                 'date' => tx(context, 'Päivämäärä päivittyy automaattisesti.', 'The date updates automatically.'),
                 'clock' => tx(context, 'Kellonaika päivittyy automaattisesti.', 'The time updates automatically.'),
+                'task_list' => tx(context, 'Muokkaa tehtävien nimiä tässä. Valmiiksi merkityt tehtävät tallentuvat ja näkyvät muilla laitteillasi.', 'Edit task names here. Completed tasks are saved and sync to your other devices.'),
                 'horizontal_stack' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän riviin; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this row; the rest of the dashboard stays as it is.'),
                 'vertical_stack' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän sarakkeeseen; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this column; the rest of the dashboard stays as it is.'),
                 'grid' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän ruudukkoon; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this grid; the rest of the dashboard stays as it is.'),
                 'entities' => tx(context, 'Näytä valitut laitteet ja niiden tilat tiiviinä listana. Vain valitut laitteet näkyvät tässä kortissa.', 'Show the selected devices and their states in a compact list. Only selected devices appear in this card.'),
+                'entity_filter' => tx(context, 'Valitse laitteet ja näytä niistä vain päällä olevat, pois olevat tai kaikki. Tila päivittyy heti.', 'Choose devices and show only those that are on, off, or all of them. The filter updates live.'),
                 'conditional' => tx(context, 'Valitse laite, jonka tila ohjaa näkymistä, ja kortit, jotka näytetään vain ehdon täyttyessä.', 'Choose a device whose state controls visibility, then the cards shown only while the condition matches.'),
                 _ => '',
               }),
@@ -1316,6 +1354,28 @@ class _TileEditorState extends State<TileEditor> {
                 onChanged: isImage ? (_) => setState(() {}) : null,
                 decoration: InputDecoration(labelText: tx(context, 'Nimi', 'Name')),
               ),
+              if (_contentCard == 'entity_filter') ...[
+                const SizedBox(height: 12),
+                Text(tx(context, 'Näytä laitteet, joiden tila on', 'Show devices whose state is'), style: Theme.of(context).textTheme.titleSmall),
+                const SizedBox(height: 8),
+                Wrap(
+                  key: const ValueKey('entity-filter-state'),
+                  spacing: 8,
+                  children: [
+                    for (final (value, labelFi, labelEn) in [
+                      ('all', 'Kaikki', 'All'),
+                      ('on', 'Päällä', 'On'),
+                      ('off', 'Pois', 'Off'),
+                    ])
+                      ChoiceChip(
+                        label: Text(tx(context, labelFi, labelEn)),
+                        selected: _entityStateFilter == value,
+                        onSelected: (_) => setState(() => _entityStateFilter = value),
+                      ),
+                  ],
+                ),
+                Text(tx(context, 'Laite ilman tilatietoa näkyy vain valinnalla Kaikki.', 'Devices without a state appear only when All is selected.'), style: Theme.of(context).textTheme.bodySmall),
+              ],
               if (isConditionalCard(t)) ...[
                 const SizedBox(height: 12),
                 Builder(builder: (context) {
@@ -1424,6 +1484,12 @@ class _TileEditorState extends State<TileEditor> {
                         icon: const Icon(Icons.add_box_outlined),
                         label: Text(tx(context, 'Lisää laite- tai arvokortti tähän ryhmään', 'Add a device or value card to this group')),
                       ),
+                      OutlinedButton.icon(
+                        key: const ValueKey('layout-group-add-task-list'),
+                        onPressed: _addTaskListToLayoutGroup,
+                        icon: const Icon(Icons.checklist_outlined),
+                        label: Text(tx(context, 'Lisää tehtävälista tähän ryhmään', 'Add a task list to this group')),
+                      ),
                     ],
                   );
                 }),
@@ -1480,6 +1546,52 @@ class _TileEditorState extends State<TileEditor> {
                     labelText: tx(context, 'Teksti', 'Text'),
                     hintText: tx(context, 'Kirjoita tähän…', 'Write here…'),
                     border: const OutlineInputBorder(),
+                  ),
+                ),
+              ],
+              if (isTaskList) ...[
+                const SizedBox(height: 12),
+                Text(
+                  tx(context, 'Lisää tehtävät. Voit merkitä ne myöhemmin valmiiksi näkymässä.', 'Add tasks here. You can mark them complete later on the dashboard.'),
+                  style: title.bodyMedium,
+                ),
+                const SizedBox(height: 8),
+                for (var i = 0; i < _tasks.length; i++)
+                  Padding(
+                    key: ValueKey('task-edit-${_tasks[i]['id']}'),
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: TextFormField(
+                            key: ValueKey('task-text-${_tasks[i]['id']}'),
+                            initialValue: '${_tasks[i]['text'] ?? ''}',
+                            decoration: InputDecoration(
+                              labelText: tx(context, 'Tehtävä ${i + 1}', 'Task ${i + 1}'),
+                            ),
+                            onChanged: (value) => _tasks[i]['text'] = value,
+                          ),
+                        ),
+                        IconButton(
+                          key: ValueKey('task-remove-${_tasks[i]['id']}'),
+                          tooltip: tx(context, 'Poista tehtävä', 'Remove task'),
+                          onPressed: () => setState(() => _tasks.removeAt(i)),
+                          icon: const Icon(Icons.delete_outline),
+                        ),
+                      ],
+                    ),
+                  ),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    key: const ValueKey('task-add'),
+                    onPressed: () => setState(() => _tasks.add({
+                      'id': 'task-${DateTime.now().microsecondsSinceEpoch}',
+                      'text': '',
+                      'done': false,
+                    })),
+                    icon: const Icon(Icons.add),
+                    label: Text(tx(context, 'Lisää tehtävä', 'Add task')),
                   ),
                 ),
               ],
@@ -2411,7 +2523,7 @@ class _TileEditorState extends State<TileEditor> {
         tx(
           context,
           'Valitse kuvake jokaiselle nimetylle tilalle. Tyhjä valinta käyttää ruudun yleistä kuvaketta.',
-          'Choose an icon for each named state. The automatic choice uses the tile’s main icon.',
+          'Choose an icon for each named state. An empty choice uses the tile’s main icon.',
         ),
         style: text.bodySmall,
       ),

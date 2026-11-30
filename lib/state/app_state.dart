@@ -2699,6 +2699,7 @@ class AppState extends ChangeNotifier implements SyncHost {
 
   @override
   void dispose() {
+    automations.dispose();
     _sharePush?.cancel();
     sharing.removeListener(notifyListeners);
     sharing.dispose();

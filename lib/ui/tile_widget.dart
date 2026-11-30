@@ -973,13 +973,84 @@ class _TileWidgetState extends State<TileWidget> {
             ],
           ),
           'markdown' => SingleChildScrollView(child: _simpleMarkdown(context, title, content)),
+          'task_list' => _taskListContent(context),
           'image' => _imageCardContent(context),
           'conditional' => _conditionalGroup(context),
           'horizontal_stack' || 'vertical_stack' || 'grid' || 'entities' => _layoutGroup(context, kind),
+          'entity_filter' => _entityFilterGroup(context),
           _ => Text(title),
         },
       ),
     );
+  }
+
+  Widget _taskListContent(BuildContext context) {
+    final tasks = [
+      for (final item in (t.read['tasks'] as List? ?? const []))
+        if (item is Map && '${item['text'] ?? ''}'.trim().isNotEmpty)
+          <String, dynamic>{
+            'id': '${item['id'] ?? ''}',
+            'text': '${item['text']}',
+            'done': item['done'] == true,
+          },
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (t.title.trim().isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(t.title, style: Theme.of(context).textTheme.titleSmall),
+          ),
+        Expanded(
+          child: tasks.isEmpty
+              ? Center(
+                  child: Text(
+                    tx(context, 'Muokkaa korttia ja lisää tehtäviä.', 'Edit this card to add tasks.'),
+                    textAlign: TextAlign.center,
+                  ),
+                )
+              : ListView(
+                  padding: EdgeInsets.zero,
+                  children: [
+                    for (var i = 0; i < tasks.length; i++)
+                      CheckboxListTile(
+                        key: ValueKey('task-check-${tasks[i]['id'].isEmpty ? i : tasks[i]['id']}'),
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        title: Text(
+                          '${tasks[i]['text']}',
+                          style: tasks[i]['done'] == true
+                              ? const TextStyle(decoration: TextDecoration.lineThrough)
+                              : null,
+                        ),
+                        value: tasks[i]['done'] == true,
+                        onChanged: widget.editing ? null : (done) => _setTaskDone(i, done == true),
+                      ),
+                  ],
+                ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _setTaskDone(int index, bool done) async {
+    final dashboard = widget.dashboard;
+    if (dashboard == null) return;
+    final current = (t.read['tasks'] as List? ?? const [])
+        .whereType<Map>()
+        .map((item) => <String, dynamic>{
+          'id': '${item['id'] ?? ''}',
+          'text': '${item['text'] ?? ''}',
+          'done': item['done'] == true,
+        })
+        .toList();
+    if (index < 0 || index >= current.length) return;
+    current[index]['done'] = done;
+    t.read = {...t.read, 'tasks': current};
+    _changed();
+    await AppScope.read(context).upsertTile(dashboard, t);
   }
 
   Widget _imageCardContent(BuildContext context) {
@@ -1070,6 +1141,67 @@ class _TileWidgetState extends State<TileWidget> {
       builder: (context, value, _) => conditionalCardMatches(t, value, onValue: sourceTile?.onValue)
           ? _layoutGroup(context, 'vertical_stack')
           : const SizedBox.shrink(),
+    );
+  }
+
+  Widget _entityFilterGroup(BuildContext context) {
+    if (widget.editing) return _layoutGroup(context, 'entities');
+    final dashboard = widget.dashboard;
+    final childrenById = {for (final child in dashboard?.tiles ?? const <TileConfig>[]) child.id: child};
+    final children = [
+      for (final id in layoutGroupChildren(t))
+        if (childrenById[id] != null) childrenById[id]!,
+    ];
+    if (children.isEmpty) {
+      return Center(
+        child: Text(tx(context, 'Muokkaa korttia ja valitse tähän laitteita.', 'Edit this card and choose devices to show.'), textAlign: TextAlign.center),
+      );
+    }
+    final changes = Listenable.merge([for (final item in children) TileRuntime.valueSignal(item.id)]);
+    return AnimatedBuilder(
+      animation: changes,
+      builder: (context, _) {
+        final visible = [
+          for (final item in children)
+            if (entityFilterCardMatches(t, TileRuntime.valueSignal(item.id).value, onValue: item.onValue)) item,
+        ];
+        if (visible.isEmpty) {
+          final stateFilter = t.read['stateFilter'];
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.filter_alt_off_outlined, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                const SizedBox(height: 6),
+                Text(
+                  stateFilter == 'on'
+                      ? tx(context, 'Mikään valittu laite ei ole päällä.', 'None of the selected devices are on.')
+                      : tx(context, 'Mikään valittu laite ei ole pois päältä.', 'None of the selected devices are off.'),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          );
+        }
+        Widget child(TileConfig item) => TileWidget(
+          key: ValueKey('group-${t.id}-${item.id}'),
+          tile: item,
+          dashboard: dashboard,
+          editing: widget.editing,
+          control: widget.control,
+        );
+        return Column(
+          children: [
+            for (final item in visible)
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: child(item),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 

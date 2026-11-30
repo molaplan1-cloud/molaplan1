@@ -484,7 +484,7 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
                     ? tx(
                         context,
                         'Home Assistantia ei tarvita. Molaplan etsii suoraan tämän lähiverkon laitteita.',
-                        'Home Assistant is optional. Molaplan searches this local network directly.',
+                        'Home Assistant is not required. Molaplan searches for devices directly on this local network.',
                       )
                     : known.isEmpty && addableCount == 0
                     ? tx(

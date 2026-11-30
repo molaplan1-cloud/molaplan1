@@ -115,6 +115,7 @@ Future<void> showLayoutGroupSheet(BuildContext context, Dashboard dashboard) asy
           ),
           for (final (id, titleFi, titleEn, descFi, descEn, icon) in [
             ('entities', 'Entiteetit', 'Entities', 'Näytä useita laitteita tiiviinä tilalistana.', 'Show several devices in a compact state list.', Icons.list_alt_outlined),
+            ('entity_filter', 'Entiteettisuodatin', 'Entity filter', 'Näytä valitut laitteet vain niiden tilan mukaan.', 'Show selected devices only when their state matches.', Icons.filter_alt_outlined),
             ('grid', 'Ruudukko', 'Grid', 'Laitteet omiin ruutuihin vierekkäin.', 'Devices in their own cells.', Icons.grid_view_outlined),
             ('horizontal_stack', 'Vaakapino', 'Horizontal stack', 'Laitteet vierekkäin yhdellä rivillä.', 'Devices side by side in one row.', Icons.view_week_outlined),
             ('vertical_stack', 'Pystypino', 'Vertical stack', 'Laitteet allekkain samassa sarakkeessa.', 'Devices stacked in one column.', Icons.view_agenda_outlined),
@@ -133,6 +134,7 @@ Future<void> showLayoutGroupSheet(BuildContext context, Dashboard dashboard) asy
   if (card == null || !context.mounted) return;
   final title = switch (card) {
     'entities' => tx(context, 'Entiteetit', 'Entities'),
+    'entity_filter' => tx(context, 'Entiteettisuodatin', 'Entity filter'),
     'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
     'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
     _ => tx(context, 'Ruudukko', 'Grid'),
@@ -334,9 +336,25 @@ const _serviceTiles = [
     group: 'content',
   ),
   _ServiceTile(
+    'task_list',
+    Icons.checklist_outlined,
+    Color(0xFF8FA8C7),
+    'Tehtävälista',
+    'Task list',
+    'Lisää muokattava lista, jonka tehtäviä voi merkitä valmiiksi.',
+    'Add an editable list with tasks you can mark complete.',
+    group: 'content',
+  ),
+  _ServiceTile(
     'entities', Icons.list_alt_outlined, Color(0xFF8FA8C7),
     'Entiteetit', 'Entities',
     'Näytä valitut laitteet ja niiden tilat tiiviinä listana.', 'Show selected devices and their states in a compact list.',
+    group: 'layout',
+  ),
+  _ServiceTile(
+    'entity_filter', Icons.filter_alt_outlined, Color(0xFF8FA8C7),
+    'Entiteettisuodatin', 'Entity filter',
+    'Näytä vain valitut laitteet, joiden tila on päällä tai pois.', 'Show only selected devices whose state is on or off.',
     group: 'layout',
   ),
   _ServiceTile(
@@ -471,10 +489,12 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
     case 'image':
     case 'date':
     case 'clock':
+    case 'task_list':
     case 'horizontal_stack':
     case 'vertical_stack':
     case 'grid':
     case 'entities':
+    case 'entity_filter':
     case 'conditional':
       final labels = {
         'heading': tx(context, 'Otsikko', 'Heading'),
@@ -482,10 +502,12 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
         'image': tx(context, 'Kuva', 'Picture'),
         'date': tx(context, 'Päiväys', 'Date'),
         'clock': tx(context, 'Kello', 'Clock'),
+        'task_list': tx(context, 'Tehtävälista', 'Task list'),
         'horizontal_stack': tx(context, 'Vaakapino', 'Horizontal stack'),
         'vertical_stack': tx(context, 'Pystypino', 'Vertical stack'),
         'grid': tx(context, 'Ruudukko', 'Grid'),
         'entities': tx(context, 'Entiteetit', 'Entities'),
+        'entity_filter': tx(context, 'Entiteettisuodatin', 'Entity filter'),
         'conditional': tx(context, 'Ehdollinen', 'Conditional'),
       };
       await Navigator.push<void>(
@@ -500,10 +522,12 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
               read: {
                 'card': id,
                 if (id == 'image') 'imageUrl': '',
-                if (id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'conditional') 'children': <String>[],
+                if (id == 'task_list') 'tasks': <Map<String, dynamic>>[],
+                if (id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional') 'children': <String>[],
+                if (id == 'entity_filter') 'stateFilter': 'all',
               },
-              colSpan: id == 'markdown' || id == 'image' || id == 'heading' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'conditional' ? 2 : 1,
-              rowSpan: id == 'markdown' || id == 'image' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'conditional' ? 2 : 1,
+              colSpan: id == 'markdown' || id == 'image' || id == 'heading' || id == 'task_list' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional' ? 2 : 1,
+              rowSpan: id == 'markdown' || id == 'image' || id == 'task_list' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional' ? 2 : 1,
             ),
           ),
         ),

@@ -462,6 +462,7 @@ void main() {
 
       expect(find.byKey(const ValueKey('flow-consumer-doorbell')), findsOneWidget);
       expect(find.text('Tilatieto. Tehoa ei mitata eikä arvioida.'), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const ValueKey('flow-consumer-doorbell')));
       await tester.tap(find.byKey(const ValueKey('flow-consumer-doorbell')));
       await tester.pump();
       expect(

@@ -303,7 +303,10 @@ class AutomationEngine {
         continue;
       }
       final hit = await _stateHit(r, now, observedValue: value, hasObservedValue: true);
-      if (hit == null || remFired[r.id] == hit.key) continue;
+      // _stateHit already detects the false→true edge and rejects duplicate state events. Do not
+      // dedupe by hit.key here: it is timestamp-based, so two real pulses within the same
+      // millisecond would collapse into one (e.g. a quick doorbell press).
+      if (hit == null) continue;
       remFired[r.id] = hit.key;
       await _deliver(r, hit.vars);
       _saveReminders();
@@ -429,7 +432,7 @@ class AutomationEngine {
               continue;
             }
         }
-        if (hit == null || remFired[r.id] == hit.key) continue;
+        if (hit == null) continue;
         remFired[r.id] = hit.key;
         await _deliver(r, hit.vars);
       } catch (_) {}

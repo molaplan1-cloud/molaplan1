@@ -44,7 +44,7 @@ class NtfyAlarmGateTest {
     }
 
     private fun decide(l: String, seen: Set<String> = emptySet(), filter: String = "auto") =
-        NtfyAlarmGate.decide(l, topic, filter, rules, now) { it in seen }
+        NtfyAlarmGate.decide(l, topic, filter, rules, now, seen = { it in seen })
 
     @Test
     fun historicalBurstAfterInstallRingsNothing() {
