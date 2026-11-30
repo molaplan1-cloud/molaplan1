@@ -263,47 +263,6 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
     return sameServer && oldToken.isNotEmpty && oldToken == haToken;
   }
 
-  /// Detaches a moved tile from container cards left in its old room. These cards store child
-  /// IDs rather than owning the child tiles; without this cleanup a stack/grid would keep an ID
-  /// that no longer exists in the room and render as an empty card. Removing a condition source
-  /// also invalidates its conditional card, so remove that card and propagate the removal through
-  /// any parent groups.
-  Future<void> _detachFromRoomGroups(Dashboard room, String movedTileId) async {
-    final st = AppScope.read(context);
-    final removedIds = <String>{movedTileId};
-    var changed = false;
-    var discovered = true;
-    while (discovered) {
-      discovered = false;
-      final removeGroups = <String>{};
-      final updates = <TileConfig>[];
-      for (final group in room.tiles.where(isLayoutGroupCard).toList()) {
-        final children = layoutGroupChildren(group);
-        final nextChildren = children.where((id) => !removedIds.contains(id)).toList();
-        final conditionLost = isConditionalCard(group) && removedIds.contains(group.read['conditionTile']);
-        if (nextChildren.length == children.length && !conditionLost) continue;
-        changed = true;
-        if (conditionLost || nextChildren.isEmpty) {
-          removeGroups.add(group.id);
-          if (removedIds.add(group.id)) discovered = true;
-        } else {
-          updates.add(group.copy()..read = {...group.read, 'children': nextChildren});
-        }
-      }
-      if (removeGroups.isNotEmpty) {
-        room.tiles.removeWhere((tile) => removeGroups.contains(tile.id));
-      }
-      for (final updated in updates) {
-        final index = room.tiles.indexWhere((tile) => tile.id == updated.id);
-        if (index >= 0) room.tiles[index] = updated;
-      }
-    }
-    if (changed) {
-      await st.save();
-      st.notifyListeners();
-    }
-  }
-
   Future<void> _add() async {
     if (destination == _chooseDestination) return;
     final st = AppScope.read(context);
@@ -427,7 +386,7 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
         final (sourceRoom, sourceTile) = existingTiles.first;
         if (await st.moveTileToRoom(sourceTile, from: sourceRoom, to: chosenRoom)) {
           movedCount++;
-          await _detachFromRoomGroups(sourceRoom, sourceTile.id);
+          await st.detachTileFromRoomGroups(sourceRoom, sourceTile.id);
         } else {
           moveFailedCount++;
         }

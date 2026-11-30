@@ -2060,6 +2060,50 @@ class AppState extends ChangeNotifier implements SyncHost {
     return true;
   }
 
+  /// Removes a moved tile from layout cards that remain in its previous room.
+  /// Empty layout groups and conditionals that lost their source are removed too.
+  Future<void> detachTileFromRoomGroups(
+    Dashboard room,
+    String movedTileId,
+  ) async {
+    final removedIds = <String>{movedTileId};
+    var changed = false;
+    var discovered = true;
+    while (discovered) {
+      discovered = false;
+      final removeGroups = <String>{};
+      final updates = <TileConfig>[];
+      for (final group in room.tiles.where(isLayoutGroupCard).toList()) {
+        final children = layoutGroupChildren(group);
+        final nextChildren = children
+            .where((id) => !removedIds.contains(id))
+            .toList();
+        final conditionLost = isConditionalCard(group) &&
+            removedIds.contains(group.read['conditionTile']);
+        if (nextChildren.length == children.length && !conditionLost) continue;
+        changed = true;
+        if (conditionLost || nextChildren.isEmpty) {
+          removeGroups.add(group.id);
+          if (removedIds.add(group.id)) discovered = true;
+        } else {
+          updates.add(
+            group.copy()..read = {...group.read, 'children': nextChildren},
+          );
+        }
+      }
+      if (removeGroups.isNotEmpty) {
+        room.tiles.removeWhere((tile) => removeGroups.contains(tile.id));
+      }
+      for (final updated in updates) {
+        final index = room.tiles.indexWhere((tile) => tile.id == updated.id);
+        if (index >= 0) room.tiles[index] = updated;
+      }
+    }
+    if (!changed) return;
+    await save();
+    notifyListeners();
+  }
+
   Future<void> deleteTile(Dashboard d, String tileId) async {
     final gone = d.tiles
         .where((e) => e.id == tileId && e.type == TileType.thermostat)
