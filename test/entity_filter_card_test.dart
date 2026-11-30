@@ -101,6 +101,6 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('No selected devices are on.'), findsOneWidget);
+    expect(find.text('None of the selected devices are on.'), findsOneWidget);
   });
 }

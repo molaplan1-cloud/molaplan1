@@ -36,6 +36,7 @@ class PushMessage {
 }
 
 class AutomationState extends ChangeNotifier {
+  bool _disposed = false;
   AutomationState(this.app) {
     local = AutomationHost(
       read: (connId, spec) async {
@@ -906,6 +907,8 @@ class AutomationState extends ChangeNotifier {
 
   @override
   void dispose() {
+    if (_disposed) return;
+    _disposed = true;
     _pushTimer?.cancel();
     unawaited(_sub?.cancel());
     for (final sub in _localEventSubs.values) {

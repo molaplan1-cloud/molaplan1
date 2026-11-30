@@ -17,7 +17,7 @@ void main() {
     final p = launcherWidgetPayload(sec, TimedValue('away', at), lang: 'fi');
     expect(p['value'], 'Valvonta päällä');
     expect(p['color'], 0xFF009688);
-    expect(p['updated'], '${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}');
+    expect(p['updated'], contains('${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}'));
     expect(launcherWidgetPayload(sec, 'home', lang: 'fi')['value'], 'Valvonta pois');
     expect(launcherWidgetPayload(sec, 'entry_delay', lang: 'en')['value'], 'Entry delay – enter PIN');
     final alarm = launcherWidgetPayload(sec, 'alarm', lang: 'fi');

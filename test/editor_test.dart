@@ -166,7 +166,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('add-group-entities')));
     await tester.pumpAndSettle();
-    expect(find.text('Näytä valitut laitteet ja niiden tilat tiiviinä listana.'), findsOneWidget);
+    expect(find.text('Näytä useita laitteita tiiviinä tilalistana.'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('layout-group-children')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('pick-lamp-entity')));

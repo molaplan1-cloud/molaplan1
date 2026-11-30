@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:molaplan/drivers/driver.dart';
 import 'package:molaplan/drivers/ha_catalog.dart';
 import 'package:molaplan/models/models.dart';
 import 'package:molaplan/state/app_state.dart';
@@ -8,6 +9,19 @@ import 'package:molaplan/ui/app_scope.dart';
 import 'package:molaplan/ui/control_view.dart';
 import 'package:molaplan/ui/ha_picker.dart';
 import 'package:molaplan/ui/theme.dart';
+
+class _QuietHaDriver extends Driver {
+  _QuietHaDriver(super.config);
+
+  @override
+  Future<Object?> read(Map<String, dynamic> spec) async => null;
+
+  @override
+  Future<Object?> send(Map<String, dynamic> spec, {Object? value}) async => null;
+
+  @override
+  Future<String> test() async => 'ok';
+}
 
 void main() {
   test('domain-appropriate tiles', () {
@@ -350,6 +364,8 @@ void main() {
         secrets: {'token': 't'},
       );
       s.config.connections.add(conn);
+      // The view mounts imported tiles; use a quiet fake so this UI test never opens a real HA WS.
+      s.debugSetDriver(conn.id, _QuietHaDriver(conn));
       final cat = HaCatalog([
         HaEntity(
           entityId: 'switch.pihavalo',

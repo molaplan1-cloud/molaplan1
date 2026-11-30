@@ -432,7 +432,7 @@ class AutomationEngine {
               continue;
             }
         }
-        if (hit == null) continue;
+        if (hit == null || remFired[r.id] == hit.key) continue;
         remFired[r.id] = hit.key;
         await _deliver(r, hit.vars);
       } catch (_) {}

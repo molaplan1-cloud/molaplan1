@@ -1121,6 +1121,7 @@ class _TileWidgetState extends State<TileWidget> {
                 ? null
                 : () => launchUrl(linkUri, mode: LaunchMode.externalApplication),
             child: Semantics(
+              container: true,
               image: true,
               label: accessibleName.isEmpty ? tx(context, 'Kuva', 'Image') : accessibleName,
               child: SizedBox.expand(child: picture),
