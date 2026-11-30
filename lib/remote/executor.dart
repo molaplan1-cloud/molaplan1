@@ -71,6 +71,7 @@ class RemoteExecutor {
   final Duration idle;
   final Driver Function(ConnectionConfig) _create;
   final _cache = <String, ({Driver d, DateTime used})>{};
+  final _activeWatches = <String, int>{};
   Timer? _sweep;
 
   Future<Driver> _driver(Map<String, dynamic> conn) async {
@@ -82,9 +83,50 @@ class RemoteExecutor {
     return d;
   }
 
+  /// Opens a persistent LAN event stream on the bridge for event-driven automations. A null
+  /// stream means this driver only supports reads and the caller should use a modest fallback.
+  Future<Stream<Object?>?> watch(Map<String, dynamic> conn, Map<String, dynamic> spec) async {
+    final key = await sha256Hex(jsonEncode(conn));
+    final source = (await _driver(conn)).watch(spec);
+    if (source == null) return null;
+    _activeWatches.update(key, (count) => count + 1, ifAbsent: () => 1);
+    var released = false;
+    void release() {
+      if (released) return;
+      released = true;
+      final count = _activeWatches[key] ?? 0;
+      if (count <= 1) {
+        _activeWatches.remove(key);
+      } else {
+        _activeWatches[key] = count - 1;
+      }
+    }
+
+    late final StreamController<Object?> output;
+    StreamSubscription<Object?>? subscription;
+    output = StreamController<Object?>(
+      onListen: () {
+        subscription = source.listen(
+          output.add,
+          onError: (Object error, StackTrace stack) => output.addError(error, stack),
+          onDone: () {
+            release();
+            unawaited(output.close());
+          },
+        );
+      },
+      onCancel: () async {
+        await subscription?.cancel();
+        release();
+      },
+    );
+    return output.stream;
+  }
+
   void _expire() {
     final now = DateTime.now();
-    _cache.removeWhere((_, v) {
+    _cache.removeWhere((key, v) {
+      if ((_activeWatches[key] ?? 0) > 0) return false;
       final old = now.difference(v.used) > idle;
       if (old) unawaited(v.d.dispose());
       return old;

@@ -137,6 +137,7 @@ class HaEntityPickerPage extends StatefulWidget {
 
 class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
   static const _haAreasDestination = '__ha_areas__';
+  static const _chooseDestination = '__choose_room__';
   HaCatalog? cat;
   String? error;
   String query = '';
@@ -157,7 +158,9 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
     query = widget.initialQuery ?? '';
     // If the picker was opened from a Molaplan room, keep imported entities in that room by
     // default. HA areas remain available as an explicit destination for users who want them.
-    destination = widget.dashboard?.id ?? _haAreasDestination;
+    final rooms = AppScope.read(context).config.dashboards;
+    destination = widget.dashboard?.id ??
+        (rooms.isEmpty ? _haAreasDestination : _chooseDestination);
     _load();
   }
 
@@ -210,13 +213,57 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
     return {
       for (final d in st.config.dashboards)
         for (final t in d.tiles)
-          if (t.connectionId == widget.connection.id &&
-              t.read['entityId'] != null)
-            '${t.read['entityId']}',
+          for (final entity in cat?.entities ?? const <HaEntity>[])
+            if (_tileUsesEntity(t, entity.entityId)) entity.entityId,
     };
   }
 
+  bool _tileUsesEntity(TileConfig tile, String entityId) {
+    bool contains(dynamic value) {
+      if (value is Map) {
+        return value.entries.any((entry) =>
+            (entry.key == 'entityId' && '${entry.value}' == entityId) || contains(entry.value));
+      }
+      if (value is Iterable) return value.any(contains);
+      return false;
+    }
+
+    if (tile.connectionId == widget.connection.id &&
+        (contains(tile.read) || contains(tile.commands.map((command) => command.spec)) ||
+            (tile.onCommand != null && contains(tile.onCommand!.spec)) ||
+            (tile.offCommand != null && contains(tile.offCommand!.spec)))) {
+      return true;
+    }
+    // HA camera proxy tiles use a dedicated bearer connection. Match their stored source HA
+    // connection id; entity names and proxy paths can be identical on separate HA servers.
+    if (tile.type != TileType.camera ||
+        '${tile.read['path'] ?? ''}' != '/api/camera_proxy_stream/$entityId') {
+      return false;
+    }
+    if (tile.read['haConnectionId'] == widget.connection.id &&
+        tile.read['entityId'] == entityId) {
+      return true;
+    }
+    // Existing installations predate the explicit HA id on camera tiles. Recover their source
+    // conservatively by checking the dedicated camera connection's server and bearer token.
+    // Never identify an old camera tile by entity name alone: another HA server may use it too.
+    final cameraConnection = AppScope.read(context).connection(tile.connectionId);
+    if (cameraConnection?.type != 'camera') return false;
+    String origin(dynamic value) {
+      final uri = Uri.tryParse('${value ?? ''}');
+      return uri?.hasScheme == true && uri?.host.isNotEmpty == true
+          ? '${uri!.scheme.toLowerCase()}://${uri.host.toLowerCase()}:${uri.hasPort ? uri.port : (uri.scheme == 'https' ? 443 : 80)}'
+          : '';
+    }
+    final sameServer = origin(cameraConnection!.settings['baseUrl']) ==
+        origin(widget.connection.settings['baseUrl']);
+    final oldToken = cameraConnection.secrets['token'] ?? '';
+    final haToken = widget.connection.secrets['token'] ?? '';
+    return sameServer && oldToken.isNotEmpty && oldToken == haToken;
+  }
+
   Future<void> _add() async {
+    if (destination == _chooseDestination) return;
     final st = AppScope.read(context);
     final c = cat!;
     final lang = st.lang;
@@ -312,8 +359,41 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
     final chosenRoom = destination == _haAreasDestination
         ? null
         : st.config.dashboards.where((x) => x.id == destination).firstOrNull;
+    var movedCount = 0;
+    var moveFailedCount = 0;
+    final alreadyInDestination = <String>{};
+    if (chosenRoom != null) {
+      for (final entity in picked) {
+        final existingTiles = [
+          for (final room in st.config.dashboards)
+            if (room.tiles.any((tile) => _tileUsesEntity(tile, entity.entityId)))
+              for (final tile in room.tiles)
+                if (_tileUsesEntity(tile, entity.entityId))
+                  (room, tile),
+        ];
+        if (existingTiles.isEmpty) continue;
+        // If the destination already has this entity, leave other copies alone. Otherwise move
+        // one existing tile; moving every match can create duplicates in a room, and importing a
+        // fresh copy after a failed move hides the original tile and its custom presentation.
+        final destinationMatch = existingTiles
+            .where((entry) => entry.$1.id == chosenRoom.id)
+            .firstOrNull;
+        if (destinationMatch != null) {
+          alreadyInDestination.add(entity.entityId);
+          continue;
+        }
+        final (sourceRoom, sourceTile) = existingTiles.first;
+        if (await st.moveTileToRoom(sourceTile, from: sourceRoom, to: chosenRoom)) {
+          movedCount++;
+        } else {
+          moveFailedCount++;
+        }
+        alreadyInDestination.add(entity.entityId);
+      }
+    }
+    final toImport = picked.where((entity) => !alreadyInDestination.contains(entity.entityId)).toList();
     final groups = <String?, List<HaEntity>>{};
-    for (final e in picked) {
+    for (final e in toImport) {
       groups.putIfAbsent(
         chosenRoom != null ? null : e.areaName,
         () => [],
@@ -377,7 +457,11 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
     if (!mounted) return;
     showSnack(
       context,
-      tx(context, '$count ruutua lisätty', '$count tiles added'),
+      tx(
+        context,
+        '$count ruutua lisätty · $movedCount siirretty${moveFailedCount > 0 ? ' · $moveFailedCount siirto epäonnistui' : ''}',
+        '$count tiles added · $movedCount moved${moveFailedCount > 0 ? ' · $moveFailedCount could not be moved' : ''}',
+      ),
     );
     // This page is normally pushed from a room, but keeping the picker usable as a root page
     // (e.g. deep links/tests) must not assert when there is no route to pop.
@@ -460,6 +544,11 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
                               isDense: true,
                             ),
                             items: [
+                              if (widget.dashboard == null && molaplanRooms.isNotEmpty)
+                                DropdownMenuItem(
+                                  value: _chooseDestination,
+                                  child: Text(tx(context, 'Valitse paikka ja huone', 'Choose a place and room')),
+                                ),
                               DropdownMenuItem(
                                 value: _haAreasDestination,
                                 child: Text(
@@ -491,7 +580,7 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
                         const SizedBox(width: 8),
                         FilledButton.icon(
                           key: const ValueKey('ha-add'),
-                          onPressed: selected.isEmpty || adding ? null : _add,
+                          onPressed: selected.isEmpty || adding || destination == _chooseDestination ? null : _add,
                           icon: const Icon(Icons.add),
                           label: Text(
                             tx(
@@ -507,8 +596,12 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
                     Text(
                       tx(
                         context,
-                        'Voit valita olemassa olevan huoneen. HA-alueen mukaan tuo laitteet vastaavaan huoneeseen ja luo huoneen vain, jos sitä ei vielä ole.',
-                        'You can choose an existing room. Matching Home Assistant areas reuses matching rooms and creates one only when needed.',
+                        destination == _haAreasDestination
+                            ? 'HA-alueen mukaan valinta etsii tai luo vastaavan huoneen.'
+                            : 'Valinta tuo laitteet valittuun Molaplan-huoneeseen. Aiemmin tuodut laitteet siirretään tänne.',
+                        destination == _haAreasDestination
+                            ? 'Matching Home Assistant areas finds or creates the corresponding room.'
+                            : 'Selected devices go to this Molaplan room. Previously imported devices are moved here.',
                       ),
                       style: Theme.of(context).textTheme.bodySmall,
                     ),

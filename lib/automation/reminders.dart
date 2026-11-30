@@ -18,7 +18,8 @@ Map<String, dynamic> _m(Object? o) => o is Map ? Map<String, dynamic>.from(o) : 
 ///               reference
 /// - 'forecast' day today|tomorrow, stat min|max|avg, cmp, value (°C), after 'HH:MM'?
 /// - 'sensor'   tileId, cmp, value – when the value crosses into the condition
-/// - 'device'   tileId, state on|off|offline, minutes (offline only)
+/// - 'device'   tileId + a binary state, mapped entity state, security state, numeric condition,
+///              or offline duration (minutes)
 /// - 'time'     at 'HH:MM', days [1..7] (empty = every day) or date 'YYYY-MM-DD' (once)
 /// - 'arrival'  arrive 'YYYY-MM-DDTHH:MM', leadHours (default 24), target (°C) – once
 const reminderKinds = ['price', 'price_high', 'forecast', 'sensor', 'device', 'time', 'arrival'];

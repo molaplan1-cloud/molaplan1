@@ -9,6 +9,8 @@ import 'dart:math' as math;
 import 'package:crypto/crypto.dart';
 
 import '../l10n/l10n.dart';
+import '../core/security_state.dart';
+import '../drivers/driver.dart' show TimedValue;
 import 'model.dart';
 import '../notify/event_prefs.dart';
 import 'reminders.dart';
@@ -193,6 +195,11 @@ class AutomationEngine {
 
   final history = <RunEntry>[];
   final _state = <String, _AState>{};
+  // Last state delivered through the live event channel, kept per tile rather than per rule.
+  // This gives newly added rules a baseline even when a listener was already running before the
+  // rule was created, while still ensuring the first observed state never fires an edge trigger.
+  final _lastTileEventOn = <String, bool>{};
+  final _stateDelayTimers = <String, Timer>{};
   final running = <String, ScriptCancel>{};
   Timer? _timer;
   bool _ticking = false;
@@ -215,25 +222,22 @@ class AutomationEngine {
     unawaited(tick());
   }
 
-  /// Only sustained-state triggers need a faster timer to measure their configured hold time.
-  /// Immediate state automations and device reminders are driven by live tile events instead of
-  /// polling every second, so brief doorbell and motion pulses are not lost between reads.
+  /// State changes with a delay schedule one one-shot timer per automation below; the regular
+  /// engine tick can stay at its normal interval instead of polling every second.
   void _configureTimer() {
     if (!_started) return;
-    final watchesDelay = settings.automations.any(
-      (a) => a.enabled && a.trigger.kind == 'state' && ((a.trigger.args['forSeconds'] as num?)?.toInt() ?? 0) > 0,
-    );
-    final every = watchesDelay && _baseEvery > const Duration(seconds: 1)
-        ? const Duration(seconds: 1)
-        : _baseEvery;
     _timer?.cancel();
-    _timer = Timer.periodic(every, (_) => tick());
+    _timer = Timer.periodic(_baseEvery, (_) => tick());
   }
 
   void stop() {
     _started = false;
     _timer?.cancel();
     _timer = null;
+    for (final timer in _stateDelayTimers.values) {
+      timer.cancel();
+    }
+    _stateDelayTimers.clear();
     for (final c in running.values) {
       c.cancel();
     }
@@ -257,17 +261,35 @@ class AutomationEngine {
 
   Future<void> _handleTileState(String tileId, Object? value) async {
     final now = env.now();
+    // Normalize here as well as in the UI listener: bridge-owned watches and read fallbacks use
+    // this engine directly and may carry the driver's timestamp wrapper.
+    final eventValue = value is TimedValue ? value.value : value;
+    final previousOn = _lastTileEventOn[tileId];
+    final on = env.isOn(tileId, eventValue);
     for (final a in List.of(settings.automations)) {
       if (!a.enabled || a.trigger.kind != 'state' || a.trigger.tileId != tileId) continue;
       final s = _st(a.id);
-      final on = env.isOn(tileId, value);
       final matches = a.trigger.args['to'] == 'off' ? !on : on;
+      // A normal dashboard tick may have already recorded the previous state before the live
+      // stream emits its first edge. Use that per-rule baseline when no stream event has arrived;
+      // otherwise a real LAN transition could be mistaken for the stream's initial snapshot.
+      final previousMatches = previousOn == null
+          ? s.last
+          : (a.trigger.args['to'] == 'off' ? !previousOn : previousOn);
       final forSeconds = (a.trigger.args['forSeconds'] as num?)?.toInt() ?? 0;
-      final previous = s.last;
       var fire = false;
       if (forSeconds <= 0) {
-        fire = _edge(s, matches);
+        _stateDelayTimers.remove(a.id)?.cancel();
+        // Use consecutive event snapshots as the source of truth. Polling can miss short pulses,
+        // and a newly added rule may not have its own previous state yet even though the tile
+        // listener has already observed a baseline.
+        final ruleAlreadyAtTarget = s.last == matches;
+        s.last = matches;
+        // Bridge polling is a fallback when its paired app is closed. If that read already ran
+        // this edge, the later LAN push must not run the same automation a second time.
+        fire = previousMatches == false && matches && !ruleAlreadyAtTarget;
       } else if (!matches) {
+        _stateDelayTimers.remove(a.id)?.cancel();
         s.stateSince = null;
         s.stateDelayFired = false;
         s.last = false;
@@ -275,34 +297,38 @@ class AutomationEngine {
         s.last = true;
         s.stateSince ??= now;
         if (!s.stateDelayFired && now.difference(s.stateSince!) >= Duration(seconds: forSeconds)) {
+          _stateDelayTimers.remove(a.id)?.cancel();
           s.stateDelayFired = true;
           fire = true;
+        } else if (!s.stateDelayFired) {
+          _scheduleStateDelay(a, tileId, forSeconds, s.stateSince!);
         }
       }
       late final String decision;
       if (fire) {
-        decision = _traceText('Tapahtuma vastaanotettu: $value. Käynnistysehto täyttyi.', 'Event received: $value. Trigger matched.');
+        decision = _traceText('Tapahtuma vastaanotettu: $eventValue. Käynnistysehto täyttyi.', 'Event received: $eventValue. Trigger matched.');
       } else if (forSeconds > 0 && matches && s.stateDelayFired) {
-        decision = _traceText('Tapahtuma vastaanotettu: $value. Tämä viive-ehto on jo käynnistynyt.', 'Event received: $value. This delayed trigger has already fired.');
+        decision = _traceText('Tapahtuma vastaanotettu: $eventValue. Tämä viive-ehto on jo käynnistynyt.', 'Event received: $eventValue. This delayed trigger has already fired.');
       } else if (forSeconds > 0 && matches) {
-        decision = _traceText('Tapahtuma vastaanotettu: $value. Viive käynnissä ($forSeconds s).', 'Event received: $value. Delay running ($forSeconds s).');
+        decision = _traceText('Tapahtuma vastaanotettu: $eventValue. Viive käynnissä ($forSeconds s).', 'Event received: $eventValue. Delay running ($forSeconds s).');
       } else if (forSeconds > 0) {
-        decision = _traceText('Tapahtuma vastaanotettu: $value. Tila ei vastaa käynnistysehtoa.', 'Event received: $value. State does not match the trigger.');
-      } else if (previous == null) {
-        decision = _traceText('Tapahtuma vastaanotettu: $value. Alkutila asetettu; odotetaan tilan muutosta.', 'Event received: $value. Initial state set; waiting for a change.');
-      } else if (previous == matches) {
-        decision = _traceText('Tapahtuma vastaanotettu: $value. Sama tila on jo käsitelty.', 'Event received: $value. This state was already handled.');
+        decision = _traceText('Tapahtuma vastaanotettu: $eventValue. Tila ei vastaa käynnistysehtoa.', 'Event received: $eventValue. State does not match the trigger.');
+      } else if (previousMatches == null) {
+        decision = _traceText('Tapahtuma vastaanotettu: $eventValue. Alkutila asetettu; odotetaan tilan muutosta.', 'Event received: $eventValue. Initial state set; waiting for a change.');
+      } else if (previousMatches == matches) {
+        decision = _traceText('Tapahtuma vastaanotettu: $eventValue. Sama tila on jo käsitelty.', 'Event received: $eventValue. This state was already handled.');
       } else {
-        decision = _traceText('Tapahtuma vastaanotettu: $value. Tila ei vastaa käynnistysehtoa.', 'Event received: $value. State does not match the trigger.');
+        decision = _traceText('Tapahtuma vastaanotettu: $eventValue. Tila ei vastaa käynnistysehtoa.', 'Event received: $eventValue. State does not match the trigger.');
       }
       _log(RunEntry(at: now, kind: 'trigger', id: a.id, name: a.name, msg: decision));
       if (fire) await runAutomation(a, stateEvent: true);
     }
+    _lastTileEventOn[tileId] = on;
     for (final r in List.of(settings.reminders)) {
       if (!r.enabled || (r.kind != 'device' && r.kind != 'sensor') || r.tileId != tileId || r.args['state'] == 'offline') {
         continue;
       }
-      final hit = await _stateHit(r, now, observedValue: value, hasObservedValue: true);
+      final hit = await _stateHit(r, now, observedValue: eventValue, hasObservedValue: true);
       // _stateHit already detects the false→true edge and rejects duplicate state events. Do not
       // dedupe by hit.key here: it is timestamp-based, so two real pulses within the same
       // millisecond would collapse into one (e.g. a quick doorbell press).
@@ -312,6 +338,55 @@ class AutomationEngine {
       _saveReminders();
     }
     _saveReminders();
+  }
+
+  void _scheduleStateDelay(Automation automation, String tileId, int seconds, DateTime since) {
+    if (_stateDelayTimers.containsKey(automation.id)) return;
+    final remaining = Duration(seconds: seconds) - env.now().difference(since);
+    late final Timer timer;
+    timer = Timer(remaining.isNegative ? Duration.zero : remaining, () async {
+      if (identical(_stateDelayTimers[automation.id], timer)) _stateDelayTimers.remove(automation.id);
+      final current = settings.automations.where((a) => a.id == automation.id && a.enabled).firstOrNull;
+      if (current == null || current.trigger.kind != 'state' || current.trigger.tileId != tileId) return;
+      final state = _st(current.id);
+      if (state.stateDelayFired || state.stateSince != since) return;
+      try {
+        final value = await env.read(tileId);
+        if (state.stateDelayFired || state.stateSince != since) return;
+        final stillConfigured = settings.automations.any(
+          (a) => a.id == current.id && a.enabled && a.trigger.kind == 'state' && a.trigger.tileId == tileId,
+        );
+        if (!stillConfigured) return;
+        final on = env.isOn(tileId, value is TimedValue ? value.value : value);
+        final matches = current.trigger.args['to'] == 'off' ? !on : on;
+        if (!matches) {
+          state
+            ..stateSince = null
+            ..stateDelayFired = false
+            ..last = false;
+          return;
+        }
+        state.stateDelayFired = true;
+        _log(RunEntry(
+          at: env.now(),
+          kind: 'trigger',
+          id: current.id,
+          name: current.name,
+          msg: _traceText('Viive täyttyi ($seconds s); tila on yhä voimassa.', 'Delay elapsed ($seconds s); the state is still active.'),
+        ));
+        await runAutomation(current, stateEvent: true);
+      } catch (e) {
+        _log(RunEntry(
+          at: env.now(),
+          kind: 'trigger',
+          id: current.id,
+          name: current.name,
+          ok: false,
+          msg: _traceText('Viiveen jälkeistä tilaa ei voitu tarkistaa: $e', 'Could not verify the state after the delay: $e'),
+        ));
+      }
+    });
+    _stateDelayTimers[automation.id] = timer;
   }
 
   DateTime? lastRun(String automationId) =>
@@ -460,8 +535,20 @@ class AutomationEngine {
       }
       value = tr(lang, 'ei vastaa ($mins min)', 'not answering ($mins min)');
     } else {
-      final v = hasObservedValue ? observedValue : await env.read(id);
-      if (r.kind == 'device') {
+      final received = hasObservedValue ? observedValue : await env.read(id);
+      final v = received is TimedValue ? received.value : received;
+      if (r.kind == 'device' && r.args['condition'] == 'numeric') {
+        ok = compare(v, '${r.args['cmp'] ?? '>'}', r.args['value']);
+        value = v is num ? (v == v.roundToDouble() ? '${v.round()}' : v.toStringAsFixed(1)) : '$v';
+      } else if (r.kind == 'device' && r.args['condition'] == 'security') {
+        final state = securityStateOf(v).name;
+        ok = state == '${r.args['stateValue'] ?? ''}';
+        value = securityLabel(v, lang);
+      } else if (r.kind == 'device' && r.args['state'] == 'specific') {
+        final wanted = '${r.args['stateValue'] ?? ''}'.trim().toLowerCase();
+        ok = wanted.isNotEmpty && '$v'.trim().toLowerCase() == wanted;
+        value = '$v';
+      } else if (r.kind == 'device') {
         final on = env.isOn(id, v);
         ok = (r.args['state'] ?? 'on') == 'on' ? on : !on;
         value = on ? tr(lang, 'päällä', 'on') : tr(lang, 'pois päältä', 'off');

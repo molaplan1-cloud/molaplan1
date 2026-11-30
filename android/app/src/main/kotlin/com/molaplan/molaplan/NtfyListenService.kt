@@ -267,6 +267,9 @@ class NtfyListenService : Service() {
         val alarm = d.action == NtfyAlarmGate.Action.ALARM
         // R461 (t307u): real alarms go to the loud alarm channel and pass quiet hours like urgent messages.
         if (!allowedByQuiet(if (alarm) 5 else d.prio)) return
+        // Keep the same notification in Molaplan's own recent list, even when Android delivered
+        // it while the Flutter UI was closed. The list is bounded and contains no topic token.
+        rememberReceived(d.id, d.title.ifBlank { "Molaplan" }, d.message, d.prio, d.click, d.cursorTime)
         // Flutter shows in-app banners for the automation topic while the UI is open when its
         // device-local notification setting is enabled. Otherwise native must post it here.
         if (NtfyAlarmGate.suppressForegroundNotifyTopic(
@@ -279,6 +282,32 @@ class NtfyListenService : Service() {
             d.title.ifBlank { "Molaplan" }, d.message, d.prio, d.click,
             alarm, rules?.optBoolean("insistent", false) ?: false
         )
+    }
+
+    private fun rememberReceived(id: String, title: String, body: String, priority: Int, click: String, time: Long) {
+        if (id.isBlank()) return
+        synchronized(receivedLock) {
+            val sp = getSharedPreferences(PREFS, MODE_PRIVATE)
+            val old = try { JSONArray(sp.getString(KEY_RECEIVED, "[]") ?: "[]") } catch (_: Exception) { JSONArray() }
+            val rows = mutableListOf<JSONObject>()
+            for (i in 0 until old.length()) {
+                val row = old.optJSONObject(i) ?: continue
+                if (row.optString("id") != id) rows.add(row)
+            }
+            val tileId = Regex("^molaplan://tile/([^/?#]+)").find(click)?.groupValues?.get(1)
+            rows.add(JSONObject().apply {
+                put("id", id)
+                put("title", title)
+                put("body", body)
+                put("priority", priority)
+                put("at", if (time > 0) time * 1000 else System.currentTimeMillis())
+                if (!tileId.isNullOrBlank()) put("tileId", tileId)
+            })
+            val trimmed = rows.takeLast(50)
+            val array = JSONArray()
+            trimmed.forEach { array.put(it) }
+            sp.edit().putString(KEY_RECEIVED, array.toString()).apply()
+        }
     }
 
     /** Seen ids survive restarts and reinstalls (t319u). */
@@ -446,11 +475,30 @@ class NtfyListenService : Service() {
         const val KEY_IDS = "last_ids"
         const val KEY_CURSOR = "last_times"
         const val KEY_SEEN = "seen_ids"
+        const val KEY_RECEIVED = "received_notifications"
         const val KEY_FG = "app_fg"
         const val KEY_BATTERY_ASKED = "battery_asked"
         const val CH_LISTEN = "ntfy_listen"
         const val FG_ID = 28201
         private val seenIds: MutableSet<String> = ConcurrentHashMap.newKeySet()
+        private val receivedLock = Any()
+
+        fun recentReceived(ctx: Context): List<Map<String, Any>> = synchronized(receivedLock) {
+            val raw = ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getString(KEY_RECEIVED, "[]") ?: "[]"
+            val rows = try { JSONArray(raw) } catch (_: Exception) { JSONArray() }
+            (0 until rows.length()).mapNotNull { index ->
+                val row = rows.optJSONObject(index) ?: return@mapNotNull null
+                mapOf(
+                    "id" to row.optString("id"),
+                    "title" to row.optString("title"),
+                    "body" to row.optString("body"),
+                    "priority" to row.optInt("priority", 3),
+                    "at" to row.optLong("at", 0L),
+                    "tileId" to row.optString("tileId").takeIf { it.isNotBlank() }.orEmpty(),
+                )
+            }.sortedByDescending { it["at"] as? Long ?: 0L }
+        }
 
         @Volatile var appForeground: Boolean = false
 

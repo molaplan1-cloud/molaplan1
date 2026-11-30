@@ -544,7 +544,15 @@ List<TileConfig> haTilesFor(HaEntity e, String connId, String lang, {String? cam
           colSpan: 2,
           rowSpan: 2,
           connectionId: cameraConnId,
-          read: {'mode': 'mjpeg', 'path': '/api/camera_proxy_stream/$id'},
+          // Camera tiles use a dedicated bearer connection, so retain the originating HA
+          // connection/entity identity separately. The proxy path alone is not unique across
+          // two different Home Assistant servers.
+          read: {
+            'mode': 'mjpeg',
+            'path': '/api/camera_proxy_stream/$id',
+            'entityId': id,
+            'haConnectionId': connId,
+          },
         ),
       ];
   }

@@ -10,7 +10,9 @@ import '../core/plat.dart';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
+import '../drivers/driver.dart' show TimedValue;
 import '../automation/engine.dart';
 import '../automation/host.dart';
 import '../automation/model.dart';
@@ -28,14 +30,15 @@ import 'tile_runtime.dart';
 
 /// One push notification received (in-app banner).
 class PushMessage {
-  PushMessage(this.title, this.body, this.priority, this.tileId, this.at);
+  PushMessage(this.title, this.body, this.priority, this.tileId, this.at, {this.id = ''});
   final String title, body;
   final int priority;
   final String? tileId;
   final DateTime at;
+  final String id;
 }
 
-class AutomationState extends ChangeNotifier {
+class AutomationState extends ChangeNotifier with WidgetsBindingObserver {
   bool _disposed = false;
   AutomationState(this.app) {
     local = AutomationHost(
@@ -98,22 +101,82 @@ class AutomationState extends ChangeNotifier {
 
   bool _started = false;
   Timer? _pushTimer;
+  Timer? _nativeReceivedTimer;
+  bool _nativeReceivedBusy = false;
   String? _sent;
   StreamSubscription? _sub;
   String? _subKey;
   final Map<String, StreamSubscription<Object?>> _localEventSubs = {};
   final Map<String, String> _localEventKeys = {};
   final Map<String, RoutedDriver> _localEventDrivers = {};
+  final Map<String, Timer> _localWatchRetryTimers = {};
   final Map<String, Timer> _localPollTimers = {};
   final Set<String> _localPollBusy = {};
   final Set<String> _localEventStarting = {};
+  final Map<String, bool> _bridgeEventOn = {};
+  final Map<String, Future<void>> _bridgeFallbackQueues = {};
 
   Future<void> start() async {
     if (_started) return;
     _started = true;
+    WidgetsBinding.instance.addObserver(this);
+    await _loadNativeReceived();
+    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      _startNativeReceivedRefresh();
+    }
     local.loadHistory(await app.secretStore.read(historyKey));
     local.loadReminders(await app.secretStore.read(reminderKey));
     _apply();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_loadNativeReceived());
+      _startNativeReceivedRefresh();
+    } else {
+      _nativeReceivedTimer?.cancel();
+      _nativeReceivedTimer = null;
+    }
+  }
+
+  void _startNativeReceivedRefresh() {
+    _nativeReceivedTimer ??= Timer.periodic(const Duration(seconds: 15), (_) {
+      unawaited(_loadNativeReceived());
+    });
+  }
+
+  Future<void> _loadNativeReceived() async {
+    if (_nativeReceivedBusy || _disposed) return;
+    _nativeReceivedBusy = true;
+    try {
+      final rows = await LocalNotify.recentReceived();
+      if (_disposed) return;
+      var changed = false;
+      for (final row in rows) {
+        final id = '${row['id'] ?? ''}';
+        if (id.isEmpty || received.any((m) => m.id == id)) continue;
+        final atValue = row['at'];
+        final at = atValue is num ? DateTime.fromMillisecondsSinceEpoch(atValue.toInt()) : DateTime.now();
+        final rawTile = row['tileId'] as String?;
+        received.add(PushMessage(
+          '${row['title'] ?? 'Molaplan'}',
+          '${row['body'] ?? ''}',
+          (row['priority'] as num?)?.toInt() ?? 3,
+          rawTile == null || rawTile.isEmpty ? null : rawTile,
+          at,
+          id: id,
+        ));
+        changed = true;
+      }
+      if (changed) {
+        received.sort((a, b) => b.at.compareTo(a.at));
+        if (received.length > 50) received.removeRange(50, received.length);
+        notifyListeners();
+      }
+    } finally {
+      _nativeReceivedBusy = false;
+    }
   }
 
   /// After every save / remote change.
@@ -241,6 +304,7 @@ class AutomationState extends ChangeNotifier {
     for (final id in activeIds) {
       if (signatures[id] == _localEventKeys[id] && identical(drivers[id], _localEventDrivers[id])) continue;
       unawaited(_localEventSubs.remove(id)?.cancel());
+      _localWatchRetryTimers.remove(id)?.cancel();
       _localPollTimers.remove(id)?.cancel();
       _localEventKeys.remove(id);
       _localEventDrivers.remove(id);
@@ -261,7 +325,20 @@ class AutomationState extends ChangeNotifier {
               if (_localEventKeys[id] != signature || !identical(_localEventDrivers[id], driver)) return;
               onTileEvent(entry.value, value, null, true);
             },
-            onError: (Object e) => debugPrint('local automation watch failed for $id: $e'),
+            onError: (Object e) {
+              if (_localEventKeys[id] != signature || !identical(_localEventDrivers[id], driver)) return;
+              debugPrint('local automation watch failed for $id; switching to LAN polling: $e');
+              unawaited(_localEventSubs.remove(id)?.cancel());
+              _startLocalStatePolling(id, signature, entry.value, driver);
+              _retryLocalEventWatch(id, signature);
+            },
+            onDone: () {
+              if (_localEventKeys[id] != signature || !identical(_localEventDrivers[id], driver)) return;
+              debugPrint('local automation watch ended for $id; switching to LAN polling');
+              _localEventSubs.remove(id);
+              _startLocalStatePolling(id, signature, entry.value, driver);
+              _retryLocalEventWatch(id, signature);
+            },
           );
         } else {
           // Some direct devices only expose reads. Poll this device's LAN endpoint at its tile
@@ -269,16 +346,35 @@ class AutomationState extends ChangeNotifier {
           // uses the relay, so away snapshots cannot trigger a local rule or reminder.
           // A zero interval means the normal display tile is intentionally not polled; for a
           // state automation use a modest 10-second fallback, never a 1-second sensor loop.
-          final seconds = entry.value.pollSeconds <= 0 ? 10 : entry.value.pollSeconds.clamp(1, 86400).toInt();
-          unawaited(_pollLocalState(id, signature, entry.value, driver));
-          _localPollTimers[id] = Timer.periodic(Duration(seconds: seconds), (_) {
-            unawaited(_pollLocalState(id, signature, entry.value, driver));
-          });
+          _startLocalStatePolling(id, signature, entry.value, driver);
         }
       } finally {
         _localEventStarting.remove(id);
       }
     }
+  }
+
+  /// A dropped Home Assistant websocket should not permanently downgrade event triggers to
+  /// polling. Keep a modest polling safety net, then try the live subscription again.
+  void _retryLocalEventWatch(String id, String signature) {
+    _localWatchRetryTimers.remove(id)?.cancel();
+    _localWatchRetryTimers[id] = Timer(const Duration(seconds: 20), () {
+      _localWatchRetryTimers.remove(id);
+      if (_disposed || _localEventKeys[id] != signature || _localEventSubs.containsKey(id)) return;
+      _localPollTimers.remove(id)?.cancel();
+      _syncLocalEventWatches();
+    });
+  }
+
+  void _startLocalStatePolling(String id, String signature, TileConfig tile, RoutedDriver driver) {
+    if (_localPollTimers.containsKey(id)) return;
+    // Device display refresh can be configured very aggressively. Automation fallback polling
+    // stays at least 10 seconds; event-capable drivers use their live stream instead.
+    final seconds = tile.pollSeconds <= 0 ? 10 : tile.pollSeconds.clamp(10, 86400).toInt();
+    unawaited(_pollLocalState(id, signature, tile, driver));
+    _localPollTimers[id] = Timer.periodic(Duration(seconds: seconds), (_) {
+      unawaited(_pollLocalState(id, signature, tile, driver));
+    });
   }
 
   Future<void> _pollLocalState(String id, String signature, TileConfig tile, RoutedDriver driver) async {
@@ -329,11 +425,14 @@ class AutomationState extends ChangeNotifier {
     // the same relay state on every poll. AutomationState owns a separate watchLocal subscription;
     // only values from that LAN push stream are allowed to run/forward state triggers.
     if (!localEvent) return;
+    // TileRuntime unwraps TimedValue for display, but eventObserver receives the original object.
+    // Rules must compare the actual state (e.g. ntfy security 'triggered'), not its time wrapper.
+    final eventValue = value is TimedValue ? value.value : value;
     final w = where;
     if (w == 'self') {
       if (tile.connectionId == null || !app.remote.router.localHere(tile.connectionId)) return;
       final engine = app.remote.bridge?.automations.engine;
-      if (engine != null) unawaited(engine.onTileState(tile.id, value));
+      if (engine != null) unawaited(engine.onTileState(tile.id, eventValue));
       return;
     }
     if (w == 'local') {
@@ -342,7 +441,7 @@ class AutomationState extends ChangeNotifier {
             (a) => a.enabled && a.trigger.kind == 'state' && a.trigger.tileId == tile.id,
           ) ||
           settings.reminders.any((r) => r.enabled && (r.kind == 'device' || r.kind == 'sensor') && r.tileId == tile.id);
-      if (hasRule) unawaited(local.engine.onTileState(tile.id, value));
+      if (hasRule) unawaited(local.engine.onTileState(tile.id, eventValue));
       return;
     }
     if (w == 'off') {
@@ -350,7 +449,7 @@ class AutomationState extends ChangeNotifier {
       final hasReminder = settings.reminders.any(
         (r) => r.enabled && (r.kind == 'device' || r.kind == 'sensor') && r.tileId == tile.id,
       );
-      if (hasReminder) unawaited(local.engine.onTileState(tile.id, value));
+      if (hasReminder) unawaited(local.engine.onTileState(tile.id, eventValue));
       return;
     }
     final localTiles = _localOtherPlaceTileIds;
@@ -358,7 +457,7 @@ class AutomationState extends ChangeNotifier {
       final hasReminder = settings.reminders.any(
         (r) => r.enabled && (r.kind == 'device' || r.kind == 'sensor') && r.tileId == tile.id,
       );
-      if (hasReminder) unawaited(local.engine.onTileState(tile.id, value));
+      if (hasReminder) unawaited(local.engine.onTileState(tile.id, eventValue));
       return;
     }
     if (w != 'bridge' || tile.connectionId == null || !app.remote.router.localHere(tile.connectionId)) return;
@@ -371,25 +470,123 @@ class AutomationState extends ChangeNotifier {
     if (!localTiles.contains(tile.id)) {
       // This device is on the same place as its bridge. Send the exact observed state to the
       // bridge's engine, so a brief LAN pulse doesn't have to wait for the polling interval.
+      final on = local.engine.env.isOn(tile.id, eventValue);
+      final previousOn = _bridgeEventOn[tile.id];
+      _bridgeEventOn[tile.id] = on;
       final client = app.remote.router.client;
       if (client != null) {
         unawaited(
           client
-              .call('automations', spec: {'event': {'tileId': tile.id, 'value': value}})
+              .call('automations', spec: {'event': {'tileId': tile.id, 'value': eventValue}})
               .catchError((Object e) {
                 debugPrint('forward automation event failed for ${tile.id}: $e');
+                // A timeout/no-internet error is ambiguous: the bridge may already have
+                // received and run this action. Recover only when RemoteClient confirms the
+                // event could not be sent at all, so non-idempotent actions are never replayed.
+                final definitelyNotSent = e is RemoteUnavailable &&
+                    const {'bridge_offline', 'not_paired', 'refused'}.contains(e.reason);
+                if (definitelyNotSent && previousOn != null && previousOn != on) {
+                  _queueBridgeEventFallback(tile, eventValue, previousOn, on);
+                }
                 return <String, dynamic>{};
               }),
         );
+      } else if (previousOn != null && previousOn != on) {
+        _queueBridgeEventFallback(tile, eventValue, previousOn, on);
       }
       return;
     }
     // Move only the confirmed local rules off the other-place bridge. Its other rules remain
     // untouched. The local engine receives the exact observed value so short pulses are not lost.
     _applyLocal();
-    unawaited(local.engine.onTileState(tile.id, value));
+    unawaited(local.engine.onTileState(tile.id, eventValue));
     _pushTimer?.cancel();
     _pushTimer = Timer(const Duration(milliseconds: 100), _apply);
+  }
+
+  /// The bridge is normally the sole runner for this place. Recover locally only when its event
+  /// definitely was not sent. Keep this to immediate edges: delayed triggers remain bridge-owned,
+  /// where their timer survives this app closing.
+  void _queueBridgeEventFallback(TileConfig tile, Object? value, bool previousOn, bool on) {
+    final id = tile.id;
+    final previous = _bridgeFallbackQueues[id] ?? Future<void>.value();
+    late final Future<void> current;
+    current = previous
+        .catchError((Object _) {})
+        .then((_) => _runBridgeEventFallback(tile, value, previousOn, on))
+        .whenComplete(() {
+          if (identical(_bridgeFallbackQueues[id], current)) _bridgeFallbackQueues.remove(id);
+        });
+    _bridgeFallbackQueues[id] = current;
+  }
+
+  Future<void> _runBridgeEventFallback(
+    TileConfig tile,
+    Object? value,
+    bool previousOn,
+    bool on,
+  ) async {
+    if (_disposed || !app.remote.router.localHere(tile.connectionId ?? '')) return;
+    final base = AutomationPackage.fromConfig(app.config, lang: app.lang);
+    final matching = base.settings.automations.where((automation) {
+      if (!automation.enabled || automation.trigger.kind != 'state' ||
+          automation.trigger.tileId != tile.id ||
+          ((automation.trigger.args['forSeconds'] as num?)?.toInt() ?? 0) > 0) {
+        return false;
+      }
+      final was = automation.trigger.args['to'] == 'off' ? !previousOn : previousOn;
+      final now = automation.trigger.args['to'] == 'off' ? !on : on;
+      return !was && now;
+    }).toList();
+    final reminders = base.settings.reminders.where((reminder) =>
+        reminder.enabled && reminder.tileId == tile.id &&
+        (reminder.kind == 'device' || reminder.kind == 'sensor') &&
+        reminder.args['state'] != 'offline').toList();
+    if (matching.isEmpty && reminders.isEmpty) return;
+
+    try {
+      final settings = base.settings.copy();
+      settings.automations
+        ..clear()
+        ..addAll(matching);
+      settings.reminders.clear();
+      local.update(AutomationPackage(
+        settings: settings,
+        tiles: base.tiles,
+        zone: base.zone,
+        vat: base.vat,
+        location: base.location,
+        lang: base.lang,
+        hourly: base.hourly,
+      ));
+      for (final automation in matching) {
+        await local.engine.runAutomation(automation, stateEvent: true);
+      }
+
+      if (reminders.isNotEmpty) {
+        final reminderSettings = base.settings.copy()..automations.clear();
+        reminderSettings.reminders
+          ..clear()
+          ..addAll(reminders);
+        local.update(AutomationPackage(
+          settings: reminderSettings,
+          tiles: base.tiles,
+          zone: base.zone,
+          vat: base.vat,
+          location: base.location,
+          lang: base.lang,
+          hourly: base.hourly,
+        ));
+        for (final reminder in reminders) {
+          local.engine.remFired['edge:${reminder.id}'] = '0';
+        }
+        await local.engine.onTileState(tile.id, value);
+      }
+    } catch (e) {
+      debugPrint('local automation event recovery failed for ${tile.id}: $e');
+    } finally {
+      if (!_disposed) local.update(_localPackage());
+    }
   }
 
   void _apply() {
@@ -521,6 +718,24 @@ class AutomationState extends ChangeNotifier {
           ),
         );
       }
+    }
+    // Notifications received by this device (including native Android background delivery) are
+    // part of the same visible recent list as reminders and heating notices.
+    for (final m in received) {
+      // Distinct ntfy message ids are distinct events even when an identical doorbell or motion
+      // notice arrives twice within a short interval. Only collapse the same id delivered by
+      // both the live Flutter listener and Android's background listener.
+      final duplicate = m.id.isNotEmpty && out.any((n) => n.id == m.id);
+      if (duplicate) continue;
+      out.add(Notice(
+        at: m.at,
+        source: 'push',
+        id: m.id.isNotEmpty ? m.id : '${m.title}|${m.body}|${m.at.millisecondsSinceEpoch}',
+        title: m.title,
+        body: m.body,
+        priority: m.priority,
+        pushed: true,
+      ));
     }
     out.sort((a, b) => b.at.compareTo(a.at));
     return out;
@@ -836,6 +1051,7 @@ class AutomationState extends ChangeNotifier {
         body,
         (m['priority'] as num?)?.toInt() ?? 3,
         tile,
+        id: '${m['id'] ?? ''}',
         tags: tags,
         // R502 (t317u): status / info messages update the app silently.
         silent:
@@ -862,14 +1078,16 @@ class AutomationState extends ChangeNotifier {
     bool fromFallback = false,
     List<String> tags = const [],
     bool silent = false,
+    String id = '',
   }) {
-    final m = PushMessage(title, body, priority, tileId, DateTime.now());
-    received.insert(0, m);
-    if (received.length > 50) received.removeLast();
     if (silent) {
       notifyListeners();
       return;
     }
+    if (id.isNotEmpty && received.any((existing) => existing.id == id)) return;
+    final m = PushMessage(title, body, priority, tileId, DateTime.now(), id: id);
+    received.insert(0, m);
+    if (received.length > 50) received.removeLast();
     final fg = !LocalNotify.appInBackground;
     if (fg && _inApp.hasListener) _inApp.add(m);
     // Windows: always a toast (the window may be hidden in the tray). Android: when in
@@ -909,6 +1127,9 @@ class AutomationState extends ChangeNotifier {
   void dispose() {
     if (_disposed) return;
     _disposed = true;
+    WidgetsBinding.instance.removeObserver(this);
+    _nativeReceivedTimer?.cancel();
+    _nativeReceivedTimer = null;
     _pushTimer?.cancel();
     unawaited(_sub?.cancel());
     for (final sub in _localEventSubs.values) {
@@ -918,6 +1139,10 @@ class AutomationState extends ChangeNotifier {
       timer.cancel();
     }
     _localEventSubs.clear();
+    for (final timer in _localWatchRetryTimers.values) {
+      timer.cancel();
+    }
+    _localWatchRetryTimers.clear();
     _localEventKeys.clear();
     _localEventDrivers.clear();
     _localPollTimers.clear();

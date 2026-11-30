@@ -2044,13 +2044,13 @@ class AppState extends ChangeNotifier implements SyncHost {
     notifyListeners();
   }
 
-  /// Moves a device tile to another room in the same physical place.
+  /// Moves a device tile to another Molaplan room, including a different place.
   Future<bool> moveTileToRoom(
     TileConfig tile, {
     required Dashboard from,
     required Dashboard to,
   }) async {
-    if (from.id == to.id || from.placeId != to.placeId) return false;
+    if (from.id == to.id) return false;
     final index = from.tiles.indexWhere((candidate) => candidate.id == tile.id);
     if (index < 0 || to.tiles.any((candidate) => candidate.id == tile.id)) return false;
     final moved = from.tiles.removeAt(index);

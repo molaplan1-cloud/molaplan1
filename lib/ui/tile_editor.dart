@@ -21,6 +21,7 @@ import 'browser_hidden_row.dart';
 import 'automation_pages.dart' show pickTiles;
 import 'error_box.dart';
 import 'connections_page.dart';
+import 'add_sheet.dart' show showServiceTileSheet;
 import 'icons.dart';
 import 'spec_form.dart';
 
@@ -85,10 +86,12 @@ class TileEditor extends StatefulWidget {
     required this.dashboard,
     required this.initial,
     this.isNew = false,
+    this.returnSavedResult = false,
   });
   final Dashboard dashboard;
   final TileConfig initial;
   final bool isNew;
+  final bool returnSavedResult;
 
   @override
   State<TileEditor> createState() => _TileEditorState();
@@ -192,78 +195,138 @@ class _TileEditorState extends State<TileEditor> {
       return;
     }
     setState(() => _cardChildren.addAll(newTiles.map((x) => x.id)));
+    await _persistGroupChildren();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(tx(context, '${newTiles.length} laiteruutua lisätty ryhmään.', '${newTiles.length} device tiles added to the group.'))),
     );
   }
 
-  Future<void> _addValueCardToLayoutGroup() async {
-    final choice = await showModalBottomSheet<(TileType, String, IconData)>(
+  Future<void> _addCardToLayoutGroup() async {
+    final newIds = await showServiceTileSheet(context, widget.dashboard, insideGroup: true);
+    if (!mounted || newIds.isEmpty) return;
+    setState(() => _cardChildren.addAll(newIds.where((id) => !_cardChildren.contains(id))));
+    await _persistGroupChildren();
+  }
+
+  Future<void> _persistGroupChildren() async {
+    final current = widget.dashboard.tiles.where((tile) => tile.id == t.id).firstOrNull;
+    if (current == null || !isLayoutGroupCard(current)) return;
+    final count = _cardChildren.length;
+    final updated = current.copy()
+      ..read = {...current.read, 'children': List<String>.of(_cardChildren)}
+      ..rowSpan = switch (_contentCard) {
+        'vertical_stack' || 'conditional' || 'entities' || 'entity_filter' => count.clamp(1, 6).toInt(),
+        'grid' => ((count + 1) ~/ 2).clamp(1, 6).toInt(),
+        'horizontal_stack' => 1,
+        _ => current.rowSpan,
+      };
+    await AppScope.read(context).upsertTile(widget.dashboard, updated);
+  }
+
+  Future<void> _addSubgroupToLayoutGroup() async {
+    final kind = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
-      builder: (context) => SafeArea(
+      builder: (sheet) => SafeArea(
         child: ListView(
           shrinkWrap: true,
           children: [
-            ListTile(title: Text(tx(context, 'Lisää laite- tai arvokortti', 'Add a device or value card'))),
-            for (final (type, nameFi, nameEn, icon) in [
-              (TileType.value, 'Entiteetti / sensori', 'Entity / sensor', Icons.sensors_outlined),
-              (TileType.toggle, 'Kytkin / valo', 'Switch / light', Icons.toggle_on_outlined),
-              (TileType.button, 'Painike', 'Button', Icons.touch_app_outlined),
-              (TileType.slider, 'Liukusäädin', 'Slider', Icons.tune),
-              (TileType.thermostat, 'Termostaatti', 'Thermostat', Icons.thermostat_outlined),
+            ListTile(title: Text(tx(sheet, 'Lisää ryhmä tähän korttiin', 'Add a group inside this card'))),
+            for (final (id, fi, en, icon) in <(String, String, String, IconData)>[
+              ('grid', 'Ruudukko', 'Grid', Icons.grid_view_rounded),
+              ('vertical_stack', 'Pystypino', 'Vertical stack', Icons.view_agenda_outlined),
+              ('horizontal_stack', 'Vaakapino', 'Horizontal stack', Icons.view_week_outlined),
+              ('entities', 'Entiteettilista', 'Entity list', Icons.list_alt_outlined),
             ])
               ListTile(
-                key: ValueKey('group-child-type-${type.name}'),
                 leading: Icon(icon),
-                title: Text(tx(context, nameFi, nameEn)),
-                onTap: () => Navigator.pop(context, (type, tx(context, nameFi, nameEn), icon)),
+                title: Text(tx(sheet, fi, en)),
+                subtitle: Text(tx(sheet, 'Valitse laitteet tähän ryhmään seuraavaksi.', 'Choose devices for this group next.')),
+                onTap: () => Navigator.pop(sheet, id),
               ),
           ],
         ),
       ),
     );
-    if (choice == null || !mounted) return;
-    final (type, title, _) = choice;
-    final before = widget.dashboard.tiles.map((tile) => tile.id).toSet();
-    await Navigator.push<void>(
+    if (kind == null || !mounted) return;
+    final title = switch (kind) {
+      'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
+      'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
+      'entities' => tx(context, 'Entiteettilista', 'Entity list'),
+      _ => tx(context, 'Ruudukko', 'Grid'),
+    };
+    final group = TileConfig(
+      type: TileType.value,
+      title: title,
+      colSpan: 2,
+      rowSpan: 1,
+      read: {'card': kind, 'children': <String>[]},
+    );
+    final st = AppScope.read(context);
+    final beforeTileIds = widget.dashboard.tiles.map((tile) => tile.id).toSet();
+    await st.upsertTile(widget.dashboard, group);
+    if (!mounted) return;
+    // Open the new group immediately so it is clear where to add the cards. Leaving an empty
+    // group attached to the parent was confusing and made the nested layout appear broken.
+    final saved = await Navigator.push<bool>(
       context,
-      MaterialPageRoute(
+      MaterialPageRoute<bool>(
         builder: (_) => TileEditor(
           dashboard: widget.dashboard,
-          isNew: true,
-          initial: TileConfig(
-            type: type,
-            title: title,
-            colSpan: type == TileType.slider || type == TileType.thermostat ? 2 : 1,
-            rowSpan: type == TileType.thermostat ? 2 : 1,
-          ),
+          initial: group.copy(),
+          returnSavedResult: true,
         ),
       ),
     );
     if (!mounted) return;
-    final occupied = <String>{
-      for (final group in AppScope.read(context).config.dashboards.expand((d) => d.tiles))
-        if (group.id != t.id && isLayoutGroupCard(group)) ...layoutGroupChildren(group),
-    };
-    final newTiles = widget.dashboard.tiles.where((tile) =>
-      !before.contains(tile.id) && !isLayoutGroupCard(tile) && !occupied.contains(tile.id)
-    ).toList();
-    if (newTiles.isEmpty) return;
-    setState(() => _cardChildren.addAll(newTiles.map((tile) => tile.id)));
+    final savedGroup = widget.dashboard.tiles.where((tile) => tile.id == group.id).firstOrNull;
+    if (saved != true || savedGroup == null || layoutGroupChildren(savedGroup).isEmpty) {
+      final addedIds = widget.dashboard.tiles
+          .where((tile) => !beforeTileIds.contains(tile.id) && tile.id != group.id)
+          .map((tile) => tile.id)
+          .toList();
+      for (final id in addedIds) {
+        await st.deleteTile(widget.dashboard, id);
+      }
+      await st.deleteTile(widget.dashboard, group.id);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(tx(context, 'Ryhmän muutokset hylättiin.', 'Group changes were discarded.'))),
+      );
+      return;
+    }
+    setState(() => _cardChildren.add(group.id));
+    // Commit the new subgroup link now. Otherwise backing out of the parent editor after
+    // creating the child would leave a perfectly valid subgroup orphaned in the room.
+    await _persistGroupChildren();
   }
 
-  Future<void> _addTaskListToLayoutGroup() async {
-    final card = TileConfig(
-      type: TileType.value,
-      title: tx(context, 'Tehtävälista', 'Task list'),
-      colSpan: 2,
-      rowSpan: 2,
-      read: {'card': 'task_list', 'tasks': <Map<String, dynamic>>[]},
+  Future<void> _editSubgroup(TileConfig group) async {
+    final original = group.copy();
+    final beforeTileIds = widget.dashboard.tiles.map((tile) => tile.id).toSet();
+    final saved = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute<bool>(
+        builder: (_) => TileEditor(
+          dashboard: widget.dashboard,
+          initial: group.copy(),
+          returnSavedResult: true,
+        ),
+      ),
     );
-    await AppScope.read(context).upsertTile(widget.dashboard, card);
     if (!mounted) return;
-    setState(() => _cardChildren.add(card.id));
+    if (saved != true) {
+      final st = AppScope.read(context);
+      final addedIds = widget.dashboard.tiles
+          .where((tile) => !beforeTileIds.contains(tile.id))
+          .map((tile) => tile.id)
+          .toList();
+      for (final id in addedIds) {
+        await st.deleteTile(widget.dashboard, id);
+      }
+      await st.upsertTile(widget.dashboard, original);
+    }
+    if (mounted) setState(() {});
   }
 
   Future<void> _save() async {
@@ -438,7 +501,7 @@ class _TileEditorState extends State<TileEditor> {
     if (_browserShow != null) {
       await st.setTileBrowserVisibility(t.id, _browserShow!);
     }
-    if (mounted) Navigator.pop(context);
+    if (mounted) Navigator.pop(context, widget.returnSavedResult ? true : null);
   }
 
   Future<void> _testRead() async {
@@ -939,30 +1002,6 @@ class _TileEditorState extends State<TileEditor> {
               if (isMeasureTile(t) &&
                   tileRole(t) == EntityRole.measurement) ...[
                 const SizedBox(height: 20),
-                Text(
-                  tx(context, 'Näyttötapa', 'Display'),
-                  style: text.titleSmall,
-                ),
-                const SizedBox(height: 8),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final d in measureDisplays)
-                      ChoiceChip(
-                        key: ValueKey('display-$d'),
-                        avatar: Icon(switch (d) {
-                          'gauge' => Icons.speed,
-                          'trend' => Icons.show_chart,
-                          'gauge_trend' => Icons.insights,
-                          _ => Icons.pin_outlined,
-                        }, size: 18),
-                        label: Text(displayLabel(context, d)),
-                        selected: resolvedDisplay(t, isMeterTile(t)) == d,
-                        onSelected: (_) => setState(() => t.display = d),
-                      ),
-                  ],
-                ),
                 if (resolvedDisplay(t, isMeterTile(t)) != 'value') ...[
                   const SizedBox(height: 12),
                   Wrap(
@@ -1504,12 +1543,15 @@ class _TileEditorState extends State<TileEditor> {
                       if (other.id != t.id && isLayoutGroupCard(other)) ...layoutGroupChildren(other),
                   };
                   final options = widget.dashboard.tiles.where((x) =>
-                    x.id != t.id && !isLayoutGroupCard(x) && !occupied.contains(x.id)
+                    x.id != t.id && !occupied.contains(x.id) && !_containsGroup(x, t.id, widget.dashboard.tiles)
                   ).toList();
                   final selectedNames = [
                     for (final id in _cardChildren)
                       widget.dashboard.tiles.where((x) => x.id == id).firstOrNull?.title ?? '',
                   ].where((name) => name.isNotEmpty).join(', ');
+                  final selectedGroups = widget.dashboard.tiles.where(
+                    (tile) => _cardChildren.contains(tile.id) && isLayoutGroupCard(tile),
+                  ).toList();
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -1517,14 +1559,14 @@ class _TileEditorState extends State<TileEditor> {
                         key: const ValueKey('layout-group-children'),
                         contentPadding: EdgeInsets.zero,
                         leading: const Icon(Icons.dashboard_customize_outlined),
-                        title: Text(tx(context, 'Laitteet tässä ryhmässä', 'Devices in this group')),
-                        subtitle: Text(selectedNames.isEmpty ? tx(context, 'Valitse laitteet tai lisää uusi.', 'Choose devices or add a new one.') : selectedNames),
+                        title: Text(tx(context, 'Kortit tässä ryhmässä', 'Cards in this group')),
+                        subtitle: Text(selectedNames.isEmpty ? tx(context, 'Valitse kortit tai lisää uusi.', 'Choose cards or add a new one.') : selectedNames),
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () async {
                           final selected = await pickTiles(
                             context,
                             options,
-                            title: tx(context, 'Valitse laitteet tähän ryhmään', 'Choose devices for this group'),
+                            title: tx(context, 'Valitse kortit tähän ryhmään', 'Choose cards for this group'),
                             initial: _cardChildren,
                           );
                           if (selected != null && mounted) {
@@ -1534,23 +1576,33 @@ class _TileEditorState extends State<TileEditor> {
                           }
                         },
                       ),
+                      for (final childGroup in selectedGroups)
+                        ListTile(
+                          key: ValueKey('layout-group-edit-${childGroup.id}'),
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.grid_view_rounded),
+                          title: Text(childGroup.title),
+                          subtitle: Text(tx(context, '${layoutGroupChildren(childGroup).length} korttia · Muokkaa ryhmän sisältöä', '${layoutGroupChildren(childGroup).length} cards · Edit group contents')),
+                          trailing: const Icon(Icons.edit_outlined),
+                          onTap: () => _editSubgroup(childGroup),
+                        ),
                       OutlinedButton.icon(
                         key: const ValueKey('layout-group-add-device'),
                         onPressed: _addDeviceToLayoutGroup,
                         icon: const Icon(Icons.add),
-                        label: Text(tx(context, 'Lisää uusi laite tähän ryhmään', 'Add a new device to this group')),
+                        label: Text(tx(context, 'Etsi ja lisää laite', 'Find and add a device')),
                       ),
                       OutlinedButton.icon(
                         key: const ValueKey('layout-group-add-value-card'),
-                        onPressed: _addValueCardToLayoutGroup,
+                        onPressed: _addCardToLayoutGroup,
                         icon: const Icon(Icons.add_box_outlined),
-                        label: Text(tx(context, 'Lisää laite- tai arvokortti tähän ryhmään', 'Add a device or value card to this group')),
+                        label: Text(tx(context, 'Lisää kortti tähän ryhmään', 'Add a card to this group')),
                       ),
                       OutlinedButton.icon(
-                        key: const ValueKey('layout-group-add-task-list'),
-                        onPressed: _addTaskListToLayoutGroup,
-                        icon: const Icon(Icons.checklist_outlined),
-                        label: Text(tx(context, 'Lisää tehtävälista tähän ryhmään', 'Add a task list to this group')),
+                        key: const ValueKey('layout-group-add-subgroup'),
+                        onPressed: _addSubgroupToLayoutGroup,
+                        icon: const Icon(Icons.grid_view_rounded),
+                        label: Text(tx(context, 'Lisää ruudukko tai pino', 'Add a grid or stack')),
                       ),
                     ],
                   );
@@ -2697,6 +2749,19 @@ class _TileEditorState extends State<TileEditor> {
       onValidity: (ok) => setState(() => _rangesValid = ok),
     ),
   );
+}
+
+bool _containsGroup(TileConfig candidate, String targetId, List<TileConfig> tiles, [Set<String>? seen]) {
+  if (!isLayoutGroupCard(candidate)) return false;
+  final visited = seen ?? <String>{};
+  if (!visited.add(candidate.id)) return false;
+  final byId = {for (final tile in tiles) tile.id: tile};
+  for (final childId in layoutGroupChildren(candidate)) {
+    if (childId == targetId) return true;
+    final child = byId[childId];
+    if (child != null && _containsGroup(child, targetId, tiles, visited)) return true;
+  }
+  return false;
 }
 
 String iconLabel(BuildContext context, String key) {

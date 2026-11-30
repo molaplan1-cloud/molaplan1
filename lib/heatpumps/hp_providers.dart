@@ -4,6 +4,9 @@
 /// → one climate tile per unit (extra tiles for automations are offered unticked).
 library;
 
+import 'dart:convert';
+import 'dart:io';
+
 import '../devices/provider.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
@@ -72,19 +75,119 @@ class HeatPumpProvider extends DeviceProvider {
 
   @override
   Future<List<Candidate>> scan(List<String> locals) async {
-    if (brand != 'daikin' || locals.isEmpty) return const [];
-    try {
-      final found = await discoverDaikin();
-      return [for (final (a, n, mac) in found) Candidate(provider: id, address: a, id: mac, name: n, model: 'Daikin')];
-    } catch (_) {
-      return const [];
+    if (locals.isEmpty) return const [];
+    if (brand == 'daikin') {
+      try {
+        final found = await discoverDaikin();
+        return [for (final (a, n, mac) in found) Candidate(provider: id, address: a, id: mac, name: n, model: 'Daikin')];
+      } catch (_) {
+        return const [];
+      }
     }
+    if (brand == 'mhi') {
+      // WF-RAC adapters may not announce _beaver._tcp on every router. Probe the
+      // documented local API port as a fallback, then verify the MHI response so
+      // an unrelated service on 51443 is not shown as a heat pump.
+      final operatorId = mhiNewId(16), deviceId = mhiNewId(8);
+      var apiPortResponders = 0;
+      final responseCodes = <int>{};
+      final responseErrors = <String>{};
+      final found = await scanSubnet<Candidate>(
+        locals,
+        (client, ip) async {
+          Socket? socket;
+          try {
+            socket = await Socket.connect(ip, 51443, timeout: const Duration(milliseconds: 450));
+          } catch (_) {
+            return null;
+          } finally {
+            socket?.destroy();
+          }
+          apiPortResponders++;
+          // Keep the same protocol preference as the actual driver. Many WF-RAC
+          // adapters serve plain HTTP first; trying TLS first burns a full timeout.
+          for (final scheme in const ['http', 'https']) {
+            try {
+              final request = await client
+                  .openUrl('POST', Uri.parse('$scheme://$ip:51443/beaver/command/getDeviceInfo'))
+                  .timeout(const Duration(seconds: 2));
+              request.headers.contentType = ContentType.json;
+              request.write(jsonEncode({
+                'apiVer': '1.0',
+                'command': 'getDeviceInfo',
+                'deviceId': deviceId,
+                'operatorId': operatorId,
+                'timestamp': DateTime.now().millisecondsSinceEpoch ~/ 1000,
+                'contents': null,
+              }));
+              final response = await request.close().timeout(const Duration(seconds: 2));
+              responseCodes.add(response.statusCode);
+              if (response.statusCode != HttpStatus.ok) continue;
+              final text = await response.transform(utf8.decoder).join().timeout(const Duration(seconds: 2));
+              Object? decoded;
+              try {
+                decoded = jsonDecode(text);
+              } catch (_) {
+                responseErrors.add('HTTP 200 returned invalid JSON');
+                continue;
+              }
+              if (decoded is! Map || decoded['result'] != 0 || decoded['contents'] is! Map) {
+                responseErrors.add('HTTP 200 returned an unexpected getDeviceInfo response');
+                continue;
+              }
+              final contents = decoded['contents'] as Map;
+              final airconId = '${contents['airconId'] ?? ''}';
+              if (airconId.isEmpty) {
+                responseErrors.add('HTTP 200 response had no airconId');
+                continue;
+              }
+              return Candidate(
+                provider: id,
+                address: ip,
+                id: airconId,
+                name: 'Mitsubishi Heavy',
+                model: '${contents['firmType'] ?? 'WF-RAC'}',
+              );
+            } catch (error) {
+              if (responseErrors.length < 4) responseErrors.add('$scheme: ${error.runtimeType}');
+            }
+          }
+          return null;
+        },
+        // Allow both HTTP and TLS attempts to finish on slow Wi-Fi modules. Closed ports still
+        // fail at the short TCP probe above, so the longer cap only affects a responding host.
+        timeout: const Duration(seconds: 7),
+        parallel: 32,
+      );
+      if (found.isEmpty && apiPortResponders > 0) {
+        final status = responseErrors.isNotEmpty
+            ? responseErrors.join('; ')
+            : responseCodes.isEmpty
+            ? 'no valid HTTP/TLS response${responseErrors.isEmpty ? '' : ' (${responseErrors.join('; ')})'}'
+            : 'HTTP status ${responseCodes.join(', ')}';
+        throw AddDeviceError(
+          AddProblem.unknown,
+          'MHI: port 51443 answered on $apiPortResponders host(s), but getDeviceInfo did not return a valid WF-RAC device ($status). Check that the unit is paired to Wi-Fi and that the phone/PC is on the same LAN.',
+        );
+      }
+      return found;
+    }
+    return const [];
   }
 
   ConnectionConfig _conn(Candidate c, Map<String, String> creds) {
     final set = <String, dynamic>{'brand': brand, ...settings};
     final sec = <String, String>{};
-    if (kind == ProviderKind.local) set['address'] = c.address.trim();
+    if (kind == ProviderKind.local) {
+      if (brand == 'mhi') {
+        final rawAddress = c.address.trim();
+        final uri = Uri.tryParse(rawAddress.contains('://') ? rawAddress : 'http://$rawAddress');
+        set['address'] = uri?.host.isNotEmpty == true ? uri!.host : rawAddress;
+        if (uri?.hasPort == true) set['port'] = uri!.port;
+      } else {
+        set['address'] = c.address.trim();
+      }
+    }
     for (final e in creds.entries) {
       if (e.value.trim().isEmpty || e.key == 'server') continue;
       if (_secretKeys.contains(e.key)) {
