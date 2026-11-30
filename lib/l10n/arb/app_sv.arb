@@ -13397,5 +13397,19 @@
  "s341fcbe7d3": "Stäng av värmen på natten",
  "s009ac6a65d": "Stänger av den valda värmeenheten kl. 23. Ändra tiden i automationsinställningarna.",
  "sca658746b0": "Slå på värmen på morgonen",
- "s17f1d27c34": "Slår på den valda värmeenheten kl. 06. Ändra tiden i automationsinställningarna."
+ "s17f1d27c34": "Slår på den valda värmeenheten kl. 06. Ändra tiden i automationsinställningarna.",
+ "s75b72141bd": "IV-aggregat eller värmepump (Modbus)",
+ "s46801b2f12": "Temperaturer, fläkthastighet och inställningar. Registerkartor för Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia och Zehnder – kontrollera enhetens manual.",
+ "sd9815d4223": "Home Assistant behövs inte. Molaplan söker efter enheter direkt i det här lokala nätverket.",
+ "sf78aafd0ec": "Statusnamn",
+ "sdfaa19b672": "Ikoner för varje status",
+ "s3a5cf8303d": "Välj en ikon för varje namngiven status. Ett tomt val använder kortets huvudikon.",
+ "s95c9c32bdb": "Välj anslutningssättet som förmedlaren använder.",
+ "sf0a8a9a3c7": "Standard: TCP 1883, TLS 8883. För WebSocket anger du förmedlarens WebSocket-port.",
+ "sf0c151d02c": "Anslutningssätt",
+ "s65f3bdd9d0": "TCP · 1883, okrypterad",
+ "saba091e323": "TLS · 8883, krypterad",
+ "s8a95fc316e": "WebSocket · egen port",
+ "s6b0e0aeb3a": "Visa flera enheter i en kompakt statuslista.",
+ "sc8ecca8d68": "Visa valda enheter och deras status i en kompakt lista."
 }

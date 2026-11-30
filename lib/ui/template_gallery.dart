@@ -585,10 +585,16 @@ class _TemplateSetupPageState extends State<TemplateSetupPage> {
   String? _detected;
   String? _buildError;
   String? _checklistSig;
+  String? _lastModbusProfile;
 
   @override
   void initState() {
     super.initState();
+    if (t.id == 'modbus_iv') {
+      _lastModbusProfile = values['profile']?.toString();
+      final selected = ivProfiles.where((p) => p.brand == _lastModbusProfile).firstOrNull;
+      if (selected != null && !selected.nativeTcp) values['framing'] = 'rtu';
+    }
     if (t.id == 'tasmota' && '${values['address'] ?? ''}'.trim().isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _detect());
     }
@@ -785,6 +791,12 @@ class _TemplateSetupPageState extends State<TemplateSetupPage> {
     final lang = AppScope.read(context).lang;
     for (final f in t.inputs.where((f) => f.required)) {
       if ((values[f.key]?.toString().trim() ?? '').isEmpty) return f.label(lang);
+    }
+    if ((t.id == 'mqtt' || t.id == 'heatpump_mqtt') && values['transport'] == 'websocket') {
+      final port = int.tryParse('${values['port'] ?? ''}'.trim());
+      if (port == null || port < 1 || port > 65535) {
+        return tx(context, 'WebSocket-portti (1–65535)', 'WebSocket port (1–65535)');
+      }
     }
     return null;
   }
@@ -1202,6 +1214,15 @@ class _TemplateSetupPageState extends State<TemplateSetupPage> {
                       )
                     : null,
                 onChanged: () => setState(() {
+                  if (t.id == 'modbus_iv') {
+                    final selected = values['profile']?.toString();
+                    if (selected != _lastModbusProfile) {
+                      _lastModbusProfile = selected;
+                      final profile = ivProfiles.where((p) => p.brand == selected).firstOrNull;
+                      values['framing'] = profile != null && !profile.nativeTcp ? 'rtu' : 'tcp';
+                      _formKey++;
+                    }
+                  }
                   // t235u: picking the kv-panel preset fills its commands into the form.
                   if (t.id == 'ntfy_device' && values['preset'] != _preset) {
                     _preset = values['preset'];

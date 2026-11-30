@@ -155,6 +155,9 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
   void initState() {
     super.initState();
     query = widget.initialQuery ?? '';
+    // If the picker was opened from a Molaplan room, keep imported entities in that room by
+    // default. HA areas remain available as an explicit destination for users who want them.
+    destination = widget.dashboard?.id ?? _haAreasDestination;
     _load();
   }
 
@@ -376,7 +379,9 @@ class _HaEntityPickerPageState extends State<HaEntityPickerPage> {
       context,
       tx(context, '$count ruutua lisätty', '$count tiles added'),
     );
-    Navigator.pop(context, true);
+    // This page is normally pushed from a room, but keeping the picker usable as a root page
+    // (e.g. deep links/tests) must not assert when there is no route to pop.
+    if (Navigator.canPop(context)) Navigator.pop(context, true);
   }
 
   @override

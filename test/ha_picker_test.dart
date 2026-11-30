@@ -1,12 +1,27 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:molaplan/drivers/driver.dart';
 import 'package:molaplan/drivers/ha_catalog.dart';
 import 'package:molaplan/models/models.dart';
 import 'package:molaplan/state/app_state.dart';
 import 'package:molaplan/state/storage.dart';
 import 'package:molaplan/ui/app_scope.dart';
+import 'package:molaplan/ui/control_view.dart';
 import 'package:molaplan/ui/ha_picker.dart';
 import 'package:molaplan/ui/theme.dart';
+
+class _QuietHaDriver extends Driver {
+  _QuietHaDriver(super.config);
+
+  @override
+  Future<Object?> read(Map<String, dynamic> spec) async => null;
+
+  @override
+  Future<Object?> send(Map<String, dynamic> spec, {Object? value}) async => null;
+
+  @override
+  Future<String> test() async => 'ok';
+}
 
 void main() {
   test('domain-appropriate tiles', () {
@@ -53,6 +68,30 @@ void main() {
     ).single;
     expect(cam.read['path'], '/api/camera_proxy_stream/camera.piha');
     expect(cam.connectionId, 'cam');
+    final humidifier = haTilesFor(
+      e('humidifier.bedroom', {'min_humidity': 20, 'max_humidity': 80, 'humidity': 45}),
+      'c',
+      'fi',
+    );
+    expect(humidifier.map((tile) => tile.type), [TileType.toggle, TileType.slider]);
+    expect(humidifier.last.read['attribute'], 'humidity');
+    expect(humidifier.last.commands.single.spec['service'], 'humidifier.set_humidity');
+    expect(
+      haTilesFor(e('media_player.tv'), 'c', 'fi').map((tile) => tile.type),
+      [TileType.value],
+      reason: 'unknown feature masks must not invent unsupported controls',
+    );
+    final media = haTilesFor(
+      e('media_player.tv', {'supported_features': 1 | 4 | 128 | 256}),
+      'c',
+      'fi',
+    );
+    expect(media.where((tile) => tile.type == TileType.slider), hasLength(1));
+    expect(
+      media.where((tile) => tile.type == TileType.button),
+      hasLength(1),
+      reason: 'only play/pause has a supported feature bit in this mask',
+    );
     final num = haTilesFor(
       e('number.x', {'min': 5, 'max': 30, 'step': 0.5}),
       'c',
@@ -62,6 +101,23 @@ void main() {
       (num.type, num.min, num.max, num.step),
       (TileType.slider, 5.0, 30.0, 0.5),
     );
+    for (final (presentation, display) in [
+      ('value', 'value'),
+      ('gauge', 'gauge'),
+      ('trend', 'trend'),
+      ('gauge_trend', 'gauge_trend'),
+    ]) {
+      final presented = haTilesForPicked(
+        [e('number.x', {'min': 5, 'max': 30, 'step': 0.5}, 'W')],
+        'c',
+        'fi',
+        presentationByEntity: {'number.x': presentation},
+      ).single;
+      expect(presented.type, TileType.value, reason: presentation);
+      expect(presented.display, display, reason: presentation);
+      expect(presented.commands, isEmpty, reason: presentation);
+      expect((presented.min, presented.max, presented.step), (5.0, 30.0, 0.5));
+    }
     final fan = haTilesForPicked(
       [e('fan.ventilation', {'percentage': 35, 'percentage_step': 5})],
       'c',
@@ -285,6 +341,88 @@ void main() {
     expect(room.tiles.single.read['entityId'], 'sensor.phase_a_power');
     expect(room.tiles.single.display, 'gauge');
   });
+
+  testWidgets(
+    'picker opened from a Molaplan room keeps HA devices there by default',
+    (tester) async {
+      tester.view.physicalSize = const Size(800, 1200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final s = AppState(
+        configStore: MemoryConfigStore(),
+        secretStore: MemorySecretStore(),
+      );
+      await s.load();
+      await s.setOnboardingDone(true);
+      final place = await s.addPlace('Varasto');
+      final room = await s.addDashboard('Piha', placeId: place.id);
+      final existingDashboardCount = s.config.dashboards.length;
+      final conn = ConnectionConfig(
+        name: 'Home Assistant',
+        type: 'homeassistant',
+        settings: {'baseUrl': 'http://ha:8123'},
+        secrets: {'token': 't'},
+      );
+      s.config.connections.add(conn);
+      // The view mounts imported tiles; use a quiet fake so this UI test never opens a real HA WS.
+      s.debugSetDriver(conn.id, _QuietHaDriver(conn));
+      final cat = HaCatalog([
+        HaEntity(
+          entityId: 'switch.pihavalo',
+          name: 'Pihavalo',
+          areaId: 'ha-yard',
+          areaName: 'HA:n piha',
+        ),
+      ], const [HaArea('ha-yard', 'HA:n piha')]);
+
+      await tester.pumpWidget(
+        AppScope(
+          state: s,
+          child: MaterialApp(
+            theme: molaplanTheme(),
+            home: HaEntityPickerPage(
+              connection: conn,
+              dashboard: room,
+              loader: () async => cat,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('ha-switch.pihavalo')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('ha-add')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('ha-presentation-continue')));
+      await tester.pumpAndSettle();
+
+      expect(s.config.dashboards, hasLength(existingDashboardCount));
+      expect(room.placeId, place.id);
+      expect(room.tiles, hasLength(1));
+      expect(room.tiles.single.title, 'Pihavalo');
+      expect(room.tiles.single.read['entityId'], 'switch.pihavalo');
+
+      Widget controlView(String? only) => AppScope(
+        state: s,
+        child: MaterialApp(
+          theme: molaplanTheme(),
+          home: ControlView(
+            only: only,
+            onAddDevice: () {},
+            onEdit: (_) {},
+            onSettings: () {},
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(controlView(null));
+      await tester.pumpAndSettle();
+      expect(find.text('Pihavalo'), findsOneWidget);
+      await tester.pumpWidget(controlView('place:${place.id}'));
+      await tester.pumpAndSettle();
+      expect(find.text('Pihavalo'), findsOneWidget);
+    },
+  );
 
   testWidgets(
     'picker: 30 Hue lights via HA → offer the direct Hue Bridge (t140u)',

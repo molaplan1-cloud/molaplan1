@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:uuid/uuid.dart';
 
 import '../automation/model.dart';
+import '../core/template.dart' show isTruthy;
 import '../log/log_def.dart' show LogDef;
 import '../rules/price_rules.dart';
 
@@ -730,7 +731,41 @@ class Dashboard {
 
 /// Container cards group existing room cards without duplicating their configuration.
 bool isLayoutGroupCard(TileConfig tile) =>
-    const {'horizontal_stack', 'vertical_stack', 'grid'}.contains(tile.read['card']);
+    const {'horizontal_stack', 'vertical_stack', 'grid', 'entities', 'entity_filter', 'conditional'}.contains(tile.read['card']);
+
+bool isConditionalCard(TileConfig tile) => tile.read['card'] == 'conditional';
+
+/// Whether a tile publishes a live state that another dashboard card can observe.
+bool tileHasRuntimeState(TileConfig tile) =>
+    tile.read['card'] == null &&
+    (tile.type != TileType.button || tile.read['activeWhen'] != null) &&
+    tile.type != TileType.camera &&
+    tile.read.isNotEmpty &&
+    !const {'climate', 'weather', 'heating', 'energyflow', 'log'}.contains(tile.read['kind']);
+
+/// Whether a conditional dashboard card should currently be visible for [value].
+bool conditionalCardMatches(TileConfig tile, Object? value, {String? onValue}) {
+  if (!isConditionalCard(tile) || value == null) return false;
+  return switch (tile.read['conditionOp']) {
+    'off' => !isTruthy(value, onValue: onValue),
+    'equals' => '${tile.read['conditionValue'] ?? ''}'.trim().toLowerCase() == '$value'.trim().toLowerCase(),
+    _ => isTruthy(value, onValue: onValue),
+  };
+}
+
+/// Whether a child should appear in an Entity Filter card for its current state.
+bool entityFilterCardMatches(TileConfig tile, Object? value, {String? onValue}) {
+  if (tile.read['card'] != 'entity_filter') return false;
+  final state = '$value'.trim().toLowerCase();
+  if (value == null || state.isEmpty || const {'unknown', 'unavailable', 'none', 'null'}.contains(state)) {
+    return tile.read['stateFilter'] != 'on' && tile.read['stateFilter'] != 'off';
+  }
+  return switch (tile.read['stateFilter']) {
+    'on' => isTruthy(value, onValue: onValue),
+    'off' => !isTruthy(value, onValue: onValue),
+    _ => true,
+  };
+}
 
 List<String> layoutGroupChildren(TileConfig tile) => [
   if (tile.read['children'] is List)

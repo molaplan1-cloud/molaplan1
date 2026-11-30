@@ -49,27 +49,61 @@ function Show-State {
   "  userdata: " + (Get-Content "$root\userdata\settings.json")
   "  staging left: " + (Test-Path $script:lastStaging)
 }
+function Assert-True([bool]$ok, [string]$message) {
+  if (-not $ok) { throw "SELF-TEST FAILED: $message" }
+}
+function Assert-AppVersion([string]$expected) {
+  $actual = (Get-Content "$root\app\version.txt" -Raw).Trim()
+  Assert-True ($actual -eq $expected) "expected app version $expected, got $actual"
+}
+function Assert-Result([string]$expected) {
+  Assert-True (Test-Path "$root\work\result.json") "expected updater result $expected"
+  $result = Get-Content "$root\work\result.json" -Raw | ConvertFrom-Json
+  Assert-True ($result.status -eq $expected) "expected result $expected, got $($result.status): $($result.detail)"
+}
+function Assert-LaunchContains([string]$text) {
+  $launches = Get-Content "$root\launches.log" -Raw -ErrorAction SilentlyContinue
+  Assert-True ($launches -and $launches.Contains($text)) "expected process launch '$text'"
+}
+function Assert-Userdata {
+  Assert-True ((Get-Content "$root\userdata\settings.json" -Raw).Trim() -eq 'my-settings') 'user data must be untouched'
+}
 function Stop-Stubs { Get-Process molaplan -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$root*" } | Stop-Process -Force }
 
 "=== 1: good update"
 New-Tree "$root\staging-good" '0.20.25' -extra 'new-only.txt'
 Reset-Old; $script:lastStaging = "$root\staging-good"
-Run-Updater "$root\staging-good" @(); Show-State; Stop-Stubs
+Run-Updater "$root\staging-good" @(); Show-State
+Assert-AppVersion '0.20.25'
+Assert-True (Test-Path "$root\app\new-only.txt") 'new files must be installed'
+Assert-True (Test-Path "$root\work\update.log") 'successful update must be logged'
+Assert-True ((Get-Content "$root\work\update.log" -Raw).Contains('update finished')) 'successful update must be confirmed'
+Assert-True (-not (Test-Path "$root\staging-good")) 'successful staging must be removed'
+Assert-Userdata; Stop-Stubs
 "=== 2: new version crashes at start -> rollback"
 New-Tree "$root\staging-bad" '0.20.25' -Crash -extra 'new-only.txt'
 Remove-Item "$root\launches.log" -ErrorAction SilentlyContinue
 Reset-Old; $script:lastStaging = "$root\staging-bad"
-Run-Updater "$root\staging-bad" @(); Show-State; Stop-Stubs
+Run-Updater "$root\staging-bad" @(); Show-State
+Assert-Result 'rolled_back'; Assert-AppVersion '0.20.24'
+Assert-True (-not (Test-Path "$root\app\new-only.txt")) 'failed update files must be removed by rollback'
+Assert-True (Test-Path "$root\app\old-only.txt") 'old app files must return on rollback'
+Assert-LaunchContains '0.20.25 crash'; Assert-LaunchContains '0.20.24 start'; Assert-Userdata; Stop-Stubs
 "=== 3: a file in the install folder is locked (antivirus) -> retries, then rollback"
 New-Tree "$root\staging-lock" '0.20.25' -extra 'new-only.txt'
 Remove-Item "$root\launches.log" -ErrorAction SilentlyContinue
 Reset-Old; $script:lastStaging = "$root\staging-lock"
 $fs = [IO.File]::Open("$root\app\data\app.so", 'Open', 'Read', 'Read')
 try { Run-Updater "$root\staging-lock" @() } finally { $fs.Close() }
-Show-State; Stop-Stubs
+Show-State
+Assert-Result 'rolled_back'; Assert-AppVersion '0.20.24'
+Assert-True (-not (Test-Path "$root\app\new-only.txt")) 'locked-file failure must restore the old tree'
+Assert-LaunchContains '0.20.24 start'; Assert-Userdata; Stop-Stubs
 "=== 4: staging without the program -> bad_package, old app restarted"
 New-Item -ItemType Directory -Force "$root\staging-empty" | Out-Null; Set-Content "$root\staging-empty\readme.txt" x
 Remove-Item "$root\launches.log" -ErrorAction SilentlyContinue
 Reset-Old; $script:lastStaging = "$root\staging-empty"
-Run-Updater "$root\staging-empty" @(); Show-State; Stop-Stubs
+Run-Updater "$root\staging-empty" @(); Show-State
+Assert-Result 'bad_package'; Assert-AppVersion '0.20.24'
+Assert-LaunchContains '0.20.24 start'; Assert-Userdata; Stop-Stubs
 "done"

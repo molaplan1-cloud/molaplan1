@@ -140,4 +140,90 @@ void main() {
     expect(group.rowSpan, 3);
     expect(d.tiles, containsAll(devices));
   });
+
+  testWidgets('HA-style entities card groups chosen device states in a compact list', (tester) async {
+    tester.view.physicalSize = const Size(1000, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final d = st.config.dashboards.first;
+    final lamp = TileConfig(id: 'lamp-entity', type: TileType.toggle, title: 'Autotallin valo');
+    d.tiles
+      ..clear()
+      ..add(lamp);
+
+    await tester.pumpWidget(
+      wrap(
+        Builder(
+          builder: (context) => TextButton(
+            key: const ValueKey('open-entities-group-flow'),
+            onPressed: () => showLayoutGroupSheet(context, d),
+            child: const Text('Lisää ryhmä'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const ValueKey('open-entities-group-flow')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('add-group-entities')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Vain valitut laitteet näkyvät tässä kortissa.'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('layout-group-children')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('pick-lamp-entity')));
+    await tester.tap(find.byKey(const ValueKey('pick-ok')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tallenna'));
+    await tester.pumpAndSettle();
+
+    final list = d.tiles.singleWhere((tile) => tile.read['card'] == 'entities');
+    expect(isLayoutGroupCard(list), isTrue);
+    expect(layoutGroupChildren(list), ['lamp-entity']);
+    expect(list.rowSpan, 1);
+    expect(d.tiles.singleWhere((tile) => tile.id == lamp.id).title, 'Autotallin valo');
+  });
+
+  testWidgets('layout group editor can create a new value card directly inside the group', (tester) async {
+    tester.view.physicalSize = const Size(1000, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final d = st.config.dashboards.first;
+    final existing = TileConfig(id: 'existing-device', type: TileType.toggle, title: 'Existing light');
+    d.tiles
+      ..clear()
+      ..add(existing);
+
+    await tester.pumpWidget(
+      wrap(
+        TileEditor(
+          dashboard: d,
+          isNew: true,
+          initial: TileConfig(
+            type: TileType.value,
+            title: 'Ruudukko',
+            read: {'card': 'grid', 'children': <String>[]},
+            colSpan: 2,
+            rowSpan: 1,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('layout-group-add-value-card')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('group-child-type-value')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextField, 'Otsikko'), 'Uusi lämpötila');
+    await tester.tap(find.text('Tallenna'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Uusi lämpötila'), findsOneWidget);
+    await tester.tap(find.text('Tallenna'));
+    await tester.pumpAndSettle();
+
+    final group = d.tiles.singleWhere(isLayoutGroupCard);
+    final childId = layoutGroupChildren(group).single;
+    final child = d.tiles.singleWhere((tile) => tile.id == childId);
+    expect((child.type, child.title), (TileType.value, 'Uusi lämpötila'));
+    expect(d.tiles.singleWhere((tile) => tile.id == existing.id).title, 'Existing light');
+  });
 }

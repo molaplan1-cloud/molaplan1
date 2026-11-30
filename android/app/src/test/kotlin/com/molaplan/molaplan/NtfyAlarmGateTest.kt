@@ -44,7 +44,7 @@ class NtfyAlarmGateTest {
     }
 
     private fun decide(l: String, seen: Set<String> = emptySet(), filter: String = "auto") =
-        NtfyAlarmGate.decide(l, topic, filter, rules, now) { it in seen }
+        NtfyAlarmGate.decide(l, topic, filter, rules, now, seen = { it in seen })
 
     @Test
     fun historicalBurstAfterInstallRingsNothing() {
@@ -116,6 +116,15 @@ class NtfyAlarmGateTest {
         assertTrue(NtfyAlarmGate.shouldRestartSound(playing = false, coalesce = true))
         assertFalse(NtfyAlarmGate.shouldRestartSound(playing = true, coalesce = true))
         assertTrue(NtfyAlarmGate.shouldRestartSound(playing = true, coalesce = false)) // the test button
+    }
+
+    @Test
+    fun foregroundNotifyTopicOnlyDefersToFlutterWhenLocalNotificationsAreEnabled() {
+        assertTrue(NtfyAlarmGate.suppressForegroundNotifyTopic("notify", true, true, false))
+        assertFalse(NtfyAlarmGate.suppressForegroundNotifyTopic("notify", true, false, false))
+        assertFalse(NtfyAlarmGate.suppressForegroundNotifyTopic("notify", true, true, true)) // alarms still post natively
+        assertFalse(NtfyAlarmGate.suppressForegroundNotifyTopic("device", true, true, false))
+        assertFalse(NtfyAlarmGate.suppressForegroundNotifyTopic("notify", false, true, false))
     }
 
     // R508 (t320u): the panel repeats an unacknowledged alarm every 10 min at priority 5 (fw texts).

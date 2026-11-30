@@ -51,6 +51,33 @@ Object? _hueError(Object? v) {
   return null;
 }
 
+const deconzHttpPorts = [80, 8080];
+
+/// Finds a deCONZ API and keeps a non-default HTTP port for the pairing flow.
+/// [fetch] is injectable so the port fallback can be tested without binding to
+/// privileged or fixed local ports.
+Future<Candidate?> probeDeconzAt(
+  HttpClient client,
+  String ip, {
+  Future<Object?> Function(HttpClient, Uri)? fetch,
+}) async {
+  final get = fetch ?? probeJson;
+  for (final port in deconzHttpPorts) {
+    final uri = Uri(scheme: 'http', host: ip, port: port, path: '/api/config');
+    final j = await get(client, uri);
+    if (j is Map && '${j['modelid'] ?? ''}' == 'deCONZ') {
+      return Candidate(
+        provider: 'deconz',
+        address: port == 80 ? ip : '$ip:$port',
+        id: '${j['bridgeid'] ?? ip}',
+        model: 'Phoscon / deCONZ',
+        name: j['name'] as String?,
+      );
+    }
+  }
+  return null;
+}
+
 class HueProvider extends DeviceProvider {
   @override
   String get id => 'hue';
@@ -387,18 +414,7 @@ class DeconzProvider extends HueProvider {
 
   @override
   Future<List<Candidate>> scan(List<String> locals) async {
-    final found = await scanSubnet(locals, (c, ip) async {
-      final j = await probeJson(c, Uri.parse('http://$ip/api/config'));
-      if (j is! Map || '${j['modelid'] ?? ''}' != 'deCONZ') return null;
-      return Candidate(
-        provider: 'deconz',
-        address: ip,
-        id: '${j['bridgeid'] ?? ip}',
-        model: 'Phoscon / deCONZ',
-        name: j['name'] as String?,
-      );
-    });
-    return found;
+    return scanSubnet(locals, probeDeconzAt);
   }
 
   @override

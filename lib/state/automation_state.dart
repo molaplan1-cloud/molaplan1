@@ -36,6 +36,7 @@ class PushMessage {
 }
 
 class AutomationState extends ChangeNotifier {
+  bool _disposed = false;
   AutomationState(this.app) {
     local = AutomationHost(
       read: (connId, spec) async {
@@ -102,6 +103,9 @@ class AutomationState extends ChangeNotifier {
   String? _subKey;
   final Map<String, StreamSubscription<Object?>> _localEventSubs = {};
   final Map<String, String> _localEventKeys = {};
+  final Map<String, RoutedDriver> _localEventDrivers = {};
+  final Map<String, Timer> _localPollTimers = {};
+  final Set<String> _localPollBusy = {};
   final Set<String> _localEventStarting = {};
 
   Future<void> start() async {
@@ -228,28 +232,65 @@ class AutomationState extends ChangeNotifier {
       for (final entry in wanted.entries)
         entry.key: jsonEncode([entry.value.connectionId, entry.value.read]),
     };
-    for (final id in _localEventSubs.keys.toList()) {
-      if (signatures[id] == _localEventKeys[id]) continue;
+    final drivers = <String, RoutedDriver>{};
+    for (final entry in wanted.entries) {
+      final driver = app.driverFor(entry.value.connectionId);
+      if (driver is RoutedDriver) drivers[entry.key] = driver;
+    }
+    final activeIds = {..._localEventSubs.keys, ..._localPollTimers.keys};
+    for (final id in activeIds) {
+      if (signatures[id] == _localEventKeys[id] && identical(drivers[id], _localEventDrivers[id])) continue;
       unawaited(_localEventSubs.remove(id)?.cancel());
+      _localPollTimers.remove(id)?.cancel();
       _localEventKeys.remove(id);
+      _localEventDrivers.remove(id);
     }
     for (final entry in wanted.entries) {
       final id = entry.key;
       final signature = signatures[id]!;
-      if (_localEventSubs.containsKey(id) || !_localEventStarting.add(id)) continue;
+      if (_localEventSubs.containsKey(id) || _localPollTimers.containsKey(id) || !_localEventStarting.add(id)) continue;
       try {
-        final driver = app.driverFor(entry.value.connectionId);
-        if (driver is! RoutedDriver) continue;
+        final driver = drivers[id];
+        if (driver == null) continue;
         final stream = driver.watchLocal(entry.value.read);
-        if (stream == null) continue;
         _localEventKeys[id] = signature;
-        _localEventSubs[id] = stream.listen(
-          (value) => onTileEvent(entry.value, value),
-          onError: (Object e) => debugPrint('local automation watch failed for $id: $e'),
-        );
+        _localEventDrivers[id] = driver;
+        if (stream != null) {
+          _localEventSubs[id] = stream.listen(
+            (value) {
+              if (_localEventKeys[id] != signature || !identical(_localEventDrivers[id], driver)) return;
+              onTileEvent(entry.value, value, null, true);
+            },
+            onError: (Object e) => debugPrint('local automation watch failed for $id: $e'),
+          );
+        } else {
+          // Some direct devices only expose reads. Poll this device's LAN endpoint at its tile
+          // interval and feed observed changes through the same edge detector. readLocal never
+          // uses the relay, so away snapshots cannot trigger a local rule or reminder.
+          // A zero interval means the normal display tile is intentionally not polled; for a
+          // state automation use a modest 10-second fallback, never a 1-second sensor loop.
+          final seconds = entry.value.pollSeconds <= 0 ? 10 : entry.value.pollSeconds.clamp(1, 86400).toInt();
+          unawaited(_pollLocalState(id, signature, entry.value, driver));
+          _localPollTimers[id] = Timer.periodic(Duration(seconds: seconds), (_) {
+            unawaited(_pollLocalState(id, signature, entry.value, driver));
+          });
+        }
       } finally {
         _localEventStarting.remove(id);
       }
+    }
+  }
+
+  Future<void> _pollLocalState(String id, String signature, TileConfig tile, RoutedDriver driver) async {
+    if (!_localPollBusy.add(id)) return;
+    try {
+      final value = await driver.readLocal(tile.read).timeout(const Duration(seconds: 15));
+      if (_localEventKeys[id] != signature || !identical(_localEventDrivers[id], driver)) return;
+      onTileEvent(tile, value, DateTime.now(), true);
+    } catch (e) {
+      debugPrint('local automation poll failed for $id: $e');
+    } finally {
+      _localPollBusy.remove(id);
     }
   }
 
@@ -280,10 +321,14 @@ class AutomationState extends ChangeNotifier {
     );
   }
 
-  /// Handle a live tile update. TileRuntime calls this only for watch-stream values, and the
-  /// router marks a connection local only when that stream came from this device's LAN. Reads made
-  /// by the bridge's periodic automation poll never enter this path.
-  void onTileEvent(TileConfig tile, Object? value, [DateTime? at]) {
+  /// Handle a live tile update. TileRuntime also reports display-watch values here, but its stream
+  /// can fall back to remote polling. Only the dedicated LAN push subscription may trigger rules.
+  void onTileEvent(TileConfig tile, Object? value, DateTime? at, bool localEvent) {
+    // TileRuntime.watch() can fall back to polling the paired bridge while this device is away.
+    // Those snapshots are useful for display, but they are not state-change events and can replay
+    // the same relay state on every poll. AutomationState owns a separate watchLocal subscription;
+    // only values from that LAN push stream are allowed to run/forward state triggers.
+    if (!localEvent) return;
     final w = where;
     if (w == 'self') {
       if (tile.connectionId == null || !app.remote.router.localHere(tile.connectionId)) return;
@@ -316,7 +361,7 @@ class AutomationState extends ChangeNotifier {
       if (hasReminder) unawaited(local.engine.onTileState(tile.id, value));
       return;
     }
-    if (w != 'bridge' || tile.connectionId == null) return;
+    if (w != 'bridge' || tile.connectionId == null || !app.remote.router.localHere(tile.connectionId)) return;
     final hasRule =
         settings.automations.any((a) => a.enabled && a.trigger.kind == 'state' && a.trigger.tileId == tile.id) ||
         (settings.reminders.any(
@@ -862,13 +907,21 @@ class AutomationState extends ChangeNotifier {
 
   @override
   void dispose() {
+    if (_disposed) return;
+    _disposed = true;
     _pushTimer?.cancel();
     unawaited(_sub?.cancel());
     for (final sub in _localEventSubs.values) {
       unawaited(sub.cancel());
     }
+    for (final timer in _localPollTimers.values) {
+      timer.cancel();
+    }
     _localEventSubs.clear();
     _localEventKeys.clear();
+    _localEventDrivers.clear();
+    _localPollTimers.clear();
+    _localPollBusy.clear();
     _localEventStarting.clear();
     unawaited(local.dispose());
     unawaited(_inApp.close());

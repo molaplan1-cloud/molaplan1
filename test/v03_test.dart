@@ -14,6 +14,7 @@ import 'package:molaplan/remote/remote_client.dart';
 import 'package:molaplan/remote/router.dart';
 import 'package:molaplan/state/app_state.dart';
 import 'package:molaplan/state/storage.dart';
+import 'package:molaplan/state/tile_runtime.dart';
 import 'package:molaplan/ui/app_scope.dart';
 import 'package:molaplan/ui/error_box.dart';
 import 'package:molaplan/ui/remote_pages.dart';
@@ -117,6 +118,16 @@ void main() {
       expect((r.client! as FakeRemote).calls, isEmpty);
     });
 
+    test('automation fallback read is LAN-only even when paired relay is available', () async {
+      final r = RemoteRouter()..client = FakeRemote((_, _) => 'relay snapshot');
+      final local = FakeDriver(() => 'lan state');
+      final d = RoutedDriver(local, r);
+
+      expect(await d.readLocal({'path': 'motion'}), 'lan state');
+      expect((r.client! as FakeRemote).calls, isEmpty);
+      expect(r.localHere(local.config.id), isTrue);
+    });
+
     test('away: falls back to the relay and stays there, then retries the LAN', () async {
       final r = RemoteRouter(remoteHold: const Duration(milliseconds: 200))..client = FakeRemote((_, _) => 'remote');
       final local = FakeDriver(awayError);
@@ -158,16 +169,47 @@ void main() {
       final r = RemoteRouter(remotePollSeconds: 1)..client = FakeRemote((_, _) => 21.5);
       final local = FakeDriver(awayError)..push = StreamController<Object?>();
       final d = RoutedDriver(local, r);
-      final got = <Object?>[];
-      final sub = d.watch({})!.listen(got.add, onError: (_) {});
+      final got = <RoutedWatchEvent>[];
+      final sub = d.watchWithSource({})!.listen(got.add, onError: (_) {});
       local.push!.add(20.0);
       await Future<void>.delayed(Duration.zero);
       expect(r.status, LinkStatus.home);
       local.push!.addError(const SocketException('Network is unreachable'));
       await Future<void>.delayed(const Duration(milliseconds: 50));
-      expect(got, [20.0, 21.5]);
+      expect(got.map((e) => e.value), [20.0, 21.5]);
+      expect(got.map((e) => e.localPush), [true, false]);
       expect(r.status, LinkStatus.remote);
       await sub.cancel();
+    });
+
+    test('tile runtime dispatches LAN push changes but not remote polling snapshots', () async {
+      final r = RemoteRouter(remotePollSeconds: 1)..client = FakeRemote((_, _) => 'on');
+      final local = FakeDriver(awayError)..push = StreamController<Object?>();
+      final d = RoutedDriver(local, r);
+      final tile = TileConfig(
+        type: TileType.value,
+        title: 'Pet detection',
+        connectionId: local.config.id,
+        read: {'entityId': 'binary_sensor.pet_detection'},
+      );
+      final seen = <Object?>[];
+      final previousObserver = TileRuntime.eventObserver;
+      TileRuntime.eventObserver = (tile, value, at, localEvent) {
+        if (localEvent) seen.add(value);
+      };
+      final runtime = TileRuntime(tile, (_) => d)..start();
+      try {
+        local.push!.add('motion');
+        await Future<void>.delayed(Duration.zero);
+        local.push!.addError(const SocketException('Network is unreachable'));
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+
+        expect(runtime.value, 'on', reason: 'remote snapshot remains visible');
+        expect(seen, ['motion'], reason: 'only the local sensor event is dispatched');
+      } finally {
+        runtime.dispose();
+        TileRuntime.eventObserver = previousObserver;
+      }
     });
   });
 

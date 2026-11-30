@@ -24,10 +24,15 @@ arrows, per-tile poll interval.
 **Easy start (v0.2):** a first-run guide (Finnish/English) walks through adding the
 first device and tile. A template gallery covers ESP32-CAM, Shelly, Tasmota, ESPHome,
 Home Assistant, heat pumps (via HA or MQTT), Modbus ventilation units (example register
-presets for Airfi, Vallox, Enervent, Swegon, Flexit, Ilto – verify against your unit's
+presets for Airfi, Vallox, Enervent, Swegon, Flexit, Ilto and Zehnder – verify against your unit's
 manual) and generic MQTT/HTTP: fill in the address (and token) and suggested tiles are
 created. Optional local network search (mDNS). Every field has help text and an example;
 advanced options sit under "Lisäasetukset". Connection tests give plain-language errors.
+
+The Zehnder ComfoAir E300/E400 preset is read-only and based on the community-maintained
+[ComfoAir integration register table](https://github.com/remmob/comfoair). It requires an
+exposed Modbus RTU connection (or a separately powered RS485 gateway). The register list
+is not a Zehnder-issued manual; check the model and gateway configuration before using it.
 
 **Remote access (v0.3):** works outside the home network without port forwarding.
 An always-on tablet/PC at home runs *home bridge* mode (or the headless `molaplan_bridge` CLI on a

@@ -263,6 +263,7 @@ class AutomationEngine {
       final on = env.isOn(tileId, value);
       final matches = a.trigger.args['to'] == 'off' ? !on : on;
       final forSeconds = (a.trigger.args['forSeconds'] as num?)?.toInt() ?? 0;
+      final previous = s.last;
       var fire = false;
       if (forSeconds <= 0) {
         fire = _edge(s, matches);
@@ -278,14 +279,34 @@ class AutomationEngine {
           fire = true;
         }
       }
-      if (fire) await runAutomation(a);
+      late final String decision;
+      if (fire) {
+        decision = _traceText('Tapahtuma vastaanotettu: $value. Käynnistysehto täyttyi.', 'Event received: $value. Trigger matched.');
+      } else if (forSeconds > 0 && matches && s.stateDelayFired) {
+        decision = _traceText('Tapahtuma vastaanotettu: $value. Tämä viive-ehto on jo käynnistynyt.', 'Event received: $value. This delayed trigger has already fired.');
+      } else if (forSeconds > 0 && matches) {
+        decision = _traceText('Tapahtuma vastaanotettu: $value. Viive käynnissä ($forSeconds s).', 'Event received: $value. Delay running ($forSeconds s).');
+      } else if (forSeconds > 0) {
+        decision = _traceText('Tapahtuma vastaanotettu: $value. Tila ei vastaa käynnistysehtoa.', 'Event received: $value. State does not match the trigger.');
+      } else if (previous == null) {
+        decision = _traceText('Tapahtuma vastaanotettu: $value. Alkutila asetettu; odotetaan tilan muutosta.', 'Event received: $value. Initial state set; waiting for a change.');
+      } else if (previous == matches) {
+        decision = _traceText('Tapahtuma vastaanotettu: $value. Sama tila on jo käsitelty.', 'Event received: $value. This state was already handled.');
+      } else {
+        decision = _traceText('Tapahtuma vastaanotettu: $value. Tila ei vastaa käynnistysehtoa.', 'Event received: $value. State does not match the trigger.');
+      }
+      _log(RunEntry(at: now, kind: 'trigger', id: a.id, name: a.name, msg: decision));
+      if (fire) await runAutomation(a, stateEvent: true);
     }
     for (final r in List.of(settings.reminders)) {
       if (!r.enabled || (r.kind != 'device' && r.kind != 'sensor') || r.tileId != tileId || r.args['state'] == 'offline') {
         continue;
       }
       final hit = await _stateHit(r, now, observedValue: value, hasObservedValue: true);
-      if (hit == null || remFired[r.id] == hit.key) continue;
+      // _stateHit already detects the false→true edge and rejects duplicate state events. Do not
+      // dedupe by hit.key here: it is timestamp-based, so two real pulses within the same
+      // millisecond would collapse into one (e.g. a quick doorbell press).
+      if (hit == null) continue;
       remFired[r.id] = hit.key;
       await _deliver(r, hit.vars);
       _saveReminders();
@@ -331,6 +352,8 @@ class AutomationEngine {
   }
 
   _AState _st(String id) => _state.putIfAbsent(id, _AState.new);
+
+  String _traceText(String fi, String en) => tr(env is ReminderEnv ? (env as ReminderEnv).lang : 'fi', fi, en);
 
   final Set<String> _longRuns = {};
   static bool _hasWaitUntil(List<ActionStep> l) => l.any(
@@ -660,13 +683,50 @@ class AutomationEngine {
   }
 
   /// Runs an automation now (also "Suorita nyt" in the UI): conditions, then the actions.
-  Future<bool> runAutomation(Automation a, {bool force = false}) async {
+  Future<bool> runAutomation(Automation a, {bool force = false, bool stateEvent = false}) async {
     final s = _st(a.id), now = env.now();
-    if (!force && s.lastRun != null && now.difference(s.lastRun!) < Duration(minutes: a.cooldownMin)) return false;
+    if (!force && s.lastRun != null && now.difference(s.lastRun!) < Duration(minutes: a.cooldownMin)) {
+      if (stateEvent) {
+        _log(
+          RunEntry(
+            at: now,
+            kind: 'trigger',
+            id: a.id,
+            name: a.name,
+            msg: _traceText('Suoritus estyi: automaation jäähyaika on vielä voimassa.', 'Run blocked: the automation cooldown is still active.'),
+          ),
+        );
+      }
+      return false;
+    }
     if (!force) {
       for (final c in a.conditions) {
-        if (!await check(c)) return false;
+        if (!await check(c)) {
+          if (stateEvent) {
+            _log(
+              RunEntry(
+                at: now,
+                kind: 'trigger',
+                id: a.id,
+                name: a.name,
+                msg: _traceText('Suoritus estyi: automaation lisäehto ei täyttynyt (${c.kind}).', 'Run blocked: an additional condition was not met (${c.kind}).'),
+              ),
+            );
+          }
+          return false;
+        }
       }
+    }
+    if (stateEvent) {
+      _log(
+        RunEntry(
+          at: now,
+          kind: 'trigger',
+          id: a.id,
+          name: a.name,
+          msg: _traceText('Automaatio käynnistyi.', 'Automation started.'),
+        ),
+      );
     }
     s.lastRun = now;
     try {

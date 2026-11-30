@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import '../drivers/driver.dart';
 import '../models/models.dart';
 import '../notify/data_fetch.dart';
+import '../remote/router.dart' show RoutedDriver, RoutedWatchEvent;
 
 /// Keeps a tile's live value up to date by watching (push) or polling.
 class TileRuntime extends ChangeNotifier {
@@ -23,22 +24,16 @@ class TileRuntime extends ChangeNotifier {
   bool _disposed = false;
 
   /// Weather and combined thermostat tiles read their own data.
-  bool get readsState =>
-      // R468: a button bound to a security device reads its state to highlight the current one.
-      (tile.type != TileType.button || tile.read['activeWhen'] != null) &&
-      tile.type != TileType.camera &&
-      tile.read.isNotEmpty &&
-      tile.read['kind'] != 'climate' &&
-      tile.read['kind'] != 'weather' &&
-      tile.read['kind'] != 'heating' && // R610: reads the shared heating state
-      tile.read['kind'] !=
-          'energyflow' && // R590: the energy flow reads its source tiles
-      tile.read['kind'] !=
-          'log'; // R485: a log / trend tile reads the log store
+  bool get readsState => tileHasRuntimeState(tile);
 
   /// t193u: live runtimes by tile id, so a script / scene / control button can refresh the
   /// tiles it switched right away (Shelly Cloud / polled tiles otherwise lag up to a poll).
   static final live = <String, Set<TileRuntime>>{};
+
+  /// Latest values as listenables for dashboard cards which depend on another tile's state.
+  static final _valueSignals = <String, ValueNotifier<Object?>>{};
+  static ValueNotifier<Object?> valueSignal(String tileId) =>
+      _valueSignals.putIfAbsent(tileId, () => ValueNotifier<Object?>(null));
 
   /// Refreshes the shown state of [tileIds] (all polled tiles when null) now and a few times
   /// shortly after – cloud devices report a new state with a delay.
@@ -74,14 +69,17 @@ class TileRuntime extends ChangeNotifier {
       error = 'Connection missing / Yhteys puuttuu';
       return;
     }
-    final stream = d.watch(tile.read);
-    if (stream != null) {
-      _sub = stream.listen(
-        (v) {
+    final routed = d is RoutedDriver ? d.watchWithSource(tile.read) : null;
+    final stream = routed == null && d is! RoutedDriver ? d.watch(tile.read) : null;
+    if (routed != null || stream != null) {
+      _sub = (routed ?? stream!).listen(
+        (item) {
+          final v = item is RoutedWatchEvent ? item.value : item;
+          final isLocalPush = item is! RoutedWatchEvent || item.localPush;
           _set(v, null);
-          // Keep automation edge handling separate from the normal observer: this callback is
-          // only for values delivered by a watch stream, never history backfill or read polling.
-          eventObserver?.call(tile, v, DateTime.now());
+          // Dashboard tiles can still show relay snapshots while away, but only a push received
+          // directly from this LAN may start an event-driven automation.
+          if (isLocalPush) eventObserver?.call(tile, v, DateTime.now(), true);
         },
         onError: (Object e) {
           NetHealth.instance.report(e);
@@ -151,7 +149,7 @@ class TileRuntime extends ChangeNotifier {
 
   /// Live watch-stream values only. Used for event-driven automations; [observer] also receives
   /// polling reads and historical backfill for logs and widgets.
-  static void Function(TileConfig tile, Object? value, [DateTime? at])? eventObserver;
+  static void Function(TileConfig tile, Object? value, DateTime? at, bool localEvent)? eventObserver;
 
   /// R622 (t334u): a tile's error or recovery changed (browser auto-hide listens).
   static void Function(TileConfig tile, String? error)? onIssue;
@@ -192,6 +190,7 @@ class TileRuntime extends ChangeNotifier {
     final repeat = at != null && at == _reportAt;
     if (at != null) _reportAt = at;
     value = v;
+    valueSignal(tile.id).value = v;
     error = err;
     onIssue?.call(tile, err);
     if (err == null) {
@@ -236,7 +235,10 @@ class TileRuntime extends ChangeNotifier {
   Future<void> act(Future<void> Function() action, {Object? optimistic}) async {
     noteAction(tile);
     busy = true;
-    if (optimistic != null) value = optimistic;
+    if (optimistic != null) {
+      value = optimistic;
+      valueSignal(tile.id).value = optimistic;
+    }
     notifyListeners();
     try {
       await action();

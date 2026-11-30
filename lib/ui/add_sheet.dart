@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../devices/registry.dart';
 import '../models/models.dart';
+import '../log/log_def.dart' show LogKind;
 import '../templates/device_templates.dart';
 import 'add_device_wizard.dart';
 import 'app_scope.dart';
@@ -19,7 +20,7 @@ import 'template_gallery.dart';
 import 'tile_editor.dart';
 import 'weather_tile.dart';
 import 'energy_flow_tile.dart' show addEnergyFlowTile;
-import 'log_pages.dart' show LogsPage;
+import 'log_pages.dart' show addDashboardLog;
 
 Future<void> showAddSheet(BuildContext context, {Dashboard? dashboard}) async {
   final d = dashboard ?? AppScope.read(context).config.dashboards.first;
@@ -113,6 +114,8 @@ Future<void> showLayoutGroupSheet(BuildContext context, Dashboard dashboard) asy
             child: Text(tx(c, 'Millaisen ryhmän luot?', 'Choose a group layout'), style: Theme.of(c).textTheme.titleMedium),
           ),
           for (final (id, titleFi, titleEn, descFi, descEn, icon) in [
+            ('entities', 'Entiteetit', 'Entities', 'Näytä useita laitteita tiiviinä tilalistana.', 'Show several devices in a compact state list.', Icons.list_alt_outlined),
+            ('entity_filter', 'Entiteettisuodatin', 'Entity filter', 'Näytä valitut laitteet vain niiden tilan mukaan.', 'Show selected devices only when their state matches.', Icons.filter_alt_outlined),
             ('grid', 'Ruudukko', 'Grid', 'Laitteet omiin ruutuihin vierekkäin.', 'Devices in their own cells.', Icons.grid_view_outlined),
             ('horizontal_stack', 'Vaakapino', 'Horizontal stack', 'Laitteet vierekkäin yhdellä rivillä.', 'Devices side by side in one row.', Icons.view_week_outlined),
             ('vertical_stack', 'Pystypino', 'Vertical stack', 'Laitteet allekkain samassa sarakkeessa.', 'Devices stacked in one column.', Icons.view_agenda_outlined),
@@ -130,6 +133,8 @@ Future<void> showLayoutGroupSheet(BuildContext context, Dashboard dashboard) asy
   );
   if (card == null || !context.mounted) return;
   final title = switch (card) {
+    'entities' => tx(context, 'Entiteetit', 'Entities'),
+    'entity_filter' => tx(context, 'Entiteettisuodatin', 'Entity filter'),
     'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
     'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
     _ => tx(context, 'Ruudukko', 'Grid'),
@@ -145,7 +150,7 @@ Future<void> showLayoutGroupSheet(BuildContext context, Dashboard dashboard) asy
           title: title,
           read: {'card': card, 'children': <String>[]},
           colSpan: 2,
-          rowSpan: card == 'grid' ? 2 : 1,
+          rowSpan: card == 'grid' || card == 'entities' ? 2 : 1,
         ),
       ),
     ),
@@ -301,6 +306,46 @@ const _serviceTiles = [
     group: 'content',
   ),
   _ServiceTile(
+    'image',
+    Icons.image_outlined,
+    Color(0xFF8FA8C7),
+    'Kuva',
+    'Picture',
+    'Näytä URL-osoitteesta ladattu kuva ja halutessasi avaa linkki kuvaa napauttamalla.',
+    'Show an image from a URL, optionally opening a link when tapped.',
+    group: 'content',
+  ),
+  _ServiceTile(
+    'iframe',
+    Icons.web_outlined,
+    Color(0xFF8FA8C7),
+    'iFrame',
+    'iFrame',
+    'Upota verkkosivu tähän näkymään. Mobiili- ja työpöytäsovelluksessa sivu avataan selaimessa.',
+    'Embed a web page in this dashboard. On mobile and desktop, open it in a browser.',
+    group: 'content',
+  ),
+  _ServiceTile(
+    'calendar',
+    Icons.calendar_month_outlined,
+    Color(0xFF8FA8C7),
+    'Kalenteri',
+    'Calendar',
+    'Näytä tähän korttiin lisätyt tapahtumat. HA-kalentereita ei vielä tuoda automaattisesti.',
+    'Show events added to this card. Home Assistant calendars are not imported yet.',
+    group: 'content',
+  ),
+  _ServiceTile(
+    'map',
+    Icons.map_outlined,
+    Color(0xFF8FA8C7),
+    'Kartta',
+    'Map',
+    'Näytä valitun sijainnin kartta OpenStreetMapista.',
+    'Show a map of the selected location from OpenStreetMap.',
+    group: 'content',
+  ),
+  _ServiceTile(
     'date',
     Icons.calendar_today_outlined,
     Color(0xFF8FA8C7),
@@ -321,6 +366,28 @@ const _serviceTiles = [
     group: 'content',
   ),
   _ServiceTile(
+    'task_list',
+    Icons.checklist_outlined,
+    Color(0xFF8FA8C7),
+    'Tehtävälista',
+    'Task list',
+    'Lisää muokattava lista, jonka tehtäviä voi merkitä valmiiksi.',
+    'Add an editable list with tasks you can mark complete.',
+    group: 'content',
+  ),
+  _ServiceTile(
+    'entities', Icons.list_alt_outlined, Color(0xFF8FA8C7),
+    'Entiteetit', 'Entities',
+    'Näytä valitut laitteet ja niiden tilat tiiviinä listana.', 'Show selected devices and their states in a compact list.',
+    group: 'layout',
+  ),
+  _ServiceTile(
+    'entity_filter', Icons.filter_alt_outlined, Color(0xFF8FA8C7),
+    'Entiteettisuodatin', 'Entity filter',
+    'Näytä vain valitut laitteet, joiden tila on päällä tai pois.', 'Show only selected devices whose state is on or off.',
+    group: 'layout',
+  ),
+  _ServiceTile(
     'horizontal_stack', Icons.view_week_outlined, Color(0xFF8FA8C7),
     'Vaakapino', 'Horizontal stack',
     'Ryhmitä valitsemasi kortit samaan riviin.', 'Group selected cards in one row.',
@@ -336,6 +403,12 @@ const _serviceTiles = [
     'grid', Icons.grid_view_outlined, Color(0xFF8FA8C7),
     'Ruudukko', 'Grid',
     'Ryhmitä valitsemasi kortit omaan ruudukkoon.', 'Group selected cards in a grid.',
+    group: 'layout',
+  ),
+  _ServiceTile(
+    'conditional', Icons.filter_alt_outlined, Color(0xFF8FA8C7),
+    'Ehdollinen', 'Conditional',
+    'Näytä valitut kortit vain, kun laitteen tila täsmää.', 'Show selected cards only when a device state matches.',
     group: 'layout',
   ),
 ];
@@ -443,19 +516,35 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
       );
     case 'heading':
     case 'markdown':
+    case 'image':
+    case 'iframe':
+    case 'calendar':
+    case 'map':
     case 'date':
     case 'clock':
+    case 'task_list':
     case 'horizontal_stack':
     case 'vertical_stack':
     case 'grid':
+    case 'entities':
+    case 'entity_filter':
+    case 'conditional':
       final labels = {
         'heading': tx(context, 'Otsikko', 'Heading'),
         'markdown': tx(context, 'Teksti', 'Text'),
+        'image': tx(context, 'Kuva', 'Picture'),
+        'iframe': 'iFrame',
+        'calendar': tx(context, 'Kalenteri', 'Calendar'),
+        'map': tx(context, 'Kartta', 'Map'),
         'date': tx(context, 'Päiväys', 'Date'),
         'clock': tx(context, 'Kello', 'Clock'),
+        'task_list': tx(context, 'Tehtävälista', 'Task list'),
         'horizontal_stack': tx(context, 'Vaakapino', 'Horizontal stack'),
         'vertical_stack': tx(context, 'Pystypino', 'Vertical stack'),
         'grid': tx(context, 'Ruudukko', 'Grid'),
+        'entities': tx(context, 'Entiteetit', 'Entities'),
+        'entity_filter': tx(context, 'Entiteettisuodatin', 'Entity filter'),
+        'conditional': tx(context, 'Ehdollinen', 'Conditional'),
       };
       await Navigator.push<void>(
         context,
@@ -466,9 +555,18 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
             initial: TileConfig(
               type: TileType.value,
               title: labels[id]!,
-              read: {'card': id, if (id.endsWith('_stack') || id == 'grid') 'children': <String>[]},
-              colSpan: id == 'markdown' || id == 'heading' || id.endsWith('_stack') || id == 'grid' ? 2 : 1,
-              rowSpan: id == 'markdown' || id.endsWith('_stack') || id == 'grid' ? 2 : 1,
+              read: {
+                'card': id,
+                if (id == 'image') 'imageUrl': '',
+                if (id == 'iframe') 'url': '',
+                if (id == 'map') ...{'latitude': '', 'longitude': ''},
+                if (id == 'calendar') 'events': <Map<String, dynamic>>[],
+                if (id == 'task_list') 'tasks': <Map<String, dynamic>>[],
+                if (id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional') 'children': <String>[],
+                if (id == 'entity_filter') 'stateFilter': 'all',
+              },
+              colSpan: id == 'markdown' || id == 'image' || id == 'iframe' || id == 'map' || id == 'calendar' || id == 'heading' || id == 'task_list' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional' ? 2 : 1,
+              rowSpan: id == 'markdown' || id == 'image' || id == 'iframe' || id == 'map' || id == 'calendar' || id == 'task_list' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional' ? 2 : 1,
             ),
           ),
         ),
@@ -526,11 +624,9 @@ Future<void> showServiceTileSheet(BuildContext context, Dashboard d) async {
     case 'ntfy_device':
       await template('ntfy_device');
     case 'activity':
+      await addDashboardLog(context, d, kind: LogKind.events);
     case 'history_graph':
-      await Navigator.push<void>(
-        context,
-        MaterialPageRoute(builder: (_) => const LogsPage()),
-      );
+      await addDashboardLog(context, d, kind: LogKind.trend);
   }
 }
 

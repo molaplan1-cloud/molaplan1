@@ -1,0 +1,41 @@
+name: Windows updater
+
+on:
+  pull_request:
+    paths:
+      - 'assets/updater/**'
+      - 'tool/windows/updater_selftest/**'
+      - 'lib/update/windows_update.dart'
+      - 'test/windows_update_process_test.dart'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/windows-updater.yml'
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths:
+      - 'assets/updater/**'
+      - 'tool/windows/updater_selftest/**'
+      - 'lib/update/windows_update.dart'
+      - 'test/windows_update_process_test.dart'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/windows-updater.yml'
+  workflow_dispatch:
+
+jobs:
+  updater-selftest:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Test Dart Process.start hand-over to PowerShell
+        run: flutter test test/windows_update_process_test.dart
+      - name: Run install, rollback, locked-file and invalid-package scenarios
+        shell: powershell
+        run: .\tool\windows\updater_selftest\run-test.ps1 -Root "$env:RUNNER_TEMP\molaplan-updater-selftest"

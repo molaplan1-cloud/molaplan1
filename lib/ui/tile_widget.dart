@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../drivers/ntfy_device.dart';
 import '../core/template.dart';
@@ -38,6 +39,7 @@ import 'theme.dart';
 import 'tile_status.dart';
 import '../core/plat.dart';
 import 'web_info.dart';
+import 'embedded_web_frame.dart';
 import 'tile_visuals.dart';
 import 'weather_tile.dart';
 import 'log_pages.dart' show LogTileView, openTileLog;
@@ -972,10 +974,333 @@ class _TileWidgetState extends State<TileWidget> {
             ],
           ),
           'markdown' => SingleChildScrollView(child: _simpleMarkdown(context, title, content)),
-          'horizontal_stack' || 'vertical_stack' || 'grid' => _layoutGroup(context, kind),
+          'task_list' => _taskListContent(context),
+          'image' => _imageCardContent(context),
+          'iframe' => _iframeCardContent(context),
+          'calendar' => _calendarCardContent(context),
+          'map' => _mapCardContent(context),
+          'conditional' => _conditionalGroup(context),
+          'horizontal_stack' || 'vertical_stack' || 'grid' || 'entities' => _layoutGroup(context, kind),
+          'entity_filter' => _entityFilterGroup(context),
           _ => Text(title),
         },
       ),
+    );
+  }
+
+  Widget _taskListContent(BuildContext context) {
+    final tasks = [
+      for (final item in (t.read['tasks'] as List? ?? const []))
+        if (item is Map && '${item['text'] ?? ''}'.trim().isNotEmpty)
+          <String, dynamic>{
+            'id': '${item['id'] ?? ''}',
+            'text': '${item['text']}',
+            'done': item['done'] == true,
+          },
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (t.title.trim().isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Text(t.title, style: Theme.of(context).textTheme.titleSmall),
+          ),
+        Expanded(
+          child: tasks.isEmpty
+              ? Center(
+                  child: Text(
+                    tx(context, 'Muokkaa korttia ja lisää tehtäviä.', 'Edit this card to add tasks.'),
+                    textAlign: TextAlign.center,
+                  ),
+                )
+              : ListView(
+                  padding: EdgeInsets.zero,
+                  children: [
+                    for (var i = 0; i < tasks.length; i++)
+                      CheckboxListTile(
+                        key: ValueKey('task-check-${tasks[i]['id'].isEmpty ? i : tasks[i]['id']}'),
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        controlAffinity: ListTileControlAffinity.leading,
+                        title: Text(
+                          '${tasks[i]['text']}',
+                          style: tasks[i]['done'] == true
+                              ? const TextStyle(decoration: TextDecoration.lineThrough)
+                              : null,
+                        ),
+                        value: tasks[i]['done'] == true,
+                        onChanged: widget.editing ? null : (done) => _setTaskDone(i, done == true),
+                      ),
+                  ],
+                ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _setTaskDone(int index, bool done) async {
+    final dashboard = widget.dashboard;
+    if (dashboard == null) return;
+    final current = (t.read['tasks'] as List? ?? const [])
+        .whereType<Map>()
+        .map((item) => <String, dynamic>{
+          'id': '${item['id'] ?? ''}',
+          'text': '${item['text'] ?? ''}',
+          'done': item['done'] == true,
+        })
+        .toList();
+    if (index < 0 || index >= current.length) return;
+    current[index]['done'] = done;
+    t.read = {...t.read, 'tasks': current};
+    _changed();
+    await AppScope.read(context).upsertTile(dashboard, t);
+  }
+
+  Widget _imageCardContent(BuildContext context) {
+    final url = '${t.read['imageUrl'] ?? ''}'.trim();
+    final link = '${t.read['linkUrl'] ?? ''}'.trim();
+    final alt = '${t.read['alt'] ?? ''}'.trim();
+    final accessibleName = alt.isEmpty ? t.title : alt;
+    final imageUri = Uri.tryParse(url);
+    final linkUri = Uri.tryParse(link);
+    final validImage = imageUri != null &&
+        imageUri.hasScheme &&
+        const {'http', 'https'}.contains(imageUri.scheme.toLowerCase()) &&
+        imageUri.host.isNotEmpty;
+    final validLink = linkUri != null &&
+        linkUri.hasScheme &&
+        const {'http', 'https'}.contains(linkUri.scheme.toLowerCase()) &&
+        linkUri.host.isNotEmpty;
+    final canOpenLink = validLink && !widget.editing;
+    void openLink() {
+      if (canOpenLink) unawaited(launchUrl(linkUri, mode: LaunchMode.externalApplication));
+    }
+
+    Widget state(String message) => Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.image_outlined, size: 34, color: Theme.of(context).colorScheme.onSurfaceVariant),
+          const SizedBox(height: 8),
+          Text(message, textAlign: TextAlign.center),
+        ],
+      ),
+    );
+
+    Widget picture;
+    if (url.isEmpty) {
+      picture = state(tx(context, 'Lisää kuvan URL muokkaamalla korttia.', 'Edit the card to add an image URL.'));
+    } else if (!validImage) {
+      picture = state(tx(context, 'Kuvan URL-osoite ei kelpaa.', 'The image URL is invalid.'));
+    } else {
+      picture = Image.network(
+        url,
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => state(tx(context, 'Kuvaa ei voitu ladata.', 'The image could not be loaded.')),
+        loadingBuilder: (context, child, frame) => frame != null
+            ? child
+            : const Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (t.title.trim().isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(
+              children: [
+                Expanded(child: Text(t.title, style: Theme.of(context).textTheme.titleSmall)),
+                if (validLink)
+                  Tooltip(
+                    message: tx(context, 'Avaa linkki', 'Open link'),
+                    child: const Icon(Icons.open_in_new, size: 16),
+                  ),
+              ],
+            ),
+          ),
+        Expanded(
+          child: Semantics(
+            container: true,
+            excludeSemantics: true,
+            image: true,
+            label: accessibleName.isEmpty ? tx(context, 'Kuva', 'Image') : accessibleName,
+            button: canOpenLink,
+            onTap: canOpenLink ? openLink : null,
+            child: InkWell(
+              key: ValueKey('picture-open-${t.id}'),
+              onTap: canOpenLink ? openLink : null,
+              child: SizedBox.expand(child: picture),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Uri? _safeWebUri(Object? value) {
+    final uri = Uri.tryParse('${value ?? ''}'.trim());
+    if (uri == null || !uri.hasScheme || !const {'http', 'https'}.contains(uri.scheme.toLowerCase()) || uri.host.isEmpty) return null;
+    return uri;
+  }
+
+  Widget _iframeCardContent(BuildContext context) {
+    final uri = _safeWebUri(t.read['url']);
+    if (uri == null) {
+      return Center(child: Text(tx(context, 'Muokkaa korttia ja lisää kelvollinen sivun osoite.', 'Edit this card and enter a valid page address.'), textAlign: TextAlign.center));
+    }
+    if (widget.editing || !Plat.isWeb) {
+      return Center(
+        child: FilledButton.icon(
+          key: ValueKey('iframe-open-${t.id}'),
+          onPressed: widget.editing ? null : () => unawaited(launchUrl(uri, mode: LaunchMode.externalApplication)),
+          icon: const Icon(Icons.open_in_new),
+          label: Text(widget.editing
+              ? tx(context, 'Sivu avataan selaimessa sovelluksessa.', 'The page opens in a browser in the app.')
+              : tx(context, 'Avaa sivu selaimessa', 'Open page in browser')),
+        ),
+      );
+    }
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: buildEmbeddedWebFrame(uri.toString()),
+    );
+  }
+
+  Widget _calendarCardContent(BuildContext context) {
+    final now = DateUtils.dateOnly(DateTime.now());
+    final events = <(DateTime, String)>[];
+    for (final raw in (t.read['events'] as List? ?? const [])) {
+      if (raw is! Map) continue;
+      final date = DateTime.tryParse('${raw['date'] ?? ''}');
+      final title = '${raw['title'] ?? ''}'.trim();
+      if (date != null && title.isNotEmpty && !date.isBefore(now)) events.add((date, title));
+    }
+    events.sort((a, b) => a.$1.compareTo(b.$1));
+    if (events.isEmpty) {
+      return Center(child: Text(tx(context, 'Lisää tapahtumat muokkaamalla korttia. Home Assistant -kalentereita ei vielä tuoda tähän automaattisesti.', 'Edit this card to add events. Home Assistant calendars are not imported here automatically yet.'), textAlign: TextAlign.center));
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (t.title.trim().isNotEmpty) Text(t.title, style: Theme.of(context).textTheme.titleSmall),
+        Expanded(child: ListView(
+          padding: EdgeInsets.zero,
+          children: [for (final event in events.take(20)) ListTile(
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            leading: Text(
+              '${event.$1.year.toString().padLeft(4, '0')}-'
+              '${event.$1.month.toString().padLeft(2, '0')}-'
+              '${event.$1.day.toString().padLeft(2, '0')}',
+            ),
+            title: Text(event.$2, maxLines: 2, overflow: TextOverflow.ellipsis),
+          )],
+        )),
+      ],
+    );
+  }
+
+  Widget _mapCardContent(BuildContext context) {
+    final lat = double.tryParse('${t.read['latitude'] ?? ''}');
+    final lon = double.tryParse('${t.read['longitude'] ?? ''}');
+    if (lat == null || lon == null || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+      return Center(child: Text(tx(context, 'Muokkaa korttia ja lisää sijainnin koordinaatit.', 'Edit this card and add location coordinates.'), textAlign: TextAlign.center));
+    }
+    final query = 'mlat=$lat&mlon=$lon';
+    final mapUri = Uri.parse('https://www.openstreetmap.org/?$query#map=15/$lat/$lon');
+    if (widget.editing || !Plat.isWeb) {
+      return Center(child: FilledButton.icon(
+        key: ValueKey('map-open-${t.id}'),
+        onPressed: widget.editing ? null : () => unawaited(launchUrl(mapUri, mode: LaunchMode.externalApplication)),
+        icon: const Icon(Icons.map_outlined),
+        label: Text(widget.editing
+            ? tx(context, 'Kartta avataan selaimessa sovelluksessa.', 'The map opens in a browser in the app.')
+            : tx(context, 'Avaa kartta', 'Open map')),
+      ));
+    }
+    final embed = Uri.https('www.openstreetmap.org', '/export/embed.html', {
+      'bbox': '${lon - 0.02},${lat - 0.01},${lon + 0.02},${lat + 0.01}',
+      'layer': 'mapnik',
+      'marker': '$lat,$lon',
+    });
+    return ClipRRect(borderRadius: BorderRadius.circular(12), child: buildEmbeddedWebFrame(embed.toString()));
+  }
+
+  Widget _conditionalGroup(BuildContext context) {
+    if (widget.editing) return _layoutGroup(context, 'vertical_stack');
+    final source = t.read['conditionTile'];
+    if (source is! String || source.isEmpty) return const SizedBox.shrink();
+    final sourceTile = widget.dashboard?.tiles.where((tile) => tile.id == source).firstOrNull;
+    return ValueListenableBuilder<Object?>(
+      valueListenable: TileRuntime.valueSignal(source),
+      builder: (context, value, _) => conditionalCardMatches(t, value, onValue: sourceTile?.onValue)
+          ? _layoutGroup(context, 'vertical_stack')
+          : const SizedBox.shrink(),
+    );
+  }
+
+  Widget _entityFilterGroup(BuildContext context) {
+    if (widget.editing) return _layoutGroup(context, 'entities');
+    final dashboard = widget.dashboard;
+    final childrenById = {for (final child in dashboard?.tiles ?? const <TileConfig>[]) child.id: child};
+    final children = [
+      for (final id in layoutGroupChildren(t))
+        if (childrenById[id] != null) childrenById[id]!,
+    ];
+    if (children.isEmpty) {
+      return Center(
+        child: Text(tx(context, 'Muokkaa korttia ja valitse tähän laitteita.', 'Edit this card and choose devices to show.'), textAlign: TextAlign.center),
+      );
+    }
+    final changes = Listenable.merge([for (final item in children) TileRuntime.valueSignal(item.id)]);
+    return AnimatedBuilder(
+      animation: changes,
+      builder: (context, _) {
+        final visible = [
+          for (final item in children)
+            if (entityFilterCardMatches(t, TileRuntime.valueSignal(item.id).value, onValue: item.onValue)) item,
+        ];
+        if (visible.isEmpty) {
+          final stateFilter = t.read['stateFilter'];
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.filter_alt_off_outlined, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                const SizedBox(height: 6),
+                Text(
+                  stateFilter == 'on'
+                      ? tx(context, 'Mikään valittu laite ei ole päällä.', 'None of the selected devices are on.')
+                      : tx(context, 'Mikään valittu laite ei ole pois päältä.', 'None of the selected devices are off.'),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          );
+        }
+        Widget child(TileConfig item) => TileWidget(
+          key: ValueKey('group-${t.id}-${item.id}'),
+          tile: item,
+          dashboard: dashboard,
+          editing: widget.editing,
+          control: widget.control,
+        );
+        return Column(
+          children: [
+            for (final item in visible)
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2),
+                  child: child(item),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 
@@ -1018,6 +1343,17 @@ class _TileWidgetState extends State<TileWidget> {
       ),
       'vertical_stack' => Column(
         children: [for (final item in children) Expanded(child: Padding(padding: const EdgeInsets.all(3), child: child(item)))],
+      ),
+      'entities' => Column(
+        children: [
+          for (final item in children)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: child(item),
+              ),
+            ),
+        ],
       ),
       _ => LayoutBuilder(
         builder: (context, box) {

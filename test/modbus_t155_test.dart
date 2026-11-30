@@ -550,7 +550,7 @@ void main() {
   group('t158u built for everyone', () {
     test('brand presets with public sources: ventilation + heat pumps', () {
       final brands = {for (final p in ivProfiles) p.brand};
-      expect(brands, containsAll(['Airfi', 'Vallox', 'Enervent', 'NIBE', 'Thermia', 'Nilan']));
+      expect(brands, containsAll(['Airfi', 'Vallox', 'Enervent', 'NIBE', 'Thermia', 'Nilan', 'Zehnder']));
       for (final p in ivProfiles.where((p) => ['nibe_s', 'thermia_genesis', 'nilan_cts602'].contains(p.id))) {
         expect(p.src, startsWith('https://'), reason: p.id);
         expect(p.documented, isTrue);
@@ -563,6 +563,28 @@ void main() {
       final thermia = ivProfiles.firstWhere((p) => p.id == 'thermia_genesis');
       expect(thermia.regs.firstWhere((r) => r.key == 'temperature_out').address, 13);
       expect(thermia.regs.first.scale, 0.01);
+
+      final zehnder = templateById('modbus_iv')!.build(
+        {'address': '10.1.3.11', 'profile': 'Zehnder'},
+        'en',
+      );
+      expect(zehnder.connections.single.settings['framing'], 'rtu');
+      final zehnderSupply = zehnder.tiles.firstWhere((t) => t.title == 'Tuloilma');
+      expect(zehnderSupply.read, {'table': 'holding', 'address': 303, 'dataType': 'int16', 'scale': 0.1});
+      expect(zehnderSupply.unit, '°C');
+      expect(zehnder.tiles, isNotEmpty);
+      expect(zehnder.tiles, hasLength(41));
+      expect(zehnder.tiles.every((t) => t.type == TileType.value && t.commands.isEmpty), isTrue);
+      final supplyFan = zehnder.tiles.firstWhere((t) => t.title == 'Tulopuhallin');
+      expect(supplyFan.read, {'table': 'holding', 'address': 311, 'dataType': 'uint16', 'scale': 0.1});
+      expect(supplyFan.unit, '%');
+      final supplyFlow = zehnder.tiles.firstWhere((t) => t.title == 'Tuloilmavirta');
+      expect(supplyFlow.read, {'table': 'holding', 'address': 313, 'dataType': 'uint16'});
+      expect(supplyFlow.unit, 'm³/h');
+      final supplyRpm = zehnder.tiles.firstWhere((t) => t.title == 'Tulopuhaltimen nopeus');
+      expect(supplyRpm.read, {'table': 'holding', 'address': 315, 'dataType': 'uint16'});
+      expect(supplyRpm.unit, 'rpm');
+      expect(zehnder.tiles.every((t) => t.read['table'] == 'holding'), isTrue);
     });
 
     test('FC43 vendor names map to any preset (not just Airfi)', () async {

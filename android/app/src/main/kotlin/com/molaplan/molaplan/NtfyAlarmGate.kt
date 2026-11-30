@@ -39,6 +39,13 @@ object NtfyAlarmGate {
     const val SILENCE_GRACE_MS = 60_000L
 
     /**
+     * Flutter owns foreground display for the app's own notification topic only when its local
+     * listener is enabled. Device reply topics and alarms always remain native notifications.
+     */
+    fun suppressForegroundNotifyTopic(kind: String, appForeground: Boolean, notifyInApp: Boolean, alarm: Boolean): Boolean =
+        kind == "notify" && appForeground && notifyInApp && !alarm
+
+    /**
      * R507 / R508: one alarm sound at a time. A new alarm message (e.g. the panel's prio-5
      * "HÄLYTYS jatkuu – kuittaamatta" reminder every 10 min while unacknowledged) never restarts a
      * sound that is playing, and not within [SILENCE_GRACE_MS] after the user silenced it. After

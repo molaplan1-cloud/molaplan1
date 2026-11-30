@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:molaplan/automation/model.dart';
 import 'package:molaplan/models/models.dart';
@@ -139,6 +141,13 @@ void main() {
       );
       expect(targets, hasLength(1));
     });
+  });
+
+  test('foreground notification preference is included in native listener config and sourced per device', () {
+    final listen = File('lib/notify/ntfy_listen.dart').readAsStringSync();
+    final appState = File('lib/state/app_state.dart').readAsStringSync();
+    expect(listen, contains("'notifyInApp': notifyInApp"));
+    expect(appState, contains('notifyInApp: config.notifyInApp'));
   });
 
   test('quiet hours wrap midnight; priority is decided by the caller', () {

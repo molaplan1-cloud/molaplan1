@@ -1,4 +1,5 @@
 import '../state/net_health.dart';
+import '../state/tile_runtime.dart';
 import '../core/plat.dart';
 
 import 'tile_grid.dart';
@@ -1273,6 +1274,17 @@ class _DashboardGridState extends State<_DashboardGrid> {
 
   Dashboard get dashboard => widget.dashboard;
 
+  bool _conditionCardIsVisible(TileConfig card, Dashboard targetDashboard) {
+    final sourceId = card.read['conditionTile'];
+    if (sourceId is! String) return false;
+    final source = targetDashboard.tiles.where((tile) => tile.id == sourceId).firstOrNull;
+    return conditionalCardMatches(
+      card,
+      TileRuntime.valueSignal(sourceId).value,
+      onValue: source?.onValue,
+    );
+  }
+
   void _hover(String target) {
     final id = _dragging;
     if (id == null || id == target) return;
@@ -1364,7 +1376,13 @@ class _DashboardGridState extends State<_DashboardGrid> {
     }
 
     return ListenableBuilder(
-      listenable: Listenable.merge([NetHealth.instance, browserHide]),
+      listenable: Listenable.merge([
+        NetHealth.instance,
+        browserHide,
+        for (final card in dashboard.tiles.where(isConditionalCard))
+          if (card.read['conditionTile'] is String)
+            TileRuntime.valueSignal(card.read['conditionTile'] as String),
+      ]),
       builder: (context, _) => LayoutBuilder(
         builder: (context, box) {
           final g = tileGridFor(
@@ -1375,7 +1393,15 @@ class _DashboardGridState extends State<_DashboardGrid> {
             for (final group in dashboard.tiles.where(isLayoutGroupCard))
               ...layoutGroupChildren(group),
           };
-          final byId = {for (final t in dashboard.tiles.where((t) => !groupedIds.contains(t.id))) t.id: t};
+          final conditionHiddenIds = {
+            for (final card in dashboard.tiles.where(isConditionalCard))
+              if (!widget.editing && !_conditionCardIsVisible(card, dashboard))
+                card.id,
+          };
+          final byId = {
+            for (final t in dashboard.tiles.where((t) => !groupedIds.contains(t.id) && !conditionHiddenIds.contains(t.id)))
+              t.id: t,
+          };
           final rawIds = _order ?? [for (final t in dashboard.tiles) t.id];
           final seenIds = <String>{};
           final ids = [

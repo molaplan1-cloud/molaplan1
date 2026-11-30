@@ -101,6 +101,23 @@ void main() {
     expect(AppConfig().toJson().containsKey('logs'), isFalse);
   });
 
+  test('R749: dashboard builder offers measurements for graphs and state tiles for activity', () {
+    final dashboard = Dashboard(
+      id: 'room',
+      name: 'Olohuone',
+      tiles: [
+        temp,
+        lamp,
+        TileConfig(id: 'heading', type: TileType.value, title: 'Info', read: {'card': 'heading'}),
+      ],
+    );
+    final trend = dashboardLogCandidates(dashboard, (_) => null, kind: LogKind.trend);
+    final activity = dashboardLogCandidates(dashboard, (_) => null, kind: LogKind.events);
+    expect(trend.map((t) => t.id), ['temp']);
+    expect(activity.map((t) => t.id), containsAll(['temp', 'lamp']));
+    expect(activity.map((t) => t.id), isNot(contains('heading')));
+  });
+
   test('R480: numeric tiles default to a trend, states to an event log', () {
     expect(defaultLogKind(temp, 21.5), LogKind.trend);
     expect(defaultLogKind(sec, {'state': 'away'}), LogKind.events);

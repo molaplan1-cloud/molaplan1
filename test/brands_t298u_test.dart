@@ -538,6 +538,26 @@ void main() {
   });
 
   group('Phoscon / deCONZ', () {
+    test('discovery falls back to port 8080 and keeps it in the candidate address', () async {
+      final triedPorts = <int>[];
+      final client = HttpClient();
+      addTearDown(() => client.close(force: true));
+      final found = await probeDeconzAt(
+        client,
+        '192.0.2.25',
+        fetch: (_, uri) async {
+          triedPorts.add(uri.port);
+          if (uri.port == 8080) {
+            return {'modelid': 'deCONZ', 'bridgeid': 'DCZ123', 'name': 'Phoscon'};
+          }
+          return null;
+        },
+      );
+      expect(triedPorts, [80, 8080]);
+      expect(found?.address, '192.0.2.25:8080');
+      expect(found?.id, 'DCZ123');
+    });
+
     test('pairing (403 until Authenticate app), lights, sensors → Hue-style tiles', () async {
       var auth = 0;
       final puts = <String>[];

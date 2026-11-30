@@ -23482,5 +23482,75 @@
  "s17f1d27c34": "Turns the selected heating device on at 06:00. Change the time in the automation settings.",
  "@s17f1d27c34": {
   "description": "fi: Käynnistää valitun lämmityslaitteen klo 6. Aikaa voi muuttaa automaation asetuksista."
+ },
+ "s75b72141bd": "Ventilation unit or heat pump (Modbus)",
+ "@s75b72141bd": {
+  "description": "fi: IV-kone tai lämpöpumppu (Modbus)",
+  "x-where": "Molaplan dashboard and device editor"
+ },
+ "s46801b2f12": "Temperatures, fan speed and settings. Register maps for Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia and Zehnder – check your device manual.",
+ "@s46801b2f12": {
+  "description": "fi: Lämpötilat, puhallinnopeus ja asetukset. Valmiit rekisterikartat merkeille (Airfi, Vallox, Enervent, Swegon, Flexit, Ilt",
+  "x-where": "Molaplan dashboard and device editor"
+ },
+ "sd9815d4223": "Home Assistant is not required. Molaplan searches for devices directly on this local network.",
+ "@sd9815d4223": {
+  "description": "fi: Home Assistantia ei tarvita. Molaplan etsii suoraan tämän lähiverkon laitteita.",
+  "x-where": "Molaplan dashboard and device editor"
+ },
+ "sf78aafd0ec": "State names",
+ "@sf78aafd0ec": {
+  "description": "fi: Tilojen nimet",
+  "x-where": "Molaplan dashboard and device editor"
+ },
+ "sdfaa19b672": "Icons for each state",
+ "@sdfaa19b672": {
+  "description": "fi: Tilakohtaiset kuvakkeet",
+  "x-where": "Molaplan dashboard and device editor"
+ },
+ "s3a5cf8303d": "Choose an icon for each named state. An empty choice uses the tile’s main icon.",
+ "@s3a5cf8303d": {
+  "description": "fi: Valitse kuvake jokaiselle nimetylle tilalle. Tyhjä valinta käyttää ruudun yleistä kuvaketta.",
+  "x-where": "Molaplan dashboard and device editor"
+ },
+ "s95c9c32bdb": "Choose the transport used by the broker.",
+ "@s95c9c32bdb": {
+  "description": "fi: Valitse välittäjän käyttämä yhteystapa.",
+  "x-where": "Molaplan dashboard and device editor"
+ },
+ "sf0a8a9a3c7": "Defaults: TCP 1883, TLS 8883. For WebSocket, enter the broker’s WebSocket port.",
+ "@sf0a8a9a3c7": {
+  "description": "fi: Oletus: TCP 1883, TLS 8883. WebSocket-yhteydelle anna välittäjän WebSocket-portti.",
+  "x-where": "Molaplan dashboard and device editor"
+ },
+ "sf0c151d02c": "Transport",
+ "@sf0c151d02c": {
+  "description": "fi: Yhteystapa",
+  "x-where": "Molaplan dashboard and device editor"
+ },
+ "s65f3bdd9d0": "TCP · 1883, unencrypted",
+ "@s65f3bdd9d0": {
+  "description": "fi: TCP · 1883, salaamaton",
+  "x-where": "Molaplan dashboard and device editor"
+ },
+ "saba091e323": "TLS · 8883, encrypted",
+ "@saba091e323": {
+  "description": "fi: TLS · 8883, salattu",
+  "x-where": "Molaplan dashboard and device editor"
+ },
+ "s8a95fc316e": "WebSocket · custom port",
+ "@s8a95fc316e": {
+  "description": "fi: WebSocket · oma portti",
+  "x-where": "Molaplan dashboard and device editor"
+ },
+ "s6b0e0aeb3a": "Show several devices in a compact state list.",
+ "@s6b0e0aeb3a": {
+  "description": "fi: Näytä useita laitteita tiiviinä tilalistana.",
+  "x-where": "Molaplan dashboard and device editor"
+ },
+ "sc8ecca8d68": "Show selected devices and their states in a compact list.",
+ "@sc8ecca8d68": {
+  "description": "fi: Näytä valitut laitteet ja niiden tilat tiiviinä listana.",
+  "x-where": "Molaplan dashboard and device editor"
  }
 }

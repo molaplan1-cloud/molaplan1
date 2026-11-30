@@ -13445,5 +13445,19 @@
  "s341fcbe7d3": "Lülita küte ööseks välja",
  "s009ac6a65d": "Lülitab valitud kütteseadme kell 23.00 välja. Muuda aega automaatika seadetes.",
  "sca658746b0": "Lülita küte hommikul sisse",
- "s17f1d27c34": "Lülitab valitud kütteseadme kell 06.00 sisse. Muuda aega automaatika seadetes."
+ "s17f1d27c34": "Lülitab valitud kütteseadme kell 06.00 sisse. Muuda aega automaatika seadetes.",
+ "s75b72141bd": "Ventilatsiooniseade või soojuspump (Modbus)",
+ "s46801b2f12": "Temperatuurid, ventilaatori kiirus ja seaded. Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia ja Zehnder registrikaardid – kontrolli seadme juhendit.",
+ "sd9815d4223": "Home Assistant pole vajalik. Molaplan otsib seadmeid otse sellest kohtvõrgust.",
+ "sf78aafd0ec": "Olekute nimed",
+ "sdfaa19b672": "Iga oleku ikoonid",
+ "s3a5cf8303d": "Vali igale nimetatud olekule ikoon. Tühi valik kasutab kaardi põhiikooni.",
+ "s95c9c32bdb": "Vali maakleri kasutatav ühendusviis.",
+ "sf0a8a9a3c7": "Vaikimisi: TCP 1883, TLS 8883. WebSocketi jaoks sisesta maakleri WebSocketi port.",
+ "sf0c151d02c": "Ühendusviis",
+ "s65f3bdd9d0": "TCP · 1883, krüptimata",
+ "saba091e323": "TLS · 8883, krüptitud",
+ "s8a95fc316e": "WebSocket · kohandatud port",
+ "s6b0e0aeb3a": "Kuva mitut seadet kompaktses olekunimekirjas.",
+ "sc8ecca8d68": "Kuva valitud seadmeid ja nende olekuid kompaktses loendis."
 }

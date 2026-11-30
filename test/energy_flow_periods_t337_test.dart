@@ -143,6 +143,35 @@ void main() {
   tearDown(() => EnergyFlowView.forceStatic = false);
 
   group('energy log (R681–R683)', () {
+    testWidgets('records the unassigned home remainder when a selected switch has no wattage', (tester) async {
+      final st = await appState(tester);
+      // Recording still computes cost from the configured contract. Keep this fixture offline and
+      // deterministic instead of letting the default spot contract start a real price fetch.
+      st.config.energy.contract = _contract();
+      final d = st.config.dashboards.first;
+      final grid = _v('grid', 'Verkkomittari');
+      final switchTile = TileConfig(id: 'relay', type: TileType.toggle, title: 'Etuoven valo');
+      final flow = energyFlowTileConfig(
+        'Energiavirta',
+        EnergyFlowConfig(grid: 'grid', consumers: ['relay']),
+      );
+      d.tiles.addAll([grid, switchTile, flow]);
+      final first = DateTime(2026, 11, 28, 10);
+      st.onTileValue(grid, 5190, first);
+      st.onTileValue(switchTile, true, first);
+      recordFlow(st, flow, first);
+      st.onTileValue(grid, 5190, first.add(const Duration(minutes: 10)));
+      st.onTileValue(switchTile, true, first.add(const Duration(minutes: 10)));
+      recordFlow(st, flow, first.add(const Duration(minutes: 10)));
+
+      final day = flowPeriodRange('today', first);
+      final other = st.energyLog.sumRange(flowLogId(flow.id, 'other'), day.$1, day.$2.add(const Duration(hours: 1)));
+      final device = st.energyLog.sumRange(flowLogId(flow.id, 'c:relay'), day.$1, day.$2.add(const Duration(hours: 1)));
+      expect(other.kwh, closeTo(0.865, 1e-6));
+      expect(other.estimated, isTrue, reason: 'the remainder is a balance, not a separate meter');
+      expect(device.kwh, 0, reason: 'no device power is invented without a nominal or measured wattage');
+    });
+
     test('flow nodes per quarter hour with coverage; meters stay hourly', () {
       final log = EnergyLog();
       final t = DateTime(2026, 11, 28, 10, 10);

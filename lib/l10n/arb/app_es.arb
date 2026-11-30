@@ -13385,5 +13385,19 @@
  "s341fcbe7d3": "Apagar la calefacción por la noche",
  "s009ac6a65d": "Apaga el dispositivo de calefacción seleccionado a las 23:00. Cambia la hora en los ajustes de automatización.",
  "sca658746b0": "Encender la calefacción por la mañana",
- "s17f1d27c34": "Enciende el dispositivo de calefacción seleccionado a las 06:00. Cambia la hora en los ajustes de automatización."
+ "s17f1d27c34": "Enciende el dispositivo de calefacción seleccionado a las 06:00. Cambia la hora en los ajustes de automatización.",
+ "s75b72141bd": "Unidad de ventilación o bomba de calor (Modbus)",
+ "s46801b2f12": "Temperaturas, velocidad del ventilador y ajustes. Mapas de registros para Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia y Zehnder; consulta el manual del dispositivo.",
+ "sd9815d4223": "No se necesita Home Assistant. Molaplan busca dispositivos directamente en esta red local.",
+ "sf78aafd0ec": "Nombres de estado",
+ "sdfaa19b672": "Iconos para cada estado",
+ "s3a5cf8303d": "Elige un icono para cada estado con nombre. Si no eliges ninguno, se usa el icono principal de la tarjeta.",
+ "s95c9c32bdb": "Elige el transporte que usa el intermediario.",
+ "sf0a8a9a3c7": "Predeterminado: TCP 1883, TLS 8883. Para WebSocket, introduce el puerto WebSocket del intermediario.",
+ "sf0c151d02c": "Transporte",
+ "s65f3bdd9d0": "TCP · 1883, sin cifrar",
+ "saba091e323": "TLS · 8883, cifrado",
+ "s8a95fc316e": "WebSocket · puerto personalizado",
+ "s6b0e0aeb3a": "Muestra varios dispositivos en una lista compacta de estados.",
+ "sc8ecca8d68": "Muestra los dispositivos elegidos y sus estados en una lista compacta."
 }

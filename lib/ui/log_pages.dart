@@ -96,16 +96,73 @@ Future<void> openTileLog(BuildContext context, TileConfig t) async {
   await newLogFor(context, t);
 }
 
-Future<void> newLogFor(BuildContext context, TileConfig t) async {
+Future<void> newLogFor(BuildContext context, TileConfig t, {String? kind}) async {
   final st = AppScope.read(context);
   if (st.config.logs.length >= maxLogs) {
     showSnack(context, tx(context, 'Lokeja voi olla enintään 40.', 'You can have at most 40 logs.'), error: true);
     return;
   }
   final sample = st.lastTileValue(t.id);
-  final d = LogDef(tileId: t.id, kind: defaultLogKind(t, sample), include: defaultLogInclude(t));
+  final d = LogDef(tileId: t.id, kind: kind ?? defaultLogKind(t, sample), include: defaultLogInclude(t));
   await Navigator.push(context, MaterialPageRoute(builder: (_) => LogEditPage(def: d, isNew: true)));
 }
+
+/// Add an Activity or History Graph card from the dashboard builder. This starts by asking which
+/// room tile to observe, then saves the log and adds its chart/event list to that tile's dashboard.
+Future<void> addDashboardLog(BuildContext context, Dashboard dashboard, {required String kind}) async {
+  final st = AppScope.read(context);
+  final tiles = dashboardLogCandidates(dashboard, st.lastTileValue, kind: kind);
+  if (tiles.isEmpty) {
+    showSnack(
+      context,
+      kind == LogKind.trend
+          ? tx(context, 'Tässä näkymässä ei ole numeerisia mittausruutuja.', 'This dashboard has no numeric measurement tiles.')
+          : tx(context, 'Tässä näkymässä ei ole lokiin sopivia laiteruutuja.', 'This dashboard has no device tiles that can be logged.'),
+    );
+    return;
+  }
+  final pick = await showModalBottomSheet<TileConfig>(
+    context: context,
+    isScrollControlled: true,
+    builder: (c) => SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.of(c).size.height * 0.7),
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            ListTile(
+              title: Text(kind == LogKind.trend
+                  ? tx(c, 'Valitse mittaus', 'Choose a measurement')
+                  : tx(c, 'Valitse laitteen tila', 'Choose a device state')),
+            ),
+            for (final t in tiles)
+              ListTile(
+                key: ValueKey('dashboard-log-pick-${t.id}'),
+                leading: Icon(kind == LogKind.trend ? Icons.show_chart : Icons.list_alt),
+                title: Text(t.title.isEmpty ? '–' : t.title),
+                onTap: () => Navigator.pop(c, t),
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
+  if (pick == null || !context.mounted) return;
+  await newLogFor(context, pick, kind: kind);
+}
+
+/// Candidate tiles for an Activity / History Graph builder. Groups and other non-data cards are
+/// excluded by [canLogTile]; history graphs only offer numeric readings.
+List<TileConfig> dashboardLogCandidates(
+  Dashboard dashboard,
+  Object? Function(String tileId) lastValue, {
+  required String kind,
+}) => [
+  for (final t in dashboard.tiles)
+    if (canLogTile(t) &&
+        (kind != LogKind.trend || tileIsNumeric(t, lastValue(t.id))))
+      t,
+];
 
 /// The dashboard that holds tile [tileId] (for "Näytä ruutuna").
 Dashboard? _dashboardOf(AppConfig c, String tileId) {

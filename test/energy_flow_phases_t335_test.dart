@@ -9,6 +9,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:molaplan/drivers/ha_catalog.dart';
 import 'package:molaplan/energy/contract.dart';
 import 'package:molaplan/energy/energy_flow.dart';
 import 'package:molaplan/models/models.dart';
@@ -291,6 +292,96 @@ void main() {
       expect(haCandidates, hasLength(1));
       expect(haCandidates.single.ids, ['ha1', 'ha2', 'ha3']);
       expect(haPhases.every((t) => isFlowMeterTile(t)), isTrue);
+    });
+
+    test('real HA imported phase entities retain physical device grouping', () {
+      final imported = [
+        for (final phase in ['a', 'b', 'c'])
+          ...haTilesFor(
+            HaEntity(
+              entityId: 'sensor.whole_home_phase_${phase}_active_power',
+              name: 'Whole home phase ${phase.toUpperCase()} active power',
+              unit: 'W',
+              deviceClass: 'power',
+              deviceId: 'whole-home-meter',
+            ),
+            'ha-home',
+            'fi',
+          ),
+      ];
+
+      expect(imported, hasLength(3));
+      expect(imported.every((tile) => tile.read['deviceId'] == 'whole-home-meter'), isTrue);
+      final candidates = phaseCandidates(imported);
+      expect(candidates, hasLength(1));
+      expect(candidates.single.ids, imported.map((tile) => tile.id).toList());
+
+      final config = EnergyFlowConfig(grid: 'other');
+      applyMeterAsGrid(config, imported.first, imported);
+      expect(config.gridSum.phases, isTrue);
+      expect(config.gridSum.ids, imported.map((tile) => tile.id).toList());
+    });
+
+    test('same HA connection does not classify normal consumer tiles as a meter', () {
+      final phases = [
+        _v('ha1', 'Verkon teho A', conn: 'ha', read: {'entityId': 'sensor.grid_phase_a_active_power'}),
+        _v('ha2', 'Verkon teho B', conn: 'ha', read: {'entityId': 'sensor.grid_phase_b_active_power'}),
+        _v('ha3', 'Verkon teho C', conn: 'ha', read: {'entityId': 'sensor.grid_phase_c_active_power'}),
+      ];
+      final load = _v('load', 'Lämpöpumpun teho', conn: 'ha', read: {'entityId': 'sensor.heat_pump_power'});
+      final bell = TileConfig(
+        id: 'bell',
+        type: TileType.toggle,
+        title: 'Ovikello',
+        connectionId: 'ha',
+        read: {'entityId': 'switch.doorbell'},
+      );
+      final all = [...phases, load, bell];
+      expect(phaseCandidates(all).single.ids, ['ha1', 'ha2', 'ha3']);
+      expect(isFlowMeterTile(load, all: all), isFalse);
+      expect(isFlowMeterTile(bell, all: all), isFalse);
+      expect(meterFeedsGrid(load, EnergyFlowConfig(gridSum: PowerSum.threePhase(['ha1', 'ha2', 'ha3'])), all), isFalse);
+
+      final snapshot = snapshotFor(
+        EnergyFlowConfig(
+          gridSum: PowerSum.threePhase(['ha1', 'ha2', 'ha3']),
+          consumers: ['load', 'bell'],
+        ),
+        tileOf: (id) => all.where((tile) => tile.id == id).firstOrNull,
+        reading: (id) => id == 'load' ? const PowerReading(640) : null,
+        soc: (_) => null,
+        onOf: (id) => id == 'bell' ? true : null,
+        all: all,
+      );
+      expect(snapshot.consumers.map((consumer) => consumer.tileId), ['load', 'bell']);
+      expect(snapshot.consumers.first.w, 640);
+      expect(snapshot.consumers.last.on, isTrue);
+    });
+
+    test('separate HA devices keep two sites phase groups separate', () {
+      final tiles = [
+        for (final site in ['home', 'cabin']) ...[
+          for (final phase in ['a', 'b', 'c'])
+            _v(
+              '$site-$phase',
+              'Verkon teho ${phase.toUpperCase()}',
+              conn: 'same-ha',
+              read: {
+                'entityId': 'sensor.${site}_grid_phase_${phase}_active_power',
+                'deviceId': '$site-meter-device',
+              },
+            ),
+        ],
+      ];
+
+      final candidates = phaseCandidates(tiles);
+      expect(candidates, hasLength(2));
+      expect(candidates.map((candidate) => candidate.ids), [
+        ['home-a', 'home-b', 'home-c'],
+        ['cabin-a', 'cabin-b', 'cabin-c'],
+      ]);
+      expect(candidates.map((candidate) => candidate.connectionId), ['same-ha', 'same-ha']);
+      expect(candidates.map((candidate) => candidate.deviceId), ['home-meter-device', 'cabin-meter-device']);
     });
   });
 

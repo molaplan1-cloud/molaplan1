@@ -119,16 +119,15 @@ void main() {
 
   test('live state edges ignore duplicate same-state events but keep rapid real pulses', () async {
     eng = AutomationEngine(env, eventDrivenStates: true);
+    final bellRule = Automation(
+      name: 'Ovikello',
+      trigger: Trigger('state', {'tileId': 'bell', 'to': 'on'}),
+      actions: [ActionStep.notify('Ovikello', '')],
+    );
+    expect(bellRule.cooldownMin, 0);
     eng.update(
       AutomationSettings(
-        automations: [
-          Automation(
-            name: 'Ovikello',
-            trigger: Trigger('state', {'tileId': 'bell', 'to': 'on'}),
-            actions: [ActionStep.notify('Ovikello', '')],
-            cooldownMin: 0,
-          ),
-        ],
+        automations: [bellRule],
       ),
     );
 
@@ -144,6 +143,83 @@ void main() {
     await eng.onTileState('bell', 'off');
     await eng.onTileState('bell', 'on');
     expect(env.sent, ['Ovikello||3|', 'Ovikello||3|']);
+  });
+
+  test('state event history shows the observed transition and trigger decision', () async {
+    eng = AutomationEngine(env, eventDrivenStates: true);
+    eng.update(
+      AutomationSettings(
+        automations: [
+          Automation(
+            name: 'Liikevalo',
+            trigger: Trigger('state', {'tileId': 'motion', 'to': 'on'}),
+            actions: [ActionStep.tile('l1', 'on')],
+            cooldownMin: 0,
+          ),
+        ],
+      ),
+    );
+
+    await eng.onTileState('motion', 'off'); // initial baseline; must not run
+    await eng.onTileState('motion', 'on');
+
+    final trace = eng.history.where((entry) => entry.kind == 'trigger').toList();
+    expect(trace, hasLength(3));
+    expect(trace.first.name, 'Liikevalo');
+    expect(trace.any((entry) => entry.msg.contains('Alkutila asetettu')), isTrue);
+    expect(trace.any((entry) => entry.msg.contains('Käynnistysehto täyttyi')), isTrue);
+    expect(trace.any((entry) => entry.msg == 'Automaatio käynnistyi.'), isTrue);
+    expect(eng.history.any((entry) => entry.kind == 'automation' && entry.name == 'Liikevalo'), isTrue);
+    expect(env.acts, ['l1:on']);
+  });
+
+  test('event-driven sustained state fires once after its configured delay and rearms', () async {
+    eng = AutomationEngine(env, eventDrivenStates: true);
+    eng.update(
+      AutomationSettings(
+        automations: [
+          Automation(
+            name: 'Valo pois liikkeettömyyden jälkeen',
+            trigger: Trigger('state', {'tileId': 'motion', 'to': 'off', 'forSeconds': 30}),
+            actions: [ActionStep.tile('l1', 'off')],
+            cooldownMin: 0,
+          ),
+        ],
+      ),
+    );
+
+    env.values['motion'] = true;
+    await eng.onTileState('motion', 'on'); // establish the active motion state
+    env.values['motion'] = false;
+    await eng.onTileState('motion', 'off'); // start the no-motion delay
+    await eng.tick();
+    expect(env.acts, isEmpty);
+
+    env.clock = env.clock.add(const Duration(seconds: 20));
+    env.values['motion'] = true;
+    await eng.onTileState('motion', 'on'); // movement cancels the pending off delay
+    env.clock = env.clock.add(const Duration(seconds: 20));
+    await eng.tick();
+    expect(env.acts, isEmpty);
+
+    env.values['motion'] = false;
+    await eng.onTileState('motion', 'off');
+    env.clock = env.clock.add(const Duration(seconds: 29));
+    await eng.tick();
+    expect(env.acts, isEmpty);
+
+    env.clock = env.clock.add(const Duration(seconds: 1));
+    await eng.tick();
+    await eng.tick(); // sustained state must not fire again on each timer tick
+    expect(env.acts, ['l1:off']);
+
+    env.values['motion'] = true;
+    await eng.onTileState('motion', 'on');
+    env.values['motion'] = false;
+    await eng.onTileState('motion', 'off');
+    env.clock = env.clock.add(const Duration(seconds: 30));
+    await eng.tick();
+    expect(env.acts, ['l1:off', 'l1:off']);
   });
 
   test('time trigger fires once per day, respects weekdays and condition', () async {
