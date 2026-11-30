@@ -457,10 +457,20 @@ int? phaseIndexOf(TileConfig t) {
 
 /// Three power tiles of one device (within one connection) that look like L1, L2 and L3.
 class PhaseCandidate {
-  const PhaseCandidate(this.ids, this.connectionId, [this.deviceId]);
+  const PhaseCandidate(
+    this.ids,
+    this.connectionId, {
+    this.deviceId,
+    this.entityStem,
+  });
   final List<String> ids;
   final String? connectionId;
+
+  /// Physical HA registry device id, without the internal grouping prefix.
   final String? deviceId;
+
+  /// Fallback grouping key when HA did not provide a registry device id.
+  final String? entityStem;
 }
 
 /// R661: every device offering three phase channels (W / kW tiles), in tile order.
@@ -499,7 +509,12 @@ List<PhaseCandidate> phaseCandidates(Iterable<TileConfig> tiles) {
         PhaseCandidate(
           [for (var i = 1; i <= 3; i++) e.value[i]!.single.id],
           e.key.$1,
-          e.key.$2,
+          deviceId: e.key.$2?.startsWith('device:') == true
+              ? e.key.$2!.substring('device:'.length)
+              : null,
+          entityStem: e.key.$2?.startsWith('entity:') == true
+              ? e.key.$2!.substring('entity:'.length)
+              : null,
         ),
   ];
 }
@@ -606,7 +621,7 @@ void applyMeterAsGrid(EnergyFlowConfig f, TileConfig meter, Iterable<TileConfig>
   final stem = _phaseEntityStem(meter);
   final stemMatches = stem == null
       ? <PhaseCandidate>[]
-      : candidates.where((c) => c.deviceId?.endsWith('entity:$stem') == true).toList();
+      : candidates.where((c) => c.entityStem == stem).toList();
   final related = candidates.where((c) => c.ids.any((id) {
         final phase = byId[id];
         return phase != null && _samePhysicalDevice(meter, phase);
