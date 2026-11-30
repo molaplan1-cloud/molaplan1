@@ -180,7 +180,8 @@ class _TileEditorState extends State<TileEditor> {
   Future<void> _addDeviceToLayoutGroup() async {
     final before = widget.dashboard.tiles.map((x) => x.id).toSet();
     final added = await ConnectionsPage.addNew(context, dashboard: widget.dashboard);
-    if (!mounted || added != true) return;
+    if (!mounted) return;
+    if (added != true) return;
     final occupied = <String>{
       for (final group in AppScope.read(context).config.dashboards
           .where((d) => d.placeId == widget.dashboard.placeId)
@@ -198,6 +199,7 @@ class _TileEditorState extends State<TileEditor> {
     }
     setState(() => _cardChildren.addAll(newTiles.map((x) => x.id)));
     await _persistGroupChildren();
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(tx(context, '${newTiles.length} laiteruutua lisätty ryhmään.', '${newTiles.length} device tiles added to the group.'))),
     );

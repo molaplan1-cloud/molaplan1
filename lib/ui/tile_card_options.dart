@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../devices/climate.dart' show climateSetCommand, isClimateTile;
-import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../state/measure_history.dart' show isMeasureTile;
 import '../state/auto_driver.dart' show autoConnId;

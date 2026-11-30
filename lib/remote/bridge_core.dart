@@ -397,7 +397,9 @@ class BridgeCore {
         if (_automationWatchSignatures[id] != signature) {
           // RemoteExecutor starts tracking the driver as soon as it creates a stream. Listen and
           // cancel it here so a configuration change during startup releases that lease too.
-          if (stream != null) await stream.listen((_) {}).cancel();
+          if (stream != null) {
+            await stream.listen((_) {}).cancel();
+          }
           continue;
         }
         if (stream == null) {
