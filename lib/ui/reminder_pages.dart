@@ -664,7 +664,7 @@ class _ReminderEditPageState extends State<ReminderEditPage> {
               children: [
                 _cmp(),
                 const SizedBox(width: 12),
-                Expanded(child: _num('rem-value', tx(context, 'Raja', 'Limit'), 'value', suffix: selected.unit)),
+                Expanded(child: _num('rem-value', tx(context, 'Raja', 'Limit'), 'value', suffix: selected!.unit)),
               ],
             ),
           ];
@@ -681,7 +681,7 @@ class _ReminderEditPageState extends State<ReminderEditPage> {
           const SizedBox(height: 8),
           if (mapped)
             DropdownButtonFormField<String>(
-              key: ValueKey('rem-state-${selected!.id}-${selected.valueMap}'),
+              key: ValueKey('rem-state-${selected.id}-${selected.valueMap}'),
               initialValue: a['state'] == 'offline'
                   ? 'offline'
                   : stateChoices.any((e) => e.$1 == a['stateValue'])

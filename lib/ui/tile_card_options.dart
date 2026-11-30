@@ -7,7 +7,8 @@ import '../state/measure_history.dart' show isMeasureTile;
 import '../state/auto_driver.dart' show autoConnId;
 import 'app_scope.dart';
 import 'tile_editor.dart' show TileEditor;
-import 'tile_visuals.dart' show hasBrightness, isMeterTile, resolvedDisplay;
+import 'tile_visuals.dart' show hasBrightness, isMeterTile;
+import 'measure_view.dart' show resolvedDisplay;
 
 Map<String, dynamic> _heatPumpReading(TileConfig tile, String key) => {
   'hp': 'value',
