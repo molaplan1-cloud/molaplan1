@@ -92,7 +92,6 @@ void main() {
       ),
     );
     final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
     await tester.pumpAndSettle();
 
     expect(
@@ -100,5 +99,6 @@ void main() {
       findsOneWidget,
     );
     expect(find.bySemanticsLabel('Etupihan näkymä'), findsOneWidget);
+    semantics.dispose();
   });
 }
