@@ -389,7 +389,9 @@ class BridgeCore {
     for (final entry in wanted.entries) {
       final id = entry.key, signature = signatures[entry.key]!;
       if (_automationWatchSubs.containsKey(id) || _automationWatchTimers.containsKey(id) ||
-          !_automationWatchStarting.add(id)) continue;
+          !_automationWatchStarting.add(id)) {
+        continue;
+      }
       try {
         final conn = package.conns[entry.value.conn];
         if (conn == null) continue;
