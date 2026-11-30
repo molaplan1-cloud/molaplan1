@@ -430,6 +430,64 @@ void main() {
     },
   );
 
+  testWidgets('moving an HA tile out of a stack removes the stale source group', (tester) async {
+    tester.view.physicalSize = const Size(800, 1200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final s = AppState(configStore: MemoryConfigStore(), secretStore: MemorySecretStore());
+    await s.load();
+    await s.setOnboardingDone(true);
+    final place = await s.addPlace('Varasto');
+    final source = await s.addDashboard('Varasto', placeId: place.id);
+    final destination = await s.addDashboard('Piha', placeId: place.id);
+    final conn = ConnectionConfig(
+      name: 'Home Assistant',
+      type: 'homeassistant',
+      settings: {'baseUrl': 'http://ha:8123'},
+      secrets: {'token': 't'},
+    );
+    s.config.connections.add(conn);
+    final device = haTilesFor(
+      HaEntity(entityId: 'switch.pihavalo', name: 'Pihavalo'),
+      conn.id,
+      'fi',
+    ).single;
+    final stack = TileConfig(
+      type: TileType.value,
+      title: 'Pihavalot',
+      read: {'card': 'vertical_stack', 'children': [device.id]},
+    );
+    source.tiles.addAll([device, stack]);
+    final cat = HaCatalog([HaEntity(entityId: 'switch.pihavalo', name: 'Pihavalo')], const []);
+
+    await tester.pumpWidget(AppScope(
+      state: s,
+      child: MaterialApp(
+        theme: molaplanTheme(),
+        home: HaEntityPickerPage(connection: conn, loader: () async => cat),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('show-already-added')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('ha-switch.pihavalo')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('ha-destination')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Varasto · Piha').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('ha-add')));
+    await tester.pumpAndSettle();
+    if (find.byKey(const ValueKey('ha-presentation-continue')).evaluate().isNotEmpty) {
+      await tester.tap(find.byKey(const ValueKey('ha-presentation-continue')));
+      await tester.pumpAndSettle();
+    }
+
+    expect(source.tiles, hasLength(0), reason: 'the now-empty source stack should be removed');
+    expect(destination.tiles, hasLength(1));
+    expect(destination.tiles.single.read['entityId'], 'switch.pihavalo');
+  });
+
   testWidgets(
     'picker: 30 Hue lights via HA → offer the direct Hue Bridge (t140u)',
     (tester) async {
