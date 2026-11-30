@@ -101,6 +101,6 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('None of the selected devices are on.'), findsOneWidget);
+    expect(find.byIcon(Icons.filter_alt_off_outlined), findsOneWidget);
   });
 }

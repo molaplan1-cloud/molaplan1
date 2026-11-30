@@ -1115,15 +1115,16 @@ class _TileWidgetState extends State<TileWidget> {
             ),
           ),
         Expanded(
-          child: InkWell(
-            key: ValueKey('picture-open-${t.id}'),
-            onTap: !validLink || widget.editing
-                ? null
-                : () => launchUrl(linkUri, mode: LaunchMode.externalApplication),
-            child: Semantics(
-              container: true,
-              image: true,
-              label: accessibleName.isEmpty ? tx(context, 'Kuva', 'Image') : accessibleName,
+          child: Semantics(
+            container: true,
+            explicitChildNodes: true,
+            image: true,
+            label: accessibleName.isEmpty ? tx(context, 'Kuva', 'Image') : accessibleName,
+            child: InkWell(
+              key: ValueKey('picture-open-${t.id}'),
+              onTap: !validLink || widget.editing
+                  ? null
+                  : () => launchUrl(linkUri, mode: LaunchMode.externalApplication),
               child: SizedBox.expand(child: picture),
             ),
           ),
