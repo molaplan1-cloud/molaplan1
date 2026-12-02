@@ -2014,12 +2014,32 @@ class AppState extends ChangeNotifier implements SyncHost {
     notifyListeners();
   }
 
-  Future<void> setDashboardLayout(Dashboard d, String layout) async {
-    if (!const {'grid', 'horizontal', 'vertical'}.contains(layout) ||
-        d.layout == layout) {
+  Future<void> setDashboardLayout(
+    Dashboard d,
+    String layout, {
+    List<TileConfig>? tileUpdates,
+  }) async {
+    if (!const {'grid', 'horizontal', 'vertical'}.contains(layout)) {
       return;
     }
+    if (tileUpdates != null &&
+        (tileUpdates.length != d.tiles.length ||
+            List.generate(d.tiles.length, (i) => i).any(
+              (i) => tileUpdates[i].id != d.tiles[i].id,
+            ))) {
+      throw ArgumentError.value(
+        tileUpdates,
+        'tileUpdates',
+        'Tile updates must preserve the dashboard cards and their order.',
+      );
+    }
+    if (d.layout == layout && tileUpdates == null) return;
     d.layout = layout;
+    if (tileUpdates != null) {
+      d.tiles
+        ..clear()
+        ..addAll(tileUpdates);
+    }
     await save();
     notifyListeners();
   }

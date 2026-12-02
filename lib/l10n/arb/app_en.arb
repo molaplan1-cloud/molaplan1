@@ -23557,5 +23557,15 @@
  "@s459297a847": {
   "description": "fi: Kortin tyyli ja ryhmittely.",
   "x-where": "Molaplan dashboard tile actions"
+ },
+ "s0510ffc7e6": "Layout and presets",
+ "@s0510ffc7e6": {
+  "description": "fi: Asettelu ja pohjat",
+  "x-where": "lib/ui/home_page.dart"
+ },
+ "sbe81083b31": "Card options",
+ "@sbe81083b31": {
+  "description": "fi: Kortin asetukset",
+  "x-where": "lib/ui/home_page.dart"
  }
 }

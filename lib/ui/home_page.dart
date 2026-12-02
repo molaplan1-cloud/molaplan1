@@ -145,8 +145,125 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final selected = await showDialog<String>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: Text(tx(context, 'Näkymän asettelu', 'Dashboard layout')),
+        title: Text(tx(context, 'Asettelu ja pohjat', 'Layout and presets')),
         children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 4),
+            child: Text(
+              tx(context, 'Valmiit pohjat', 'Ready-made layouts'),
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+          ),
+          SimpleDialogOption(
+            key: const ValueKey('dashboard-recommended-layout'),
+            onPressed: () => Navigator.pop(context, 'recommended'),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.auto_awesome_outlined,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(tx(context, 'Suositeltu asettelu', 'Recommended layout')),
+                        const SizedBox(height: 4),
+                        Text(
+                          tx(
+                            context,
+                            'Sovita korttien koot sisältöön. Kortit ja niiden järjestys säilyvät.',
+                            'Fit card sizes to their content. Cards and their order stay the same.',
+                          ),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right),
+                ],
+              ),
+            ),
+          ),
+          SimpleDialogOption(
+            key: const ValueKey('dashboard-compact-layout'),
+            onPressed: () => Navigator.pop(context, 'compact'),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.dashboard_outlined,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(tx(context, 'Tiivis ohjauspaneeli', 'Compact control panel')),
+                        const SizedBox(height: 4),
+                        Text(
+                          tx(
+                            context,
+                            'Pienemmät ohjaimet, tärkeät mittaukset ja graafit leveämpinä.',
+                            'Smaller controls with important measurements and charts kept wide.',
+                          ),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right),
+                ],
+              ),
+            ),
+          ),
+          SimpleDialogOption(
+            key: const ValueKey('dashboard-showcase-layout'),
+            onPressed: () => Navigator.pop(context, 'showcase'),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.view_quilt_outlined,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(tx(context, 'Esittelynäkymä', 'Showcase dashboard')),
+                        const SizedBox(height: 4),
+                        Text(
+                          tx(
+                            context,
+                            'Suurikokoiset sää-, kamera-, energia- ja graafikortit.',
+                            'Large weather, camera, energy and chart cards.',
+                          ),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right),
+                ],
+              ),
+            ),
+          ),
+          const Divider(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 4, 24, 4),
+            child: Text(
+              tx(context, 'Korttien asettelu', 'Card arrangement'),
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+          ),
           RadioGroup<String>(
             groupValue: dashboard.layout,
             onChanged: (value) => Navigator.pop(context, value),
@@ -190,7 +307,35 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         ],
       ),
     );
-    if (selected != null) await st.setDashboardLayout(dashboard, selected);
+    if (selected == 'recommended' ||
+        selected == 'compact' ||
+        selected == 'showcase') {
+      final tileLayout = switch (selected) {
+        'compact' => compactTileLayout,
+        'showcase' => showcaseTileLayout,
+        _ => recommendedTileLayout,
+      };
+      await st.setDashboardLayout(
+        dashboard,
+        'grid',
+        tileUpdates: [
+          for (final tile in dashboard.tiles) tileLayout(tile),
+        ],
+      );
+      if (mounted) {
+        showSnack(
+          context,
+          tx(
+            context,
+            'Asettelu käytössä. Voit järjestää ja muuttaa kortteja tässä näkymässä.',
+            'Layout applied. You can move and resize cards in this view.',
+          ),
+          kind: SnackKind.success,
+        );
+      }
+    } else if (selected != null) {
+      await st.setDashboardLayout(dashboard, selected);
+    }
   }
 
   Future<void> _addRoom(String placeId) async {
@@ -1159,7 +1304,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           if (_editing) ...[
             IconButton(
               key: const ValueKey('dashboard-layout'),
-              tooltip: tx(context, 'Muokkaa näkymää', 'Edit the view'),
+              tooltip: tx(context, 'Asettelu ja pohjat', 'Layout and presets'),
               icon: Icon(switch (d.layout) {
                 'horizontal' => Icons.view_week_outlined,
                 'vertical' => Icons.view_agenda_outlined,
@@ -1647,7 +1792,7 @@ class _EditableTileState extends State<_EditableTile> {
               _moveMenu(context, d, t),
               if (!isLayoutGroupCard(t))
                 Tooltip(
-                  message: tx(context, 'Kortin tyyli ja ryhmittely', 'Card style and groups'),
+                    message: tx(context, 'Kortin asetukset', 'Card options'),
                   child: _mini(
                     context,
                     Icons.dashboard_customize_outlined,

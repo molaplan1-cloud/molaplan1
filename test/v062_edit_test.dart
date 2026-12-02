@@ -136,6 +136,110 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets(
+    'recommended dashboard layout fits card sizes without changing content or order',
+    (tester) async {
+      final st = await _state();
+      final d = st.config.dashboards.first;
+      await st.setDashboardLayout(d, 'horizontal');
+      await st.upsertTile(
+        d,
+        TileConfig(
+          id: 'heading',
+          type: TileType.value,
+          title: 'Koti',
+          read: {'card': 'heading'},
+          w2: 2,
+          h2: 4,
+        ),
+      );
+      await st.upsertTile(
+        d,
+        TileConfig(
+          id: 'light',
+          type: TileType.toggle,
+          title: 'Pihavalo',
+          read: {'state': 'on'},
+          w2: 8,
+          h2: 8,
+        ),
+      );
+      final order = [for (final tile in d.tiles) tile.id];
+
+      tester.view.physicalSize = const Size(800, 1280);
+      tester.view.devicePixelRatio = 800 / 600;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(MolaplanApp(state: st));
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.tap(find.byKey(const ValueKey('control-menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('control-edit')));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(const ValueKey('dashboard-layout')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('dashboard-recommended-layout')));
+      await tester.pumpAndSettle();
+
+      expect(d.layout, 'grid');
+      expect([for (final tile in d.tiles) tile.id], order);
+      expect(
+        (
+          d.tiles.firstWhere((tile) => tile.id == 'heading').w2,
+          d.tiles.firstWhere((tile) => tile.id == 'heading').h2,
+        ),
+        (fullWidthW2, 2),
+      );
+      expect(
+        (
+          d.tiles.firstWhere((tile) => tile.id == 'light').w2,
+          d.tiles.firstWhere((tile) => tile.id == 'light').h2,
+        ),
+        (2, 2),
+      );
+      expect(
+        d.tiles.firstWhere((tile) => tile.id == 'light').read,
+        {'state': 'on'},
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets('advanced card placement can be set with touch-friendly size controls', (
+    tester,
+  ) async {
+    final st = await _state();
+    st.config.advanced = true;
+    final d = st.config.dashboards.first;
+    await st.upsertTile(
+      d,
+      TileConfig(id: 'placement', type: TileType.value, title: 'Teho'),
+    );
+
+    tester.view.physicalSize = const Size(800, 1280);
+    tester.view.devicePixelRatio = 800 / 600;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MolaplanApp(state: st));
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.tap(find.byKey(const ValueKey('control-menu')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('control-edit')));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.byKey(const ValueKey('tile-card-options-placement')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('tile-placement-placement')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('tile-width-4')));
+    await tester.tap(find.byKey(const ValueKey('tile-height-4')));
+    await tester.tap(find.byKey(const ValueKey('tile-placement-save')));
+    await tester.pumpAndSettle();
+
+    final tile = d.tiles.single;
+    expect((tile.w2, tile.h2), (4, 4));
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('weather tile: loads in edit mode, times out to an error state instead of spinning', (tester) async {
     final st = await _state();
     st.config.energy.home = HomeLocation(name: 'Tuusula', lat: 60.4, lon: 25.03);

@@ -96,6 +96,59 @@ void main() {
     pc.dispose();
   });
 
+  test('dashboard layout and card placement sync between signed-in devices', () async {
+    final sb = FakeSupabase(autoconfirm: true);
+    final web = await device(sb);
+    await web.account.signUp(email, pw);
+    await web.account.resolveFirstSync(FirstSyncChoice.uploadLocal);
+    final dashboard = web.config.dashboards.first;
+    await web.upsertTile(
+      dashboard,
+      TileConfig(
+        id: 'dashboard-card',
+        type: TileType.value,
+        title: 'Teho',
+        w2: fullWidthW2,
+        h2: 6,
+      ),
+    );
+    await web.setDashboardLayout(dashboard, 'horizontal');
+    await web.account.syncNow();
+
+    final pc = await device(sb);
+    await pc.account.signIn(email, pw);
+    var syncedDashboard = pc.config.dashboards.first;
+    expect(syncedDashboard.layout, 'horizontal');
+    expect(
+      (
+        syncedDashboard.tiles.single.id,
+        syncedDashboard.tiles.single.w2,
+        syncedDashboard.tiles.single.h2,
+      ),
+      ('dashboard-card', fullWidthW2, 6),
+    );
+
+    final resized = syncedDashboard.tiles.single.copy()
+      ..w2 = 4
+      ..h2 = 3;
+    await pc.setDashboardLayout(
+      syncedDashboard,
+      'grid',
+      tileUpdates: [resized],
+    );
+    await pc.account.syncNow();
+    await web.account.syncNow();
+    syncedDashboard = web.config.dashboards.first;
+    expect(syncedDashboard.layout, 'grid');
+    expect(
+      (syncedDashboard.tiles.single.w2, syncedDashboard.tiles.single.h2),
+      (4, 3),
+    );
+    expect(syncedDashboard.tiles.single.title, 'Teho');
+    web.dispose();
+    pc.dispose();
+  });
+
   test('sign in with an emailed code: passwords stay locked until the account password is given', () async {
     final sb = FakeSupabase(autoconfirm: true);
     final a = await device(sb);

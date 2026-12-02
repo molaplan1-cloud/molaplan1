@@ -47,6 +47,23 @@ TileGridMetrics tileGridFor(double width, String density) {
   return TileGridMetrics(cols, cell, cellH, gap);
 }
 
+bool _isLargeContentTile(TileConfig tile) {
+  final card = tile.read['card'];
+  return tile.type == TileType.camera ||
+      tile.type == TileType.thermostat ||
+      tile.read['kind'] == 'energyflow' ||
+      tile.read['kind'] == 'weather' ||
+      tile.read['field'] == 'chart' ||
+      const {
+        'image',
+        'iframe',
+        'map',
+        'calendar',
+        'task_list',
+      }.contains(card) ||
+      const {'gauge', 'trend', 'gauge_trend'}.contains(tile.display);
+}
+
 /// Half-units → "0,5", "1", "1,5" … (decimal point in English).
 String halfLabel(int half, String lang) {
   if (half == fullWidthW2) return tr(lang, 'Koko leveys', 'Full width');
@@ -54,4 +71,79 @@ String halfLabel(int half, String lang) {
   if (half.isEven) return '$whole';
   final sep = const {'en'}.contains(lang) ? '.' : ',';
   return '$whole${sep}5';
+}
+
+/// Returns a copy sized for a clean, content-led dashboard without changing its data or order.
+TileConfig recommendedTileLayout(TileConfig tile) {
+  final card = tile.read['card'];
+  final updated = tile.copy();
+
+  if (card == 'heading') {
+    updated.w2 = fullWidthW2;
+    updated.h2 = 2;
+  } else if (card == 'markdown') {
+    updated.w2 = fullWidthW2;
+    updated.h2 = 4;
+  } else if (isLayoutGroupCard(tile)) {
+    updated.w2 = 4;
+  } else if (_isLargeContentTile(tile)) {
+    updated.w2 = 4;
+    updated.h2 = 4;
+  } else if (tile.type == TileType.slider) {
+    updated.w2 = 4;
+    updated.h2 = 2;
+  } else {
+    updated.w2 = 2;
+    updated.h2 = 2;
+  }
+
+  return updated;
+}
+
+TileConfig compactTileLayout(TileConfig tile) {
+  final card = tile.read['card'];
+  final updated = tile.copy();
+
+  if (card == 'heading' || card == 'markdown') {
+    updated.w2 = fullWidthW2;
+    updated.h2 = 2;
+  } else if (isLayoutGroupCard(tile)) {
+    updated.w2 = 4;
+    updated.h2 = 2;
+  } else if (_isLargeContentTile(tile)) {
+    updated.w2 = 4;
+    updated.h2 = 3;
+  } else if (tile.type == TileType.slider) {
+    updated.w2 = 4;
+    updated.h2 = 2;
+  } else {
+    updated.w2 = 2;
+    updated.h2 = 2;
+  }
+
+  return updated;
+}
+
+TileConfig showcaseTileLayout(TileConfig tile) {
+  final card = tile.read['card'];
+  final updated = tile.copy();
+
+  if (card == 'heading') {
+    updated.w2 = fullWidthW2;
+    updated.h2 = 2;
+  } else if (card == 'markdown') {
+    updated.w2 = fullWidthW2;
+    updated.h2 = 4;
+  } else if (_isLargeContentTile(tile)) {
+    updated.w2 = fullWidthW2;
+    updated.h2 = 6;
+  } else if (isLayoutGroupCard(tile)) {
+    updated.w2 = 4;
+    updated.h2 = 4;
+  } else {
+    updated.w2 = 4;
+    updated.h2 = 3;
+  }
+
+  return updated;
 }

@@ -4313,6 +4313,8 @@ const l10nFi = <String>[
   'Näytä useita laitteita tiiviinä tilalistana.',
   'Näytä valitut laitteet ja niiden tilat tiiviinä listana.',
   'Kortin tyyli ja ryhmittely',
+  'Asettelu ja pohjat',
+  'Kortin asetukset',
 ];
 
 const l10nEn = <String>[
@@ -8627,6 +8629,8 @@ const l10nEn = <String>[
   'Show several devices in a compact state list.',
   'Show selected devices and their states in a compact list.',
   'Card style and groups',
+  'Layout and presets',
+  'Card options',
 ];
 
 const l10nSv = <String>[
@@ -12941,6 +12945,8 @@ const l10nSv = <String>[
   'Visa flera enheter i en kompakt statuslista.',
   'Visa valda enheter och deras status i en kompakt lista.',
   'Kortets stil och grupper',
+  'Layout och mallar',
+  'Kortinställningar',
 ];
 
 const l10nEt = <String>[
@@ -17255,6 +17261,8 @@ const l10nEt = <String>[
   'Kuva mitut seadet kompaktses olekunimekirjas.',
   'Kuva valitud seadmeid ja nende olekuid kompaktses loendis.',
   'Kaardi stiil ja rühmitamine',
+  'Paigutus ja mallid',
+  'Kaardi seaded',
 ];
 
 const l10nEs = <String>[
@@ -21569,6 +21577,8 @@ const l10nEs = <String>[
   'Muestra varios dispositivos en una lista compacta de estados.',
   'Muestra los dispositivos elegidos y sus estados en una lista compacta.',
   'Estilo y grupos de la tarjeta',
+  'Diseño y plantillas',
+  'Opciones de tarjeta',
 ];
 
 const l10nTables = <String, List<String>>{'sv': l10nSv, 'et': l10nEt, 'es': l10nEs};
