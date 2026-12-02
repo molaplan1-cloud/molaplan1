@@ -51,6 +51,38 @@ Future<void> showTileCardOptions(BuildContext context, TileConfig tile, Dashboar
                 );
               },
             ),
+            // R745 (t358u): one-tap size – S / M / L / XL.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
+              child: Row(
+                children: [
+                  Text(tx(sheet, 'Koko', 'Size'), style: Theme.of(sheet).textTheme.labelLarge),
+                  const SizedBox(width: 12),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final (label, w2, h2) in const [
+                        ('S', 2, 2),
+                        ('M', 4, 2),
+                        ('L', 4, 4),
+                        ('XL', fullWidthW2, 6),
+                      ])
+                        ChoiceChip(
+                          key: ValueKey('tile-size-$label'),
+                          label: Text(label),
+                          selected: tile.w2 == w2 && tile.h2 == h2,
+                          onSelected: (_) async {
+                            Navigator.pop(sheet);
+                            await st.upsertTile(dashboard, tile.copy()
+                              ..w2 = w2
+                              ..h2 = h2);
+                          },
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
             if (st.config.advanced)
               ListTile(
                 key: ValueKey('tile-placement-${tile.id}'),
@@ -73,6 +105,8 @@ Future<void> showTileCardOptions(BuildContext context, TileConfig tile, Dashboar
                 ('gauge', tx(sheet, 'Mittari', 'Gauge'), Icons.speed),
                 ('trend', tx(sheet, 'Trendi', 'Trend'), Icons.show_chart),
                 ('gauge_trend', tx(sheet, 'Mittari ja trendi', 'Gauge and trend'), Icons.query_stats),
+                ('ring', tx(sheet, 'Rengas', 'Ring'), Icons.donut_large),
+                ('bignum', tx(sheet, 'Iso luku', 'Big number'), Icons.format_size),
               ])
                 ListTile(
                   dense: true,

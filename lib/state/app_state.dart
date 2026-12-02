@@ -1406,6 +1406,7 @@ class AppState extends ChangeNotifier implements SyncHost {
     'updateAuto',
     'updateAutoInstall',
     'viewLocked',
+    'startView',
     'autoLocal',
     'notifyInApp',
     'trayOnClose',
@@ -2440,6 +2441,39 @@ class AppState extends ChangeNotifier implements SyncHost {
     await save();
     notifyListeners();
     automations.changed();
+  }
+
+  /// R744 (t358u): sets a room's look and placement (an empty map = the app's look).
+  Future<void> setDashboardStyle(Dashboard d, Map<String, dynamic> style) async {
+    d.style = Map<String, dynamic>.from(style);
+    await save();
+    notifyListeners();
+  }
+
+  /// R748 (t358u): adds a ready-made room (template or imported) with its look.
+  Future<Dashboard> addDashboardWith(
+    String name, {
+    String? placeId,
+    Map<String, dynamic>? style,
+    List<TileConfig> tiles = const [],
+    int? index,
+  }) async {
+    final d = Dashboard(name: name, placeId: placeId, style: style, tiles: [...tiles]);
+    if (index != null && index >= 0 && index <= config.dashboards.length) {
+      config.dashboards.insert(index, d);
+    } else {
+      config.dashboards.add(d);
+    }
+    await save();
+    notifyListeners();
+    return d;
+  }
+
+  /// R749 (t358u): the room this device opens first (null = all places).
+  Future<void> setStartView(String? dashboardId) async {
+    config.startView = dashboardId;
+    await save();
+    notifyListeners();
   }
 
   Future<void> setTileDensity(String v) async {

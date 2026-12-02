@@ -655,67 +655,260 @@
  "@s9eb77670df": {
   "x-mt": true
  },
- "scb28b11e70": "Uus vaade",
- "s1f9799af4e": "nt Cottage",
- "@s1f9799af4e": {
+ "s0510ffc7e6": "Paigutus ja mallid",
+ "sb5ae2cc1b7": "Mallid ja välimus",
+ "s3b833041db": "Mallid reaalajas eelvaate, värvide, kaardistiili ja täisekraaniga.",
+ "@s3b833041db": {
   "x-mt": true
  },
- "s3a13f9d077": "Armatuurlaua ümbernimetamine",
- "@s3a13f9d077": {
+ "sf43df605ca": "Valmispaigutused",
+ "@sf43df605ca": {
   "x-mt": true
  },
- "sa5bf37213b": "Kustuta armatuurlaud?",
- "@sa5bf37213b": {
+ "s45271e0df8": "Soovituslik paigutus",
+ "@s45271e0df8": {
+  "x-mt": true
+ },
+ "sdef003b842": "Sobivad kaardi suurused vastavalt sisule. Kaardid ja nende järjekord jäävad samaks.",
+ "@sdef003b842": {
+  "x-mt": true
+ },
+ "s8f51e68807": "Kompaktne juhtpaneel",
+ "@s8f51e68807": {
+  "x-mt": true
+ },
+ "s58fe624e8c": "Väiksemad kontrollid oluliste mõõtmiste ja diagrammidega olid laiad.",
+ "@s58fe624e8c": {
+  "x-mt": true
+ },
+ "s49aafd1d9e": "Ekraanivaade",
+ "@s49aafd1d9e": {
+  "x-mt": true
+ },
+ "s08c22b29f5": "Suur ilm, kaamera, energia ja kaardid.",
+ "@s08c22b29f5": {
+  "x-mt": true
+ },
+ "sd0a7799ef7": "Kaardikorraldus",
+ "@sd0a7799ef7": {
+  "x-mt": true
+ },
+ "sc3b95c4a78": "Horisontaalne virna",
+ "@sc3b95c4a78": {
+  "x-mt": true
+ },
+ "saa8dbc54b6": "Vertikaalne pinu",
+ "@saa8dbc54b6": {
+  "x-mt": true
+ },
+ "sb8ef66c33e": "Võrk",
+ "@sb8ef66c33e": {
+  "x-mt": true
+ },
+ "s5aaf012537": "Kaardid kõrvuti. Keri rida rõhtsalt.",
+ "@s5aaf012537": {
+  "x-mt": true
+ },
+ "s3d0c0fd070": "Üks kaart reas. Lihtne lugeda telefonides ja tahvelarvutites.",
+ "@s3d0c0fd070": {
+  "x-mt": true
+ },
+ "sa8d5abe27a": "Kaardid voolavad ridadesse, et ekraanile sobida.",
+ "@sa8d5abe27a": {
+  "x-mt": true
+ },
+ "sbc425a54b7": "Rakendatud paigutus. Selles vaates saab kaarte liigutada ja suurust muuta.",
+ "@sbc425a54b7": {
+  "x-mt": true
+ },
+ "s7c2c0a1399": "Lisa tuba",
+ "sefe12e13dd": "nt elutuba või köök",
+ "@sefe12e13dd": {
+  "x-mt": true
+ },
+ "s9343a762d5": "Uus asukoht",
+ "s670987917b": "nt kodu, suvila või ladu",
+ "@s670987917b": {
+  "x-mt": true
+ },
+ "s2dedf0194b": "Nimeta koht ümber",
+ "sfac47eec9b": "See kodusild ei ole arvele võetud.",
+ "@sfac47eec9b": {
+  "x-mt": true
+ },
+ "s2dcc20cd68": "Kodusild ümber nimetada",
+ "@s2dcc20cd68": {
+  "x-mt": true
+ },
+ "s0043037af2": "nt Lao sild",
+ "@s0043037af2": {
+  "x-mt": true
+ },
+ "s163234bfd1": "Kas eemaldada kodusild?",
+ "sdc37e547c8": "Koht, ruumid ja seadmed jäävad alles. Kaugjuhtimine läbi selle kodusilla lahutatakse sellest kohast.",
+ "@sdc37e547c8": {
+  "x-mt": true
+ },
+ "s809d0eb368": "Tühista",
+ "s6bd5ef719c": "Eemalda link",
+ "@s6bd5ef719c": {
+  "x-mt": true
+ },
+ "sa2729727cd": "Sellel kontol pole veel kodusildu.",
+ "se316c06fbe": "Vali selle koha kodusild",
+ "sda57de9408": "Praegune koht",
+ "s81e03bb306": "Vaheta selle koha kodusilla?",
+ "@s81e03bb306": {
+  "x-mt": true
+ },
+ "s05812cbd24": "Siin omistatakse valitud sild. Aktiivne sild lahutatakse, ruumid ja seadmed jäävad alles.",
+ "@s05812cbd24": {
+  "x-mt": true
+ },
+ "s59a1439922": "Muuda",
+ "@s59a1439922": {
+  "x-mt": true
+ },
+ "s3d14f5c9af": "Kas teisaldada kodusild?",
+ "s72f6e32de3": "Kodusild ühendatakse selle kohaga. Vana koha toad ja seadmed säilivad.",
+ "s0f7b2c3387": "Liiguta silda",
+ "@s0f7b2c3387": {
+  "x-mt": true
+ },
+ "s9559e8d818": "Eemaldage või liigutage selle koha seadmeid kõigepealt.",
+ "@s9559e8d818": {
+  "x-mt": true
+ },
+ "sb4e09777fe": "Kustuta koht?",
+ "@sb4e09777fe": {
+  "x-mt": true
+ },
+ "sc1845eb440": "Kustuta",
+ "s625e68a44c": "Siin on seadmed, liigutage või eemaldage need enne.",
+ "@s625e68a44c": {
+  "x-mt": true
+ },
+ "s9870674404": "Kuhu tuleks seade lisada?",
+ "@s9870674404": {
+  "x-mt": true
+ },
+ "s8d3da60113": "Kodusild puudub",
+ "s426f2aa2a9": "Kodusild on selle kohaga ühendatud",
+ "sb38b582dab": "Kodusild",
+ "sdb19665380": "Millises ruumis peaks seade olema?",
+ "@sdb19665380": {
+  "x-mt": true
+ },
+ "s0b2e9ee675": "Nimeta tuba ümber",
+ "sc1714a3f0e": "Lisa kõigepealt siia tuba.",
+ "@sc1714a3f0e": {
+  "x-mt": true
+ },
+ "sc7208fd916": "Muudatava ruumi valimine",
+ "@sc7208fd916": {
+  "x-mt": true
+ },
+ "s4a56b76170": "Kustuta tuba?",
+ "@s4a56b76170": {
   "x-mt": true
  },
  "s10671afc00": "\"{p0}\" ja selle {p1} plaadid kustutatakse.",
  "@s10671afc00": {
   "x-mt": true
  },
- "sc1845eb440": "Kustuta",
- "s897761b5f4": "Armatuurlaud \"{p0}\" kustutatud",
- "@s897761b5f4": {
+ "sf1ec3373f8": "Ruum \"{p0}\" välja jäetud",
+ "@sf1ec3373f8": {
   "x-mt": true
  },
- "scc5cf9957d": "Vali plaaditüüp",
- "@scc5cf9957d": {
+ "safedc10c48": "Kõik toad",
+ "@safedc10c48": {
+  "x-mt": true
+ },
+ "s987911fbe8": "Ruumi seaded",
+ "s0569a8d840": "Kustuta tuba",
+ "s0aa0298041": "Lisa see vaade",
+ "@s0aa0298041": {
   "x-mt": true
  },
  "s7cf6340503": "Uus seade valmis kaartidega",
- "se6ca707cf3": "Kõige lihtsam: Shelly, ESP32-CAM, Home Assistant...",
- "@se6ca707cf3": {
+ "s6ccc421a91": "Leidke oma võrgus seadmed või lisage ühendus.",
+ "@s6ccc421a91": {
   "x-mt": true
  },
- "s0789f5f14f": "DASHBOARDS",
- "sedb7b77645": "Kõik",
+ "sb8939b24f1": "Lisa kaart või teenus...",
+ "@sb8939b24f1": {
+  "x-mt": true
+ },
+ "s7ab9bb51d7": "Pealkiri, tekst, kuupäev, kell, ilm, elektrihind ja muud kaardid.",
+ "@s7ab9bb51d7": {
+  "x-mt": true
+ },
+ "s050f388323": "Seadmekaart",
+ "@s050f388323": {
+  "x-mt": true
+ },
+ "sb907842e14": "Kodusild ühendatud",
+ "@sb907842e14": {
+  "x-mt": true
+ },
+ "sc58908eea2": "Tube",
+ "sdd571b590b": "Seadmed",
+ "s471dd9b52f": "silla kaudu",
+ "s8bce6fe492": "kaarte",
+ "s93b7a5a590": "Külgriba laiendamine",
+ "@s93b7a5a590": {
+  "x-mt": true
+ },
+ "sbb14cf86c8": "Ahenda külgmenüü",
+ "s996225913a": "KOHAD",
+ "s752fce05a3": "Kõik kohad",
+ "s4629a1695c": "Menüü",
+ "@s4629a1695c": {
+  "x-mt": true
+ },
+ "sd04d0c5e00": "Eemalda kodusild",
+ "@sd04d0c5e00": {
+  "x-mt": true
+ },
+ "s6201e453a8": "Kustuta tühi koht",
+ "@s6201e453a8": {
+  "x-mt": true
+ },
+ "sa3870937a3": "KOKKUVÕTE",
+ "s3c7f9134ea": "Kohad",
+ "sf360abb500": "Kodussilla kaudu",
+ "sab1c3db144": "Kaardid",
+ "s2acab0eccd": "Valmis",
+ "sd44c35f2c1": "Lisa koht",
  "s78d94155f1": "Ühendused",
+ "s49de879696": "Energia",
  "se9ca7cb470": "Automatiseerimine",
  "@se9ca7cb470": {
   "x-mt": true
  },
  "s798f7b2876": "Nutikas küte",
- "s356d822497": "väljas",
  "s41bb837a83": "Teated ja meeldetuletused",
  "@s41bb837a83": {
   "x-mt": true
  },
- "s49de879696": "Energia",
+ "s2b6f77fa62": "Logid ja trendid",
  "s1da81fd6c3": "Seaded",
- "s59622d792b": "Nimeta ümber",
- "sfb3e3c456c": "Kustuta armatuurlaud",
- "@sfb3e3c456c": {
+ "s0dd3c31c39": "Siin pole veel ruume.",
+ "@s0dd3c31c39": {
   "x-mt": true
  },
- "s2acab0eccd": "Valmis",
- "s187d328bb1": "Muuda",
+ "s59622d792b": "Nimeta ümber",
+ "sddb03e2dc9": "Muuda tuba",
  "s71af34b8e9": "Tühi vaade",
  "s6a210970eb": "Siin on näha seadme plaadid: temperatuurid, lülitid, kaamerad ja kiirklahvid. Alusta seadme lisamisega.",
  "@s6a210970eb": {
   "x-mt": true
  },
- "s4229fb4103": "Lisa oma esimene seade",
- "s41c3cebc48": "Lisa seade",
- "s147f47be4c": "Lisa kaart",
+ "sf806d71a4a": "Seadme või kaardi lisamine",
+ "@sf806d71a4a": {
+  "x-mt": true
+ },
+ "sbe81083b31": "Kaardi seaded",
  "sf67e0d5752": "Kustutada kaart?",
  "s97f46743e0": "Kivi \"{p0}\" kustutatud",
  "@s97f46743e0": {
@@ -740,7 +933,6 @@
  "@s750ed8d878": {
   "x-mt": true
  },
- "s809d0eb368": "Tühista",
  "sa39e78050c": "Vali",
  "@sa39e78050c": {
   "x-mt": true
@@ -765,12 +957,68 @@
  "@sfc846c4cc5": {
   "x-mt": true
  },
+ "sa8998ed3d1": "Valmismall",
+ "s2666cbb0d7": "Kodu, energia, seinapaneel, kaamerad... Otseülekanne, mis täidab end teie seadmetega.",
+ "@s2666cbb0d7": {
+  "x-mt": true
+ },
  "s1b359d69e2": "Automatiseerimise loomine",
  "@s1b359d69e2": {
   "x-mt": true
  },
  "sf00aa23cf6": "Millal... kui... teha: tuled päikeseloojangul, lekkehoiatus, odavaimad tunnid, skriptid ja stseenid.",
  "@sf00aa23cf6": {
+  "x-mt": true
+ },
+ "s5f834e4528": "Kaardi lisamine vaatesse",
+ "@s5f834e4528": {
+  "x-mt": true
+ },
+ "s1b1b0241ce": "Suund",
+ "@s1b1b0241ce": {
+  "x-mt": true
+ },
+ "s34900f9d58": "Tekst",
+ "@s34900f9d58": {
+  "x-mt": true
+ },
+ "s9b3cf7d503": "Pilt",
+ "@s9b3cf7d503": {
+  "x-mt": true
+ },
+ "s06778e7866": "Kalender",
+ "@s06778e7866": {
+  "x-mt": true
+ },
+ "sea20bbd75c": "Kaart",
+ "@sea20bbd75c": {
+  "x-mt": true
+ },
+ "sff11f5be29": "Kuupäev",
+ "@sff11f5be29": {
+  "x-mt": true
+ },
+ "s802a34b55c": "Kell",
+ "@s802a34b55c": {
+  "x-mt": true
+ },
+ "saec341187a": "Suur kell",
+ "safd53f8d13": "Olekurida",
+ "s176ffe98f2": "Kiirnupud",
+ "s6f1f6c465e": "Ülesannete nimekiri",
+ "@s6f1f6c465e": {
+  "x-mt": true
+ },
+ "sc29c33cc64": "Üksused",
+ "@sc29c33cc64": {
+  "x-mt": true
+ },
+ "s6d7039294f": "Olemi filter",
+ "@s6d7039294f": {
+  "x-mt": true
+ },
+ "s9684286457": "Tingimuslikud",
+ "@s9684286457": {
   "x-mt": true
  },
  "s3c98732a8c": "Näidik",
@@ -1009,6 +1257,10 @@
  "se1174af557": "Osa arvestist (valikuline)",
  "se12fc46923": "Puudub",
  "s9773c92c92": "Energia ja kulud",
+ "s16d0370c48": "Place",
+ "@s16d0370c48": {
+  "x-mt": true
+ },
  "s43dead6994": "Elektrileping",
  "sa62dd794ce": "Kuu",
  "s6b2ebe5aca": "Vali kõigepealt arvestid",
@@ -1048,7 +1300,7 @@
  "sdeaa5ad900": "Öine energia",
  "se93c7bcd86": "Kuutasu (energia)",
  "sb7937e4b91": "Võrguteenus",
- "s0f89840226": "Ühtne tariif",
+ "s0f89840226": "Lame",
  "sa768f1b352": "Võrgutasu",
  "s9e5dde22cb": "Võrgutasu päeval",
  "sdf7a4fd2e3": "Võrgutasu öösel",
@@ -1237,7 +1489,7 @@
  "@s0fc5f4d788": {
   "x-mt": true
  },
- "sf4caddf894": "Täpsem",
+ "sf4caddf894": "Täpsemalt",
  "s3e05e0efab": "Wi-Fi/Etherneti aadressid",
  "@s3e05e0efab": {
   "x-mt": true
@@ -1708,8 +1960,293 @@
  "@s88bc217a1b": {
   "x-mt": true
  },
- "s876c7230a2": "Lisa seade",
+ "s87ce497eac": "Muuda seda kaarti",
+ "@s87ce497eac": {
+  "x-mt": true
+ },
+ "s0e983683f1": "Olek, ikoonid ja muud kaardi seadistused.",
+ "@s0e983683f1": {
+  "x-mt": true
+ },
+ "s0d83798030": "Suurus",
+ "s32f2db394b": "Suurus ja paigutus",
+ "@s32f2db394b": {
+  "x-mt": true
+ },
+ "sa611d704ae": "Vali laius ja kõrgus. Kaardi liigutamiseks lohista kaart.",
+ "@sa611d704ae": {
+  "x-mt": true
+ },
+ "sdf586580b0": "Valige, kuidas seda mõõtmist kuvada.",
+ "@sdf586580b0": {
+  "x-mt": true
+ },
+ "se5a46817ee": "Number",
+ "@se5a46817ee": {
+  "x-mt": true
+ },
+ "s6f29aeb685": "Trend",
+ "scf5b7d1c37": "Gabariit ja suundumus",
+ "@scf5b7d1c37": {
+  "x-mt": true
+ },
+ "s8a36cc993d": "Ring",
+ "sd9c589148f": "Suur number",
+ "sc36b460058": "Lisa seadmele veel üks kaart",
+ "@sc36b460058": {
+  "x-mt": true
+ },
+ "s49f6114018": "Riigitekst",
+ "@s49f6114018": {
+  "x-mt": true
+ },
+ "s1736bf06f6": "Näitab seadme olekut teksti ja ikoonina.",
+ "@s1736bf06f6": {
+  "x-mt": true
+ },
+ "sa21aa593b8": "osariik",
+ "@sa21aa593b8": {
+  "x-mt": true
+ },
+ "s4bf8791284": "Nupp (lülita olekut)",
+ "@s4bf8791284": {
+  "x-mt": true
+ },
+ "sc98cc5e33b": "Lisab eraldi nupu, mis juhib seda seadet.",
+ "@sc98cc5e33b": {
+  "x-mt": true
+ },
+ "sf29cd3eaa4": "nuppu",
+ "@sf29cd3eaa4": {
+  "x-mt": true
+ },
+ "sc14dfdfaa1": "Heleduse liugur",
+ "@sc14dfdfaa1": {
+  "x-mt": true
+ },
+ "s9ae6f25c47": "Lisab eraldi 0–100% kontrolli.",
+ "@s9ae6f25c47": {
+  "x-mt": true
+ },
+ "see129fb410": "heledus",
+ "s0e71fc2b06": "Lisa temperatuurikaart",
+ "@s0e71fc2b06": {
+  "x-mt": true
+ },
+ "se8d0594cf3": "Temperatuur arvuna",
+ "@se8d0594cf3": {
+  "x-mt": true
+ },
+ "s2b3ed70d59": "Temperatuurimõõtur",
+ "@s2b3ed70d59": {
+  "x-mt": true
+ },
+ "s4cc73af255": "Temperatuurisuundumus",
+ "@s4cc73af255": {
+  "x-mt": true
+ },
+ "s68e711123b": "temperatuur",
+ "@s68e711123b": {
+  "x-mt": true
+ },
+ "sfcf397aed6": "Määramispunkti liugur",
+ "@sfcf397aed6": {
+  "x-mt": true
+ },
+ "s6783b93af0": "Lisab termostaadi sihttemperatuurile eraldi juhtseadise.",
+ "@s6783b93af0": {
+  "x-mt": true
+ },
+ "s074c11eb1a": "seadeväärtus",
+ "sbbae3e9119": "Muuda aktiivset gruppi",
+ "@sbbae3e9119": {
+  "x-mt": true
+ },
+ "s621155365f": "Grupi see kaart",
+ "@s621155365f": {
+  "x-mt": true
+ },
+ "s99d0e5d45e": "Selle vaatega saate grupile lisada muid seadmeid.",
+ "@s99d0e5d45e": {
+  "x-mt": true
+ },
+ "sfeab9bd26f": "Laius",
+ "@sfeab9bd26f": {
+  "x-mt": true
+ },
+ "s58be670598": "Kõrgus",
+ "@s58be670598": {
+  "x-mt": true
+ },
+ "s3af8f69bec": "Ehita mõne kraaniga poleeritud vaade. Peenhäälestus on all Muud.",
+ "@s3af8f69bec": {
+  "x-mt": true
+ },
+ "s5d5b7a7865": "Alusta mallist",
+ "sd91987c7bf": "Valige otseülekande eelvaatest: täitke end oma seadmetega.",
+ "@sd91987c7bf": {
+  "x-mt": true
+ },
+ "sc605f69b7e": "Muuda selle ruumi välimust",
+ "s98fe61737b": "Värvid, kaardi stiil, nurgad, teksti suurus, taust ja paigutus.",
+ "@s98fe61737b": {
+  "x-mt": true
+ },
+ "s334f15666a": "Täisekraan (kioskirežiim)",
+ "s32b09cc152": "Peidab menüüd ja hoiab ekraani sees – seinale paigaldatud ekraani jaoks.",
+ "@s32b09cc152": {
+  "x-mt": true
+ },
+ "s4b0709973b": "Puuduvad sobivad seadmed veel - kell ja pealkirjad ilmuvad nüüd, ülejäänud täidavad seadmete lisamisel.",
+ "@s4b0709973b": {
+  "x-mt": true
+ },
+ "s62ab60cf57": "{p0} kaardid täidavad teie seadmeid.",
+ "@s62ab60cf57": {
+  "x-mt": true
+ },
+ "sce2a4169f2": "Kadunud",
+ "@sce2a4169f2": {
+  "x-mt": true
+ },
+ "s13a592f2c3": "Vali mall. See täidab end sinu enda seadmetega ja sinu praegused toad jäävad selliseks, nagu nad on – nende kõrvale luuakse uus tuba. Pärast seda saab kõike muuta.",
+ "@s13a592f2c3": {
+  "x-mt": true
+ },
+ "s0c6042ebc3": "Eelvaated näitavad näidisandmeid.",
+ "s61859b5c6b": "Ruum „{p0} on loodud. {p1}",
+ "@s61859b5c6b": {
+  "x-mt": true
+ },
+ "s1e155c9f4a": "Eelvaade",
  "s3d00dee1a9": "Kasuta",
+ "s4327426482": "Näpunäide: lülitage sisse täisekraanirežiim (mallide ja vaatamise menüüst).",
+ "@s4327426482": {
+  "x-mt": true
+ },
+ "s12a7d631af": "Välimus",
+ "s736bfe48bd": "Lähtesta malli välimus",
+ "s960e534e26": "Ruumi nimi",
+ "s137d2414f1": "Loo sellest mallist ruum",
+ "sf6650a6f49": "Seadmed kopeeritakse uude ruumi, praegused toad jäävad nii nagu nad on.",
+ "@sf6650a6f49": {
+  "x-mt": true
+ },
+ "s4cc7f200ab": "Täidab oma seadmeid: {p0} kaardid",
+ "@s4cc7f200ab": {
+  "x-mt": true
+ },
+ "sa29f8fdf1a": "Täidab, kui lisate seadmeid",
+ "@sa29f8fdf1a": {
+  "x-mt": true
+ },
+ "s33805ca8c2": "Ei ole veel leitud (vasakul korralikult)",
+ "@s33805ca8c2": {
+  "x-mt": true
+ },
+ "sb6c23efd84": "Värvid",
+ "s35e8cce8a9": "Vaikimisi",
+ "s5f3f56b6a8": "Kaardi stiil",
+ "s1925f3d1d5": "Nurga raadius",
+ "s5a62edb2fb": "Teksti suurus",
+ "sb81e7ad734": "Taust",
+ "sdde5f9f6ff": "Teine värv",
+ "@sdde5f9f6ff": {
+  "x-mt": true
+ },
+ "s31e42be887": "Kaartide paigutus",
+ "sff68b14a4c": "Muudatused salvestatakse kohe. Eelvaatluses kasutatakse näidisandmeid ja toa kaardisuurusi.",
+ "@sff68b14a4c": {
+  "x-mt": true
+ },
+ "s62b311acf4": "Lähtesta rakenduse enda välimus",
+ "sbd3047cec9": "Ekspordi kogu ruum (JSON)",
+ "@sbd3047cec9": {
+  "x-mt": true
+ },
+ "s1e3313cffd": "Ekspordi välimus (JSON)",
+ "@s1e3313cffd": {
+  "x-mt": true
+ },
+ "s21a2c0c187": "Koopia lõikepuhvrisse.",
+ "@s21a2c0c187": {
+  "x-mt": true
+ },
+ "sef51ab9e52": "Impordi JSON",
+ "@sef51ab9e52": {
+  "x-mt": true
+ },
+ "sc5e36d2efb": "Aseta pilk või terve ruum, mida varem eksportisid. Selle toa välimust asendab pilk, terve tuba muutub uueks ruumiks.",
+ "@sc5e36d2efb": {
+  "x-mt": true
+ },
+ "s8c4b5fe9c4": "Aseta lõikepuhvrisse",
+ "@s8c4b5fe9c4": {
+  "x-mt": true
+ },
+ "s580678cb10": "Impordi",
+ "s991dd5ff32": "Ruum „{p0} imporditud.",
+ "@s991dd5ff32": {
+  "x-mt": true
+ },
+ "s3299f60275": "Vaata imporditud.",
+ "@s3299f60275": {
+  "x-mt": true
+ },
+ "sa602f7c6dd": "Täpsed suurused, värvusväärtused, eksport ja import",
+ "@sa602f7c6dd": {
+  "x-mt": true
+ },
+ "s6c4f4bbf33": "Veerud",
+ "s38ad0fcd4c": "automaatne",
+ "s56f6fea903": "Kaartide vahe",
+ "s7f34dfdb35": "Laiema sisuga",
+ "@s7f34dfdb35": {
+  "x-mt": true
+ },
+ "s0b4233ac5b": "ekraanile",
+ "@s0b4233ac5b": {
+  "x-mt": true
+ },
+ "sc217dce30c": "Aktsentsvärv",
+ "@sc217dce30c": {
+  "x-mt": true
+ },
+ "sfa0d6d6033": "Tausta värv (ainult värv / astmik)",
+ "@sfa0d6d6033": {
+  "x-mt": true
+ },
+ "s2e0b3ab4c7": "Teise kalde värvus",
+ "@s2e0b3ab4c7": {
+  "x-mt": true
+ },
+ "s884e3296e0": "Selle seadme avaruum",
+ "s665b22e6c1": "Rakendus avaneb siin ruumis.",
+ "@s665b22e6c1": {
+  "x-mt": true
+ },
+ "sb2d3c306ef": "Kopeeri see ruum",
+ "s03697b3c59": "(koopia)",
+ "@s03697b3c59": {
+  "x-mt": true
+ },
+ "s589555496e": "Ruum kopeeritud: {p0}.",
+ "@s589555496e": {
+  "x-mt": true
+ },
+ "sf4f8de13a4": "Ekspordi välimus",
+ "sb126a6d99e": "Ekspordi kogu ruum",
+ "sba2d45dcd4": "Kasuta kõigis ruumides",
+ "s6190bcdf81": "Kasutad seda ilmet kõikides tubades?",
+ "@s6190bcdf81": {
+  "x-mt": true
+ },
+ "s361adc8b9c": "Iga toa praegune väljanägemine asendatakse sellega. Kaardid ei muutu.",
+ "@s361adc8b9c": {
+  "x-mt": true
+ },
+ "s9033564447": "Eksport ei sisalda kunagi paroole ega mandaate.",
+ "s876c7230a2": "Lisa seade",
  "sa252f06bff": "Vali oma seadme kaubamärk, Molaplan leiab selle ja loob plaadid.",
  "@sa252f06bff": {
   "x-mt": true
@@ -1791,6 +2328,10 @@
  "sd531eb2fc2": "Home Assistanti ei leitud automaatselt. Sisesta aadress, millega selle avad (nt http://192.168.1.20:8123 või Nabu Casa aadress).",
  "s7def041e83": "Leitud Home Assistantid:",
  "s2967a37e01": "Leitud: {p0} – {p1}",
+ "scaaedab161": "WebSocketi port (1–65535)",
+ "@scaaedab161": {
+  "x-mt": true
+ },
  "s43370d968c": "Täitke esimesena",
  "@s43370d968c": {
   "x-mt": true
@@ -2007,6 +2548,40 @@
  "@sf80835a318": {
   "x-mt": true
  },
+ "s49e6af4fbd": "Valve väljas",
+ "sa48db2703f": "Väljumisviivitus",
+ "s93b4695981": "Valve sees",
+ "sc695541f87": "Relvastatud kodus",
+ "@sc695541f87": {
+  "x-mt": true
+ },
+ "sfcf7462d8b": "Sisenemisviivitus",
+ "s8d06ee5308": "Häire",
+ "sa0c950bdca": "Ei vasta",
+ "@sa0c950bdca": {
+  "x-mt": true
+ },
+ "s9ce4e475fb": "Valve väljas",
+ "sf9c660f557": "Relvastatud",
+ "@sf9c660f557": {
+  "x-mt": true
+ },
+ "scc78a71d8e": "Relvastatud kodu",
+ "@scc78a71d8e": {
+  "x-mt": true
+ },
+ "s04c29353fd": "Relvastatud öö",
+ "@s04c29353fd": {
+  "x-mt": true
+ },
+ "s6e0096dc47": "Puhkus",
+ "@s6e0096dc47": {
+  "x-mt": true
+ },
+ "se930850823": "Kohandatud ümbersõit",
+ "@se930850823": {
+  "x-mt": true
+ },
  "s9a37dbb58a": "homme",
  "s1fe084d61b": "täna",
  "@s1fe084d61b": {
@@ -2151,7 +2726,14 @@
   "x-mt": true
  },
  "s38ac222392": "Väärtus",
- "sa8e43f2b0e": "Võrguühenduseta",
+ "sdd1132ae66": "Teatatakse, kui mõõtmine tõuseb üle piiri või langeb alla selle.",
+ "@sdd1132ae66": {
+  "x-mt": true
+ },
+ "s9f05739709": "Teatamine, kui riik on",
+ "@s9f05739709": {
+  "x-mt": true
+ },
  "s65f512f499": "Kui võrguühenduseta",
  "@s65f512f499": {
   "x-mt": true
@@ -2210,8 +2792,20 @@
  "@s7a09198c53": {
   "x-mt": true
  },
- "se8e58d6206": "Mitte jälle",
- "@se8e58d6206": {
+ "s8bb220bd89": "Korduva teatamise piiramine",
+ "@s8bb220bd89": {
+  "x-mt": true
+ },
+ "s72611e83a1": "Vaikimisi välja lülitatud; teatatakse igast uuest oleku muutusest.",
+ "@s72611e83a1": {
+  "x-mt": true
+ },
+ "s5e7f36017a": "Oodake enne sama teate kordamist",
+ "@s5e7f36017a": {
+  "x-mt": true
+ },
+ "s5db2bfe470": "Riigi muutustest teatatakse koheselt.",
+ "@s5db2bfe470": {
   "x-mt": true
  },
  "s7d773a4dc9": "Mitte varem",
@@ -2606,6 +3200,7 @@
  "s71f145905e": "Otsetee / jaga",
  "sff8f7a1947": "Lisa logi / trend",
  "se893c16dba": "Logi / trend",
+ "s459297a847": "Kaardi stiil ja rühmitamine",
  "s46d0983ce8": "Lisa avaekraanile",
  "s59d55f8882": "Nimeta ümber",
  "s84ada1ae69": "Muuda PIN-koodi",
@@ -2623,8 +3218,109 @@
  "safe0429a90": "Hinnajuhtimine",
  "sf3d644dd4c": "Õpeta puldi nupp",
  "sfb1a18d11f": "Värskenda",
+ "s723b55b036": "Lisage sellele kohale kõigepealt teine ruum või ala.",
+ "@s723b55b036": {
+  "x-mt": true
+ },
+ "sd829c1a6a6": "Liigu ruumi või piirkonda",
+ "@sd829c1a6a6": {
+  "x-mt": true
+ },
+ "sc4aba195b6": "Seade liigutati asukohta {p0}.",
+ "@sc4aba195b6": {
+  "x-mt": true
+ },
+ "s4729724405": "Muuda seda kaarti ülesannete lisamiseks.",
+ "@s4729724405": {
+  "x-mt": true
+ },
+ "s5f03cc5d83": "Kaardi muutmine pildi URL- i lisamiseks.",
+ "@s5f03cc5d83": {
+  "x-mt": true
+ },
+ "sfe4dbbafc2": "Pildi URL on vigane.",
+ "@sfe4dbbafc2": {
+  "x-mt": true
+ },
+ "s218225f47e": "Pildi laadimine nurjus.",
+ "@s218225f47e": {
+  "x-mt": true
+ },
+ "sc5e1f66b16": "Ava link",
+ "sd55fd2eeea": "Pilt",
+ "@sd55fd2eeea": {
+  "x-mt": true
+ },
+ "secbf1ba9ed": "Muuda seda kaarti ja sisesta korrektne lehekülje aadress.",
+ "@secbf1ba9ed": {
+  "x-mt": true
+ },
+ "s7addcb5fae": "Lehekülg avaneb rakenduses brauseris.",
+ "@s7addcb5fae": {
+  "x-mt": true
+ },
+ "s02eab40b60": "Lehe avamine brauseris",
+ "@s02eab40b60": {
+  "x-mt": true
+ },
+ "s8ca6c020d1": "Muuda seda kaarti sündmuste lisamiseks. Koduabi kalendrit ei impordita siia veel automaatselt.",
+ "@s8ca6c020d1": {
+  "x-mt": true
+ },
+ "s8eb9398d15": "Muuda seda kaarti ja lisa asukoha koordinaadid.",
+ "@s8eb9398d15": {
+  "x-mt": true
+ },
+ "sc44667a870": "Kaart avaneb rakenduse brauseris.",
+ "@sc44667a870": {
+  "x-mt": true
+ },
+ "s34ba4b8f79": "Ava kaart",
+ "@s34ba4b8f79": {
+  "x-mt": true
+ },
+ "s9930a72f1e": "Muuda seda kaarti ja vali näidatavad seadmed.",
+ "@s9930a72f1e": {
+  "x-mt": true
+ },
+ "seb538f6048": "Ükski valitud seade ei ole sisse lülitatud.",
+ "@seb538f6048": {
+  "x-mt": true
+ },
+ "sd87a333062": "Ükski valitud seade ei ole välja lülitatud.",
+ "@sd87a333062": {
+  "x-mt": true
+ },
+ "sd298cecc7c": "Muuda seda kaarti ja vali seadmed.",
+ "@sd298cecc7c": {
+  "x-mt": true
+ },
+ "s33a927ac5a": "Muuda seda kaarti ja vali nupud.",
+ "@s33a927ac5a": {
+  "x-mt": true
+ },
+ "s285003d742": "Muuda seda kaarti grupile kaartide lisamiseks.",
+ "@s285003d742": {
+  "x-mt": true
+ },
  "sbb9e9b1229": "Sisesta PIN",
  "@sbb9e9b1229": {
+  "x-mt": true
+ },
+ "s243ba3c098": "Seadmete menüü",
+ "@s243ba3c098": {
+  "x-mt": true
+ },
+ "s240e177b63": "Liigu ruumi/piirkonda",
+ "@s240e177b63": {
+  "x-mt": true
+ },
+ "s5b1d3bce4d": "Kodusilla kaudu",
+ "@s5b1d3bce4d": {
+  "x-mt": true
+ },
+ "s3ad52b09d2": "Bridge",
+ "@s3ad52b09d2": {
   "x-mt": true
  },
  "se38a9bb2ed": "Viimane",
@@ -3149,6 +3845,7 @@
  "s9a7d261596": "pole rakendust veel avanud",
  "sd4f8f15670": "paigaldaja",
  "sfee2ce49ea": "staatus eemaldatud",
+ "s187d328bb1": "Muuda",
  "s3ecd52ffc6": "Taotlused",
  "se5c4c1e153": "Avatud taotlusi pole.",
  "s052118a469": "Kinnita",
@@ -3169,8 +3866,6 @@
  "@sceafe9ce2a": {
   "x-mt": true
  },
- "s12a7d631af": "Välimus",
- "s0d83798030": "Suurus",
  "s64c916e299": "Väike",
  "s5e3097232a": "Lai",
  "s8971788287": "Suur",
@@ -3237,6 +3932,10 @@
  "@s5f36d79393": {
   "x-mt": true
  },
+ "s86a169b9cb": "Kaamera vastas, kuid lükkas selle RTSP ressursi tagasi (454). Kontrolli, et peavoolu URL vastaks kaamera kaubamärgile ja mudelile ning et RTSP sisselogimine pärineks kaamera seadistustest.",
+ "@s86a169b9cb": {
+  "x-mt": true
+ },
  "s4c88b1dfe4": "Kaamera vastas, kuid videot ei saa esitada {p0}. Proovi uuesti; kui see pidevalt ebaõnnestub, vaata tehnilisi üksikasju.",
  "@s4c88b1dfe4": {
   "x-mt": true
@@ -3283,6 +3982,54 @@
   "x-mt": true
  },
  "s7172c54c2c": "Hoiab temperatuuri seatud väärtusel.",
+ "s533b403dfb": "Ühtegi uut seadmekaarti sellest ruumist ei leitud.",
+ "@s533b403dfb": {
+  "x-mt": true
+ },
+ "s0e1e53f9f2": "{p0} grupile lisatud seadmekaardid.",
+ "@s0e1e53f9f2": {
+  "x-mt": true
+ },
+ "s6ec426599a": "Grupi lisamine selle kaardi sisse",
+ "@s6ec426599a": {
+  "x-mt": true
+ },
+ "s87d4cb2147": "Järgmisena valige selle grupi seadmed.",
+ "@s87d4cb2147": {
+  "x-mt": true
+ },
+ "s95be4c3881": "Üksuste nimekiri",
+ "@s95be4c3881": {
+  "x-mt": true
+ },
+ "s71dfc6f503": "Grupimuudatused jäeti kõrvale.",
+ "@s71dfc6f503": {
+  "x-mt": true
+ },
+ "sfa7ae0350a": "Kontrollige pilti ja linkige veebiaadressid.",
+ "@sfa7ae0350a": {
+  "x-mt": true
+ },
+ "s575f2d0dfc": "Sisesta iFrame''i kaardi kehtiv http- või https- aadress.",
+ "@s575f2d0dfc": {
+  "x-mt": true
+ },
+ "s8c5a5c9cc5": "Sisestage kehtiv laius- ja pikkuskraad (laiuskraad −90...90, pikkuskraad −180...180).",
+ "@s8c5a5c9cc5": {
+  "x-mt": true
+ },
+ "sde31f041ab": "Sisesta iga sündmus YYY-MM-DD  ⁇  sündmuse nimena.",
+ "@sde31f041ab": {
+  "x-mt": true
+ },
+ "sb7bb85bc5e": "Valige selle kaardi jaoks vähemalt üks seade või kaart.",
+ "@sb7bb85bc5e": {
+  "x-mt": true
+ },
+ "s1937c23af5": "Valige seade ja seisund seisundile.",
+ "@s1937c23af5": {
+  "x-mt": true
+ },
  "s4b9bb0710d": "Paranda enne salvestamist värvivahemike piirid.",
  "s76e7a995de": "Väärtusloetelu",
  "@s76e7a995de": {
@@ -3342,15 +4089,8 @@
  "@s0483226428": {
   "x-mt": true
  },
- "sfeab9bd26f": "Laius",
- "@sfeab9bd26f": {
-  "x-mt": true
- },
- "s58be670598": "Kõrgus",
- "@s58be670598": {
-  "x-mt": true
- },
- "sd7314e8237": "Kuvamine",
+ "sf78aafd0ec": "Olekute nimed",
+ "s4aae179c52": "0=Off;1=Home;2=Away",
  "s1c72b8c56a": "Trendi pikkus",
  "@s1c72b8c56a": {
   "x-mt": true
@@ -3410,7 +4150,6 @@
  "@s4f7007db78": {
   "x-mt": true
  },
- "s4aae179c52": "0=Off;1=Home;2=Away",
  "s0c12fda7ca": "Käskude lülitamine",
  "@s0c12fda7ca": {
   "x-mt": true
@@ -3450,6 +4189,280 @@
  "sad43973fb3": "Lisa käsk",
  "sdaef43c622": "Kinnitamise küsimine",
  "@sdaef43c622": {
+  "x-mt": true
+ },
+ "s3342dd4e1e": "Uus kaart",
+ "@s3342dd4e1e": {
+  "x-mt": true
+ },
+ "s1414be92a7": "Muuda kaarti",
+ "@s1414be92a7": {
+  "x-mt": true
+ },
+ "sa42850b689": "Suunakaart",
+ "@sa42850b689": {
+  "x-mt": true
+ },
+ "s2f8764bd53": "Tekstikaart",
+ "@s2f8764bd53": {
+  "x-mt": true
+ },
+ "sa5f6aa94e9": "Piltkaart",
+ "@sa5f6aa94e9": {
+  "x-mt": true
+ },
+ "s81d473206e": "Kalendrikaart",
+ "@s81d473206e": {
+  "x-mt": true
+ },
+ "s785c5b03d1": "Kaardikaart",
+ "@s785c5b03d1": {
+  "x-mt": true
+ },
+ "sa126afb25b": "Kuupäevakaart",
+ "@sa126afb25b": {
+  "x-mt": true
+ },
+ "s607e2035f3": "Kellakaart",
+ "@s607e2035f3": {
+  "x-mt": true
+ },
+ "sd98ddbc81f": "Ülesannete nimekirja kaart",
+ "@sd98ddbc81f": {
+  "x-mt": true
+ },
+ "sb727b512bb": "Kaart",
+ "s91fdb9d7aa": "Näitab pealkirja ruumi seadmete ja kaartide vahel.",
+ "@s91fdb9d7aa": {
+  "x-mt": true
+ },
+ "s6b59142ac0": "Kirjuta sellesse ruumi märkus või juhised. Kasutada võib **bold** teksti ja - kirjete nimekirja.",
+ "@s6b59142ac0": {
+  "x-mt": true
+ },
+ "se25e1a6068": "Pildi näitamine veebiaadressilt. Viit ei ole kohustuslik; ligipääsetav nimi kirjeldab pilti ekraanilugejatele.",
+ "@se25e1a6068": {
+  "x-mt": true
+ },
+ "s366ff7c3a2": "Lehekülg põimitakse veebiversiooni. PC ja Androidi rakendused avavad selle brauseris. Mõned saidid blokeerivad põimimise.",
+ "@s366ff7c3a2": {
+  "x-mt": true
+ },
+ "s63e9ae10d5": "Lisa kuupäevastatud sündmused. See on Molaplani sündmuste nimekiri. Koduabiliste kalendreid ei impordita veel automaatselt.",
+ "@s63e9ae10d5": {
+  "x-mt": true
+ },
+ "s37c0788d90": "OpenStreetMapi näitamine koordinaatide põhjal. Koputamine avab kaardi brauseris.",
+ "@s37c0788d90": {
+  "x-mt": true
+ },
+ "s5d58bb825d": "Kuupäev uueneb automaatselt.",
+ "@s5d58bb825d": {
+  "x-mt": true
+ },
+ "sbe8755e935": "Aja uuendamine toimub automaatselt.",
+ "@sbe8755e935": {
+  "x-mt": true
+ },
+ "se0221dcc14": "Suur aeg, kuupäev ja tervitus, mis täidavad kaardi. Valmistatud seinaekraani jaoks.",
+ "@se0221dcc14": {
+  "x-mt": true
+ },
+ "s7411c25e10": "Valige seadmed, mille olekut näidatakse kõrvuti ühes reas.",
+ "@s7411c25e10": {
+  "x-mt": true
+ },
+ "sd20542d7d0": "Valige lülitid, tuled ja nupud, mida näidatakse suurte kiirnuppudena.",
+ "@sd20542d7d0": {
+  "x-mt": true
+ },
+ "s2f2c7b394d": "Siin saab muuta ülesande nimesid. Lõpetatud ülesanded salvestatakse ja sünkroonitakse teiste seadmetega.",
+ "@s2f2c7b394d": {
+  "x-mt": true
+ },
+ "sfb9c06052c": "Vali selle grupi seadmed. Sellele reale liiguvad ainult valitud seadmed, ülejäänud vaade jääb endiseks.",
+ "@sfb9c06052c": {
+  "x-mt": true
+ },
+ "s13996c0f8d": "Vali selle grupi seadmed. Sellesse veergu liiguvad ainult valitud seadmed, ülejäänud vaade jääb endiseks.",
+ "@s13996c0f8d": {
+  "x-mt": true
+ },
+ "s1a55230944": "Vali selle grupi seadmed. Võrgustikku liiguvad ainult valitud seadmed, ülejäänud vaade jääb endiseks.",
+ "@s1a55230944": {
+  "x-mt": true
+ },
+ "s8487203578": "Valitud seadmete ja nende olekute näitamine kompaktses nimekirjas. Kaardil on ainult valitud seadmed.",
+ "@s8487203578": {
+  "x-mt": true
+ },
+ "sc2f02e074c": "Valige seadmed ja näidake ainult neid, mis on sisse lülitatud, välja lülitatud või kõik. Filter värskendab reaalajas.",
+ "@sc2f02e074c": {
+  "x-mt": true
+ },
+ "sc61c1e8420": "Valige seade, mille olek kontrollib nähtavust, seejärel kuvatakse kaardid ainult siis, kui seisund vastab.",
+ "@sc61c1e8420": {
+  "x-mt": true
+ },
+ "s8a71ba16ad": "Kuupäeva näitamine",
+ "@s8a71ba16ad": {
+  "x-mt": true
+ },
+ "s9a903f3931": "Näita tervitust (tere hommikust...)",
+ "@s9a903f3931": {
+  "x-mt": true
+ },
+ "s9471ee2f20": "Näita sekundeid",
+ "@s9471ee2f20": {
+  "x-mt": true
+ },
+ "s068aaad7a3": "Seadmete näitamine, mille olek",
+ "@s068aaad7a3": {
+  "x-mt": true
+ },
+ "s0872515cb6": "Seadmed, millel pole olekut, ilmuvad ainult siis, kui kõik on valitud.",
+ "@s0872515cb6": {
+  "x-mt": true
+ },
+ "se755440f73": "Konditsioneerimisseade",
+ "@se755440f73": {
+  "x-mt": true
+ },
+ "s0990eb3da4": "Vali sellest vaatest seade",
+ "@s0990eb3da4": {
+  "x-mt": true
+ },
+ "sd435a92e94": "Millist seadme olekut tuleks kontrollida?",
+ "@sd435a92e94": {
+  "x-mt": true
+ },
+ "s32c0e8f31f": "Sisse / aktiivne",
+ "@s32c0e8f31f": {
+  "x-mt": true
+ },
+ "s7497a33f14": "Väljas / puhas /",
+ "@s7497a33f14": {
+  "x-mt": true
+ },
+ "s36f099fbcd": "Võrdsed",
+ "@s36f099fbcd": {
+  "x-mt": true
+ },
+ "s884c36960c": "Täpne seadme olek",
+ "@s884c36960c": {
+  "x-mt": true
+ },
+ "sb6ee8e8ad3": "Sisesta toorseadme olek, nt relvastatud_away või 23.5.",
+ "@sb6ee8e8ad3": {
+  "x-mt": true
+ },
+ "s1d8e549e3b": "Selle grupi kaardid",
+ "@s1d8e549e3b": {
+  "x-mt": true
+ },
+ "s50fae78dc2": "Vali kaardid või lisa uus.",
+ "@s50fae78dc2": {
+  "x-mt": true
+ },
+ "sc1950a9c6d": "Selle grupi kaartide valimine",
+ "@sc1950a9c6d": {
+  "x-mt": true
+ },
+ "s50966c9ea0": "{p0} kaardid · grupi sisu muutmine",
+ "@s50966c9ea0": {
+  "x-mt": true
+ },
+ "s91497b0d2a": "Otsi ja lisa seade",
+ "@s91497b0d2a": {
+  "x-mt": true
+ },
+ "s090711d932": "Kaardi lisamine sellesse gruppi",
+ "@s090711d932": {
+  "x-mt": true
+ },
+ "s47561abf6a": "Võrgustiku või pinu lisamine",
+ "@s47561abf6a": {
+  "x-mt": true
+ },
+ "s5afe0c19a3": "Pildi URL",
+ "@s5afe0c19a3": {
+  "x-mt": true
+ },
+ "sfec9f6c969": "Pilt peab olema selle seadme kaudu võrgu kaudu kättesaadav.",
+ "@sfec9f6c969": {
+  "x-mt": true
+ },
+ "s2fa67dc86b": "Puudutuslink (valikuline)",
+ "@s2fa67dc86b": {
+  "x-mt": true
+ },
+ "sddfc724cfd": "Pildi puudutamine avab selle aadressi.",
+ "@sddfc724cfd": {
+  "x-mt": true
+ },
+ "sb61d806368": "Ligipääsetava pildi nimi",
+ "@sb61d806368": {
+  "x-mt": true
+ },
+ "s83d03aa9f1": "Pildi kirjeldamine lühidalt. Kaardi pealkirja kasutatakse, kui see on tühi.",
+ "@s83d03aa9f1": {
+  "x-mt": true
+ },
+ "s09a3a9aab6": "Eelvaade",
+ "s020f3107b4": "Lehekülg",
+ "@s020f3107b4": {
+  "x-mt": true
+ },
+ "s221e2d1e6b": "Lubatud on ainult HTTP ja HTTP aadressid.",
+ "@s221e2d1e6b": {
+  "x-mt": true
+ },
+ "s3509346d34": "Asukoha koordinaadid",
+ "@s3509346d34": {
+  "x-mt": true
+ },
+ "s268d0aa174": "laiuskraad",
+ "@s268d0aa174": {
+  "x-mt": true
+ },
+ "sb52bd4b04a": "Pikkuskraad",
+ "@sb52bd4b04a": {
+  "x-mt": true
+ },
+ "s8136103ea0": "Koordinaadid saab hankida kaarditeenusest. Asukohta ei tuletata seadmest.",
+ "@s8136103ea0": {
+  "x-mt": true
+ },
+ "sf38dea1121": "Sündmused",
+ "@sf38dea1121": {
+  "x-mt": true
+ },
+ "sfc8151ffc9": "Üks sündmus rea kohta vormingus AAAA-KK-PP  ⁇  nimi.",
+ "@sfc8151ffc9": {
+  "x-mt": true
+ },
+ "se3f47dac5d": "Kirjuta siia...",
+ "@se3f47dac5d": {
+  "x-mt": true
+ },
+ "s65bddc5f96": "Siin saab lisada ülesandeid. Neid saab hiljem vaates tähistada.",
+ "@s65bddc5f96": {
+  "x-mt": true
+ },
+ "s8a313cdd8b": "Ülesanne {p0}",
+ "@s8a313cdd8b": {
+  "x-mt": true
+ },
+ "s8ff25496d5": "Eemalda ülesanne",
+ "@s8ff25496d5": {
+  "x-mt": true
+ },
+ "s8a4fed9a1e": "Lisage ülesanne",
+ "@s8a4fed9a1e": {
+  "x-mt": true
+ },
+ "s98a57ce525": "Sisesta pildi URL selle eelvaatluseks.",
+ "@s98a57ce525": {
   "x-mt": true
  },
  "s8daad6220b": "Energiakasutus",
@@ -3503,6 +4516,7 @@
  "@s77d2309fd5": {
   "x-mt": true
  },
+ "sd7314e8237": "Kuvamine",
  "sc18ac46162": "Tulbad",
  "sc0e069225b": "Trend + Nüüd liin",
  "@sc0e069225b": {
@@ -3560,10 +4574,6 @@
  "@sd6c2de0256": {
   "x-mt": true
  },
- "sb8ef66c33e": "Võrk",
- "@sb8ef66c33e": {
-  "x-mt": true
- },
  "s0bee1b8ed3": "Väärtusskaala",
  "@s0bee1b8ed3": {
   "x-mt": true
@@ -3608,6 +4618,8 @@
  "@s25d9db075e": {
   "x-mt": true
  },
+ "sdfaa19b672": "Iga oleku ikoonid",
+ "s3a5cf8303d": "Vali igale nimetatud olekule ikoon. Tühi valik kasutab kaardi põhiikooni.",
  "s90b5b7e33f": "Värvivahemikud",
  "sa26ae27039": "Jäta vahele kalleimad tunnid",
  "@sa26ae27039": {
@@ -3693,6 +4705,7 @@
  "@s3d29895a40": {
   "x-mt": true
  },
+ "sa3a093e55e": "Kütab",
  "sb0d738492d": "Kaminarežiim",
  "@sb0d738492d": {
   "x-mt": true
@@ -3713,7 +4726,10 @@
  "@s035459d8bb": {
   "x-mt": true
  },
- "sbde5e80158": "Vajab kodusilda: võta kaugjuurdepääs kasutusele kodus oleval seadmel (Seaded → Kaugjuurdepääs).",
+ "se5c221a74e": "Ajakavad vajavad kodusilda või muud alati sisselülitatud kontrollerit. Kütteseade võib olla mujal, kui see on kättesaadav pilveteenuse või kaugaadressi kaudu.",
+ "@se5c221a74e": {
+  "x-mt": true
+ },
  "s830cace8fe": "Uuenda kodusilla (vajab Molaplan 0.10.0).",
  "@s830cace8fe": {
   "x-mt": true
@@ -4089,7 +5105,6 @@
  "@sfb41f90571": {
   "x-mt": true
  },
- "sa3a093e55e": "Kütab",
  "s1706667040": "Maja",
  "@s1706667040": {
   "x-mt": true
@@ -4152,6 +5167,7 @@
  "@s456d234874": {
   "x-mt": true
  },
+ "s356d822497": "väljas",
  "sf3779b50c6": "sees",
  "s7c3e905972": "At",
  "@s7c3e905972": {
@@ -4185,6 +5201,18 @@
  "@sf3c2cf0323": {
   "x-mt": true
  },
+ "sf313d41761": "päevavalgust",
+ "@sf313d41761": {
+  "x-mt": true
+ },
+ "s21ab4b1ff6": "hämaras või pimedas",
+ "@s21ab4b1ff6": {
+  "x-mt": true
+ },
+ "se2b3e45118": "tume",
+ "@se2b3e45118": {
+  "x-mt": true
+ },
  "s835865fd04": "Mallid",
  "@s835865fd04": {
   "x-mt": true
@@ -4197,12 +5225,56 @@
  "@s8039add5ed": {
   "x-mt": true
  },
+ "s2b5f912dd7": "Ainult siis kui",
+ "@s2b5f912dd7": {
+  "x-mt": true
+ },
  "sf2d3a43ee8": "Jooksu veel pole.",
  "@sf2d3a43ee8": {
   "x-mt": true
  },
+ "s239b53b6c1": "Millal tuled välja lülituvad?",
+ "@s239b53b6c1": {
+  "x-mt": true
+ },
+ "sea73c312ec": "Pärast seda, kui liikumist ei ole nii kaua avastatud.",
+ "@sea73c312ec": {
+  "x-mt": true
+ },
+ "s1153df3d03": "Viivitus",
+ "@s1153df3d03": {
+  "x-mt": true
+ },
+ "saf195fb69e": "sekundit",
+ "@saf195fb69e": {
+  "x-mt": true
+ },
+ "sffb2774a57": "minuteid",
+ "@sffb2774a57": {
+  "x-mt": true
+ },
+ "sd62c460e3d": "Jätka",
+ "@sd62c460e3d": {
+  "x-mt": true
+ },
  "s5c7338ab38": "Valmis automatiseerimine",
  "@s5c7338ab38": {
+  "x-mt": true
+ },
+ "s9571e8c86a": "Lisage kõigepealt ruumi liikumisandur.",
+ "@s9571e8c86a": {
+  "x-mt": true
+ },
+ "s5882f735d9": "Liikumisanduri valimine",
+ "@s5882f735d9": {
+  "x-mt": true
+ },
+ "saf8ba8d406": "Lisage kõigepealt reguleeritav valgus.",
+ "@saf8ba8d406": {
+  "x-mt": true
+ },
+ "sdd5067e1a0": "Sisselülitatavate tulede valimine",
+ "@sdd5067e1a0": {
   "x-mt": true
  },
  "sa50094ffdb": "Võrgu võimsuse valimine (+import / −eksport)",
@@ -4211,6 +5283,10 @@
  },
  "s3cc31bcfdc": "Laadija valimine (laadimine sisse/ välja)",
  "@s3cc31bcfdc": {
+  "x-mt": true
+ },
+ "s5b70766557": "Kütte sisse- ja väljalülitamise juhtseadist ei leitud. Esmalt lisa või nimeta ümber kütte juhtkaart.",
+ "@s5b70766557": {
   "x-mt": true
  },
  "s73a65d7dff": "Seadmete valimine",
@@ -4270,7 +5346,6 @@
   "x-mt": true
  },
  "s0b70275d6c": "Teavita, kui see automatiseerimine käivitub",
- "s35e8cce8a9": "Vaikimisi",
  "s4c4ab28899": "Testi nüüd",
  "@s4c4ab28899": {
   "x-mt": true
@@ -4327,6 +5402,10 @@
  },
  "sbfd08915bd": "maha / rahulik",
  "@sbfd08915bd": {
+  "x-mt": true
+ },
+ "s1e8e1304db": "Hoidke seda olekut kaua enne käivitamist.",
+ "@s1e8e1304db": {
   "x-mt": true
  },
  "s0aaa16b331": "Aeg (TT:MM)",
@@ -4425,10 +5504,6 @@
  "@sd7232b8464": {
   "x-mt": true
  },
- "se2b3e45118": "tume",
- "@se2b3e45118": {
-  "x-mt": true
- },
  "s709da04ca2": "valgus",
  "@s709da04ca2": {
   "x-mt": true
@@ -4483,10 +5558,6 @@
  },
  "s4f330bfcfb": "(Skripte pole)",
  "@s4f330bfcfb": {
-  "x-mt": true
- },
- "s34900f9d58": "Tekst",
- "@s34900f9d58": {
   "x-mt": true
  },
  "s3c2ee8fe0d": "'{Kokkuvõte} = ilm, hind ja koduriik'",
@@ -4557,7 +5628,7 @@
  "@s0557e03436": {
   "x-mt": true
  },
- "sfd2d047cb2": "Täpsem",
+ "sfd2d047cb2": "Täpsemalt",
  "s766b50721b": "{p0} samme",
  "@s766b50721b": {
   "x-mt": true
@@ -4940,7 +6011,6 @@
  "@s852dd1795e": {
   "x-mt": true
  },
- "s580678cb10": "Impordi",
  "s5f2ec17730": "Imporditud seadistused",
  "@s5f2ec17730": {
   "x-mt": true
@@ -5036,7 +6106,6 @@
  "@sc84689a549": {
   "x-mt": true
  },
- "s2b6f77fa62": "Logid ja trendid",
  "sca4c8b88b7": "Koduabiline: lisa seadmeid",
  "@sca4c8b88b7": {
   "x-mt": true
@@ -5262,16 +6331,16 @@
  "@s07dc42dc7a": {
   "x-mt": true
  },
- "sdde4ff19ce": "{p0} seadmete näitamine siin",
- "@sdde4ff19ce": {
+ "seb5ecdebac": "Seadmed {p0}",
+ "@seb5ecdebac": {
   "x-mt": true
  },
- "sc5328cbb8f": "Kopeeri kodusilla vaated sellesse seadmesse. Lugemid ja juhtelemendid lähevad seejärel läbi kodusilla.",
- "@sc5328cbb8f": {
+ "sfdd590fbda": "Impordi siia silla ruumid ja seadmed. Puuduvad vaated ja seadmed taastatakse, olemasolevad muudatused säilitatakse.",
+ "@sfdd590fbda": {
   "x-mt": true
  },
- "s86ad95fa48": "Kopeeri kodu armatuurlauad",
- "@s86ad95fa48": {
+ "s265cba95ad": "Impordi/ taasta seadmed",
+ "@s265cba95ad": {
   "x-mt": true
  },
  "s9b8f1f4a7e": "Lisa kodusild",
@@ -5298,8 +6367,8 @@
  "@s19cec9667e": {
   "x-mt": true
  },
- "s3563cb1635": "Eemalda kaugjuurdepääs",
- "@s3563cb1635": {
+ "s80e248b795": "Lahutage seade",
+ "@s80e248b795": {
   "x-mt": true
  },
  "s528c4f3a4c": "See seade on kodusild",
@@ -5342,7 +6411,6 @@
  "@s2db971daf4": {
   "x-mt": true
  },
- "sb38b582dab": "Kodusild",
  "s51fb400921": " · uuendused vaikselt",
  "@s51fb400921": {
   "x-mt": true
@@ -5408,6 +6476,26 @@
  "@s948bfb1114": {
   "x-mt": true
  },
+ "s21d5ba95a6": "Eemalda vana kodusild?",
+ "@s21d5ba95a6": {
+  "x-mt": true
+ },
+ "se4ab618d07": "{p0} eemaldatakse selle konto sildade nimekirjast. Paigaldada jäävad ruumid, seadmed ja ühendused. Aktiivseid sildu ei muudeta.",
+ "@se4ab618d07": {
+  "x-mt": true
+ },
+ "s3d7132d2fe": "Eemalda nimekirjast",
+ "@s3d7132d2fe": {
+  "x-mt": true
+ },
+ "s5c4445bcb5": "Vana sild eemaldati nimekirjast. Kohaseadmed ja ühendused jäid alles.",
+ "@s5c4445bcb5": {
+  "x-mt": true
+ },
+ "s78b78475c2": "Silla eemaldamine kontolt nurjus. Värskenda nimekirja ja proovi uuesti.",
+ "@s78b78475c2": {
+  "x-mt": true
+ },
  "sc4abf59272": "kontrollin...",
  "@sc4abf59272": {
   "x-mt": true
@@ -5466,6 +6554,10 @@
   "x-mt": true
  },
  "sfbf490ec3f": "Uuenda",
+ "s639f3870f4": "Eemalda vana sild kontolt",
+ "@s639f3870f4": {
+  "x-mt": true
+ },
  "s72da730a42": "Kaugteenus: ühendatud",
  "@s72da730a42": {
   "x-mt": true
@@ -5478,12 +6570,44 @@
  "@s88e2b1dad5": {
   "x-mt": true
  },
+ "sd6031f34eb": "Ühendage kõigepealt kodusillaga.",
+ "@sd6031f34eb": {
+  "x-mt": true
+ },
  "sa1d085d92c": "Kodusillal ei ole armatuurlaudu kopeerida.",
  "@sa1d085d92c": {
   "x-mt": true
  },
- "sa13ef6f8d9": "Koopia: {p0} armatuurlauad",
- "@sa13ef6f8d9": {
+ "s18f859a1ee": "Millisesse kohta need ruumid kuuluvad?",
+ "@s18f859a1ee": {
+  "x-mt": true
+ },
+ "s0f6a2383d9": "Silda pole määratud",
+ "@s0f6a2383d9": {
+  "x-mt": true
+ },
+ "sfc14c6da43": "Selle silla koht",
+ "@sfc14c6da43": {
+  "x-mt": true
+ },
+ "s011ca3f90f": "Määratud on veel üks sild",
+ "@s011ca3f90f": {
+  "x-mt": true
+ },
+ "s026cade82a": "Uue koha loomine",
+ "@s026cade82a": {
+  "x-mt": true
+ },
+ "se0bcf37595": "Nimeta uus koht",
+ "@se0bcf37595": {
+  "x-mt": true
+ },
+ "s642aacea0f": "nt kodu, suvila või ladu",
+ "@s642aacea0f": {
+  "x-mt": true
+ },
+ "s31f8be8a4c": "Taastatud valitud kohta: {p0} toad",
+ "@s31f8be8a4c": {
   "x-mt": true
  },
  "sab5e7202f5": "Ühendatud \"{p0}\"-ga!",
@@ -5550,10 +6674,6 @@
  },
  "s8e1fcae1fe": "Selleks, et sild töötaks väljalülitatud ekraaniga, peab Android laskma Molaplanil töötada taustal ilma akupiiranguteta. Järgmises aknas tuleb valida \"Luba\".",
  "@s8e1fcae1fe": {
-  "x-mt": true
- },
- "sd62c460e3d": "Jätka",
- "@sd62c460e3d": {
   "x-mt": true
  },
  "s7132345f20": "Seade \"{p0}\" ühendatud!",
@@ -5663,7 +6783,6 @@
  "s8e574c3313": "Võimsus",
  "sa9360bdda1": "Ventilaator",
  "sc7d02fbe84": "Soojuspump",
- "s8d06ee5308": "Häire",
  "sfb63e3c23f": "Lukustage",
  "@sfb63e3c23f": {
   "x-mt": true
@@ -5941,6 +7060,26 @@
  "@sb97a2b7ed6": {
   "x-mt": true
  },
+ "s87f0c4a71f": "Kuhu tuleks see lisada?",
+ "@s87f0c4a71f": {
+  "x-mt": true
+ },
+ "sd28f1ec756": "Kodusild ühendatud",
+ "@sd28f1ec756": {
+  "x-mt": true
+ },
+ "s938e71a95c": "Loo koht",
+ "@s938e71a95c": {
+  "x-mt": true
+ },
+ "s8d735aad28": "Millises toas?",
+ "@s8d735aad28": {
+  "x-mt": true
+ },
+ "s61151fb9b9": "Luua ruum",
+ "@s61151fb9b9": {
+  "x-mt": true
+ },
  "s23f4820db7": "ei ole veel kontrollitav",
  "@s23f4820db7": {
   "x-mt": true
@@ -5973,6 +7112,7 @@
  },
  "sbc46a05125": "Nimeta seade",
  "s1d5ed84aed": "Jäetakse selles seadmes meelde.",
+ "s41c3cebc48": "Lisa seade",
  "s3e6dd6ff2d": "Lisa käsuseadmena",
  "@s3e6dd6ff2d": {
   "x-mt": true
@@ -5994,21 +7134,23 @@
  "@s55b85f29a6": {
   "x-mt": true
  },
- "se9c923ff0b": "Molaplan otsib seadmeid, mida ta tunneb teie koduvõrgus.",
- "@se9c923ff0b": {
-  "x-mt": true
- },
+ "sd9815d4223": "Home Assistant pole vajalik. Molaplan otsib seadmeid otse sellest kohtvõrgust.",
  "s3ff2220816": "Teadaolevaid seadmeid ei leitud. Vali allpool kaubamärk.",
  "@s3ff2220816": {
   "x-mt": true
  },
- "s2a9142dc3e": "Leiti {p0}. Lisatav kaart.",
- "@s2a9142dc3e": {
+ "sc2b086efb0": "Leiti {p0} seadmed, mida saab lisada. Vali üks ja Molaplan leiab oma kaardid.",
+ "@sc2b086efb0": {
   "x-mt": true
  },
+ "s5b92930a9d": "Leiti {p0} tuntud seadet; {p1} saab lisada. Vali seade ja Molaplan otsib selle kaardid.",
  "s2fc39b0bd7": "Otsi uuesti",
  "s0a9acb5af1": "Otsi",
  "@s0a9acb5af1": {
+  "x-mt": true
+ },
+ "sad9c0f1299": "Vali Lisa seade. Seejärel vali koht ja ruum, seejärel lisatavad juhtelemendid ja näitud. Kui vaja on volikirja, heakskiitu, paariskoodi või porti, küsib Molaplan juhiseid ja näitab neid.",
+ "@sad9c0f1299": {
   "x-mt": true
  },
  "s9a018b8166": "Sa oled ära: kodusild otsis läbi sinu koduvõrgu.",
@@ -6019,16 +7161,16 @@
  "@s55d0b95fd2": {
   "x-mt": true
  },
- "s955b44aaa4": "Need asuvad seadme enda võrgus, mitte {p0} juures. Neid ei lisata sellesse kodusse.",
- "@s955b44aaa4": {
+ "s9cf1c52e40": "Need leiti selle seadme kohtvõrgust. Vali nende koht, neid ei lisata kaugsilla kohale.",
+ "@s9cf1c52e40": {
   "x-mt": true
  },
  "sf16a25c313": "Muud seadmed võrgus ({p0})",
  "@sf16a25c313": {
   "x-mt": true
  },
- "s9e8430c37b": "See tähendab, et see ei ole Mistahes ammunition.",
- "@s9e8430c37b": {
+ "sbe7c1bd92b": "Neid seadmeid ei saa veel otse lisada. Vali allpool olev kaubamärk, kui see nimekirjast puudub. iPhone''id näitavad oma nime alles ärkvel olles.",
+ "@sbe7c1bd92b": {
   "x-mt": true
  },
  "s22237546b7": "Windows küsib luba",
@@ -6227,6 +7369,14 @@
  "@scaaff6345d": {
   "x-mt": true
  },
+ "sa7232daace": "Arvutatud teie elektrilepingust: hetkehind + käibemaks + marginaal + ülekanne + maks",
+ "@sa7232daace": {
+  "x-mt": true
+ },
+ "sfcd3391298": "Koguhind Hetkehind on näidatud eraldi ülemisel ribal.",
+ "@sfcd3391298": {
+  "x-mt": true
+ },
  "s5f131c3ec4": "Tarbimine",
  "s039bb374fe": "Arvud on tunnikeskmised",
  "se455dc672b": "Samm",
@@ -6234,6 +7384,7 @@
   "x-mt": true
  },
  "s3ddd2678bf": "Jäta juhend vahele",
+ "s4229fb4103": "Lisa oma esimene seade",
  "s171ac59e67": "Vali allpool oma seade. Kirjuta ainult selle aadress – ülejäänu on sinu eest tehtud.",
  "@s171ac59e67": {
   "x-mt": true
@@ -6648,6 +7799,10 @@
  "@se7272a5713": {
   "x-mt": true
  },
+ "s1f9799af4e": "nt Cottage",
+ "@s1f9799af4e": {
+  "x-mt": true
+ },
  "s03f60936b0": "Õigused seadme kohta",
  "@s03f60936b0": {
   "x-mt": true
@@ -6804,7 +7959,6 @@
  "@s6c487e340b": {
   "x-mt": true
  },
- "s6f29aeb685": "Trend",
  "s3298699c1a": "Näidik + trend",
  "sed593f53ed": "Väärtus",
  "s9027c88cb7": "Andmete kogumine...",
@@ -6842,22 +7996,30 @@
  "@sf9e22ac5e7": {
   "x-mt": true
  },
+ "s69a5c387d1": "Välju täisekraanilt",
  "s58aaa6dade": "Vaade on lukus",
  "@s58aaa6dade": {
   "x-mt": true
  },
+ "s9abb1f164b": "Selles kohas pole veel tube.",
+ "s9846928984": "Sellel ruumil pole veel seadmeid.",
+ "@s9846928984": {
+  "x-mt": true
+ },
+ "s4f19bf0bc6": "Selles kohas ei ole veel seadmeid.",
+ "@s4f19bf0bc6": {
+  "x-mt": true
+ },
+ "s10884579a5": "Lisage tuba",
+ "@s10884579a5": {
+  "x-mt": true
+ },
+ "sb33a3320ba": "Uus tuba",
  "sdf1af3409c": "Vabastage",
  "@sdf1af3409c": {
   "x-mt": true
  },
- "s4629a1695c": "Menüü",
- "@s4629a1695c": {
-  "x-mt": true
- },
- "scd04aa5d9e": "Muuda vaadet",
- "@scd04aa5d9e": {
-  "x-mt": true
- },
+ "s1ce0decfa6": "Täisekraan",
  "sf98121cd3d": "Toafoto",
  "@sf98121cd3d": {
   "x-mt": true
@@ -6938,6 +8100,75 @@
  "@s28cdff43bf": {
   "x-mt": true
  },
+ "s88adad8fe0": "Lülitumine · sisse ja välja",
+ "@s88adad8fe0": {
+  "x-mt": true
+ },
+ "s6d4279b12b": "Tumedam · heleduse liugur",
+ "@s6d4279b12b": {
+  "x-mt": true
+ },
+ "s53eb2643d4": "Nupp · lülitage tuli sisse",
+ "@s53eb2643d4": {
+  "x-mt": true
+ },
+ "s1bf09211ee": "Olek ikoon · erinevad ikoonid sisse ja välja",
+ "@s1bf09211ee": {
+  "x-mt": true
+ },
+ "sfada14dd42": "Olekutekst · sees või väljas",
+ "@sfada14dd42": {
+  "x-mt": true
+ },
+ "s6d9370f67a": "Sensorikaart",
+ "@s6d9370f67a": {
+  "x-mt": true
+ },
+ "s4652381971": "Olek ikoon · iga osariigi erinev ikoon",
+ "@s4652381971": {
+  "x-mt": true
+ },
+ "s722b3bc2f0": "Väljumine tekstina",
+ "@s722b3bc2f0": {
+  "x-mt": true
+ },
+ "s695fe25f79": "Number",
+ "@s695fe25f79": {
+  "x-mt": true
+ },
+ "s4875600579": "Lülitumine · juhtimine ja väljalülitamine",
+ "@s4875600579": {
+  "x-mt": true
+ },
+ "s844504f6ad": "Nupp · lülita sisse",
+ "@s844504f6ad": {
+  "x-mt": true
+ },
+ "s195198ec03": "Lülitumine · ventilaatori sisse ja välja",
+ "@s195198ec03": {
+  "x-mt": true
+ },
+ "s70850f7618": "Kiirus · liugur",
+ "@s70850f7618": {
+  "x-mt": true
+ },
+ "sa93ee87fcc": "Olek ikoon · iga osariigi erinev ikoon",
+ "@sa93ee87fcc": {
+  "x-mt": true
+ },
+ "sd6f2c54102": "Ava ja sulge",
+ "@sd6f2c54102": {
+  "x-mt": true
+ },
+ "scf6fc63fba": "Asend · liugur",
+ "@scf6fc63fba": {
+  "x-mt": true
+ },
+ "s9505c86692": "Olek ikoon · avatud või suletud",
+ "@s9505c86692": {
+  "x-mt": true
+ },
+ "s9c7e42cb7b": "Liugur",
  "sbcb95e1e78": "Märki ei aktsepteerita. Loo uus koduabilises.",
  "@sbcb95e1e78": {
   "x-mt": true
@@ -6946,28 +8177,49 @@
  "@s0b80dc2642": {
   "x-mt": true
  },
+ "seaf12c951e": "Vali, kuidas iga kaarti näidatakse",
+ "@seaf12c951e": {
+  "x-mt": true
+ },
+ "s7580e09086": "Valige, kas teave ilmub tekstina, ikoonina, gabariidina või trendina.",
+ "@s7580e09086": {
+  "x-mt": true
+ },
  "sf32b7f15d8": "kaamerad",
  "@sf32b7f15d8": {
   "x-mt": true
  },
+ "see4b3b0d04": "{p0} kaardid lisatud · {p1} liigutatud",
+ "@see4b3b0d04": {
+  "x-mt": true
+ },
  "sa7a829cefb": "Vali Home Assistanti seadmed",
  "sefdf8e3316": "Laadin seadmeid…",
- "s26583a1933": "Üks vaade toa kohta",
- "@s26583a1933": {
+ "s5dc9e225e6": "Lisa valitud seadmed ruumi",
+ "@s5dc9e225e6": {
+  "x-mt": true
+ },
+ "se40326f720": "Valige koht ja ruum",
+ "@se40326f720": {
+  "x-mt": true
+ },
+ "secf221c815": "Sobivate koduabiliste alad",
+ "@secf221c815": {
   "x-mt": true
  },
  "sb3e6b54bce": "Otsing nime või ID järgi",
  "@sb3e6b54bce": {
   "x-mt": true
  },
- "safedc10c48": "Kõik toad",
- "@safedc10c48": {
+ "sa0c97ca5b3": "HA-piirkond: kõik",
+ "@sa0c97ca5b3": {
   "x-mt": true
  },
  "s407f3f7a0c": "Ruumi ei ole",
  "@s407f3f7a0c": {
   "x-mt": true
  },
+ "sedb7b77645": "Kõik",
  "s140aba8cd7": "{p0} valgustit on Philips Hue valgustid",
  "s16aee2aa30": "Otse Hue Bridge’i kaudu reageerivad need kiiremini ja töötavad ilma Home Assistantita.",
  "s3816288db1": "Lisa Hue Bridge",
@@ -6994,10 +8246,8 @@
  },
  "s9f02ad954d": "Valve sees",
  "s8352b34316": "Valve sees (kodus)",
- "s49e6af4fbd": "Valve väljas",
  "s3dfa789b85": "HÄIRE",
  "s06273ba893": "Väljumisviivitus",
- "sfcf7462d8b": "Sisenemisviivitus",
  "s55142f0816": "Häire / avatud / liikumine",
  "s6f0481deb7": "Rahulik / suletud",
  "s4b77da40d6": "See seade (Molaplan)",
@@ -7011,6 +8261,22 @@
  "s12e38f800c": "Muutused ja vähemalt iga 15 min järel",
  "sa7c19cc4e2": "Muutused ja vähemalt kord tunnis",
  "sc0d4464ce2": "Logisid võib olla kuni 40.",
+ "s9e0a533922": "Sellel vaatel ei ole numbrilisi mõõtekaarte.",
+ "@s9e0a533922": {
+  "x-mt": true
+ },
+ "sa9d8de987c": "Sellel vaatel ei ole seadmekaarte, mida saaks sisse logida.",
+ "@sa9d8de987c": {
+  "x-mt": true
+ },
+ "sdec4f7ba2a": "Vali mõõdik",
+ "@sdec4f7ba2a": {
+  "x-mt": true
+ },
+ "sac8a8d5d30": "Seadme oleku valimine",
+ "@sac8a8d5d30": {
+  "x-mt": true
+ },
  "s7001f80c75": "Pole veel kaarte, mida logida.",
  "s25729ac0be": "Milline kaart?",
  "se93448dca9": "Sündmuste logi",
@@ -7290,14 +8556,7 @@
  "@s688d1308d7": {
   "x-mt": true
  },
- "s96feb2f60a": "See seade jääb alati koju - tee sellest sild",
- "@s96feb2f60a": {
-  "x-mt": true
- },
- "sb2a33a1ec4": "Hoidke selle laadimine Molaplaniga lahti. Teised seadmed ühenduvad QR-koodiga või logivad sisse samale kontole.",
- "@sb2a33a1ec4": {
-  "x-mt": true
- },
+ "sfe11a829aa": "Valikuline: määra see seade sillaks (ainult kodus alati sisse lülitatud seadmele)",
  "s1b9f4ae6d5": "Sild on teisel seadmel - ühendage see sellega",
  "@s1b9f4ae6d5": {
   "x-mt": true
@@ -7421,6 +8680,14 @@
  "@sac4debdb9c": {
   "x-mt": true
  },
+ "sa4c212af58": "Lisage koht ja ruum",
+ "@sa4c212af58": {
+  "x-mt": true
+ },
+ "s029600085e": "Seadmed lisatakse Molaplani ruumi. Koduabiliste alasid ei looda siin automaatselt.",
+ "@s029600085e": {
+  "x-mt": true
+ },
  "sfe5661e401": "Tühista valikud",
  "s2618555da0": "Vali kõik ({p0})",
  "@s2618555da0": {
@@ -7443,8 +8710,12 @@
  "@se7c68b3bed": {
   "x-mt": true
  },
- "sbc8469cce1": "Plaadid töötavad sinu koduvõrgus, et juhtida ükskõik kust, pane kodusild valmis.",
- "@sbc8469cce1": {
+ "sdd0d3eb5bf": "Kaardid töötavad selles võrgus. Kaugjuhtimispult võib kasutada seadme enda pilveteenust või ligipääsetavat kaugaadressi. Kodusilla on vaja ainult seadmetele, mis vajavad ligipääsu kohalikule võrgule; see sild peab jääma kohapeale.",
+ "@sdd0d3eb5bf": {
+  "x-mt": true
+ },
+ "s85493f09d6": "Kaugjuurdepääs: pilv, aadress või sild",
+ "@s85493f09d6": {
   "x-mt": true
  },
  "s4de5ee4441": "impordi",
@@ -7479,12 +8750,29 @@
  "@s0f696df379": {
   "x-mt": true
  },
+ "s8768d7061d": "Meeter",
+ "@s8768d7061d": {
+  "x-mt": true
+ },
  "sd8070dcde7": "+{p0} rohkem",
  "@sd8070dcde7": {
   "x-mt": true
  },
+ "sefefead6d2": "Kasuta võrgu mõõtmisena",
  "s0e776e1574": "Näita vähem",
  "@s0e776e1574": {
+  "x-mt": true
+ },
+ "sa94d3153cf": "Üksikuid koormusi ei valita. Muuda energiavoogu ja vali seadmed.",
+ "@sa94d3153cf": {
+  "x-mt": true
+ },
+ "s23e6b8779a": "Mõned valitud seadmed pole saadaval. Kontrolli seadme valikut.",
+ "@s23e6b8779a": {
+  "x-mt": true
+ },
+ "saa8bbebea8": "Mõnel seadmel ei ole võimsust ega nimivõimsust. Näidatakse nende lülitusolekut; mõõtmata osa kuvatakse hinnangulisena Muu kasutus, kui kogu kodukasutus on teada.",
+ "@saa8bbebea8": {
   "x-mt": true
  },
  "s2aaf585b6f": "Vali kaardi seadistustes näidatavad näidud.",
@@ -7571,6 +8859,30 @@
  "s22b661b08e": "Võimsus praegu · energia ja hind täna",
  "sb30ae5ae29": "Energia ja hind: {p0}",
  "s1de79b4241": "väärtus",
+ "seaf799cd05": "Kodune kasutamine miinus individuaalselt näidatud seadmed; mitte eraldi mõõtmine.",
+ "@seaf799cd05": {
+  "x-mt": true
+ },
+ "s6e3adeddf2": "Lülitu",
+ "@s6e3adeddf2": {
+  "x-mt": true
+ },
+ "s867b906dc2": "Lülita välja",
+ "@s867b906dc2": {
+  "x-mt": true
+ },
+ "sb51f566cf2": "Võimsuse mõõtmine või nimivõimsus ei ole saadaval.",
+ "@sb51f566cf2": {
+  "x-mt": true
+ },
+ "s2e8c5c3181": "võimsust ei mõõdeta",
+ "@s2e8c5c3181": {
+  "x-mt": true
+ },
+ "s7b0bc8e90f": "andmeid pole",
+ "@s7b0bc8e90f": {
+  "x-mt": true
+ },
  "scec6bf6cd3": "Faasid",
  "s63d5f7f387": "Faasid on ebaühtlaselt koormatud: {p0} kõige rohkem, vahe {p1}.",
  "sb375780835": "Faasid on tasakaalus (vahe {p0}).",
@@ -7584,6 +8896,10 @@
  "s6631dd4cc3": "Energiamõõtja, mitte tarbiv seade. Seda saab kasutada võrgumõõtmisena või näidata seda ikkagi seadmena, mis on märgitud mõõtjaks.",
  "sf43fda9dad": "ajal (hinnanguline)",
  "@sf43fda9dad": {
+  "x-mt": true
+ },
+ "s749060957f": "Võimsust ei mõõdeta ega hinnata.",
+ "@s749060957f": {
   "x-mt": true
  },
  "s036ab2e742": "Mõõdetud võimsus",
@@ -7604,12 +8920,21 @@
   "x-mt": true
  },
  "s737f142c48": "3 faasi",
- "sdda3018439": "Leiti kolm faasi",
- "sf3fe5a0c52": "Täida L1–L3",
+ "sacb83a0bc9": "Leiti terve saidi kolmefaasiline lugemine",
+ "@sacb83a0bc9": {
+  "x-mt": true
+ },
+ "sd81c68dd53": "L1–L3 kokku kasutamine",
+ "@sd81c68dd53": {
+  "x-mt": true
+ },
  "s083754ccd4": "{p0} – faasi võimsus",
  "sda9a1f7968": "Pööra {p0} märk",
  "s3d36c35e44": "Kui see faas näitab müüki positiivsena.",
- "sb3cb340ba1": "Võrgu võimsus on faaside summa. Kui faas puudub või ei uuene, näidatakse summat osalisena (*).",
+ "s027853f63d": "Kogu tegevuskoha võrguvõimsus on faaside L1, L2 ja L3 summa. Kui faas puudub või ei uuene, näidatakse koguvõimsus osalisena (*).",
+ "@s027853f63d": {
+  "x-mt": true
+ },
  "sef19b9c914": "Võrguvõimsus",
  "@sef19b9c914": {
   "x-mt": true
@@ -7699,15 +9024,22 @@
  "@scb742074fc": {
   "x-mt": true
  },
- "sa5564fdf2d": "Üksikute seadmete näitamine kodu kõrval. Püsitoiteallikaga seadme (nt kütteseade, saun või pump) puhul saab määrata lülitikaardi seadistustes nimivõimsuse (täiustatud); selle kasutamine näitab siis hinnangulist väärtust (≈).",
- "@sa5564fdf2d": {
+ "s3172caa3c9": "Seadmed · {p0} valitud",
+ "@s3172caa3c9": {
+  "x-mt": true
+ },
+ "s5fc06a907c": "Märkige seadmed, mida soovite näidata üksiktarbijatena. Valitud seade jääb sisselülitamise ajal nähtavaks. Püsitoitega seadme (nt kütteseade, saun, pump) puhul määrake lülitikaardi seadistustes nimivõimsus (täiustatud); seejärel kuvatakse kasutamine hinnangulisena (≈).",
+ "@s5fc06a907c": {
   "x-mt": true
  },
  "s16e6172f72": "Ei ole veel seadmeid, mis annaksid teada võimsusest.",
  "@s16e6172f72": {
   "x-mt": true
  },
- "sefefead6d2": "Kasuta võrgu mõõtmisena",
+ "s39fcf3dc95": "Eraldi W-andur asendab lüliti nimivõimsuse hinnangut.",
+ "@s39fcf3dc95": {
+  "x-mt": true
+ },
  "s5b72e0dd48": "Liikuvad voolupunktid",
  "@s5b72e0dd48": {
   "x-mt": true
@@ -7739,12 +9071,9 @@
  "s988822b6af": "Kliimaseade",
  "s89f721b8bc": "Pump",
  "sec0a5085e5": "Kohvimasin",
- "sb6c23efd84": "Värvid",
  "s0a1d4b60b7": "Erksad",
  "s33864f6888": "Pehmed",
  "sec7195c992": "Teema värvid",
- "sb81e7ad734": "Taust",
- "sb727b512bb": "Kaart",
  "sc108a932a2": "Läbipaistev",
  "s8c0a1eff26": "Oma värv",
  "sba2d136159": "Rohkem välimuse seadeid",
@@ -7773,7 +9102,6 @@
  "s6b2ed1dd31": "Lõppes",
  "sa7e8a5c23b": "Kestab või lõpuaeg teadmata",
  "s9909138be0": "Põhjus",
- "s93b4695981": "Valve sees",
  "s489ed73bfa": "Valve sees (kodus)",
  "s1ba2cffb00": "Väljumisviivitus – valve lülitub sisse",
  "s2b765e2c1f": "Sisenemisviivitus – sisesta PIN",
@@ -8111,6 +9439,16 @@
  "@s02402a38eb": {
   "x-mt": true
  },
+ "s18d768c11c": "Liikumine lülitab pimedas tuled sisse",
+ "s4cb2376dd6": "Valitud tuled lülituvad sisse, kui liikumisandur tuvastab hämaras või pimedas liikumise. Vajab kodu asukohta.",
+ "sadbf396c75": "Vähenda öösel ventilaatori kiirust",
+ "s9827d9f568": "Seab valitud ventilaatori kiiruseks kell 22.00 25%. Muuda aega ja kiirust automaatika seadetes.",
+ "scc2712019f": "Alanda öösel kütte sihttemperatuuri",
+ "sb35c8c0de2": "Seab valitud termostaadi seadearvuks kell 22.00 18°. Muuda aega ja temperatuuri automaatika seadetes.",
+ "s341fcbe7d3": "Lülita küte ööseks välja",
+ "s009ac6a65d": "Lülitab valitud kütteseadme kell 23.00 välja. Muuda aega automaatika seadetes.",
+ "sca658746b0": "Lülita küte hommikul sisse",
+ "s17f1d27c34": "Lülitab valitud kütteseadme kell 06.00 sisse. Muuda aega automaatika seadetes.",
  "s386fda8330": "Kõik maha kell 23:00",
  "@s386fda8330": {
   "x-mt": true
@@ -8197,6 +9535,10 @@
  },
  "sc797ab9c4c": "Tere hommikust",
  "@sc797ab9c4c": {
+  "x-mt": true
+ },
+ "sd22b57977b": "Lülitage tuled pärast viivitust välja",
+ "@sd22b57977b": {
   "x-mt": true
  },
  "scec02139b6": "Kaart kadunud",
@@ -8333,7 +9675,6 @@
  "@s991d0c0cdc": {
   "x-mt": true
  },
- "see129fb410": "heledus",
  "sc8b1b10046": "värvustemperatuur",
  "@sc8b1b10046": {
   "x-mt": true
@@ -8349,10 +9690,6 @@
  },
  "s37f61ae645": "praegune",
  "@s37f61ae645": {
-  "x-mt": true
- },
- "s68e711123b": "temperatuur",
- "@s68e711123b": {
   "x-mt": true
  },
  "s736646b3b0": "ja niiskus",
@@ -8471,10 +9808,6 @@
   "x-mt": true
  },
  "s8c8b6cb6d4": "On/off",
- "s695fe25f79": "Number",
- "@s695fe25f79": {
-  "x-mt": true
- },
  "s9abc332fb8": "Tuujaseade {p0} ei ole selles ühenduses",
  "@s9abc332fb8": {
   "x-mt": true
@@ -9613,6 +10946,10 @@
  "s64d4364336": "disarmed=Off;armed_away=Armed;armed_home=Home;armed_night=Night;triggered=ALARM;arming=Arming",
  "s73720edff0": "playing=Playing;paused=Paused;idle=Idle;on=On;off=Off;standby=Standby;buffering=Buffering;unavailable=Unavailable",
  "s2df1d5947c": "cleaning=Cleaning;docked=Docked;returning=Returning;idle=Idle;paused=Paused;error=ERROR",
+ "s68818a03d7": "sihtniiskus",
+ "@s68818a03d7": {
+  "x-mt": true
+ },
  "s5b1e227dc4": "on=Sees;off=Väljas",
  "s2525f9a4f5": "Soome on üks piirkond (FI). Rootsis ja Norras sõltub see sellest, kus te elate.",
  "@s2525f9a4f5": {
@@ -9690,10 +11027,14 @@
  "@s6270faf138": {
   "x-mt": true
  },
+ "sf0a8a9a3c7": "Vaikimisi: TCP 1883, TLS 8883. WebSocketi jaoks sisesta maakleri WebSocketi port.",
  "s7e461faf91": "Leia see ruuteri seadmete nimekirjast või seadme rakendusest. Samuti võid puudutada nuppu \"Otsi võrku\".",
  "@s7e461faf91": {
   "x-mt": true
  },
+ "s65f3bdd9d0": "TCP · 1883, krüptimata",
+ "saba091e323": "TLS · 8883, krüptitud",
+ "s8a95fc316e": "WebSocket · kohandatud port",
  "saf4b222a68": "Seadme IP-aadress",
  "s1bbea216af": "ESP32-CAM-kaamera",
  "@s1bbea216af": {
@@ -9857,6 +11198,8 @@
  "@s53e472c976": {
   "x-mt": true
  },
+ "sf0c151d02c": "Ühendusviis",
+ "s95c9c32bdb": "Vali maakleri kasutatav ühendusviis.",
  "s29aff3d2a0": "MQTT kasutajanimi",
  "@s29aff3d2a0": {
   "x-mt": true
@@ -10066,14 +11409,8 @@
   "x-mt": true
  },
  "s501a17e478": "Sees, kui Bluetoothi loeb kodusild (nt alati sees olev seade anduri lähedal).",
- "s3330126b01": "Ventilatsiooniseade või soojuspump (Modbus TCP)",
- "@s3330126b01": {
-  "x-mt": true
- },
- "sc16ab2836c": "Temperatuurid, ventilaatori kiirus ja seadistused. Valmis registrikaardid kaubamärkidele (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia) – kontrolli oma käsiraamatust.",
- "@sc16ab2836c": {
-  "x-mt": true
- },
+ "s75b72141bd": "Ventilatsiooniseade või soojuspump (Modbus)",
+ "s46801b2f12": "Temperatuurid, ventilaatori kiirus ja seaded. Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia ja Zehnder registrikaardid – kontrolli seadme juhendit.",
  "sb75966bb58": "Ühiku või lüüsi IP",
  "@sb75966bb58": {
   "x-mt": true
@@ -10476,8 +11813,8 @@
  "@s6ac1068052": {
   "x-mt": true
  },
- "sa163739d18": "Tühi = vaikimisi (Modbus 502, SolarEdge 1502, Huawei inverter Wi-Fi 6607).",
- "@sa163739d18": {
+ "sd786c6ba1e": "Tühi = vaikimisi. SolarEdge proovib porte 1502 ja 502; Huawei inverter Wi-Fi: 6607; teised Modbusi seadmed kasutavad tavaliselt 502.",
+ "@sd786c6ba1e": {
   "x-mt": true
  },
  "s58f0665e29": "Modbus unit id",
@@ -10891,10 +12228,6 @@
  "@s3ddc69fd91": {
   "x-mt": true
  },
- "sa0c950bdca": "Ei vasta",
- "@sa0c950bdca": {
-  "x-mt": true
- },
  "sc3b0eaf426": "Vastan",
  "@sc3b0eaf426": {
   "x-mt": true
@@ -11242,8 +12575,8 @@
  "@s1cb0924dc9": {
   "x-mt": true
  },
- "s1345214178": "SolarEdge inverter, arvesti ja aku üle SunSpec Modbus teie võrgus (port 1502).",
- "@s1345214178": {
+ "s4aef5970ce": "SolarEdge inverter, arvesti ja aku SunSpec Modbusi kohal. Vaikeport on mudeliti erinev; Molaplan proovib porte 1502 ja 502.",
+ "@s4aef5970ce": {
   "x-mt": true
  },
  "s1f7b006036": " Modbus TCP lubamine SetApp: komisjonindamine → teatis → Modbus TCP.",
@@ -13385,82 +14718,119 @@
  "@s06444f278d": {
   "x-mt": true
  },
- "sa9b5ce3739": "KOHAD JA TOAD",
- "s9343a762d5": "Uus asukoht",
- "sfe46346396": "Ajakavad vajavad kodusilda või muud alati töötavat kontrollerit. Kütteseade võib asuda mujal, kui sellele pääseb ligi pilveteenuse või kaug-aadressi kaudu.",
- "sfe11a829aa": "Valikuline: määra see seade sillaks (ainult kodus alati sisse lülitatud seadmele)",
- "sd44c35f2c1": "Lisa koht",
- "s752fce05a3": "Kõik kohad",
- "s987911fbe8": "Ruumi seaded",
- "s0b2e9ee675": "Nimeta tuba ümber",
- "s0569a8d840": "Kustuta tuba",
- "se316c06fbe": "Vali selle koha kodusild",
- "sda57de9408": "Praegune koht",
- "s3d14f5c9af": "Kas teisaldada kodusild?",
- "s72f6e32de3": "Kodusild ühendatakse selle kohaga. Vana koha toad ja seadmed säilivad.",
- "sa2729727cd": "Sellel kontol pole veel kodusildu.",
- "s647143233f": "Koht ilma kodusillata",
- "s426f2aa2a9": "Kodusild on selle kohaga ühendatud",
- "sad660dff3c": "Ühenda kodusild selle kohaga",
- "s70595d5b16": "Vaheta selle koha kodusilda",
- "s7c2c0a1399": "Lisa tuba",
- "s9abb1f164b": "Selles kohas pole veel tube.",
- "sb33a3320ba": "Uus tuba",
- "s2dedf0194b": "Nimeta koht ümber",
- "s163234bfd1": "Kas eemaldada kodusild?",
- "se0a404631e": "Tuba",
- "s8d3da60113": "Kodusild puudub",
- "sc58908eea2": "Tube",
- "s01b7023f0b": "Paanid",
- "sdd571b590b": "Seadmed",
- "s3c7f9134ea": "Kohad",
- "sa3870937a3": "KOKKUVÕTE",
- "sddb03e2dc9": "Muuda tuba",
- "s996225913a": "KOHAD",
- "sc90d30c56d": "Kuhu seade lisada?",
- "sbc57c2b885": "Selles ruumis pole veel seadmeid.",
- "s655251c0f6": "Selles asukohas pole veel seadmeid.",
- "s352eb0e4bb": "Ühenda esmalt kodusillaga.",
- "se48da83ab5": "Millisesse kohta need ruumid kuuluvad?",
- "s4fc10535ed": "Kodusilda pole määratud",
- "s25b4f65acd": "Selle kodusilla asukoht",
- "s5fb4476db1": "Määratud on teine kodusild",
- "s3f6ac1cbe5": "Loo uus asukoht",
- "s56881dea1d": "Uue asukoha nimi",
- "s885f66977f": "Kas muuta selle asukoha kodusilda?",
- "s1bb8347275": "Valitud kodusild määratakse siia. Praegune kodusild eemaldatakse, kuid ruumid ja seadmed jäävad alles.",
- "sec76a8e4ad": "Taastati valitud asukohta: {p0} ruumi",
- "sf360abb500": "Kodussilla kaudu",
- "sab1c3db144": "Kaardid",
- "s471dd9b52f": "silla kaudu",
- "s8bce6fe492": "kaarte",
- "sbb14cf86c8": "Ahenda külgmenüü",
- "s5b92930a9d": "Leiti {p0} tuntud seadet; {p1} saab lisada. Vali seade ja Molaplan otsib selle kaardid.",
- "s18d768c11c": "Liikumine lülitab pimedas tuled sisse",
- "s4cb2376dd6": "Valitud tuled lülituvad sisse, kui liikumisandur tuvastab hämaras või pimedas liikumise. Vajab kodu asukohta.",
- "sadbf396c75": "Vähenda öösel ventilaatori kiirust",
- "s9827d9f568": "Seab valitud ventilaatori kiiruseks kell 22.00 25%. Muuda aega ja kiirust automaatika seadetes.",
- "scc2712019f": "Alanda öösel kütte sihttemperatuuri",
- "sb35c8c0de2": "Seab valitud termostaadi seadearvuks kell 22.00 18°. Muuda aega ja temperatuuri automaatika seadetes.",
- "s341fcbe7d3": "Lülita küte ööseks välja",
- "s009ac6a65d": "Lülitab valitud kütteseadme kell 23.00 välja. Muuda aega automaatika seadetes.",
- "sca658746b0": "Lülita küte hommikul sisse",
- "s17f1d27c34": "Lülitab valitud kütteseadme kell 06.00 sisse. Muuda aega automaatika seadetes.",
- "s75b72141bd": "Ventilatsiooniseade või soojuspump (Modbus)",
- "s46801b2f12": "Temperatuurid, ventilaatori kiirus ja seaded. Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia ja Zehnder registrikaardid – kontrolli seadme juhendit.",
- "sd9815d4223": "Home Assistant pole vajalik. Molaplan otsib seadmeid otse sellest kohtvõrgust.",
- "sf78aafd0ec": "Olekute nimed",
- "sdfaa19b672": "Iga oleku ikoonid",
- "s3a5cf8303d": "Vali igale nimetatud olekule ikoon. Tühi valik kasutab kaardi põhiikooni.",
- "s95c9c32bdb": "Vali maakleri kasutatav ühendusviis.",
- "sf0a8a9a3c7": "Vaikimisi: TCP 1883, TLS 8883. WebSocketi jaoks sisesta maakleri WebSocketi port.",
- "sf0c151d02c": "Ühendusviis",
- "s65f3bdd9d0": "TCP · 1883, krüptimata",
- "saba091e323": "TLS · 8883, krüptitud",
- "s8a95fc316e": "WebSocket · kohandatud port",
- "s6b0e0aeb3a": "Kuva mitut seadet kompaktses olekunimekirjas.",
- "sc8ecca8d68": "Kuva valitud seadmeid ja nende olekuid kompaktses loendis.",
- "s459297a847": "Kaardi stiil ja rühmitamine",
- "s0510ffc7e6": "Paigutus ja mallid",
- "sbe81083b31": "Kaardi seaded"
+ "sd94da20d5f": "Võimsus!",
+ "@sd94da20d5f": {
+  "x-mt": true
+ },
+ "sab5d501c70": "Kasutamine täna",
+ "@sab5d501c70": {
+  "x-mt": true
+ },
+ "s774cbd6947": "Puhas · tuul 3 m/s",
+ "@s774cbd6947": {
+  "x-mt": true
+ },
+ "s0e84384432": "Mon",
+ "@s0e84384432": {
+  "x-mt": true
+ },
+ "sdcb7d01c0e": "Tue",
+ "@sdcb7d01c0e": {
+  "x-mt": true
+ },
+ "s99e64d0ff1": "Wed",
+ "@s99e64d0ff1": {
+  "x-mt": true
+ },
+ "sc5f40c7f79": "Thu",
+ "@sc5f40c7f79": {
+  "x-mt": true
+ },
+ "s9a5c933278": "Hallis",
+ "@s9a5c933278": {
+  "x-mt": true
+ },
+ "s747066ab42": "Laadimine",
+ "@s747066ab42": {
+  "x-mt": true
+ },
+ "safd77a08e9": "Kuumeneb",
+ "@safd77a08e9": {
+  "x-mt": true
+ },
+ "s41ec272e1e": "Odav tund · 3.1 c/kWh",
+ "@s41ec272e1e": {
+  "x-mt": true
+ },
+ "s69d5e714b8": "Temp",
+ "@s69d5e714b8": {
+  "x-mt": true
+ },
+ "s30f108c9d1": "Suletud",
+ "@s30f108c9d1": {
+  "x-mt": true
+ },
+ "sca62287427": "Tekst ei ole kehtiv JSON.",
+ "@sca62287427": {
+  "x-mt": true
+ },
+ "sdd11e8981a": "Oodati JSON-i objekti.",
+ "@sdd11e8981a": {
+  "x-mt": true
+ },
+ "s5d09dba00f": "Siin pole mingit pilku.",
+ "@s5d09dba00f": {
+  "x-mt": true
+ },
+ "s5a212ded88": "Klaas",
+ "se27aea3679": "Rõhk",
+ "s497121dfc1": "Kontuur",
+ "sc9d198aa37": "Lame",
+ "s1c17451189": "Keskel",
+ "s77332c81f1": "Laiali",
+ "s7232b807c9": "Üleminek",
+ "s80e6b07e6b": "Puudub",
+ "s17f2bb6261": "Värvipalett",
+ "s8f1ef59761": "Ilm (määra kodu asukoht)",
+ "s0b06a99123": "Nupp või stseen",
+ "s58ac21aeab": "Niiskusandur",
+ "scd1800f6a2": "Õhukvaliteet (CO₂)",
+ "s5d3135b1ba": "Võimsusmõõtur",
+ "s1ff04a6daf": "Energiamõõtur (kWh)",
+ "se627455680": "Häireandur",
+ "s4eb65de0c1": "Kodu – ülevaade",
+ "s56a8ee270c": "Kell, ilm, võtmenäidud, tuled ja kaamera lühidalt.",
+ "@s56a8ee270c": {
+  "x-mt": true
+ },
+ "s835d674495": "Energiavoog, võimsus ringidena, elektrihind ja tarbimine.",
+ "scccdf6893d": "Seinapaneel",
+ "s4b5e3e33f8": "Suur kell ja selged kaardid seinale paigaldatud ekraanile. Valmistatud täisekraanirežiimi jaoks.",
+ "@s4b5e3e33f8": {
+  "x-mt": true
+ },
+ "s49903bb8d4": "Kaamera pildid suurte kaartidena, mille all on kiired nupud.",
+ "@s49903bb8d4": {
+  "x-mt": true
+ },
+ "sb60264aecd": "Küte ja õhukvaliteet",
+ "s802a051784": "Küte, termostaadid, temperatuur ja õhu kvaliteet rõngastena.",
+ "@s802a051784": {
+  "x-mt": true
+ },
+ "s75f2a0ecb3": "Küte ja õhk",
+ "s9a808b65ee": "Minimalistlik",
+ "s6f243fdcee": "Rahulik: kell, ilm ja mõned võtmenäidud visandatud kaartidel.",
+ "@s6f243fdcee": {
+  "x-mt": true
+ },
+ "s21bc7ba8e2": "Tume öö",
+ "sae699c915e": "Violetne klaaskaardi vaade: tuled, kell, ilm ja kaamera.",
+ "@sae699c915e": {
+  "x-mt": true
+ },
+ "s93cc7b53b6": "Värske valgusvaade: küte, tuled, gabariidid ja elektrihind.",
+ "@s93cc7b53b6": {
+  "x-mt": true
+ }
 }

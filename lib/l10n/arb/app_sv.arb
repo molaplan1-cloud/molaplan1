@@ -655,67 +655,260 @@
  "@s9eb77670df": {
   "x-mt": true
  },
- "scb28b11e70": "Ny vy",
- "s1f9799af4e": "t.ex. stuga",
- "@s1f9799af4e": {
+ "s0510ffc7e6": "Layout och mallar",
+ "sb5ae2cc1b7": "Mallar och utseende",
+ "s3b833041db": "Mallar med levande förhandsvisningar, färger, kortstil och full skärm.",
+ "@s3b833041db": {
   "x-mt": true
  },
- "s3a13f9d077": "Rename Dashboard",
- "@s3a13f9d077": {
+ "sf43df605ca": "Redogjorda layouter",
+ "@sf43df605ca": {
   "x-mt": true
  },
- "sa5bf37213b": "Radera Dashboard?",
- "@sa5bf37213b": {
+ "s45271e0df8": "Rekommenderad layout",
+ "@s45271e0df8": {
+  "x-mt": true
+ },
+ "sdef003b842": "Passa kortstorlekar till deras innehåll. Kort och deras order förblir densamma.",
+ "@sdef003b842": {
+  "x-mt": true
+ },
+ "s8f51e68807": "Kompakt kontrollpanel",
+ "@s8f51e68807": {
+  "x-mt": true
+ },
+ "s58fe624e8c": "Mindre kontroller med viktiga mätningar och diagram hålls breda.",
+ "@s58fe624e8c": {
+  "x-mt": true
+ },
+ "s49aafd1d9e": "Showcase vy",
+ "@s49aafd1d9e": {
+  "x-mt": true
+ },
+ "s08c22b29f5": "Stort väder, kamera, energi och diagramkort.",
+ "@s08c22b29f5": {
+  "x-mt": true
+ },
+ "sd0a7799ef7": "Kort arrangemang",
+ "@sd0a7799ef7": {
+  "x-mt": true
+ },
+ "sc3b95c4a78": "Horisontell stack",
+ "@sc3b95c4a78": {
+  "x-mt": true
+ },
+ "saa8dbc54b6": "Vertikal stack",
+ "@saa8dbc54b6": {
+  "x-mt": true
+ },
+ "sb8ef66c33e": "Grid",
+ "@sb8ef66c33e": {
+  "x-mt": true
+ },
+ "s5aaf012537": "Kort sida vid sida. Rulla raden horisontellt.",
+ "@s5aaf012537": {
+  "x-mt": true
+ },
+ "s3d0c0fd070": "Ett kort per rad. Lätt att läsa på telefoner och surfplattor.",
+ "@s3d0c0fd070": {
+  "x-mt": true
+ },
+ "sa8d5abe27a": "Kort flödar in i rader för att passa skärmen.",
+ "@sa8d5abe27a": {
+  "x-mt": true
+ },
+ "sbc425a54b7": "Layout tillämpas. Du kan flytta och ändra storlek kort i den här vyn.",
+ "@sbc425a54b7": {
+  "x-mt": true
+ },
+ "s7c2c0a1399": "Lägg till rum",
+ "sefe12e13dd": "t.ex. vardagsrum eller kök",
+ "@sefe12e13dd": {
+  "x-mt": true
+ },
+ "s9343a762d5": "Ny plats",
+ "s670987917b": "e.g. Hem, stuga eller Warehouse",
+ "@s670987917b": {
+  "x-mt": true
+ },
+ "s2dedf0194b": "Byt namn på platsen",
+ "sfac47eec9b": "Denna hembro är inte på kontot.",
+ "@sfac47eec9b": {
+  "x-mt": true
+ },
+ "s2dcc20cd68": "Rename Home Bridge",
+ "@s2dcc20cd68": {
+  "x-mt": true
+ },
+ "s0043037af2": "t.ex. Warehouse bridge",
+ "@s0043037af2": {
+  "x-mt": true
+ },
+ "s163234bfd1": "Koppla från hemcentralen?",
+ "sdc37e547c8": "Platsen, rummen och enheterna kommer att förbli. Fjärrkontroll genom denna hembro kommer att kopplas från denna plats.",
+ "@sdc37e547c8": {
+  "x-mt": true
+ },
+ "s809d0eb368": "Avbryt",
+ "s6bd5ef719c": "Unlink",
+ "@s6bd5ef719c": {
+  "x-mt": true
+ },
+ "sa2729727cd": "Det finns inga hemcentraler på det här kontot än.",
+ "se316c06fbe": "Välj hemcentral för den här platsen",
+ "sda57de9408": "Nuvarande plats",
+ "s81e03bb306": "Ändra platsens hembro?",
+ "@s81e03bb306": {
+  "x-mt": true
+ },
+ "s05812cbd24": "Den valda bron kommer att tilldelas här. Den aktuella bron kommer att vara olämplig; rum och enheter kommer att förbli.",
+ "@s05812cbd24": {
+  "x-mt": true
+ },
+ "s59a1439922": "Förändring",
+ "@s59a1439922": {
+  "x-mt": true
+ },
+ "s3d14f5c9af": "Flytta hemcentralen?",
+ "s72f6e32de3": "Hemcentralen kopplas till den här platsen. Det gamla ställets rum och enheter finns kvar.",
+ "s0f7b2c3387": "Flytta bro",
+ "@s0f7b2c3387": {
+  "x-mt": true
+ },
+ "s9559e8d818": "Ta bort eller flytta denna platsens enheter först.",
+ "@s9559e8d818": {
+  "x-mt": true
+ },
+ "sb4e09777fe": "Radera plats?",
+ "@sb4e09777fe": {
+  "x-mt": true
+ },
+ "sc1845eb440": "Radera",
+ "s625e68a44c": "Denna plats har enheter. Flytta eller ta bort dem först.",
+ "@s625e68a44c": {
+  "x-mt": true
+ },
+ "s9870674404": "Var ska enheten läggas till?",
+ "@s9870674404": {
+  "x-mt": true
+ },
+ "s8d3da60113": "Ingen hemcentral",
+ "s426f2aa2a9": "Hemcentralen är kopplad till den här platsen",
+ "sb38b582dab": "Hembrygga",
+ "sdb19665380": "Vilket rum ska innehålla enheten?",
+ "@sdb19665380": {
+  "x-mt": true
+ },
+ "s0b2e9ee675": "Byt namn på rum",
+ "sc1714a3f0e": "Lägg till ett rum till denna plats först.",
+ "@sc1714a3f0e": {
+  "x-mt": true
+ },
+ "sc7208fd916": "Välj ett rum att redigera",
+ "@sc7208fd916": {
+  "x-mt": true
+ },
+ "s4a56b76170": "Radera rummet?",
+ "@s4a56b76170": {
   "x-mt": true
  },
  "s10671afc00": "\"{p0}\" och dess {p1} kakel kommer att raderas.",
  "@s10671afc00": {
   "x-mt": true
  },
- "sc1845eb440": "Radera",
- "s897761b5f4": "Dashboard \"{p0}\" raderad",
- "@s897761b5f4": {
+ "sf1ec3373f8": "Rum \"{p0}\" raderat",
+ "@sf1ec3373f8": {
   "x-mt": true
  },
- "scc5cf9957d": "Välj kakeltyp",
- "@scc5cf9957d": {
+ "safedc10c48": "Alla rum",
+ "@safedc10c48": {
+  "x-mt": true
+ },
+ "s987911fbe8": "Rumsinställningar",
+ "s0569a8d840": "Ta bort rum",
+ "s0aa0298041": "Lägg till i den här vyn",
+ "@s0aa0298041": {
   "x-mt": true
  },
  "s7cf6340503": "Ny enhet med färdiga kort",
- "se6ca707cf3": "Lättast: Shelly, ESP32-CAM, Home Assistant",
- "@se6ca707cf3": {
+ "s6ccc421a91": "Hitta enheter på ditt nätverk eller lägg till en anslutning.",
+ "@s6ccc421a91": {
   "x-mt": true
  },
- "s0789f5f14f": "DASHBOARDS",
- "sedb7b77645": "Alla",
+ "sb8939b24f1": "Lägg till ett kort eller en service...",
+ "@sb8939b24f1": {
+  "x-mt": true
+ },
+ "s7ab9bb51d7": "Rubriker, text, datum, klocka, väder, elpris och andra kort.",
+ "@s7ab9bb51d7": {
+  "x-mt": true
+ },
+ "s050f388323": "Enhetskort",
+ "@s050f388323": {
+  "x-mt": true
+ },
+ "sb907842e14": "Home bridge kopplad",
+ "@sb907842e14": {
+  "x-mt": true
+ },
+ "sc58908eea2": "Rum",
+ "sdd571b590b": "Enheter",
+ "s471dd9b52f": "via bron",
+ "s8bce6fe492": "kort",
+ "s93b7a5a590": "Expandera sidebar",
+ "@s93b7a5a590": {
+  "x-mt": true
+ },
+ "sbb14cf86c8": "Minimera sidomenyn",
+ "s996225913a": "PLATSER",
+ "s752fce05a3": "Alla platser",
+ "s4629a1695c": "Menyn",
+ "@s4629a1695c": {
+  "x-mt": true
+ },
+ "sd04d0c5e00": "Unlink home bridge",
+ "@sd04d0c5e00": {
+  "x-mt": true
+ },
+ "s6201e453a8": "Ta bort tom plats",
+ "@s6201e453a8": {
+  "x-mt": true
+ },
+ "sa3870937a3": "SAMMANFATTNING",
+ "s3c7f9134ea": "Platser",
+ "sf360abb500": "Via hembron",
+ "sab1c3db144": "Kort",
+ "s2acab0eccd": "Klar",
+ "sd44c35f2c1": "Lägg till en plats",
  "s78d94155f1": "Anslutningar",
+ "s49de879696": "Energi",
  "se9ca7cb470": "Automatiseringar",
  "@se9ca7cb470": {
   "x-mt": true
  },
  "s798f7b2876": "Smart uppvärmning",
- "s356d822497": "av",
  "s41bb837a83": "Meddelanden och påminnelser",
  "@s41bb837a83": {
   "x-mt": true
  },
- "s49de879696": "Energi",
+ "s2b6f77fa62": "Loggar och trender",
  "s1da81fd6c3": "Inställningar",
- "s59622d792b": "Byt namn",
- "sfb3e3c456c": "Delete Dashboard",
- "@sfb3e3c456c": {
+ "s0dd3c31c39": "Denna plats har inga rum ännu.",
+ "@s0dd3c31c39": {
   "x-mt": true
  },
- "s2acab0eccd": "Klar",
- "s187d328bb1": "Redigera",
+ "s59622d792b": "Byt namn",
+ "sddb03e2dc9": "Redigera rum",
  "s71af34b8e9": "Tom vy",
  "s6a210970eb": "Din enhet plattor visas här: temperaturer, växlar, kameror och genvägar. Börja med att lägga till en enhet.",
  "@s6a210970eb": {
   "x-mt": true
  },
- "s4229fb4103": "Lägg till din första enhet",
- "s41c3cebc48": "Lägg till enhet",
- "s147f47be4c": "Lägg till kort",
+ "sf806d71a4a": "Lägg till en enhet eller ett kort",
+ "@sf806d71a4a": {
+  "x-mt": true
+ },
+ "sbe81083b31": "Kortinställningar",
  "sf67e0d5752": "Radera kortet?",
  "s97f46743e0": "Tile \"{p0}\" raderad",
  "@s97f46743e0": {
@@ -740,7 +933,6 @@
  "@s750ed8d878": {
   "x-mt": true
  },
- "s809d0eb368": "Avbryt",
  "sa39e78050c": "Välj Välj Välj Välj",
  "@sa39e78050c": {
   "x-mt": true
@@ -765,12 +957,68 @@
  "@sfc846c4cc5": {
   "x-mt": true
  },
+ "sa8998ed3d1": "Färdig mall",
+ "s2666cbb0d7": "Hem, energi, väggpanel, kameror ... Live förhandsgranskning som fyller sig med dina enheter.",
+ "@s2666cbb0d7": {
+  "x-mt": true
+ },
  "s1b359d69e2": "Skapa automatisering",
  "@s1b359d69e2": {
   "x-mt": true
  },
  "sf00aa23cf6": "När... gör: lampor vid solnedgången, en läckagevarning, de billigaste timmarna, skript och scener.",
  "@sf00aa23cf6": {
+  "x-mt": true
+ },
+ "s5f834e4528": "Lägga till ett kort i vyn",
+ "@s5f834e4528": {
+  "x-mt": true
+ },
+ "s1b1b0241ce": "Heading",
+ "@s1b1b0241ce": {
+  "x-mt": true
+ },
+ "s34900f9d58": "Texttext",
+ "@s34900f9d58": {
+  "x-mt": true
+ },
+ "s9b3cf7d503": "Bild",
+ "@s9b3cf7d503": {
+  "x-mt": true
+ },
+ "s06778e7866": "Kalender",
+ "@s06778e7866": {
+  "x-mt": true
+ },
+ "sea20bbd75c": "Karta",
+ "@sea20bbd75c": {
+  "x-mt": true
+ },
+ "sff11f5be29": "Datum",
+ "@sff11f5be29": {
+  "x-mt": true
+ },
+ "s802a34b55c": "Klockan",
+ "@s802a34b55c": {
+  "x-mt": true
+ },
+ "saec341187a": "Stor klocka",
+ "safd53f8d13": "Statusrad",
+ "s176ffe98f2": "Snabbknappar",
+ "s6f1f6c465e": "Uppgiftslista",
+ "@s6f1f6c465e": {
+  "x-mt": true
+ },
+ "sc29c33cc64": "Entities",
+ "@sc29c33cc64": {
+  "x-mt": true
+ },
+ "s6d7039294f": "Entity filter",
+ "@s6d7039294f": {
+  "x-mt": true
+ },
+ "s9684286457": "Villkor",
+ "@s9684286457": {
   "x-mt": true
  },
  "s3c98732a8c": "Mätare",
@@ -1009,6 +1257,10 @@
  "se1174af557": "Del av mätare (valfritt)",
  "se12fc46923": "Ingen",
  "s9773c92c92": "Energi och kostnader",
+ "s16d0370c48": "Plats",
+ "@s16d0370c48": {
+  "x-mt": true
+ },
  "s43dead6994": "Elavtal",
  "sa62dd794ce": "Månad",
  "s6b2ebe5aca": "Välj dina mätare först",
@@ -1048,7 +1300,7 @@
  "sdeaa5ad900": "Nattel",
  "se93c7bcd86": "Fast avgift (el)",
  "sb7937e4b91": "Elnät",
- "s0f89840226": "Enkeltariff",
+ "s0f89840226": "Platt",
  "sa768f1b352": "Elnätspris",
  "s9e5dde22cb": "Elnät dag",
  "sdf7a4fd2e3": "Elnät natt",
@@ -1708,8 +1960,293 @@
  "@s88bc217a1b": {
   "x-mt": true
  },
- "s876c7230a2": "Lägg till enhet",
+ "s87ce497eac": "Redigera detta kort",
+ "@s87ce497eac": {
+  "x-mt": true
+ },
+ "s0e983683f1": "State, ikoner och andra kortinställningar.",
+ "@s0e983683f1": {
+  "x-mt": true
+ },
+ "s0d83798030": "Storlek",
+ "s32f2db394b": "Storlek och placering",
+ "@s32f2db394b": {
+  "x-mt": true
+ },
+ "sa611d704ae": "Välj bredd och höjd. Dra kortet för att flytta det.",
+ "@sa611d704ae": {
+  "x-mt": true
+ },
+ "sdf586580b0": "Välj hur du visar denna mätning.",
+ "@sdf586580b0": {
+  "x-mt": true
+ },
+ "se5a46817ee": "Nummernummer",
+ "@se5a46817ee": {
+  "x-mt": true
+ },
+ "s6f29aeb685": "Trend",
+ "scf5b7d1c37": "Gauge och trend",
+ "@scf5b7d1c37": {
+  "x-mt": true
+ },
+ "s8a36cc993d": "Ring",
+ "sd9c589148f": "Stort tal",
+ "sc36b460058": "Lägg till ett annat kort för den här enheten",
+ "@sc36b460058": {
+  "x-mt": true
+ },
+ "s49f6114018": "Statlig text",
+ "@s49f6114018": {
+  "x-mt": true
+ },
+ "s1736bf06f6": "Visar enhetsstatus som text och en ikon.",
+ "@s1736bf06f6": {
+  "x-mt": true
+ },
+ "sa21aa593b8": "staten stat stat",
+ "@sa21aa593b8": {
+  "x-mt": true
+ },
+ "s4bf8791284": "Knapp (toggle state)",
+ "@s4bf8791284": {
+  "x-mt": true
+ },
+ "sc98cc5e33b": "Lägger till en separat knapp som styr den här enheten.",
+ "@sc98cc5e33b": {
+  "x-mt": true
+ },
+ "sf29cd3eaa4": "Knapp knapp",
+ "@sf29cd3eaa4": {
+  "x-mt": true
+ },
+ "sc14dfdfaa1": "Ljusa reglaget",
+ "@sc14dfdfaa1": {
+  "x-mt": true
+ },
+ "s9ae6f25c47": "Lägger till en separat 0-100% kontroll.",
+ "@s9ae6f25c47": {
+  "x-mt": true
+ },
+ "see129fb410": "ljusstyrka",
+ "s0e71fc2b06": "Lägg till ett temperaturkort",
+ "@s0e71fc2b06": {
+  "x-mt": true
+ },
+ "se8d0594cf3": "Temperatur som nummer",
+ "@se8d0594cf3": {
+  "x-mt": true
+ },
+ "s2b3ed70d59": "Temperaturmätare",
+ "@s2b3ed70d59": {
+  "x-mt": true
+ },
+ "s4cc73af255": "Temperaturtrender",
+ "@s4cc73af255": {
+  "x-mt": true
+ },
+ "s68e711123b": "Temperatur",
+ "@s68e711123b": {
+  "x-mt": true
+ },
+ "sfcf397aed6": "Setpoint slider",
+ "@sfcf397aed6": {
+  "x-mt": true
+ },
+ "s6783b93af0": "Lägger till en separat kontroll för termostatens måltemperatur.",
+ "@s6783b93af0": {
+  "x-mt": true
+ },
+ "s074c11eb1a": "börvärde",
+ "sbbae3e9119": "Redigera nuvarande grupp",
+ "@sbbae3e9119": {
+  "x-mt": true
+ },
+ "s621155365f": "Gruppera detta kort",
+ "@s621155365f": {
+  "x-mt": true
+ },
+ "s99d0e5d45e": "Du kan lägga till andra enheter från den här vyn till gruppen.",
+ "@s99d0e5d45e": {
+  "x-mt": true
+ },
+ "sfeab9bd26f": "Bredd",
+ "@sfeab9bd26f": {
+  "x-mt": true
+ },
+ "s58be670598": "Höjd",
+ "@s58be670598": {
+  "x-mt": true
+ },
+ "s3af8f69bec": "Bygg en polerad utsikt i några kranar. Finjustering är under Avancerad.",
+ "@s3af8f69bec": {
+  "x-mt": true
+ },
+ "s5d5b7a7865": "Börja från en mall",
+ "sd91987c7bf": "Välj från live förhandsvisningar: fyller sig själv med dina egna enheter.",
+ "@sd91987c7bf": {
+  "x-mt": true
+ },
+ "sc605f69b7e": "Ändra det här rummets utseende",
+ "s98fe61737b": "Färger, kortstil, hörn, textstorlek, bakgrund och placering.",
+ "@s98fe61737b": {
+  "x-mt": true
+ },
+ "s334f15666a": "Helskärm (kiosk)",
+ "s32b09cc152": "Döljer menyerna och håller skärmen på - för en väggmonterad skärm.",
+ "@s32b09cc152": {
+  "x-mt": true
+ },
+ "s4b0709973b": "Inga matchande enheter ännu - klockan och rubrikerna visas nu, resten fyller i när du lägger till enheter.",
+ "@s4b0709973b": {
+  "x-mt": true
+ },
+ "s62ab60cf57": "{p0} kort fyllda från dina enheter.",
+ "@s62ab60cf57": {
+  "x-mt": true
+ },
+ "sce2a4169f2": "Saknar",
+ "@sce2a4169f2": {
+  "x-mt": true
+ },
+ "s13a592f2c3": "Välj en mall. Det fyller sig med dina egna enheter och dina nuvarande rum vistelse som de är - ett nytt rum görs bredvid dem. Du kan ändra allt efteråt.",
+ "@s13a592f2c3": {
+  "x-mt": true
+ },
+ "s0c6042ebc3": "Förhandsvisningarna visar exempeldata.",
+ "s61859b5c6b": "Rum \"{p0}\" skapad. {p1}",
+ "@s61859b5c6b": {
+  "x-mt": true
+ },
+ "s1e155c9f4a": "Förhandsgranskning",
  "s3d00dee1a9": "Använd",
+ "s4327426482": "Tips: Slå på Full skärmläge (från mallarna och titta på menyn).",
+ "@s4327426482": {
+  "x-mt": true
+ },
+ "s12a7d631af": "Utseende",
+ "s736bfe48bd": "Återställ mallens utseende",
+ "s960e534e26": "Rummets namn",
+ "s137d2414f1": "Skapa ett rum från den här mallen",
+ "sf6650a6f49": "Enheter kopieras in i det nya rummet. Dina nuvarande rum stannar som de är.",
+ "@sf6650a6f49": {
+  "x-mt": true
+ },
+ "s4cc7f200ab": "Fyller med dina enheter: {p0} kort",
+ "@s4cc7f200ab": {
+  "x-mt": true
+ },
+ "sa29f8fdf1a": "Fyll i när du lägger till enheter",
+ "@sa29f8fdf1a": {
+  "x-mt": true
+ },
+ "s33805ca8c2": "Inte hittat ännu (vänster ut prydligt)",
+ "@s33805ca8c2": {
+  "x-mt": true
+ },
+ "sb6c23efd84": "Färger",
+ "s35e8cce8a9": "Standard",
+ "s5f3f56b6a8": "Kortstil",
+ "s1925f3d1d5": "Hörnradie",
+ "s5a62edb2fb": "Textstorlek",
+ "sb81e7ad734": "Bakgrund",
+ "sdde5f9f6ff": "Andra färgen",
+ "@sdde5f9f6ff": {
+  "x-mt": true
+ },
+ "s31e42be887": "Kortens placering",
+ "sff68b14a4c": "Förändringar sparas direkt. Förhandsgranskningen använder provdata och ditt rums kortstorlekar.",
+ "@sff68b14a4c": {
+  "x-mt": true
+ },
+ "s62b311acf4": "Återställ appens eget utseende",
+ "sbd3047cec9": "Exportera hela rummet (JSON)",
+ "@sbd3047cec9": {
+  "x-mt": true
+ },
+ "s1e3313cffd": "Exportera utseendet (JSON)",
+ "@s1e3313cffd": {
+  "x-mt": true
+ },
+ "s21a2c0c187": "Kopierad till klippbordet.",
+ "@s21a2c0c187": {
+  "x-mt": true
+ },
+ "sef51ab9e52": "Importera JSON",
+ "@sef51ab9e52": {
+  "x-mt": true
+ },
+ "sc5e36d2efb": "Klistra på en titt eller ett helt rum du exporterade tidigare. En titt ersätter detta rums utseende; ett helt rum blir ett nytt rum.",
+ "@sc5e36d2efb": {
+  "x-mt": true
+ },
+ "s8c4b5fe9c4": "Paste från Clipboard",
+ "@s8c4b5fe9c4": {
+  "x-mt": true
+ },
+ "s580678cb10": "Importera",
+ "s991dd5ff32": "Rummet \"{p0}\" importeras.",
+ "@s991dd5ff32": {
+  "x-mt": true
+ },
+ "s3299f60275": "Titta importerad.",
+ "@s3299f60275": {
+  "x-mt": true
+ },
+ "sa602f7c6dd": "Exakta storlekar, färgvärden, export och import",
+ "@sa602f7c6dd": {
+  "x-mt": true
+ },
+ "s6c4f4bbf33": "Kolumner",
+ "s38ad0fcd4c": "automatiskt",
+ "s56f6fea903": "Avstånd mellan korten",
+ "s7f34dfdb35": "Bredaste innehåll",
+ "@s7f34dfdb35": {
+  "x-mt": true
+ },
+ "s0b4233ac5b": "Hela skärmen",
+ "@s0b4233ac5b": {
+  "x-mt": true
+ },
+ "sc217dce30c": "Accentfärg",
+ "@sc217dce30c": {
+  "x-mt": true
+ },
+ "sfa0d6d6033": "Bakgrundsfärg (endast färg / gradient)",
+ "@sfa0d6d6033": {
+  "x-mt": true
+ },
+ "s2e0b3ab4c7": "Andra gradient färg",
+ "@s2e0b3ab4c7": {
+  "x-mt": true
+ },
+ "s884e3296e0": "Startrum på den här enheten",
+ "s665b22e6c1": "Appen öppnas i detta rum.",
+ "@s665b22e6c1": {
+  "x-mt": true
+ },
+ "sb2d3c306ef": "Kopiera det här rummet",
+ "s03697b3c59": "(kopia)",
+ "@s03697b3c59": {
+  "x-mt": true
+ },
+ "s589555496e": "Rummet kopierade: {p0}.",
+ "@s589555496e": {
+  "x-mt": true
+ },
+ "sf4f8de13a4": "Exportera utseende",
+ "sb126a6d99e": "Exportera hela rummet",
+ "sba2d45dcd4": "Använd i alla rum",
+ "s6190bcdf81": "Använd denna look i alla rum?",
+ "@s6190bcdf81": {
+  "x-mt": true
+ },
+ "s361adc8b9c": "Varje rums nuvarande utseende ersätts av detta. Kort ändras inte.",
+ "@s361adc8b9c": {
+  "x-mt": true
+ },
+ "s9033564447": "Exporter innehåller aldrig lösenord eller inloggningsuppgifter.",
+ "s876c7230a2": "Lägg till enhet",
  "sa252f06bff": "Välj ditt enhetsmärke. Molaplan hittar det och skapar plattorna.",
  "@sa252f06bff": {
   "x-mt": true
@@ -1791,6 +2328,10 @@
  "sd531eb2fc2": "Home Assistant hittades inte automatiskt. Skriv adressen du öppnar den med (t.ex. http://192.168.1.20:8123 eller Nabu Casa-adressen).",
  "s7def041e83": "Hittade Home Assistant:",
  "s2967a37e01": "Hittade: {p0} – {p1}",
+ "scaaedab161": "WebSocket port (1–65535)",
+ "@scaaedab161": {
+  "x-mt": true
+ },
  "s43370d968c": "Fyll i första",
  "@s43370d968c": {
   "x-mt": true
@@ -2007,6 +2548,40 @@
  "@sf80835a318": {
   "x-mt": true
  },
+ "s49e6af4fbd": "Avlarmat",
+ "sa48db2703f": "Utpasseringstid",
+ "s93b4695981": "Larmat",
+ "sc695541f87": "Beväpnad hemma",
+ "@sc695541f87": {
+  "x-mt": true
+ },
+ "sfcf7462d8b": "Inpasseringstid",
+ "s8d06ee5308": "Larm",
+ "sa0c950bdca": "Svara inte",
+ "@sa0c950bdca": {
+  "x-mt": true
+ },
+ "s9ce4e475fb": "Avlarmat",
+ "sf9c660f557": "Beväpnad",
+ "@sf9c660f557": {
+  "x-mt": true
+ },
+ "scc78a71d8e": "Beväpnade hem",
+ "@scc78a71d8e": {
+  "x-mt": true
+ },
+ "s04c29353fd": "Beväpnad natt",
+ "@s04c29353fd": {
+  "x-mt": true
+ },
+ "s6e0096dc47": "Semester",
+ "@s6e0096dc47": {
+  "x-mt": true
+ },
+ "se930850823": "Anpassad bypass",
+ "@se930850823": {
+  "x-mt": true
+ },
  "s9a37dbb58a": "i morgon",
  "s1fe084d61b": "idag idag idag idag",
  "@s1fe084d61b": {
@@ -2151,7 +2726,14 @@
   "x-mt": true
  },
  "s38ac222392": "Värde",
- "sa8e43f2b0e": "Offline",
+ "sdd1132ae66": "Meddela när mätningen stiger över eller faller under en gräns.",
+ "@sdd1132ae66": {
+  "x-mt": true
+ },
+ "s9f05739709": "Meddela när staten är",
+ "@s9f05739709": {
+  "x-mt": true
+ },
  "s65f512f499": "När offline för",
  "@s65f512f499": {
   "x-mt": true
@@ -2210,8 +2792,20 @@
  "@s7a09198c53": {
   "x-mt": true
  },
- "se8e58d6206": "Inte igen inom",
- "@se8e58d6206": {
+ "s8bb220bd89": "Begränsa upprepade meddelanden",
+ "@s8bb220bd89": {
+  "x-mt": true
+ },
+ "s72611e83a1": "Som standard, rapporteras varje ny statlig förändring.",
+ "@s72611e83a1": {
+  "x-mt": true
+ },
+ "s5e7f36017a": "Vänta innan du upprepar samma meddelande",
+ "@s5e7f36017a": {
+  "x-mt": true
+ },
+ "s5db2bfe470": "Statliga förändringar rapporteras fortfarande omedelbart.",
+ "@s5db2bfe470": {
   "x-mt": true
  },
  "s7d773a4dc9": "Inte förrän",
@@ -2606,6 +3200,7 @@
  "s71f145905e": "Genväg / dela",
  "sff8f7a1947": "Lägg till logg / trend",
  "se893c16dba": "Logg / trend",
+ "s459297a847": "Kortets stil och grupper",
  "s46d0983ce8": "Lägg till på startskärmen",
  "s59d55f8882": "Byt namn",
  "s84ada1ae69": "Ändra PIN",
@@ -2623,8 +3218,109 @@
  "safe0429a90": "Prisstyrning",
  "sf3d644dd4c": "Lär in en fjärrkontrollknapp",
  "sfb1a18d11f": "Uppdatera",
+ "s723b55b036": "Lägg till ett annat rum eller område till denna plats först.",
+ "@s723b55b036": {
+  "x-mt": true
+ },
+ "sd829c1a6a6": "Flytta till rum eller område",
+ "@sd829c1a6a6": {
+  "x-mt": true
+ },
+ "sc4aba195b6": "Enheten flyttade till {p0}.",
+ "@sc4aba195b6": {
+  "x-mt": true
+ },
+ "s4729724405": "Redigera detta kort för att lägga till uppgifter.",
+ "@s4729724405": {
+  "x-mt": true
+ },
+ "s5f03cc5d83": "Redigera kortet för att lägga till en bild URL.",
+ "@s5f03cc5d83": {
+  "x-mt": true
+ },
+ "sfe4dbbafc2": "Bilden URL är ogiltig.",
+ "@sfe4dbbafc2": {
+  "x-mt": true
+ },
+ "s218225f47e": "Bilden kunde inte laddas.",
+ "@s218225f47e": {
+  "x-mt": true
+ },
+ "sc5e1f66b16": "Öppna länken",
+ "sd55fd2eeea": "Bild",
+ "@sd55fd2eeea": {
+  "x-mt": true
+ },
+ "secbf1ba9ed": "Redigera detta kort och ange en giltig sida adress.",
+ "@secbf1ba9ed": {
+  "x-mt": true
+ },
+ "s7addcb5fae": "Sidan öppnas i en webbläsare i appen.",
+ "@s7addcb5fae": {
+  "x-mt": true
+ },
+ "s02eab40b60": "Öppen sida i webbläsare",
+ "@s02eab40b60": {
+  "x-mt": true
+ },
+ "s8ca6c020d1": "Redigera detta kort för att lägga till händelser. Home Assistant kalendrar importeras inte här automatiskt ännu.",
+ "@s8ca6c020d1": {
+  "x-mt": true
+ },
+ "s8eb9398d15": "Redigera detta kort och lägg till platskoordinater.",
+ "@s8eb9398d15": {
+  "x-mt": true
+ },
+ "sc44667a870": "Kartan öppnas i en webbläsare i appen.",
+ "@sc44667a870": {
+  "x-mt": true
+ },
+ "s34ba4b8f79": "Öppen karta",
+ "@s34ba4b8f79": {
+  "x-mt": true
+ },
+ "s9930a72f1e": "Redigera detta kort och välj enheter att visa.",
+ "@s9930a72f1e": {
+  "x-mt": true
+ },
+ "seb538f6048": "Ingen av de valda enheterna är på.",
+ "@seb538f6048": {
+  "x-mt": true
+ },
+ "sd87a333062": "Ingen av de valda enheterna är avstängd.",
+ "@sd87a333062": {
+  "x-mt": true
+ },
+ "sd298cecc7c": "Redigera detta kort och välj enheter.",
+ "@sd298cecc7c": {
+  "x-mt": true
+ },
+ "s33a927ac5a": "Redigera detta kort och välj knappar.",
+ "@s33a927ac5a": {
+  "x-mt": true
+ },
+ "s285003d742": "Redigera detta kort för att lägga till kort i gruppen.",
+ "@s285003d742": {
+  "x-mt": true
+ },
  "sbb9e9b1229": "Ange PIN",
  "@sbb9e9b1229": {
+  "x-mt": true
+ },
+ "s243ba3c098": "Enhetsmenyn",
+ "@s243ba3c098": {
+  "x-mt": true
+ },
+ "s240e177b63": "Flytta till rum / område",
+ "@s240e177b63": {
+  "x-mt": true
+ },
+ "s5b1d3bce4d": "Via Home Bridge",
+ "@s5b1d3bce4d": {
+  "x-mt": true
+ },
+ "s3ad52b09d2": "Bridge",
+ "@s3ad52b09d2": {
   "x-mt": true
  },
  "se38a9bb2ed": "Senaste",
@@ -3146,6 +3842,7 @@
  "s9a7d261596": "har inte öppnat appen ännu",
  "sd4f8f15670": "installatör",
  "sfee2ce49ea": "status borttagen",
+ "s187d328bb1": "Redigera",
  "s3ecd52ffc6": "Ansökningar",
  "se5c4c1e153": "Inga öppna ansökningar.",
  "s052118a469": "Godkänn",
@@ -3166,8 +3863,6 @@
  "@sceafe9ce2a": {
   "x-mt": true
  },
- "s12a7d631af": "Utseende",
- "s0d83798030": "Storlek",
  "s64c916e299": "Liten",
  "s5e3097232a": "Bred",
  "s8971788287": "Stor",
@@ -3234,6 +3929,10 @@
  "@s5f36d79393": {
   "x-mt": true
  },
+ "s86a169b9cb": "Kameran svarade men avvisade denna RTSP-resurs (454). Kontrollera att den vanliga URL-adressen matchar kameramärket och modellen, och att RTSP-inloggningen kommer från kamerainställningarna.",
+ "@s86a169b9cb": {
+  "x-mt": true
+ },
  "s4c88b1dfe4": "Kameran svarade, men videon kunde inte spelas {p0}. Försök igen; om den fortsätter att misslyckas, se tekniska detaljer.",
  "@s4c88b1dfe4": {
   "x-mt": true
@@ -3280,6 +3979,54 @@
   "x-mt": true
  },
  "s7172c54c2c": "Håller temperaturen på inställt värde.",
+ "s533b403dfb": "Inga nya enhetskort hittades i detta rum.",
+ "@s533b403dfb": {
+  "x-mt": true
+ },
+ "s0e1e53f9f2": "{p0} enhetskort läggs till i gruppen.",
+ "@s0e1e53f9f2": {
+  "x-mt": true
+ },
+ "s6ec426599a": "Lägg till en grupp inuti detta kort",
+ "@s6ec426599a": {
+  "x-mt": true
+ },
+ "s87d4cb2147": "Välj enheter för denna grupp nästa.",
+ "@s87d4cb2147": {
+  "x-mt": true
+ },
+ "s95be4c3881": "Entity list",
+ "@s95be4c3881": {
+  "x-mt": true
+ },
+ "s71dfc6f503": "Gruppförändringar kasserades.",
+ "@s71dfc6f503": {
+  "x-mt": true
+ },
+ "sfa7ae0350a": "Kontrollera bild och länka webbadresser.",
+ "@sfa7ae0350a": {
+  "x-mt": true
+ },
+ "s575f2d0dfc": "Ange en giltig http eller https-adress för iFrame-kortet.",
+ "@s575f2d0dfc": {
+  "x-mt": true
+ },
+ "s8c5a5c9cc5": "Ange giltig latitud och longitud (latitud −90...90, longitud −180...180).",
+ "@s8c5a5c9cc5": {
+  "x-mt": true
+ },
+ "sde31f041ab": "Ange varje händelse som YYY-MM-DD | händelsenamn.",
+ "@sde31f041ab": {
+  "x-mt": true
+ },
+ "sb7bb85bc5e": "Välj minst en enhet eller ett kort för detta kort.",
+ "@sb7bb85bc5e": {
+  "x-mt": true
+ },
+ "s1937c23af5": "Välj en enhet och tillstånd för tillståndet.",
+ "@s1937c23af5": {
+  "x-mt": true
+ },
  "s4b9bb0710d": "Rätta färgintervallens gränser innan du sparar.",
  "s76e7a995de": "Läst värde",
  "sdced476aeb": "Skript",
@@ -3336,15 +4083,8 @@
  "@s0483226428": {
   "x-mt": true
  },
- "sfeab9bd26f": "Bredd",
- "@sfeab9bd26f": {
-  "x-mt": true
- },
- "s58be670598": "Höjd",
- "@s58be670598": {
-  "x-mt": true
- },
- "sd7314e8237": "Visning",
+ "sf78aafd0ec": "Statusnamn",
+ "s4aae179c52": "0=Off;1=Home;2=Away",
  "s1c72b8c56a": "Trendlängd",
  "@s1c72b8c56a": {
   "x-mt": true
@@ -3398,7 +4138,6 @@
  "@s4f7007db78": {
   "x-mt": true
  },
- "s4aae179c52": "0=Off;1=Home;2=Away",
  "s0c12fda7ca": "Toggle kommandon",
  "@s0c12fda7ca": {
   "x-mt": true
@@ -3438,6 +4177,280 @@
  "sad43973fb3": "Lägg till kommando",
  "sdaef43c622": "Be om bekräftelse",
  "@sdaef43c622": {
+  "x-mt": true
+ },
+ "s3342dd4e1e": "Nytt kort",
+ "@s3342dd4e1e": {
+  "x-mt": true
+ },
+ "s1414be92a7": "Redigera kort",
+ "@s1414be92a7": {
+  "x-mt": true
+ },
+ "sa42850b689": "Heading card",
+ "@sa42850b689": {
+  "x-mt": true
+ },
+ "s2f8764bd53": "Textkort",
+ "@s2f8764bd53": {
+  "x-mt": true
+ },
+ "sa5f6aa94e9": "Bildkort",
+ "@sa5f6aa94e9": {
+  "x-mt": true
+ },
+ "s81d473206e": "Kalenderkort",
+ "@s81d473206e": {
+  "x-mt": true
+ },
+ "s785c5b03d1": "Karta kort",
+ "@s785c5b03d1": {
+  "x-mt": true
+ },
+ "sa126afb25b": "Datumkort",
+ "@sa126afb25b": {
+  "x-mt": true
+ },
+ "s607e2035f3": "Klockkort",
+ "@s607e2035f3": {
+  "x-mt": true
+ },
+ "sd98ddbc81f": "Uppgiftslista kort",
+ "@sd98ddbc81f": {
+  "x-mt": true
+ },
+ "sb727b512bb": "Kort",
+ "s91fdb9d7aa": "Visar en rubrik bland rummets enheter och kort.",
+ "@s91fdb9d7aa": {
+  "x-mt": true
+ },
+ "s6b59142ac0": "Skriv en anteckning eller instruktioner för detta rum. Du kan använda **bold ** text och - listobjekt.",
+ "@s6b59142ac0": {
+  "x-mt": true
+ },
+ "se25e1a6068": "Visa en bild från en webbadress. Länken är valfri; det tillgängliga namnet beskriver bilden till skärmläsare.",
+ "@se25e1a6068": {
+  "x-mt": true
+ },
+ "s366ff7c3a2": "Sidan är inbäddad i webbversionen. PC- och Android-appar öppnar den i en webbläsare. Vissa webbplatser blockerar inbäddning.",
+ "@s366ff7c3a2": {
+  "x-mt": true
+ },
+ "s63e9ae10d5": "Lägg till daterade händelser här. Detta är en Molaplan-evenemangslista; Home Assistant-kalendrar importeras inte automatiskt ännu.",
+ "@s63e9ae10d5": {
+  "x-mt": true
+ },
+ "s37c0788d90": "Visa en OpenStreetMap från koordinater. Tapping öppnar kartan i en webbläsare.",
+ "@s37c0788d90": {
+  "x-mt": true
+ },
+ "s5d58bb825d": "Datumet uppdateras automatiskt.",
+ "@s5d58bb825d": {
+  "x-mt": true
+ },
+ "sbe8755e935": "Tiden uppdateras automatiskt.",
+ "@sbe8755e935": {
+  "x-mt": true
+ },
+ "se0221dcc14": "En stor tid, datum och hälsning som fyller kortet. Tillverkad för en väggdisplay.",
+ "@se0221dcc14": {
+  "x-mt": true
+ },
+ "s7411c25e10": "Välj enheter vars tillstånd visas sida vid sida i en rad.",
+ "@s7411c25e10": {
+  "x-mt": true
+ },
+ "sd20542d7d0": "Välj växlar, ljus och knappar som visas som stora snabba knappar.",
+ "@sd20542d7d0": {
+  "x-mt": true
+ },
+ "s2f2c7b394d": "Redigera uppgiftsnamn här. Slutförda uppgifter sparas och synkroniseras till dina andra enheter.",
+ "@s2f2c7b394d": {
+  "x-mt": true
+ },
+ "sfb9c06052c": "Välj enheterna för denna grupp. Endast utvalda enheter flyttar in i denna rad; resten av vyn stannar som det är.",
+ "@sfb9c06052c": {
+  "x-mt": true
+ },
+ "s13996c0f8d": "Välj enheterna för denna grupp. Endast utvalda enheter flyttar in i denna kolumn; resten av vyn stannar som det är.",
+ "@s13996c0f8d": {
+  "x-mt": true
+ },
+ "s1a55230944": "Välj enheterna för denna grupp. Endast utvalda enheter flyttar in i detta rutnät; resten av vyn stannar som det är.",
+ "@s1a55230944": {
+  "x-mt": true
+ },
+ "s8487203578": "Visa de valda enheterna och deras tillstånd i en kompakt lista. Endast utvalda enheter visas i detta kort.",
+ "@s8487203578": {
+  "x-mt": true
+ },
+ "sc2f02e074c": "Välj enheter och visa bara de som är på, av eller alla av dem. Filtret uppdateringar lever.",
+ "@sc2f02e074c": {
+  "x-mt": true
+ },
+ "sc61c1e8420": "Välj en enhet vars stat kontrollerar synlighet, sedan korten visas endast medan tillståndet matchar.",
+ "@sc61c1e8420": {
+  "x-mt": true
+ },
+ "s8a71ba16ad": "Visa datumet",
+ "@s8a71ba16ad": {
+  "x-mt": true
+ },
+ "s9a903f3931": "Visa en hälsning (bra morgon)",
+ "@s9a903f3931": {
+  "x-mt": true
+ },
+ "s9471ee2f20": "Visa sekunder",
+ "@s9471ee2f20": {
+  "x-mt": true
+ },
+ "s068aaad7a3": "Visa enheter vars tillstånd är",
+ "@s068aaad7a3": {
+  "x-mt": true
+ },
+ "s0872515cb6": "Enheter utan ett tillstånd visas endast när alla väljs.",
+ "@s0872515cb6": {
+  "x-mt": true
+ },
+ "se755440f73": "Villkor Enhet",
+ "@se755440f73": {
+  "x-mt": true
+ },
+ "s0990eb3da4": "Välj en enhet från den här vyn",
+ "@s0990eb3da4": {
+  "x-mt": true
+ },
+ "sd435a92e94": "Vilket enhetstillstånd bör kontrolleras?",
+ "@sd435a92e94": {
+  "x-mt": true
+ },
+ "s32c0e8f31f": "På / aktiv",
+ "@s32c0e8f31f": {
+  "x-mt": true
+ },
+ "s7497a33f14": "Off / clear",
+ "@s7497a33f14": {
+  "x-mt": true
+ },
+ "s36f099fbcd": "Likaså",
+ "@s36f099fbcd": {
+  "x-mt": true
+ },
+ "s884c36960c": "Exakt enhet tillstånd",
+ "@s884c36960c": {
+  "x-mt": true
+ },
+ "sb6ee8e8ad3": "Ange rå enhet tillstånd, t.ex. armed_away eller 23.5.",
+ "@sb6ee8e8ad3": {
+  "x-mt": true
+ },
+ "s1d8e549e3b": "Kort i denna grupp",
+ "@s1d8e549e3b": {
+  "x-mt": true
+ },
+ "s50fae78dc2": "Välj kort eller lägg till en ny.",
+ "@s50fae78dc2": {
+  "x-mt": true
+ },
+ "sc1950a9c6d": "Välj kort för denna grupp",
+ "@sc1950a9c6d": {
+  "x-mt": true
+ },
+ "s50966c9ea0": "{p0} kort · Redigera gruppinnehåll",
+ "@s50966c9ea0": {
+  "x-mt": true
+ },
+ "s91497b0d2a": "Hitta och lägg till en enhet",
+ "@s91497b0d2a": {
+  "x-mt": true
+ },
+ "s090711d932": "Lägg till ett kort i denna grupp",
+ "@s090711d932": {
+  "x-mt": true
+ },
+ "s47561abf6a": "Lägg till ett rutnät eller stack",
+ "@s47561abf6a": {
+  "x-mt": true
+ },
+ "s5afe0c19a3": "Bild URL",
+ "@s5afe0c19a3": {
+  "x-mt": true
+ },
+ "sfec9f6c969": "Bilden måste nås över nätverket från den här enheten.",
+ "@sfec9f6c969": {
+  "x-mt": true
+ },
+ "s2fa67dc86b": "Tryck länk (valfritt)",
+ "@s2fa67dc86b": {
+  "x-mt": true
+ },
+ "sddfc724cfd": "Tryck på bilden öppnar denna adress.",
+ "@sddfc724cfd": {
+  "x-mt": true
+ },
+ "sb61d806368": "Tillgängligt bildnamn",
+ "@sb61d806368": {
+  "x-mt": true
+ },
+ "s83d03aa9f1": "Kortfattat beskriva bilden. Kortnamnet används om detta är tomt.",
+ "@s83d03aa9f1": {
+  "x-mt": true
+ },
+ "s09a3a9aab6": "Förhandsgranskning",
+ "s020f3107b4": "Sidan URL",
+ "@s020f3107b4": {
+  "x-mt": true
+ },
+ "s221e2d1e6b": "Endast http- och https-adresser är tillåtna.",
+ "@s221e2d1e6b": {
+  "x-mt": true
+ },
+ "s3509346d34": "Platskoordinater",
+ "@s3509346d34": {
+  "x-mt": true
+ },
+ "s268d0aa174": "Latitud",
+ "@s268d0aa174": {
+  "x-mt": true
+ },
+ "sb52bd4b04a": "Längd",
+ "@sb52bd4b04a": {
+  "x-mt": true
+ },
+ "s8136103ea0": "Du kan få koordinater från en karttjänst. Platsen är inte härledd från en enhet.",
+ "@s8136103ea0": {
+  "x-mt": true
+ },
+ "sf38dea1121": "Händelser",
+ "@sf38dea1121": {
+  "x-mt": true
+ },
+ "sfc8151ffc9": "En händelse per rad i formatet YYYY-MM-DD | namn.",
+ "@sfc8151ffc9": {
+  "x-mt": true
+ },
+ "se3f47dac5d": "Skriv här...",
+ "@se3f47dac5d": {
+  "x-mt": true
+ },
+ "s65bddc5f96": "Lägg till uppgifter här. Du kan markera dem färdiga senare på vyn.",
+ "@s65bddc5f96": {
+  "x-mt": true
+ },
+ "s8a313cdd8b": "Uppgift {p0}",
+ "@s8a313cdd8b": {
+  "x-mt": true
+ },
+ "s8ff25496d5": "Ta bort uppgiften",
+ "@s8ff25496d5": {
+  "x-mt": true
+ },
+ "s8a4fed9a1e": "Lägg till uppgift",
+ "@s8a4fed9a1e": {
+  "x-mt": true
+ },
+ "s98a57ce525": "Ange en bild URL för att förhandsgranska den.",
+ "@s98a57ce525": {
   "x-mt": true
  },
  "s8daad6220b": "Kraftanvändning",
@@ -3491,6 +4504,7 @@
  "@s77d2309fd5": {
   "x-mt": true
  },
+ "sd7314e8237": "Visning",
  "sc18ac46162": "Staplar",
  "sc0e069225b": "Trend + Nu linje",
  "@sc0e069225b": {
@@ -3548,10 +4562,6 @@
  "@sd6c2de0256": {
   "x-mt": true
  },
- "sb8ef66c33e": "Grid",
- "@sb8ef66c33e": {
-  "x-mt": true
- },
  "s0bee1b8ed3": "Värdeskala",
  "@s0bee1b8ed3": {
   "x-mt": true
@@ -3596,6 +4606,8 @@
  "@s25d9db075e": {
   "x-mt": true
  },
+ "sdfaa19b672": "Ikoner för varje status",
+ "s3a5cf8303d": "Välj en ikon för varje namngiven status. Ett tomt val använder kortets huvudikon.",
  "s90b5b7e33f": "Färgintervall",
  "sa26ae27039": "Hoppa över de dyraste timmarna",
  "@sa26ae27039": {
@@ -3681,6 +4693,7 @@
  "@s3d29895a40": {
   "x-mt": true
  },
+ "sa3a093e55e": "Värmer",
  "sb0d738492d": "Fireplace läge på",
  "@sb0d738492d": {
   "x-mt": true
@@ -3701,7 +4714,10 @@
  "@s035459d8bb": {
   "x-mt": true
  },
- "sbde5e80158": "Behöver en hembro: ställ in fjärråtkomst på en enhet i hemmet (Inställningar → Fjärråtkomst).",
+ "se5c221a74e": "Planer behöver en hembro eller annan alltid-på-kontroller. Värmeanordningen kan vara någon annanstans om den är nåbar via sin molntjänst eller en fjärradress.",
+ "@se5c221a74e": {
+  "x-mt": true
+ },
  "s830cace8fe": "Uppdatera hembron (behöver Molaplan 0.10.0).",
  "@s830cace8fe": {
   "x-mt": true
@@ -4077,7 +5093,6 @@
  "@sfb41f90571": {
   "x-mt": true
  },
- "sa3a093e55e": "Värmer",
  "s1706667040": "Hus Hus Hus",
  "@s1706667040": {
   "x-mt": true
@@ -4140,6 +5155,7 @@
  "@s456d234874": {
   "x-mt": true
  },
+ "s356d822497": "av",
  "sf3779b50c6": "på",
  "s7c3e905972": "på At at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at at",
  "@s7c3e905972": {
@@ -4173,6 +5189,18 @@
  "@sf3c2cf0323": {
   "x-mt": true
  },
+ "sf313d41761": "Dagsljus",
+ "@sf313d41761": {
+  "x-mt": true
+ },
+ "s21ab4b1ff6": "Twilight eller mörk",
+ "@s21ab4b1ff6": {
+  "x-mt": true
+ },
+ "se2b3e45118": "mörkt mörkt mörkt",
+ "@se2b3e45118": {
+  "x-mt": true
+ },
  "s835865fd04": "Mallar",
  "@s835865fd04": {
   "x-mt": true
@@ -4185,12 +5213,56 @@
  "@s8039add5ed": {
   "x-mt": true
  },
+ "s2b5f912dd7": "Först när",
+ "@s2b5f912dd7": {
+  "x-mt": true
+ },
  "sf2d3a43ee8": "Inga runs ännu.",
  "@sf2d3a43ee8": {
   "x-mt": true
  },
+ "s239b53b6c1": "När ska lamporna stängas av?",
+ "@s239b53b6c1": {
+  "x-mt": true
+ },
+ "sea73c312ec": "Efter att ingen rörelse har upptäckts så länge.",
+ "@sea73c312ec": {
+  "x-mt": true
+ },
+ "s1153df3d03": "Delay",
+ "@s1153df3d03": {
+  "x-mt": true
+ },
+ "saf195fb69e": "sekunder",
+ "@saf195fb69e": {
+  "x-mt": true
+ },
+ "sffb2774a57": "minuter minuter minuter",
+ "@sffb2774a57": {
+  "x-mt": true
+ },
+ "sd62c460e3d": "Fortsätt",
+ "@sd62c460e3d": {
+  "x-mt": true
+ },
  "s5c7338ab38": "Redogjorda automationer",
  "@s5c7338ab38": {
+  "x-mt": true
+ },
+ "s9571e8c86a": "Lägg till en rörelsesensor till ett rum först.",
+ "@s9571e8c86a": {
+  "x-mt": true
+ },
+ "s5882f735d9": "Välj en rörelsesensor",
+ "@s5882f735d9": {
+  "x-mt": true
+ },
+ "saf8ba8d406": "Lägg till ett kontrollerbart ljus först.",
+ "@saf8ba8d406": {
+  "x-mt": true
+ },
+ "sdd5067e1a0": "Välj lamporna för att slå på",
+ "@sdd5067e1a0": {
   "x-mt": true
  },
  "sa50094ffdb": "Välj elnätet (+import/−export)",
@@ -4199,6 +5271,10 @@
  },
  "s3cc31bcfdc": "Välj laddaren (laddning på/av)",
  "@s3cc31bcfdc": {
+  "x-mt": true
+ },
+ "s5b70766557": "Ingen uppvärmning på/av kontroll hittades. Lägg till eller byt namn på ett värmekontrollkort först.",
+ "@s5b70766557": {
   "x-mt": true
  },
  "s73a65d7dff": "Välj enheterna",
@@ -4258,7 +5334,6 @@
   "x-mt": true
  },
  "s0b70275d6c": "Meddela när denna automatisering körs",
- "s35e8cce8a9": "Standard",
  "s4c4ab28899": "Testa nu",
  "@s4c4ab28899": {
   "x-mt": true
@@ -4315,6 +5390,10 @@
  },
  "sbfd08915bd": "Off / lugn",
  "@sbfd08915bd": {
+  "x-mt": true
+ },
+ "s1e8e1304db": "Håll detta tillstånd så länge innan du utlöser.",
+ "@s1e8e1304db": {
   "x-mt": true
  },
  "s0aaa16b331": "Tid (HH:MM)",
@@ -4413,10 +5492,6 @@
  "@sd7232b8464": {
   "x-mt": true
  },
- "se2b3e45118": "mörkt mörkt mörkt",
- "@se2b3e45118": {
-  "x-mt": true
- },
  "s709da04ca2": "ljust ljust ljus",
  "@s709da04ca2": {
   "x-mt": true
@@ -4471,10 +5546,6 @@
  },
  "s4f330bfcfb": "(inga skript)",
  "@s4f330bfcfb": {
-  "x-mt": true
- },
- "s34900f9d58": "Texttext",
- "@s34900f9d58": {
   "x-mt": true
  },
  "s3c2ee8fe0d": "'{summary} = väder, pris och hemstat'",
@@ -4928,7 +5999,6 @@
  "@s852dd1795e": {
   "x-mt": true
  },
- "s580678cb10": "Importera",
  "s5f2ec17730": "Konfiguration importerad",
  "@s5f2ec17730": {
   "x-mt": true
@@ -5024,7 +6094,6 @@
  "@sc84689a549": {
   "x-mt": true
  },
- "s2b6f77fa62": "Loggar och trender",
  "sca4c8b88b7": "Home Assistant: Lägg till enheter",
  "@sca4c8b88b7": {
   "x-mt": true
@@ -5250,15 +6319,18 @@
  "@s07dc42dc7a": {
   "x-mt": true
  },
- "sdde4ff19ce": "Visa enheterna av {p0} här",
- "@sdde4ff19ce": {
+ "seb5ecdebac": "Enheter på {p0}",
+ "@seb5ecdebac": {
   "x-mt": true
  },
- "sc5328cbb8f": "Kopiera hembroens vyer till den här enheten. Läsningar och kontroller går sedan igenom hembron.",
- "@sc5328cbb8f": {
+ "sfdd590fbda": "Importera brons rum och enheter här. Försvunna vyer och enheter återställs; befintliga redigeringar hålls.",
+ "@sfdd590fbda": {
   "x-mt": true
  },
- "s86ad95fa48": "Kopiera hemmets vyer",
+ "s265cba95ad": "Importera / återställa enheter",
+ "@s265cba95ad": {
+  "x-mt": true
+ },
  "s9b8f1f4a7e": "Lägg till en hembro",
  "@s9b8f1f4a7e": {
   "x-mt": true
@@ -5283,8 +6355,8 @@
  "@s19cec9667e": {
   "x-mt": true
  },
- "s3563cb1635": "Ta bort fjärråtkomst",
- "@s3563cb1635": {
+ "s80e248b795": "Koppla bort den här enheten",
+ "@s80e248b795": {
   "x-mt": true
  },
  "s528c4f3a4c": "Den här enheten är hembron",
@@ -5324,7 +6396,6 @@
  "@s2db971daf4": {
   "x-mt": true
  },
- "sb38b582dab": "Hembrygga",
  "s51fb400921": " · uppdateringar tyst",
  "@s51fb400921": {
   "x-mt": true
@@ -5390,6 +6461,26 @@
  "@s948bfb1114": {
   "x-mt": true
  },
+ "s21d5ba95a6": "Ta bort gammal hembro?",
+ "@s21d5ba95a6": {
+  "x-mt": true
+ },
+ "se4ab618d07": "{p0} kommer att tas bort från detta kontos brolista. Platsrum, enheter och anslutningar stannar. Aktiva broar ändras inte.",
+ "@se4ab618d07": {
+  "x-mt": true
+ },
+ "s3d7132d2fe": "Ta bort från listan",
+ "@s3d7132d2fe": {
+  "x-mt": true
+ },
+ "s5c4445bcb5": "Gammal bro bort från listan. Placera enheter och anslutningar stannade.",
+ "@s5c4445bcb5": {
+  "x-mt": true
+ },
+ "s78b78475c2": "Kunde inte ta bort bron från kontot. Uppdatera listan och försök igen.",
+ "@s78b78475c2": {
+  "x-mt": true
+ },
  "sc4abf59272": "kontrollera...",
  "@sc4abf59272": {
   "x-mt": true
@@ -5448,6 +6539,10 @@
   "x-mt": true
  },
  "sfbf490ec3f": "Uppdatera",
+ "s639f3870f4": "Ta bort gammal bro från konto",
+ "@s639f3870f4": {
+  "x-mt": true
+ },
  "s72da730a42": "Fjärrservice: ansluten",
  "@s72da730a42": {
   "x-mt": true
@@ -5460,12 +6555,44 @@
  "@s88e2b1dad5": {
   "x-mt": true
  },
+ "sd6031f34eb": "Anslut till en hembro först.",
+ "@sd6031f34eb": {
+  "x-mt": true
+ },
  "sa1d085d92c": "Hembron har inga instrumentpaneler att kopiera.",
  "@sa1d085d92c": {
   "x-mt": true
  },
- "sa13ef6f8d9": "Copied: {p0} dashboards",
- "@sa13ef6f8d9": {
+ "s18f859a1ee": "Vilken plats tillhör dessa rum?",
+ "@s18f859a1ee": {
+  "x-mt": true
+ },
+ "s0f6a2383d9": "Ingen bro tilldelad",
+ "@s0f6a2383d9": {
+  "x-mt": true
+ },
+ "sfc14c6da43": "Denna brons plats",
+ "@sfc14c6da43": {
+  "x-mt": true
+ },
+ "s011ca3f90f": "En annan bro tilldelas",
+ "@s011ca3f90f": {
+  "x-mt": true
+ },
+ "s026cade82a": "Skapa en ny plats",
+ "@s026cade82a": {
+  "x-mt": true
+ },
+ "se0bcf37595": "Namnet på den nya platsen",
+ "@se0bcf37595": {
+  "x-mt": true
+ },
+ "s642aacea0f": "t.ex. Hem, stuga eller lager",
+ "@s642aacea0f": {
+  "x-mt": true
+ },
+ "s31f8be8a4c": "Återställd till den valda platsen: {p0} rum",
+ "@s31f8be8a4c": {
   "x-mt": true
  },
  "sab5e7202f5": "Ansluten till \"{p0}\"!",
@@ -5532,10 +6659,6 @@
  },
  "s8e1fcae1fe": "För att bron ska fungera med skärmen måste Android låta Molaplan köras i bakgrunden utan batteribegränsningar. Välj \"Tillåt\" i nästa fönster.",
  "@s8e1fcae1fe": {
-  "x-mt": true
- },
- "sd62c460e3d": "Fortsätt",
- "@sd62c460e3d": {
   "x-mt": true
  },
  "s7132345f20": "Enhet \"{p0}\" ansluten!",
@@ -5648,7 +6771,6 @@
  "s8e574c3313": "Effekt",
  "sa9360bdda1": "Fläkt",
  "sc7d02fbe84": "Värmepump",
- "s8d06ee5308": "Larm",
  "sfb63e3c23f": "Lås",
  "@sfb63e3c23f": {
   "x-mt": true
@@ -5923,6 +7045,26 @@
  "@sb97a2b7ed6": {
   "x-mt": true
  },
+ "s87f0c4a71f": "Var ska det läggas till?",
+ "@s87f0c4a71f": {
+  "x-mt": true
+ },
+ "sd28f1ec756": "Home bridge kopplad",
+ "@sd28f1ec756": {
+  "x-mt": true
+ },
+ "s938e71a95c": "Skapa en plats",
+ "@s938e71a95c": {
+  "x-mt": true
+ },
+ "s8d735aad28": "Vilket rum?",
+ "@s8d735aad28": {
+  "x-mt": true
+ },
+ "s61151fb9b9": "Skapa ett rum",
+ "@s61151fb9b9": {
+  "x-mt": true
+ },
  "s23f4820db7": "Inte kontrollerbar ännu",
  "@s23f4820db7": {
   "x-mt": true
@@ -5952,6 +7094,7 @@
  },
  "sbc46a05125": "Namnge enheten",
  "s1d5ed84aed": "Sparas på den här enheten.",
+ "s41c3cebc48": "Lägg till enhet",
  "s3e6dd6ff2d": "Lägg till som kommandoenhet",
  "@s3e6dd6ff2d": {
   "x-mt": true
@@ -5973,21 +7116,23 @@
  "@s55b85f29a6": {
   "x-mt": true
  },
- "se9c923ff0b": "Molaplan letar efter enheter som den känner igen på ditt hemnätverk.",
- "@se9c923ff0b": {
-  "x-mt": true
- },
+ "sd9815d4223": "Home Assistant behövs inte. Molaplan söker efter enheter direkt i det här lokala nätverket.",
  "s3ff2220816": "Inga kända enheter hittades. Välj varumärket nedan.",
  "@s3ff2220816": {
   "x-mt": true
  },
- "s2a9142dc3e": "Hittade {p0}. Tryck på att lägga till.",
- "@s2a9142dc3e": {
+ "sc2b086efb0": "Hittade {p0} enheter som kan läggas till. Välj en och Molaplan hittar sina kort.",
+ "@sc2b086efb0": {
   "x-mt": true
  },
+ "s5b92930a9d": "Hittade {p0} kända enheter; {p1} kan läggas till. Välj en enhet så hämtar Molaplan dess kort.",
  "s2fc39b0bd7": "Sök igen",
  "s0a9acb5af1": "Sök efter Sök",
  "@s0a9acb5af1": {
+  "x-mt": true
+ },
+ "sad9c0f1299": "Välj Lägg till enhet. Nästa, välj en plats och rum, sedan kontroller och avläsningar att lägga till. Om referenser, godkännande, en parningskod eller en port behövs, kommer Molaplan att fråga och visa instruktioner.",
+ "@sad9c0f1299": {
   "x-mt": true
  },
  "s9a018b8166": "Du är borta: hembron sökte ditt hemnätverk.",
@@ -5998,16 +7143,16 @@
  "@s55d0b95fd2": {
   "x-mt": true
  },
- "s955b44aaa4": "Dessa är på den här enhetens eget nätverk, inte på {p0}. De läggs inte till i det hemmet.",
- "@s955b44aaa4": {
+ "s9cf1c52e40": "Dessa hittades på den här enhetens lokala nätverk. Välj deras plats; de kommer inte att läggas till på den avlägsna brons plats.",
+ "@s9cf1c52e40": {
   "x-mt": true
  },
  "sf16a25c313": "Andra enheter i nätverket ({p0})",
  "@sf16a25c313": {
   "x-mt": true
  },
- "s9e8430c37b": "Molaplan styr inte dessa. iPhones visar sitt namn bara när de vakna.",
- "@s9e8430c37b": {
+ "sbe7c1bd92b": "Dessa enheter kan inte läggas till direkt ännu. Välj märket nedan om det saknas från listan. iPhones visar sitt namn endast när de är vakna.",
+ "@sbe7c1bd92b": {
   "x-mt": true
  },
  "s22237546b7": "Windows ber om tillstånd",
@@ -6206,6 +7351,14 @@
  "@scaaff6345d": {
   "x-mt": true
  },
+ "sa7232daace": "Beräknad från ditt elavtal: spot + moms + margin + överföring + skatt",
+ "@sa7232daace": {
+  "x-mt": true
+ },
+ "sfcd3391298": "Totalt pris. Platspriset visas separat i toppbaren.",
+ "@sfcd3391298": {
+  "x-mt": true
+ },
  "s5f131c3ec4": "Förbrukning",
  "s039bb374fe": "Siffrorna är timmedelvärden",
  "se455dc672b": "Steg Steg",
@@ -6213,6 +7366,7 @@
   "x-mt": true
  },
  "s3ddd2678bf": "Hoppa över guiden",
+ "s4229fb4103": "Lägg till din första enhet",
  "s171ac59e67": "Välj din enhet nedan. Du fyller bara i sin adress - resten görs för dig.",
  "@s171ac59e67": {
   "x-mt": true
@@ -6627,6 +7781,10 @@
  "@se7272a5713": {
   "x-mt": true
  },
+ "s1f9799af4e": "t.ex. stuga",
+ "@s1f9799af4e": {
+  "x-mt": true
+ },
  "s03f60936b0": "Rättigheter per enhet",
  "@s03f60936b0": {
   "x-mt": true
@@ -6783,7 +7941,6 @@
  "@s6c487e340b": {
   "x-mt": true
  },
- "s6f29aeb685": "Trend",
  "s3298699c1a": "Mätare + trend",
  "sed593f53ed": "Värde",
  "s9027c88cb7": "Samla in data...",
@@ -6821,22 +7978,30 @@
  "@sf9e22ac5e7": {
   "x-mt": true
  },
+ "s69a5c387d1": "Lämna helskärm",
  "s58aaa6dade": "Utsikten är låst",
  "@s58aaa6dade": {
   "x-mt": true
  },
+ "s9abb1f164b": "Den här platsen har inga rum än.",
+ "s9846928984": "Detta rum har inga enheter ännu.",
+ "@s9846928984": {
+  "x-mt": true
+ },
+ "s4f19bf0bc6": "Det finns inga enheter på denna plats ännu.",
+ "@s4f19bf0bc6": {
+  "x-mt": true
+ },
+ "s10884579a5": "Lägg till ett rum",
+ "@s10884579a5": {
+  "x-mt": true
+ },
+ "sb33a3320ba": "Nytt rum",
  "sdf1af3409c": "Lås upp",
  "@sdf1af3409c": {
   "x-mt": true
  },
- "s4629a1695c": "Menyn",
- "@s4629a1695c": {
-  "x-mt": true
- },
- "scd04aa5d9e": "Redigera utsikten",
- "@scd04aa5d9e": {
-  "x-mt": true
- },
+ "s1ce0decfa6": "Helskärm",
  "sf98121cd3d": "Rum foto",
  "@sf98121cd3d": {
   "x-mt": true
@@ -6917,6 +8082,75 @@
  "@s28cdff43bf": {
   "x-mt": true
  },
+ "s88adad8fe0": "Switch · på och av",
+ "@s88adad8fe0": {
+  "x-mt": true
+ },
+ "s6d4279b12b": "Dimmer · Ljusstyrka",
+ "@s6d4279b12b": {
+  "x-mt": true
+ },
+ "s53eb2643d4": "Knappa · vrid ljuset på",
+ "@s53eb2643d4": {
+  "x-mt": true
+ },
+ "s1bf09211ee": "Statliga ikoner · olika ikoner för på och av",
+ "@s1bf09211ee": {
+  "x-mt": true
+ },
+ "sfada14dd42": "Statlig text · på eller av",
+ "@sfada14dd42": {
+  "x-mt": true
+ },
+ "s6d9370f67a": "Sensorkort",
+ "@s6d9370f67a": {
+  "x-mt": true
+ },
+ "s4652381971": "Statlig ikon · olika ikoner för varje stat",
+ "@s4652381971": {
+  "x-mt": true
+ },
+ "s722b3bc2f0": "Staten som text",
+ "@s722b3bc2f0": {
+  "x-mt": true
+ },
+ "s695fe25f79": "Nummernummer",
+ "@s695fe25f79": {
+  "x-mt": true
+ },
+ "s4875600579": "Switch · kontroll på och av",
+ "@s4875600579": {
+  "x-mt": true
+ },
+ "s844504f6ad": "Knapp · Slå på",
+ "@s844504f6ad": {
+  "x-mt": true
+ },
+ "s195198ec03": "Switch · fan på och av",
+ "@s195198ec03": {
+  "x-mt": true
+ },
+ "s70850f7618": "Hastighet · reglage",
+ "@s70850f7618": {
+  "x-mt": true
+ },
+ "sa93ee87fcc": "Statlig ikon · olika ikoner för varje stat",
+ "@sa93ee87fcc": {
+  "x-mt": true
+ },
+ "sd6f2c54102": "Öppna och stänga",
+ "@sd6f2c54102": {
+  "x-mt": true
+ },
+ "scf6fc63fba": "Position · reglage",
+ "@scf6fc63fba": {
+  "x-mt": true
+ },
+ "s9505c86692": "Statlig ikon · öppen eller stängd",
+ "@s9505c86692": {
+  "x-mt": true
+ },
+ "s9c7e42cb7b": "Reglage",
  "sbcb95e1e78": "Token accepteras inte. Skapa en ny i Home Assistant.",
  "@sbcb95e1e78": {
   "x-mt": true
@@ -6925,28 +8159,49 @@
  "@s0b80dc2642": {
   "x-mt": true
  },
+ "seaf12c951e": "Välj hur varje kort visas",
+ "@seaf12c951e": {
+  "x-mt": true
+ },
+ "s7580e09086": "Välj om informationen visas som text, en ikon, en mätare eller en trend.",
+ "@s7580e09086": {
+  "x-mt": true
+ },
  "sf32b7f15d8": "Kameror",
  "@sf32b7f15d8": {
   "x-mt": true
  },
+ "see4b3b0d04": "{p0} kort tillagda · {p1} flyttade",
+ "@see4b3b0d04": {
+  "x-mt": true
+ },
  "sa7a829cefb": "Välj Home Assistant-enheter",
  "sefdf8e3316": "Hämtar enheter…",
- "s26583a1933": "En vy per rum",
- "@s26583a1933": {
+ "s5dc9e225e6": "Lägg till utvalda enheter till ett rum",
+ "@s5dc9e225e6": {
+  "x-mt": true
+ },
+ "se40326f720": "Välj en plats och rum",
+ "@se40326f720": {
+  "x-mt": true
+ },
+ "secf221c815": "Match Home Assistant områden",
+ "@secf221c815": {
   "x-mt": true
  },
  "sb3e6b54bce": "Sök efter namn eller id",
  "@sb3e6b54bce": {
   "x-mt": true
  },
- "safedc10c48": "Alla rum",
- "@safedc10c48": {
+ "sa0c97ca5b3": "HA-området: allt",
+ "@sa0c97ca5b3": {
   "x-mt": true
  },
  "s407f3f7a0c": "Inget rum",
  "@s407f3f7a0c": {
   "x-mt": true
  },
+ "sedb7b77645": "Alla",
  "s140aba8cd7": "{p0} lampor är Philips Hue-lampor",
  "s16aee2aa30": "Direkt via Hue Bridge svarar de snabbare och fungerar utan Home Assistant.",
  "s3816288db1": "Lägg till Hue Bridge",
@@ -6973,10 +8228,8 @@
  },
  "s9f02ad954d": "Larmat",
  "s8352b34316": "Larmat (hemma)",
- "s49e6af4fbd": "Avlarmat",
  "s3dfa789b85": "LARM",
  "s06273ba893": "Utpasseringstid",
- "sfcf7462d8b": "Inpasseringstid",
  "s55142f0816": "Larm / öppen / rörelse",
  "s6f0481deb7": "Lugnt / stängd",
  "s4b77da40d6": "Den här enheten (Molaplan)",
@@ -6990,6 +8243,22 @@
  "s12e38f800c": "Ändringar och minst var 15:e min",
  "sa7c19cc4e2": "Ändringar och minst en gång i timmen",
  "sc0d4464ce2": "Du kan ha högst 40 loggar.",
+ "s9e0a533922": "Denna vy har inga numeriska mätkort.",
+ "@s9e0a533922": {
+  "x-mt": true
+ },
+ "sa9d8de987c": "Den här vyn har inga enhetskort som kan loggas.",
+ "@sa9d8de987c": {
+  "x-mt": true
+ },
+ "sdec4f7ba2a": "Välj en mätning",
+ "@sdec4f7ba2a": {
+  "x-mt": true
+ },
+ "sac8a8d5d30": "Välj ett enhetstillstånd",
+ "@sac8a8d5d30": {
+  "x-mt": true
+ },
  "s7001f80c75": "Inga kort att logga ännu.",
  "s25729ac0be": "Vilket kort?",
  "se93448dca9": "Händelselogg",
@@ -7266,14 +8535,7 @@
  "@s688d1308d7": {
   "x-mt": true
  },
- "s96feb2f60a": "Den här enheten stannar alltid hemma – gör den till bron",
- "@s96feb2f60a": {
-  "x-mt": true
- },
- "sb2a33a1ec4": "Håll den laddning med Molaplan öppen. Andra enheter ansluter med en QR-kod eller genom att logga in på samma konto.",
- "@sb2a33a1ec4": {
-  "x-mt": true
- },
+ "sfe11a829aa": "Valfritt: gör den här enheten till hemcentral (endast för en enhet som alltid är på hemma)",
  "s1b9f4ae6d5": "Bron är på en annan enhet - anslut till den",
  "@s1b9f4ae6d5": {
   "x-mt": true
@@ -7397,6 +8659,14 @@
  "@sac4debdb9c": {
   "x-mt": true
  },
+ "sa4c212af58": "Lägg till plats och rum",
+ "@sa4c212af58": {
+  "x-mt": true
+ },
+ "s029600085e": "Enheter läggs till i ett Molaplan-rum. Hemassistenta områden skapas inte här automatiskt.",
+ "@s029600085e": {
+  "x-mt": true
+ },
  "sfe5661e401": "Avmarkera alla",
  "s2618555da0": "Välj alla ({p0})",
  "@s2618555da0": {
@@ -7419,8 +8689,12 @@
  "@se7c68b3bed": {
   "x-mt": true
  },
- "sbc8469cce1": "Brickorna fungerar på ditt hemnätverk. För att styra från var som helst, ställa in hembron.",
- "@sbc8469cce1": {
+ "sdd0d3eb5bf": "Korten fungerar på detta nätverk. Fjärrkontroll kan använda enhetens egen molntjänst eller en nåbar fjärradress. En hembro behövs bara för enheter som kräver lokal nätverksåtkomst; den broen måste stanna på webbplatsen.",
+ "@sdd0d3eb5bf": {
+  "x-mt": true
+ },
+ "s85493f09d6": "Fjärråtkomst: moln, adress eller bro",
+ "@s85493f09d6": {
   "x-mt": true
  },
  "s4de5ee4441": "import import import import",
@@ -7455,12 +8729,29 @@
  "@s0f696df379": {
   "x-mt": true
  },
+ "s8768d7061d": "Meter",
+ "@s8768d7061d": {
+  "x-mt": true
+ },
  "sd8070dcde7": "+{p0} mer",
  "@sd8070dcde7": {
   "x-mt": true
  },
+ "sefefead6d2": "Använd som nätmätning",
  "s0e776e1574": "Visa mindre",
  "@s0e776e1574": {
+  "x-mt": true
+ },
+ "sa94d3153cf": "Inga enskilda belastningar väljs. Redigera energiflöde och välj enheter.",
+ "@sa94d3153cf": {
+  "x-mt": true
+ },
+ "s23e6b8779a": "Vissa utvalda enheter är otillgängliga. Kontrollera enhetsvalet.",
+ "@s23e6b8779a": {
+  "x-mt": true
+ },
+ "saa8bbebea8": "Vissa enheter har ingen strömmätning eller nominell watt. Deras växelstatus visas; den obemärkta andelen visas som uppskattad Annan användning när den totala hemanvändningen är känd.",
+ "@saa8bbebea8": {
   "x-mt": true
  },
  "s2aaf585b6f": "Välj avläsningarna för att visa i kortinställningarna.",
@@ -7547,6 +8838,30 @@
  "s22b661b08e": "Effekt nu · energi och pris i dag",
  "sb30ae5ae29": "Energi och pris: {p0}",
  "s1de79b4241": "värde",
+ "seaf799cd05": "Hemanvändning minus individuellt visade enheter; inte en separat mätning.",
+ "@seaf799cd05": {
+  "x-mt": true
+ },
+ "s6e3adeddf2": "Växla på",
+ "@s6e3adeddf2": {
+  "x-mt": true
+ },
+ "s867b906dc2": "Switch Off",
+ "@s867b906dc2": {
+  "x-mt": true
+ },
+ "sb51f566cf2": "Ingen effektmätning eller nominell watt är tillgänglig.",
+ "@sb51f566cf2": {
+  "x-mt": true
+ },
+ "s2e8c5c3181": "Ingen strömmätning",
+ "@s2e8c5c3181": {
+  "x-mt": true
+ },
+ "s7b0bc8e90f": "Inga data",
+ "@s7b0bc8e90f": {
+  "x-mt": true
+ },
  "scec6bf6cd3": "Faser",
  "s63d5f7f387": "Faserna är ojämnt belastade: {p0} mest, skillnad {p1}.",
  "sb375780835": "Faserna är i balans (skillnad {p0}).",
@@ -7560,6 +8875,10 @@
  "s6631dd4cc3": "En energimätare, inte en förbrukare. Du kan använda den som nätmätning, eller fortfarande visa den som en enhet märkt som mätare.",
  "sf43fda9dad": "på (uppskattning)",
  "@sf43fda9dad": {
+  "x-mt": true
+ },
+ "s749060957f": "Endast staten är varken mätt eller uppskattat.",
+ "@s749060957f": {
   "x-mt": true
  },
  "s036ab2e742": "Mätad kraft",
@@ -7580,12 +8899,21 @@
   "x-mt": true
  },
  "s737f142c48": "3 faser",
- "sdda3018439": "Tre faser hittades",
- "sf3fe5a0c52": "Fyll i L1–L3",
+ "sacb83a0bc9": "Hela platsen trefas läsning hittades",
+ "@sacb83a0bc9": {
+  "x-mt": true
+ },
+ "sd81c68dd53": "Använd L1–L3 totalt",
+ "@sd81c68dd53": {
+  "x-mt": true
+ },
  "s083754ccd4": "{p0} – faseffekt",
  "sda9a1f7968": "Vänd tecknet på {p0}",
  "s3d36c35e44": "Om fasen visar export som positiv.",
- "sb3cb340ba1": "Nätets effekt är summan av faserna. Om en fas saknas eller inte uppdateras visas summan som ofullständig (*).",
+ "s027853f63d": "Hela elnätet är summan av faserna L1, L2 och L3. Om en fas saknas eller inte uppdateras visas den totala som partiell (*).",
+ "@s027853f63d": {
+  "x-mt": true
+ },
  "sef19b9c914": "Grid power",
  "@sef19b9c914": {
   "x-mt": true
@@ -7675,15 +9003,22 @@
  "@scb742074fc": {
   "x-mt": true
  },
- "sa5564fdf2d": "Visa enskilda enheter bredvid hemmet. För en konstant kraftenhet (t.ex. en värmare, bastu eller pump) kan du ställa in en nominell effekt i sina växelkortsinställningar (Avancerad); dess användning visar sedan som en uppskattning (≈).",
- "@sa5564fdf2d": {
+ "s3172caa3c9": "Enheter · {p0} utvalda",
+ "@s3172caa3c9": {
+  "x-mt": true
+ },
+ "s5fc06a907c": "Kryssa de enheter du vill visa som enskilda konsumenter. En vald enhet förblir synlig medan den är på. För en konstant kraftenhet (t.ex. värmare, bastu, pump), ställa nominell effekt i sina växelkortsinställningar (Avancerad); Använd sedan visas som en uppskattning ().",
+ "@s5fc06a907c": {
   "x-mt": true
  },
  "s16e6172f72": "Inga enheter som rapporterar ström ännu.",
  "@s16e6172f72": {
   "x-mt": true
  },
- "sefefead6d2": "Använd som nätmätning",
+ "s39fcf3dc95": "En separat W-sensor ersätter omkopplarens nominella effektuppskattning.",
+ "@s39fcf3dc95": {
+  "x-mt": true
+ },
  "s5b72e0dd48": "Flytta flöde prickar",
  "@s5b72e0dd48": {
   "x-mt": true
@@ -7712,12 +9047,9 @@
  "s988822b6af": "Luftkonditionering",
  "s89f721b8bc": "Pump",
  "sec0a5085e5": "Kaffebryggare",
- "sb6c23efd84": "Färger",
  "s0a1d4b60b7": "Klara",
  "s33864f6888": "Mjuka",
  "sec7195c992": "Temafärger",
- "sb81e7ad734": "Bakgrund",
- "sb727b512bb": "Kort",
  "sc108a932a2": "Genomskinlig",
  "s8c0a1eff26": "Egen färg",
  "sba2d136159": "Fler utseendeinställningar",
@@ -7746,7 +9078,6 @@
  "s6b2ed1dd31": "Slutade",
  "sa7e8a5c23b": "Pågår eller sluttid okänd",
  "s9909138be0": "Orsak",
- "s93b4695981": "Larmat",
  "s489ed73bfa": "Larmat (hemma)",
  "s1ba2cffb00": "Utpasseringstid – larmet kopplas på",
  "s2b765e2c1f": "Inpasseringstid – ange PIN",
@@ -8084,6 +9415,16 @@
  "@s02402a38eb": {
   "x-mt": true
  },
+ "s18d768c11c": "Rörelse tänder lamporna när det är mörkt",
+ "s4cb2376dd6": "Valda lampor tänds när rörelsesensorn upptäcker rörelse i skymning eller mörker. Kräver en hemposition.",
+ "sadbf396c75": "Sänk fläkthastigheten på natten",
+ "s9827d9f568": "Ställer in den valda fläkten på 25 % kl. 22. Ändra tid och hastighet i automationsinställningarna.",
+ "scc2712019f": "Sänk värmens börvärde på natten",
+ "sb35c8c0de2": "Ställer in den valda termostaten på 18° kl. 22. Ändra tid och temperatur i automationsinställningarna.",
+ "s341fcbe7d3": "Stäng av värmen på natten",
+ "s009ac6a65d": "Stänger av den valda värmeenheten kl. 23. Ändra tiden i automationsinställningarna.",
+ "sca658746b0": "Slå på värmen på morgonen",
+ "s17f1d27c34": "Slår på den valda värmeenheten kl. 06. Ändra tiden i automationsinställningarna.",
  "s386fda8330": "Allt utanför kl. 23.00",
  "@s386fda8330": {
   "x-mt": true
@@ -8170,6 +9511,10 @@
  },
  "sc797ab9c4c": "God morgon",
  "@sc797ab9c4c": {
+  "x-mt": true
+ },
+ "sd22b57977b": "Vrid rörelsen lyser av efter en fördröjning",
+ "@sd22b57977b": {
   "x-mt": true
  },
  "scec02139b6": "Kort saknas",
@@ -8306,7 +9651,6 @@
  "@s991d0c0cdc": {
   "x-mt": true
  },
- "see129fb410": "ljusstyrka",
  "sc8b1b10046": "Färgtemperatur",
  "@sc8b1b10046": {
   "x-mt": true
@@ -8322,10 +9666,6 @@
  },
  "s37f61ae645": "Nuvarande",
  "@s37f61ae645": {
-  "x-mt": true
- },
- "s68e711123b": "Temperatur",
- "@s68e711123b": {
   "x-mt": true
  },
  "s736646b3b0": "Fuktighet",
@@ -8444,10 +9784,6 @@
   "x-mt": true
  },
  "s8c8b6cb6d4": "On/off",
- "s695fe25f79": "Nummernummer",
- "@s695fe25f79": {
-  "x-mt": true
- },
  "s9abc332fb8": "Tuya enhet {p0} är inte i denna anslutning",
  "@s9abc332fb8": {
   "x-mt": true
@@ -9565,6 +10901,10 @@
  "s64d4364336": "disarmed=Off;armed_away=Armed;armed_home=Home;armed_night=Night;triggered=ALARM;arming=Arming",
  "s73720edff0": "playing=Playing;paused=Paused;idle=Idle;on=On;off=Off;standby=Standby;buffering=Buffering;unavailable=Unavailable",
  "s2df1d5947c": "cleaning=Cleaning;docked=Docked;returning=Returning;idle=Idle;paused=Paused;error=ERROR",
+ "s68818a03d7": "målfuktighet",
+ "@s68818a03d7": {
+  "x-mt": true
+ },
  "s5b1e227dc4": "on=På;off=Av",
  "s2525f9a4f5": "Finland är ett område (FI). I Sverige och Norge beror det på var du bor.",
  "@s2525f9a4f5": {
@@ -9642,10 +10982,14 @@
  "@s6270faf138": {
   "x-mt": true
  },
+ "sf0a8a9a3c7": "Standard: TCP 1883, TLS 8883. För WebSocket anger du förmedlarens WebSocket-port.",
  "s7e461faf91": "Hitta det i routerns enhetslista eller enhetsappen. Du kan också trycka på \"Söknätverk\".",
  "@s7e461faf91": {
   "x-mt": true
  },
+ "s65f3bdd9d0": "TCP · 1883, okrypterad",
+ "saba091e323": "TLS · 8883, krypterad",
+ "s8a95fc316e": "WebSocket · egen port",
  "saf4b222a68": "Enhetens IP-adress",
  "s1bbea216af": "ESP32-CAM-kameran",
  "@s1bbea216af": {
@@ -9809,6 +11153,8 @@
  "@s53e472c976": {
   "x-mt": true
  },
+ "sf0c151d02c": "Anslutningssätt",
+ "s95c9c32bdb": "Välj anslutningssättet som förmedlaren använder.",
  "s29aff3d2a0": "MQTT användarnamn",
  "@s29aff3d2a0": {
   "x-mt": true
@@ -10021,14 +11367,8 @@
   "x-mt": true
  },
  "s501a17e478": "På när hembron (t.ex. en enhet som alltid är på nära mätaren) gör Bluetooth-läsningen.",
- "s3330126b01": "Ventilationsenhet eller värmepump (Modbus TCP)",
- "@s3330126b01": {
-  "x-mt": true
- },
- "sc16ab2836c": "Temperaturer, fläkthastighet och inställningar. Ready registerkartor för varumärken (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia) - verifiera med din manual.",
- "@sc16ab2836c": {
-  "x-mt": true
- },
+ "s75b72141bd": "IV-aggregat eller värmepump (Modbus)",
+ "s46801b2f12": "Temperaturer, fläkthastighet och inställningar. Registerkartor för Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia och Zehnder – kontrollera enhetens manual.",
  "sb75966bb58": "Enhet eller gateway IP",
  "@sb75966bb58": {
   "x-mt": true
@@ -10431,8 +11771,8 @@
  "@s6ac1068052": {
   "x-mt": true
  },
- "sa163739d18": "Tomma = standard (Modbus 502, SolarEdge 1502, Huawei inverter Wi-Fi 6607).",
- "@sa163739d18": {
+ "sd786c6ba1e": "Tomt = standard. SolarEdge försöker portar 1502 och 502; Huawei inverter Wi-Fi: 6607; andra Modbus-enheter brukar använda 502.",
+ "@sd786c6ba1e": {
   "x-mt": true
  },
  "s58f0665e29": "Modbus unit id",
@@ -10846,10 +12186,6 @@
  "@s3ddc69fd91": {
   "x-mt": true
  },
- "sa0c950bdca": "Svara inte",
- "@sa0c950bdca": {
-  "x-mt": true
- },
  "sc3b0eaf426": "Svar",
  "@sc3b0eaf426": {
   "x-mt": true
@@ -11197,8 +12533,8 @@
  "@s1cb0924dc9": {
   "x-mt": true
  },
- "s1345214178": "SolarEdge inverter, mätare och batteri över SunSpec Modbus på ditt nätverk (port 1502).",
- "@s1345214178": {
+ "s4aef5970ce": "SolarEdge inverter, mätare och batteri över SunSpec Modbus. Standardporten varierar beroende på modell; Molaplan försöker hamnar 1502 och 502.",
+ "@s4aef5970ce": {
   "x-mt": true
  },
  "s1f7b006036": " Aktivera Modbus TCP med SetApp: Commissioning → Communication → Modbus TCP.",
@@ -13337,82 +14673,119 @@
  "@s06444f278d": {
   "x-mt": true
  },
- "sa9b5ce3739": "PLATSER OCH RUM",
- "s9343a762d5": "Ny plats",
- "sfe46346396": "Scheman behöver en hemcentral eller en annan styrenhet som alltid är på. Värmenheten kan finnas på en annan plats om den nås via molntjänsten eller en fjärradress.",
- "sfe11a829aa": "Valfritt: gör den här enheten till hemcentral (endast för en enhet som alltid är på hemma)",
- "sd44c35f2c1": "Lägg till en plats",
- "s752fce05a3": "Alla platser",
- "s987911fbe8": "Rumsinställningar",
- "s0b2e9ee675": "Byt namn på rum",
- "s0569a8d840": "Ta bort rum",
- "se316c06fbe": "Välj hemcentral för den här platsen",
- "sda57de9408": "Nuvarande plats",
- "s3d14f5c9af": "Flytta hemcentralen?",
- "s72f6e32de3": "Hemcentralen kopplas till den här platsen. Det gamla ställets rum och enheter finns kvar.",
- "sa2729727cd": "Det finns inga hemcentraler på det här kontot än.",
- "s647143233f": "Plats utan hemcentral",
- "s426f2aa2a9": "Hemcentralen är kopplad till den här platsen",
- "sad660dff3c": "Koppla en hemcentral till den här platsen",
- "s70595d5b16": "Byt hemcentral för den här platsen",
- "s7c2c0a1399": "Lägg till rum",
- "s9abb1f164b": "Den här platsen har inga rum än.",
- "sb33a3320ba": "Nytt rum",
- "s2dedf0194b": "Byt namn på platsen",
- "s163234bfd1": "Koppla från hemcentralen?",
- "se0a404631e": "Rum",
- "s8d3da60113": "Ingen hemcentral",
- "sc58908eea2": "Rum",
- "s01b7023f0b": "Rutor",
- "sdd571b590b": "Enheter",
- "s3c7f9134ea": "Platser",
- "sa3870937a3": "SAMMANFATTNING",
- "sddb03e2dc9": "Redigera rum",
- "s996225913a": "PLATSER",
- "sc90d30c56d": "Var ska enheten läggas till?",
- "sbc57c2b885": "Det finns inga enheter i det här rummet än.",
- "s655251c0f6": "Det finns inga enheter på den här platsen än.",
- "s352eb0e4bb": "Anslut först till en hemcentral.",
- "se48da83ab5": "Vilken plats hör de här rummen till?",
- "s4fc10535ed": "Ingen hemcentral kopplad",
- "s25b4f65acd": "Den här hemcentralens plats",
- "s5fb4476db1": "En annan hemcentral är kopplad",
- "s3f6ac1cbe5": "Skapa en ny plats",
- "s56881dea1d": "Namn på den nya platsen",
- "s885f66977f": "Byta hemcentral för platsen?",
- "s1bb8347275": "Den valda hemcentralen kopplas hit. Den nuvarande kopplas bort; rum och enheter finns kvar.",
- "sec76a8e4ad": "Återställde till vald plats: {p0} rum",
- "sf360abb500": "Via hembron",
- "sab1c3db144": "Kort",
- "s471dd9b52f": "via bron",
- "s8bce6fe492": "kort",
- "sbb14cf86c8": "Minimera sidomenyn",
- "s5b92930a9d": "Hittade {p0} kända enheter; {p1} kan läggas till. Välj en enhet så hämtar Molaplan dess kort.",
- "s18d768c11c": "Rörelse tänder lamporna när det är mörkt",
- "s4cb2376dd6": "Valda lampor tänds när rörelsesensorn upptäcker rörelse i skymning eller mörker. Kräver en hemposition.",
- "sadbf396c75": "Sänk fläkthastigheten på natten",
- "s9827d9f568": "Ställer in den valda fläkten på 25 % kl. 22. Ändra tid och hastighet i automationsinställningarna.",
- "scc2712019f": "Sänk värmens börvärde på natten",
- "sb35c8c0de2": "Ställer in den valda termostaten på 18° kl. 22. Ändra tid och temperatur i automationsinställningarna.",
- "s341fcbe7d3": "Stäng av värmen på natten",
- "s009ac6a65d": "Stänger av den valda värmeenheten kl. 23. Ändra tiden i automationsinställningarna.",
- "sca658746b0": "Slå på värmen på morgonen",
- "s17f1d27c34": "Slår på den valda värmeenheten kl. 06. Ändra tiden i automationsinställningarna.",
- "s75b72141bd": "IV-aggregat eller värmepump (Modbus)",
- "s46801b2f12": "Temperaturer, fläkthastighet och inställningar. Registerkartor för Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia och Zehnder – kontrollera enhetens manual.",
- "sd9815d4223": "Home Assistant behövs inte. Molaplan söker efter enheter direkt i det här lokala nätverket.",
- "sf78aafd0ec": "Statusnamn",
- "sdfaa19b672": "Ikoner för varje status",
- "s3a5cf8303d": "Välj en ikon för varje namngiven status. Ett tomt val använder kortets huvudikon.",
- "s95c9c32bdb": "Välj anslutningssättet som förmedlaren använder.",
- "sf0a8a9a3c7": "Standard: TCP 1883, TLS 8883. För WebSocket anger du förmedlarens WebSocket-port.",
- "sf0c151d02c": "Anslutningssätt",
- "s65f3bdd9d0": "TCP · 1883, okrypterad",
- "saba091e323": "TLS · 8883, krypterad",
- "s8a95fc316e": "WebSocket · egen port",
- "s6b0e0aeb3a": "Visa flera enheter i en kompakt statuslista.",
- "sc8ecca8d68": "Visa valda enheter och deras status i en kompakt lista.",
- "s459297a847": "Kortets stil och grupper",
- "s0510ffc7e6": "Layout och mallar",
- "sbe81083b31": "Kortinst\u00e4llningar"
+ "sd94da20d5f": "Kraften nu",
+ "@sd94da20d5f": {
+  "x-mt": true
+ },
+ "sab5d501c70": "Användning idag",
+ "@sab5d501c70": {
+  "x-mt": true
+ },
+ "s774cbd6947": "Clear · Vind 3 m/s",
+ "@s774cbd6947": {
+  "x-mt": true
+ },
+ "s0e84384432": "Mon Mon Mon Mon Mon Mon Mon Mon",
+ "@s0e84384432": {
+  "x-mt": true
+ },
+ "sdcb7d01c0e": "Tue",
+ "@sdcb7d01c0e": {
+  "x-mt": true
+ },
+ "s99e64d0ff1": "Wed",
+ "@s99e64d0ff1": {
+  "x-mt": true
+ },
+ "sc5f40c7f79": "Thu",
+ "@sc5f40c7f79": {
+  "x-mt": true
+ },
+ "s9a5c933278": "Hall Hall",
+ "@s9a5c933278": {
+  "x-mt": true
+ },
+ "s747066ab42": "Laddning",
+ "@s747066ab42": {
+  "x-mt": true
+ },
+ "safd77a08e9": "Värme på",
+ "@safd77a08e9": {
+  "x-mt": true
+ },
+ "s41ec272e1e": "Billig timme 3.1 c/kWh",
+ "@s41ec272e1e": {
+  "x-mt": true
+ },
+ "s69d5e714b8": "Temp",
+ "@s69d5e714b8": {
+  "x-mt": true
+ },
+ "s30f108c9d1": "Stängt",
+ "@s30f108c9d1": {
+  "x-mt": true
+ },
+ "sca62287427": "Texten är inte giltig JSON.",
+ "@sca62287427": {
+  "x-mt": true
+ },
+ "sdd11e8981a": "Förväntat ett JSON-objekt.",
+ "@sdd11e8981a": {
+  "x-mt": true
+ },
+ "s5d09dba00f": "Ingen titt på detta.",
+ "@s5d09dba00f": {
+  "x-mt": true
+ },
+ "s5a212ded88": "Glas",
+ "se27aea3679": "Accent",
+ "s497121dfc1": "Kontur",
+ "sc9d198aa37": "Platt",
+ "s1c17451189": "Centrerad",
+ "s77332c81f1": "Utspridd",
+ "s7232b807c9": "Toning",
+ "s80e6b07e6b": "Ingen",
+ "s17f2bb6261": "Färgpalett",
+ "s8f1ef59761": "Väder (ange hemmets plats)",
+ "s0b06a99123": "Knapp eller scen",
+ "s58ac21aeab": "Fuktighetssensor",
+ "scd1800f6a2": "Luftkvalitet (CO₂)",
+ "s5d3135b1ba": "Effektmätare",
+ "s1ff04a6daf": "Energimätare (kWh)",
+ "se627455680": "Larmsensor",
+ "s4eb65de0c1": "Hem – översikt",
+ "s56a8ee270c": "Klocka, väder, nyckelavläsningar, lampor och en kamera vid en blick.",
+ "@s56a8ee270c": {
+  "x-mt": true
+ },
+ "s835d674495": "Energiflöde, effekt som ringar, elpris och förbrukning.",
+ "scccdf6893d": "Väggpanel",
+ "s4b5e3e33f8": "En stor klocka och tydliga kort för en väggmonterad skärm. Tillverkad för fullskärmsläge.",
+ "@s4b5e3e33f8": {
+  "x-mt": true
+ },
+ "s49903bb8d4": "Kamera bilder som stora kort med snabba knappar nedan.",
+ "@s49903bb8d4": {
+  "x-mt": true
+ },
+ "sb60264aecd": "Värme och luftkvalitet",
+ "s802a051784": "Uppvärmning, termostater, temperaturer och luftkvalitet som ringar.",
+ "@s802a051784": {
+  "x-mt": true
+ },
+ "s75f2a0ecb3": "Värme och luft",
+ "s9a808b65ee": "Minimalistisk",
+ "s6f243fdcee": "Lugn: en klocka, vädret och några viktiga avläsningar i skisserade kort.",
+ "@s6f243fdcee": {
+  "x-mt": true
+ },
+ "s21bc7ba8e2": "Mörk natt",
+ "sae699c915e": "En violett glaskortsvy: ljus, klocka, väder och en kamera.",
+ "@sae699c915e": {
+  "x-mt": true
+ },
+ "s93cc7b53b6": "En ny ljusvy: uppvärmning, ljus, mätare och elpriset.",
+ "@s93cc7b53b6": {
+  "x-mt": true
+ }
 }

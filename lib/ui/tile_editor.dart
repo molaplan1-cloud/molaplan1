@@ -163,6 +163,9 @@ class _TileEditorState extends State<TileEditor> {
   late final List<String> _cardChildren = layoutGroupChildren(t);
   late String? _conditionTile = t.read['conditionTile'] as String?;
   late String _conditionOp = t.read['conditionOp'] is String ? t.read['conditionOp'] as String : 'on';
+  late bool _clockDate = t.read['showDate'] != false;
+  late bool _clockSeconds = t.read['seconds'] == true;
+  late bool _clockGreeting = t.read['greeting'] == true;
   late String _entityStateFilter = t.read['stateFilter'] is String ? t.read['stateFilter'] as String : 'all';
   bool get _hasRead => t.type != TileType.button && _contentCard == null;
 
@@ -423,6 +426,9 @@ class _TileEditorState extends State<TileEditor> {
             'map' => tx(context, 'Kartta', 'Map'),
             'date' => tx(context, 'Päiväys', 'Date'),
             'clock' => tx(context, 'Kello', 'Clock'),
+            'bigclock' => tx(context, 'Iso kello', 'Big clock'),
+            'status_row' => tx(context, 'Tilarivi', 'Status row'),
+            'quick_buttons' => tx(context, 'Pikapainikkeet', 'Quick buttons'),
             'task_list' => tx(context, 'Tehtävälista', 'Task list'),
             'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
             'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
@@ -467,6 +473,12 @@ class _TileEditorState extends State<TileEditor> {
         ],
         if (isLayoutGroupCard(t)) 'children': _cardChildren,
         if (_contentCard == 'entity_filter') 'stateFilter': _entityStateFilter,
+        if (t.read['bare'] == true) 'bare': true,
+        if (_contentCard == 'bigclock') ...{
+          'showDate': _clockDate,
+          'seconds': _clockSeconds,
+          'greeting': _clockGreeting,
+        },
         if (isConditionalCard(t)) ...{
           'conditionTile': _conditionTile,
           'conditionOp': _conditionOp,
@@ -487,7 +499,10 @@ class _TileEditorState extends State<TileEditor> {
           case 'entity_filter':
             t.rowSpan = count.clamp(1, 6).toInt();
           case 'horizontal_stack':
+          case 'quick_buttons':
             t.rowSpan = 1;
+          case 'status_row':
+            t.rowSpan = 2;
         }
       }
     } else if (!_hasRead) {
@@ -1425,6 +1440,9 @@ class _TileEditorState extends State<TileEditor> {
                 'map' => tx(context, 'Karttakortti', 'Map card'),
                 'date' => tx(context, 'Päiväyskortti', 'Date card'),
                 'clock' => tx(context, 'Kellokortti', 'Clock card'),
+                'bigclock' => tx(context, 'Iso kello', 'Big clock'),
+                'status_row' => tx(context, 'Tilarivi', 'Status row'),
+                'quick_buttons' => tx(context, 'Pikapainikkeet', 'Quick buttons'),
                 'task_list' => tx(context, 'Tehtävälistakortti', 'Task list card'),
                 'horizontal_stack' => tx(context, 'Vaakapino', 'Horizontal stack'),
                 'vertical_stack' => tx(context, 'Pystypino', 'Vertical stack'),
@@ -1443,6 +1461,9 @@ class _TileEditorState extends State<TileEditor> {
                 'map' => tx(context, 'Näytä OpenStreetMap-kartta koordinaateista. Napautus avaa kartan selaimessa.', 'Show an OpenStreetMap from coordinates. Tapping opens the map in a browser.'),
                 'date' => tx(context, 'Päivämäärä päivittyy automaattisesti.', 'The date updates automatically.'),
                 'clock' => tx(context, 'Kellonaika päivittyy automaattisesti.', 'The time updates automatically.'),
+                'bigclock' => tx(context, 'Iso kellonaika, päivämäärä ja tervehdys koko kortin kokoisena. Sopii seinänäytölle.', 'A large time, date and greeting that fill the card. Made for a wall display.'),
+                'status_row' => tx(context, 'Valitse laitteet, joiden tila näytetään vierekkäin yhdellä rivillä.', 'Choose devices whose state is shown side by side in one row.'),
+                'quick_buttons' => tx(context, 'Valitse kytkimet, valot ja painikkeet, jotka näytetään isoina pikapainikkeina.', 'Choose switches, lights and buttons shown as large quick buttons.'),
                 'task_list' => tx(context, 'Muokkaa tehtävien nimiä tässä. Valmiiksi merkityt tehtävät tallentuvat ja näkyvät muilla laitteillasi.', 'Edit task names here. Completed tasks are saved and sync to your other devices.'),
                 'horizontal_stack' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän riviin; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this row; the rest of the dashboard stays as it is.'),
                 'vertical_stack' => tx(context, 'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän sarakkeeseen; muu näkymä pysyy ennallaan.', 'Choose the devices for this group. Only selected devices move into this column; the rest of the dashboard stays as it is.'),
@@ -1459,6 +1480,30 @@ class _TileEditorState extends State<TileEditor> {
                 onChanged: isImage ? (_) => setState(() {}) : null,
                 decoration: InputDecoration(labelText: tx(context, 'Nimi', 'Name')),
               ),
+              if (kind == 'bigclock') ...[
+                const SizedBox(height: 8),
+                SwitchListTile(
+                  key: const ValueKey('bigclock-date'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(tx(context, 'Näytä päivämäärä', 'Show the date')),
+                  value: _clockDate,
+                  onChanged: (v) => setState(() => _clockDate = v),
+                ),
+                SwitchListTile(
+                  key: const ValueKey('bigclock-greeting'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(tx(context, 'Näytä tervehdys (huomenta, iltaa…)', 'Show a greeting (good morning…)')),
+                  value: _clockGreeting,
+                  onChanged: (v) => setState(() => _clockGreeting = v),
+                ),
+                SwitchListTile(
+                  key: const ValueKey('bigclock-seconds'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(tx(context, 'Näytä sekunnit', 'Show seconds')),
+                  value: _clockSeconds,
+                  onChanged: (v) => setState(() => _clockSeconds = v),
+                ),
+              ],
               if (_contentCard == 'entity_filter') ...[
                 const SizedBox(height: 12),
                 Text(tx(context, 'Näytä laitteet, joiden tila on', 'Show devices whose state is'), style: Theme.of(context).textTheme.titleSmall),

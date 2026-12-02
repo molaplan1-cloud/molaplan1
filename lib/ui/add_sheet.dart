@@ -14,6 +14,7 @@ import 'add_device_wizard.dart';
 import 'app_scope.dart';
 import 'automation_pages.dart';
 import 'connections_page.dart';
+import 'dash_pages.dart';
 import 'heating_view.dart';
 import 'smart_heating_pages.dart';
 import 'template_gallery.dart';
@@ -62,6 +63,18 @@ Future<void> showAddSheet(BuildContext context, {Dashboard? dashboard}) async {
             ),
             const SizedBox(height: 10),
             _Choice(
+              key: const ValueKey('add-choice-template'),
+              icon: Icons.auto_awesome_outlined,
+              title: tx(c, 'Valmis pohja', 'Ready-made template'),
+              desc: tx(
+                c,
+                'Koti, energia, seinänäyttö, kamerat… Esikatselu ja automaattinen täyttö omilla laitteillasi.',
+                'Home, energy, wall panel, cameras… Live preview that fills itself with your devices.',
+              ),
+              onTap: () => Navigator.pop(c, 'template'),
+            ),
+            const SizedBox(height: 10),
+            _Choice(
               key: const ValueKey('add-choice-automation'),
               icon: Icons.auto_mode,
               title: tx(c, 'Luo automaatio', 'Create automation'),
@@ -80,6 +93,8 @@ Future<void> showAddSheet(BuildContext context, {Dashboard? dashboard}) async {
   if (!context.mounted || pick == null) return;
   if (pick == 'device') {
     await ConnectionsPage.addNew(context, dashboard: d);
+  } else if (pick == 'template') {
+    await showDashGallery(context, target: d);
   } else if (pick == 'automation') {
     await showAutomationStart(context, dashboard: d);
   } else {
@@ -296,6 +311,36 @@ const _serviceTiles = [
     group: 'content',
   ),
   _ServiceTile(
+    'bigclock',
+    Icons.access_time_filled,
+    Color(0xFF8FA8C7),
+    'Iso kello',
+    'Big clock',
+    'Iso kellonaika, päivämäärä ja tervehdys – sopii seinänäytölle.',
+    'A large time, date and greeting – made for a wall display.',
+    group: 'content',
+  ),
+  _ServiceTile(
+    'status_row',
+    Icons.view_week_outlined,
+    Color(0xFF8FA8C7),
+    'Tilarivi',
+    'Status row',
+    'Valitut laitteet ja niiden tilat vierekkäin yhdellä rivillä.',
+    'Selected devices and their states side by side in one row.',
+    group: 'content',
+  ),
+  _ServiceTile(
+    'quick_buttons',
+    Icons.touch_app_outlined,
+    Color(0xFF8FA8C7),
+    'Pikapainikkeet',
+    'Quick buttons',
+    'Isot pyöreät painikkeet valoille, kytkimille ja tilanteille.',
+    'Large round buttons for lights, switches and scenes.',
+    group: 'content',
+  ),
+  _ServiceTile(
     'task_list',
     Icons.checklist_outlined,
     Color(0xFF8FA8C7),
@@ -425,6 +470,9 @@ Future<List<String>> showServiceTileSheet(
     case 'map':
     case 'date':
     case 'clock':
+    case 'bigclock':
+    case 'status_row':
+    case 'quick_buttons':
     case 'task_list':
     case 'horizontal_stack':
     case 'vertical_stack':
@@ -441,6 +489,9 @@ Future<List<String>> showServiceTileSheet(
         'map': tx(context, 'Kartta', 'Map'),
         'date': tx(context, 'Päiväys', 'Date'),
         'clock': tx(context, 'Kello', 'Clock'),
+        'bigclock': tx(context, 'Iso kello', 'Big clock'),
+        'status_row': tx(context, 'Tilarivi', 'Status row'),
+        'quick_buttons': tx(context, 'Pikapainikkeet', 'Quick buttons'),
         'task_list': tx(context, 'Tehtävälista', 'Task list'),
         'horizontal_stack': tx(context, 'Vaakapino', 'Horizontal stack'),
         'vertical_stack': tx(context, 'Pystypino', 'Vertical stack'),
@@ -465,11 +516,12 @@ Future<List<String>> showServiceTileSheet(
                 if (id == 'map') ...{'latitude': '', 'longitude': ''},
                 if (id == 'calendar') 'events': <Map<String, dynamic>>[],
                 if (id == 'task_list') 'tasks': <Map<String, dynamic>>[],
-                if (id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional') 'children': <String>[],
+                if (id == 'bigclock') ...{'showDate': true, 'greeting': true},
+                if (id == 'status_row' || id == 'quick_buttons' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional') 'children': <String>[],
                 if (id == 'entity_filter') 'stateFilter': 'all',
               },
-              colSpan: id == 'markdown' || id == 'image' || id == 'iframe' || id == 'map' || id == 'calendar' || id == 'heading' || id == 'task_list' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional' ? 2 : 1,
-              rowSpan: id == 'markdown' || id == 'image' || id == 'iframe' || id == 'map' || id == 'calendar' || id == 'task_list' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional' ? 2 : 1,
+              colSpan: id == 'bigclock' || id == 'status_row' || id == 'quick_buttons' || id == 'markdown' || id == 'image' || id == 'iframe' || id == 'map' || id == 'calendar' || id == 'heading' || id == 'task_list' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional' ? 2 : 1,
+              rowSpan: id == 'bigclock' || id == 'status_row' || id == 'markdown' || id == 'image' || id == 'iframe' || id == 'map' || id == 'calendar' || id == 'task_list' || id.endsWith('_stack') || id == 'grid' || id == 'entities' || id == 'entity_filter' || id == 'conditional' ? 2 : 1,
             ),
           ),
         ),
@@ -687,6 +739,22 @@ class _PreviewPainter extends CustomPainter {
           canvas.drawCircle(pt, r, line);
         }
         canvas.drawCircle(Offset(size.width * 0.34, size.height * 0.5), 3, p);
+      case 'bigclock' || 'clock' || 'date':
+        final tp = TextPainter(
+          text: TextSpan(text: id == 'date' ? '2 joulu' : '19:42', style: TextStyle(fontSize: size.height * 0.95, fontWeight: FontWeight.w200, color: color)),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        tp.paint(canvas, Offset((size.width - tp.width) / 2, (size.height - tp.height) / 2));
+      case 'status_row' || 'quick_buttons':
+        final n = id == 'status_row' ? 4 : 5;
+        for (var i = 0; i < n; i++) {
+          final c = Offset(size.width * (i + 0.5) / n, size.height / 2);
+          if (id == 'status_row') {
+            canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: c, width: size.width / n - 6, height: size.height), const Radius.circular(8)), Paint()..color = color.withValues(alpha: 0.2));
+          } else {
+            canvas.drawCircle(c, size.height * 0.42, Paint()..color = color.withValues(alpha: i.isEven ? 0.85 : 0.3));
+          }
+        }
       case 'weather':
         final path = Path()..moveTo(0, size.height * 0.7);
         for (var x = 0.0; x <= size.width; x += 4) {

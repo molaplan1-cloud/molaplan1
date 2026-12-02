@@ -35,13 +35,15 @@ class TileGridMetrics {
 
 const tileDensities = ['small', 'normal', 'large'];
 
-TileGridMetrics tileGridFor(double width, String density) {
-  final (target, gap) = switch (density) {
+/// [cols] > 0 and [gap] > 0 override the automatic values (a dashboard's placement settings).
+TileGridMetrics tileGridFor(double width, String density, {int cols = 0, double gap = 0}) {
+  final (target, gap0) = switch (density) {
     'small' => (100.0, 8.0),
     'large' => (175.0, 12.0),
     _ => (130.0, 10.0),
   };
-  final cols = ((width - gap) / (target + gap)).floor().clamp(2, 14);
+  gap = gap > 0 ? gap : gap0;
+  cols = cols > 0 ? cols : ((width - gap) / (target + gap)).floor().clamp(2, 14);
   final cell = (width - gap * (cols + 1)) / cols;
   final cellH = (cell * 0.82).clamp(100.0, 190.0);
   return TileGridMetrics(cols, cell, cellH, gap);
@@ -61,7 +63,7 @@ bool _isLargeContentTile(TileConfig tile) {
         'calendar',
         'task_list',
       }.contains(card) ||
-      const {'gauge', 'trend', 'gauge_trend'}.contains(tile.display);
+      const {'gauge', 'trend', 'gauge_trend', 'ring', 'bignum'}.contains(tile.display);
 }
 
 /// Half-units → "0,5", "1", "1,5" … (decimal point in English).

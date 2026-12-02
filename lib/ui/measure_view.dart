@@ -12,7 +12,7 @@ import '../state/tile_runtime.dart';
 import '../l10n/l10n.dart';
 import 'app_scope.dart';
 
-const measureDisplays = ['value', 'gauge', 'trend', 'gauge_trend'];
+const measureDisplays = ['value', 'gauge', 'trend', 'gauge_trend', 'ring', 'bignum'];
 
 /// 'auto' -> trend for energy-type meters (as before), plain value for others.
 /// 'auto': power (W/kW) gets gauge + trend (a bare "0 W" says nothing), other meter units a trend.
@@ -26,6 +26,8 @@ String displayLabel(BuildContext context, String d) => switch (d) {
   'gauge' => tx(context, 'Mittari', 'Gauge'),
   'trend' => tx(context, 'Trendi', 'Trend'),
   'gauge_trend' => tx(context, 'Mittari + trendi', 'Gauge + trend'),
+  'ring' => tx(context, 'Rengas', 'Ring'),
+  'bignum' => tx(context, 'Iso luku', 'Big number'),
   _ => tx(context, 'Luku', 'Value'),
 };
 
@@ -182,6 +184,38 @@ class MeasureView extends StatelessWidget {
               )
             : (staleAt != null ? _StaleLine(at: staleAt!) : null);
         final body = switch (display) {
+          // R747 (t358u): a full ring with the value inside, and the value as big as the card.
+          'ring' => Builder(builder: (context) {
+            final (lo, hi) = gaugeRange(tile, value, stats);
+            return RingGauge(
+              key: const ValueKey('ring'),
+              value: value,
+              min: lo,
+              max: hi,
+              color: c,
+              label: _plain(value, tile),
+              unit: tile.unit,
+            );
+          }),
+          'bignum' => Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(text: _plain(value, tile)),
+                    if (tile.unit.isNotEmpty && value != null)
+                      TextSpan(
+                        text: ' ${tile.unit}',
+                        style: TextStyle(fontSize: 28, color: cs.onSurfaceVariant, fontWeight: FontWeight.w400),
+                      ),
+                  ],
+                ),
+                key: const ValueKey('bignum'),
+                style: TextStyle(fontSize: 72, height: 1, fontWeight: FontWeight.w300, color: c),
+              ),
+            ),
+          ),
           'gauge' =>
             wide && w >= 220
                 ? Row(
@@ -1015,6 +1049,97 @@ class Gauge extends StatelessWidget {
       },
     );
   }
+}
+
+/// A full ring (360°, starting at the top) with the value in the middle – the "rengasgraafi".
+class RingGauge extends StatelessWidget {
+  const RingGauge({
+    super.key,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.color,
+    this.label,
+    this.unit = '',
+  });
+  final double? value;
+  final double min;
+  final double max;
+  final Color color;
+  final String? label;
+  final String unit;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final d = math.min(box.maxWidth, box.maxHeight);
+        return Center(
+          child: SizedBox(
+            width: d,
+            height: d,
+            child: CustomPaint(
+              painter: _RingPainter(value, min, max, color, cs.onSurface.withValues(alpha: 0.12)),
+              child: Padding(
+                padding: EdgeInsets.all(d * 0.2),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (label != null)
+                      Flexible(
+                        flex: 3,
+                        child: FittedBox(
+                          child: Text(
+                            label!,
+                            style: TextStyle(fontWeight: FontWeight.w700, color: color, fontSize: 40, height: 1),
+                          ),
+                        ),
+                      ),
+                    if (label != null && unit.isNotEmpty)
+                      Flexible(
+                        flex: 1,
+                        child: FittedBox(
+                          child: Text(unit, style: TextStyle(color: cs.onSurfaceVariant, fontSize: 20, height: 1)),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _RingPainter extends CustomPainter {
+  _RingPainter(this.v, this.lo, this.hi, this.c, this.track);
+  final double? v;
+  final double lo;
+  final double hi;
+  final Color c;
+  final Color track;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final d = size.width;
+    final stroke = math.max(5.0, d * 0.1);
+    final rect = Rect.fromCircle(center: Offset(d / 2, d / 2), radius: d / 2 - stroke / 2);
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawArc(rect, 0, math.pi * 2, false, p..color = track);
+    if (v != null) {
+      final f = ((v! - lo) / (hi - lo)).clamp(0.0, 1.0);
+      if (f > 0) canvas.drawArc(rect, -math.pi / 2, math.pi * 2 * f, false, p..color = c);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter o) => o.v != v || o.lo != lo || o.hi != hi || o.c != c || o.track != track;
 }
 
 class _GaugePainter extends CustomPainter {

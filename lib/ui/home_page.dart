@@ -2,6 +2,9 @@ import '../state/net_health.dart';
 import '../state/tile_runtime.dart';
 import '../core/plat.dart';
 
+import '../dashboard/dash_style.dart';
+import '../dashboard/kiosk.dart';
+import 'dash_pages.dart';
 import 'tile_grid.dart';
 import 'browser_hidden_row.dart';
 import '../state/browser_tile_hide.dart';
@@ -68,6 +71,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    dashOpenRequest.addListener(_openRequested);
+    Kiosk.instance.addListener(_kioskChanged);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       final st = AppScope.read(context);
@@ -105,6 +110,25 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     });
   }
 
+  /// R748 (t358u): a template or an imported/copied room was created – open it.
+  void _openRequested() {
+    final id = dashOpenRequest.value;
+    if (id == null || !mounted) return;
+    dashOpenRequest.value = null;
+    final st = AppScope.read(context);
+    final d = st.config.dashboards.where((x) => x.id == id).firstOrNull;
+    if (d == null) return;
+    setState(() {
+      _dashId = d.id;
+      _viewFilter = d.id;
+      _editing = false;
+    });
+  }
+
+  void _kioskChanged() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (!mounted) return;
@@ -131,6 +155,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    dashOpenRequest.removeListener(_openRequested);
+    Kiosk.instance.removeListener(_kioskChanged);
     _hourly?.cancel();
     super.dispose();
   }
@@ -147,6 +173,35 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       builder: (context) => SimpleDialog(
         title: Text(tx(context, 'Asettelu ja pohjat', 'Layout and presets')),
         children: [
+          SimpleDialogOption(
+            key: const ValueKey('dashboard-templates'),
+            onPressed: () => Navigator.pop(context, 'templates'),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
+                children: [
+                  Icon(Icons.auto_awesome_outlined, color: Theme.of(context).colorScheme.primary),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(tx(context, 'Pohjat ja ulkoasu', 'Templates and look')),
+                        const SizedBox(height: 4),
+                        Text(
+                          tx(context, 'Valmiit pohjat esikatselulla, värit, korttien tyyli ja koko näyttö.',
+                              'Templates with live previews, colours, card style and full screen.'),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(Icons.chevron_right),
+                ],
+              ),
+            ),
+          ),
+          const Divider(),
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 8, 24, 4),
             child: Text(
@@ -307,6 +362,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         ],
       ),
     );
+    if (selected == 'templates') {
+      if (mounted) await showDashBuilderSheet(context, dashboard: dashboard);
+      return;
+    }
     if (selected == 'recommended' ||
         selected == 'compact' ||
         selected == 'showcase') {
@@ -937,6 +996,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
 
   /// t245u: in the normal (control) view the side menu shows one view or all of them.
   String? _viewFilter;
+  bool _startApplied = false;
 
   Widget _nav(
     BuildContext context, {
@@ -1151,12 +1211,21 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (!st.loaded) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
+    // R749 (t358u): this device opens its chosen start room first.
+    if (!_startApplied) {
+      _startApplied = true;
+      final sv = st.config.startView;
+      if (sv != null && st.config.dashboards.any((d) => d.id == sv)) {
+        _dashId = sv;
+        _viewFilter = sv;
+      }
+    }
     // After setup: the clean control view (tiles only). Editing is one tap away in its gear menu.
     if (!_editing && st.hasTiles) {
       // t245u: the main menu is always there in normal use – a side menu on wide screens, the
       // ☰ button otherwise (a locked kiosk view keeps it hidden). Editing only edits tiles.
       final wideCv = MediaQuery.sizeOf(context).width >= 900;
-      final showNav = !st.viewLocked;
+      final showNav = !st.viewLocked && !Kiosk.instance.active;
       final cv = ControlView(
         only: _viewFilter,
         drawer: showNav && !wideCv
@@ -1518,9 +1587,12 @@ class _DashboardGridState extends State<_DashboardGrid> {
       ]),
       builder: (context, _) => LayoutBuilder(
         builder: (context, box) {
-          final g = tileGridFor(
+          // R744 (t358u): the room's own palette, cards and placement also while editing.
+          final style = dashStyleOf(dashboard);
+          final g = dashMetrics(
             box.maxWidth,
             AppScope.of(context).config.tileDensity,
+            style,
           );
           final groupedIds = {
             for (final group in dashboard.tiles.where(isLayoutGroupCard))
@@ -1550,7 +1622,7 @@ class _DashboardGridState extends State<_DashboardGrid> {
           ];
           if (hidden.isNotEmpty) browserHide.ensureTimer();
           // t172u: "Koko näkymän tausta" also while editing.
-          return RoomBackdrop(
+          final backdrop = RoomBackdrop(
             dashboard: dashboard,
             child: SingleChildScrollView(
               padding: EdgeInsets.fromLTRB(g.gap, 4, g.gap, 32),
@@ -1558,7 +1630,10 @@ class _DashboardGridState extends State<_DashboardGrid> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _dashboardTiles(context, st, g, ids, byId),
+                  if (style.hasPlacement)
+                    Center(child: SizedBox(width: g.rowWidth, child: _dashboardTiles(context, st, g, ids, byId, style)))
+                  else
+                    _dashboardTiles(context, st, g, ids, byId, style),
                   if (!widget.editing)
                     BrowserHiddenTilesRow(
                       tiles: hidden,
@@ -1592,6 +1667,11 @@ class _DashboardGridState extends State<_DashboardGrid> {
               ),
             ),
           );
+          if (style.isDefault) return backdrop;
+          return DashStyled(
+            style: style,
+            child: dashboard.photoBackground ? backdrop : DashBackdrop(style: style, child: backdrop),
+          );
         },
       ),
     );
@@ -1603,6 +1683,7 @@ class _DashboardGridState extends State<_DashboardGrid> {
     TileGridMetrics g,
     List<String> ids,
     Map<String, TileConfig> byId,
+    DashStyle style,
   ) {
     final tiles = [
       for (final id in ids)
@@ -1658,6 +1739,7 @@ class _DashboardGridState extends State<_DashboardGrid> {
       _ => Wrap(
         spacing: g.gap,
         runSpacing: g.gap,
+        alignment: dashWrapAlignment(style.align),
         children: [...tiles, add],
       ),
     };

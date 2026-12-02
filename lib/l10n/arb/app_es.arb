@@ -655,64 +655,260 @@
  "@s9eb77670df": {
   "x-mt": true
  },
- "scb28b11e70": "Nueva vista",
- "s1f9799af4e": "e.g. Cottage",
- "@s1f9799af4e": {
+ "s0510ffc7e6": "Diseño y plantillas",
+ "sb5ae2cc1b7": "Plantillas y aspecto",
+ "s3b833041db": "Plantillas con vistas en vivo, colores, estilo de tarjeta y pantalla completa.",
+ "@s3b833041db": {
   "x-mt": true
  },
- "s3a13f9d077": "Renombrar panel",
- "sa5bf37213b": "¿Supir el panel de control?",
- "@sa5bf37213b": {
+ "sf43df605ca": "Diseños listos",
+ "@sf43df605ca": {
+  "x-mt": true
+ },
+ "s45271e0df8": "Diseño recomendado",
+ "@s45271e0df8": {
+  "x-mt": true
+ },
+ "sdef003b842": "Fitar tamaños de tarjetas a su contenido. Las tarjetas y su pedido permanecen igual.",
+ "@sdef003b842": {
+  "x-mt": true
+ },
+ "s8f51e68807": "Panel de control compacto",
+ "@s8f51e68807": {
+  "x-mt": true
+ },
+ "s58fe624e8c": "Controles más pequeños con mediciones y gráficos importantes se mantuvieron anchos.",
+ "@s58fe624e8c": {
+  "x-mt": true
+ },
+ "s49aafd1d9e": "Vista de la calle",
+ "@s49aafd1d9e": {
+  "x-mt": true
+ },
+ "s08c22b29f5": "Tiempo grande, cámara, energía y tarjetas gráficas.",
+ "@s08c22b29f5": {
+  "x-mt": true
+ },
+ "sd0a7799ef7": "Arreglos de tarjetas",
+ "@sd0a7799ef7": {
+  "x-mt": true
+ },
+ "sc3b95c4a78": "Apilación horizontal",
+ "@sc3b95c4a78": {
+  "x-mt": true
+ },
+ "saa8dbc54b6": "Montaje vertical",
+ "@saa8dbc54b6": {
+  "x-mt": true
+ },
+ "sb8ef66c33e": "Grid",
+ "@sb8ef66c33e": {
+  "x-mt": true
+ },
+ "s5aaf012537": "Tarjetas lado a lado. Desplazar la fila horizontalmente.",
+ "@s5aaf012537": {
+  "x-mt": true
+ },
+ "s3d0c0fd070": "Una tarjeta por fila. Fácil de leer en los teléfonos y tabletas.",
+ "@s3d0c0fd070": {
+  "x-mt": true
+ },
+ "sa8d5abe27a": "Las tarjetas fluyen en filas para adaptarse a la pantalla.",
+ "@sa8d5abe27a": {
+  "x-mt": true
+ },
+ "sbc425a54b7": "Se puede mover y redimensionar las tarjetas en esta vista.",
+ "@sbc425a54b7": {
+  "x-mt": true
+ },
+ "s7c2c0a1399": "Añadir habitación",
+ "sefe12e13dd": "por ejemplo, sala de estar o cocina",
+ "@sefe12e13dd": {
+  "x-mt": true
+ },
+ "s9343a762d5": "Lugar nuevo",
+ "s670987917b": "e.g. Home, Cottage o Warehouse",
+ "@s670987917b": {
+  "x-mt": true
+ },
+ "s2dedf0194b": "Cambiar nombre del lugar",
+ "sfac47eec9b": "Este puente casero no está en la cuenta.",
+ "@sfac47eec9b": {
+  "x-mt": true
+ },
+ "s2dcc20cd68": "Renombrado puente casero",
+ "@s2dcc20cd68": {
+  "x-mt": true
+ },
+ "s0043037af2": "e.g. Warehouse bridge",
+ "@s0043037af2": {
+  "x-mt": true
+ },
+ "s163234bfd1": "¿Desvincular el puente doméstico?",
+ "sdc37e547c8": "El lugar, las habitaciones y los dispositivos permanecerán. El control remoto a través de este puente casero se desconectará de este lugar.",
+ "@sdc37e547c8": {
+  "x-mt": true
+ },
+ "s809d0eb368": "Cancelar",
+ "s6bd5ef719c": "Unlink",
+ "@s6bd5ef719c": {
+  "x-mt": true
+ },
+ "sa2729727cd": "Esta cuenta aún no tiene puentes domésticos.",
+ "se316c06fbe": "Elegir el puente doméstico de este lugar",
+ "sda57de9408": "Lugar actual",
+ "s81e03bb306": "¿Cambia el puente casero de este lugar?",
+ "@s81e03bb306": {
+  "x-mt": true
+ },
+ "s05812cbd24": "El puente seleccionado se asignará aquí. El puente actual será sin conexión; las habitaciones y los dispositivos permanecerán.",
+ "@s05812cbd24": {
+  "x-mt": true
+ },
+ "s59a1439922": "Cambio",
+ "@s59a1439922": {
+  "x-mt": true
+ },
+ "s3d14f5c9af": "¿Mover el puente doméstico?",
+ "s72f6e32de3": "El puente doméstico se vinculará aquí. Se conservarán las habitaciones y dispositivos del lugar anterior.",
+ "s0f7b2c3387": "Mover puente",
+ "@s0f7b2c3387": {
+  "x-mt": true
+ },
+ "s9559e8d818": "Quitar o mover los dispositivos de este lugar primero.",
+ "@s9559e8d818": {
+  "x-mt": true
+ },
+ "sb4e09777fe": "¿Supir el lugar?",
+ "@sb4e09777fe": {
+  "x-mt": true
+ },
+ "sc1845eb440": "Eliminar",
+ "s625e68a44c": "Este lugar tiene dispositivos. Muévelos o retíralos primero.",
+ "@s625e68a44c": {
+  "x-mt": true
+ },
+ "s9870674404": "¿Dónde debe añadirse el dispositivo?",
+ "@s9870674404": {
+  "x-mt": true
+ },
+ "s8d3da60113": "Sin puente doméstico",
+ "s426f2aa2a9": "El puente doméstico está vinculado a este lugar",
+ "sb38b582dab": "Puente de casa",
+ "sdb19665380": "¿Qué habitación debería contener el dispositivo?",
+ "@sdb19665380": {
+  "x-mt": true
+ },
+ "s0b2e9ee675": "Cambiar nombre de habitación",
+ "sc1714a3f0e": "Añada una habitación a este lugar primero.",
+ "@sc1714a3f0e": {
+  "x-mt": true
+ },
+ "sc7208fd916": "Elige una habitación para editar",
+ "@sc7208fd916": {
+  "x-mt": true
+ },
+ "s4a56b76170": "¿Supir la habitación?",
+ "@s4a56b76170": {
   "x-mt": true
  },
  "s10671afc00": "\"{p0}\" y sus tablas {p1} serán eliminadas.",
  "@s10671afc00": {
   "x-mt": true
  },
- "sc1845eb440": "Eliminar",
- "s897761b5f4": "Dashboard \"{p0}\" eliminado",
- "@s897761b5f4": {
+ "sf1ec3373f8": "Sala \"{p0}\" borrado",
+ "@sf1ec3373f8": {
   "x-mt": true
  },
- "scc5cf9957d": "Elija el tipo de azulejos",
- "@scc5cf9957d": {
+ "safedc10c48": "Todas las habitaciones",
+ "@safedc10c48": {
+  "x-mt": true
+ },
+ "s987911fbe8": "Opciones de habitación",
+ "s0569a8d840": "Eliminar habitación",
+ "s0aa0298041": "Añadir a esta vista",
+ "@s0aa0298041": {
   "x-mt": true
  },
  "s7cf6340503": "Nuevo dispositivo con tarjetas listas",
- "se6ca707cf3": "Más fácil: Shelly, ESP32-CAM, Home Assistant...",
- "@se6ca707cf3": {
+ "s6ccc421a91": "Busque dispositivos en su red o agregue una conexión.",
+ "@s6ccc421a91": {
   "x-mt": true
  },
- "s0789f5f14f": "DASHBOARDS",
- "sedb7b77645": "Todos",
+ "sb8939b24f1": "Añadir una tarjeta o servicio...",
+ "@sb8939b24f1": {
+  "x-mt": true
+ },
+ "s7ab9bb51d7": "Dirección, texto, fecha, reloj, tiempo, precio de electricidad y otras tarjetas.",
+ "@s7ab9bb51d7": {
+  "x-mt": true
+ },
+ "s050f388323": "Tarjeta de dispositivo",
+ "@s050f388323": {
+  "x-mt": true
+ },
+ "sb907842e14": "Puente de casa enlazado",
+ "@sb907842e14": {
+  "x-mt": true
+ },
+ "sc58908eea2": "Habitaciones",
+ "sdd571b590b": "Dispositivos",
+ "s471dd9b52f": "a través del puente",
+ "s8bce6fe492": "tarjetas",
+ "s93b7a5a590": "Ampliar la barra lateral",
+ "@s93b7a5a590": {
+  "x-mt": true
+ },
+ "sbb14cf86c8": "Contraer menú lateral",
+ "s996225913a": "LUGARES",
+ "s752fce05a3": "Todos los lugares",
+ "s4629a1695c": "Menú",
+ "@s4629a1695c": {
+  "x-mt": true
+ },
+ "sd04d0c5e00": "Unlink puente casero",
+ "@sd04d0c5e00": {
+  "x-mt": true
+ },
+ "s6201e453a8": "Eliminar el lugar vacío",
+ "@s6201e453a8": {
+  "x-mt": true
+ },
+ "sa3870937a3": "RESUMEN",
+ "s3c7f9134ea": "Lugares",
+ "sf360abb500": "A través de puentes",
+ "sab1c3db144": "Tarjetas",
+ "s2acab0eccd": "Listo",
+ "sd44c35f2c1": "Añadir lugar",
  "s78d94155f1": "Conexiones",
+ "s49de879696": "Energía",
  "se9ca7cb470": "Automatizaciones",
  "@se9ca7cb470": {
   "x-mt": true
  },
  "s798f7b2876": "Calefacción inteligente",
- "s356d822497": "apagado",
  "s41bb837a83": "Notificaciones y recordatorios",
  "@s41bb837a83": {
   "x-mt": true
  },
- "s49de879696": "Energía",
+ "s2b6f77fa62": "Registros y tendencias",
  "s1da81fd6c3": "Ajustes",
- "s59622d792b": "Renombrar",
- "sfb3e3c456c": "Suprímase el tablero",
- "@sfb3e3c456c": {
+ "s0dd3c31c39": "Este lugar aún no tiene habitaciones.",
+ "@s0dd3c31c39": {
   "x-mt": true
  },
- "s2acab0eccd": "Listo",
- "s187d328bb1": "Editar",
+ "s59622d792b": "Renombrar",
+ "sddb03e2dc9": "Editar habitación",
  "s71af34b8e9": "Vista vacía",
  "s6a210970eb": "Las fichas del dispositivo aparecen aquí: temperaturas, interruptores, cámaras y atajos. Comience añadiendo un dispositivo.",
  "@s6a210970eb": {
   "x-mt": true
  },
- "s4229fb4103": "Añade tu primer dispositivo",
- "s41c3cebc48": "Añadir dispositivo",
- "s147f47be4c": "Añadir tarjeta",
+ "sf806d71a4a": "Agregar un dispositivo o una tarjeta",
+ "@sf806d71a4a": {
+  "x-mt": true
+ },
+ "sbe81083b31": "Opciones de tarjeta",
  "sf67e0d5752": "¿Eliminar la tarjeta?",
  "s97f46743e0": "Tile \"{p0}\" eliminado",
  "@s97f46743e0": {
@@ -737,7 +933,6 @@
  "@s750ed8d878": {
   "x-mt": true
  },
- "s809d0eb368": "Cancelar",
  "sa39e78050c": "Elija",
  "@sa39e78050c": {
   "x-mt": true
@@ -762,12 +957,68 @@
  "@sfc846c4cc5": {
   "x-mt": true
  },
+ "sa8998ed3d1": "Plantilla lista",
+ "s2666cbb0d7": "Inicio, energía, panel de pared, cámaras... Avance en vivo que se llena con tus dispositivos.",
+ "@s2666cbb0d7": {
+  "x-mt": true
+ },
  "s1b359d69e2": "Crear automatización",
  "@s1b359d69e2": {
   "x-mt": true
  },
  "sf00aa23cf6": "Cuando... si... hacer: luces al atardecer, una alerta de fugas, las horas más baratas, guiones y escenas.",
  "@sf00aa23cf6": {
+  "x-mt": true
+ },
+ "s5f834e4528": "Añadir una tarjeta a la vista",
+ "@s5f834e4528": {
+  "x-mt": true
+ },
+ "s1b1b0241ce": "Heading",
+ "@s1b1b0241ce": {
+  "x-mt": true
+ },
+ "s34900f9d58": "Texto",
+ "@s34900f9d58": {
+  "x-mt": true
+ },
+ "s9b3cf7d503": "Imagen",
+ "@s9b3cf7d503": {
+  "x-mt": true
+ },
+ "s06778e7866": "Calendario",
+ "@s06778e7866": {
+  "x-mt": true
+ },
+ "sea20bbd75c": "Mapa",
+ "@sea20bbd75c": {
+  "x-mt": true
+ },
+ "sff11f5be29": "Fecha",
+ "@sff11f5be29": {
+  "x-mt": true
+ },
+ "s802a34b55c": "Reloj",
+ "@s802a34b55c": {
+  "x-mt": true
+ },
+ "saec341187a": "Reloj grande",
+ "safd53f8d13": "Fila de estado",
+ "s176ffe98f2": "Botones rápidos",
+ "s6f1f6c465e": "Lista de tareas",
+ "@s6f1f6c465e": {
+  "x-mt": true
+ },
+ "sc29c33cc64": "Entidades",
+ "@sc29c33cc64": {
+  "x-mt": true
+ },
+ "s6d7039294f": "Filtro de entrada",
+ "@s6d7039294f": {
+  "x-mt": true
+ },
+ "s9684286457": "condicional",
+ "@s9684286457": {
   "x-mt": true
  },
  "s3c98732a8c": "Indicador",
@@ -1006,6 +1257,10 @@
  "se1174af557": "Parte del medidor (opcional)",
  "se12fc46923": "Ninguno",
  "s9773c92c92": "Energía y costes",
+ "s16d0370c48": "Lugar",
+ "@s16d0370c48": {
+  "x-mt": true
+ },
  "s43dead6994": "Contrato eléctrico",
  "sa62dd794ce": "Mes",
  "s6b2ebe5aca": "Elige primero tus medidores",
@@ -1045,7 +1300,7 @@
  "sdeaa5ad900": "Energía de noche",
  "se93c7bcd86": "Cuota mensual (energía)",
  "sb7937e4b91": "Peajes",
- "s0f89840226": "Tarifa única",
+ "s0f89840226": "Plano",
  "sa768f1b352": "Precio de peajes",
  "s9e5dde22cb": "Peajes de día",
  "sdf7a4fd2e3": "Peajes de noche",
@@ -1705,8 +1960,293 @@
  "@s88bc217a1b": {
   "x-mt": true
  },
- "s876c7230a2": "Añadir dispositivo",
+ "s87ce497eac": "Edita esta tarjeta",
+ "@s87ce497eac": {
+  "x-mt": true
+ },
+ "s0e983683f1": "Estado, iconos y otros ajustes de tarjetas.",
+ "@s0e983683f1": {
+  "x-mt": true
+ },
+ "s0d83798030": "Tamaño",
+ "s32f2db394b": "Tamaño y colocación",
+ "@s32f2db394b": {
+  "x-mt": true
+ },
+ "sa611d704ae": "Elija el ancho y la altura. Arrastre la tarjeta para moverla.",
+ "@sa611d704ae": {
+  "x-mt": true
+ },
+ "sdf586580b0": "Elija cómo mostrar esta medición.",
+ "@sdf586580b0": {
+  "x-mt": true
+ },
+ "se5a46817ee": "Número",
+ "@se5a46817ee": {
+  "x-mt": true
+ },
+ "s6f29aeb685": "Tendencia",
+ "scf5b7d1c37": "Gauge and trend",
+ "@scf5b7d1c37": {
+  "x-mt": true
+ },
+ "s8a36cc993d": "Anillo",
+ "sd9c589148f": "Número grande",
+ "sc36b460058": "Añadir otra tarjeta para este dispositivo",
+ "@sc36b460058": {
+  "x-mt": true
+ },
+ "s49f6114018": "Texto del Estado",
+ "@s49f6114018": {
+  "x-mt": true
+ },
+ "s1736bf06f6": "Muestra el estado del dispositivo como texto y un icono.",
+ "@s1736bf06f6": {
+  "x-mt": true
+ },
+ "sa21aa593b8": "estado",
+ "@sa21aa593b8": {
+  "x-mt": true
+ },
+ "s4bf8791284": "Botón (estado de lucha)",
+ "@s4bf8791284": {
+  "x-mt": true
+ },
+ "sc98cc5e33b": "Añade un botón separado que controla este dispositivo.",
+ "@sc98cc5e33b": {
+  "x-mt": true
+ },
+ "sf29cd3eaa4": "botón",
+ "@sf29cd3eaa4": {
+  "x-mt": true
+ },
+ "sc14dfdfaa1": "deslizador de brillo",
+ "@sc14dfdfaa1": {
+  "x-mt": true
+ },
+ "s9ae6f25c47": "Añade un control 0-100% separado.",
+ "@s9ae6f25c47": {
+  "x-mt": true
+ },
+ "see129fb410": "brillo",
+ "s0e71fc2b06": "Añadir una tarjeta de temperatura",
+ "@s0e71fc2b06": {
+  "x-mt": true
+ },
+ "se8d0594cf3": "Temperatura como número",
+ "@se8d0594cf3": {
+  "x-mt": true
+ },
+ "s2b3ed70d59": "Manómetro de temperatura",
+ "@s2b3ed70d59": {
+  "x-mt": true
+ },
+ "s4cc73af255": "Tener tendencia",
+ "@s4cc73af255": {
+  "x-mt": true
+ },
+ "s68e711123b": "temperatura",
+ "@s68e711123b": {
+  "x-mt": true
+ },
+ "sfcf397aed6": "Control deslizante de punto",
+ "@sfcf397aed6": {
+  "x-mt": true
+ },
+ "s6783b93af0": "Añade un control separado para la temperatura del objetivo del termostato.",
+ "@s6783b93af0": {
+  "x-mt": true
+ },
+ "s074c11eb1a": "consigna",
+ "sbbae3e9119": "Editar el grupo actual",
+ "@sbbae3e9119": {
+  "x-mt": true
+ },
+ "s621155365f": "Grupo esta tarjeta",
+ "@s621155365f": {
+  "x-mt": true
+ },
+ "s99d0e5d45e": "Puede agregar otros dispositivos desde esta vista al grupo.",
+ "@s99d0e5d45e": {
+  "x-mt": true
+ },
+ "sfeab9bd26f": "Width",
+ "@sfeab9bd26f": {
+  "x-mt": true
+ },
+ "s58be670598": "Altura",
+ "@s58be670598": {
+  "x-mt": true
+ },
+ "s3af8f69bec": "Construye una vista pulida en unos pocos toques. La afinación fina está bajo Avanzado.",
+ "@s3af8f69bec": {
+  "x-mt": true
+ },
+ "s5d5b7a7865": "Empezar desde una plantilla",
+ "sd91987c7bf": "Elija de las previsualizaciones en vivo: se llena con sus propios dispositivos.",
+ "@sd91987c7bf": {
+  "x-mt": true
+ },
+ "sc605f69b7e": "Cambiar el aspecto de esta sala",
+ "s98fe61737b": "Colores, estilo de tarjeta, esquinas, tamaño de texto, fondo y colocación.",
+ "@s98fe61737b": {
+  "x-mt": true
+ },
+ "s334f15666a": "Pantalla completa (quiosco)",
+ "s32b09cc152": "Oculta los menús y mantiene la pantalla en – para una pantalla montada en la pared.",
+ "@s32b09cc152": {
+  "x-mt": true
+ },
+ "s4b0709973b": "Aún no hay dispositivos que coincidan – el reloj y las partidas aparecen ahora, el resto se llena a medida que se añaden dispositivos.",
+ "@s4b0709973b": {
+  "x-mt": true
+ },
+ "s62ab60cf57": "{p0} tarjetas llenan de sus dispositivos.",
+ "@s62ab60cf57": {
+  "x-mt": true
+ },
+ "sce2a4169f2": "Desapareciendo",
+ "@sce2a4169f2": {
+  "x-mt": true
+ },
+ "s13a592f2c3": "Escoge una plantilla. Se llena con tus propios dispositivos y tus habitaciones actuales se quedan como son: una nueva habitación está hecha junto a ellos. Puedes cambiar todo después.",
+ "@s13a592f2c3": {
+  "x-mt": true
+ },
+ "s0c6042ebc3": "Las vistas previas muestran datos de ejemplo.",
+ "s61859b5c6b": "Habitación “{p0}” creada. {p1}",
+ "@s61859b5c6b": {
+  "x-mt": true
+ },
+ "s1e155c9f4a": "Vista previa",
  "s3d00dee1a9": "Usar",
+ "s4327426482": "Consejo: encienda el modo de pantalla completa (desde las Plantillas y el menú de look).",
+ "@s4327426482": {
+  "x-mt": true
+ },
+ "s12a7d631af": "Aspecto",
+ "s736bfe48bd": "Restablecer el aspecto de la plantilla",
+ "s960e534e26": "Nombre de la sala",
+ "s137d2414f1": "Crear una sala con esta plantilla",
+ "sf6650a6f49": "Los dispositivos son copiados en la nueva habitación. Sus habitaciones actuales permanecen como están.",
+ "@sf6650a6f49": {
+  "x-mt": true
+ },
+ "s4cc7f200ab": "Rellena con sus dispositivos: {p0} tarjetas",
+ "@s4cc7f200ab": {
+  "x-mt": true
+ },
+ "sa29f8fdf1a": "Rellene una vez que agregue dispositivos",
+ "@sa29f8fdf1a": {
+  "x-mt": true
+ },
+ "s33805ca8c2": "Todavía no se ha encontrado (izquierda limpiamente)",
+ "@s33805ca8c2": {
+  "x-mt": true
+ },
+ "sb6c23efd84": "Colores",
+ "s35e8cce8a9": "Por defecto",
+ "s5f3f56b6a8": "Estilo de tarjeta",
+ "s1925f3d1d5": "Radio de las esquinas",
+ "s5a62edb2fb": "Tamaño del texto",
+ "sb81e7ad734": "Fondo",
+ "sdde5f9f6ff": "Segundo color",
+ "@sdde5f9f6ff": {
+  "x-mt": true
+ },
+ "s31e42be887": "Disposición de las tarjetas",
+ "sff68b14a4c": "Los cambios se guardan de inmediato. La vista previa utiliza los datos de muestra y los tamaños de la tarjeta de su habitación.",
+ "@sff68b14a4c": {
+  "x-mt": true
+ },
+ "s62b311acf4": "Restablecer el aspecto de la app",
+ "sbd3047cec9": "Exportar toda la habitación (JSON)",
+ "@sbd3047cec9": {
+  "x-mt": true
+ },
+ "s1e3313cffd": "Exportar la mirada (JSON)",
+ "@s1e3313cffd": {
+  "x-mt": true
+ },
+ "s21a2c0c187": "Copiado al portapapeles.",
+ "@s21a2c0c187": {
+  "x-mt": true
+ },
+ "sef51ab9e52": "Importación JSON",
+ "@sef51ab9e52": {
+  "x-mt": true
+ },
+ "sc5e36d2efb": "Pruebe una mirada o una habitación entera que exportó antes. Una mirada reemplaza el aspecto de esta habitación; toda una habitación se convierte en una habitación nueva.",
+ "@sc5e36d2efb": {
+  "x-mt": true
+ },
+ "s8c4b5fe9c4": "Sabor del portapapeles",
+ "@s8c4b5fe9c4": {
+  "x-mt": true
+ },
+ "s580678cb10": "Importar",
+ "s991dd5ff32": "Sala “{p0}” importada.",
+ "@s991dd5ff32": {
+  "x-mt": true
+ },
+ "s3299f60275": "Mira importado.",
+ "@s3299f60275": {
+  "x-mt": true
+ },
+ "sa602f7c6dd": "Tamaños exactos, valores de color, exportación e importación",
+ "@sa602f7c6dd": {
+  "x-mt": true
+ },
+ "s6c4f4bbf33": "Columnas",
+ "s38ad0fcd4c": "automático",
+ "s56f6fea903": "Espacio entre tarjetas",
+ "s7f34dfdb35": "Contenido más amplio",
+ "@s7f34dfdb35": {
+  "x-mt": true
+ },
+ "s0b4233ac5b": "pantalla completa",
+ "@s0b4233ac5b": {
+  "x-mt": true
+ },
+ "sc217dce30c": "Color acristalado",
+ "@sc217dce30c": {
+  "x-mt": true
+ },
+ "sfa0d6d6033": "Color de fondo (Color / Gradiente solamente)",
+ "@sfa0d6d6033": {
+  "x-mt": true
+ },
+ "s2e0b3ab4c7": "Segundo color gradiente",
+ "@s2e0b3ab4c7": {
+  "x-mt": true
+ },
+ "s884e3296e0": "Sala de inicio en este dispositivo",
+ "s665b22e6c1": "La aplicación se abre en esta habitación.",
+ "@s665b22e6c1": {
+  "x-mt": true
+ },
+ "sb2d3c306ef": "Copiar esta sala",
+ "s03697b3c59": "(copia)",
+ "@s03697b3c59": {
+  "x-mt": true
+ },
+ "s589555496e": "La habitación copiado: {p0}.",
+ "@s589555496e": {
+  "x-mt": true
+ },
+ "sf4f8de13a4": "Exportar aspecto",
+ "sb126a6d99e": "Exportar toda la sala",
+ "sba2d45dcd4": "Usar en todas las salas",
+ "s6190bcdf81": "¿Usar este look en todas las habitaciones?",
+ "@s6190bcdf81": {
+  "x-mt": true
+ },
+ "s361adc8b9c": "El aspecto actual de cada habitación es reemplazado por éste. Las tarjetas no cambian.",
+ "@s361adc8b9c": {
+  "x-mt": true
+ },
+ "s9033564447": "Las exportaciones nunca incluyen contraseñas ni credenciales.",
+ "s876c7230a2": "Añadir dispositivo",
  "sa252f06bff": "Escoge la marca del dispositivo. Molaplan la encuentra y crea las fichas.",
  "@sa252f06bff": {
   "x-mt": true
@@ -1788,6 +2328,10 @@
  "sd531eb2fc2": "No se encontró Home Assistant automáticamente. Escribe la dirección con la que lo abres (p. ej. http://192.168.1.20:8123 o la dirección de Nabu Casa).",
  "s7def041e83": "Home Assistant encontrados:",
  "s2967a37e01": "Encontrado: {p0} – {p1}",
+ "scaaedab161": "Puerto WebSocket (1–65535)",
+ "@scaaedab161": {
+  "x-mt": true
+ },
  "s43370d968c": "Rellene primero",
  "@s43370d968c": {
   "x-mt": true
@@ -2001,6 +2545,40 @@
  "@sf80835a318": {
   "x-mt": true
  },
+ "s49e6af4fbd": "Desarmada",
+ "sa48db2703f": "Retardo de salida",
+ "s93b4695981": "Armada",
+ "sc695541f87": "Armados en casa",
+ "@sc695541f87": {
+  "x-mt": true
+ },
+ "sfcf7462d8b": "Retardo de entrada",
+ "s8d06ee5308": "Alarma",
+ "sa0c950bdca": "No responde",
+ "@sa0c950bdca": {
+  "x-mt": true
+ },
+ "s9ce4e475fb": "Desarmada",
+ "sf9c660f557": "Armados",
+ "@sf9c660f557": {
+  "x-mt": true
+ },
+ "scc78a71d8e": "Hogar armado",
+ "@scc78a71d8e": {
+  "x-mt": true
+ },
+ "s04c29353fd": "Noche armada",
+ "@s04c29353fd": {
+  "x-mt": true
+ },
+ "s6e0096dc47": "Vacaciones",
+ "@s6e0096dc47": {
+  "x-mt": true
+ },
+ "se930850823": "Pasaje aduanero",
+ "@se930850823": {
+  "x-mt": true
+ },
  "s9a37dbb58a": "mañana",
  "s1fe084d61b": "hoy",
  "@s1fe084d61b": {
@@ -2145,7 +2723,14 @@
   "x-mt": true
  },
  "s38ac222392": "Valor",
- "sa8e43f2b0e": "Sin conexión",
+ "sdd1132ae66": "Notificar cuando la medición se eleva por encima o cae por debajo de un límite.",
+ "@sdd1132ae66": {
+  "x-mt": true
+ },
+ "s9f05739709": "Notificar cuando el estado es",
+ "@s9f05739709": {
+  "x-mt": true
+ },
  "s65f512f499": "Cuando está fuera de línea",
  "@s65f512f499": {
   "x-mt": true
@@ -2204,8 +2789,20 @@
  "@s7a09198c53": {
   "x-mt": true
  },
- "se8e58d6206": "No otra vez dentro",
- "@se8e58d6206": {
+ "s8bb220bd89": "Limitar las notificaciones repetidas",
+ "@s8bb220bd89": {
+  "x-mt": true
+ },
+ "s72611e83a1": "Desactivado por defecto; cada nuevo cambio de estado se reporta.",
+ "@s72611e83a1": {
+  "x-mt": true
+ },
+ "s5e7f36017a": "Espera antes de repetir la misma notificación",
+ "@s5e7f36017a": {
+  "x-mt": true
+ },
+ "s5db2bfe470": "Los cambios de Estado se siguen notificando inmediatamente.",
+ "@s5db2bfe470": {
   "x-mt": true
  },
  "s7d773a4dc9": "No antes",
@@ -2600,6 +3197,7 @@
  "s71f145905e": "Atajo / compartir",
  "sff8f7a1947": "Añadir registro / tendencia",
  "se893c16dba": "Registro / tendencia",
+ "s459297a847": "Estilo y grupos de la tarjeta",
  "s46d0983ce8": "Añadir a la pantalla de inicio",
  "s59d55f8882": "Renombrar",
  "s84ada1ae69": "Cambio PIN",
@@ -2617,8 +3215,109 @@
  "safe0429a90": "Control por precio",
  "sf3d644dd4c": "Aprender un botón del mando",
  "sfb1a18d11f": "Actualizar",
+ "s723b55b036": "Añadir otra habitación o área a este lugar primero.",
+ "@s723b55b036": {
+  "x-mt": true
+ },
+ "sd829c1a6a6": "Muévete a la habitación o a la zona",
+ "@sd829c1a6a6": {
+  "x-mt": true
+ },
+ "sc4aba195b6": "El dispositivo se movió a {p0}.",
+ "@sc4aba195b6": {
+  "x-mt": true
+ },
+ "s4729724405": "Edite esta tarjeta para agregar tareas.",
+ "@s4729724405": {
+  "x-mt": true
+ },
+ "s5f03cc5d83": "Editar la tarjeta para añadir una URL de imagen.",
+ "@s5f03cc5d83": {
+  "x-mt": true
+ },
+ "sfe4dbbafc2": "La URL de la imagen es nula.",
+ "@sfe4dbbafc2": {
+  "x-mt": true
+ },
+ "s218225f47e": "La imagen no se podía cargar.",
+ "@s218225f47e": {
+  "x-mt": true
+ },
+ "sc5e1f66b16": "Abrir enlace",
+ "sd55fd2eeea": "Imagen",
+ "@sd55fd2eeea": {
+  "x-mt": true
+ },
+ "secbf1ba9ed": "Edite esta tarjeta e ingrese una dirección de página válida.",
+ "@secbf1ba9ed": {
+  "x-mt": true
+ },
+ "s7addcb5fae": "La página se abre en un navegador de la aplicación.",
+ "@s7addcb5fae": {
+  "x-mt": true
+ },
+ "s02eab40b60": "Página abierta en el navegador",
+ "@s02eab40b60": {
+  "x-mt": true
+ },
+ "s8ca6c020d1": "Edite esta tarjeta para agregar eventos. Los calendarios Home Assistant no se importan aquí automáticamente.",
+ "@s8ca6c020d1": {
+  "x-mt": true
+ },
+ "s8eb9398d15": "Edite esta tarjeta y agregue coordenadas de ubicación.",
+ "@s8eb9398d15": {
+  "x-mt": true
+ },
+ "sc44667a870": "El mapa se abre en un navegador de la aplicación.",
+ "@sc44667a870": {
+  "x-mt": true
+ },
+ "s34ba4b8f79": "Abrir mapa",
+ "@s34ba4b8f79": {
+  "x-mt": true
+ },
+ "s9930a72f1e": "Edite esta tarjeta y elija dispositivos para mostrar.",
+ "@s9930a72f1e": {
+  "x-mt": true
+ },
+ "seb538f6048": "No hay ninguno de los dispositivos seleccionados.",
+ "@seb538f6048": {
+  "x-mt": true
+ },
+ "sd87a333062": "Ninguno de los dispositivos seleccionados está apagado.",
+ "@sd87a333062": {
+  "x-mt": true
+ },
+ "sd298cecc7c": "Edite esta tarjeta y elija dispositivos.",
+ "@sd298cecc7c": {
+  "x-mt": true
+ },
+ "s33a927ac5a": "Edite esta tarjeta y elija botones.",
+ "@s33a927ac5a": {
+  "x-mt": true
+ },
+ "s285003d742": "Edite esta tarjeta para añadir tarjetas al grupo.",
+ "@s285003d742": {
+  "x-mt": true
+ },
  "sbb9e9b1229": "Entra PIN",
  "@sbb9e9b1229": {
+  "x-mt": true
+ },
+ "s243ba3c098": "Menú del dispositivo",
+ "@s243ba3c098": {
+  "x-mt": true
+ },
+ "s240e177b63": "Muévete a la habitación/área",
+ "@s240e177b63": {
+  "x-mt": true
+ },
+ "s5b1d3bce4d": "Via home bridge",
+ "@s5b1d3bce4d": {
+  "x-mt": true
+ },
+ "s3ad52b09d2": "Puente",
+ "@s3ad52b09d2": {
   "x-mt": true
  },
  "se38a9bb2ed": "El último",
@@ -3143,6 +3842,7 @@
  "s9a7d261596": "aún no ha abierto la app",
  "sd4f8f15670": "instalador",
  "sfee2ce49ea": "estado retirado",
+ "s187d328bb1": "Editar",
  "s3ecd52ffc6": "Solicitudes",
  "se5c4c1e153": "No hay solicitudes abiertas.",
  "s052118a469": "Aprobar",
@@ -3163,8 +3863,6 @@
  "@sceafe9ce2a": {
   "x-mt": true
  },
- "s12a7d631af": "Aspecto",
- "s0d83798030": "Tamaño",
  "s64c916e299": "Pequeña",
  "s5e3097232a": "Ancho",
  "s8971788287": "Grande",
@@ -3231,6 +3929,10 @@
  "@s5f36d79393": {
   "x-mt": true
  },
+ "s86a169b9cb": "La cámara respondió pero rechazó este recurso RTSP (454). Compruebe que la URL principal coincide con la marca de la cámara y el modelo, y que el login RTSP viene de la configuración de la cámara.",
+ "@s86a169b9cb": {
+  "x-mt": true
+ },
  "s4c88b1dfe4": "La cámara respondió, pero el video no se podía reproducir {p0}. Intente de nuevo; si sigue fallando, vea los detalles técnicos.",
  "@s4c88b1dfe4": {
   "x-mt": true
@@ -3277,6 +3979,54 @@
   "x-mt": true
  },
  "s7172c54c2c": "Mantiene la temperatura en el valor fijado.",
+ "s533b403dfb": "No se encontraron nuevas tarjetas de dispositivo en esta habitación.",
+ "@s533b403dfb": {
+  "x-mt": true
+ },
+ "s0e1e53f9f2": "{p0} tarjetas de dispositivo agregadas al grupo.",
+ "@s0e1e53f9f2": {
+  "x-mt": true
+ },
+ "s6ec426599a": "Añadir un grupo dentro de esta tarjeta",
+ "@s6ec426599a": {
+  "x-mt": true
+ },
+ "s87d4cb2147": "Elija dispositivos para este grupo siguiente.",
+ "@s87d4cb2147": {
+  "x-mt": true
+ },
+ "s95be4c3881": "Lista de Entidades",
+ "@s95be4c3881": {
+  "x-mt": true
+ },
+ "s71dfc6f503": "Se descartaron los cambios de grupo.",
+ "@s71dfc6f503": {
+  "x-mt": true
+ },
+ "sfa7ae0350a": "Compruebe la imagen y las direcciones web de enlace.",
+ "@sfa7ae0350a": {
+  "x-mt": true
+ },
+ "s575f2d0dfc": "Introduzca una dirección http o http válida para la tarjeta iFrame.",
+ "@s575f2d0dfc": {
+  "x-mt": true
+ },
+ "s8c5a5c9cc5": "Introduzca latitud y longitud válidas (latitud −90...90, longitud −180...180).",
+ "@s8c5a5c9cc5": {
+  "x-mt": true
+ },
+ "sde31f041ab": "Ingrese cada evento como YYYY-MM-DD Silencio nombre del evento.",
+ "@sde31f041ab": {
+  "x-mt": true
+ },
+ "sb7bb85bc5e": "Elija por lo menos un dispositivo o tarjeta para esta tarjeta.",
+ "@sb7bb85bc5e": {
+  "x-mt": true
+ },
+ "s1937c23af5": "Elija un dispositivo y estado para la condición.",
+ "@s1937c23af5": {
+  "x-mt": true
+ },
  "s4b9bb0710d": "Corrige los límites de los rangos de color antes de guardar.",
  "s76e7a995de": "Valor leído",
  "@s76e7a995de": {
@@ -3336,15 +4086,8 @@
  "@s0483226428": {
   "x-mt": true
  },
- "sfeab9bd26f": "Width",
- "@sfeab9bd26f": {
-  "x-mt": true
- },
- "s58be670598": "Altura",
- "@s58be670598": {
-  "x-mt": true
- },
- "sd7314e8237": "Visualización",
+ "sf78aafd0ec": "Nombres de estado",
+ "s4aae179c52": "0=Off;1=Home;2=Away",
  "s1c72b8c56a": "Longitud de la tendencia",
  "@s1c72b8c56a": {
   "x-mt": true
@@ -3401,7 +4144,6 @@
  "@s4f7007db78": {
   "x-mt": true
  },
- "s4aae179c52": "0=Off;1=Home;2=Away",
  "s0c12fda7ca": "Toggle comandos",
  "@s0c12fda7ca": {
   "x-mt": true
@@ -3441,6 +4183,280 @@
  "sad43973fb3": "Añadir comando",
  "sdaef43c622": "Solicitar confirmación",
  "@sdaef43c622": {
+  "x-mt": true
+ },
+ "s3342dd4e1e": "Nueva tarjeta",
+ "@s3342dd4e1e": {
+  "x-mt": true
+ },
+ "s1414be92a7": "Editar la tarjeta",
+ "@s1414be92a7": {
+  "x-mt": true
+ },
+ "sa42850b689": "Tarjeta de dirección",
+ "@sa42850b689": {
+  "x-mt": true
+ },
+ "s2f8764bd53": "Tarjeta de texto",
+ "@s2f8764bd53": {
+  "x-mt": true
+ },
+ "sa5f6aa94e9": "Tarjeta de foto",
+ "@sa5f6aa94e9": {
+  "x-mt": true
+ },
+ "s81d473206e": "Tarjeta de calendario",
+ "@s81d473206e": {
+  "x-mt": true
+ },
+ "s785c5b03d1": "Mapa tarjeta",
+ "@s785c5b03d1": {
+  "x-mt": true
+ },
+ "sa126afb25b": "Tarjeta de fecha",
+ "@sa126afb25b": {
+  "x-mt": true
+ },
+ "s607e2035f3": "Clock Card",
+ "@s607e2035f3": {
+  "x-mt": true
+ },
+ "sd98ddbc81f": "Lista de tareas",
+ "@sd98ddbc81f": {
+  "x-mt": true
+ },
+ "sb727b512bb": "Tarjeta",
+ "s91fdb9d7aa": "Muestra un encabezamiento entre los dispositivos y tarjetas de la habitación.",
+ "@s91fdb9d7aa": {
+  "x-mt": true
+ },
+ "s6b59142ac0": "Escriba una nota o instrucciones para esta habitación. Puede utilizar **bold** texto y - elementos de lista.",
+ "@s6b59142ac0": {
+  "x-mt": true
+ },
+ "se25e1a6068": "Mostrar una imagen de una dirección web. El enlace es opcional; el nombre accesible describe la imagen a los lectores de pantalla.",
+ "@se25e1a6068": {
+  "x-mt": true
+ },
+ "s366ff7c3a2": "La página está incrustada en la versión web. Las aplicaciones PC y Android lo abren en un navegador. Algunos sitios bloquean la incrustación.",
+ "@s366ff7c3a2": {
+  "x-mt": true
+ },
+ "s63e9ae10d5": "Añadir los eventos de fecha aquí. Esta es una lista de eventos Molaplan; calendarios Home Assistant no se importan automáticamente todavía.",
+ "@s63e9ae10d5": {
+  "x-mt": true
+ },
+ "s37c0788d90": "Mostrar un OpenStreetMap desde coordenadas. Tapping abre el mapa en un navegador.",
+ "@s37c0788d90": {
+  "x-mt": true
+ },
+ "s5d58bb825d": "La fecha se actualiza automáticamente.",
+ "@s5d58bb825d": {
+  "x-mt": true
+ },
+ "sbe8755e935": "El tiempo se actualiza automáticamente.",
+ "@sbe8755e935": {
+  "x-mt": true
+ },
+ "se0221dcc14": "Un gran tiempo, fecha y saludo que llenan la tarjeta. Hecho para una pantalla de pared.",
+ "@se0221dcc14": {
+  "x-mt": true
+ },
+ "s7411c25e10": "Elija dispositivos cuyo estado se muestra lado a lado en una fila.",
+ "@s7411c25e10": {
+  "x-mt": true
+ },
+ "sd20542d7d0": "Elija interruptores, luces y botones mostrados como grandes botones rápidos.",
+ "@sd20542d7d0": {
+  "x-mt": true
+ },
+ "s2f2c7b394d": "Editar nombres de tareas aquí. Las tareas completas se guardan y sincronizan a sus otros dispositivos.",
+ "@s2f2c7b394d": {
+  "x-mt": true
+ },
+ "sfb9c06052c": "Elija los dispositivos para este grupo. Sólo los dispositivos seleccionados se mueven en esta fila; el resto de la vista se queda como está.",
+ "@sfb9c06052c": {
+  "x-mt": true
+ },
+ "s13996c0f8d": "Elija los dispositivos para este grupo. Sólo los dispositivos seleccionados se mueven en esta columna; el resto de la vista se queda como está.",
+ "@s13996c0f8d": {
+  "x-mt": true
+ },
+ "s1a55230944": "Elija los dispositivos para este grupo. Sólo los dispositivos seleccionados se mueven en esta cuadrícula; el resto de la vista se queda como está.",
+ "@s1a55230944": {
+  "x-mt": true
+ },
+ "s8487203578": "Mostrar los dispositivos seleccionados y sus estados en una lista compacta. Sólo los dispositivos seleccionados aparecen en esta tarjeta.",
+ "@s8487203578": {
+  "x-mt": true
+ },
+ "sc2f02e074c": "Elija dispositivos y muestre sólo aquellos que están encendidos, apagados o todos ellos. El filtro actualiza en vivo.",
+ "@sc2f02e074c": {
+  "x-mt": true
+ },
+ "sc61c1e8420": "Elija un dispositivo cuyo estado controla la visibilidad, luego las tarjetas mostradas sólo mientras la condición coincide.",
+ "@sc61c1e8420": {
+  "x-mt": true
+ },
+ "s8a71ba16ad": "Mostrar la fecha",
+ "@s8a71ba16ad": {
+  "x-mt": true
+ },
+ "s9a903f3931": "Mostrar un saludo (buenos días...)",
+ "@s9a903f3931": {
+  "x-mt": true
+ },
+ "s9471ee2f20": "Mostrar segundos",
+ "@s9471ee2f20": {
+  "x-mt": true
+ },
+ "s068aaad7a3": "Mostrar dispositivos cuyo estado es",
+ "@s068aaad7a3": {
+  "x-mt": true
+ },
+ "s0872515cb6": "Los dispositivos sin un estado aparecen sólo cuando se selecciona All.",
+ "@s0872515cb6": {
+  "x-mt": true
+ },
+ "se755440f73": "Dispositivo de condición",
+ "@se755440f73": {
+  "x-mt": true
+ },
+ "s0990eb3da4": "Elija un dispositivo desde esta vista",
+ "@s0990eb3da4": {
+  "x-mt": true
+ },
+ "sd435a92e94": "¿Qué estado del dispositivo debe ser revisado?",
+ "@sd435a92e94": {
+  "x-mt": true
+ },
+ "s32c0e8f31f": "On / active",
+ "@s32c0e8f31f": {
+  "x-mt": true
+ },
+ "s7497a33f14": "Off / clear",
+ "@s7497a33f14": {
+  "x-mt": true
+ },
+ "s36f099fbcd": "Igualdad",
+ "@s36f099fbcd": {
+  "x-mt": true
+ },
+ "s884c36960c": "Exacto estado del dispositivo",
+ "@s884c36960c": {
+  "x-mt": true
+ },
+ "sb6ee8e8ad3": "Introduzca el estado del dispositivo crudo, por ejemplo, armed_away o 23.5.",
+ "@sb6ee8e8ad3": {
+  "x-mt": true
+ },
+ "s1d8e549e3b": "Tarjetas en este grupo",
+ "@s1d8e549e3b": {
+  "x-mt": true
+ },
+ "s50fae78dc2": "Elija tarjetas o agregue una nueva.",
+ "@s50fae78dc2": {
+  "x-mt": true
+ },
+ "sc1950a9c6d": "Elija tarjetas para este grupo",
+ "@sc1950a9c6d": {
+  "x-mt": true
+ },
+ "s50966c9ea0": "{p0} tarjetas · Editar contenido de grupo",
+ "@s50966c9ea0": {
+  "x-mt": true
+ },
+ "s91497b0d2a": "Encontrar y agregar un dispositivo",
+ "@s91497b0d2a": {
+  "x-mt": true
+ },
+ "s090711d932": "Añadir una tarjeta a este grupo",
+ "@s090711d932": {
+  "x-mt": true
+ },
+ "s47561abf6a": "Agregar una cuadrícula o pila",
+ "@s47561abf6a": {
+  "x-mt": true
+ },
+ "s5afe0c19a3": "URL de imagen",
+ "@s5afe0c19a3": {
+  "x-mt": true
+ },
+ "sfec9f6c969": "La imagen debe ser accesible sobre la red desde este dispositivo.",
+ "@sfec9f6c969": {
+  "x-mt": true
+ },
+ "s2fa67dc86b": "Pulsar enlace (opcional)",
+ "@s2fa67dc86b": {
+  "x-mt": true
+ },
+ "sddfc724cfd": "Tapping the image opens this address.",
+ "@sddfc724cfd": {
+  "x-mt": true
+ },
+ "sb61d806368": "Nombre de imagen accesible",
+ "@sb61d806368": {
+  "x-mt": true
+ },
+ "s83d03aa9f1": "Brevemente describir la imagen. El título de la tarjeta se utiliza si esto está vacío.",
+ "@s83d03aa9f1": {
+  "x-mt": true
+ },
+ "s09a3a9aab6": "Vista previa",
+ "s020f3107b4": "Página",
+ "@s020f3107b4": {
+  "x-mt": true
+ },
+ "s221e2d1e6b": "Sólo se admiten direcciones http y https.",
+ "@s221e2d1e6b": {
+  "x-mt": true
+ },
+ "s3509346d34": "Coordenadas de ubicación",
+ "@s3509346d34": {
+  "x-mt": true
+ },
+ "s268d0aa174": "Latitud",
+ "@s268d0aa174": {
+  "x-mt": true
+ },
+ "sb52bd4b04a": "Longitud",
+ "@sb52bd4b04a": {
+  "x-mt": true
+ },
+ "s8136103ea0": "Usted puede obtener coordenadas de un servicio de mapa. La ubicación no se infiere de un dispositivo.",
+ "@s8136103ea0": {
+  "x-mt": true
+ },
+ "sf38dea1121": "Eventos",
+ "@sf38dea1121": {
+  "x-mt": true
+ },
+ "sfc8151ffc9": "Un evento por línea en el formato YYYY-MM-DD .",
+ "@sfc8151ffc9": {
+  "x-mt": true
+ },
+ "se3f47dac5d": "Escribe aquí...",
+ "@se3f47dac5d": {
+  "x-mt": true
+ },
+ "s65bddc5f96": "Añadir tareas aquí. Puedes marcarlos completos más adelante en la vista.",
+ "@s65bddc5f96": {
+  "x-mt": true
+ },
+ "s8a313cdd8b": "Tarea {p0}",
+ "@s8a313cdd8b": {
+  "x-mt": true
+ },
+ "s8ff25496d5": "Eliminar la tarea",
+ "@s8ff25496d5": {
+  "x-mt": true
+ },
+ "s8a4fed9a1e": "Agregar la tarea",
+ "@s8a4fed9a1e": {
+  "x-mt": true
+ },
+ "s98a57ce525": "Introduzca una URL de imagen para previsualizarla.",
+ "@s98a57ce525": {
   "x-mt": true
  },
  "s8daad6220b": "Uso de energía",
@@ -3494,6 +4510,7 @@
  "@s77d2309fd5": {
   "x-mt": true
  },
+ "sd7314e8237": "Visualización",
  "sc18ac46162": "Barras",
  "sc0e069225b": "Trend + línea Ahora",
  "@sc0e069225b": {
@@ -3551,10 +4568,6 @@
  "@sd6c2de0256": {
   "x-mt": true
  },
- "sb8ef66c33e": "Grid",
- "@sb8ef66c33e": {
-  "x-mt": true
- },
  "s0bee1b8ed3": "Escala de valores",
  "@s0bee1b8ed3": {
   "x-mt": true
@@ -3599,6 +4612,8 @@
  "@s25d9db075e": {
   "x-mt": true
  },
+ "sdfaa19b672": "Iconos para cada estado",
+ "s3a5cf8303d": "Elige un icono para cada estado con nombre. Si no eliges ninguno, se usa el icono principal de la tarjeta.",
  "s90b5b7e33f": "Rangos de color",
  "sa26ae27039": "Pasar las horas más caras",
  "@sa26ae27039": {
@@ -3684,6 +4699,7 @@
  "@s3d29895a40": {
   "x-mt": true
  },
+ "sa3a093e55e": "Calentando",
  "sb0d738492d": "Modo Fireplace en",
  "@sb0d738492d": {
   "x-mt": true
@@ -3704,7 +4720,10 @@
  "@s035459d8bb": {
   "x-mt": true
  },
- "sbde5e80158": "Necesita un puente doméstico: configura el acceso remoto en un dispositivo en casa (Ajustes → Acceso remoto).",
+ "se5c221a74e": "Los horarios necesitan un puente casero u otro controlador siempre conectado. El dispositivo de calefacción puede estar en otro lugar si es accesible a través de su servicio en la nube o una dirección remota.",
+ "@se5c221a74e": {
+  "x-mt": true
+ },
  "s830cace8fe": "Actualizar el puente de inicio (necesita Molaplan 0.10.0).",
  "@s830cace8fe": {
   "x-mt": true
@@ -4080,7 +5099,6 @@
  "@sfb41f90571": {
   "x-mt": true
  },
- "sa3a093e55e": "Calentando",
  "s1706667040": "House",
  "@s1706667040": {
   "x-mt": true
@@ -4143,6 +5161,7 @@
  "@s456d234874": {
   "x-mt": true
  },
+ "s356d822497": "apagado",
  "sf3779b50c6": "encendido",
  "s7c3e905972": "Atentos",
  "@s7c3e905972": {
@@ -4176,6 +5195,18 @@
  "@sf3c2cf0323": {
   "x-mt": true
  },
+ "sf313d41761": "día luz",
+ "@sf313d41761": {
+  "x-mt": true
+ },
+ "s21ab4b1ff6": "crepúsculo o oscuro",
+ "@s21ab4b1ff6": {
+  "x-mt": true
+ },
+ "se2b3e45118": "oscuro",
+ "@se2b3e45118": {
+  "x-mt": true
+ },
  "s835865fd04": "Plantillas",
  "@s835865fd04": {
   "x-mt": true
@@ -4188,12 +5219,56 @@
  "@s8039add5ed": {
   "x-mt": true
  },
+ "s2b5f912dd7": "Sólo cuando",
+ "@s2b5f912dd7": {
+  "x-mt": true
+ },
  "sf2d3a43ee8": "Todavía no hay carreras.",
  "@sf2d3a43ee8": {
   "x-mt": true
  },
+ "s239b53b6c1": "¿Cuándo deben apagarse las luces?",
+ "@s239b53b6c1": {
+  "x-mt": true
+ },
+ "sea73c312ec": "Después de que no se haya detectado ningún movimiento durante tanto tiempo.",
+ "@sea73c312ec": {
+  "x-mt": true
+ },
+ "s1153df3d03": "Delay",
+ "@s1153df3d03": {
+  "x-mt": true
+ },
+ "saf195fb69e": "segundos",
+ "@saf195fb69e": {
+  "x-mt": true
+ },
+ "sffb2774a57": "minutos",
+ "@sffb2774a57": {
+  "x-mt": true
+ },
+ "sd62c460e3d": "Continuar",
+ "@sd62c460e3d": {
+  "x-mt": true
+ },
  "s5c7338ab38": "Automatizaciones preparadas",
  "@s5c7338ab38": {
+  "x-mt": true
+ },
+ "s9571e8c86a": "Agregue un sensor de movimiento a una habitación primero.",
+ "@s9571e8c86a": {
+  "x-mt": true
+ },
+ "s5882f735d9": "Elija un sensor de movimiento",
+ "@s5882f735d9": {
+  "x-mt": true
+ },
+ "saf8ba8d406": "Agregue una luz controlable primero.",
+ "@saf8ba8d406": {
+  "x-mt": true
+ },
+ "sdd5067e1a0": "Elija las luces para encender",
+ "@sdd5067e1a0": {
   "x-mt": true
  },
  "sa50094ffdb": "Elija la potencia de la red (+import / −exportación)",
@@ -4202,6 +5277,10 @@
  },
  "s3cc31bcfdc": "Elija el cargador (de encendido / apagado)",
  "@s3cc31bcfdc": {
+  "x-mt": true
+ },
+ "s5b70766557": "No se encontró ningún control de calefacción en / apagado. Agregue o renombre una tarjeta de control de calefacción primero.",
+ "@s5b70766557": {
   "x-mt": true
  },
  "s73a65d7dff": "Elija los dispositivos",
@@ -4261,7 +5340,6 @@
   "x-mt": true
  },
  "s0b70275d6c": "Notificar cuando se ejecute esta automatización",
- "s35e8cce8a9": "Por defecto",
  "s4c4ab28899": "Prueba ahora",
  "@s4c4ab28899": {
   "x-mt": true
@@ -4318,6 +5396,10 @@
  },
  "sbfd08915bd": "fuera / calma",
  "@sbfd08915bd": {
+  "x-mt": true
+ },
+ "s1e8e1304db": "Mantenga este estado durante tanto tiempo antes de disparar.",
+ "@s1e8e1304db": {
   "x-mt": true
  },
  "s0aaa16b331": "Hora (HH:MM)",
@@ -4416,10 +5498,6 @@
  "@sd7232b8464": {
   "x-mt": true
  },
- "se2b3e45118": "oscuro",
- "@se2b3e45118": {
-  "x-mt": true
- },
  "s709da04ca2": "luz",
  "@s709da04ca2": {
   "x-mt": true
@@ -4474,10 +5552,6 @@
  },
  "s4f330bfcfb": "(sin guiones)",
  "@s4f330bfcfb": {
-  "x-mt": true
- },
- "s34900f9d58": "Texto",
- "@s34900f9d58": {
   "x-mt": true
  },
  "s3c2ee8fe0d": "'{summary} = tiempo, precio y estado del hogar'",
@@ -4925,7 +5999,6 @@
  "@s852dd1795e": {
   "x-mt": true
  },
- "s580678cb10": "Importar",
  "s5f2ec17730": "Configuración importada",
  "@s5f2ec17730": {
   "x-mt": true
@@ -5021,7 +6094,6 @@
  "@sc84689a549": {
   "x-mt": true
  },
- "s2b6f77fa62": "Registros y tendencias",
  "sca4c8b88b7": "Home Assistant: añadir dispositivos",
  "saec69088a5": "Controla tu casa desde fuera también.",
  "@saec69088a5": {
@@ -5244,16 +6316,16 @@
  "@s07dc42dc7a": {
   "x-mt": true
  },
- "sdde4ff19ce": "Mostrar los dispositivos de {p0} aquí",
- "@sdde4ff19ce": {
+ "seb5ecdebac": "Dispositivos a {p0}",
+ "@seb5ecdebac": {
   "x-mt": true
  },
- "sc5328cbb8f": "Copia las vistas del puente casero a este dispositivo. Lecturas y controles luego pasan por el puente casero.",
- "@sc5328cbb8f": {
+ "sfdd590fbda": "Importar las habitaciones y los dispositivos del puente aquí. Se restablecen las vistas y los dispositivos; se mantienen las ediciones existentes.",
+ "@sfdd590fbda": {
   "x-mt": true
  },
- "s86ad95fa48": "Copiar los tableros caseros",
- "@s86ad95fa48": {
+ "s265cba95ad": "Importar / restaurar dispositivos",
+ "@s265cba95ad": {
   "x-mt": true
  },
  "s9b8f1f4a7e": "Añadir un puente casero",
@@ -5280,8 +6352,8 @@
  "@s19cec9667e": {
   "x-mt": true
  },
- "s3563cb1635": "Eliminar el acceso remoto",
- "@s3563cb1635": {
+ "s80e248b795": "Desconecte este dispositivo",
+ "@s80e248b795": {
   "x-mt": true
  },
  "s528c4f3a4c": "Este dispositivo es el puente casero",
@@ -5321,7 +6393,6 @@
  "@s2db971daf4": {
   "x-mt": true
  },
- "sb38b582dab": "Puente de casa",
  "s51fb400921": " · actualizaciones silenciosamente",
  "@s51fb400921": {
   "x-mt": true
@@ -5387,6 +6458,26 @@
  "@s948bfb1114": {
   "x-mt": true
  },
+ "s21d5ba95a6": "¿Retirar el viejo puente casero?",
+ "@s21d5ba95a6": {
+  "x-mt": true
+ },
+ "se4ab618d07": "{p0} se eliminará de la lista de puentes de esta cuenta. Alojamientos, dispositivos y conexiones permanecen. puentes activos no se cambian.",
+ "@se4ab618d07": {
+  "x-mt": true
+ },
+ "s3d7132d2fe": "Eliminar de la lista",
+ "@s3d7132d2fe": {
+  "x-mt": true
+ },
+ "s5c4445bcb5": "Puente antiguo eliminado de la lista. Colocar dispositivos y conexiones se quedaron.",
+ "@s5c4445bcb5": {
+  "x-mt": true
+ },
+ "s78b78475c2": "No se puede quitar el puente de la cuenta. Refresque la lista e intente de nuevo.",
+ "@s78b78475c2": {
+  "x-mt": true
+ },
  "sc4abf59272": "comprobando...",
  "@sc4abf59272": {
   "x-mt": true
@@ -5445,6 +6536,10 @@
   "x-mt": true
  },
  "sfbf490ec3f": "Actualizar",
+ "s639f3870f4": "Eliminar el puente antiguo de la cuenta",
+ "@s639f3870f4": {
+  "x-mt": true
+ },
  "s72da730a42": "Servicio remoto: conectado",
  "@s72da730a42": {
   "x-mt": true
@@ -5457,12 +6552,44 @@
  "@s88e2b1dad5": {
   "x-mt": true
  },
+ "sd6031f34eb": "Conéctate a un puente casero primero.",
+ "@sd6031f34eb": {
+  "x-mt": true
+ },
  "sa1d085d92c": "El puente no tiene dashboards para copiar.",
  "@sa1d085d92c": {
   "x-mt": true
  },
- "sa13ef6f8d9": "Copied: {p0} dashboards",
- "@sa13ef6f8d9": {
+ "s18f859a1ee": "¿A qué lugar pertenecen estas habitaciones?",
+ "@s18f859a1ee": {
+  "x-mt": true
+ },
+ "s0f6a2383d9": "No hay puente asignado",
+ "@s0f6a2383d9": {
+  "x-mt": true
+ },
+ "sfc14c6da43": "El lugar de este puente",
+ "@sfc14c6da43": {
+  "x-mt": true
+ },
+ "s011ca3f90f": "Otro puente es asignado",
+ "@s011ca3f90f": {
+  "x-mt": true
+ },
+ "s026cade82a": "Crear un nuevo lugar",
+ "@s026cade82a": {
+  "x-mt": true
+ },
+ "se0bcf37595": "Nombrar el nuevo lugar",
+ "@se0bcf37595": {
+  "x-mt": true
+ },
+ "s642aacea0f": "por ejemplo, casa, casa de campo o almacén",
+ "@s642aacea0f": {
+  "x-mt": true
+ },
+ "s31f8be8a4c": "Restaurado al lugar seleccionado: {p0} habitaciones",
+ "@s31f8be8a4c": {
   "x-mt": true
  },
  "sab5e7202f5": "Conectado a \"{p0}\"!",
@@ -5529,10 +6656,6 @@
  },
  "s8e1fcae1fe": "Para que el puente funcione con la pantalla apagada, Android debe dejar que Molaplan funcione en el fondo sin restricciones de la batería. Elija \"Permitir\" en la siguiente ventana.",
  "@s8e1fcae1fe": {
-  "x-mt": true
- },
- "sd62c460e3d": "Continuar",
- "@sd62c460e3d": {
   "x-mt": true
  },
  "s7132345f20": "Dispositivo \"{p0}\" conectado!",
@@ -5645,7 +6768,6 @@
  "s8e574c3313": "Potencia",
  "sa9360bdda1": "Ventilador",
  "sc7d02fbe84": "Bomba de calor",
- "s8d06ee5308": "Alarma",
  "sfb63e3c23f": "Cerradura",
  "@sfb63e3c23f": {
   "x-mt": true
@@ -5917,6 +7039,26 @@
  "@sb97a2b7ed6": {
   "x-mt": true
  },
+ "s87f0c4a71f": "¿Dónde debe añadirse?",
+ "@s87f0c4a71f": {
+  "x-mt": true
+ },
+ "sd28f1ec756": "Puente de casa enlazado",
+ "@sd28f1ec756": {
+  "x-mt": true
+ },
+ "s938e71a95c": "Crear un lugar",
+ "@s938e71a95c": {
+  "x-mt": true
+ },
+ "s8d735aad28": "¿Qué habitación?",
+ "@s8d735aad28": {
+  "x-mt": true
+ },
+ "s61151fb9b9": "Crear una habitación",
+ "@s61151fb9b9": {
+  "x-mt": true
+ },
  "s23f4820db7": "no controlable todavía",
  "@s23f4820db7": {
   "x-mt": true
@@ -5949,6 +7091,7 @@
  },
  "sbc46a05125": "Nombrar el dispositivo",
  "s1d5ed84aed": "Se recuerda en este dispositivo.",
+ "s41c3cebc48": "Añadir dispositivo",
  "s3e6dd6ff2d": "Agregar como dispositivo de comando",
  "@s3e6dd6ff2d": {
   "x-mt": true
@@ -5970,21 +7113,23 @@
  "@s55b85f29a6": {
   "x-mt": true
  },
- "se9c923ff0b": "Molaplan busca dispositivos que reconoce en su red de inicio.",
- "@se9c923ff0b": {
-  "x-mt": true
- },
+ "sd9815d4223": "No se necesita Home Assistant. Molaplan busca dispositivos directamente en esta red local.",
  "s3ff2220816": "No se encontraron dispositivos conocidos. Elige la marca abajo.",
  "@s3ff2220816": {
   "x-mt": true
  },
- "s2a9142dc3e": "Encontrado {p0}.",
- "@s2a9142dc3e": {
+ "sc2b086efb0": "Encontrados {p0} dispositivos que se pueden agregar. Elija uno y Molaplan encontrará sus tarjetas.",
+ "@sc2b086efb0": {
   "x-mt": true
  },
+ "s5b92930a9d": "Se encontraron {p0} dispositivos reconocidos; se pueden añadir {p1}. Elige uno y Molaplan buscará sus tarjetas.",
  "s2fc39b0bd7": "Buscar de nuevo",
  "s0a9acb5af1": "Búsqueda",
  "@s0a9acb5af1": {
+  "x-mt": true
+ },
+ "sad9c0f1299": "Elige Agregar dispositivo. A continuación, elige un lugar y habitación, luego los controles y lecturas a añadir. Si se necesitan credenciales, aprobación, un código de emparejamiento o un puerto, Molaplan pedirá y mostrará instrucciones.",
+ "@sad9c0f1299": {
   "x-mt": true
  },
  "s9a018b8166": "Usted está lejos: el puente de la casa registró su red de la casa.",
@@ -5995,16 +7140,16 @@
  "@s55d0b95fd2": {
   "x-mt": true
  },
- "s955b44aaa4": "Estos están en la propia red de este dispositivo, no en {p0}. No se añaden a esa casa.",
- "@s955b44aaa4": {
+ "s9cf1c52e40": "Estos fueron encontrados en la red local de este dispositivo. Elige su lugar; no serán añadidos al lugar del puente remoto.",
+ "@s9cf1c52e40": {
   "x-mt": true
  },
  "sf16a25c313": "Otros dispositivos en la red ({p0})",
  "@sf16a25c313": {
   "x-mt": true
  },
- "s9e8430c37b": "Molaplan no controla estos. Los iPhones muestran su nombre sólo mientras están despiertos.",
- "@s9e8430c37b": {
+ "sbe7c1bd92b": "Estos dispositivos no se pueden agregar directamente todavía. Elija la marca de abajo si se pierde de la lista. Los iPhones muestran su nombre sólo mientras están despiertos.",
+ "@sbe7c1bd92b": {
   "x-mt": true
  },
  "s22237546b7": "Windows pedirá permiso",
@@ -6203,6 +7348,14 @@
  "@scaaff6345d": {
   "x-mt": true
  },
+ "sa7232daace": "Calculado a partir de su contrato de electricidad: lugar + IVA + margen + transferencia + impuesto",
+ "@sa7232daace": {
+  "x-mt": true
+ },
+ "sfcd3391298": "Precio total. El precio del spot se muestra por separado en la barra superior.",
+ "@sfcd3391298": {
+  "x-mt": true
+ },
  "s5f131c3ec4": "Consumo",
  "s039bb374fe": "Las cifras son medias horarias",
  "se455dc672b": "Paso",
@@ -6210,6 +7363,7 @@
   "x-mt": true
  },
  "s3ddd2678bf": "Saltar la guía",
+ "s4229fb4103": "Añade tu primer dispositivo",
  "s171ac59e67": "Elija su dispositivo abajo. Sólo llena su dirección – el resto está hecho para usted.",
  "@s171ac59e67": {
   "x-mt": true
@@ -6621,6 +7775,10 @@
  "@se7272a5713": {
   "x-mt": true
  },
+ "s1f9799af4e": "e.g. Cottage",
+ "@s1f9799af4e": {
+  "x-mt": true
+ },
  "s03f60936b0": "Derechos por dispositivo",
  "@s03f60936b0": {
   "x-mt": true
@@ -6777,7 +7935,6 @@
  "@s6c487e340b": {
   "x-mt": true
  },
- "s6f29aeb685": "Tendencia",
  "s3298699c1a": "Indicador + tendencia",
  "sed593f53ed": "Valor",
  "s9027c88cb7": "Recopilar datos...",
@@ -6815,22 +7972,30 @@
  "@sf9e22ac5e7": {
   "x-mt": true
  },
+ "s69a5c387d1": "Salir de pantalla completa",
  "s58aaa6dade": "La vista está cerrada",
  "@s58aaa6dade": {
   "x-mt": true
  },
+ "s9abb1f164b": "Este lugar aún no tiene habitaciones.",
+ "s9846928984": "Esta habitación aún no tiene dispositivos.",
+ "@s9846928984": {
+  "x-mt": true
+ },
+ "s4f19bf0bc6": "Aún no hay dispositivos en este lugar.",
+ "@s4f19bf0bc6": {
+  "x-mt": true
+ },
+ "s10884579a5": "Añadir una habitación",
+ "@s10884579a5": {
+  "x-mt": true
+ },
+ "sb33a3320ba": "Habitación nueva",
  "sdf1af3409c": "Desbloquear",
  "@sdf1af3409c": {
   "x-mt": true
  },
- "s4629a1695c": "Menú",
- "@s4629a1695c": {
-  "x-mt": true
- },
- "scd04aa5d9e": "Editar la vista",
- "@scd04aa5d9e": {
-  "x-mt": true
- },
+ "s1ce0decfa6": "Pantalla completa",
  "sf98121cd3d": "Imagen de la habitación",
  "@sf98121cd3d": {
   "x-mt": true
@@ -6911,6 +8076,75 @@
  "@s28cdff43bf": {
   "x-mt": true
  },
+ "s88adad8fe0": "Activar y apagar",
+ "@s88adad8fe0": {
+  "x-mt": true
+ },
+ "s6d4279b12b": "Dimmer · deslizador de brillo",
+ "@s6d4279b12b": {
+  "x-mt": true
+ },
+ "s53eb2643d4": "Botón · encender la luz",
+ "@s53eb2643d4": {
+  "x-mt": true
+ },
+ "s1bf09211ee": "icono de Estado · diferentes iconos para encendido y apagado",
+ "@s1bf09211ee": {
+  "x-mt": true
+ },
+ "sfada14dd42": "Texto del Estado · encendido o apagado",
+ "@sfada14dd42": {
+  "x-mt": true
+ },
+ "s6d9370f67a": "Tarjeta sensor",
+ "@s6d9370f67a": {
+  "x-mt": true
+ },
+ "s4652381971": "icono de Estado · icono diferente para cada estado",
+ "@s4652381971": {
+  "x-mt": true
+ },
+ "s722b3bc2f0": "Estado como texto",
+ "@s722b3bc2f0": {
+  "x-mt": true
+ },
+ "s695fe25f79": "Número",
+ "@s695fe25f79": {
+  "x-mt": true
+ },
+ "s4875600579": "Interruptor · control encendido y apagado",
+ "@s4875600579": {
+  "x-mt": true
+ },
+ "s844504f6ad": "Botón · enciende",
+ "@s844504f6ad": {
+  "x-mt": true
+ },
+ "s195198ec03": "Interruptor · ventilador encendido y apagado",
+ "@s195198ec03": {
+  "x-mt": true
+ },
+ "s70850f7618": "Velocidad · deslizante",
+ "@s70850f7618": {
+  "x-mt": true
+ },
+ "sa93ee87fcc": "icono de Estado · icono diferente para cada estado",
+ "@sa93ee87fcc": {
+  "x-mt": true
+ },
+ "sd6f2c54102": "Abierto y cerrado",
+ "@sd6f2c54102": {
+  "x-mt": true
+ },
+ "scf6fc63fba": "Posición · deslizante",
+ "@scf6fc63fba": {
+  "x-mt": true
+ },
+ "s9505c86692": "Icono de Estado · abierto o cerrado",
+ "@s9505c86692": {
+  "x-mt": true
+ },
+ "s9c7e42cb7b": "Control deslizante",
  "sbcb95e1e78": "La ficha no es aceptada. Cree una nueva en Home Assistant.",
  "@sbcb95e1e78": {
   "x-mt": true
@@ -6919,28 +8153,49 @@
  "@s0b80dc2642": {
   "x-mt": true
  },
+ "seaf12c951e": "Elija cómo se muestra cada tarjeta",
+ "@seaf12c951e": {
+  "x-mt": true
+ },
+ "s7580e09086": "Elija si la información aparece como texto, icono, medidor o tendencia.",
+ "@s7580e09086": {
+  "x-mt": true
+ },
  "sf32b7f15d8": "cámaras",
  "@sf32b7f15d8": {
   "x-mt": true
  },
+ "see4b3b0d04": "{p0} tarjetas añadidos · {p1} movido",
+ "@see4b3b0d04": {
+  "x-mt": true
+ },
  "sa7a829cefb": "Elige dispositivos de Home Assistant",
  "sefdf8e3316": "Cargando dispositivos…",
- "s26583a1933": "Una vista por habitación",
- "@s26583a1933": {
+ "s5dc9e225e6": "Añadir los dispositivos seleccionados a una habitación",
+ "@s5dc9e225e6": {
+  "x-mt": true
+ },
+ "se40326f720": "Elige un lugar y una habitación",
+ "@se40326f720": {
+  "x-mt": true
+ },
+ "secf221c815": "Áreas auxiliares de Match Home",
+ "@secf221c815": {
   "x-mt": true
  },
  "sb3e6b54bce": "Búsqueda por nombre o id",
  "@sb3e6b54bce": {
   "x-mt": true
  },
- "safedc10c48": "Todas las habitaciones",
- "@safedc10c48": {
+ "sa0c97ca5b3": "HA area: all",
+ "@sa0c97ca5b3": {
   "x-mt": true
  },
  "s407f3f7a0c": "No hay habitación",
  "@s407f3f7a0c": {
   "x-mt": true
  },
+ "sedb7b77645": "Todos",
  "s140aba8cd7": "{p0} luces son Philips Hue",
  "s16aee2aa30": "Directamente a través del Hue Bridge responden más rápido y funcionan sin Home Assistant.",
  "s3816288db1": "Añadir Hue Bridge",
@@ -6967,10 +8222,8 @@
  },
  "s9f02ad954d": "Armada",
  "s8352b34316": "Armada (en casa)",
- "s49e6af4fbd": "Desarmada",
  "s3dfa789b85": "ALARMA",
  "s06273ba893": "Retardo de salida",
- "sfcf7462d8b": "Retardo de entrada",
  "s55142f0816": "Alarma / abierto / movimiento",
  "s6f0481deb7": "En calma / cerrado",
  "s4b77da40d6": "Este dispositivo (Molaplan)",
@@ -6984,6 +8237,22 @@
  "s12e38f800c": "Cambios y como mínimo cada 15 min",
  "sa7c19cc4e2": "Cambios y como mínimo cada hora",
  "sc0d4464ce2": "Puedes tener como máximo 40 registros.",
+ "s9e0a533922": "Esta vista no tiene tarjetas de medición numéricas.",
+ "@s9e0a533922": {
+  "x-mt": true
+ },
+ "sa9d8de987c": "Esta vista no tiene tarjetas de dispositivo que pueden ser registradas.",
+ "@sa9d8de987c": {
+  "x-mt": true
+ },
+ "sdec4f7ba2a": "Elija una medición",
+ "@sdec4f7ba2a": {
+  "x-mt": true
+ },
+ "sac8a8d5d30": "Elija un estado del dispositivo",
+ "@sac8a8d5d30": {
+  "x-mt": true
+ },
  "s7001f80c75": "Aún no hay tarjetas que registrar.",
  "s25729ac0be": "¿Qué tarjeta?",
  "se93448dca9": "Registro de eventos",
@@ -7260,14 +8529,7 @@
  "@s688d1308d7": {
   "x-mt": true
  },
- "s96feb2f60a": "Este dispositivo siempre se queda en casa – hazlo el puente",
- "@s96feb2f60a": {
-  "x-mt": true
- },
- "sb2a33a1ec4": "Mantenga la carga con Molaplan abierto. Otros dispositivos se conectan con un código QR o mediante la firma en la misma cuenta.",
- "@sb2a33a1ec4": {
-  "x-mt": true
- },
+ "sfe11a829aa": "Opcional: convertir este dispositivo en puente (solo para un dispositivo que siempre esté encendido en casa)",
  "s1b9f4ae6d5": "El puente está en otro dispositivo – conectarse a él",
  "@s1b9f4ae6d5": {
   "x-mt": true
@@ -7388,6 +8650,14 @@
  "@sac4debdb9c": {
   "x-mt": true
  },
+ "sa4c212af58": "Añadir al lugar y a la habitación",
+ "@sa4c212af58": {
+  "x-mt": true
+ },
+ "s029600085e": "Los dispositivos se añaden a una sala Molaplan. Las áreas Home Assistant no se crean aquí automáticamente.",
+ "@s029600085e": {
+  "x-mt": true
+ },
  "sfe5661e401": "No seleccionar ninguno",
  "s2618555da0": "Seleccione todo ({p0})",
  "@s2618555da0": {
@@ -7410,8 +8680,12 @@
  "@se7c68b3bed": {
   "x-mt": true
  },
- "sbc8469cce1": "Los azulejos funcionan en su red de casa. Para controlar desde cualquier lugar, establecer el puente de inicio.",
- "@sbc8469cce1": {
+ "sdd0d3eb5bf": "Las tarjetas funcionan en esta red. El control remoto puede utilizar el propio servicio de nube del dispositivo o una dirección remota accesible. Un puente casero solo es necesario para dispositivos que requieren acceso a la red local; ese puente debe permanecer en el sitio.",
+ "@sdd0d3eb5bf": {
+  "x-mt": true
+ },
+ "s85493f09d6": "Acceso remoto: nube, dirección o puente",
+ "@s85493f09d6": {
   "x-mt": true
  },
  "s4de5ee4441": "importación",
@@ -7446,12 +8720,32 @@
  "@s0f696df379": {
   "x-mt": true
  },
+ "s8768d7061d": "Meter",
+ "@s8768d7061d": {
+  "x-mt": true
+ },
  "sd8070dcde7": "+{p0} more",
  "@sd8070dcde7": {
   "x-mt": true
  },
+ "sefefead6d2": "Usar como medida de la red",
+ "@sefefead6d2": {
+  "x-mt": true
+ },
  "s0e776e1574": "Mostrar menos",
  "@s0e776e1574": {
+  "x-mt": true
+ },
+ "sa94d3153cf": "No se seleccionan cargas individuales. Editar Flujo de Energía y elegir dispositivos.",
+ "@sa94d3153cf": {
+  "x-mt": true
+ },
+ "s23e6b8779a": "Algunos dispositivos seleccionados no están disponibles. Compruebe la selección del dispositivo.",
+ "@s23e6b8779a": {
+  "x-mt": true
+ },
+ "saa8bbebea8": "Algunos dispositivos no tienen medición de potencia ni potencia nominal. Su estado de conmutación se muestra; la parte no asegurada aparece como estimada Otro uso cuando se conoce el uso total del hogar.",
+ "@saa8bbebea8": {
   "x-mt": true
  },
  "s2aaf585b6f": "Escoja las lecturas para mostrar en la configuración de la tarjeta.",
@@ -7538,6 +8832,30 @@
  "s22b661b08e": "Potencia ahora · energía y precio hoy",
  "sb30ae5ae29": "Energía y precio: {p0}",
  "s1de79b4241": "valor",
+ "seaf799cd05": "Uso casero menos los dispositivos mostrados individualmente; no una medición separada.",
+ "@seaf799cd05": {
+  "x-mt": true
+ },
+ "s6e3adeddf2": "Enciende el interruptor",
+ "@s6e3adeddf2": {
+  "x-mt": true
+ },
+ "s867b906dc2": "Apágalo",
+ "@s867b906dc2": {
+  "x-mt": true
+ },
+ "sb51f566cf2": "No hay medición de potencia ni potencia nominal.",
+ "@sb51f566cf2": {
+  "x-mt": true
+ },
+ "s2e8c5c3181": "no medición de potencia",
+ "@s2e8c5c3181": {
+  "x-mt": true
+ },
+ "s7b0bc8e90f": "no datos",
+ "@s7b0bc8e90f": {
+  "x-mt": true
+ },
  "scec6bf6cd3": "Fases",
  "s63d5f7f387": "Las fases tienen carga desigual: {p0} la que más, diferencia de {p1}.",
  "sb375780835": "Las fases están equilibradas (diferencia de {p0}).",
@@ -7551,6 +8869,10 @@
  "s6631dd4cc3": "Un medidor de energía, no un dispositivo de consumo. Puedes usarlo como medición de la red, o seguir mostrándolo como un dispositivo etiquetado como medidor.",
  "sf43fda9dad": "(estimación)",
  "@sf43fda9dad": {
+  "x-mt": true
+ },
+ "s749060957f": "El poder no se mide ni se calcula.",
+ "@s749060957f": {
   "x-mt": true
  },
  "s036ab2e742": "Potencia asegurada",
@@ -7571,12 +8893,21 @@
   "x-mt": true
  },
  "s737f142c48": "3 fases",
- "sdda3018439": "Se encontraron tres fases",
- "sf3fe5a0c52": "Rellenar L1–L3",
+ "sacb83a0bc9": "Se encontró una lectura de tres fases entera",
+ "@sacb83a0bc9": {
+  "x-mt": true
+ },
+ "sd81c68dd53": "Use el total de L1-L3",
+ "@sd81c68dd53": {
+  "x-mt": true
+ },
  "s083754ccd4": "{p0}: potencia de fase",
  "sda9a1f7968": "Invertir el signo de {p0}",
  "s3d36c35e44": "Si esta fase muestra la exportación como positiva.",
- "sb3cb340ba1": "La potencia de la red es la suma de las fases. Si falta una fase o no se actualiza, el total se muestra como parcial (*).",
+ "s027853f63d": "Potencia de rejilla entera es la suma de las fases L1, L2 y L3. Si falta una fase o no se actualiza, el total se muestra como parcial (*).",
+ "@s027853f63d": {
+  "x-mt": true
+ },
  "sef19b9c914": "Poder de agarre",
  "@sef19b9c914": {
   "x-mt": true
@@ -7666,16 +8997,20 @@
  "@scb742074fc": {
   "x-mt": true
  },
- "sa5564fdf2d": "Mostrar dispositivos individuales al lado de la casa. Para un dispositivo de potencia constante (por ejemplo, un calentador, sauna o bomba) puede establecer una potencia nominal en la configuración de su tarjeta de conmutación (Advanced); su uso muestra como una estimación (Ω).",
- "@sa5564fdf2d": {
+ "s3172caa3c9": "Dispositivos · {p0} seleccionados",
+ "@s3172caa3c9": {
+  "x-mt": true
+ },
+ "s5fc06a907c": "Ataque los dispositivos que desea mostrar como consumidores individuales. Un dispositivo seleccionado sigue siendo visible mientras está encendido. Para un dispositivo de potencia constante (por ejemplo, calentador, sauna, bomba), ajuste la potencia nominal en la configuración de su tarjeta de conmutación (Advanced); el uso aparece como una estimación (Equipo).",
+ "@s5fc06a907c": {
   "x-mt": true
  },
  "s16e6172f72": "Aún no hay dispositivos que reporten energía.",
  "@s16e6172f72": {
   "x-mt": true
  },
- "sefefead6d2": "Usar como medida de la red",
- "@sefefead6d2": {
+ "s39fcf3dc95": "Un sensor W separado reemplaza la estimación de potencia nominal del interruptor.",
+ "@s39fcf3dc95": {
   "x-mt": true
  },
  "s5b72e0dd48": "Puntos de flujo de movimiento",
@@ -7709,12 +9044,9 @@
  "s988822b6af": "Aire acondicionado",
  "s89f721b8bc": "Bomba",
  "sec0a5085e5": "Cafetera",
- "sb6c23efd84": "Colores",
  "s0a1d4b60b7": "Intensos",
  "s33864f6888": "Suaves",
  "sec7195c992": "Colores del tema",
- "sb81e7ad734": "Fondo",
- "sb727b512bb": "Tarjeta",
  "sc108a932a2": "Transparente",
  "s8c0a1eff26": "Color propio",
  "sba2d136159": "Más ajustes de apariencia",
@@ -7743,7 +9075,6 @@
  "s6b2ed1dd31": "Terminó",
  "sa7e8a5c23b": "En curso o hora de fin desconocida",
  "s9909138be0": "Causa",
- "s93b4695981": "Armada",
  "s489ed73bfa": "Armada (en casa)",
  "s1ba2cffb00": "Retardo de salida: armando",
  "s2b765e2c1f": "Retardo de entrada: introduce el PIN",
@@ -8078,6 +9409,16 @@
  "@s02402a38eb": {
   "x-mt": true
  },
+ "s18d768c11c": "El movimiento enciende las luces cuando está oscuro",
+ "s4cb2376dd6": "Las luces elegidas se encienden cuando el sensor detecta movimiento al anochecer o de noche. Requiere la ubicación del hogar.",
+ "sadbf396c75": "Bajar la velocidad del ventilador por la noche",
+ "s9827d9f568": "Ajusta el ventilador seleccionado al 25 % a las 22:00. Cambia la hora y la velocidad en los ajustes de automatización.",
+ "scc2712019f": "Bajar la temperatura de consigna por la noche",
+ "sb35c8c0de2": "Ajusta el termostato seleccionado a 18° a las 22:00. Cambia la hora y la temperatura en los ajustes de automatización.",
+ "s341fcbe7d3": "Apagar la calefacción por la noche",
+ "s009ac6a65d": "Apaga el dispositivo de calefacción seleccionado a las 23:00. Cambia la hora en los ajustes de automatización.",
+ "sca658746b0": "Encender la calefacción por la mañana",
+ "s17f1d27c34": "Enciende el dispositivo de calefacción seleccionado a las 06:00. Cambia la hora en los ajustes de automatización.",
  "s386fda8330": "Todo a las 23:00",
  "@s386fda8330": {
   "x-mt": true
@@ -8161,6 +9502,10 @@
  },
  "sc797ab9c4c": "Buenos días",
  "@sc797ab9c4c": {
+  "x-mt": true
+ },
+ "sd22b57977b": "Apaga las luces de movimiento después de un retraso",
+ "@sd22b57977b": {
   "x-mt": true
  },
  "scec02139b6": "Tarjeta desaparecida",
@@ -8297,7 +9642,6 @@
  "@s991d0c0cdc": {
   "x-mt": true
  },
- "see129fb410": "brillo",
  "sc8b1b10046": "temperatura de color",
  "@sc8b1b10046": {
   "x-mt": true
@@ -8313,10 +9657,6 @@
  },
  "s37f61ae645": "corriente",
  "@s37f61ae645": {
-  "x-mt": true
- },
- "s68e711123b": "temperatura",
- "@s68e711123b": {
   "x-mt": true
  },
  "s736646b3b0": "humedad",
@@ -8435,10 +9775,6 @@
   "x-mt": true
  },
  "s8c8b6cb6d4": "On/off",
- "s695fe25f79": "Número",
- "@s695fe25f79": {
-  "x-mt": true
- },
  "s9abc332fb8": "Tuya device {p0} no está en esta conexión",
  "@s9abc332fb8": {
   "x-mt": true
@@ -9559,6 +10895,10 @@
  "s64d4364336": "disarmed=Off;armed_away=Armed;armed_home=Home;armed_night=Night;triggered=ALARM;arming=Arming",
  "s73720edff0": "playing=Playing;paused=Paused;idle=Idle;on=On;off=Off;standby=Standby;buffering=Buffering;unavailable=Unavailable",
  "s2df1d5947c": "cleaning=Cleaning;docked=Docked;returning=Returning;idle=Idle;paused=Paused;error=ERROR",
+ "s68818a03d7": "humedad diana",
+ "@s68818a03d7": {
+  "x-mt": true
+ },
  "s5b1e227dc4": "on=Encendido;off=Apagado",
  "s2525f9a4f5": "Finlandia es una zona (FI). En Suecia y Noruega depende de dónde vives.",
  "@s2525f9a4f5": {
@@ -9636,10 +10976,14 @@
  "@s6270faf138": {
   "x-mt": true
  },
+ "sf0a8a9a3c7": "Predeterminado: TCP 1883, TLS 8883. Para WebSocket, introduce el puerto WebSocket del intermediario.",
  "s7e461faf91": "Encuéntrelo en la lista de dispositivos del router o en la aplicación del dispositivo. También puede pulsar \"Búsqueda de red\".",
  "@s7e461faf91": {
   "x-mt": true
  },
+ "s65f3bdd9d0": "TCP · 1883, sin cifrar",
+ "saba091e323": "TLS · 8883, cifrado",
+ "s8a95fc316e": "WebSocket · puerto personalizado",
  "saf4b222a68": "Dirección IP del dispositivo",
  "s1bbea216af": "Cámara ESP32-CAM",
  "@s1bbea216af": {
@@ -9800,6 +11144,8 @@
  "@s53e472c976": {
   "x-mt": true
  },
+ "sf0c151d02c": "Transporte",
+ "s95c9c32bdb": "Elige el transporte que usa el intermediario.",
  "s29aff3d2a0": "MQTT nombre de usuario",
  "@s29aff3d2a0": {
   "x-mt": true
@@ -10009,14 +11355,8 @@
   "x-mt": true
  },
  "s501a17e478": "Activado cuando el puente doméstico (p. ej. un dispositivo siempre encendido cerca del sensor) hace la lectura Bluetooth.",
- "s3330126b01": "Unidad de ventilación o bomba de calor (Modbus TCP)",
- "@s3330126b01": {
-  "x-mt": true
- },
- "sc16ab2836c": "Temperaturas, velocidad de los ventiladores y ajustes. Mapas de registro listos para las marcas (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia) – verifique con su manual.",
- "@sc16ab2836c": {
-  "x-mt": true
- },
+ "s75b72141bd": "Unidad de ventilación o bomba de calor (Modbus)",
+ "s46801b2f12": "Temperaturas, velocidad del ventilador y ajustes. Mapas de registros para Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia y Zehnder; consulta el manual del dispositivo.",
  "sb75966bb58": "Unidad o puerta de entrada IP",
  "@sb75966bb58": {
   "x-mt": true
@@ -10419,8 +11759,8 @@
  "@s6ac1068052": {
   "x-mt": true
  },
- "sa163739d18": "Empty = default (Modbus 502, SolarEdge 1502, Huawei inverter Wi-Fi 6607).",
- "@sa163739d18": {
+ "sd786c6ba1e": "Empty = default. SolarEdge intenta puertos 1502 y 502; Huawei inverter Wi-Fi: 6607; otros dispositivos Modbus generalmente utilizan 502.",
+ "@sd786c6ba1e": {
   "x-mt": true
  },
  "s58f0665e29": "Modbus unit id",
@@ -10834,10 +12174,6 @@
  "@s3ddc69fd91": {
   "x-mt": true
  },
- "sa0c950bdca": "No responde",
- "@sa0c950bdca": {
-  "x-mt": true
- },
  "sc3b0eaf426": "Respondiendo",
  "@sc3b0eaf426": {
   "x-mt": true
@@ -11185,8 +12521,8 @@
  "@s1cb0924dc9": {
   "x-mt": true
  },
- "s1345214178": "SolarEdge inverter, medidor y batería sobre SunSpec Modbus en su red (puerto 1502).",
- "@s1345214178": {
+ "s4aef5970ce": "SolarEdge inverter, metro y batería sobre SunSpec Modbus. El puerto predeterminado varía según el modelo; Molaplan intenta puertos 1502 y 502.",
+ "@s4aef5970ce": {
   "x-mt": true
  },
  "s1f7b006036": " Activar Modbus TCP con el SetApp: Comisión → Comunicación → Modbus TCP.",
@@ -13325,82 +14661,119 @@
  "@s06444f278d": {
   "x-mt": true
  },
- "sa9b5ce3739": "LUGARES Y HABITACIONES",
- "s9343a762d5": "Lugar nuevo",
- "sfe46346396": "Los horarios necesitan un puente doméstico u otro controlador siempre encendido. El dispositivo de calefacción puede estar en otro lugar si se puede acceder a él mediante su servicio en la nube o una dirección remota.",
- "sfe11a829aa": "Opcional: convertir este dispositivo en puente (solo para un dispositivo que siempre esté encendido en casa)",
- "sd44c35f2c1": "Añadir lugar",
- "s752fce05a3": "Todos los lugares",
- "s987911fbe8": "Opciones de habitación",
- "s0b2e9ee675": "Cambiar nombre de habitación",
- "s0569a8d840": "Eliminar habitación",
- "se316c06fbe": "Elegir el puente doméstico de este lugar",
- "sda57de9408": "Lugar actual",
- "s3d14f5c9af": "¿Mover el puente doméstico?",
- "s72f6e32de3": "El puente doméstico se vinculará aquí. Se conservarán las habitaciones y dispositivos del lugar anterior.",
- "sa2729727cd": "Esta cuenta aún no tiene puentes domésticos.",
- "s647143233f": "Lugar sin puente doméstico",
- "s426f2aa2a9": "El puente doméstico está vinculado a este lugar",
- "sad660dff3c": "Vincular un puente doméstico a este lugar",
- "s70595d5b16": "Cambiar el puente doméstico de este lugar",
- "s7c2c0a1399": "Añadir habitación",
- "s9abb1f164b": "Este lugar aún no tiene habitaciones.",
- "sb33a3320ba": "Habitación nueva",
- "s2dedf0194b": "Cambiar nombre del lugar",
- "s163234bfd1": "¿Desvincular el puente doméstico?",
- "se0a404631e": "Habitación",
- "s8d3da60113": "Sin puente doméstico",
- "sc58908eea2": "Habitaciones",
- "s01b7023f0b": "Tarjetas",
- "sdd571b590b": "Dispositivos",
- "s3c7f9134ea": "Lugares",
- "sa3870937a3": "RESUMEN",
- "sddb03e2dc9": "Editar habitación",
- "s996225913a": "LUGARES",
- "sc90d30c56d": "¿Dónde se debe añadir el dispositivo?",
- "sbc57c2b885": "Todavía no hay dispositivos en esta habitación.",
- "s655251c0f6": "Todavía no hay dispositivos en este lugar.",
- "s352eb0e4bb": "Conecta primero con un puente doméstico.",
- "se48da83ab5": "¿A qué lugar pertenecen estas habitaciones?",
- "s4fc10535ed": "No hay un puente asignado",
- "s25b4f65acd": "Lugar de este puente",
- "s5fb4476db1": "Hay otro puente asignado",
- "s3f6ac1cbe5": "Crear un lugar",
- "s56881dea1d": "Nombre del nuevo lugar",
- "s885f66977f": "¿Cambiar el puente doméstico del lugar?",
- "s1bb8347275": "El puente seleccionado se asignará aquí. El actual se desvinculará; las habitaciones y los dispositivos se conservarán.",
- "sec76a8e4ad": "Restaurado en el lugar seleccionado: {p0} habitaciones",
- "sf360abb500": "A través de puentes",
- "sab1c3db144": "Tarjetas",
- "s471dd9b52f": "a través del puente",
- "s8bce6fe492": "tarjetas",
- "sbb14cf86c8": "Contraer menú lateral",
- "s5b92930a9d": "Se encontraron {p0} dispositivos reconocidos; se pueden añadir {p1}. Elige uno y Molaplan buscará sus tarjetas.",
- "s18d768c11c": "El movimiento enciende las luces cuando está oscuro",
- "s4cb2376dd6": "Las luces elegidas se encienden cuando el sensor detecta movimiento al anochecer o de noche. Requiere la ubicación del hogar.",
- "sadbf396c75": "Bajar la velocidad del ventilador por la noche",
- "s9827d9f568": "Ajusta el ventilador seleccionado al 25 % a las 22:00. Cambia la hora y la velocidad en los ajustes de automatización.",
- "scc2712019f": "Bajar la temperatura de consigna por la noche",
- "sb35c8c0de2": "Ajusta el termostato seleccionado a 18° a las 22:00. Cambia la hora y la temperatura en los ajustes de automatización.",
- "s341fcbe7d3": "Apagar la calefacción por la noche",
- "s009ac6a65d": "Apaga el dispositivo de calefacción seleccionado a las 23:00. Cambia la hora en los ajustes de automatización.",
- "sca658746b0": "Encender la calefacción por la mañana",
- "s17f1d27c34": "Enciende el dispositivo de calefacción seleccionado a las 06:00. Cambia la hora en los ajustes de automatización.",
- "s75b72141bd": "Unidad de ventilación o bomba de calor (Modbus)",
- "s46801b2f12": "Temperaturas, velocidad del ventilador y ajustes. Mapas de registros para Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia y Zehnder; consulta el manual del dispositivo.",
- "sd9815d4223": "No se necesita Home Assistant. Molaplan busca dispositivos directamente en esta red local.",
- "sf78aafd0ec": "Nombres de estado",
- "sdfaa19b672": "Iconos para cada estado",
- "s3a5cf8303d": "Elige un icono para cada estado con nombre. Si no eliges ninguno, se usa el icono principal de la tarjeta.",
- "s95c9c32bdb": "Elige el transporte que usa el intermediario.",
- "sf0a8a9a3c7": "Predeterminado: TCP 1883, TLS 8883. Para WebSocket, introduce el puerto WebSocket del intermediario.",
- "sf0c151d02c": "Transporte",
- "s65f3bdd9d0": "TCP · 1883, sin cifrar",
- "saba091e323": "TLS · 8883, cifrado",
- "s8a95fc316e": "WebSocket · puerto personalizado",
- "s6b0e0aeb3a": "Muestra varios dispositivos en una lista compacta de estados.",
- "sc8ecca8d68": "Muestra los dispositivos elegidos y sus estados en una lista compacta.",
- "s459297a847": "Estilo y grupos de la tarjeta",
- "s0510ffc7e6": "Dise\u00f1o y plantillas",
- "sbe81083b31": "Opciones de tarjeta"
+ "sd94da20d5f": "Poder ahora",
+ "@sd94da20d5f": {
+  "x-mt": true
+ },
+ "sab5d501c70": "Usage today",
+ "@sab5d501c70": {
+  "x-mt": true
+ },
+ "s774cbd6947": "Borrar · viento 3 m/s",
+ "@s774cbd6947": {
+  "x-mt": true
+ },
+ "s0e84384432": "Mon",
+ "@s0e84384432": {
+  "x-mt": true
+ },
+ "sdcb7d01c0e": "Tue",
+ "@sdcb7d01c0e": {
+  "x-mt": true
+ },
+ "s99e64d0ff1": "Wed",
+ "@s99e64d0ff1": {
+  "x-mt": true
+ },
+ "sc5f40c7f79": "Thu",
+ "@sc5f40c7f79": {
+  "x-mt": true
+ },
+ "s9a5c933278": "Hall",
+ "@s9a5c933278": {
+  "x-mt": true
+ },
+ "s747066ab42": "Carga",
+ "@s747066ab42": {
+  "x-mt": true
+ },
+ "safd77a08e9": "Calefacción en",
+ "@safd77a08e9": {
+  "x-mt": true
+ },
+ "s41ec272e1e": "Hora barata · 3.1 c/kWh",
+ "@s41ec272e1e": {
+  "x-mt": true
+ },
+ "s69d5e714b8": "Temporada",
+ "@s69d5e714b8": {
+  "x-mt": true
+ },
+ "s30f108c9d1": "Cerrado",
+ "@s30f108c9d1": {
+  "x-mt": true
+ },
+ "sca62287427": "El texto no es válido JSON.",
+ "@sca62287427": {
+  "x-mt": true
+ },
+ "sdd11e8981a": "Esperaba un objeto JSON.",
+ "@sdd11e8981a": {
+  "x-mt": true
+ },
+ "s5d09dba00f": "No hay mirada encontrada en esto.",
+ "@s5d09dba00f": {
+  "x-mt": true
+ },
+ "s5a212ded88": "Cristal",
+ "se27aea3679": "Acento",
+ "s497121dfc1": "Contorno",
+ "sc9d198aa37": "Plano",
+ "s1c17451189": "Centrado",
+ "s77332c81f1": "Distribuido",
+ "s7232b807c9": "Degradado",
+ "s80e6b07e6b": "Ninguno",
+ "s17f2bb6261": "Paleta",
+ "s8f1ef59761": "Tiempo (define la ubicación de casa)",
+ "s0b06a99123": "Botón o escena",
+ "s58ac21aeab": "Sensor de humedad",
+ "scd1800f6a2": "Calidad del aire (CO₂)",
+ "s5d3135b1ba": "Medidor de potencia",
+ "s1ff04a6daf": "Medidor de energía (kWh)",
+ "se627455680": "Sensor de alarma",
+ "s4eb65de0c1": "Casa – resumen",
+ "s56a8ee270c": "Reloj, clima, lecturas de llaves, luces y una cámara de un vistazo.",
+ "@s56a8ee270c": {
+  "x-mt": true
+ },
+ "s835d674495": "Flujo de energía, potencia en anillos, precio de la electricidad y consumo.",
+ "scccdf6893d": "Panel de pared",
+ "s4b5e3e33f8": "Un reloj grande y tarjetas claras para una pantalla montada en la pared. Hecho para modo de pantalla completa.",
+ "@s4b5e3e33f8": {
+  "x-mt": true
+ },
+ "s49903bb8d4": "Fotos de cámara como tarjetas grandes con botones rápidos a continuación.",
+ "@s49903bb8d4": {
+  "x-mt": true
+ },
+ "sb60264aecd": "Calefacción y calidad del aire",
+ "s802a051784": "Calefacción, termostatos, temperaturas y calidad del aire como anillos.",
+ "@s802a051784": {
+  "x-mt": true
+ },
+ "s75f2a0ecb3": "Calefacción y aire",
+ "s9a808b65ee": "Minimalista",
+ "s6f243fdcee": "Calma: un reloj, el tiempo y algunas lecturas clave en las tarjetas delineadas.",
+ "@s6f243fdcee": {
+  "x-mt": true
+ },
+ "s21bc7ba8e2": "Noche oscura",
+ "sae699c915e": "Vista de la tarjeta de cristal violeta: luces, reloj, clima y cámara.",
+ "@sae699c915e": {
+  "x-mt": true
+ },
+ "s93cc7b53b6": "Una vista de luz fresca: calefacción, luces, calibres y el precio de la electricidad.",
+ "@s93cc7b53b6": {
+  "x-mt": true
+ }
 }

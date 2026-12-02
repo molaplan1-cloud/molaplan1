@@ -508,7 +508,7 @@ class TileConfig {
     bgScrim: (j['bgScrim'] as num?)?.toDouble() ?? 0.45,
     bgDimOff: j['bgDimOff'] == true,
     display:
-        const ['value', 'gauge', 'trend', 'gauge_trend'].contains(j['display'])
+        const ['value', 'gauge', 'trend', 'gauge_trend', 'ring', 'bignum'].contains(j['display'])
         ? j['display'] as String
         : 'auto',
     trendHours: trendRanges.contains(j['trendHours'])
@@ -684,6 +684,10 @@ class Dashboard {
   double bgBlur;
   bool get photoBackground => headerImage != null && photoMode == 'background';
 
+  /// R744 (t358u): the dashboard's look and placement (palette, card style, radius, text size,
+  /// background, columns, gap …) – see `DashStyle` in lib/dashboard. Empty = the app's look.
+  Map<String, dynamic> style;
+
   Dashboard({
     String? id,
     required this.name,
@@ -695,7 +699,9 @@ class Dashboard {
     this.photoMode = 'header',
     this.bgDim = 0.55,
     this.bgBlur = 6,
+    Map<String, dynamic>? style,
   }) : id = id ?? newId(),
+       style = style ?? {},
        tiles = tiles ?? [];
 
   Map<String, dynamic> toJson() => {
@@ -708,6 +714,7 @@ class Dashboard {
     if (photoMode != 'header') 'photoMode': photoMode,
     if (photoMode != 'header') 'bgDim': bgDim,
     if (photoMode != 'header') 'bgBlur': bgBlur,
+    if (style.isNotEmpty) 'style': style,
     'tiles': tiles.map((t) => t.toJson()).toList(),
   };
 
@@ -723,6 +730,7 @@ class Dashboard {
     photoMode: j['photoMode'] == 'background' ? 'background' : 'header',
     bgDim: ((j['bgDim'] as num?)?.toDouble() ?? 0.55).clamp(0, 0.9),
     bgBlur: ((j['bgBlur'] as num?)?.toDouble() ?? 6).clamp(0, 20),
+    style: _map(j['style']),
     tiles: ((j['tiles'] as List?) ?? [])
         .map((e) => TileConfig.fromJson(_map(e)))
         .toList(),
@@ -731,7 +739,7 @@ class Dashboard {
 
 /// Container cards group existing room cards without duplicating their configuration.
 bool isLayoutGroupCard(TileConfig tile) =>
-    const {'horizontal_stack', 'vertical_stack', 'grid', 'entities', 'entity_filter', 'conditional'}.contains(tile.read['card']);
+    const {'horizontal_stack', 'vertical_stack', 'grid', 'entities', 'entity_filter', 'conditional', 'status_row', 'quick_buttons'}.contains(tile.read['card']);
 
 bool isConditionalCard(TileConfig tile) => tile.read['card'] == 'conditional';
 
@@ -816,6 +824,10 @@ class AppConfig {
   /// "Laattakoko": small / normal / large dashboard tiles.
   String tileDensity;
 
+  /// R749 (t358u): the room this device opens first ("Oletusnäkymä"); null = all places.
+  /// Device-local (a wall tablet and a phone start in different views).
+  String? startView;
+
   /// t162u: "Teema" of THIS device: light / dark / system / sun ('' = not chosen here,
   /// use [defaultTheme]). Device-local, never overwritten by account sync.
   String theme;
@@ -884,6 +896,7 @@ class AppConfig {
     this.advanced = false,
     this.viewLocked = false,
     this.tileDensity = 'normal',
+    this.startView,
     this.theme = '',
     this.defaultTheme = 'dark',
     this.hideAwayTiles = false,
@@ -924,6 +937,7 @@ class AppConfig {
     if (advanced) 'advanced': true,
     if (viewLocked) 'viewLocked': true,
     if (tileDensity != 'normal') 'tileDensity': tileDensity,
+    'startView': ?startView,
     if (theme.isNotEmpty) 'theme': theme,
     if (defaultTheme != 'dark') 'defaultTheme': defaultTheme,
     if (hideAwayTiles) 'hideAwayTiles': true,
@@ -970,6 +984,7 @@ class AppConfig {
       tileDensity: const ['small', 'large'].contains(j['tileDensity'])
           ? j['tileDensity'] as String
           : 'normal',
+      startView: j['startView'] as String?,
       theme: themeChoices.contains(j['theme']) ? j['theme'] as String : '',
       defaultTheme: themeChoices.contains(j['defaultTheme'])
           ? j['defaultTheme'] as String

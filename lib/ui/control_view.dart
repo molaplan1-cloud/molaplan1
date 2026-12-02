@@ -11,6 +11,9 @@ import 'web_info.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../dashboard/dash_style.dart';
+import '../dashboard/kiosk.dart';
+import 'dash_pages.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import 'account_nudge.dart';
@@ -76,10 +79,52 @@ class ControlView extends StatelessWidget {
     // t147u: never "Koti" in the app bar and again as the first section header.
     bool sameAsTitle(Dashboard d) =>
         d.name.trim().toLowerCase() == title.trim().toLowerCase();
+    return ListenableBuilder(
+      listenable: Kiosk.instance,
+      builder: (context, _) {
+        final kiosk = Kiosk.instance.active;
+        final scaffold = _scaffold(context, st, groups, selectedDash, placeId, place, single, title, sameAsTitle, kiosk);
+        if (!kiosk) return scaffold;
+        return Stack(
+          children: [
+            Positioned.fill(child: scaffold),
+            Positioned(
+              top: 6,
+              right: 6,
+              child: SafeArea(
+                child: Opacity(
+                  opacity: 0.45,
+                  child: IconButton.filledTonal(
+                    key: const ValueKey('kiosk-exit'),
+                    tooltip: tx(context, 'Poistu koko näytöstä', 'Leave full screen'),
+                    icon: const Icon(Icons.fullscreen_exit),
+                    onPressed: () => Kiosk.instance.set(false),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _scaffold(
+    BuildContext context,
+    AppState st,
+    List<Dashboard> groups,
+    List<Dashboard> selectedDash,
+    String? placeId,
+    PlaceConfig? place,
+    bool single,
+    String title,
+    bool Function(Dashboard) sameAsTitle,
+    bool kiosk,
+  ) {
     return Scaffold(
       key: const ValueKey('control-view'),
-      drawer: drawer,
-      appBar: AppBar(
+      drawer: kiosk ? null : drawer,
+      appBar: kiosk ? null : AppBar(
         title: Text(title, key: const ValueKey('cv-title')),
         actions: [
           const RemoteStatusChip(),
@@ -99,12 +144,14 @@ class ControlView extends StatelessWidget {
       // floating button, no app-bar '+'); the gear menu keeps "Lisää laite".
       body: Column(
         children: [
-          ?roomNavigation,
-          const UpdateBanner(),
-          const OfflineBanner(),
-          const AwayNoBridgeBanner(),
-          const NoAccountBanner(),
-          const WebNoticeBanner(),
+          if (!kiosk) ...[
+            ?roomNavigation,
+            const UpdateBanner(),
+            const OfflineBanner(),
+            const AwayNoBridgeBanner(),
+            const NoAccountBanner(),
+            const WebNoticeBanner(),
+          ],
           Expanded(
             child: groups.isEmpty && (placeId != null || selectedDash.isNotEmpty)
                 ? Center(
@@ -144,6 +191,15 @@ class ControlView extends StatelessWidget {
                                   }
                                 : onAddDevice,
                           ),
+                          if (selectedDash.isNotEmpty) ...[
+                            const SizedBox(height: 8),
+                            OutlinedButton.icon(
+                              key: const ValueKey('empty-room-templates'),
+                              icon: const Icon(Icons.auto_awesome_outlined),
+                              label: Text(tx(context, 'Aloita valmiista pohjasta', 'Start from a template')),
+                              onPressed: () => showDashGallery(context, target: selectedDash.first),
+                            ),
+                          ],
                         ],
                       ),
                     ),
@@ -197,7 +253,7 @@ class ControlView extends StatelessWidget {
                                             ),
                                       ),
                                     ),
-                                    _tiles(context, d, groups, g),
+                                    _tiles(context, d, groups, g, box.maxWidth, applyStyle: !single),
                                   ],
                                 ),
                               ),
@@ -216,14 +272,22 @@ class ControlView extends StatelessWidget {
                                     ?.copyWith(fontWeight: FontWeight.w600),
                               ),
                             ),
-                          _tiles(context, d, groups, g),
+                          _tiles(context, d, groups, g, box.maxWidth, applyStyle: !single),
                         ],
                     ],
                   );
                   // t172u "Koko näkymän tausta": the whole view behind its tiles.
-                  return whole
+                  final out = whole
                       ? RoomBackdrop(dashboard: groups.first, child: list)
                       : list;
+                  // R744 (t358u): a single room's palette and background fill the whole view.
+                  if (!single || groups.isEmpty) return out;
+                  final style = dashStyleOf(groups.first);
+                  if (style.isDefault) return out;
+                  return DashStyled(
+                    style: style,
+                    child: whole ? out : DashBackdrop(style: style, child: out),
+                  );
                 },
               ),
             ),
@@ -237,28 +301,37 @@ class ControlView extends StatelessWidget {
     BuildContext context,
     Dashboard d,
     List<Dashboard> groups,
-    TileGridMetrics g,
-  ) {
+    TileGridMetrics appMetrics,
+    double boxWidth, {
+    bool applyStyle = true,
+  }) {
     final st = AppScope.of(context);
+    // R744 (t358u): the room's own look (palette, cards, placement) – empty = the app's.
+    final style = dashStyleOf(d);
+    final g = dashMetrics(boxWidth, st.config.tileDensity, style);
+    final grouped = {
+      for (final group in d.tiles.where(isLayoutGroupCard)) ...layoutGroupChildren(group),
+    };
     // Same tile id once per view (a stale order list must not draw a tile twice).
     // Distinct tiles with the same title on two dashboards are kept as they are.
     final seen = <String>{};
     final tiles = [
       for (final t in d.tiles)
-        if (seen.add(t.id)) t,
+        if (!grouped.contains(t.id) && seen.add(t.id)) t,
     ];
     final hidden = [
       for (final t in tiles)
         if (st.hideTileInBrowser(t)) t,
     ];
     if (hidden.isNotEmpty) browserHide.ensureTimer();
-    return Column(
+    final column = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Wrap(
           spacing: g.gap,
           runSpacing: g.gap,
+          alignment: dashWrapAlignment(style.align),
           children: [
             for (final t in tiles)
               if ((!st.config.hideAwayTiles ||
@@ -314,6 +387,19 @@ class ControlView extends StatelessWidget {
           ),
       ],
     );
+    final placed = style.hasPlacement ? Center(child: SizedBox(width: g.rowWidth, child: column)) : column;
+    return applyStyle && !style.isDefault
+        ? DashStyled(
+            style: style,
+            child: style.backgroundColors() == null || d.photoBackground
+                ? placed
+                : DashBackdrop(
+                    style: style,
+                    radius: 16,
+                    child: Padding(padding: EdgeInsets.symmetric(vertical: g.gap), child: placed),
+                  ),
+          )
+        : placed;
   }
 
   String? _heatingHome(AppState st) {
@@ -384,6 +470,10 @@ class ControlView extends StatelessWidget {
             onAddPlace?.call();
           case 'lock':
             await lockFlow(context);
+          case 'look':
+            await showDashBuilderSheet(context, dashboard: groups.isNotEmpty ? groups.first : null);
+          case 'kiosk':
+            await Kiosk.instance.set(true);
         }
       },
       itemBuilder: (c) => [
@@ -410,6 +500,22 @@ class ControlView extends StatelessWidget {
           child: _item(
             const Icon(Icons.edit_outlined),
               Text(tx(c, 'Muokkaa huonetta', 'Edit room')),
+          ),
+        ),
+        PopupMenuItem(
+          key: const ValueKey('control-look'),
+          value: 'look',
+          child: _item(
+            const Icon(Icons.palette_outlined),
+            Text(tx(c, 'Pohjat ja ulkoasu', 'Templates and look')),
+          ),
+        ),
+        PopupMenuItem(
+          key: const ValueKey('control-kiosk'),
+          value: 'kiosk',
+          child: _item(
+            const Icon(Icons.fullscreen),
+            Text(tx(c, 'Koko näyttö', 'Full screen')),
           ),
         ),
         PopupMenuItem(

@@ -53,6 +53,7 @@ import '../core/security_state.dart';
 import '../energy/meters.dart';
 import '../energy/energy_flow.dart' show estimatesPower, isEnergyFlowTile;
 import 'energy_flow_tile.dart' show EnergyFlowTile;
+import '../dashboard/dash_cards.dart';
 
 /// A live dashboard tile. Rebuilt (runtime restarted) when its config changes.
 /// A LAN-only tile while away from home (t131u): greyed and inert, with "Vain kotiverkossa",
@@ -228,13 +229,16 @@ Future<void> showAwaySheet(
 );
 
 class TileWidget extends StatefulWidget {
-  const TileWidget({super.key, required this.tile, this.dashboard, this.editing = false, this.control = false});
+  const TileWidget({super.key, required this.tile, this.dashboard, this.editing = false, this.control = false, this.nested = false});
   final TileConfig tile;
   final Dashboard? dashboard;
   final bool editing;
 
   /// Shown in the control view: no details dialog when the view is locked.
   final bool control;
+
+  /// Drawn inside a status row / quick-button card: no per-device menu.
+  final bool nested;
 
   @override
   State<TileWidget> createState() => _TileWidgetState();
@@ -960,7 +964,7 @@ class _TileWidgetState extends State<TileWidget> {
     return Card(
       key: ValueKey('content-card-${t.id}'),
       clipBehavior: Clip.antiAlias,
-      color: cs.surfaceContainer,
+      color: t.read['bare'] == true ? Colors.transparent : cs.surfaceContainer,
       child: Padding(
         padding: EdgeInsets.all(isGroup ? 8 : 16),
         child: switch (kind) {
@@ -984,6 +988,16 @@ class _TileWidgetState extends State<TileWidget> {
               Text(DateFormat.Hm(AppScope.of(context).lang).format(DateTime.now()), style: Theme.of(context).textTheme.displaySmall),
             ],
           ),
+          'bigclock' => BigClockCard(
+            key: ValueKey('bigclock-${t.id}'),
+            title: title,
+            showDate: t.read['showDate'] != false,
+            showSeconds: t.read['seconds'] == true,
+            greeting: t.read['greeting'] == true,
+            lang: AppScope.of(context).lang,
+          ),
+          'status_row' => _statusRow(context),
+          'quick_buttons' => _quickButtons(context),
           'markdown' => SingleChildScrollView(child: _simpleMarkdown(context, title, content)),
           'task_list' => _taskListContent(context),
           'image' => _imageCardContent(context),
@@ -1310,6 +1324,79 @@ class _TileWidgetState extends State<TileWidget> {
                 ),
               ),
           ],
+        );
+      },
+    );
+  }
+
+  List<TileConfig> _groupChildren() {
+    final byId = {for (final child in widget.dashboard?.tiles ?? const <TileConfig>[]) child.id: child};
+    return [
+      for (final id in layoutGroupChildren(t))
+        if (byId[id] != null) byId[id]!,
+    ];
+  }
+
+  Widget _groupChild(TileConfig item) => TileWidget(
+    key: ValueKey('group-${t.id}-${item.id}'),
+    tile: item,
+    dashboard: widget.dashboard,
+    editing: widget.editing,
+    control: widget.control,
+    nested: true,
+  );
+
+  /// R747 (t358u): the chosen devices side by side, all visible (scrolls sideways when narrow).
+  Widget _statusRow(BuildContext context) {
+    final children = _groupChildren();
+    if (children.isEmpty) {
+      return Center(
+        child: Text(tx(context, 'Muokkaa korttia ja valitse laitteet.', 'Edit this card and choose devices.'), textAlign: TextAlign.center),
+      );
+    }
+    return LayoutBuilder(
+      builder: (context, box) {
+        final each = box.maxWidth / children.length;
+        final w = each < 104 ? 104.0 : each;
+        final row = Row(
+          children: [
+            for (final item in children)
+              SizedBox(width: w, child: Padding(padding: const EdgeInsets.all(3), child: _groupChild(item))),
+          ],
+        );
+        return each < 104 ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: row) : row;
+      },
+    );
+  }
+
+  /// R747 (t358u): big round quick buttons (lights, switches, scenes) in one wrapped row.
+  Widget _quickButtons(BuildContext context) {
+    final children = _groupChildren();
+    if (children.isEmpty) {
+      return Center(
+        child: Text(tx(context, 'Muokkaa korttia ja valitse painikkeet.', 'Edit this card and choose buttons.'), textAlign: TextAlign.center),
+      );
+    }
+    return LayoutBuilder(
+      builder: (context, box) {
+        const gap = 8.0;
+        final n = children.length;
+        final fit = (box.maxWidth - gap * (n - 1)) / n;
+        final size = (box.maxHeight.isFinite ? (fit < box.maxHeight ? fit : box.maxHeight) : fit).clamp(56.0, 112.0);
+        return Center(
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              for (final item in children)
+                SizedBox(
+                  width: size,
+                  height: size,
+                  child: ClipRRect(borderRadius: BorderRadius.circular(size / 2), child: _groupChild(item)),
+                ),
+            ],
+          ),
         );
       },
     );
@@ -1708,6 +1795,7 @@ class _TileWidgetState extends State<TileWidget> {
         : null;
     final room = widget.dashboard;
     final canMoveToRoom = !widget.editing &&
+        !widget.nested &&
         !(widget.control && st.viewLocked) &&
         room != null &&
         st.config.dashboards.any(
