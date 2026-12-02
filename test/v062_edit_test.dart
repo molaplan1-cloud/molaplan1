@@ -20,7 +20,6 @@ import 'package:molaplan/state/app_state.dart';
 import 'package:molaplan/state/migrations.dart';
 import 'package:molaplan/state/storage.dart';
 import 'package:molaplan/ui/app_scope.dart';
-import 'package:molaplan/ui/tile_grid.dart';
 import 'package:molaplan/ui/weather_tile.dart';
 
 final _shots = Platform.environment['MOLAPLAN_SHOTS'] != null;
