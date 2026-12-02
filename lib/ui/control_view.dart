@@ -27,6 +27,7 @@ import 'tile_widget.dart';
 import 'remote_pages.dart';
 import 'room_header.dart';
 import 'update_ui.dart';
+import 'sync_status.dart';
 
 /// "Ohjausnäkymä": the everyday screen once something is set up. Only the tiles with their live
 /// state and controls, grouped by room/dashboard, big enough for a wall tablet. Editing, settings
@@ -156,6 +157,7 @@ class ControlView extends StatelessWidget {
           if (!kiosk) ...[
             ?roomNavigation,
             const UpdateBanner(),
+            const SyncErrorBanner(),
             const OfflineBanner(),
             const AwayNoBridgeBanner(),
             const NoAccountBanner(),

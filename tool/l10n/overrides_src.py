@@ -1069,6 +1069,25 @@ T = {
  'Delete card': ('Ta bort kortet', 'Kustuta kaart', 'Eliminar tarjeta'),
  'Templates': ('Mallar', 'Mallid', 'Plantillas'),
  'Menu': ('Meny', 'Menüü', 'Menú'),
+ # R765 (t363u): sync status
+ 'not yet': ('ännu inte', 'veel mitte', 'aún no'),
+ 'today {p0}': ('i dag {p0}', 'täna {p0}', 'hoy {p0}'),
+ 'Not syncing: you are not signed in': ('Ingen synkronisering: du är inte inloggad', 'Sünkroonimist ei toimu: sa ei ole sisse logitud', 'Sin sincronización: no has iniciado sesión'),
+ 'Sign in to the same account on every device (the home-screen app separately too) to get the same places, rooms, devices and cards everywhere.': ('Logga in på samma konto på varje enhet (även i appen på hemskärmen, separat) så får du samma platser, rum, enheter och kort överallt.', 'Logi igas seadmes sisse samale kontole (ka avaekraani rakendusse eraldi), siis on kohad, ruumid, seadmed ja kaardid kõikjal samad.', 'Inicia sesión en la misma cuenta en cada dispositivo (también en la app de la pantalla de inicio, por separado) para tener los mismos lugares, salas, dispositivos y tarjetas en todas partes.'),
+ 'Syncing…': ('Synkroniserar…', 'Sünkroonin…', 'Sincronizando…'),
+ 'Sync is working': ('Synkroniseringen fungerar', 'Sünkroonimine toimib', 'La sincronización funciona'),
+ 'Offline': ('Offline', 'Võrguühenduseta', 'Sin conexión'),
+ 'Sync failed': ('Synkroniseringen misslyckades', 'Sünkroonimine ebaõnnestus', 'La sincronización falló'),
+ 'Not synced yet': ('Inte synkroniserad ännu', 'Pole veel sünkroonitud', 'Aún no sincronizado'),
+ 'This device last synced': ('Den här enheten synkroniserades senast', 'See seade sünkroonis viimati', 'Este dispositivo se sincronizó por última vez'),
+ 'The account was last saved by': ('Kontots uppgifter sparades senast av', 'Konto andmed salvestas viimati', 'La cuenta se guardó por última vez desde'),
+ 'On this device: {p0} places · {p1} rooms · {p2} cards · {p3} devices': ('På den här enheten: {p0} platser · {p1} rum · {p2} kort · {p3} enheter', 'Sellel seadmel: {p0} kohta · {p1} ruumi · {p2} kaarti · {p3} seadet', 'En este dispositivo: {p0} lugares · {p1} salas · {p2} tarjetas · {p3} dispositivos'),
+ '{p0} devices use a home-network address (e.g. 192.168.x.x). The device setup syncs, but the address only works on the home network – elsewhere you need a home bridge. Passwords sync encrypted.': ('{p0} enheter använder en hemnätsadress (t.ex. 192.168.x.x). Enhetens inställningar synkas, men adressen fungerar bara i hemnätet – på andra ställen behövs en hembrygga. Lösenord synkas krypterade.', '{p0} seadet kasutab kodivõrgu aadressi (nt 192.168.x.x). Seadme seadistus sünkroonitakse, kuid aadress töötab ainult kodivõrgus – mujal on vaja kodusilda. Paroolid sünkroonitakse krüptituna.', '{p0} dispositivos usan una dirección de la red doméstica (p. ej. 192.168.x.x). La configuración del dispositivo se sincroniza, pero la dirección solo funciona en la red doméstica; en otros sitios necesitas un puente doméstico. Las contraseñas se sincronizan cifradas.'),
+ 'Choose how to combine this device\'s setup': ('Välj hur den här enhetens inställningar kombineras', 'Vali, kuidas selle seadme seadistus ühendatakse', 'Elige cómo combinar la configuración de este dispositivo'),
+ 'Device passwords are locked on this device: open them on the Account page.': ('Enheternas lösenord är låsta på den här enheten: öppna dem på kontosidan.', 'Seadmete paroolid on sellel seadmel lukus: ava need konto lehel.', 'Las contraseñas de los dispositivos están bloqueadas en este dispositivo: ábrelas en la página de la cuenta.'),
+ 'Sync now': ('Synkronisera nu', 'Sünkrooni nüüd', 'Sincronizar ahora'),
+ 'Account sync is not working': ('Kontosynkroniseringen fungerar inte', 'Konto sünkroonimine ei toimi', 'La sincronización de la cuenta no funciona'),
+ 'Try again': ('Försök igen', 'Proovi uuesti', 'Reintentar'),
 }
 
 

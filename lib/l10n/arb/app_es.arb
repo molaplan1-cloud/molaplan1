@@ -2101,6 +2101,11 @@
  "@s32b09cc152": {
   "x-mt": true
  },
+ "s35e8cce8a9": "Por defecto",
+ "s2b8a2754c6": "Tema",
+ "@s2b8a2754c6": {
+  "x-mt": true
+ },
  "s4b0709973b": "Aún no hay dispositivos que coincidan – el reloj y las partidas aparecen ahora, el resto se llena a medida que se añaden dispositivos.",
  "@s4b0709973b": {
   "x-mt": true
@@ -2149,7 +2154,6 @@
   "x-mt": true
  },
  "sb6c23efd84": "Colores",
- "s35e8cce8a9": "Por defecto",
  "s5f3f56b6a8": "Estilo de tarjeta",
  "s1925f3d1d5": "Radio de las esquinas",
  "s5a62edb2fb": "Tamaño del texto",
@@ -3040,10 +3044,7 @@
  "@s16ab688a9b": {
   "x-mt": true
  },
- "s97d4aa9c1a": "Aún no se han sincronizado",
- "@s97d4aa9c1a": {
-  "x-mt": true
- },
+ "s97d4aa9c1a": "Aún no sincronizado",
  "s40ea946050": "Sesión iniciada",
  "s456721b668": "Sincronizar ahora",
  "sa9df24980f": "Las contraseñas de dispositivo y las teclas de nube están bloqueadas. Introduzca la contraseña de su cuenta para abrirlos en este dispositivo.",
@@ -5129,9 +5130,6 @@
   "x-mt": true
  },
  "sba1684ff6c": "aún no",
- "@sba1684ff6c": {
-  "x-mt": true
- },
  "sef20071510": "Historia de la carrera",
  "@sef20071510": {
   "x-mt": true
@@ -6027,10 +6025,6 @@
  "se5ab008127": "Abrir descargas",
  "s08d62fd281": "Apariencia",
  "@s08d62fd281": {
-  "x-mt": true
- },
- "s2b8a2754c6": "Tema",
- "@s2b8a2754c6": {
   "x-mt": true
  },
  "s79f67deb42": "Luz",
@@ -7522,6 +7516,19 @@
  "@s0a972aa85e": {
   "x-mt": true
  },
+ "s23d13274b5": "hoy {p0}",
+ "s3b880daff9": "Sin sincronización: no has iniciado sesión",
+ "sf0e75f35a9": "Inicia sesión en la misma cuenta en cada dispositivo (también en la app de la pantalla de inicio, por separado) para tener los mismos lugares, salas, dispositivos y tarjetas en todas partes.",
+ "sc081a0ba5c": "La sincronización funciona",
+ "s951752ca92": "Sin conexión",
+ "sd28111f347": "La sincronización falló",
+ "s3630470f41": "Este dispositivo se sincronizó por última vez",
+ "sf0cbaba6b2": "La cuenta se guardó por última vez desde",
+ "sb43fb52ec4": "En este dispositivo: {p0} lugares · {p1} salas · {p2} tarjetas · {p3} dispositivos",
+ "s5026701d5e": "{p0} dispositivos usan una dirección de la red doméstica (p. ej. 192.168.x.x). La configuración del dispositivo se sincroniza, pero la dirección solo funciona en la red doméstica; en otros sitios necesitas un puente doméstico. Las contraseñas se sincronizan cifradas.",
+ "s757235e722": "Elige cómo combinar la configuración de este dispositivo",
+ "sba367440e6": "Las contraseñas de los dispositivos están bloqueadas en este dispositivo: ábrelas en la página de la cuenta.",
+ "sbb1ccd75a0": "La sincronización de la cuenta no funciona",
  "s7ba50ea69e": "Dormitorio",
  "s9e9723b263": "Cocina",
  "scce769451b": "Sala de estar",
@@ -14781,6 +14788,26 @@
  },
  "s93cc7b53b6": "Una vista de luz fresca: calefacción, luces, calibres y el precio de la electricidad.",
  "@s93cc7b53b6": {
+  "x-mt": true
+ },
+ "s08b250f013": "de un vistazo",
+ "@s08b250f013": {
+  "x-mt": true
+ },
+ "se6ea20d174": ". El look se guarda en tu cuenta y es el mismo en la web, Windows y Android. Tus tarjetas y dispositivos de acogerse a ellos. Puedes cambiarlo o reiniciarlo más tarde bajo Plantillas.",
+ "@se6ea20d174": {
+  "x-mt": true
+ },
+ "sa7a94cd533": ". Ver las plantillas",
+ "@sa7a94cd533": {
+  "x-mt": true
+ },
+ "s9e3b13b908": "de las tarjetas “{p0}”. Tus tarjetas se quedaron.",
+ "@s9e3b13b908": {
+  "x-mt": true
+ },
+ "s10fa3c75b9": "de la habitación actual, utilice sólo la mirada en la habitación actual",
+ "@s10fa3c75b9": {
   "x-mt": true
  }
 }

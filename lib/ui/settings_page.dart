@@ -14,6 +14,7 @@ import '../models/models.dart' hide Threshold;
 import '../state/examples.dart';
 import 'account_page.dart';
 import 'account_nudge.dart';
+import 'sync_status.dart';
 import 'app_scope.dart';
 import 'web_info.dart';
 import 'guides_page.dart';
@@ -130,6 +131,8 @@ class _SettingsPageState extends State<SettingsPage> {
                       ),
                 style: text.bodySmall,
               ),
+              const SizedBox(height: 8),
+              const SyncStatusCard(),
               const SizedBox(height: 8),
               Align(
                 alignment: Alignment.centerLeft,

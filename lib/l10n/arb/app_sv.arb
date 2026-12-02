@@ -2101,6 +2101,11 @@
  "@s32b09cc152": {
   "x-mt": true
  },
+ "s35e8cce8a9": "Standard",
+ "s2b8a2754c6": "Tema",
+ "@s2b8a2754c6": {
+  "x-mt": true
+ },
  "s4b0709973b": "Inga matchande enheter ännu - klockan och rubrikerna visas nu, resten fyller i när du lägger till enheter.",
  "@s4b0709973b": {
   "x-mt": true
@@ -2149,7 +2154,6 @@
   "x-mt": true
  },
  "sb6c23efd84": "Färger",
- "s35e8cce8a9": "Standard",
  "s5f3f56b6a8": "Kortstil",
  "s1925f3d1d5": "Hörnradie",
  "s5a62edb2fb": "Textstorlek",
@@ -3030,7 +3034,7 @@
  "@sa9b5a0b2df": {
   "x-mt": true
  },
- "se10ce6962a": "Synkar…",
+ "se10ce6962a": "Synkroniserar…",
  "s94d5ea139c": "Upp till datum på alla dina enheter",
  "@s94d5ea139c": {
   "x-mt": true
@@ -3044,11 +3048,8 @@
   "x-mt": true
  },
  "s97d4aa9c1a": "Inte synkroniserad ännu",
- "@s97d4aa9c1a": {
-  "x-mt": true
- },
  "s40ea946050": "Inloggad",
- "s456721b668": "Synka nu",
+ "s456721b668": "Synkronisera nu",
  "sa9df24980f": "Enhet lösenord och molnnycklar är låsta. Skriv ditt konto lösenord för att öppna dem på den här enheten.",
  "@sa9df24980f": {
   "x-mt": true
@@ -5122,10 +5123,7 @@
  "@sda588a203b": {
   "x-mt": true
  },
- "sba1684ff6c": "Inte ännu",
- "@sba1684ff6c": {
-  "x-mt": true
- },
+ "sba1684ff6c": "ännu inte",
  "sef20071510": "Kör historia",
  "@sef20071510": {
   "x-mt": true
@@ -6027,10 +6025,6 @@
  "se5ab008127": "Öppna nedladdningar",
  "s08d62fd281": "Utseende",
  "@s08d62fd281": {
-  "x-mt": true
- },
- "s2b8a2754c6": "Tema",
- "@s2b8a2754c6": {
   "x-mt": true
  },
  "s79f67deb42": "Lampa",
@@ -7528,6 +7522,19 @@
  "@s0a972aa85e": {
   "x-mt": true
  },
+ "s23d13274b5": "i dag {p0}",
+ "s3b880daff9": "Ingen synkronisering: du är inte inloggad",
+ "sf0e75f35a9": "Logga in på samma konto på varje enhet (även i appen på hemskärmen, separat) så får du samma platser, rum, enheter och kort överallt.",
+ "sc081a0ba5c": "Synkroniseringen fungerar",
+ "s951752ca92": "Offline",
+ "sd28111f347": "Synkroniseringen misslyckades",
+ "s3630470f41": "Den här enheten synkroniserades senast",
+ "sf0cbaba6b2": "Kontots uppgifter sparades senast av",
+ "sb43fb52ec4": "På den här enheten: {p0} platser · {p1} rum · {p2} kort · {p3} enheter",
+ "s5026701d5e": "{p0} enheter använder en hemnätsadress (t.ex. 192.168.x.x). Enhetens inställningar synkas, men adressen fungerar bara i hemnätet – på andra ställen behövs en hembrygga. Lösenord synkas krypterade.",
+ "s757235e722": "Välj hur den här enhetens inställningar kombineras",
+ "sba367440e6": "Enheternas lösenord är låsta på den här enheten: öppna dem på kontosidan.",
+ "sbb1ccd75a0": "Kontosynkroniseringen fungerar inte",
  "s7ba50ea69e": "Sovrum",
  "s9e9723b263": "Kök",
  "scce769451b": "Vardagsrum",
@@ -14793,6 +14800,26 @@
  },
  "s93cc7b53b6": "En ny ljusvy: uppvärmning, ljus, mätare och elpriset.",
  "@s93cc7b53b6": {
+  "x-mt": true
+ },
+ "s08b250f013": "ktigt bättre än en blick",
+ "@s08b250f013": {
+  "x-mt": true
+ },
+ "se6ea20d174": "ktigt<blank> utseende sparas på dittnes kontofria avseddror<blank> |ran avslutningsvis är detsamma på nätet, Windows och Android. Synatt<blank> Din |kort och TV-kort och intedenskort och enheterna stannarran kan som de är. Du kan",
+ "@se6ea20d174": {
+  "x-mt": true
+ },
+ "sa7a94cd533": "Se ma<blank>s",
+ "@sa7a94cd533": {
+  "x-mt": true
+ },
+ "s9e3b13b908": "Se applicerats på \"{p0}\". dina kort stannade.",
+ "@s9e3b13b908": {
+  "x-mt": true
+ },
+ "s10fa3c75b9": "rummet tack vare dets nuvarande rumns rumpl nämligenror<blank> rummetran av det aktuella rummet rummet rummet rummet",
+ "@s10fa3c75b9": {
   "x-mt": true
  }
 }

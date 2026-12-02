@@ -29,6 +29,10 @@ abstract class SyncHost {
 
   bool get hasLocalSetup;
 
+  /// R764 (t363u): the account's rooms point at places the account no longer holds (an older app
+  /// dropped them) and this device still has exactly those places: it may put them back.
+  bool canRestorePlaces(Map<String, dynamic> remoteConfig);
+
   /// This device's home (relay) connection credential, if paired.
   Map<String, dynamic>? homeCredential();
 
@@ -86,6 +90,13 @@ class AccountState extends ChangeNotifier {
   SyncStatus status = SyncStatus.off;
   Object? lastError;
   DateTime? lastSync;
+
+  /// R765 (t363u): which device wrote the account's setup last, and when (from the account row).
+  String? lastWriter;
+  DateTime? lastWriterAt;
+
+  bool _repairChecked = false;
+  bool _forcePush = false;
 
   /// The account has saved passwords that this device cannot open yet (signed in with a code).
   bool needsUnlock = false;
@@ -443,8 +454,19 @@ class AccountState extends ChangeNotifier {
       for (var attempt = 0; attempt < 3; attempt++) {
         final s = await _fresh();
         final hash = await _localHash();
-        final dirty = hash != lastHash || _pendingWrap != null || _ownBridgeStale;
         final rev = await api.remoteRev(s);
+        // R764 (t363u): once per start, when this device is level with the account: if the account
+        // lost places that its rooms still point at and this device has them, put them back.
+        if (rev != null && rev == lastRev && !_repairChecked) {
+          _repairChecked = true;
+          final row = await api.fetch(s);
+          if (row != null) {
+            lastWriter ??= row.updatedBy;
+            lastWriterAt ??= row.updatedAt;
+            if (host.canRestorePlaces(row.config)) _forcePush = true;
+          }
+        }
+        final dirty = hash != lastHash || _pendingWrap != null || _ownBridgeStale || _forcePush;
         if (rev == null) {
           await _upload(null);
           break;
@@ -589,6 +611,9 @@ class AccountState extends ChangeNotifier {
     }
     lastRev = row.rev;
     lastHash = hash;
+    _forcePush = false;
+    lastWriter = row.updatedBy ?? host.deviceName();
+    lastWriterAt = row.updatedAt ?? DateTime.now();
     await _persist();
     await _saveBase();
   }
@@ -632,6 +657,8 @@ class AccountState extends ChangeNotifier {
     await _useHome(v);
     lastRev = row.rev;
     lastHash = await _localHash();
+    lastWriter = row.updatedBy;
+    lastWriterAt = row.updatedAt;
     await _persist();
     await _saveBase();
     lastSync = DateTime.now();

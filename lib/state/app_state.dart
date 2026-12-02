@@ -1010,35 +1010,7 @@ class AppState extends ChangeNotifier implements SyncHost {
     } catch (e) {
       debugPrint('remote load failed: $e');
     }
-    // A bridge is not itself a physical place. Only a user's explicit bridge-to-place
-    // association belongs in the place list. Legacy rooms are still assigned below.
-    var placesChanged = false;
-    final pairedHome = remote.paired;
-    // Older versions stored rooms without a physical place. Keep them visible by attaching
-    // them to the existing bridge-linked place, to the only place, or to a default place.
-    // Do not infer that a bridge is a place: users can now assign it explicitly.
-    final knownPlaceIds = config.places.map((p) => p.id).toSet();
-    final unassignedRooms = config.dashboards
-        .where((d) => d.placeId == null || !knownPlaceIds.contains(d.placeId))
-        .toList();
-    if (unassignedRooms.isNotEmpty) {
-      var legacyPlace = pairedHome == null
-          ? null
-          : config.places.where((p) => p.bridgeHome == pairedHome.home || p.id == pairedHome.home).firstOrNull;
-      legacyPlace ??= config.places.length == 1 ? config.places.first : null;
-      if (legacyPlace == null) {
-        legacyPlace = PlaceConfig(name: 'Koti');
-        config.places.add(legacyPlace);
-        placesChanged = true;
-      }
-      for (final d in unassignedRooms) {
-        if (d.placeId != legacyPlace.id) {
-          d.placeId = legacyPlace.id;
-          placesChanged = true;
-        }
-      }
-    }
-    if (placesChanged) unawaited(configStore.save(jsonEncode(config.toJson())));
+    if (normalizePlaces()) unawaited(configStore.save(jsonEncode(config.toJson())));
     // Bridge mode on (also after an update from a version without the service) → service on.
     if (config.bridgeMode) unawaited(bridgeService.setEnabled(true));
     _scheduleBridgeUpdates();
@@ -1420,6 +1392,12 @@ class AppState extends ChangeNotifier implements SyncHost {
     'theme',
     'autoHideBrowserTiles',
     'tileBrowserVisibility',
+    // R763 (t363u): these were uploaded but never applied on another device, and the three-way
+    // merge then removed them from the account again; they are this device's own preferences.
+    'tileDensity',
+    'hideAwayTiles',
+    'advanced',
+    'bridgeAutoUpdate',
   ];
 
   @override
@@ -1429,6 +1407,22 @@ class AppState extends ChangeNotifier implements SyncHost {
       j.remove(k);
     }
     return j;
+  }
+
+  @override
+  bool canRestorePlaces(Map<String, dynamic> remoteConfig) {
+    final remotePlaces = {
+      for (final p in (remoteConfig['places'] as List?) ?? const [])
+        if (p is Map && p['id'] is String) p['id'] as String,
+    };
+    final referenced = {
+      for (final d in (remoteConfig['dashboards'] as List?) ?? const [])
+        if (d is Map && d['placeId'] is String) d['placeId'] as String,
+    };
+    final missing = referenced.difference(remotePlaces);
+    if (missing.isEmpty) return false;
+    final mine = config.places.map((p) => p.id).toSet();
+    return missing.every(mine.contains);
   }
 
   @override
@@ -1591,6 +1585,13 @@ class AppState extends ChangeNotifier implements SyncHost {
     // R751 (t360u): the account's look follows to this device (an older app that does not know it
     // omits the key: keep ours).
     if (cfg['accountStyle'] is Map) config.accountStyle = other.accountStyle;
+    // R762 (t363u): the places ("kohteet") the rooms belong to, and the shared lists, follow the
+    // account. (An app that does not know them omits the key: keep ours.)
+    if (cfg['places'] is List) config.places = other.places;
+    if (cfg['favoriteColors'] is List) config.favoriteColors = other.favoriteColors;
+    if (cfg['scanNames'] is Map) config.scanNames = other.scanNames;
+    if (cfg['bridgeNames'] is Map) config.bridgeNames = other.bridgeNames;
+    if (cfg['logs'] is List) config.logs = other.logs;
     if (themeChoices.contains(cfg['defaultTheme'])) {
       config.defaultTheme = other.defaultTheme;
     }
@@ -1599,6 +1600,7 @@ class AppState extends ChangeNotifier implements SyncHost {
     if (config.dashboards.isEmpty) {
       config.dashboards.add(Dashboard(name: tr(lang, 'Koti', 'Home')));
     }
+    normalizePlaces();
     if (hasLocalSetup) config.onboardingDone = true;
     await _loadDevicePins();
     final dupes = dedupeHaConnections(config);
@@ -2451,6 +2453,75 @@ class AppState extends ChangeNotifier implements SyncHost {
   }
 
   /// R744 (t358u): sets a room's look and placement (an empty map = the app's look).
+  /// R762 (t363u): keeps places and rooms consistent (after load and after every account sync).
+  /// A bridge is not itself a physical place. Rooms that point at no / an unknown place (older
+  /// versions, or an account row whose places never arrived) are attached to the bridge-linked
+  /// place, to the only place, or to a default "Koti"; two places with the same name and bridge
+  /// (made separately on two devices) become one. Returns true when anything changed.
+  bool normalizePlaces() {
+    var changed = false;
+    final seen = <String, PlaceConfig>{};
+    for (final p in List<PlaceConfig>.of(config.places)) {
+      final key = '${p.name.trim().toLowerCase()}|${p.bridgeHome ?? ''}';
+      final keep = seen[key];
+      if (keep == null) {
+        seen[key] = p;
+        continue;
+      }
+      for (final d in config.dashboards.where((d) => d.placeId == p.id)) {
+        d.placeId = keep.id;
+      }
+      config.places.remove(p);
+      changed = true;
+    }
+    final pairedHome = remote.paired;
+    final knownPlaceIds = config.places.map((p) => p.id).toSet();
+    final unassignedRooms = config.dashboards
+        .where((d) => d.placeId == null || !knownPlaceIds.contains(d.placeId))
+        .toList();
+    if (unassignedRooms.isNotEmpty) {
+      var legacyPlace = pairedHome == null
+          ? null
+          : config.places.where((p) => p.bridgeHome == pairedHome.home || p.id == pairedHome.home).firstOrNull;
+      legacyPlace ??= config.places.length == 1 ? config.places.first : null;
+      legacyPlace ??= config.places
+          .where((p) => p.bridgeHome == null && p.name.trim().toLowerCase() == 'koti')
+          .firstOrNull;
+      if (legacyPlace == null) {
+        legacyPlace = PlaceConfig(name: 'Koti');
+        config.places.add(legacyPlace);
+        changed = true;
+      }
+      for (final d in unassignedRooms) {
+        if (d.placeId != legacyPlace.id) {
+          d.placeId = legacyPlace.id;
+          changed = true;
+        }
+      }
+    }
+    return changed;
+  }
+
+  /// R765 (t363u): what this device holds (the account holds the same after a sync) – shown in
+  /// Settings so a missing room or device is visible at once.
+  SyncSummary syncSummary() {
+    final rooms = config.dashboards.where((d) => d.tiles.isNotEmpty).length;
+    var cards = 0;
+    for (final d in config.dashboards) {
+      cards += d.tiles.length;
+    }
+    final lanOnly = config.connections
+        .where((c) => c.settings['viaBridge'] != true && c.settings['bridgeHome'] is! String && _usesPlaceLan(c))
+        .length;
+    return SyncSummary(
+      places: config.places.length,
+      rooms: rooms,
+      cards: cards,
+      devices: config.connections.length,
+      localNetworkDevices: lanOnly,
+    );
+  }
+
   /// R757 (t361u): true while the one-time "Valitse ulkoasu" prompt should be offered: set up,
   /// has cards, no look chosen or reset anywhere yet, not answered on this device.
   bool get shouldOfferLookPrompt =>
@@ -2774,6 +2845,11 @@ class AppState extends ChangeNotifier implements SyncHost {
         c.settings['bridgeHome'] = pairedHome.home;
       }
     }
+    if (placeId == null) {
+      // Account merge: the account's places come along (same id = same place).
+      final have = config.places.map((p) => p.id).toSet();
+      config.places.addAll(other.places.where((p) => have.add(p.id)));
+    }
     final known = {for (final c in config.connections) _addrKey(c)};
     final remap = <String, String>{};
     final add = <ConnectionConfig>[];
@@ -2832,6 +2908,7 @@ class AppState extends ChangeNotifier implements SyncHost {
       await _persistSecrets(c);
     }
     await _dedupeHa();
+    normalizePlaces();
     await save();
     notifyListeners();
     return other.dashboards.length;
@@ -2906,4 +2983,20 @@ class _AppShareHost implements ShareHost {
     String op,
     Map<String, dynamic> spec,
   ) => app.shareBridgeCall(op, spec);
+}
+
+/// R765 (t363u): counts shown in Settings › Synkronointi.
+class SyncSummary {
+  const SyncSummary({
+    required this.places,
+    required this.rooms,
+    required this.cards,
+    required this.devices,
+    required this.localNetworkDevices,
+  });
+  final int places, rooms, cards, devices;
+
+  /// Devices whose address only works on the home network (the setup syncs, the address does not
+  /// make them reachable from elsewhere).
+  final int localNetworkDevices;
 }
