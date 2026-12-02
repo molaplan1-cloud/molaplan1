@@ -1054,6 +1054,21 @@ T = {
  'Exports never contain passwords or credentials.': ('Exporter innehåller aldrig lösenord eller inloggningsuppgifter.', 'Eksport ei sisalda kunagi paroole ega mandaate.', 'Las exportaciones nunca incluyen contraseñas ni credenciales.'),
  'Start room on this device': ('Startrum på den här enheten', 'Selle seadme avaruum', 'Sala de inicio en este dispositivo'),
  'The previews show sample data.': ('Förhandsvisningarna visar exempeldata.', 'Eelvaated näitavad näidisandmeid.', 'Las vistas previas muestran datos de ejemplo.'),
+ # R751–R753 (t360u): account look, phone UI
+ 'Account look (all devices)': ('Kontots utseende (alla enheter)', 'Konto välimus (kõik seadmed)', 'Aspecto de la cuenta (todos los dispositivos)'),
+ 'The same palette and card style on web, Windows and Android. A device can opt out under Advanced.': ('Samma färgpalett och kortstil på webben, i Windows och Android. En enhet kan välja bort det under Avancerat.', 'Sama värvipalett ja kaardistiil veebis, Windowsis ja Androidis. Seade võib selle valikust Täpsemalt välja lülitada.', 'La misma paleta y estilo de tarjeta en la web, Windows y Android. Un dispositivo puede desactivarlo en Avanzado.'),
+ 'Account look': ('Kontots utseende', 'Konto välimus', 'Aspecto de la cuenta'),
+ 'This device’s look': ('Den här enhetens utseende', 'Selle seadme välimus', 'Aspecto de este dispositivo'),
+ 'Follow the account’s look': ('Följ kontots utseende', 'Järgi konto välimust', 'Seguir el aspecto de la cuenta'),
+ 'Off: this device uses its own look and does not change the look on your other devices.': ('Av: den här enheten använder sitt eget utseende och ändrar inte utseendet på dina andra enheter.', 'Väljas: see seade kasutab oma välimust ega muuda teiste seadmete välimust.', 'Desactivado: este dispositivo usa su propio aspecto y no cambia el de tus otros dispositivos.'),
+ 'This look is saved to your account and is the same on web, Windows and Android. A room with its own look keeps it.': ('Det här utseendet sparas på ditt konto och är detsamma på webben, i Windows och Android. Ett rum med eget utseende behåller det.', 'See välimus salvestatakse sinu kontole ja on sama veebis, Windowsis ja Androidis. Oma välimusega ruum jätab selle alles.', 'Este aspecto se guarda en tu cuenta y es el mismo en la web, Windows y Android. Una sala con aspecto propio lo conserva.'),
+ 'This device does not follow the account’s look: this look applies to this device only.': ('Den här enheten följer inte kontots utseende: utseendet gäller bara den här enheten.', 'See seade ei järgi konto välimust: see välimus kehtib ainult sellel seadmel.', 'Este dispositivo no sigue el aspecto de la cuenta: este aspecto solo se aplica a este dispositivo.'),
+ 'Move up': ('Flytta upp', 'Liiguta üles', 'Mover arriba'),
+ 'Move down': ('Flytta ner', 'Liiguta alla', 'Mover abajo'),
+ 'Card look': ('Kortets utseende', 'Kaardi välimus', 'Aspecto de la tarjeta'),
+ 'Delete card': ('Ta bort kortet', 'Kustuta kaart', 'Eliminar tarjeta'),
+ 'Templates': ('Mallar', 'Mallid', 'Plantillas'),
+ 'Menu': ('Meny', 'Menüü', 'Menú'),
 }
 
 

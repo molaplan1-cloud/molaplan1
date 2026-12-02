@@ -828,6 +828,15 @@ class AppConfig {
   /// Device-local (a wall tablet and a phone start in different views).
   String? startView;
 
+  /// R751 (t360u): the account's look (`DashStyle` JSON): the default for every room that has no
+  /// look of its own, on every device (web, Windows, Android). Synced with the account.
+  Map<String, dynamic> accountStyle;
+
+  /// R752 (t360u): this device follows the account's look (default). Off = it uses [deviceStyle].
+  /// Both are device-local.
+  bool followAccountStyle;
+  Map<String, dynamic> deviceStyle;
+
   /// t162u: "Teema" of THIS device: light / dark / system / sun ('' = not chosen here,
   /// use [defaultTheme]). Device-local, never overwritten by account sync.
   String theme;
@@ -897,6 +906,9 @@ class AppConfig {
     this.viewLocked = false,
     this.tileDensity = 'normal',
     this.startView,
+    Map<String, dynamic>? accountStyle,
+    this.followAccountStyle = true,
+    Map<String, dynamic>? deviceStyle,
     this.theme = '',
     this.defaultTheme = 'dark',
     this.hideAwayTiles = false,
@@ -914,6 +926,8 @@ class AppConfig {
     this.homeStrip = true,
     List<LogDef>? logs,
   }) : logs = logs ?? [],
+       accountStyle = accountStyle ?? {},
+       deviceStyle = deviceStyle ?? {},
        automation = automation ?? AutomationSettings(),
        favoriteColors =
            favoriteColors ??
@@ -938,6 +952,9 @@ class AppConfig {
     if (viewLocked) 'viewLocked': true,
     if (tileDensity != 'normal') 'tileDensity': tileDensity,
     'startView': ?startView,
+    if (accountStyle.isNotEmpty) 'accountStyle': accountStyle,
+    if (!followAccountStyle) 'followAccountStyle': false,
+    if (deviceStyle.isNotEmpty) 'deviceStyle': deviceStyle,
     if (theme.isNotEmpty) 'theme': theme,
     if (defaultTheme != 'dark') 'defaultTheme': defaultTheme,
     if (hideAwayTiles) 'hideAwayTiles': true,
@@ -985,6 +1002,9 @@ class AppConfig {
           ? j['tileDensity'] as String
           : 'normal',
       startView: j['startView'] as String?,
+      accountStyle: (j['accountStyle'] as Map?)?.cast<String, dynamic>(),
+      followAccountStyle: j['followAccountStyle'] != false,
+      deviceStyle: (j['deviceStyle'] as Map?)?.cast<String, dynamic>(),
       theme: themeChoices.contains(j['theme']) ? j['theme'] as String : '',
       defaultTheme: themeChoices.contains(j['defaultTheme'])
           ? j['defaultTheme'] as String

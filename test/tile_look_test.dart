@@ -227,7 +227,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('control-edit')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.palette_outlined));
+    // R753 (t360u): on a phone the card's actions sit behind one "⋯" button.
+    await tester.tap(find.byKey(ValueKey('tile-actions-${t.id}')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('tile-act-look')));
     await tester.pumpAndSettle();
     expect(find.byType(TileLookSheet), findsOneWidget);
     await tester.tap(find.text('Leveä'));
@@ -281,7 +284,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('control-edit')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.palette_outlined));
+    // R753 (t360u): on a phone the card's actions sit behind one "⋯" button.
+    await tester.tap(find.byKey(ValueKey('tile-actions-${t.id}')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('tile-act-look')));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const ValueKey('look-take-photo')));
     await tester.tap(find.byKey(const ValueKey('look-take-photo')));

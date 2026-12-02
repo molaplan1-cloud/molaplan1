@@ -26,6 +26,19 @@ class TileGridMetrics {
     return s * cellH + (s - 1) * gap;
   }
 
+  /// R753 (t360u): on a phone (one or two columns) a full-row card that is "XL" on a tablet
+  /// (weather, big clock, thermostat …) is at most 1,5 units tall, so a screen is not three
+  /// cards. Pictures, maps, charts and the energy flow keep their height.
+  double heightUnitsOf(TileConfig t) {
+    if (cols > 2 || t.h2 <= 3 || t.w2 < 4) return t.hUnits;
+    final card = t.read['card'];
+    final soft = const {'bigclock', 'heading', 'status_row', 'quick_buttons'}.contains(card) ||
+        t.read['kind'] == 'weather' ||
+        t.type == TileType.thermostat ||
+        t.read['kind'] == 'climate';
+    return soft ? 1.5 : t.hUnits;
+  }
+
   /// t169u: the whole row (what "Koko leveys" uses), whatever the window width.
   double get rowWidth => width(cols);
 

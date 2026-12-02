@@ -85,7 +85,7 @@ void main() {
     // Reorder is drag (and a Siirrä menu); no always-visible chevron arrows.
     expect(find.byIcon(Icons.chevron_right), findsNothing);
     expect(find.byIcon(Icons.drag_indicator), findsNothing);
-    expect(find.byKey(ValueKey('tile-delete-${d.tiles.first.id}')), findsOneWidget);
+    expect(find.byKey(ValueKey('tile-actions-${d.tiles.first.id}')), findsOneWidget);
     final first = d.tiles.first;
     expect(find.byKey(ValueKey('tile-resize-${first.id}')), findsOneWidget);
 

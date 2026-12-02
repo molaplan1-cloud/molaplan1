@@ -21,6 +21,7 @@ import '../drivers/ir_driver.dart' show IrDriver;
 import '../drivers/ntfy_device.dart';
 import '../notify/event_prefs.dart';
 import '../drivers/registry.dart';
+import '../dashboard/dash_style.dart';
 import '../models/models.dart';
 import '../account/tile_power_persist.dart';
 import '../notify/data_fetch_host.dart';
@@ -1407,6 +1408,8 @@ class AppState extends ChangeNotifier implements SyncHost {
     'updateAutoInstall',
     'viewLocked',
     'startView',
+    'followAccountStyle',
+    'deviceStyle',
     'autoLocal',
     'notifyInApp',
     'trayOnClose',
@@ -1584,6 +1587,9 @@ class AppState extends ChangeNotifier implements SyncHost {
     config.dashboards = other.dashboards;
     config.rules = other.rules;
     config.energy = other.energy;
+    // R751 (t360u): the account's look follows to this device (an older app that does not know it
+    // omits the key: keep ours).
+    if (cfg['accountStyle'] is Map) config.accountStyle = other.accountStyle;
     if (themeChoices.contains(cfg['defaultTheme'])) {
       config.defaultTheme = other.defaultTheme;
     }
@@ -2470,6 +2476,36 @@ class AppState extends ChangeNotifier implements SyncHost {
   }
 
   /// R749 (t358u): the room this device opens first (null = all places).
+  /// R751/R752 (t360u): the look a room is drawn with: its own when it has one, otherwise the
+  /// account's (every device) – or this device's own when it does not follow the account.
+  DashStyle lookFor(Dashboard d) {
+    final own = DashStyle.fromJson(d.style);
+    if (!own.isDefault) return own;
+    return DashStyle.fromJson(config.followAccountStyle ? config.accountStyle : config.deviceStyle);
+  }
+
+  /// The look this device edits as "the default": the account's, or its own when it does not
+  /// follow the account.
+  DashStyle get defaultLook => DashStyle.fromJson(config.followAccountStyle ? config.accountStyle : config.deviceStyle);
+
+  Future<void> setDefaultLook(Map<String, dynamic> style) async {
+    if (config.followAccountStyle) {
+      // An explicit marker keeps the key in the synced config after a reset to the app's look,
+      // so the other devices see the change.
+      config.accountStyle = style.isEmpty ? {'v': 1} : Map<String, dynamic>.of(style);
+    } else {
+      config.deviceStyle = Map<String, dynamic>.of(style);
+    }
+    await save();
+    notifyListeners();
+  }
+
+  Future<void> setFollowAccountStyle(bool on) async {
+    config.followAccountStyle = on;
+    await save();
+    notifyListeners();
+  }
+
   Future<void> setStartView(String? dashboardId) async {
     config.startView = dashboardId;
     await save();

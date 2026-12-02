@@ -1470,57 +1470,82 @@
  "sddb03e2dc9": "Edit room",
  "@sddb03e2dc9": {
   "description": "fi: Muokkaa huonetta",
-  "x-where": "ui/home_page.dart:1424"
+  "x-where": "ui/home_page.dart:1433"
  },
  "s71af34b8e9": "Empty dashboard",
  "@s71af34b8e9": {
   "description": "fi: Tyhjä näkymä",
-  "x-where": "ui/home_page.dart:1545"
+  "x-where": "ui/home_page.dart:1554"
  },
  "s6a210970eb": "Your device tiles appear here: temperatures, switches, cameras and shortcuts. Start by adding a device.",
  "@s6a210970eb": {
   "description": "fi: Täällä näkyvät laitteidesi ruudut: lämpötilat, kytkimet, kamerat ja pikakomennot. Aloita lisäämällä laite.",
-  "x-where": "ui/home_page.dart:1550"
+  "x-where": "ui/home_page.dart:1559"
  },
  "sf806d71a4a": "Add a device or card",
  "@sf806d71a4a": {
   "description": "fi: Lisää laite tai kortti",
-  "x-where": "ui/home_page.dart:1569"
+  "x-where": "ui/home_page.dart:1578"
  },
  "sbe81083b31": "Card options",
  "@sbe81083b31": {
   "description": "fi: Kortin asetukset",
-  "x-where": "ui/home_page.dart:1877"
+  "x-where": "ui/home_page.dart:1890"
  },
  "sf67e0d5752": "Delete tile?",
  "@sf67e0d5752": {
   "description": "fi: Poistetaanko ruutu?",
-  "x-where": "ui/home_page.dart:1895"
+  "x-where": "ui/home_page.dart:2007"
  },
  "s97f46743e0": "Tile \"{p0}\" deleted",
  "@s97f46743e0": {
   "description": "fi: Ruutu \"{p0}\" poistettu",
-  "x-where": "ui/home_page.dart:1904",
+  "x-where": "ui/home_page.dart:2016",
   "placeholders": {
    "p0": {
     "type": "String"
    }
   }
  },
+ "sb727b512bb": "Card",
+ "@sb727b512bb": {
+  "description": "fi: Kortti",
+  "x-where": "ui/home_page.dart:2051"
+ },
+ "scdb37d7c2d": "Move up",
+ "@scdb37d7c2d": {
+  "description": "fi: Siirrä ylös",
+  "x-where": "ui/home_page.dart:2073"
+ },
+ "sf307048730": "Move down",
+ "@sf307048730": {
+  "description": "fi: Siirrä alas",
+  "x-where": "ui/home_page.dart:2080"
+ },
+ "s50d6f0a49a": "Card look",
+ "@s50d6f0a49a": {
+  "description": "fi: Kortin ulkoasu",
+  "x-where": "ui/home_page.dart:2094"
+ },
+ "s9eba4fc115": "Delete card",
+ "@s9eba4fc115": {
+  "description": "fi: Poista kortti",
+  "x-where": "ui/home_page.dart:2100"
+ },
  "sbeef9a7f21": "Move",
  "@sbeef9a7f21": {
   "description": "fi: Siirrä",
-  "x-where": "ui/home_page.dart:2022"
+  "x-where": "ui/home_page.dart:2142"
  },
  "sdb0cb19db6": "Move left",
  "@sdb0cb19db6": {
   "description": "fi: Siirrä vasemmalle",
-  "x-where": "ui/home_page.dart:2038"
+  "x-where": "ui/home_page.dart:2158"
  },
  "s5570ed5144": "Move right",
  "@s5570ed5144": {
   "description": "fi: Siirrä oikealle",
-  "x-where": "ui/home_page.dart:2044"
+  "x-where": "ui/home_page.dart:2164"
  },
  "sc3abd09cd9": "Custom colour",
  "@sc3abd09cd9": {
@@ -3893,47 +3918,57 @@
  "s3af8f69bec": "Build a polished dashboard in a few taps. Fine tuning is under Advanced.",
  "@s3af8f69bec": {
   "description": "fi: Rakenna näyttävä näkymä muutamalla napautuksella. Hienosäädöt löytyvät Edistyneet-kohdasta.",
-  "x-where": "ui/dash_pages.dart:42"
+  "x-where": "ui/dash_pages.dart:48"
  },
  "s5d5b7a7865": "Start from a template",
  "@s5d5b7a7865": {
   "description": "fi: Aloita valmiista pohjasta",
-  "x-where": "ui/dash_pages.dart:50"
+  "x-where": "ui/dash_pages.dart:59"
  },
  "sd91987c7bf": "Pick from live previews: fills itself with your own devices.",
  "@sd91987c7bf": {
   "description": "fi: Valitse esikatselusta: täyttyy automaattisesti omilla laitteillasi.",
-  "x-where": "ui/dash_pages.dart:51"
+  "x-where": "ui/dash_pages.dart:64"
  },
  "sc605f69b7e": "Change this room’s look",
  "@sc605f69b7e": {
   "description": "fi: Muuta tämän näkymän ulkoasua",
-  "x-where": "ui/dash_pages.dart:60"
+  "x-where": "ui/dash_pages.dart:76"
  },
  "s98fe61737b": "Colours, card style, corners, text size, background and placement.",
  "@s98fe61737b": {
   "description": "fi: Värit, korttien tyyli, kulmat, tekstin koko, tausta ja sijoittelu.",
-  "x-where": "ui/dash_pages.dart:61"
+  "x-where": "ui/dash_pages.dart:81"
+ },
+ "s83cd41be78": "Account look (all devices)",
+ "@s83cd41be78": {
+  "description": "fi: Tilin tyyli (kaikki laitteet)",
+  "x-where": "ui/dash_pages.dart:93"
+ },
+ "s0966c6803e": "The same palette and card style on web, Windows and Android. A device can opt out under Advanced.",
+ "@s0966c6803e": {
+  "description": "fi: Sama väripaletti ja korttityyli verkossa, Windowsissa ja Androidissa. Laite voi ohittaa sen Edistyneet-kohdasta.",
+  "x-where": "ui/dash_pages.dart:98"
  },
  "s334f15666a": "Full screen (kiosk)",
  "@s334f15666a": {
   "description": "fi: Koko näyttö (kioskitila)",
-  "x-where": "ui/dash_pages.dart:70"
+  "x-where": "ui/dash_pages.dart:109"
  },
  "s32b09cc152": "Hides the menus and keeps the screen on – for a wall-mounted screen.",
  "@s32b09cc152": {
   "description": "fi: Piilottaa valikot ja pitää näytön päällä – seinätabletille.",
-  "x-where": "ui/dash_pages.dart:71"
+  "x-where": "ui/dash_pages.dart:110"
  },
  "s4b0709973b": "No matching devices yet – the clock and headings appear now, the rest fills in as you add devices.",
  "@s4b0709973b": {
   "description": "fi: Ei vielä sopivia laitteita – kello ja otsikot tulevat heti, loput täyttyvät kun lisäät laitteita.",
-  "x-where": "ui/dash_pages.dart:174"
+  "x-where": "ui/dash_pages.dart:241"
  },
  "s62ab60cf57": "{p0} cards fill from your devices.",
  "@s62ab60cf57": {
   "description": "fi: {p0} korttia täyttyy laitteistasi.",
-  "x-where": "ui/dash_pages.dart:176",
+  "x-where": "ui/dash_pages.dart:246",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3943,22 +3978,22 @@
  "sce2a4169f2": "Missing",
  "@sce2a4169f2": {
   "description": "fi: Puuttuu",
-  "x-where": "ui/dash_pages.dart:179"
+  "x-where": "ui/dash_pages.dart:253"
  },
  "s13a592f2c3": "Pick a template. It fills itself with your own devices and your current rooms stay as they are – a new room is made next to them. You can change everything afterwards.",
  "@s13a592f2c3": {
   "description": "fi: Valitse pohja. Se täyttyy omilla laitteillasi, eikä nykyisiä näkymiäsi muuteta – uusi näkymä syntyy niiden viereen. Voit",
-  "x-where": "ui/dash_pages.dart:202"
+  "x-where": "ui/dash_pages.dart:280"
  },
  "s0c6042ebc3": "The previews show sample data.",
  "@s0c6042ebc3": {
   "description": "fi: Esikatselu näyttää esimerkkitietoja.",
-  "x-where": "ui/dash_pages.dart:208"
+  "x-where": "ui/dash_pages.dart:289"
  },
  "s61859b5c6b": "Room “{p0}” created. {p1}",
  "@s61859b5c6b": {
   "description": "fi: Näkymä ”{p0}” luotu. {p1}",
-  "x-where": "ui/dash_pages.dart:254",
+  "x-where": "ui/dash_pages.dart:344",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3971,47 +4006,47 @@
  "s1e155c9f4a": "Preview",
  "@s1e155c9f4a": {
   "description": "fi: Esikatsele",
-  "x-where": "ui/dash_pages.dart:313"
+  "x-where": "ui/dash_pages.dart:425"
  },
  "s3d00dee1a9": "Use",
  "@s3d00dee1a9": {
   "description": "fi: Käytä",
-  "x-where": "ui/dash_pages.dart:321"
+  "x-where": "ui/dash_pages.dart:433"
  },
  "s4327426482": "Tip: turn on Full screen mode (from the Templates and look menu).",
  "@s4327426482": {
   "description": "fi: Vinkki: ota käyttöön Koko näyttö -tila (Pohjat ja ulkoasu -valikosta).",
-  "x-where": "ui/dash_pages.dart:406"
+  "x-where": "ui/dash_pages.dart:536"
  },
  "s12a7d631af": "Look",
  "@s12a7d631af": {
   "description": "fi: Ulkoasu",
-  "x-where": "ui/dash_pages.dart:411"
+  "x-where": "ui/dash_pages.dart:546"
  },
  "s736bfe48bd": "Reset to the template’s look",
  "@s736bfe48bd": {
   "description": "fi: Palauta pohjan oletusulkoasu",
-  "x-where": "ui/dash_pages.dart:418"
+  "x-where": "ui/dash_pages.dart:560"
  },
  "s960e534e26": "Room name",
  "@s960e534e26": {
   "description": "fi: Näkymän nimi",
-  "x-where": "ui/dash_pages.dart:425"
+  "x-where": "ui/dash_pages.dart:572"
  },
  "s137d2414f1": "Create a room from this template",
  "@s137d2414f1": {
   "description": "fi: Luo näkymä tästä pohjasta",
-  "x-where": "ui/dash_pages.dart:434"
+  "x-where": "ui/dash_pages.dart:582"
  },
  "sf6650a6f49": "Devices are copied into the new room. Your current rooms stay as they are.",
  "@sf6650a6f49": {
   "description": "fi: Laitteet kopioidaan uuteen näkymään. Nykyiset näkymäsi säilyvät ennallaan.",
-  "x-where": "ui/dash_pages.dart:438"
+  "x-where": "ui/dash_pages.dart:591"
  },
  "s4cc7f200ab": "Fills with your devices: {p0} cards",
  "@s4cc7f200ab": {
   "description": "fi: Täyttyy omilla laitteillasi: {p0} korttia",
-  "x-where": "ui/dash_pages.dart:496",
+  "x-where": "ui/dash_pages.dart:673",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -4021,102 +4056,122 @@
  "sa29f8fdf1a": "Fills in once you add devices",
  "@sa29f8fdf1a": {
   "description": "fi: Täyttyy, kun lisäät laitteita",
-  "x-where": "ui/dash_pages.dart:497"
+  "x-where": "ui/dash_pages.dart:678"
  },
  "s33805ca8c2": "Not found yet (left out neatly)",
  "@s33805ca8c2": {
   "description": "fi: Ei vielä löytynyt (jätetään pois siististi)",
-  "x-where": "ui/dash_pages.dart:506"
+  "x-where": "ui/dash_pages.dart:691"
  },
  "sb6c23efd84": "Colours",
  "@sb6c23efd84": {
   "description": "fi: Värit",
-  "x-where": "ui/dash_pages.dart:607"
+  "x-where": "ui/dash_pages.dart:819"
  },
  "s35e8cce8a9": "Default",
  "@s35e8cce8a9": {
   "description": "fi: Oletus",
-  "x-where": "ui/dash_pages.dart:614"
+  "x-where": "ui/dash_pages.dart:826"
  },
  "s5f3f56b6a8": "Card style",
  "@s5f3f56b6a8": {
   "description": "fi: Kortin tyyli",
-  "x-where": "ui/dash_pages.dart:632"
+  "x-where": "ui/dash_pages.dart:844"
  },
  "s1925f3d1d5": "Corner radius",
  "@s1925f3d1d5": {
   "description": "fi: Kulmien pyöristys",
-  "x-where": "ui/dash_pages.dart:646"
+  "x-where": "ui/dash_pages.dart:860"
  },
  "s5a62edb2fb": "Text size",
  "@s5a62edb2fb": {
   "description": "fi: Tekstin koko",
-  "x-where": "ui/dash_pages.dart:655"
+  "x-where": "ui/dash_pages.dart:872"
  },
  "sb81e7ad734": "Background",
  "@sb81e7ad734": {
   "description": "fi: Tausta",
-  "x-where": "ui/dash_pages.dart:664"
+  "x-where": "ui/dash_pages.dart:883"
  },
  "sdde5f9f6ff": "Second colour",
  "@sdde5f9f6ff": {
   "description": "fi: Toinen väri",
-  "x-where": "ui/dash_pages.dart:686"
+  "x-where": "ui/dash_pages.dart:906"
  },
  "s31e42be887": "Card placement",
  "@s31e42be887": {
   "description": "fi: Korttien sijoittelu",
-  "x-where": "ui/dash_pages.dart:691"
+  "x-where": "ui/dash_pages.dart:916"
+ },
+ "s482886fc26": "This look is saved to your account and is the same on web, Windows and Android. A room with its own look keeps it.",
+ "@s482886fc26": {
+  "description": "fi: Tämä tyyli tallentuu tilillesi ja näkyy samana verkossa, Windowsissa ja Androidissa. Näkymä, jolla on oma ulkoasu, käytt",
+  "x-where": "ui/dash_pages.dart:1192"
+ },
+ "s956bbb8fef": "This device does not follow the account’s look: this look applies to this device only.",
+ "@s956bbb8fef": {
+  "description": "fi: Tämä laite ei seuraa tilin tyyliä: tämä ulkoasu koskee vain tätä laitetta.",
+  "x-where": "ui/dash_pages.dart:1197"
  },
  "sff68b14a4c": "Changes are saved right away. The preview uses sample data and your room’s card sizes.",
  "@sff68b14a4c": {
   "description": "fi: Muutokset tallentuvat heti. Esikatselu käyttää esimerkkitietoja ja näkymäsi korttien kokoja.",
-  "x-where": "ui/dash_pages.dart:889"
+  "x-where": "ui/dash_pages.dart:1202"
  },
  "s62b311acf4": "Reset to the app’s own look",
  "@s62b311acf4": {
   "description": "fi: Palauta sovelluksen oma ulkoasu",
-  "x-where": "ui/dash_pages.dart:898"
+  "x-where": "ui/dash_pages.dart:1215"
+ },
+ "s0a39287d95": "Account look",
+ "@s0a39287d95": {
+  "description": "fi: Tilin tyyli",
+  "x-where": "ui/dash_pages.dart:1238"
+ },
+ "s492c38d912": "This device’s look",
+ "@s492c38d912": {
+  "description": "fi: Tämän laitteen tyyli",
+  "x-where": "ui/dash_pages.dart:1239"
  },
  "sbd3047cec9": "Export the whole room (JSON)",
  "@sbd3047cec9": {
   "description": "fi: Vie koko näkymä (JSON)",
-  "x-where": "ui/dash_pages.dart:986"
+  "x-where": "ui/dash_pages.dart:1348"
  },
  "s1e3313cffd": "Export the look (JSON)",
  "@s1e3313cffd": {
   "description": "fi: Vie ulkoasu (JSON)",
-  "x-where": "ui/dash_pages.dart:986"
+  "x-where": "ui/dash_pages.dart:1349"
  },
  "s21a2c0c187": "Copied to the clipboard.",
  "@s21a2c0c187": {
   "description": "fi: Kopioitu leikepöydälle.",
-  "x-where": "ui/dash_pages.dart:995"
+  "x-where": "ui/dash_pages.dart:1367"
  },
  "sef51ab9e52": "Import JSON",
  "@sef51ab9e52": {
   "description": "fi: Tuo JSON",
-  "x-where": "ui/dash_pages.dart:1011"
+  "x-where": "ui/dash_pages.dart:1388"
  },
  "sc5e36d2efb": "Paste a look or a whole room you exported earlier. A look replaces this room’s look; a whole room becomes a new room.",
  "@sc5e36d2efb": {
   "description": "fi: Liitä tähän aiemmin viety ulkoasu tai koko näkymä. Ulkoasu korvaa tämän näkymän ulkoasun; koko näkymä tulee uutena näkym",
-  "x-where": "ui/dash_pages.dart:1018"
+  "x-where": "ui/dash_pages.dart:1395"
  },
  "s8c4b5fe9c4": "Paste from clipboard",
  "@s8c4b5fe9c4": {
   "description": "fi: Liitä leikepöydältä",
-  "x-where": "ui/dash_pages.dart:1033"
+  "x-where": "ui/dash_pages.dart:1419"
  },
  "s580678cb10": "Import",
  "@s580678cb10": {
   "description": "fi: Tuo",
-  "x-where": "ui/dash_pages.dart:1036"
+  "x-where": "ui/dash_pages.dart:1427"
  },
  "s991dd5ff32": "Room “{p0}” imported.",
  "@s991dd5ff32": {
   "description": "fi: Näkymä ”{p0}” tuotu.",
-  "x-where": "ui/dash_pages.dart:1048",
+  "x-where": "ui/dash_pages.dart:1442",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -4126,77 +4181,87 @@
  "s3299f60275": "Look imported.",
  "@s3299f60275": {
   "description": "fi: Ulkoasu tuotu.",
-  "x-where": "ui/dash_pages.dart:1051"
+  "x-where": "ui/dash_pages.dart:1453"
  },
  "sa602f7c6dd": "Exact sizes, colour values, export and import",
  "@sa602f7c6dd": {
   "description": "fi: Tarkat mitat, väriarvot, vienti ja tuonti",
-  "x-where": "ui/dash_pages.dart:1072"
+  "x-where": "ui/dash_pages.dart:1485"
+ },
+ "s81135bbda8": "Follow the account’s look",
+ "@s81135bbda8": {
+  "description": "fi: Seuraa tilin tyyliä",
+  "x-where": "ui/dash_pages.dart:1498"
+ },
+ "se6fec53577": "Off: this device uses its own look and does not change the look on your other devices.",
+ "@se6fec53577": {
+  "description": "fi: Pois päältä tämä laite käyttää omaa tyyliään eikä muuta muiden laitteiden tyyliä.",
+  "x-where": "ui/dash_pages.dart:1501"
  },
  "s6c4f4bbf33": "Columns",
  "@s6c4f4bbf33": {
   "description": "fi: Sarakkeet",
-  "x-where": "ui/dash_pages.dart:1076"
+  "x-where": "ui/dash_pages.dart:1516"
  },
  "s38ad0fcd4c": "automatic",
  "@s38ad0fcd4c": {
   "description": "fi: automaattinen",
-  "x-where": "ui/dash_pages.dart:1076"
+  "x-where": "ui/dash_pages.dart:1516"
  },
  "s56f6fea903": "Gap between cards",
  "@s56f6fea903": {
   "description": "fi: Korttien väli",
-  "x-where": "ui/dash_pages.dart:1088"
+  "x-where": "ui/dash_pages.dart:1531"
  },
  "s7f34dfdb35": "Widest content",
  "@s7f34dfdb35": {
   "description": "fi: Sisällön enimmäisleveys",
-  "x-where": "ui/dash_pages.dart:1100"
+  "x-where": "ui/dash_pages.dart:1546"
  },
  "s0b4233ac5b": "whole screen",
  "@s0b4233ac5b": {
   "description": "fi: koko näyttö",
-  "x-where": "ui/dash_pages.dart:1100"
+  "x-where": "ui/dash_pages.dart:1546"
  },
  "sc217dce30c": "Accent colour",
  "@sc217dce30c": {
   "description": "fi: Korostusväri",
-  "x-where": "ui/dash_pages.dart:1111"
+  "x-where": "ui/dash_pages.dart:1561"
  },
  "sfa0d6d6033": "Background colour (Colour / Gradient only)",
  "@sfa0d6d6033": {
   "description": "fi: Taustaväri (vain Väri / Liukuväri)",
-  "x-where": "ui/dash_pages.dart:1113"
+  "x-where": "ui/dash_pages.dart:1567"
  },
  "s2e0b3ab4c7": "Second gradient colour",
  "@s2e0b3ab4c7": {
   "description": "fi: Liukuvärin toinen väri",
-  "x-where": "ui/dash_pages.dart:1115"
+  "x-where": "ui/dash_pages.dart:1577"
  },
  "s884e3296e0": "Start room on this device",
  "@s884e3296e0": {
   "description": "fi: Oletusnäkymä tällä laitteella",
-  "x-where": "ui/dash_pages.dart:1120"
+  "x-where": "ui/dash_pages.dart:1586"
  },
  "s665b22e6c1": "The app opens in this room.",
  "@s665b22e6c1": {
   "description": "fi: Sovellus avautuu tähän näkymään.",
-  "x-where": "ui/dash_pages.dart:1121"
+  "x-where": "ui/dash_pages.dart:1593"
  },
  "sb2d3c306ef": "Copy this room",
  "@sb2d3c306ef": {
   "description": "fi: Kopioi näkymä",
-  "x-where": "ui/dash_pages.dart:1133"
+  "x-where": "ui/dash_pages.dart:1611"
  },
  "s03697b3c59": "(copy)",
  "@s03697b3c59": {
   "description": "fi: (kopio)",
-  "x-where": "ui/dash_pages.dart:1135"
+  "x-where": "ui/dash_pages.dart:1616"
  },
  "s589555496e": "Room copied: {p0}.",
  "@s589555496e": {
   "description": "fi: Näkymä kopioitu: {p0}.",
-  "x-where": "ui/dash_pages.dart:1137",
+  "x-where": "ui/dash_pages.dart:1622",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -4206,32 +4271,32 @@
  "sf4f8de13a4": "Export look",
  "@sf4f8de13a4": {
   "description": "fi: Vie ulkoasu",
-  "x-where": "ui/dash_pages.dart:1142"
+  "x-where": "ui/dash_pages.dart:1634"
  },
  "sb126a6d99e": "Export whole room",
  "@sb126a6d99e": {
   "description": "fi: Vie koko näkymä",
-  "x-where": "ui/dash_pages.dart:1147"
+  "x-where": "ui/dash_pages.dart:1641"
  },
  "sba2d45dcd4": "Use in all rooms",
  "@sba2d45dcd4": {
   "description": "fi: Käytä kaikissa näkymissä",
-  "x-where": "ui/dash_pages.dart:1158"
+  "x-where": "ui/dash_pages.dart:1655"
  },
  "s6190bcdf81": "Use this look in all rooms?",
  "@s6190bcdf81": {
   "description": "fi: Käytetäänkö ulkoasua kaikissa näkymissä?",
-  "x-where": "ui/dash_pages.dart:1162"
+  "x-where": "ui/dash_pages.dart:1660"
  },
  "s361adc8b9c": "Every room’s current look is replaced by this one. Cards do not change.",
  "@s361adc8b9c": {
   "description": "fi: Jokaisen näkymän nykyinen ulkoasu korvataan tällä. Kortit eivät muutu.",
-  "x-where": "ui/dash_pages.dart:1163"
+  "x-where": "ui/dash_pages.dart:1665"
  },
  "s9033564447": "Exports never contain passwords or credentials.",
  "@s9033564447": {
   "description": "fi: Vienti ei sisällä salasanoja eikä tunnuksia.",
-  "x-where": "ui/dash_pages.dart:1176"
+  "x-where": "ui/dash_pages.dart:1682"
  },
  "s876c7230a2": "Add a device",
  "@s876c7230a2": {
@@ -5646,7 +5711,7 @@
  "s2a28790ea2": "Full width",
  "@s2a28790ea2": {
   "description": "fi: Koko leveys",
-  "x-where": "ui/tile_grid.dart:71"
+  "x-where": "ui/tile_grid.dart:84"
  },
  "s3e5741712a": "This Shelly is an energy meter – replace the switch with {p0} metering tiles?",
  "@s3e5741712a": {
@@ -5721,72 +5786,72 @@
  "sa0d8c62e5a": "No command configured",
  "@sa0d8c62e5a": {
   "description": "fi: Komentoa ei ole määritetty",
-  "x-where": "ui/tile_widget.dart:392"
+  "x-where": "ui/tile_widget.dart:395"
  },
  "s1e5d696a26": "Run this command?",
  "@s1e5d696a26": {
   "description": "fi: Suoritetaanko komento?",
-  "x-where": "ui/tile_widget.dart:400"
+  "x-where": "ui/tile_widget.dart:403"
  },
  "sa5ee6618a3": "change PIN",
  "@sa5ee6618a3": {
   "description": "fi: vaihda PIN-koodi",
-  "x-where": "ui/tile_widget.dart:442"
+  "x-where": "ui/tile_widget.dart:445"
  },
  "s66f8ce67ed": "enter PIN",
  "@s66f8ce67ed": {
   "description": "fi: syötä PIN-koodi",
-  "x-where": "ui/tile_widget.dart:443"
+  "x-where": "ui/tile_widget.dart:446"
  },
  "sb7b0c97cfa": "The device needs its PIN for every command and status request. Enter it once here.",
  "@sb7b0c97cfa": {
   "description": "fi: Laite tarvitsee PIN-koodin jokaiseen komentoon ja tilakyselyyn. Syötä se kerran tässä.",
-  "x-where": "ui/tile_widget.dart:451"
+  "x-where": "ui/tile_widget.dart:454"
  },
  "s1df6e2eaa7": "PIN",
  "@s1df6e2eaa7": {
   "description": "fi: PIN",
-  "x-where": "ui/tile_widget.dart:465"
+  "x-where": "ui/tile_widget.dart:468"
  },
  "sb52d5c0b5b": "The browser never stores the PIN. It is asked again the next time you open the page.",
  "@sb52d5c0b5b": {
   "description": "fi: Selaimessa PIN-koodia ei tallenneta. Se kysytään uudelleen, kun avaat sivun seuraavan kerran.",
-  "x-where": "ui/tile_widget.dart:473"
+  "x-where": "ui/tile_widget.dart:476"
  },
  "secab66c046": "Remember on this device",
  "@secab66c046": {
   "description": "fi: Muista tällä laitteella",
-  "x-where": "ui/tile_widget.dart:486"
+  "x-where": "ui/tile_widget.dart:489"
  },
  "s2a15ea2eab": "Stored encrypted on this device only – not in the account or on other devices. Off = asked again when the app restarts.",
  "@s2a15ea2eab": {
   "description": "fi: Tallennetaan salattuna vain tähän laitteeseen – ei tilille eikä muille laitteille. Pois päältä = kysytään taas, kun sove",
-  "x-where": "ui/tile_widget.dart:488"
+  "x-where": "ui/tile_widget.dart:491"
  },
  "sdfc012fb4e": "PIN code",
  "@sdfc012fb4e": {
   "description": "fi: PIN-koodi",
-  "x-where": "ui/tile_widget.dart:544"
+  "x-where": "ui/tile_widget.dart:547"
  },
  "s10bf4eab8e": "Stored encrypted on this device only. By default the PIN is not stored.",
  "@s10bf4eab8e": {
   "description": "fi: Tallennetaan suojattuna vain tähän laitteeseen. Oletuksena PIN-koodia ei tallenneta.",
-  "x-where": "ui/tile_widget.dart:568"
+  "x-where": "ui/tile_widget.dart:571"
  },
  "s912ea5d2ec": "Send",
  "@s912ea5d2ec": {
   "description": "fi: Lähetä",
-  "x-where": "ui/tile_widget.dart:583"
+  "x-where": "ui/tile_widget.dart:586"
  },
  "s856418521a": "No commands configured",
  "@s856418521a": {
   "description": "fi: Komentoja ei ole määritetty",
-  "x-where": "ui/tile_widget.dart:598"
+  "x-where": "ui/tile_widget.dart:601"
  },
  "sb0ba67e677": "Ran at {p0}",
  "@sb0ba67e677": {
   "description": "fi: Ajettu klo {p0}",
-  "x-where": "ui/tile_widget.dart:634",
+  "x-where": "ui/tile_widget.dart:637",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -5796,7 +5861,7 @@
  "sdfa66ee201": "{p0}: sent",
  "@sdfa66ee201": {
   "description": "fi: {p0}: lähetetty",
-  "x-where": "ui/tile_widget.dart:644",
+  "x-where": "ui/tile_widget.dart:647",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -5806,97 +5871,97 @@
  "s12fc3810a5": "Sent – waiting for the reply…",
  "@s12fc3810a5": {
   "description": "fi: Lähetetty – odotetaan vastausta…",
-  "x-where": "ui/tile_widget.dart:708"
+  "x-where": "ui/tile_widget.dart:711"
  },
  "sd1c7d49360": "Reply at",
  "@sd1c7d49360": {
   "description": "fi: Vastaus klo",
-  "x-where": "ui/tile_widget.dart:725"
+  "x-where": "ui/tile_widget.dart:728"
  },
  "s29fae6a0e8": "Price control on",
  "@s29fae6a0e8": {
   "description": "fi: Hintaohjaus käytössä",
-  "x-where": "ui/tile_widget.dart:762"
+  "x-where": "ui/tile_widget.dart:765"
  },
  "sbfe79d1f5f": "Updated",
  "@sbfe79d1f5f": {
   "description": "fi: Päivitetty",
-  "x-where": "ui/tile_widget.dart:764"
+  "x-where": "ui/tile_widget.dart:767"
  },
  "s71f145905e": "Shortcut / share",
  "@s71f145905e": {
   "description": "fi: Pikakomento / jaa",
-  "x-where": "ui/tile_widget.dart:783"
+  "x-where": "ui/tile_widget.dart:786"
  },
  "sff8f7a1947": "Add log / trend",
  "@sff8f7a1947": {
   "description": "fi: Lisää loki / trendi",
-  "x-where": "ui/tile_widget.dart:795"
+  "x-where": "ui/tile_widget.dart:798"
  },
  "se893c16dba": "Log / trend",
  "@se893c16dba": {
   "description": "fi: Loki / trendi",
-  "x-where": "ui/tile_widget.dart:796"
+  "x-where": "ui/tile_widget.dart:799"
  },
  "s459297a847": "Card style and groups",
  "@s459297a847": {
   "description": "fi: Kortin tyyli ja ryhmittely",
-  "x-where": "ui/tile_widget.dart:807"
+  "x-where": "ui/tile_widget.dart:810"
  },
  "s46d0983ce8": "Add to home screen",
  "@s46d0983ce8": {
   "description": "fi: Lisää aloitusnäytölle",
-  "x-where": "ui/tile_widget.dart:816"
+  "x-where": "ui/tile_widget.dart:819"
  },
  "s59d55f8882": "Rename",
  "@s59d55f8882": {
   "description": "fi: Nimeä uudelleen",
-  "x-where": "ui/tile_widget.dart:823"
+  "x-where": "ui/tile_widget.dart:826"
  },
  "s84ada1ae69": "Change PIN",
  "@s84ada1ae69": {
   "description": "fi: Vaihda PIN",
-  "x-where": "ui/tile_widget.dart:835"
+  "x-where": "ui/tile_widget.dart:838"
  },
  "s25580038cb": "Saved PIN removed",
  "@s25580038cb": {
   "description": "fi: Tallennettu PIN poistettu",
-  "x-where": "ui/tile_widget.dart:843"
+  "x-where": "ui/tile_widget.dart:846"
  },
  "sf50c488b24": "Forget saved PIN",
  "@sf50c488b24": {
   "description": "fi: Unohda tallennettu PIN",
-  "x-where": "ui/tile_widget.dart:845"
+  "x-where": "ui/tile_widget.dart:848"
  },
  "safe0429a90": "Price control",
  "@safe0429a90": {
   "description": "fi: Hintaohjaus",
-  "x-where": "ui/tile_widget.dart:854"
+  "x-where": "ui/tile_widget.dart:857"
  },
  "sf3d644dd4c": "Learn a remote button",
  "@sf3d644dd4c": {
   "description": "fi: Opettele kaukosäätimen nappi",
-  "x-where": "ui/tile_widget.dart:863"
+  "x-where": "ui/tile_widget.dart:866"
  },
  "sfb1a18d11f": "Refresh",
  "@sfb1a18d11f": {
   "description": "fi: Päivitä",
-  "x-where": "ui/tile_widget.dart:870"
+  "x-where": "ui/tile_widget.dart:873"
  },
  "s723b55b036": "Add another room or area to this place first.",
  "@s723b55b036": {
   "description": "fi: Lisää ensin toinen huone tai alue tähän paikkaan.",
-  "x-where": "ui/tile_widget.dart:886"
+  "x-where": "ui/tile_widget.dart:889"
  },
  "sd829c1a6a6": "Move to room or area",
  "@sd829c1a6a6": {
   "description": "fi: Siirrä huoneeseen tai alueelle",
-  "x-where": "ui/tile_widget.dart:892"
+  "x-where": "ui/tile_widget.dart:895"
  },
  "sc4aba195b6": "Device moved to {p0}.",
  "@sc4aba195b6": {
   "description": "fi: Laite siirretty huoneeseen {p0}.",
-  "x-where": "ui/tile_widget.dart:913",
+  "x-where": "ui/tile_widget.dart:916",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -5906,127 +5971,127 @@
  "s4729724405": "Edit this card to add tasks.",
  "@s4729724405": {
   "description": "fi: Muokkaa korttia ja lisää tehtäviä.",
-  "x-where": "ui/tile_widget.dart:1035"
+  "x-where": "ui/tile_widget.dart:1038"
  },
  "s5f03cc5d83": "Edit the card to add an image URL.",
  "@s5f03cc5d83": {
   "description": "fi: Lisää kuvan URL muokkaamalla korttia.",
-  "x-where": "ui/tile_widget.dart:1115"
+  "x-where": "ui/tile_widget.dart:1118"
  },
  "sfe4dbbafc2": "The image URL is invalid.",
  "@sfe4dbbafc2": {
   "description": "fi: Kuvan URL-osoite ei kelpaa.",
-  "x-where": "ui/tile_widget.dart:1117"
+  "x-where": "ui/tile_widget.dart:1120"
  },
  "s218225f47e": "The image could not be loaded.",
  "@s218225f47e": {
   "description": "fi: Kuvaa ei voitu ladata.",
-  "x-where": "ui/tile_widget.dart:1123"
+  "x-where": "ui/tile_widget.dart:1126"
  },
  "sc5e1f66b16": "Open link",
  "@sc5e1f66b16": {
   "description": "fi: Avaa linkki",
-  "x-where": "ui/tile_widget.dart:1141"
+  "x-where": "ui/tile_widget.dart:1144"
  },
  "sd55fd2eeea": "Image",
  "@sd55fd2eeea": {
   "description": "fi: Kuva",
-  "x-where": "ui/tile_widget.dart:1152"
+  "x-where": "ui/tile_widget.dart:1155"
  },
  "secbf1ba9ed": "Edit this card and enter a valid page address.",
  "@secbf1ba9ed": {
   "description": "fi: Muokkaa korttia ja lisää kelvollinen sivun osoite.",
-  "x-where": "ui/tile_widget.dart:1175"
+  "x-where": "ui/tile_widget.dart:1178"
  },
  "s7addcb5fae": "The page opens in a browser in the app.",
  "@s7addcb5fae": {
   "description": "fi: Sivu avataan selaimessa sovelluksessa.",
-  "x-where": "ui/tile_widget.dart:1184"
+  "x-where": "ui/tile_widget.dart:1187"
  },
  "s02eab40b60": "Open page in browser",
  "@s02eab40b60": {
   "description": "fi: Avaa sivu selaimessa",
-  "x-where": "ui/tile_widget.dart:1185"
+  "x-where": "ui/tile_widget.dart:1188"
  },
  "s8ca6c020d1": "Edit this card to add events. Home Assistant calendars are not imported here automatically yet.",
  "@s8ca6c020d1": {
   "description": "fi: Lisää tapahtumat muokkaamalla korttia. Home Assistant -kalentereita ei vielä tuoda tähän automaattisesti.",
-  "x-where": "ui/tile_widget.dart:1206"
+  "x-where": "ui/tile_widget.dart:1209"
  },
  "s8eb9398d15": "Edit this card and add location coordinates.",
  "@s8eb9398d15": {
   "description": "fi: Muokkaa korttia ja lisää sijainnin koordinaatit.",
-  "x-where": "ui/tile_widget.dart:1233"
+  "x-where": "ui/tile_widget.dart:1236"
  },
  "sc44667a870": "The map opens in a browser in the app.",
  "@sc44667a870": {
   "description": "fi: Kartta avataan selaimessa sovelluksessa.",
-  "x-where": "ui/tile_widget.dart:1243"
+  "x-where": "ui/tile_widget.dart:1246"
  },
  "s34ba4b8f79": "Open map",
  "@s34ba4b8f79": {
   "description": "fi: Avaa kartta",
-  "x-where": "ui/tile_widget.dart:1244"
+  "x-where": "ui/tile_widget.dart:1247"
  },
  "s9930a72f1e": "Edit this card and choose devices to show.",
  "@s9930a72f1e": {
   "description": "fi: Muokkaa korttia ja valitse tähän laitteita.",
-  "x-where": "ui/tile_widget.dart:1278"
+  "x-where": "ui/tile_widget.dart:1281"
  },
  "seb538f6048": "None of the selected devices are on.",
  "@seb538f6048": {
   "description": "fi: Mikään valittu laite ei ole päällä.",
-  "x-where": "ui/tile_widget.dart:1299"
+  "x-where": "ui/tile_widget.dart:1302"
  },
  "sd87a333062": "None of the selected devices are off.",
  "@sd87a333062": {
   "description": "fi: Mikään valittu laite ei ole pois päältä.",
-  "x-where": "ui/tile_widget.dart:1300"
+  "x-where": "ui/tile_widget.dart:1303"
  },
  "sd298cecc7c": "Edit this card and choose devices.",
  "@sd298cecc7c": {
   "description": "fi: Muokkaa korttia ja valitse laitteet.",
-  "x-where": "ui/tile_widget.dart:1350"
+  "x-where": "ui/tile_widget.dart:1354"
  },
  "s33a927ac5a": "Edit this card and choose buttons.",
  "@s33a927ac5a": {
   "description": "fi: Muokkaa korttia ja valitse painikkeet.",
-  "x-where": "ui/tile_widget.dart:1373"
+  "x-where": "ui/tile_widget.dart:1377"
  },
  "s285003d742": "Edit this card to add cards to the group.",
  "@s285003d742": {
   "description": "fi: Muokkaa korttia ja lisää tähän kortteja.",
-  "x-where": "ui/tile_widget.dart:1417"
+  "x-where": "ui/tile_widget.dart:1421"
  },
  "sbb9e9b1229": "Enter PIN",
  "@sbb9e9b1229": {
   "description": "fi: Syötä PIN",
-  "x-where": "ui/tile_widget.dart:1762"
+  "x-where": "ui/tile_widget.dart:1766"
  },
  "s243ba3c098": "Device menu",
  "@s243ba3c098": {
   "description": "fi: Laitteen valikko",
-  "x-where": "ui/tile_widget.dart:1818"
+  "x-where": "ui/tile_widget.dart:1823"
  },
  "s240e177b63": "Move to room/area",
  "@s240e177b63": {
   "description": "fi: Siirrä huoneeseen/alueelle",
-  "x-where": "ui/tile_widget.dart:1833"
+  "x-where": "ui/tile_widget.dart:1838"
  },
  "s5b1d3bce4d": "Via home bridge",
  "@s5b1d3bce4d": {
   "description": "fi: Kotisillan kautta",
-  "x-where": "ui/tile_widget.dart:1842"
+  "x-where": "ui/tile_widget.dart:1847"
  },
  "s3ad52b09d2": "Bridge",
  "@s3ad52b09d2": {
   "description": "fi: Kotisilta",
-  "x-where": "ui/tile_widget.dart:1857"
+  "x-where": "ui/tile_widget.dart:1862"
  },
  "se38a9bb2ed": "Last",
  "@se38a9bb2ed": {
   "description": "fi: Viimeksi",
-  "x-where": "ui/tile_widget.dart:2001"
+  "x-where": "ui/tile_widget.dart:2006"
  },
  "s8e3624e844": "Zoom in",
  "@s8e3624e844": {
@@ -7625,477 +7690,472 @@
  "s76e7a995de": "Value read",
  "@s76e7a995de": {
   "description": "fi: Luettu arvo",
-  "x-where": "ui/tile_editor.dart:537"
+  "x-where": "ui/tile_editor.dart:538"
  },
  "sdced476aeb": "Script",
  "@sdced476aeb": {
   "description": "fi: Skripti",
-  "x-where": "ui/tile_editor.dart:622"
+  "x-where": "ui/tile_editor.dart:623"
  },
  "sdaa7d4de12": "Scene",
  "@sdaa7d4de12": {
   "description": "fi: Tilanne",
-  "x-where": "ui/tile_editor.dart:623"
+  "x-where": "ui/tile_editor.dart:624"
  },
  "sae3489a6c9": "Control a device",
  "@sae3489a6c9": {
   "description": "fi: Ohjaa laitetta",
-  "x-where": "ui/tile_editor.dart:627"
+  "x-where": "ui/tile_editor.dart:628"
  },
  "s4e1f25d257": "Own command",
  "@s4e1f25d257": {
   "description": "fi: Oma komento",
-  "x-where": "ui/tile_editor.dart:630"
+  "x-where": "ui/tile_editor.dart:631"
  },
  "sea15760b77": "What does the button do?",
  "@sea15760b77": {
   "description": "fi: Mitä nappi tekee?",
-  "x-where": "ui/tile_editor.dart:641"
+  "x-where": "ui/tile_editor.dart:642"
  },
  "s630ee9894e": "Pick a script, a scene or a device. The button works in the app and, when you are away, through remote access.",
  "@s630ee9894e": {
   "description": "fi: Valitse skripti, tilanne tai laite. Nappi toimii sovelluksessa ja kodin ulkopuolelta etäkäytön kautta.",
-  "x-where": "ui/tile_editor.dart:642"
+  "x-where": "ui/tile_editor.dart:643"
  },
  "s1173c2dbf9": "No scripts yet. Make one under Automations.",
  "@s1173c2dbf9": {
   "description": "fi: Skriptejä ei vielä ole. Tee skripti kohdassa Automaatiot.",
-  "x-where": "ui/tile_editor.dart:678"
+  "x-where": "ui/tile_editor.dart:679"
  },
  "s7b42ecba51": "No scenes yet. Save one under Automations.",
  "@s7b42ecba51": {
   "description": "fi: Tilanteita ei vielä ole. Tallenna tilanne kohdassa Automaatiot.",
-  "x-where": "ui/tile_editor.dart:706"
+  "x-where": "ui/tile_editor.dart:707"
  },
  "s589d73245e": "No switchable devices yet. Add a switch first.",
  "@s589d73245e": {
   "description": "fi: Ohjattavia laitteita ei vielä ole. Lisää ensin kytkin.",
-  "x-where": "ui/tile_editor.dart:734"
+  "x-where": "ui/tile_editor.dart:735"
  },
  "s750f16460c": "Toggle",
  "@s750f16460c": {
   "description": "fi: Vaihda",
-  "x-where": "ui/tile_editor.dart:774"
+  "x-where": "ui/tile_editor.dart:775"
  },
  "sc5edd6d3d1": "New tile",
  "@sc5edd6d3d1": {
   "description": "fi: Uusi ruutu",
-  "x-where": "ui/tile_editor.dart:830"
+  "x-where": "ui/tile_editor.dart:831"
  },
  "sa684fd0716": "Edit tile",
  "@sa684fd0716": {
   "description": "fi: Muokkaa ruutua",
-  "x-where": "ui/tile_editor.dart:831"
+  "x-where": "ui/tile_editor.dart:832"
  },
  "sa7b6366b62": "Measurement: display, trend, colour limits, alarms, decimals and scaling.",
  "@sa7b6366b62": {
   "description": "fi: Mittaus: näyttötapa, trendi, värirajat, hälytykset, desimaalit ja skaalaus.",
-  "x-where": "ui/tile_editor.dart:875"
+  "x-where": "ui/tile_editor.dart:876"
  },
  "sae41bebdab": "Control: confirmation, lock / PIN, min / max / step, invert and momentary.",
  "@sae41bebdab": {
   "description": "fi: Ohjaus: vahvistus, lukitus / PIN, min / max / askel, käänteinen ja hetkellinen.",
-  "x-where": "ui/tile_editor.dart:880"
+  "x-where": "ui/tile_editor.dart:881"
  },
  "s8a8673aafe": "Title",
  "@s8a8673aafe": {
   "description": "fi: Otsikko",
-  "x-where": "ui/tile_editor.dart:897"
+  "x-where": "ui/tile_editor.dart:898"
  },
  "sf83143ae23": "Room temperature sensor",
  "@sf83143ae23": {
   "description": "fi: Huoneen lämpöanturi",
-  "x-where": "ui/tile_editor.dart:914"
+  "x-where": "ui/tile_editor.dart:915"
  },
  "s19485c79b2": "None",
  "@s19485c79b2": {
   "description": "fi: Ei valittu",
-  "x-where": "ui/tile_editor.dart:922"
+  "x-where": "ui/tile_editor.dart:923"
  },
  "s0483226428": "Choose a temperature sensor",
  "@s0483226428": {
   "description": "fi: Valitse lämpöanturi",
-  "x-where": "ui/tile_editor.dart:936"
+  "x-where": "ui/tile_editor.dart:937"
  },
  "sf78aafd0ec": "State names",
  "@sf78aafd0ec": {
   "description": "fi: Tilojen nimet",
-  "x-where": "ui/tile_editor.dart:1011"
+  "x-where": "ui/tile_editor.dart:1012"
  },
  "s4aae179c52": "0=Off;1=Home;2=Away",
  "@s4aae179c52": {
   "description": "fi: 0=Pois;1=Kotona;2=Poissa",
-  "x-where": "ui/tile_editor.dart:1012"
+  "x-where": "ui/tile_editor.dart:1013"
  },
  "s1c72b8c56a": "Trend length",
  "@s1c72b8c56a": {
   "description": "fi: Trendin pituus",
-  "x-where": "ui/tile_editor.dart:1030"
+  "x-where": "ui/tile_editor.dart:1031"
  },
  "s6bb0c0c7e3": "Gauge minimum",
  "@s6bb0c0c7e3": {
   "description": "fi: Mittarin minimi",
-  "x-where": "ui/tile_editor.dart:1066"
+  "x-where": "ui/tile_editor.dart:1067"
  },
  "sa444aab286": "Automatic",
  "@sa444aab286": {
   "description": "fi: Automaattinen",
-  "x-where": "ui/tile_editor.dart:1071"
+  "x-where": "ui/tile_editor.dart:1072"
  },
  "sbf29caff87": "Gauge maximum",
  "@sbf29caff87": {
   "description": "fi: Mittarin maksimi",
-  "x-where": "ui/tile_editor.dart:1090"
+  "x-where": "ui/tile_editor.dart:1091"
  },
  "sea30815e6a": "Technical tile settings appear when you turn on \"Advanced\" in Settings.",
  "@sea30815e6a": {
   "description": "fi: Ruudun tekniset asetukset (mistä tila luetaan, mitä komento lähettää) näkyvät, kun otat Asetuksista käyttöön \"Edistyneet",
-  "x-where": "ui/tile_editor.dart:1109"
+  "x-where": "ui/tile_editor.dart:1110"
  },
  "s382afc832f": "State source",
  "@s382afc832f": {
   "description": "fi: Tilan luku",
-  "x-where": "ui/tile_editor.dart:1122"
+  "x-where": "ui/tile_editor.dart:1123"
  },
  "s581aee3e96": "Optional: where the current state is read from.",
  "@s581aee3e96": {
   "description": "fi: Valinnainen: mistä nykyinen tila luetaan.",
-  "x-where": "ui/tile_editor.dart:1124"
+  "x-where": "ui/tile_editor.dart:1125"
  },
  "s3adc51170c": "Raw combination (Advanced)",
  "@s3adc51170c": {
   "description": "fi: Raaka yhdistelmä (Edistyneet)",
-  "x-where": "ui/tile_editor.dart:1159"
+  "x-where": "ui/tile_editor.dart:1160"
  },
  "s5f542e17e2": "⚠ Every tile type is allowed on every connection. A wrong combination can show misleading data, e.g. \"On\" for the electricity price.",
  "@s5f542e17e2": {
   "description": "fi: ⚠ Kaikki ruututyypit sallitaan kaikille yhteyksille. Väärä yhdistelmä voi näyttää harhaanjohtavaa tietoa, esim. \"Päällä\"",
-  "x-where": "ui/tile_editor.dart:1167"
+  "x-where": "ui/tile_editor.dart:1168"
  },
  "scb988b1a4a": "Off: only the tile types the connection supports.",
  "@scb988b1a4a": {
   "description": "fi: Pois: vain yhteyden tukemat ruututyypit.",
-  "x-where": "ui/tile_editor.dart:1172"
+  "x-where": "ui/tile_editor.dart:1173"
  },
  "se6b18b17d9": "Poll interval (s, 0 = none)",
  "@se6b18b17d9": {
   "description": "fi: Päivitysväli (s, 0 = ei kyselyä)",
-  "x-where": "ui/tile_editor.dart:1181"
+  "x-where": "ui/tile_editor.dart:1182"
  },
  "s01f2b1ee0c": "MQTT, Home Assistant and WebSocket update live without polling.",
  "@s01f2b1ee0c": {
   "description": "fi: MQTT, Home Assistant ja WebSocket päivittyvät reaaliajassa ilman kyselyä.",
-  "x-where": "ui/tile_editor.dart:1188"
+  "x-where": "ui/tile_editor.dart:1189"
  },
  "s937448ecf5": "Test read",
  "@s937448ecf5": {
   "description": "fi: Testaa luku",
-  "x-where": "ui/tile_editor.dart:1201"
+  "x-where": "ui/tile_editor.dart:1202"
  },
  "s5cbdea7f7e": "Display",
  "@s5cbdea7f7e": {
   "description": "fi: Näyttö",
-  "x-where": "ui/tile_editor.dart:1223"
+  "x-where": "ui/tile_editor.dart:1224"
  },
  "se6af4b33df": "Unit",
  "@se6af4b33df": {
   "description": "fi: Yksikkö",
-  "x-where": "ui/tile_editor.dart:1231"
+  "x-where": "ui/tile_editor.dart:1232"
  },
  "sd5498697da": "Decimals",
  "@sd5498697da": {
   "description": "fi: Desimaalit",
-  "x-where": "ui/tile_editor.dart:1240"
+  "x-where": "ui/tile_editor.dart:1241"
  },
  "s4f7007db78": "Value names",
  "@s4f7007db78": {
   "description": "fi: Arvojen nimet",
-  "x-where": "ui/tile_editor.dart:1253"
+  "x-where": "ui/tile_editor.dart:1254"
  },
  "s0c12fda7ca": "Toggle commands",
  "@s0c12fda7ca": {
   "description": "fi: Kytkimen komennot",
-  "x-where": "ui/tile_editor.dart:1269"
+  "x-where": "ui/tile_editor.dart:1270"
  },
  "s3a9d9e16ef": "\"On\" values (comma separated, empty = auto)",
  "@s3a9d9e16ef": {
   "description": "fi: \"Päällä\"-arvot (pilkuin, tyhjä = automaattinen)",
-  "x-where": "ui/tile_editor.dart:1275"
+  "x-where": "ui/tile_editor.dart:1276"
  },
  "s1509c5a2a6": "ON command",
  "@s1509c5a2a6": {
   "description": "fi: PÄÄLLE-komento",
-  "x-where": "ui/tile_editor.dart:1285"
+  "x-where": "ui/tile_editor.dart:1286"
  },
  "s2a1e131afd": "OFF command",
  "@s2a1e131afd": {
   "description": "fi: POIS-komento",
-  "x-where": "ui/tile_editor.dart:1291"
+  "x-where": "ui/tile_editor.dart:1292"
  },
  "s0201de52c0": "'{{value}} in the command is replaced by the slider value.'",
  "@s0201de52c0": {
   "description": "fi: Komennossa {{value}} korvataan säätimen arvolla.",
-  "x-where": "ui/tile_editor.dart:1301"
+  "x-where": "ui/tile_editor.dart:1302"
  },
  "sc30c9a7e51": "Step",
  "@sc30c9a7e51": {
   "description": "fi: Askel",
-  "x-where": "ui/tile_editor.dart:1329"
+  "x-where": "ui/tile_editor.dart:1330"
  },
  "s4d6451a63a": "Set command",
  "@s4d6451a63a": {
   "description": "fi: Asetuskomento",
-  "x-where": "ui/tile_editor.dart:1339"
+  "x-where": "ui/tile_editor.dart:1340"
  },
  "sa4082e1a79": "Commands (run in order)",
  "@sa4082e1a79": {
   "description": "fi: Komennot (suoritetaan järjestyksessä)",
-  "x-where": "ui/tile_editor.dart:1348"
+  "x-where": "ui/tile_editor.dart:1349"
  },
  "s467488e572": "A shortcut can control several devices in sequence, with delays.",
  "@s467488e572": {
   "description": "fi: Pikakomento voi ohjata useaa laitetta peräkkäin, viiveillä.",
-  "x-where": "ui/tile_editor.dart:1353"
+  "x-where": "ui/tile_editor.dart:1354"
  },
  "sad43973fb3": "Add command",
  "@sad43973fb3": {
   "description": "fi: Lisää komento",
-  "x-where": "ui/tile_editor.dart:1384"
+  "x-where": "ui/tile_editor.dart:1385"
  },
  "sdaef43c622": "Ask for confirmation",
  "@sdaef43c622": {
   "description": "fi: Kysy vahvistus ennen komentoa",
-  "x-where": "ui/tile_editor.dart:1391"
+  "x-where": "ui/tile_editor.dart:1392"
  },
  "s3342dd4e1e": "New card",
  "@s3342dd4e1e": {
   "description": "fi: Uusi kortti",
-  "x-where": "ui/tile_editor.dart:1421"
+  "x-where": "ui/tile_editor.dart:1422"
  },
  "s1414be92a7": "Edit card",
  "@s1414be92a7": {
   "description": "fi: Muokkaa korttia",
-  "x-where": "ui/tile_editor.dart:1421"
+  "x-where": "ui/tile_editor.dart:1422"
  },
  "sa42850b689": "Heading card",
  "@sa42850b689": {
   "description": "fi: Otsikkokortti",
-  "x-where": "ui/tile_editor.dart:1434"
+  "x-where": "ui/tile_editor.dart:1435"
  },
  "s2f8764bd53": "Text card",
  "@s2f8764bd53": {
   "description": "fi: Tekstikortti",
-  "x-where": "ui/tile_editor.dart:1435"
+  "x-where": "ui/tile_editor.dart:1436"
  },
  "sa5f6aa94e9": "Picture card",
  "@sa5f6aa94e9": {
   "description": "fi: Kuvakortti",
-  "x-where": "ui/tile_editor.dart:1436"
+  "x-where": "ui/tile_editor.dart:1437"
  },
  "s81d473206e": "Calendar card",
  "@s81d473206e": {
   "description": "fi: Kalenterikortti",
-  "x-where": "ui/tile_editor.dart:1438"
+  "x-where": "ui/tile_editor.dart:1439"
  },
  "s785c5b03d1": "Map card",
  "@s785c5b03d1": {
   "description": "fi: Karttakortti",
-  "x-where": "ui/tile_editor.dart:1439"
+  "x-where": "ui/tile_editor.dart:1440"
  },
  "sa126afb25b": "Date card",
  "@sa126afb25b": {
   "description": "fi: Päiväyskortti",
-  "x-where": "ui/tile_editor.dart:1440"
+  "x-where": "ui/tile_editor.dart:1441"
  },
  "s607e2035f3": "Clock card",
  "@s607e2035f3": {
   "description": "fi: Kellokortti",
-  "x-where": "ui/tile_editor.dart:1441"
+  "x-where": "ui/tile_editor.dart:1442"
  },
  "sd98ddbc81f": "Task list card",
  "@sd98ddbc81f": {
   "description": "fi: Tehtävälistakortti",
-  "x-where": "ui/tile_editor.dart:1445"
- },
- "sb727b512bb": "Card",
- "@sb727b512bb": {
-  "description": "fi: Kortti",
-  "x-where": "ui/tile_editor.dart:1451"
+  "x-where": "ui/tile_editor.dart:1446"
  },
  "s91fdb9d7aa": "Shows a heading among the room’s devices and cards.",
  "@s91fdb9d7aa": {
   "description": "fi: Näyttää otsikon huoneen laitteiden ja korttien joukossa.",
-  "x-where": "ui/tile_editor.dart:1455"
+  "x-where": "ui/tile_editor.dart:1456"
  },
  "s6b59142ac0": "Write a note or instructions for this room. You can use **bold** text and - list items.",
  "@s6b59142ac0": {
   "description": "fi: Kirjoita huoneeseen oma ohje tai viesti. Voit käyttää **lihavoitua** tekstiä ja luettelomerkkiä -.",
-  "x-where": "ui/tile_editor.dart:1456"
+  "x-where": "ui/tile_editor.dart:1457"
  },
  "se25e1a6068": "Show an image from a web address. The link is optional; the accessible name describes the image to screen readers.",
  "@se25e1a6068": {
   "description": "fi: Näytä kuva verkko-osoitteesta. Linkki on valinnainen; saavutettava nimi kertoo kuvan sisällön ruudunlukijalle.",
-  "x-where": "ui/tile_editor.dart:1457"
+  "x-where": "ui/tile_editor.dart:1458"
  },
  "s366ff7c3a2": "The page is embedded in the web version. The PC and Android apps open it in a browser. Some sites block embedding.",
  "@s366ff7c3a2": {
   "description": "fi: Sivu näytetään upotettuna verkkoversiossa. PC- ja Android-sovelluksessa se avataan selaimessa. Osa sivuista estää upotta",
-  "x-where": "ui/tile_editor.dart:1458"
+  "x-where": "ui/tile_editor.dart:1459"
  },
  "s63e9ae10d5": "Add dated events here. This is a Molaplan event list; Home Assistant calendars are not imported automatically yet.",
  "@s63e9ae10d5": {
   "description": "fi: Lisää tapahtumat päivämäärineen. Tämä on Molaplanin oma tapahtumalista; Home Assistantin kalentereita ei vielä haeta aut",
-  "x-where": "ui/tile_editor.dart:1459"
+  "x-where": "ui/tile_editor.dart:1460"
  },
  "s37c0788d90": "Show an OpenStreetMap from coordinates. Tapping opens the map in a browser.",
  "@s37c0788d90": {
   "description": "fi: Näytä OpenStreetMap-kartta koordinaateista. Napautus avaa kartan selaimessa.",
-  "x-where": "ui/tile_editor.dart:1460"
+  "x-where": "ui/tile_editor.dart:1461"
  },
  "s5d58bb825d": "The date updates automatically.",
  "@s5d58bb825d": {
   "description": "fi: Päivämäärä päivittyy automaattisesti.",
-  "x-where": "ui/tile_editor.dart:1461"
+  "x-where": "ui/tile_editor.dart:1462"
  },
  "sbe8755e935": "The time updates automatically.",
  "@sbe8755e935": {
   "description": "fi: Kellonaika päivittyy automaattisesti.",
-  "x-where": "ui/tile_editor.dart:1462"
+  "x-where": "ui/tile_editor.dart:1463"
  },
  "se0221dcc14": "A large time, date and greeting that fill the card. Made for a wall display.",
  "@se0221dcc14": {
   "description": "fi: Iso kellonaika, päivämäärä ja tervehdys koko kortin kokoisena. Sopii seinänäytölle.",
-  "x-where": "ui/tile_editor.dart:1463"
+  "x-where": "ui/tile_editor.dart:1464"
  },
  "s7411c25e10": "Choose devices whose state is shown side by side in one row.",
  "@s7411c25e10": {
   "description": "fi: Valitse laitteet, joiden tila näytetään vierekkäin yhdellä rivillä.",
-  "x-where": "ui/tile_editor.dart:1464"
+  "x-where": "ui/tile_editor.dart:1465"
  },
  "sd20542d7d0": "Choose switches, lights and buttons shown as large quick buttons.",
  "@sd20542d7d0": {
   "description": "fi: Valitse kytkimet, valot ja painikkeet, jotka näytetään isoina pikapainikkeina.",
-  "x-where": "ui/tile_editor.dart:1465"
+  "x-where": "ui/tile_editor.dart:1466"
  },
  "s2f2c7b394d": "Edit task names here. Completed tasks are saved and sync to your other devices.",
  "@s2f2c7b394d": {
   "description": "fi: Muokkaa tehtävien nimiä tässä. Valmiiksi merkityt tehtävät tallentuvat ja näkyvät muilla laitteillasi.",
-  "x-where": "ui/tile_editor.dart:1466"
+  "x-where": "ui/tile_editor.dart:1467"
  },
  "sfb9c06052c": "Choose the devices for this group. Only selected devices move into this row; the rest of the dashboard stays as it is.",
  "@sfb9c06052c": {
   "description": "fi: Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän riviin; muu näkymä pysyy ennallaan.",
-  "x-where": "ui/tile_editor.dart:1467"
+  "x-where": "ui/tile_editor.dart:1468"
  },
  "s13996c0f8d": "Choose the devices for this group. Only selected devices move into this column; the rest of the dashboard stays as it is.",
  "@s13996c0f8d": {
   "description": "fi: Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän sarakkeeseen; muu näkymä pysyy ennallaan.",
-  "x-where": "ui/tile_editor.dart:1468"
+  "x-where": "ui/tile_editor.dart:1469"
  },
  "s1a55230944": "Choose the devices for this group. Only selected devices move into this grid; the rest of the dashboard stays as it is.",
  "@s1a55230944": {
   "description": "fi: Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän ruudukkoon; muu näkymä pysyy ennallaan.",
-  "x-where": "ui/tile_editor.dart:1469"
+  "x-where": "ui/tile_editor.dart:1470"
  },
  "s8487203578": "Show the selected devices and their states in a compact list. Only selected devices appear in this card.",
  "@s8487203578": {
   "description": "fi: Näytä valitut laitteet ja niiden tilat tiiviinä listana. Vain valitut laitteet näkyvät tässä kortissa.",
-  "x-where": "ui/tile_editor.dart:1470"
+  "x-where": "ui/tile_editor.dart:1471"
  },
  "sc2f02e074c": "Choose devices and show only those that are on, off, or all of them. The filter updates live.",
  "@sc2f02e074c": {
   "description": "fi: Valitse laitteet ja näytä niistä vain päällä olevat, pois olevat tai kaikki. Tila päivittyy heti.",
-  "x-where": "ui/tile_editor.dart:1471"
+  "x-where": "ui/tile_editor.dart:1472"
  },
  "sc61c1e8420": "Choose a device whose state controls visibility, then the cards shown only while the condition matches.",
  "@sc61c1e8420": {
   "description": "fi: Valitse laite, jonka tila ohjaa näkymistä, ja kortit, jotka näytetään vain ehdon täyttyessä.",
-  "x-where": "ui/tile_editor.dart:1472"
+  "x-where": "ui/tile_editor.dart:1473"
  },
  "s8a71ba16ad": "Show the date",
  "@s8a71ba16ad": {
   "description": "fi: Näytä päivämäärä",
-  "x-where": "ui/tile_editor.dart:1487"
+  "x-where": "ui/tile_editor.dart:1488"
  },
  "s9a903f3931": "Show a greeting (good morning…)",
  "@s9a903f3931": {
   "description": "fi: Näytä tervehdys (huomenta, iltaa…)",
-  "x-where": "ui/tile_editor.dart:1494"
+  "x-where": "ui/tile_editor.dart:1495"
  },
  "s9471ee2f20": "Show seconds",
  "@s9471ee2f20": {
   "description": "fi: Näytä sekunnit",
-  "x-where": "ui/tile_editor.dart:1501"
+  "x-where": "ui/tile_editor.dart:1502"
  },
  "s068aaad7a3": "Show devices whose state is",
  "@s068aaad7a3": {
   "description": "fi: Näytä laitteet, joiden tila on",
-  "x-where": "ui/tile_editor.dart:1508"
+  "x-where": "ui/tile_editor.dart:1509"
  },
  "s0872515cb6": "Devices without a state appear only when All is selected.",
  "@s0872515cb6": {
   "description": "fi: Laite ilman tilatietoa näkyy vain valinnalla Kaikki.",
-  "x-where": "ui/tile_editor.dart:1526"
+  "x-where": "ui/tile_editor.dart:1527"
  },
  "se755440f73": "Condition device",
  "@se755440f73": {
   "description": "fi: Ehdon laite",
-  "x-where": "ui/tile_editor.dart:1540"
+  "x-where": "ui/tile_editor.dart:1541"
  },
  "s0990eb3da4": "Choose a device from this dashboard",
  "@s0990eb3da4": {
   "description": "fi: Valitse laite tästä näkymästä",
-  "x-where": "ui/tile_editor.dart:1541"
+  "x-where": "ui/tile_editor.dart:1542"
  },
  "sd435a92e94": "Which device state should be checked?",
  "@sd435a92e94": {
   "description": "fi: Minkä laitteen tilaa seurataan?",
-  "x-where": "ui/tile_editor.dart:1548"
+  "x-where": "ui/tile_editor.dart:1549"
  },
  "s32c0e8f31f": "On / active",
  "@s32c0e8f31f": {
   "description": "fi: Päällä / aktiivinen",
-  "x-where": "ui/tile_editor.dart:1560"
+  "x-where": "ui/tile_editor.dart:1561"
  },
  "s7497a33f14": "Off / clear",
  "@s7497a33f14": {
   "description": "fi: Pois / rauhallinen",
-  "x-where": "ui/tile_editor.dart:1561"
+  "x-where": "ui/tile_editor.dart:1562"
  },
  "s36f099fbcd": "Equals",
  "@s36f099fbcd": {
   "description": "fi: Täsmälleen",
-  "x-where": "ui/tile_editor.dart:1562"
+  "x-where": "ui/tile_editor.dart:1563"
  },
  "s884c36960c": "Exact device state",
  "@s884c36960c": {
   "description": "fi: Laitteen tarkka tila",
-  "x-where": "ui/tile_editor.dart:1577"
+  "x-where": "ui/tile_editor.dart:1578"
  },
  "sb6ee8e8ad3": "Enter the raw device state, e.g. armed_away or 23.5.",
  "@sb6ee8e8ad3": {
   "description": "fi: Kirjoita laitteen raaka tila, esim. armed_away tai 23.5.",
-  "x-where": "ui/tile_editor.dart:1578"
+  "x-where": "ui/tile_editor.dart:1579"
  },
  "s1d8e549e3b": "Cards in this group",
  "@s1d8e549e3b": {
   "description": "fi: Kortit tässä ryhmässä",
-  "x-where": "ui/tile_editor.dart:1612"
+  "x-where": "ui/tile_editor.dart:1613"
  },
  "s50fae78dc2": "Choose cards or add a new one.",
  "@s50fae78dc2": {
   "description": "fi: Valitse kortit tai lisää uusi.",
-  "x-where": "ui/tile_editor.dart:1613"
+  "x-where": "ui/tile_editor.dart:1614"
  },
  "sc1950a9c6d": "Choose cards for this group",
  "@sc1950a9c6d": {
   "description": "fi: Valitse kortit tähän ryhmään",
-  "x-where": "ui/tile_editor.dart:1619"
+  "x-where": "ui/tile_editor.dart:1620"
  },
  "s50966c9ea0": "{p0} cards · Edit group contents",
  "@s50966c9ea0": {
   "description": "fi: {p0} korttia · Muokkaa ryhmän sisältöä",
-  "x-where": "ui/tile_editor.dart:1635",
+  "x-where": "ui/tile_editor.dart:1636",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -8105,107 +8165,107 @@
  "s91497b0d2a": "Find and add a device",
  "@s91497b0d2a": {
   "description": "fi: Etsi ja lisää laite",
-  "x-where": "ui/tile_editor.dart:1643"
+  "x-where": "ui/tile_editor.dart:1644"
  },
  "s090711d932": "Add a card to this group",
  "@s090711d932": {
   "description": "fi: Lisää kortti tähän ryhmään",
-  "x-where": "ui/tile_editor.dart:1649"
+  "x-where": "ui/tile_editor.dart:1650"
  },
  "s47561abf6a": "Add a grid or stack",
  "@s47561abf6a": {
   "description": "fi: Lisää ruudukko tai pino",
-  "x-where": "ui/tile_editor.dart:1655"
+  "x-where": "ui/tile_editor.dart:1656"
  },
  "s5afe0c19a3": "Image URL",
  "@s5afe0c19a3": {
   "description": "fi: Kuvan URL-osoite",
-  "x-where": "ui/tile_editor.dart:1669"
+  "x-where": "ui/tile_editor.dart:1670"
  },
  "sfec9f6c969": "The image must be reachable over the network from this device.",
  "@sfec9f6c969": {
   "description": "fi: Kuvan pitää olla saatavilla tällä laitteella verkon kautta.",
-  "x-where": "ui/tile_editor.dart:1671"
+  "x-where": "ui/tile_editor.dart:1672"
  },
  "s2fa67dc86b": "Tap link (optional)",
  "@s2fa67dc86b": {
   "description": "fi: Avattava linkki (valinnainen)",
-  "x-where": "ui/tile_editor.dart:1680"
+  "x-where": "ui/tile_editor.dart:1681"
  },
  "sddfc724cfd": "Tapping the image opens this address.",
  "@sddfc724cfd": {
   "description": "fi: Kuvan napautus avaa tämän osoitteen.",
-  "x-where": "ui/tile_editor.dart:1682"
+  "x-where": "ui/tile_editor.dart:1683"
  },
  "sb61d806368": "Accessible image name",
  "@sb61d806368": {
   "description": "fi: Kuvan saavutettava nimi",
-  "x-where": "ui/tile_editor.dart:1691"
+  "x-where": "ui/tile_editor.dart:1692"
  },
  "s83d03aa9f1": "Briefly describe the image. The card title is used if this is empty.",
  "@s83d03aa9f1": {
   "description": "fi: Kerro lyhyesti, mitä kuvassa näkyy. Tyhjänä käytetään kortin nimeä.",
-  "x-where": "ui/tile_editor.dart:1692"
+  "x-where": "ui/tile_editor.dart:1693"
  },
  "s09a3a9aab6": "Preview",
  "@s09a3a9aab6": {
   "description": "fi: Esikatselu",
-  "x-where": "ui/tile_editor.dart:1696"
+  "x-where": "ui/tile_editor.dart:1697"
  },
  "s020f3107b4": "Page URL",
  "@s020f3107b4": {
   "description": "fi: Sivun URL-osoite",
-  "x-where": "ui/tile_editor.dart:1710"
+  "x-where": "ui/tile_editor.dart:1711"
  },
  "s221e2d1e6b": "Only http and https addresses are allowed.",
  "@s221e2d1e6b": {
   "description": "fi: Vain http- ja https-osoitteet sallitaan.",
-  "x-where": "ui/tile_editor.dart:1712"
+  "x-where": "ui/tile_editor.dart:1713"
  },
  "s3509346d34": "Location coordinates",
  "@s3509346d34": {
   "description": "fi: Sijainnin koordinaatit",
-  "x-where": "ui/tile_editor.dart:1718"
+  "x-where": "ui/tile_editor.dart:1719"
  },
  "s268d0aa174": "Latitude",
  "@s268d0aa174": {
   "description": "fi: Leveysaste",
-  "x-where": "ui/tile_editor.dart:1724"
+  "x-where": "ui/tile_editor.dart:1725"
  },
  "sb52bd4b04a": "Longitude",
  "@sb52bd4b04a": {
   "description": "fi: Pituusaste",
-  "x-where": "ui/tile_editor.dart:1730"
+  "x-where": "ui/tile_editor.dart:1731"
  },
  "s8136103ea0": "You can get coordinates from a map service. The location is not inferred from a device.",
  "@s8136103ea0": {
   "description": "fi: Voit hakea koordinaatit karttapalvelusta. Sijaintia ei päätellä laitteesta.",
-  "x-where": "ui/tile_editor.dart:1734"
+  "x-where": "ui/tile_editor.dart:1735"
  },
  "sf38dea1121": "Events",
  "@sf38dea1121": {
   "description": "fi: Tapahtumat",
-  "x-where": "ui/tile_editor.dart:1744"
+  "x-where": "ui/tile_editor.dart:1745"
  },
  "sfc8151ffc9": "One event per line in the format YYYY-MM-DD | name.",
  "@sfc8151ffc9": {
   "description": "fi: Yksi tapahtuma riville muodossa VVVV-KK-PP | nimi.",
-  "x-where": "ui/tile_editor.dart:1746"
+  "x-where": "ui/tile_editor.dart:1747"
  },
  "se3f47dac5d": "Write here…",
  "@se3f47dac5d": {
   "description": "fi: Kirjoita tähän…",
-  "x-where": "ui/tile_editor.dart:1759"
+  "x-where": "ui/tile_editor.dart:1760"
  },
  "s65bddc5f96": "Add tasks here. You can mark them complete later on the dashboard.",
  "@s65bddc5f96": {
   "description": "fi: Lisää tehtävät. Voit merkitä ne myöhemmin valmiiksi näkymässä.",
-  "x-where": "ui/tile_editor.dart:1767"
+  "x-where": "ui/tile_editor.dart:1768"
  },
  "s8a313cdd8b": "Task {p0}",
  "@s8a313cdd8b": {
   "description": "fi: Tehtävä {p0}",
-  "x-where": "ui/tile_editor.dart:1782",
+  "x-where": "ui/tile_editor.dart:1783",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -8215,307 +8275,307 @@
  "s8ff25496d5": "Remove task",
  "@s8ff25496d5": {
   "description": "fi: Poista tehtävä",
-  "x-where": "ui/tile_editor.dart:1789"
+  "x-where": "ui/tile_editor.dart:1790"
  },
  "s8a4fed9a1e": "Add task",
  "@s8a4fed9a1e": {
   "description": "fi: Lisää tehtävä",
-  "x-where": "ui/tile_editor.dart:1806"
+  "x-where": "ui/tile_editor.dart:1807"
  },
  "s98a57ce525": "Enter an image URL to preview it.",
  "@s98a57ce525": {
   "description": "fi: Lisää kuvan URL-osoite esikatselua varten.",
-  "x-where": "ui/tile_editor.dart:1820"
+  "x-where": "ui/tile_editor.dart:1821"
  },
  "s8daad6220b": "Power use",
  "@s8daad6220b": {
   "description": "fi: Kulutus",
-  "x-where": "ui/tile_editor.dart:1886"
+  "x-where": "ui/tile_editor.dart:1887"
  },
  "s32f3e14297": "Used by the energy flow and energy tracking when the device has no power reading of its own.",
  "@s32f3e14297": {
   "description": "fi: Energiavirta- ja energiaseuranta käyttävät tätä, kun laitteella ei ole omaa tehomittausta.",
-  "x-where": "ui/tile_editor.dart:1887"
+  "x-where": "ui/tile_editor.dart:1888"
  },
  "sdb421f416a": "Automatic (constant)",
  "@sdb421f416a": {
   "description": "fi: Automaattinen (vakio)",
-  "x-where": "ui/tile_editor.dart:1900"
+  "x-where": "ui/tile_editor.dart:1901"
  },
  "s786bfe3da8": "Automatic (variable)",
  "@s786bfe3da8": {
   "description": "fi: Automaattinen (muuttuva)",
-  "x-where": "ui/tile_editor.dart:1901"
+  "x-where": "ui/tile_editor.dart:1902"
  },
  "sff135454cc": "Constant power",
  "@sff135454cc": {
   "description": "fi: Vakioteho",
-  "x-where": "ui/tile_editor.dart:1910"
+  "x-where": "ui/tile_editor.dart:1911"
  },
  "s3a93ea412d": "Variable power",
  "@s3a93ea412d": {
   "description": "fi: Muuttuva teho",
-  "x-where": "ui/tile_editor.dart:1914"
+  "x-where": "ui/tile_editor.dart:1915"
  },
  "s7e84a42a54": "Nominal power (W)",
  "@s7e84a42a54": {
   "description": "fi: Nimellisteho (W)",
-  "x-where": "ui/tile_editor.dart:1928"
+  "x-where": "ui/tile_editor.dart:1929"
  },
  "s2819df9628": "e.g. 2000",
  "@s2819df9628": {
   "description": "fi: esim. 2000",
-  "x-where": "ui/tile_editor.dart:1929"
+  "x-where": "ui/tile_editor.dart:1930"
  },
  "s4eda7736bd": "While the device is on, its use is estimated as this power (e.g. a heater, sauna, pump or lights). The estimate shows with ≈ and is logged as an estimate.",
  "@s4eda7736bd": {
   "description": "fi: Kun laite on päällä, sen kulutukseksi arvioidaan tämä teho (esim. lämmitin, sauna, pumppu, valot). Arvio näkyy ≈-merkill",
-  "x-where": "ui/tile_editor.dart:1939"
+  "x-where": "ui/tile_editor.dart:1940"
  },
  "s83db0a9f12": "A variable-power device (e.g. a heat pump, inverter or charger) is not estimated by hand because its power varies. Use the device''s own power reading or a separate meter.",
  "@s83db0a9f12": {
   "description": "fi: Muuttuvatehoisen laitteen (esim. lämpöpumppu, invertteri, latausasema) kulutusta ei arvioida käsin, koska teho vaihtelee",
-  "x-where": "ui/tile_editor.dart:1949"
+  "x-where": "ui/tile_editor.dart:1950"
  },
  "s5210a5ad23": "Connection",
  "@s5210a5ad23": {
   "description": "fi: Yhteys",
-  "x-where": "ui/tile_editor.dart:2050"
+  "x-where": "ui/tile_editor.dart:2051"
  },
  "s776d8b06bf": "New connection",
  "@s776d8b06bf": {
   "description": "fi: Uusi yhteys",
-  "x-where": "ui/tile_editor.dart:2071"
+  "x-where": "ui/tile_editor.dart:2072"
  },
  "s96705fc3df": "Command sent",
  "@s96705fc3df": {
   "description": "fi: Komento lähetetty",
-  "x-where": "ui/tile_editor.dart:2116"
+  "x-where": "ui/tile_editor.dart:2117"
  },
  "sb41db1e809": "Try",
  "@sb41db1e809": {
   "description": "fi: Kokeile",
-  "x-where": "ui/tile_editor.dart:2130"
+  "x-where": "ui/tile_editor.dart:2131"
  },
  "s77d2309fd5": "Delay before (ms)",
  "@s77d2309fd5": {
   "description": "fi: Viive ennen (ms)",
-  "x-where": "ui/tile_editor.dart:2161"
+  "x-where": "ui/tile_editor.dart:2162"
  },
  "sd7314e8237": "Display",
  "@sd7314e8237": {
   "description": "fi: Näyttötapa",
-  "x-where": "ui/tile_editor.dart:2207"
+  "x-where": "ui/tile_editor.dart:2208"
  },
  "sc18ac46162": "Bars",
  "@sc18ac46162": {
   "description": "fi: Pylväät",
-  "x-where": "ui/tile_editor.dart:2212"
+  "x-where": "ui/tile_editor.dart:2213"
  },
  "sc0e069225b": "Trend + Now line",
  "@sc0e069225b": {
   "description": "fi: Trendi + Nyt-viiva",
-  "x-where": "ui/tile_editor.dart:2213"
+  "x-where": "ui/tile_editor.dart:2214"
  },
  "s07647fa07d": "Range",
  "@s07647fa07d": {
   "description": "fi: Aikaväli",
-  "x-where": "ui/tile_editor.dart:2226"
+  "x-where": "ui/tile_editor.dart:2227"
  },
  "sbf6aaf9bb8": "Resolution",
  "@sbf6aaf9bb8": {
   "description": "fi: Tarkkuus",
-  "x-where": "ui/tile_editor.dart:2235"
+  "x-where": "ui/tile_editor.dart:2236"
  },
  "sd032c3efec": "Auto",
  "@sd032c3efec": {
   "description": "fi: Auto",
-  "x-where": "ui/tile_editor.dart:2240"
+  "x-where": "ui/tile_editor.dart:2241"
  },
  "sa6dc2ff399": "15 min",
  "@sa6dc2ff399": {
   "description": "fi: 15 min",
-  "x-where": "ui/tile_editor.dart:2241"
+  "x-where": "ui/tile_editor.dart:2242"
  },
  "s96093c8f41": "1 h",
  "@s96093c8f41": {
   "description": "fi: 1 h",
-  "x-where": "ui/tile_editor.dart:2242"
+  "x-where": "ui/tile_editor.dart:2243"
  },
  "s0a3e006fda": "Colouring",
  "@s0a3e006fda": {
   "description": "fi: Väritys",
-  "x-where": "ui/tile_editor.dart:2248"
+  "x-where": "ui/tile_editor.dart:2249"
  },
  "sb6bfec83a2": "Relative (day min–max)",
  "@sb6bfec83a2": {
   "description": "fi: Suhteellinen (päivän min–max)",
-  "x-where": "ui/tile_editor.dart:2256"
+  "x-where": "ui/tile_editor.dart:2257"
  },
  "sd13fe2ac25": "Absolute thresholds",
  "@sd13fe2ac25": {
   "description": "fi: Kiinteät rajat",
-  "x-where": "ui/tile_editor.dart:2262"
+  "x-where": "ui/tile_editor.dart:2263"
  },
  "s717db0e103": "Fixed colour",
  "@s717db0e103": {
   "description": "fi: Yksi väri",
-  "x-where": "ui/tile_editor.dart:2263"
+  "x-where": "ui/tile_editor.dart:2264"
  },
  "sdc398885dc": "Advanced settings",
  "@sdc398885dc": {
   "description": "fi: Lisäasetukset",
-  "x-where": "ui/tile_editor.dart:2290"
+  "x-where": "ui/tile_editor.dart:2291"
  },
  "s8feeef3110": "Show tomorrow when available",
  "@s8feeef3110": {
   "description": "fi: Näytä huomenna kun saatavilla",
-  "x-where": "ui/tile_editor.dart:2298"
+  "x-where": "ui/tile_editor.dart:2299"
  },
  "sad692e6ae5": "Tomorrow''s prices appear by themselves once published (around 14:00).",
  "@sad692e6ae5": {
   "description": "fi: Huomisen hinnat tulevat näkyviin itsestään, kun ne julkaistaan (n. klo 14).",
-  "x-where": "ui/tile_editor.dart:2305"
+  "x-where": "ui/tile_editor.dart:2306"
  },
  "s3221d2c8b7": "Bar width",
  "@s3221d2c8b7": {
   "description": "fi: Pylvään leveys",
-  "x-where": "ui/tile_editor.dart:2315"
+  "x-where": "ui/tile_editor.dart:2316"
  },
  "s2c890951b7": "Thin",
  "@s2c890951b7": {
   "description": "fi: Ohut",
-  "x-where": "ui/tile_editor.dart:2323"
+  "x-where": "ui/tile_editor.dart:2324"
  },
  "s0223c26f61": "Medium",
  "@s0223c26f61": {
   "description": "fi: Keskitaso",
-  "x-where": "ui/tile_editor.dart:2324"
+  "x-where": "ui/tile_editor.dart:2325"
  },
  "se6264a30f1": "Space between bars",
  "@se6264a30f1": {
   "description": "fi: Pylväiden väli",
-  "x-where": "ui/tile_editor.dart:2333"
+  "x-where": "ui/tile_editor.dart:2334"
  },
  "s93a0675c8f": "None",
  "@s93a0675c8f": {
   "description": "fi: Ei väliä",
-  "x-where": "ui/tile_editor.dart:2340"
+  "x-where": "ui/tile_editor.dart:2341"
  },
  "s124beecddd": "Thin gap",
  "@s124beecddd": {
   "description": "fi: Ohut väli",
-  "x-where": "ui/tile_editor.dart:2341"
+  "x-where": "ui/tile_editor.dart:2342"
  },
  "saca843874b": "Between hours",
  "@saca843874b": {
   "description": "fi: Tuntien välissä",
-  "x-where": "ui/tile_editor.dart:2342"
+  "x-where": "ui/tile_editor.dart:2343"
  },
  "s4b97930585": "Min and max markers",
  "@s4b97930585": {
   "description": "fi: Min- ja max-merkinnät",
-  "x-where": "ui/tile_editor.dart:2364"
+  "x-where": "ui/tile_editor.dart:2365"
  },
  "seef35b192d": "Now line",
  "@seef35b192d": {
   "description": "fi: Nyt-viiva",
-  "x-where": "ui/tile_editor.dart:2372"
+  "x-where": "ui/tile_editor.dart:2373"
  },
  "s8c6a205222": "Stats row (now, min, avg, max)",
  "@s8c6a205222": {
   "description": "fi: Tilastorivi (nyt, min, ka, max)",
-  "x-where": "ui/tile_editor.dart:2380"
+  "x-where": "ui/tile_editor.dart:2381"
  },
  "sbeeaa6cf12": "Automatic y-axis",
  "@sbeeaa6cf12": {
   "description": "fi: Y-asteikko automaattinen",
-  "x-where": "ui/tile_editor.dart:2393"
+  "x-where": "ui/tile_editor.dart:2394"
  },
  "s29e7f8092d": "Y-axis maximum (c/kWh)",
  "@s29e7f8092d": {
   "description": "fi: Y-asteikon maksimi (c/kWh)",
-  "x-where": "ui/tile_editor.dart:2398"
+  "x-where": "ui/tile_editor.dart:2399"
  },
  "sd84d7d09c2": "Include VAT",
  "@sd84d7d09c2": {
   "description": "fi: Sisällytä ALV",
-  "x-where": "ui/tile_editor.dart:2414"
+  "x-where": "ui/tile_editor.dart:2415"
  },
  "s6817cff974": "Include margin",
  "@s6817cff974": {
   "description": "fi: Sisällytä marginaali",
-  "x-where": "ui/tile_editor.dart:2423"
+  "x-where": "ui/tile_editor.dart:2424"
  },
  "sd85f1b089e": "Line / fixed colour",
  "@sd85f1b089e": {
   "description": "fi: Viivan / kiinteä väri",
-  "x-where": "ui/tile_editor.dart:2437"
+  "x-where": "ui/tile_editor.dart:2438"
  },
  "s147f0af2a4": "Theme colour",
  "@s147f0af2a4": {
   "description": "fi: Teeman väri",
-  "x-where": "ui/tile_editor.dart:2448"
+  "x-where": "ui/tile_editor.dart:2449"
  },
  "sdf5278fadb": "Colour ranges (c/kWh)",
  "@sdf5278fadb": {
   "description": "fi: Värialueet (c/kWh)",
-  "x-where": "ui/tile_editor.dart:2492"
+  "x-where": "ui/tile_editor.dart:2493"
  },
  "s0d88d3856f": "No own colour (relative level)",
  "@s0d88d3856f": {
   "description": "fi: Ei omaa väriä (suhteellinen taso)",
-  "x-where": "ui/tile_editor.dart:2493"
+  "x-where": "ui/tile_editor.dart:2494"
  },
  "sb06bee9921": "Show",
  "@sb06bee9921": {
   "description": "fi: Näytä",
-  "x-where": "ui/tile_editor.dart:2533"
+  "x-where": "ui/tile_editor.dart:2534"
  },
  "s2594346d86": "Guide lines",
  "@s2594346d86": {
   "description": "fi: Apuviivat",
-  "x-where": "ui/tile_editor.dart:2537"
+  "x-where": "ui/tile_editor.dart:2538"
  },
  "sfdffaffea4": "None",
  "@sfdffaffea4": {
   "description": "fi: Ei",
-  "x-where": "ui/tile_editor.dart:2539"
+  "x-where": "ui/tile_editor.dart:2540"
  },
  "sd6c2de0256": "Horizontal",
  "@sd6c2de0256": {
   "description": "fi: Vaaka",
-  "x-where": "ui/tile_editor.dart:2540"
+  "x-where": "ui/tile_editor.dart:2541"
  },
  "s0bee1b8ed3": "Value scale",
  "@s0bee1b8ed3": {
   "description": "fi: Arvoasteikko",
-  "x-where": "ui/tile_editor.dart:2545"
+  "x-where": "ui/tile_editor.dart:2546"
  },
  "sd4e9b57931": "Time axis",
  "@sd4e9b57931": {
   "description": "fi: Aika-akseli",
-  "x-where": "ui/tile_editor.dart:2552"
+  "x-where": "ui/tile_editor.dart:2553"
  },
  "s7abdb12fef": "Data point markers",
  "@s7abdb12fef": {
   "description": "fi: Datapisteet viivalla",
-  "x-where": "ui/tile_editor.dart:2560"
+  "x-where": "ui/tile_editor.dart:2561"
  },
  "s29135ed75a": "Auto: axes and guide lines show when the tile is at least 2×2.",
  "@s29135ed75a": {
   "description": "fi: Auto: akselit ja apuviivat näkyvät, kun ruutu on vähintään 2×2.",
-  "x-where": "ui/tile_editor.dart:2565"
+  "x-where": "ui/tile_editor.dart:2566"
  },
  "s638c648b40": "Stream",
  "@s638c648b40": {
   "description": "fi: Kuvavirta",
-  "x-where": "ui/tile_editor.dart:2585"
+  "x-where": "ui/tile_editor.dart:2586"
  },
  "s32ef3895b8": "Lens / channel {p0}",
  "@s32ef3895b8": {
   "description": "fi: Linssi / kanava {p0}",
-  "x-where": "ui/tile_editor.dart:2595",
+  "x-where": "ui/tile_editor.dart:2596",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -8525,42 +8585,42 @@
  "s939603242a": "Colours by value",
  "@s939603242a": {
   "description": "fi: Värit arvon mukaan",
-  "x-where": "ui/tile_editor.dart:2627"
+  "x-where": "ui/tile_editor.dart:2628"
  },
  "s45f927bc62": "Custom",
  "@s45f927bc62": {
   "description": "fi: Omat rajat",
-  "x-where": "ui/tile_editor.dart:2663"
+  "x-where": "ui/tile_editor.dart:2664"
  },
  "s319dab47d8": "Smooth",
  "@s319dab47d8": {
   "description": "fi: Liukuva",
-  "x-where": "ui/tile_editor.dart:2676"
+  "x-where": "ui/tile_editor.dart:2677"
  },
  "s613fbec20e": "Steps",
  "@s613fbec20e": {
   "description": "fi: Jyrkkä",
-  "x-where": "ui/tile_editor.dart:2680"
+  "x-where": "ui/tile_editor.dart:2681"
  },
  "s25d9db075e": "Own limits and colours: Settings → Advanced.",
  "@s25d9db075e": {
   "description": "fi: Omat rajat ja värit: Asetukset → Edistyneet.",
-  "x-where": "ui/tile_editor.dart:2690"
+  "x-where": "ui/tile_editor.dart:2691"
  },
  "sdfaa19b672": "Icons for each state",
  "@sdfaa19b672": {
   "description": "fi: Tilakohtaiset kuvakkeet",
-  "x-where": "ui/tile_editor.dart:2734"
+  "x-where": "ui/tile_editor.dart:2735"
  },
  "s3a5cf8303d": "Choose an icon for each named state. An empty choice uses the tile’s main icon.",
  "@s3a5cf8303d": {
   "description": "fi: Valitse kuvake jokaiselle nimetylle tilalle. Tyhjä valinta käyttää ruudun yleistä kuvaketta.",
-  "x-where": "ui/tile_editor.dart:2739"
+  "x-where": "ui/tile_editor.dart:2740"
  },
  "s90b5b7e33f": "Colour ranges",
  "@s90b5b7e33f": {
   "description": "fi: Värialueet",
-  "x-where": "ui/tile_editor.dart:2797"
+  "x-where": "ui/tile_editor.dart:2798"
  },
  "sa26ae27039": "Skip the most expensive hours",
  "@sa26ae27039": {
@@ -14101,92 +14161,97 @@
  "s58aaa6dade": "The view is locked",
  "@s58aaa6dade": {
   "description": "fi: Näkymä on lukittu",
-  "x-where": "ui/control_view.dart:135"
+  "x-where": "ui/control_view.dart:144"
  },
  "s9abb1f164b": "This place has no rooms yet.",
  "@s9abb1f164b": {
   "description": "fi: Tässä paikassa ei ole huoneita vielä.",
-  "x-where": "ui/control_view.dart:172"
+  "x-where": "ui/control_view.dart:181"
  },
  "s9846928984": "This room has no devices yet.",
  "@s9846928984": {
   "description": "fi: Tässä huoneessa ei ole laitteita vielä.",
-  "x-where": "ui/control_view.dart:174"
+  "x-where": "ui/control_view.dart:183"
  },
  "s4f19bf0bc6": "There are no devices at this place yet.",
  "@s4f19bf0bc6": {
   "description": "fi: Tässä paikassa ei ole laitteita vielä.",
-  "x-where": "ui/control_view.dart:175"
+  "x-where": "ui/control_view.dart:184"
  },
  "s10884579a5": "Add a room",
  "@s10884579a5": {
   "description": "fi: Luo huone",
-  "x-where": "ui/control_view.dart:182"
+  "x-where": "ui/control_view.dart:191"
  },
  "sb33a3320ba": "New room",
  "@sb33a3320ba": {
   "description": "fi: Uusi huone",
-  "x-where": "ui/control_view.dart:187"
+  "x-where": "ui/control_view.dart:196"
  },
  "sdf1af3409c": "Unlock",
  "@sdf1af3409c": {
   "description": "fi: Avaa lukitus",
-  "x-where": "ui/control_view.dart:423"
+  "x-where": "ui/control_view.dart:432"
  },
  "s1ce0decfa6": "Full screen",
  "@s1ce0decfa6": {
   "description": "fi: Koko näyttö",
-  "x-where": "ui/control_view.dart:518"
+  "x-where": "ui/control_view.dart:527"
  },
  "sf98121cd3d": "Room photo",
  "@sf98121cd3d": {
   "description": "fi: Huoneen kuva",
-  "x-where": "ui/control_view.dart:526"
+  "x-where": "ui/control_view.dart:535"
  },
  "s365492a7d0": "Lock the view",
  "@s365492a7d0": {
   "description": "fi: Lukitse näkymä",
-  "x-where": "ui/control_view.dart:601"
+  "x-where": "ui/control_view.dart:610"
  },
  "sb2f38410ee": "Devices can still be controlled, but editing, settings and adding devices are hidden. Unlock from the gear icon.",
  "@sb2f38410ee": {
   "description": "fi: Laitteita voi edelleen ohjata, mutta muokkaus, asetukset ja laitteiden lisäys piilotetaan. Avaa lukitus rataskuvakkeesta",
-  "x-where": "ui/control_view.dart:630"
+  "x-where": "ui/control_view.dart:639"
  },
  "se497d27174": "PIN code (optional)",
  "@se497d27174": {
   "description": "fi: PIN-koodi (valinnainen)",
-  "x-where": "ui/control_view.dart:647"
+  "x-where": "ui/control_view.dart:656"
  },
  "sd21180a166": "Without a PIN one tap unlocks.",
  "@sd21180a166": {
   "description": "fi: Ilman PIN-koodia lukitus avataan yhdellä napautuksella.",
-  "x-where": "ui/control_view.dart:652"
+  "x-where": "ui/control_view.dart:661"
  },
  "sd86ff8e28a": "Lock",
  "@sd86ff8e28a": {
   "description": "fi: Lukitse",
-  "x-where": "ui/control_view.dart:670"
+  "x-where": "ui/control_view.dart:679"
  },
  "s872f93a062": "Unlock?",
  "@s872f93a062": {
   "description": "fi: Avaa lukitus?",
-  "x-where": "ui/control_view.dart:684"
+  "x-where": "ui/control_view.dart:693"
  },
  "s0cd88e27f4": "Editing and settings become visible again.",
  "@s0cd88e27f4": {
   "description": "fi: Muokkaus ja asetukset tulevat taas näkyviin.",
-  "x-where": "ui/control_view.dart:685"
+  "x-where": "ui/control_view.dart:694"
  },
  "sa5283191be": "Unlock",
  "@sa5283191be": {
   "description": "fi: Avaa",
-  "x-where": "ui/control_view.dart:690"
+  "x-where": "ui/control_view.dart:699"
  },
  "sca710b76b5": "Wrong PIN code",
  "@sca710b76b5": {
   "description": "fi: Väärä PIN-koodi",
-  "x-where": "ui/control_view.dart:726"
+  "x-where": "ui/control_view.dart:735"
+ },
+ "s2f357ff0e2": "Templates",
+ "@s2f357ff0e2": {
+  "description": "fi: Pohjat",
+  "x-where": "ui/control_view.dart:795"
  },
  "s72a2328ddd": "Lights",
  "@s72a2328ddd": {
@@ -23571,7 +23636,7 @@
  "sb9964cfb3b": "Power {p0}",
  "@sb9964cfb3b": {
   "description": "fi: Teho {p0}",
-  "x-where": "state/app_state.dart:2300",
+  "x-where": "state/app_state.dart:2306",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -23581,7 +23646,7 @@
  "s08d04d58a9": "Channel {p0}",
  "@s08d04d58a9": {
   "description": "fi: Kanava {p0}",
-  "x-where": "state/app_state.dart:2301",
+  "x-where": "state/app_state.dart:2307",
   "placeholders": {
    "p0": {
     "type": "String"

@@ -373,4 +373,147 @@ void main() {
       expect(find.text('60'), findsOneWidget);
     });
   });
+  group('account look and phone UI (t360u)', () {
+    test('lookFor: a room look wins, then the account look, then this device look when it does not follow', () async {
+      final st = await _state();
+      final d = st.config.dashboards.first;
+      expect(st.lookFor(d).isDefault, isTrue);
+      await st.setDefaultLook(DashStyle(palette: 'forest', card: 'glass').toJson());
+      expect(st.config.accountStyle['palette'], 'forest');
+      expect(st.lookFor(d).palette, 'forest');
+      d.style = DashStyle(palette: 'light').toJson();
+      expect(st.lookFor(d).palette, 'light', reason: 'a room with its own look keeps it');
+      d.style = {};
+      await st.setFollowAccountStyle(false);
+      expect(st.lookFor(d).isDefault, isTrue, reason: 'the device does not follow the account');
+      await st.setDefaultLook(DashStyle(palette: 'sunset').toJson());
+      expect(st.config.deviceStyle['palette'], 'sunset');
+      expect(st.config.accountStyle['palette'], 'forest', reason: 'the account look is untouched');
+      await st.setFollowAccountStyle(true);
+      expect(st.lookFor(d).palette, 'forest');
+    });
+
+    test('the account look is synced; the device override is not; a reset reaches other devices', () async {
+      final st = await _state();
+      await st.setDefaultLook(DashStyle(palette: 'ocean').toJson());
+      await st.setFollowAccountStyle(false);
+      st.config.deviceStyle = DashStyle(palette: 'oled').toJson();
+      final sync = st.syncConfig();
+      expect(sync['accountStyle'], isA<Map>());
+      expect((sync['accountStyle'] as Map)['palette'], 'ocean');
+      expect(sync.containsKey('followAccountStyle'), isFalse);
+      expect(sync.containsKey('deviceStyle'), isFalse);
+      // Another device applies it.
+      final other = await _state(devices: false);
+      await other.applySynced(Map<String, dynamic>.from(sync), null);
+      expect(other.config.accountStyle['palette'], 'ocean');
+      expect(other.config.followAccountStyle, isTrue);
+      expect(other.lookFor(other.config.dashboards.first).palette, 'ocean');
+      // A reset keeps the key (so it syncs) and means "the app's look".
+      await st.setFollowAccountStyle(true);
+      await st.setDefaultLook({});
+      final cleared = st.syncConfig();
+      expect(cleared.containsKey('accountStyle'), isTrue);
+      await other.applySynced(Map<String, dynamic>.from(cleared), null);
+      expect(other.lookFor(other.config.dashboards.first).isDefault, isTrue);
+      // An older app that does not send the key leaves it alone.
+      await other.setDefaultLook(DashStyle(palette: 'violet').toJson());
+      final old = Map<String, dynamic>.from(other.syncConfig())..remove('accountStyle');
+      await other.applySynced(old, null);
+      expect(other.config.accountStyle['palette'], 'violet');
+    });
+
+    test('phone grid: full-row weather / clock cards are at most 1,5 units tall, pictures and charts are not', () {
+      final g = tileGridFor(360, 'normal');
+      expect(g.cols, 2);
+      TileConfig c(String kind, {int h2 = 4, int w2 = 4}) => TileConfig(id: kind, type: TileType.value, title: kind, read: {'kind': kind}, w2: w2, h2: h2);
+      expect(g.heightUnitsOf(c('weather')), 1.5);
+      expect(g.heightUnitsOf(TileConfig(id: 'k', type: TileType.value, title: 'k', read: {'card': 'bigclock'}, w2: 4, h2: 4)), 1.5);
+      expect(g.heightUnitsOf(TileConfig(id: 'c', type: TileType.camera, title: 'c', w2: 4, h2: 4)), 2);
+      expect(g.heightUnitsOf(c('weather', h2: 2)), 1);
+      expect(tileGridFor(1280, 'normal').heightUnitsOf(c('weather')), 2, reason: 'tablets and desktops are unchanged');
+    });
+
+    testWidgets('account look page: edits save to the account; Edistyneet has the "follow" switch', (tester) async {
+      tester.view.physicalSize = const Size(420, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final st = await _state();
+      await tester.pumpWidget(AppScope(state: st, child: MaterialApp(home: DashStylePage(dashboard: st.config.dashboards.first, account: true))));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(tester.widget<DashPreview>(find.byType(DashPreview)).device, DashDevice.phone, reason: 'phone-size preview on a phone');
+      await tester.dragUntilVisible(find.byKey(const ValueKey('dash-palette-ocean')), find.byType(ListView).last, const Offset(0, -80));
+      await tester.tap(find.byKey(const ValueKey('dash-palette-ocean')));
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(st.config.accountStyle['palette'], 'ocean');
+      expect(find.byKey(const ValueKey('dash-follow-account')), findsNothing, reason: 'folded under Edistyneet');
+      await tester.dragUntilVisible(find.byKey(const ValueKey('dash-advanced')), find.byType(ListView).last, const Offset(0, -120));
+      await tester.tap(find.text('Edistyneet'));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(ListView).last, const Offset(0, -400));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(const ValueKey('dash-follow-account')));
+      await tester.pumpAndSettle();
+      expect(st.config.followAccountStyle, isFalse);
+      expect(st.config.accountStyle['palette'], 'ocean', reason: 'the account look is not touched by this device');
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+
+    testWidgets('phone: bottom bar and one-button card actions (size, order); no overflow at 360 and 420', (tester) async {
+      for (final w in [360.0, 420.0]) {
+        tester.view.physicalSize = Size(w, 800);
+        tester.view.devicePixelRatio = 1;
+        final st = await _state();
+        final t = dashTemplateById('home')!;
+        final d = await applyDashTemplate(st, t, DashStyle.fromJson(t.style), target: st.config.dashboards.first);
+        dashOpenRequest.value = null;
+        await st.setStartView(d.id);
+        await tester.pumpWidget(MolaplanApp(state: st));
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 200));
+        }
+        expect(find.byKey(const ValueKey('phone-bar')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.byKey(const ValueKey('phone-bar-edit')));
+        for (var i = 0; i < 6; i++) {
+          await tester.pump(const Duration(milliseconds: 200));
+        }
+        final first = st.config.dashboards.firstWhere((x) => x.id == d.id).tiles.first;
+        await tester.tap(find.byKey(ValueKey('tile-actions-${first.id}')));
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(const Duration(milliseconds: 900));
+        await tester.tap(find.byKey(const ValueKey('tile-act-size-L')));
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(const Duration(milliseconds: 900));
+        final after = st.config.dashboards.firstWhere((x) => x.id == d.id).tiles.firstWhere((x) => x.id == first.id);
+        expect((after.w2, after.h2), (4, 4));
+        final second = st.config.dashboards.firstWhere((x) => x.id == d.id).tiles[1].id;
+        await tester.tap(find.byKey(ValueKey('tile-actions-${first.id}')));
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(const Duration(milliseconds: 900));
+        await tester.tap(find.byKey(const ValueKey('tile-act-down')));
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(const Duration(milliseconds: 900));
+        expect(st.config.dashboards.firstWhere((x) => x.id == d.id).tiles[1].id, first.id);
+        expect(st.config.dashboards.firstWhere((x) => x.id == d.id).tiles[0].id, second);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 1));
+      }
+    });
+
+    testWidgets('wide screens have no phone bar', (tester) async {
+      tester.view.physicalSize = const Size(1280, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final st = await _state();
+      await tester.pumpWidget(MolaplanApp(state: st));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.byKey(const ValueKey('phone-bar')), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+  });
+
 }

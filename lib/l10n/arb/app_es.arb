@@ -863,9 +863,6 @@
  "s996225913a": "LUGARES",
  "s752fce05a3": "Todos los lugares",
  "s4629a1695c": "Menú",
- "@s4629a1695c": {
-  "x-mt": true
- },
  "sd04d0c5e00": "Unlink puente casero",
  "@sd04d0c5e00": {
   "x-mt": true
@@ -914,6 +911,11 @@
  "@s97f46743e0": {
   "x-mt": true
  },
+ "sb727b512bb": "Tarjeta",
+ "scdb37d7c2d": "Mover arriba",
+ "sf307048730": "Mover abajo",
+ "s50d6f0a49a": "Aspecto de la tarjeta",
+ "s9eba4fc115": "Eliminar tarjeta",
  "sbeef9a7f21": "Mover",
  "sdb0cb19db6": "Mover a la izquierda",
  "s5570ed5144": "Mover a la derecha",
@@ -2092,6 +2094,8 @@
  "@s98fe61737b": {
   "x-mt": true
  },
+ "s83cd41be78": "Aspecto de la cuenta (todos los dispositivos)",
+ "s0966c6803e": "La misma paleta y estilo de tarjeta en la web, Windows y Android. Un dispositivo puede desactivarlo en Avanzado.",
  "s334f15666a": "Pantalla completa (quiosco)",
  "s32b09cc152": "Oculta los menús y mantiene la pantalla en – para una pantalla montada en la pared.",
  "@s32b09cc152": {
@@ -2155,11 +2159,15 @@
   "x-mt": true
  },
  "s31e42be887": "Disposición de las tarjetas",
+ "s482886fc26": "Este aspecto se guarda en tu cuenta y es el mismo en la web, Windows y Android. Una sala con aspecto propio lo conserva.",
+ "s956bbb8fef": "Este dispositivo no sigue el aspecto de la cuenta: este aspecto solo se aplica a este dispositivo.",
  "sff68b14a4c": "Los cambios se guardan de inmediato. La vista previa utiliza los datos de muestra y los tamaños de la tarjeta de su habitación.",
  "@sff68b14a4c": {
   "x-mt": true
  },
  "s62b311acf4": "Restablecer el aspecto de la app",
+ "s0a39287d95": "Aspecto de la cuenta",
+ "s492c38d912": "Aspecto de este dispositivo",
  "sbd3047cec9": "Exportar toda la habitación (JSON)",
  "@sbd3047cec9": {
   "x-mt": true
@@ -2197,6 +2205,8 @@
  "@sa602f7c6dd": {
   "x-mt": true
  },
+ "s81135bbda8": "Seguir el aspecto de la cuenta",
+ "se6fec53577": "Desactivado: este dispositivo usa su propio aspecto y no cambia el de tus otros dispositivos.",
  "s6c4f4bbf33": "Columnas",
  "s38ad0fcd4c": "automático",
  "s56f6fea903": "Espacio entre tarjetas",
@@ -4225,7 +4235,6 @@
  "@sd98ddbc81f": {
   "x-mt": true
  },
- "sb727b512bb": "Tarjeta",
  "s91fdb9d7aa": "Muestra un encabezamiento entre los dispositivos y tarjetas de la habitación.",
  "@s91fdb9d7aa": {
   "x-mt": true
@@ -5208,9 +5217,6 @@
   "x-mt": true
  },
  "s835865fd04": "Plantillas",
- "@s835865fd04": {
-  "x-mt": true
- },
  "s73d042449b": "No hay automatización todavía. Comienza desde una plantilla, por ejemplo \"{p0}\" o \"{p1}\".",
  "@s73d042449b": {
   "x-mt": true
@@ -8036,6 +8042,7 @@
  "@sca710b76b5": {
   "x-mt": true
  },
+ "s2f357ff0e2": "Plantillas",
  "s72a2328ddd": "Luces",
  "sca12be80ca": "Interruptores",
  "sa4c0eeea02": "Bombas de calor y A/A",

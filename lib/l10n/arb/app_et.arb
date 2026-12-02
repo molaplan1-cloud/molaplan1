@@ -863,9 +863,6 @@
  "s996225913a": "KOHAD",
  "s752fce05a3": "Kõik kohad",
  "s4629a1695c": "Menüü",
- "@s4629a1695c": {
-  "x-mt": true
- },
  "sd04d0c5e00": "Eemalda kodusild",
  "@sd04d0c5e00": {
   "x-mt": true
@@ -914,6 +911,11 @@
  "@s97f46743e0": {
   "x-mt": true
  },
+ "sb727b512bb": "Kaart",
+ "scdb37d7c2d": "Liiguta üles",
+ "sf307048730": "Liiguta alla",
+ "s50d6f0a49a": "Kaardi välimus",
+ "s9eba4fc115": "Kustuta kaart",
  "sbeef9a7f21": "Liiguta",
  "sdb0cb19db6": "Liiguta vasakule",
  "s5570ed5144": "Liiguta paremale",
@@ -2092,6 +2094,8 @@
  "@s98fe61737b": {
   "x-mt": true
  },
+ "s83cd41be78": "Konto välimus (kõik seadmed)",
+ "s0966c6803e": "Sama värvipalett ja kaardistiil veebis, Windowsis ja Androidis. Seade võib selle valikust Täpsemalt välja lülitada.",
  "s334f15666a": "Täisekraan (kioskirežiim)",
  "s32b09cc152": "Peidab menüüd ja hoiab ekraani sees – seinale paigaldatud ekraani jaoks.",
  "@s32b09cc152": {
@@ -2155,11 +2159,15 @@
   "x-mt": true
  },
  "s31e42be887": "Kaartide paigutus",
+ "s482886fc26": "See välimus salvestatakse sinu kontole ja on sama veebis, Windowsis ja Androidis. Oma välimusega ruum jätab selle alles.",
+ "s956bbb8fef": "See seade ei järgi konto välimust: see välimus kehtib ainult sellel seadmel.",
  "sff68b14a4c": "Muudatused salvestatakse kohe. Eelvaatluses kasutatakse näidisandmeid ja toa kaardisuurusi.",
  "@sff68b14a4c": {
   "x-mt": true
  },
  "s62b311acf4": "Lähtesta rakenduse enda välimus",
+ "s0a39287d95": "Konto välimus",
+ "s492c38d912": "Selle seadme välimus",
  "sbd3047cec9": "Ekspordi kogu ruum (JSON)",
  "@sbd3047cec9": {
   "x-mt": true
@@ -2197,6 +2205,8 @@
  "@sa602f7c6dd": {
   "x-mt": true
  },
+ "s81135bbda8": "Järgi konto välimust",
+ "se6fec53577": "Väljas: see seade kasutab oma välimust ega muuda teiste seadmete välimust.",
  "s6c4f4bbf33": "Veerud",
  "s38ad0fcd4c": "automaatne",
  "s56f6fea903": "Kaartide vahe",
@@ -4231,7 +4241,6 @@
  "@sd98ddbc81f": {
   "x-mt": true
  },
- "sb727b512bb": "Kaart",
  "s91fdb9d7aa": "Näitab pealkirja ruumi seadmete ja kaartide vahel.",
  "@s91fdb9d7aa": {
   "x-mt": true
@@ -5214,9 +5223,6 @@
   "x-mt": true
  },
  "s835865fd04": "Mallid",
- "@s835865fd04": {
-  "x-mt": true
- },
  "s73d042449b": "Automaatikat veel ei ole. Alustatakse mallist, nt \"{p0}\" või \"{p1}\".",
  "@s73d042449b": {
   "x-mt": true
@@ -8060,6 +8066,7 @@
  "@sca710b76b5": {
   "x-mt": true
  },
+ "s2f357ff0e2": "Mallid",
  "s72a2328ddd": "Valgustid",
  "sca12be80ca": "Lülitid",
  "sa4c0eeea02": "Soojuspumbad ja kliima",

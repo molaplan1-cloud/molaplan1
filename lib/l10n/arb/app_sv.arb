@@ -862,10 +862,7 @@
  "sbb14cf86c8": "Minimera sidomenyn",
  "s996225913a": "PLATSER",
  "s752fce05a3": "Alla platser",
- "s4629a1695c": "Menyn",
- "@s4629a1695c": {
-  "x-mt": true
- },
+ "s4629a1695c": "Meny",
  "sd04d0c5e00": "Unlink home bridge",
  "@sd04d0c5e00": {
   "x-mt": true
@@ -914,6 +911,11 @@
  "@s97f46743e0": {
   "x-mt": true
  },
+ "sb727b512bb": "Kort",
+ "scdb37d7c2d": "Flytta upp",
+ "sf307048730": "Flytta ner",
+ "s50d6f0a49a": "Kortets utseende",
+ "s9eba4fc115": "Ta bort kortet",
  "sbeef9a7f21": "Flytta",
  "sdb0cb19db6": "Flytta åt vänster",
  "s5570ed5144": "Flytta åt höger",
@@ -2092,6 +2094,8 @@
  "@s98fe61737b": {
   "x-mt": true
  },
+ "s83cd41be78": "Kontots utseende (alla enheter)",
+ "s0966c6803e": "Samma färgpalett och kortstil på webben, i Windows och Android. En enhet kan välja bort det under Avancerat.",
  "s334f15666a": "Helskärm (kiosk)",
  "s32b09cc152": "Döljer menyerna och håller skärmen på - för en väggmonterad skärm.",
  "@s32b09cc152": {
@@ -2155,11 +2159,15 @@
   "x-mt": true
  },
  "s31e42be887": "Kortens placering",
+ "s482886fc26": "Det här utseendet sparas på ditt konto och är detsamma på webben, i Windows och Android. Ett rum med eget utseende behåller det.",
+ "s956bbb8fef": "Den här enheten följer inte kontots utseende: utseendet gäller bara den här enheten.",
  "sff68b14a4c": "Förändringar sparas direkt. Förhandsgranskningen använder provdata och ditt rums kortstorlekar.",
  "@sff68b14a4c": {
   "x-mt": true
  },
  "s62b311acf4": "Återställ appens eget utseende",
+ "s0a39287d95": "Kontots utseende",
+ "s492c38d912": "Den här enhetens utseende",
  "sbd3047cec9": "Exportera hela rummet (JSON)",
  "@sbd3047cec9": {
   "x-mt": true
@@ -2197,6 +2205,8 @@
  "@sa602f7c6dd": {
   "x-mt": true
  },
+ "s81135bbda8": "Följ kontots utseende",
+ "se6fec53577": "Av: den här enheten använder sitt eget utseende och ändrar inte utseendet på dina andra enheter.",
  "s6c4f4bbf33": "Kolumner",
  "s38ad0fcd4c": "automatiskt",
  "s56f6fea903": "Avstånd mellan korten",
@@ -4219,7 +4229,6 @@
  "@sd98ddbc81f": {
   "x-mt": true
  },
- "sb727b512bb": "Kort",
  "s91fdb9d7aa": "Visar en rubrik bland rummets enheter och kort.",
  "@s91fdb9d7aa": {
   "x-mt": true
@@ -5202,9 +5211,6 @@
   "x-mt": true
  },
  "s835865fd04": "Mallar",
- "@s835865fd04": {
-  "x-mt": true
- },
  "s73d042449b": "Inga automationer ännu. Börja från en mall, t.ex. \"{p0}\" eller \"{p1}\".",
  "@s73d042449b": {
   "x-mt": true
@@ -8042,6 +8048,7 @@
  "@sca710b76b5": {
   "x-mt": true
  },
+ "s2f357ff0e2": "Mallar",
  "s72a2328ddd": "Lampor",
  "sca12be80ca": "Brytare",
  "sa4c0eeea02": "Värmepumpar och AC",

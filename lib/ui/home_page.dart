@@ -1392,11 +1392,20 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               onPressed: () => _deleteDashboard(d),
             ),
             const SizedBox(width: 4),
-            FilledButton.icon(
-              onPressed: () => setState(() => _editing = false),
-              icon: const Icon(Icons.check),
-              label: Text(tx(context, 'Valmis', 'Done')),
-            ),
+            // R753 (t360u): a phone has no room for the icon next to the word.
+            if (MediaQuery.sizeOf(context).width < 400)
+              FilledButton(
+                key: const ValueKey('edit-done'),
+                style: FilledButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 12)),
+                onPressed: () => setState(() => _editing = false),
+                child: Text(tx(context, 'Valmis', 'Done')),
+              )
+            else
+              FilledButton.icon(
+                onPressed: () => setState(() => _editing = false),
+                icon: const Icon(Icons.check),
+                label: Text(tx(context, 'Valmis', 'Done')),
+              ),
           ],
           PopupMenuButton<String>(
             key: const ValueKey('home-settings-menu'),
@@ -1588,7 +1597,7 @@ class _DashboardGridState extends State<_DashboardGrid> {
       builder: (context, _) => LayoutBuilder(
         builder: (context, box) {
           // R744 (t358u): the room's own palette, cards and placement also while editing.
-          final style = dashStyleOf(dashboard);
+          final style = AppScope.of(context).lookFor(dashboard);
           final g = dashMetrics(
             box.maxWidth,
             AppScope.of(context).config.tileDensity,
@@ -1757,7 +1766,7 @@ class _DashboardGridState extends State<_DashboardGrid> {
       'horizontal' => t.fullWidth ? g.width(2) : g.widthOf(r?.$2 ?? t.w2),
       _ => g.widthOf(r?.$2 ?? t.w2),
     };
-    final h = g.height((r?.$3 ?? t.h2) / 2);
+    final h = g.height(r?.$3 != null ? r!.$3 / 2 : g.heightUnitsOf(t));
     final tile = AnimatedContainer(
       duration: const Duration(milliseconds: 120),
       width: w,
@@ -1835,10 +1844,12 @@ class _EditableTileState extends State<_EditableTile> {
 
   @override
   Widget build(BuildContext context) {
-    final st = AppScope.read(context);
     final cs = Theme.of(context).colorScheme;
     final t = widget.tile;
     final d = widget.dashboard;
+    // R753 (t360u): on a phone one big "⋯" button (40 px) opens the card's actions instead of
+    // four 25 px buttons.
+    final narrow = MediaQuery.sizeOf(context).width < 600;
     final overlay = Stack(
       children: [
         widget.child,
@@ -1868,50 +1879,31 @@ class _EditableTileState extends State<_EditableTile> {
         Positioned(
           right: 3,
           top: 3,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _moveMenu(context, d, t),
-              if (!isLayoutGroupCard(t))
-                Tooltip(
-                    message: tx(context, 'Kortin asetukset', 'Card options'),
-                  child: _mini(
-                    context,
-                    Icons.dashboard_customize_outlined,
-                    () => showTileCardOptions(context, t, d),
-                    key: 'tile-card-options-${t.id}',
-                  ),
-                ),
-              _mini(
-                context,
-                Icons.palette_outlined,
-                () => showTileLook(context, t),
-                key: 'tile-look-${t.id}',
-              ),
-              _mini(context, Icons.delete_outline, () async {
-                final index = d.tiles.indexWhere((x) => x.id == t.id);
-                final ok = await confirmDialog(
-                  context,
-                  tx(context, 'Poistetaanko ruutu?', 'Delete tile?'),
-                  t.title,
-                  ok: tx(context, 'Poista', 'Delete'),
-                );
-                if (!ok) return;
-                await st.deleteTile(d, t.id);
-                if (context.mounted) {
-                  showUndo(
-                    context,
-                    tx(
+          child: narrow
+              ? _bigMini(context, Icons.more_horiz, () => _showActions(context, d, t), key: 'tile-actions-${t.id}')
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _moveMenu(context, d, t),
+                    if (!isLayoutGroupCard(t))
+                      Tooltip(
+                        message: tx(context, 'Kortin asetukset', 'Card options'),
+                        child: _mini(
+                          context,
+                          Icons.dashboard_customize_outlined,
+                          () => showTileCardOptions(context, t, d),
+                          key: 'tile-card-options-${t.id}',
+                        ),
+                      ),
+                    _mini(
                       context,
-                      'Ruutu "${t.title}" poistettu',
-                      'Tile "${t.title}" deleted',
+                      Icons.palette_outlined,
+                      () => showTileLook(context, t),
+                      key: 'tile-look-${t.id}',
                     ),
-                    () => st.restoreTile(d, t, index),
-                  );
-                }
-              }, key: 'tile-delete-${t.id}'),
-            ],
-          ),
+                    _mini(context, Icons.delete_outline, () => _delete(context, d, t), key: 'tile-delete-${t.id}'),
+                  ],
+                ),
         ),
       ],
     );
@@ -1957,8 +1949,8 @@ class _EditableTileState extends State<_EditableTile> {
           onPanEnd: (_) => widget.onResizeEnd(),
           onPanCancel: widget.onResizeEnd,
           child: SizedBox(
-            width: 34,
-            height: 34,
+            width: narrow ? 48 : 34,
+            height: narrow ? 48 : 34,
             child: Align(
               alignment: Alignment.bottomRight,
               child: Padding(
@@ -2004,6 +1996,158 @@ class _EditableTileState extends State<_EditableTile> {
         );
       },
     );
+  }
+
+  Future<void> _delete(BuildContext context, Dashboard d, TileConfig t) async {
+    final st = AppScope.read(context);
+    final index = d.tiles.indexWhere((x) => x.id == t.id);
+    final ok = await confirmDialog(
+      context,
+      tx(context, 'Poistetaanko ruutu?', 'Delete tile?'),
+      t.title,
+      ok: tx(context, 'Poista', 'Delete'),
+    );
+    if (!ok) return;
+    await st.deleteTile(d, t.id);
+    if (context.mounted) {
+      showUndo(
+        context,
+        tx(
+          context,
+          'Ruutu "${t.title}" poistettu',
+          'Tile "${t.title}" deleted',
+        ),
+        () => st.restoreTile(d, t, index),
+      );
+    }
+  }
+
+  /// A 40 px touch target.
+  Widget _bigMini(
+    BuildContext context,
+    IconData icon,
+    VoidCallback onTap, {
+    String? key,
+  }) => Material(
+    color: Theme.of(context).colorScheme.surfaceContainerHighest
+        .withValues(alpha: 0.92),
+    shape: const CircleBorder(),
+    elevation: 1,
+    child: InkWell(
+      key: key == null ? null : ValueKey(key),
+      customBorder: const CircleBorder(),
+      onTap: onTap,
+      child: SizedBox(width: 40, height: 40, child: Icon(icon, size: 22)),
+    ),
+  );
+
+  /// R753 (t360u): the card's actions for a finger: order, size, settings, look, delete.
+  Future<void> _showActions(
+    BuildContext context,
+    Dashboard d,
+    TileConfig t,
+  ) async {
+    final st = AppScope.read(context);
+    final index = d.tiles.indexWhere((x) => x.id == t.id);
+    final last = d.tiles.length - 1;
+    final pick = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (c) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text(
+                t.title.isEmpty ? tx(c, 'Kortti', 'Card') : t.title,
+                style: Theme.of(c).textTheme.titleLarge,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final (label, w2, h2) in const [
+                    ('S', 2, 2),
+                    ('M', 4, 2),
+                    ('L', 4, 4),
+                    ('XL', fullWidthW2, 6),
+                  ])
+                    ChoiceChip(
+                      key: ValueKey('tile-act-size-$label'),
+                      label: Text(label),
+                      selected: t.w2 == w2 && t.h2 == h2,
+                      onSelected: (_) => Navigator.pop(c, 'size:$w2:$h2'),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 4),
+            ListTile(
+              key: const ValueKey('tile-act-up'),
+              leading: const Icon(Icons.arrow_upward),
+              title: Text(tx(c, 'Siirrä ylös', 'Move up')),
+              enabled: index > 0,
+              onTap: () => Navigator.pop(c, 'up'),
+            ),
+            ListTile(
+              key: const ValueKey('tile-act-down'),
+              leading: const Icon(Icons.arrow_downward),
+              title: Text(tx(c, 'Siirrä alas', 'Move down')),
+              enabled: index >= 0 && index < last,
+              onTap: () => Navigator.pop(c, 'down'),
+            ),
+            if (!isLayoutGroupCard(t))
+              ListTile(
+                key: const ValueKey('tile-act-options'),
+                leading: const Icon(Icons.dashboard_customize_outlined),
+                title: Text(tx(c, 'Kortin asetukset', 'Card options')),
+                onTap: () => Navigator.pop(c, 'options'),
+              ),
+            ListTile(
+              key: const ValueKey('tile-act-look'),
+              leading: const Icon(Icons.palette_outlined),
+              title: Text(tx(c, 'Kortin ulkoasu', 'Card look')),
+              onTap: () => Navigator.pop(c, 'look'),
+            ),
+            ListTile(
+              key: const ValueKey('tile-act-delete'),
+              leading: const Icon(Icons.delete_outline),
+              title: Text(tx(c, 'Poista kortti', 'Delete card')),
+              onTap: () => Navigator.pop(c, 'delete'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!context.mounted || pick == null) return;
+    if (pick.startsWith('size:')) {
+      final parts = pick.split(':');
+      await st.upsertTile(
+        d,
+        t.copy()
+          ..w2 = int.parse(parts[1])
+          ..h2 = int.parse(parts[2]),
+      );
+      return;
+    }
+    switch (pick) {
+      case 'up':
+        await st.moveTile(d, index, index - 1);
+      case 'down':
+        await st.moveTile(d, index, index + 1);
+      case 'options':
+        await showTileCardOptions(context, t, d);
+      case 'look':
+        await showTileLook(context, t);
+      case 'delete':
+        await _delete(context, d, t);
+    }
   }
 
   /// Accessible fallback when drag-and-drop is unavailable or hard to use.

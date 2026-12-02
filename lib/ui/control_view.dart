@@ -124,6 +124,15 @@ class ControlView extends StatelessWidget {
     return Scaffold(
       key: const ValueKey('control-view'),
       drawer: kiosk ? null : drawer,
+      // R753 (t360u): on a phone the main actions sit under the thumb.
+      bottomNavigationBar: !kiosk && !st.viewLocked && MediaQuery.sizeOf(context).width < 600
+          ? _PhoneBar(
+              hasMenu: drawer != null,
+              onAdd: () => groups.isEmpty ? onAddDevice() : showAddSheet(context, dashboard: groups.first),
+              onEdit: groups.isEmpty ? null : () => onEdit(groups.first),
+              onLook: () => showDashBuilderSheet(context, dashboard: groups.isNotEmpty ? groups.first : null),
+            )
+          : null,
       appBar: kiosk ? null : AppBar(
         title: Text(title, key: const ValueKey('cv-title')),
         actions: [
@@ -282,7 +291,7 @@ class ControlView extends StatelessWidget {
                       : list;
                   // R744 (t358u): a single room's palette and background fill the whole view.
                   if (!single || groups.isEmpty) return out;
-                  final style = dashStyleOf(groups.first);
+                  final style = AppScope.of(context).lookFor(groups.first);
                   if (style.isDefault) return out;
                   return DashStyled(
                     style: style,
@@ -307,7 +316,7 @@ class ControlView extends StatelessWidget {
   }) {
     final st = AppScope.of(context);
     // R744 (t358u): the room's own look (palette, cards, placement) – empty = the app's.
-    final style = dashStyleOf(d);
+    final style = st.lookFor(d);
     final g = dashMetrics(boxWidth, st.config.tileDensity, style);
     final grouped = {
       for (final group in d.tiles.where(isLayoutGroupCard)) ...layoutGroupChildren(group),
@@ -339,7 +348,7 @@ class ControlView extends StatelessWidget {
                   !st.hideTileInBrowser(t))
                 SizedBox(
                   width: g.widthOf(t.w2),
-                  height: g.height(t.hUnits),
+                  height: g.height(g.heightUnitsOf(t)),
                   child: TileWidget(
                     key: ValueKey('cv-${t.id}'),
                     tile: t,
@@ -727,6 +736,94 @@ class ControlView extends StatelessWidget {
                 }
               },
               child: Text(tx(c, 'Avaa', 'Unlock')),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// R753 (t360u): the phone's bottom bar – menu, add a card, edit, templates and look.
+class _PhoneBar extends StatelessWidget {
+  const _PhoneBar({
+    required this.hasMenu,
+    required this.onAdd,
+    required this.onEdit,
+    required this.onLook,
+  });
+  final bool hasMenu;
+  final VoidCallback onAdd;
+  final VoidCallback? onEdit;
+  final VoidCallback onLook;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    Widget item(String key, IconData icon, String label, VoidCallback? onTap) =>
+        Expanded(
+          child: InkWell(
+            key: ValueKey(key),
+            onTap: onTap,
+            child: SizedBox(
+              height: 56,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    icon,
+                    size: 24,
+                    color: onTap == null
+                        ? cs.onSurface.withValues(alpha: 0.38)
+                        : cs.onSurfaceVariant,
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelSmall
+                        ?.copyWith(color: cs.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+    return Material(
+      key: const ValueKey('phone-bar'),
+      color: cs.surfaceContainer,
+      elevation: 3,
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: [
+            if (hasMenu)
+              Builder(
+                builder: (c) => item(
+                  'phone-bar-menu',
+                  Icons.apps,
+                  tx(c, 'Valikko', 'Menu'),
+                  () => Scaffold.of(c).openDrawer(),
+                ),
+              ),
+            item(
+              'phone-bar-add',
+              Icons.add_circle_outline,
+              tx(context, 'Lisää', 'Add'),
+              onAdd,
+            ),
+            item(
+              'phone-bar-edit',
+              Icons.tune,
+              tx(context, 'Muokkaa', 'Edit'),
+              onEdit,
+            ),
+            item(
+              'phone-bar-look',
+              Icons.palette_outlined,
+              tx(context, 'Pohjat', 'Templates'),
+              onLook,
             ),
           ],
         ),

@@ -31,30 +31,30 @@ class _Fixed extends Driver {
   Future<String> test() async => 'ok';
 }
 
-Future<void> _font(String family, String file) async {
+Future<void> shotFont(String family, String file) async {
   final root = Directory('${Platform.environment['HOME']}/flutter/bin/cache/artifacts/material_fonts');
   final l = FontLoader(family)..addFont(Future.value(ByteData.sublistView(File('${root.path}/$file').readAsBytesSync())));
   await l.load();
 }
 
-final _key = GlobalKey();
+final shotKey = GlobalKey();
 
-Future<void> _save(WidgetTester tester, String dir, String name) async {
-  final ro = tester.renderObject<RenderRepaintBoundary>(find.byKey(_key));
+Future<void> shotSave(WidgetTester tester, String dir, String name) async {
+  final ro = tester.renderObject<RenderRepaintBoundary>(find.byKey(shotKey));
   final image = await tester.runAsync(() => ro.toImage());
   final bytes = await tester.runAsync(() => image!.toByteData(format: ui.ImageByteFormat.png));
   File('$dir/$name').writeAsBytesSync(bytes!.buffer.asUint8List());
 }
 
-Widget _badge(Widget child) => RepaintBoundary(
-  key: _key,
+Widget shotBadge(Widget child, {double bottom = 4}) => RepaintBoundary(
+  key: shotKey,
   child: Stack(
     textDirection: TextDirection.ltr,
     children: [
       child,
       Positioned(
         left: 4,
-        bottom: 4,
+        bottom: bottom,
         child: IgnorePointer(
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -80,7 +80,7 @@ TileConfig _v(String id, String title, String unit, {String icon = 'auto'}) => T
 TileConfig _t(String id, String title, {String icon = 'lightbulb'}) =>
     TileConfig(id: id, type: TileType.toggle, title: title, icon: icon, connectionId: 'fx', read: {'path': id});
 
-Future<AppState> _state() async {
+Future<AppState> shotState() async {
   final st = AppState(configStore: MemoryConfigStore(), secretStore: MemorySecretStore());
   await st.load();
   await st.setOnboardingDone(true);
@@ -126,8 +126,8 @@ void main() {
   }
   testWidgets('t358 shots', (tester) async {
     await initializeDateFormatting('fi');
-    await _font('Roboto', 'Roboto-Regular.ttf');
-    await _font('MaterialIcons', 'MaterialIcons-Regular.otf');
+    await shotFont('Roboto', 'Roboto-Regular.ttf');
+    await shotFont('MaterialIcons', 'MaterialIcons-Regular.otf');
     Directory(dir).createSync(recursive: true);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -136,15 +136,15 @@ void main() {
     Future<void> page(AppState st, Widget home, String name, Size size) async {
       tester.view.physicalSize = size;
       await tester.pumpWidget(
-        AppScope(state: st, child: _badge(MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: home))),
+        AppScope(state: st, child: shotBadge(MaterialApp(debugShowCheckedModeBanner: false, theme: theme, home: home))),
       );
       for (var i = 0; i < 6; i++) {
         await tester.pump(const Duration(milliseconds: 150));
       }
-      await _save(tester, dir, name);
+      await shotSave(tester, dir, name);
     }
 
-    final st = await _state();
+    final st = await shotState();
     final first = st.config.dashboards.first;
     await page(st, DashGalleryPage(target: first), '01-pohjat-valikoima.png', const Size(1280, 1500));
     await page(st, DashTemplatePage(template: dashTemplateById('wallpanel')!, target: first), '02-esikatselu-wallpanel-tabletti.png', const Size(1280, 800));
@@ -153,13 +153,13 @@ void main() {
 
     // Finished dashboards: real home page with a template-created room as the start room.
     Future<void> finished(String template, String name, Size size, {bool kiosk = false}) async {
-      final s = await _state();
+      final s = await shotState();
       final t = dashTemplateById(template)!;
       final d = await applyDashTemplate(s, t, DashStyle.fromJson(t.style), target: s.config.dashboards.first);
       dashOpenRequest.value = null;
       await s.setStartView(d.id);
       tester.view.physicalSize = size;
-      await tester.pumpWidget(_badge(MolaplanApp(state: s)));
+      await tester.pumpWidget(shotBadge(MolaplanApp(state: s)));
       for (var i = 0; i < 8; i++) {
         await tester.pump(const Duration(milliseconds: 200));
       }
@@ -169,7 +169,7 @@ void main() {
           await tester.pump(const Duration(milliseconds: 200));
         }
       }
-      await _save(tester, dir, name);
+      await shotSave(tester, dir, name);
       if (kiosk) Kiosk.instance.set(false).ignore();
       await tester.pumpWidget(const SizedBox());
     }
