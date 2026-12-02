@@ -6,6 +6,7 @@ import '../state/measure_history.dart' show isMeasureTile;
 import '../state/auto_driver.dart' show autoConnId;
 import 'app_scope.dart';
 import 'tile_editor.dart' show TileEditor;
+import 'tile_grid.dart' show halfLabel;
 import 'tile_visuals.dart' show hasBrightness, isMeterTile;
 import 'measure_view.dart' show resolvedDisplay;
 
@@ -50,6 +51,19 @@ Future<void> showTileCardOptions(BuildContext context, TileConfig tile, Dashboar
                 );
               },
             ),
+            if (st.config.advanced)
+              ListTile(
+                key: ValueKey('tile-placement-${tile.id}'),
+                dense: true,
+                leading: const Icon(Icons.aspect_ratio_outlined),
+                title: Text(tx(sheet, 'Koko ja sijoittelu', 'Size and placement')),
+                subtitle: Text(tx(
+                  sheet,
+                  'Valitse leveys ja korkeus. Paikkaa muutetaan vetämällä korttia.',
+                  'Choose the width and height. Drag the card to move it.',
+                )),
+                onTap: () => _editTilePlacement(context, tile, dashboard),
+              ),
             if (isMeasurement) ...[
               const SizedBox(height: 8),
               Text(tx(sheet, 'Valitse, miten tämä mittaus näytetään.', 'Choose how to display this measurement.')),
@@ -267,5 +281,109 @@ Future<void> showTileCardOptions(BuildContext context, TileConfig tile, Dashboar
         ),
       ),
     ),
+  );
+}
+
+Future<void> _editTilePlacement(
+  BuildContext context,
+  TileConfig tile,
+  Dashboard dashboard,
+) async {
+  var width = tile.w2;
+  var height = tile.h2;
+  final language = AppScope.read(context).lang;
+  final widthOptions = <int>{
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    fullWidthW2,
+    tile.w2,
+  }.toList()
+    ..sort((a, b) {
+      if (a == b) return 0;
+      if (a == fullWidthW2) return 1;
+      if (b == fullWidthW2) return -1;
+      return a.compareTo(b);
+    });
+  final heightOptions = <int>{
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    10,
+    maxH2,
+    tile.h2,
+  }.toList()
+    ..sort();
+
+  final selected = await showDialog<(int, int)>(
+    context: context,
+    builder: (dialogContext) => StatefulBuilder(
+      builder: (context, setDialogState) => AlertDialog(
+        title: Text(tx(context, 'Koko ja sijoittelu', 'Size and placement')),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(tx(context, 'Leveys', 'Width')),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final option in widthOptions)
+                    ChoiceChip(
+                      key: ValueKey('tile-width-$option'),
+                      label: Text(halfLabel(option, language)),
+                      selected: width == option,
+                      onSelected: (_) => setDialogState(() => width = option),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              Text(tx(context, 'Korkeus', 'Height')),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final option in heightOptions)
+                    ChoiceChip(
+                      key: ValueKey('tile-height-$option'),
+                      label: Text(halfLabel(option, language)),
+                      selected: height == option,
+                      onSelected: (_) => setDialogState(() => height = option),
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(tx(context, 'Peruuta', 'Cancel')),
+          ),
+          FilledButton(
+            key: const ValueKey('tile-placement-save'),
+            onPressed: () => Navigator.pop(dialogContext, (width, height)),
+            child: Text(tx(context, 'Tallenna', 'Save')),
+          ),
+        ],
+      ),
+    ),
+  );
+  if (selected == null || !context.mounted) return;
+  await AppScope.read(context).upsertTile(
+    dashboard,
+    tile.copy()
+      ..w2 = selected.$1
+      ..h2 = selected.$2,
   );
 }
