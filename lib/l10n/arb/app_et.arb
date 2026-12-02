@@ -2101,9 +2101,21 @@
  "@s32b09cc152": {
   "x-mt": true
  },
+ "s08b250f013": "l lattu",
+ "@s08b250f013": {
+  "x-mt": true
+ },
+ "se6ea20d174": "Ei ole, ei.. soldiers, ei ole, ei, ei, ei, ei, ei.",
+ "@se6ea20d174": {
+  "x-mt": true
+ },
  "s35e8cce8a9": "Vaikimisi",
  "s2b8a2754c6": "Teema",
  "@s2b8a2754c6": {
+  "x-mt": true
+ },
+ "sa7a94cd533": "agentuurid",
+ "@sa7a94cd533": {
   "x-mt": true
  },
  "s4b0709973b": "Puuduvad sobivad seadmed veel - kell ja pealkirjad ilmuvad nüüd, ülejäänud täidavad seadmete lisamisel.",
@@ -2129,6 +2141,10 @@
  },
  "s1e155c9f4a": "Eelvaade",
  "s3d00dee1a9": "Kasuta",
+ "s9e3b13b908": "Vaata \"{p0}\". Sinu kaardid jäid alles.",
+ "@s9e3b13b908": {
+  "x-mt": true
+ },
  "s4327426482": "Näpunäide: lülitage sisse täisekraanirežiim (mallide ja vaatamise menüüst).",
  "@s4327426482": {
   "x-mt": true
@@ -2137,6 +2153,10 @@
  "s736bfe48bd": "Lähtesta malli välimus",
  "s960e534e26": "Ruumi nimi",
  "s137d2414f1": "Loo sellest mallist ruum",
+ "s10fa3c75b9": "agentuuri municipalities",
+ "@s10fa3c75b9": {
+  "x-mt": true
+ },
  "sf6650a6f49": "Seadmed kopeeritakse uude ruumi, praegused toad jäävad nii nagu nad on.",
  "@sf6650a6f49": {
   "x-mt": true
@@ -7542,6 +7562,7 @@
  },
  "s23d13274b5": "täna {p0}",
  "s3b880daff9": "Sünkroonimist ei toimu: sa ei ole sisse logitud",
+ "sfcc645700b": "Sinu sisselogimine on sellelt seadmelt kadunud (brauseri või avaekraani rakenduse andmed tühjendati või seanss aegus). Logi uuesti samale kontole, et andmed tagasi saada.",
  "sf0e75f35a9": "Logi igas seadmes sisse samale kontole (ka avaekraani rakendusse eraldi), siis on kohad, ruumid, seadmed ja kaardid kõikjal samad.",
  "sc081a0ba5c": "Sünkroonimine toimib",
  "s951752ca92": "Võrguühenduseta",
@@ -14845,26 +14866,6 @@
  },
  "s93cc7b53b6": "Värske valgusvaade: küte, tuled, gabariidid ja elektrihind.",
  "@s93cc7b53b6": {
-  "x-mt": true
- },
- "s08b250f013": "l lattu",
- "@s08b250f013": {
-  "x-mt": true
- },
- "se6ea20d174": "Ei ole, ei.. soldiers, ei ole, ei, ei, ei, ei, ei.",
- "@se6ea20d174": {
-  "x-mt": true
- },
- "sa7a94cd533": "agentuurid",
- "@sa7a94cd533": {
-  "x-mt": true
- },
- "s9e3b13b908": "Vaata \"{p0}\". Sinu kaardid jäid alles.",
- "@s9e3b13b908": {
-  "x-mt": true
- },
- "s10fa3c75b9": "agentuuri municipalities",
- "@s10fa3c75b9": {
   "x-mt": true
  }
 }

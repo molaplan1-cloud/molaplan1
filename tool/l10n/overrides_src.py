@@ -1088,6 +1088,8 @@ T = {
  'Sync now': ('Synkronisera nu', 'Sünkrooni nüüd', 'Sincronizar ahora'),
  'Account sync is not working': ('Kontosynkroniseringen fungerar inte', 'Konto sünkroonimine ei toimi', 'La sincronización de la cuenta no funciona'),
  'Try again': ('Försök igen', 'Proovi uuesti', 'Reintentar'),
+ # R769 (t364u): sign-in gone
+ 'Your sign-in is gone from this device (the browser or home-screen app data was cleared, or the session expired). Sign in again to the same account to get your data back.': ('Din inloggning har försvunnit från den här enheten (webbläsarens eller hemskärmsappens data rensades, eller sessionen gick ut). Logga in igen på samma konto för att få tillbaka dina uppgifter.', 'Sinu sisselogimine on sellelt seadmelt kadunud (brauseri või avaekraani rakenduse andmed tühjendati või seanss aegus). Logi uuesti samale kontole, et andmed tagasi saada.', 'Tu inicio de sesión ha desaparecido de este dispositivo (se borraron los datos del navegador o de la app de la pantalla de inicio, o la sesión caducó). Inicia sesión de nuevo en la misma cuenta para recuperar tus datos.'),
 }
 
 

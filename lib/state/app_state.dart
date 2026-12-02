@@ -98,6 +98,14 @@ class AppState extends ChangeNotifier implements SyncHost {
     sharing = ShareState(host: _AppShareHost(this), api: account.api);
     sharing.addListener(notifyListeners);
     account.addListener(() {
+      // R769 (t364u): remember that this device was signed in (and forget it on a deliberate sign-out).
+      if (account.signedIn && !config.accountSignedBefore) {
+        config.accountSignedBefore = true;
+        unawaited(configStore.save(jsonEncode(config.toJson())));
+      } else if (!account.signedIn && config.accountSignedBefore && !account.sessionEnded) {
+        config.accountSignedBefore = false;
+        unawaited(configStore.save(jsonEncode(config.toJson())));
+      }
       if (account.signedIn != _shareSignedIn) {
         _shareSignedIn = account.signedIn;
         if (shareAuto) unawaited(sharing.refresh(quiet: true));
@@ -1398,6 +1406,7 @@ class AppState extends ChangeNotifier implements SyncHost {
     'hideAwayTiles',
     'advanced',
     'bridgeAutoUpdate',
+    'accountSignedBefore',
   ];
 
   @override

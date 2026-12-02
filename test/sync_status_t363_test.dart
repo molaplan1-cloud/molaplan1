@@ -32,6 +32,14 @@ void main() {
     st.dispose();
   });
 
+  testWidgets('signed out after having been signed in: says the sign-in is gone', (tester) async {
+    final st = await device(FakeSupabase());
+    st.config.accountSignedBefore = true;
+    await tester.pumpWidget(host(st));
+    expect(find.textContaining('Kirjautumisesi on poistunut'), findsOneWidget);
+    st.dispose();
+  });
+
   testWidgets('signed in: times, counts, LAN note; Synkronoi nyt works; an error is shown in words', (tester) async {
     final sb = FakeSupabase(autoconfirm: true);
     final st = await device(sb);

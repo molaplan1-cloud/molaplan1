@@ -2101,9 +2101,21 @@
  "@s32b09cc152": {
   "x-mt": true
  },
+ "s08b250f013": "ktigt bättre än en blick",
+ "@s08b250f013": {
+  "x-mt": true
+ },
+ "se6ea20d174": "ktigt<blank> utseende sparas på dittnes kontofria avseddror<blank> |ran avslutningsvis är detsamma på nätet, Windows och Android. Synatt<blank> Din |kort och TV-kort och intedenskort och enheterna stannarran kan som de är. Du kan",
+ "@se6ea20d174": {
+  "x-mt": true
+ },
  "s35e8cce8a9": "Standard",
  "s2b8a2754c6": "Tema",
  "@s2b8a2754c6": {
+  "x-mt": true
+ },
+ "sa7a94cd533": "Se ma<blank>s",
+ "@sa7a94cd533": {
   "x-mt": true
  },
  "s4b0709973b": "Inga matchande enheter ännu - klockan och rubrikerna visas nu, resten fyller i när du lägger till enheter.",
@@ -2129,6 +2141,10 @@
  },
  "s1e155c9f4a": "Förhandsgranskning",
  "s3d00dee1a9": "Använd",
+ "s9e3b13b908": "Se applicerats på \"{p0}\". dina kort stannade.",
+ "@s9e3b13b908": {
+  "x-mt": true
+ },
  "s4327426482": "Tips: Slå på Full skärmläge (från mallarna och titta på menyn).",
  "@s4327426482": {
   "x-mt": true
@@ -2137,6 +2153,10 @@
  "s736bfe48bd": "Återställ mallens utseende",
  "s960e534e26": "Rummets namn",
  "s137d2414f1": "Skapa ett rum från den här mallen",
+ "s10fa3c75b9": "rummet tack vare dets nuvarande rumns rumpl nämligenror<blank> rummetran av det aktuella rummet rummet rummet rummet",
+ "@s10fa3c75b9": {
+  "x-mt": true
+ },
  "sf6650a6f49": "Enheter kopieras in i det nya rummet. Dina nuvarande rum stannar som de är.",
  "@sf6650a6f49": {
   "x-mt": true
@@ -7524,6 +7544,7 @@
  },
  "s23d13274b5": "i dag {p0}",
  "s3b880daff9": "Ingen synkronisering: du är inte inloggad",
+ "sfcc645700b": "Din inloggning har försvunnit från den här enheten (webbläsarens eller hemskärmsappens data rensades, eller sessionen gick ut). Logga in igen på samma konto för att få tillbaka dina uppgifter.",
  "sf0e75f35a9": "Logga in på samma konto på varje enhet (även i appen på hemskärmen, separat) så får du samma platser, rum, enheter och kort överallt.",
  "sc081a0ba5c": "Synkroniseringen fungerar",
  "s951752ca92": "Offline",
@@ -14800,26 +14821,6 @@
  },
  "s93cc7b53b6": "En ny ljusvy: uppvärmning, ljus, mätare och elpriset.",
  "@s93cc7b53b6": {
-  "x-mt": true
- },
- "s08b250f013": "ktigt bättre än en blick",
- "@s08b250f013": {
-  "x-mt": true
- },
- "se6ea20d174": "ktigt<blank> utseende sparas på dittnes kontofria avseddror<blank> |ran avslutningsvis är detsamma på nätet, Windows och Android. Synatt<blank> Din |kort och TV-kort och intedenskort och enheterna stannarran kan som de är. Du kan",
- "@se6ea20d174": {
-  "x-mt": true
- },
- "sa7a94cd533": "Se ma<blank>s",
- "@sa7a94cd533": {
-  "x-mt": true
- },
- "s9e3b13b908": "Se applicerats på \"{p0}\". dina kort stannade.",
- "@s9e3b13b908": {
-  "x-mt": true
- },
- "s10fa3c75b9": "rummet tack vare dets nuvarande rumns rumpl nämligenror<blank> rummetran av det aktuella rummet rummet rummet rummet",
- "@s10fa3c75b9": {
   "x-mt": true
  }
 }

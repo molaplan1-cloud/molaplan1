@@ -1007,267 +1007,267 @@
  "s0510ffc7e6": "Layout and presets",
  "@s0510ffc7e6": {
   "description": "fi: Asettelu ja pohjat",
-  "x-where": "ui/home_page.dart:174"
+  "x-where": "ui/home_page.dart:176"
  },
  "sb5ae2cc1b7": "Templates and look",
  "@sb5ae2cc1b7": {
   "description": "fi: Pohjat ja ulkoasu",
-  "x-where": "ui/home_page.dart:189"
+  "x-where": "ui/home_page.dart:191"
  },
  "s3b833041db": "Templates with live previews, colours, card style and full screen.",
  "@s3b833041db": {
   "description": "fi: Valmiit pohjat esikatselulla, värit, korttien tyyli ja koko näyttö.",
-  "x-where": "ui/home_page.dart:192"
+  "x-where": "ui/home_page.dart:194"
  },
  "sf43df605ca": "Ready-made layouts",
  "@sf43df605ca": {
   "description": "fi: Valmiit pohjat",
-  "x-where": "ui/home_page.dart:208"
+  "x-where": "ui/home_page.dart:210"
  },
  "s45271e0df8": "Recommended layout",
  "@s45271e0df8": {
   "description": "fi: Suositeltu asettelu",
-  "x-where": "ui/home_page.dart:228"
+  "x-where": "ui/home_page.dart:230"
  },
  "sdef003b842": "Fit card sizes to their content. Cards and their order stay the same.",
  "@sdef003b842": {
   "description": "fi: Sovita korttien koot sisältöön. Kortit ja niiden järjestys säilyvät.",
-  "x-where": "ui/home_page.dart:231"
+  "x-where": "ui/home_page.dart:233"
  },
  "s8f51e68807": "Compact control panel",
  "@s8f51e68807": {
   "description": "fi: Tiivis ohjauspaneeli",
-  "x-where": "ui/home_page.dart:262"
+  "x-where": "ui/home_page.dart:264"
  },
  "s58fe624e8c": "Smaller controls with important measurements and charts kept wide.",
  "@s58fe624e8c": {
   "description": "fi: Pienemmät ohjaimet, tärkeät mittaukset ja graafit leveämpinä.",
-  "x-where": "ui/home_page.dart:265"
+  "x-where": "ui/home_page.dart:267"
  },
  "s49aafd1d9e": "Showcase dashboard",
  "@s49aafd1d9e": {
   "description": "fi: Esittelynäkymä",
-  "x-where": "ui/home_page.dart:296"
+  "x-where": "ui/home_page.dart:298"
  },
  "s08c22b29f5": "Large weather, camera, energy and chart cards.",
  "@s08c22b29f5": {
   "description": "fi: Suurikokoiset sää-, kamera-, energia- ja graafikortit.",
-  "x-where": "ui/home_page.dart:299"
+  "x-where": "ui/home_page.dart:301"
  },
  "sd0a7799ef7": "Card arrangement",
  "@sd0a7799ef7": {
   "description": "fi: Korttien asettelu",
-  "x-where": "ui/home_page.dart:318"
+  "x-where": "ui/home_page.dart:320"
  },
  "sc3b95c4a78": "Horizontal stack",
  "@sc3b95c4a78": {
   "description": "fi: Vaakapino",
-  "x-where": "ui/home_page.dart:337"
+  "x-where": "ui/home_page.dart:339"
  },
  "saa8dbc54b6": "Vertical stack",
  "@saa8dbc54b6": {
   "description": "fi: Pystypino",
-  "x-where": "ui/home_page.dart:338"
+  "x-where": "ui/home_page.dart:340"
  },
  "sb8ef66c33e": "Grid",
  "@sb8ef66c33e": {
   "description": "fi: Ruudukko",
-  "x-where": "ui/home_page.dart:339"
+  "x-where": "ui/home_page.dart:341"
  },
  "s5aaf012537": "Cards side by side. Scroll the row horizontally.",
  "@s5aaf012537": {
   "description": "fi: Kortit vierekkäin. Voit selata riviä sivusuunnassa.",
-  "x-where": "ui/home_page.dart:342"
+  "x-where": "ui/home_page.dart:344"
  },
  "s3d0c0fd070": "One card per row. Easy to read on phones and tablets.",
  "@s3d0c0fd070": {
   "description": "fi: Yksi kortti rivillä. Helppo lukea puhelimella ja tabletilla.",
-  "x-where": "ui/home_page.dart:347"
+  "x-where": "ui/home_page.dart:349"
  },
  "sa8d5abe27a": "Cards flow into rows to fit the screen.",
  "@sa8d5abe27a": {
   "description": "fi: Kortit asettuvat näytön leveyden mukaan riveihin.",
-  "x-where": "ui/home_page.dart:352"
+  "x-where": "ui/home_page.dart:354"
  },
  "sbc425a54b7": "Layout applied. You can move and resize cards in this view.",
  "@sbc425a54b7": {
   "description": "fi: Asettelu käytössä. Voit järjestää ja muuttaa kortteja tässä näkymässä.",
-  "x-where": "ui/home_page.dart:387"
+  "x-where": "ui/home_page.dart:389"
  },
  "s7c2c0a1399": "Add room",
  "@s7c2c0a1399": {
   "description": "fi: Lisää huone",
-  "x-where": "ui/home_page.dart:404"
+  "x-where": "ui/home_page.dart:406"
  },
  "sefe12e13dd": "e.g. Living room or kitchen",
  "@sefe12e13dd": {
   "description": "fi: esim. Olohuone tai keittiö",
-  "x-where": "ui/home_page.dart:405"
+  "x-where": "ui/home_page.dart:407"
  },
  "s9343a762d5": "New place",
  "@s9343a762d5": {
   "description": "fi: Uusi paikka",
-  "x-where": "ui/home_page.dart:420"
+  "x-where": "ui/home_page.dart:422"
  },
  "s670987917b": "e.g. Home, Cottage or Warehouse",
  "@s670987917b": {
   "description": "fi: esim. Koti, Mökki tai Varasto",
-  "x-where": "ui/home_page.dart:421"
+  "x-where": "ui/home_page.dart:423"
  },
  "s2dedf0194b": "Rename place",
  "@s2dedf0194b": {
   "description": "fi: Nimeä paikka",
-  "x-where": "ui/home_page.dart:430"
+  "x-where": "ui/home_page.dart:432"
  },
  "sfac47eec9b": "This home bridge is not on the account.",
  "@sfac47eec9b": {
   "description": "fi: Kotisiltaa ei löydy tililtä.",
-  "x-where": "ui/home_page.dart:441"
+  "x-where": "ui/home_page.dart:443"
  },
  "s2dcc20cd68": "Rename home bridge",
  "@s2dcc20cd68": {
   "description": "fi: Nimeä kotisilta",
-  "x-where": "ui/home_page.dart:446"
+  "x-where": "ui/home_page.dart:448"
  },
  "s0043037af2": "e.g. Warehouse bridge",
  "@s0043037af2": {
   "description": "fi: esim. Varaston kotisilta",
-  "x-where": "ui/home_page.dart:447"
+  "x-where": "ui/home_page.dart:449"
  },
  "s163234bfd1": "Unlink home bridge?",
  "@s163234bfd1": {
   "description": "fi: Irrota kotisilta?",
-  "x-where": "ui/home_page.dart:458"
+  "x-where": "ui/home_page.dart:460"
  },
  "sdc37e547c8": "The place, rooms and devices will remain. Remote control through this home bridge will be disconnected from this place.",
  "@sdc37e547c8": {
   "description": "fi: Paikka, huoneet ja laitteet säilyvät. Etäohjaus tämän kotisillan kautta poistuu tältä paikalta.",
-  "x-where": "ui/home_page.dart:459"
+  "x-where": "ui/home_page.dart:461"
  },
  "s809d0eb368": "Cancel",
  "@s809d0eb368": {
   "description": "fi: Peruuta",
-  "x-where": "ui/home_page.dart:465"
+  "x-where": "ui/home_page.dart:467"
  },
  "s6bd5ef719c": "Unlink",
  "@s6bd5ef719c": {
   "description": "fi: Irrota",
-  "x-where": "ui/home_page.dart:466"
+  "x-where": "ui/home_page.dart:468"
  },
  "sa2729727cd": "There are no home bridges on this account yet.",
  "@sa2729727cd": {
   "description": "fi: Tälle tilille ei ole vielä kotisiltoja.",
-  "x-where": "ui/home_page.dart:477"
+  "x-where": "ui/home_page.dart:479"
  },
  "se316c06fbe": "Choose this place’s home bridge",
  "@se316c06fbe": {
   "description": "fi: Valitse tämän paikan kotisilta",
-  "x-where": "ui/home_page.dart:483"
+  "x-where": "ui/home_page.dart:485"
  },
  "sda57de9408": "Current place",
  "@sda57de9408": {
   "description": "fi: Nykyinen paikka",
-  "x-where": "ui/home_page.dart:502"
+  "x-where": "ui/home_page.dart:504"
  },
  "s81e03bb306": "Change this place’s home bridge?",
  "@s81e03bb306": {
   "description": "fi: Vaihda paikan kotisilta?",
-  "x-where": "ui/home_page.dart:518"
+  "x-where": "ui/home_page.dart:520"
  },
  "s05812cbd24": "The selected bridge will be assigned here. The current bridge will be unlinked; rooms and devices will remain.",
  "@s05812cbd24": {
   "description": "fi: Valittu kotisilta liitetään tähän paikkaan. Nykyinen kotisilta irrotetaan, mutta huoneet ja laitteet säilyvät.",
-  "x-where": "ui/home_page.dart:519"
+  "x-where": "ui/home_page.dart:521"
  },
  "s59a1439922": "Change",
  "@s59a1439922": {
   "description": "fi: Vaihda",
-  "x-where": "ui/home_page.dart:526"
+  "x-where": "ui/home_page.dart:528"
  },
  "s3d14f5c9af": "Move the home bridge?",
  "@s3d14f5c9af": {
   "description": "fi: Vaihda kotisillan paikka?",
-  "x-where": "ui/home_page.dart:537"
+  "x-where": "ui/home_page.dart:539"
  },
  "s72f6e32de3": "The home bridge will be linked here. The old place’s rooms and devices will remain.",
  "@s72f6e32de3": {
   "description": "fi: Kotisilta liitetään tähän paikkaan. Vanhan paikan huoneet ja laitteet säilyvät.",
-  "x-where": "ui/home_page.dart:538"
+  "x-where": "ui/home_page.dart:540"
  },
  "s0f7b2c3387": "Move bridge",
  "@s0f7b2c3387": {
   "description": "fi: Vaihda paikka",
-  "x-where": "ui/home_page.dart:545"
+  "x-where": "ui/home_page.dart:547"
  },
  "s9559e8d818": "Remove or move this place’s devices first.",
  "@s9559e8d818": {
   "description": "fi: Poista ensin paikan laitteet tai siirrä ne toiseen paikkaan.",
-  "x-where": "ui/home_page.dart:558"
+  "x-where": "ui/home_page.dart:560"
  },
  "sb4e09777fe": "Delete place?",
  "@sb4e09777fe": {
   "description": "fi: Poista paikka?",
-  "x-where": "ui/home_page.dart:564"
+  "x-where": "ui/home_page.dart:566"
  },
  "sc1845eb440": "Delete",
  "@sc1845eb440": {
   "description": "fi: Poista",
-  "x-where": "ui/home_page.dart:576"
+  "x-where": "ui/home_page.dart:578"
  },
  "s625e68a44c": "This place has devices. Move or remove them first.",
  "@s625e68a44c": {
   "description": "fi: Paikkaan on lisätty laitteita. Siirrä tai poista ne ensin.",
-  "x-where": "ui/home_page.dart:583"
+  "x-where": "ui/home_page.dart:585"
  },
  "s9870674404": "Where should the device be added?",
  "@s9870674404": {
   "description": "fi: Mihin paikkaan lisätään?",
-  "x-where": "ui/home_page.dart:606"
+  "x-where": "ui/home_page.dart:608"
  },
  "s8d3da60113": "No home bridge",
  "@s8d3da60113": {
   "description": "fi: Ei kotisiltaa",
-  "x-where": "ui/home_page.dart:618"
+  "x-where": "ui/home_page.dart:620"
  },
  "s426f2aa2a9": "Home bridge linked to this place",
  "@s426f2aa2a9": {
   "description": "fi: Kotisilta yhdistetty tähän paikkaan",
-  "x-where": "ui/home_page.dart:620"
+  "x-where": "ui/home_page.dart:622"
  },
  "sb38b582dab": "Home bridge",
  "@sb38b582dab": {
   "description": "fi: Kotisilta",
-  "x-where": "ui/home_page.dart:622"
+  "x-where": "ui/home_page.dart:624"
  },
  "sdb19665380": "Which room should contain the device?",
  "@sdb19665380": {
   "description": "fi: Mihin huoneeseen lisätään?",
-  "x-where": "ui/home_page.dart:651"
+  "x-where": "ui/home_page.dart:653"
  },
  "s0b2e9ee675": "Rename room",
  "@s0b2e9ee675": {
   "description": "fi: Nimeä huone",
-  "x-where": "ui/home_page.dart:693"
+  "x-where": "ui/home_page.dart:695"
  },
  "sc1714a3f0e": "Add a room to this place first.",
  "@sc1714a3f0e": {
   "description": "fi: Lisää ensin huone tähän paikkaan.",
-  "x-where": "ui/home_page.dart:715"
+  "x-where": "ui/home_page.dart:717"
  },
  "sc7208fd916": "Choose a room to edit",
  "@sc7208fd916": {
   "description": "fi: Valitse muokattava huone",
-  "x-where": "ui/home_page.dart:724"
+  "x-where": "ui/home_page.dart:726"
  },
  "s4a56b76170": "Delete room?",
  "@s4a56b76170": {
   "description": "fi: Poistetaanko huone?",
-  "x-where": "ui/home_page.dart:762"
+  "x-where": "ui/home_page.dart:764"
  },
  "s10671afc00": "\"{p0}\" and its {p1} tiles will be deleted.",
  "@s10671afc00": {
   "description": "fi: \"{p0}\" ja sen {p1} ruutua poistetaan.",
-  "x-where": "ui/home_page.dart:763",
+  "x-where": "ui/home_page.dart:765",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1280,7 +1280,7 @@
  "sf1ec3373f8": "Room \"{p0}\" deleted",
  "@sf1ec3373f8": {
   "description": "fi: Huone \"{p0}\" poistettu",
-  "x-where": "ui/home_page.dart:780",
+  "x-where": "ui/home_page.dart:782",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1290,217 +1290,217 @@
  "safedc10c48": "All rooms",
  "@safedc10c48": {
   "description": "fi: Kaikki huoneet",
-  "x-where": "ui/home_page.dart:820"
+  "x-where": "ui/home_page.dart:822"
  },
  "s987911fbe8": "Room options",
  "@s987911fbe8": {
   "description": "fi: Huoneen asetukset",
-  "x-where": "ui/home_page.dart:853"
+  "x-where": "ui/home_page.dart:855"
  },
  "s0569a8d840": "Delete room",
  "@s0569a8d840": {
   "description": "fi: Poista huone",
-  "x-where": "ui/home_page.dart:860"
+  "x-where": "ui/home_page.dart:862"
  },
  "s0aa0298041": "Add to this dashboard",
  "@s0aa0298041": {
   "description": "fi: Lisää sisältöä näkymään",
-  "x-where": "ui/home_page.dart:892"
+  "x-where": "ui/home_page.dart:894"
  },
  "s7cf6340503": "New device with ready tiles",
  "@s7cf6340503": {
   "description": "fi: Uusi laite valmiilla ruuduilla",
-  "x-where": "ui/home_page.dart:898"
+  "x-where": "ui/home_page.dart:900"
  },
  "s6ccc421a91": "Find devices on your network or add a connection.",
  "@s6ccc421a91": {
   "description": "fi: Hae lähiverkosta tai lisää yhteys.",
-  "x-where": "ui/home_page.dart:899"
+  "x-where": "ui/home_page.dart:901"
  },
  "sb8939b24f1": "Add a card or service…",
  "@sb8939b24f1": {
   "description": "fi: Lisää kortti tai palvelu…",
-  "x-where": "ui/home_page.dart:909"
+  "x-where": "ui/home_page.dart:911"
  },
  "s7ab9bb51d7": "Heading, text, date, clock, weather, electricity price and other cards.",
  "@s7ab9bb51d7": {
   "description": "fi: Otsikko, teksti, päiväys, kello, sää, sähköhinta ja muut kortit.",
-  "x-where": "ui/home_page.dart:910"
+  "x-where": "ui/home_page.dart:912"
  },
  "s050f388323": "Device card",
  "@s050f388323": {
   "description": "fi: Laitteen kortti",
-  "x-where": "ui/home_page.dart:920"
+  "x-where": "ui/home_page.dart:922"
  },
  "sb907842e14": "Home bridge linked",
  "@sb907842e14": {
   "description": "fi: Kotisilta yhdistetty",
-  "x-where": "ui/home_page.dart:1050"
+  "x-where": "ui/home_page.dart:1052"
  },
  "sc58908eea2": "Rooms",
  "@sc58908eea2": {
   "description": "fi: Huoneita",
-  "x-where": "ui/home_page.dart:1053"
+  "x-where": "ui/home_page.dart:1055"
  },
  "sdd571b590b": "Devices",
  "@sdd571b590b": {
   "description": "fi: Laitteita",
-  "x-where": "ui/home_page.dart:1054"
+  "x-where": "ui/home_page.dart:1056"
  },
  "s471dd9b52f": "through bridge",
  "@s471dd9b52f": {
   "description": "fi: sillan kautta",
-  "x-where": "ui/home_page.dart:1055"
+  "x-where": "ui/home_page.dart:1057"
  },
  "s8bce6fe492": "cards",
  "@s8bce6fe492": {
   "description": "fi: kortteja",
-  "x-where": "ui/home_page.dart:1056"
+  "x-where": "ui/home_page.dart:1058"
  },
  "s93b7a5a590": "Expand sidebar",
  "@s93b7a5a590": {
   "description": "fi: Avaa sivuvalikko",
-  "x-where": "ui/home_page.dart:1095"
+  "x-where": "ui/home_page.dart:1097"
  },
  "sbb14cf86c8": "Collapse sidebar",
  "@sbb14cf86c8": {
   "description": "fi: Kutista sivuvalikko",
-  "x-where": "ui/home_page.dart:1095"
+  "x-where": "ui/home_page.dart:1097"
  },
  "s996225913a": "PLACES",
  "@s996225913a": {
   "description": "fi: PAIKAT",
-  "x-where": "ui/home_page.dart:1106"
+  "x-where": "ui/home_page.dart:1108"
  },
  "s752fce05a3": "All places",
  "@s752fce05a3": {
   "description": "fi: Kaikki paikat",
-  "x-where": "ui/home_page.dart:1120"
+  "x-where": "ui/home_page.dart:1122"
  },
  "s4629a1695c": "Menu",
  "@s4629a1695c": {
   "description": "fi: Valikko",
-  "x-where": "ui/home_page.dart:1140"
+  "x-where": "ui/home_page.dart:1142"
  },
  "sd04d0c5e00": "Unlink home bridge",
  "@sd04d0c5e00": {
   "description": "fi: Irrota kotisilta",
-  "x-where": "ui/home_page.dart:1165"
+  "x-where": "ui/home_page.dart:1167"
  },
  "s6201e453a8": "Delete empty place",
  "@s6201e453a8": {
   "description": "fi: Poista tyhjä paikka",
-  "x-where": "ui/home_page.dart:1166"
+  "x-where": "ui/home_page.dart:1168"
  },
  "sa3870937a3": "SUMMARY",
  "@sa3870937a3": {
   "description": "fi: YHTEENVETO",
-  "x-where": "ui/home_page.dart:1186"
+  "x-where": "ui/home_page.dart:1188"
  },
  "s3c7f9134ea": "Places",
  "@s3c7f9134ea": {
   "description": "fi: Paikkoja",
-  "x-where": "ui/home_page.dart:1189"
+  "x-where": "ui/home_page.dart:1191"
  },
  "sf360abb500": "Through bridges",
  "@sf360abb500": {
   "description": "fi: Kotisillan kautta",
-  "x-where": "ui/home_page.dart:1192"
+  "x-where": "ui/home_page.dart:1194"
  },
  "sab1c3db144": "Cards",
  "@sab1c3db144": {
   "description": "fi: Kortteja",
-  "x-where": "ui/home_page.dart:1193"
+  "x-where": "ui/home_page.dart:1195"
  },
  "s2acab0eccd": "Done",
  "@s2acab0eccd": {
   "description": "fi: Valmis",
-  "x-where": "ui/home_page.dart:1295"
+  "x-where": "ui/home_page.dart:1297"
  },
  "sd44c35f2c1": "Add a place",
  "@sd44c35f2c1": {
   "description": "fi: Lisää paikka",
-  "x-where": "ui/home_page.dart:1311"
+  "x-where": "ui/home_page.dart:1313"
  },
  "s78d94155f1": "Connections",
  "@s78d94155f1": {
   "description": "fi: Yhteydet",
-  "x-where": "ui/home_page.dart:1312"
+  "x-where": "ui/home_page.dart:1314"
  },
  "s49de879696": "Energy",
  "@s49de879696": {
   "description": "fi: Energia",
-  "x-where": "ui/home_page.dart:1314"
+  "x-where": "ui/home_page.dart:1316"
  },
  "se9ca7cb470": "Automations",
  "@se9ca7cb470": {
   "description": "fi: Automaatiot",
-  "x-where": "ui/home_page.dart:1315"
+  "x-where": "ui/home_page.dart:1317"
  },
  "s798f7b2876": "Smart heating",
  "@s798f7b2876": {
   "description": "fi: Älykäs lämmitys",
-  "x-where": "ui/home_page.dart:1316"
+  "x-where": "ui/home_page.dart:1318"
  },
  "s41bb837a83": "Notifications and reminders",
  "@s41bb837a83": {
   "description": "fi: Ilmoitukset ja muistutukset",
-  "x-where": "ui/home_page.dart:1317"
+  "x-where": "ui/home_page.dart:1319"
  },
  "s2b6f77fa62": "Logs and trends",
  "@s2b6f77fa62": {
   "description": "fi: Lokit ja trendit",
-  "x-where": "ui/home_page.dart:1318"
+  "x-where": "ui/home_page.dart:1320"
  },
  "s1da81fd6c3": "Settings",
  "@s1da81fd6c3": {
   "description": "fi: Asetukset",
-  "x-where": "ui/home_page.dart:1319"
+  "x-where": "ui/home_page.dart:1321"
  },
  "s0dd3c31c39": "This place has no rooms yet.",
  "@s0dd3c31c39": {
   "description": "fi: Tässä kohteessa ei ole huoneita.",
-  "x-where": "ui/home_page.dart:1329"
+  "x-where": "ui/home_page.dart:1331"
  },
  "s59622d792b": "Rename",
  "@s59622d792b": {
   "description": "fi: Nimeä",
-  "x-where": "ui/home_page.dart:1396"
+  "x-where": "ui/home_page.dart:1398"
  },
  "sddb03e2dc9": "Edit room",
  "@sddb03e2dc9": {
   "description": "fi: Muokkaa huonetta",
-  "x-where": "ui/home_page.dart:1444"
+  "x-where": "ui/home_page.dart:1446"
  },
  "s71af34b8e9": "Empty dashboard",
  "@s71af34b8e9": {
   "description": "fi: Tyhjä näkymä",
-  "x-where": "ui/home_page.dart:1565"
+  "x-where": "ui/home_page.dart:1567"
  },
  "s6a210970eb": "Your device tiles appear here: temperatures, switches, cameras and shortcuts. Start by adding a device.",
  "@s6a210970eb": {
   "description": "fi: Täällä näkyvät laitteidesi ruudut: lämpötilat, kytkimet, kamerat ja pikakomennot. Aloita lisäämällä laite.",
-  "x-where": "ui/home_page.dart:1570"
+  "x-where": "ui/home_page.dart:1572"
  },
  "sf806d71a4a": "Add a device or card",
  "@sf806d71a4a": {
   "description": "fi: Lisää laite tai kortti",
-  "x-where": "ui/home_page.dart:1589"
+  "x-where": "ui/home_page.dart:1591"
  },
  "sbe81083b31": "Card options",
  "@sbe81083b31": {
   "description": "fi: Kortin asetukset",
-  "x-where": "ui/home_page.dart:1901"
+  "x-where": "ui/home_page.dart:1903"
  },
  "sf67e0d5752": "Delete tile?",
  "@sf67e0d5752": {
   "description": "fi: Poistetaanko ruutu?",
-  "x-where": "ui/home_page.dart:2017"
+  "x-where": "ui/home_page.dart:2019"
  },
  "s97f46743e0": "Tile \"{p0}\" deleted",
  "@s97f46743e0": {
   "description": "fi: Ruutu \"{p0}\" poistettu",
-  "x-where": "ui/home_page.dart:2026",
+  "x-where": "ui/home_page.dart:2028",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1510,42 +1510,42 @@
  "sb727b512bb": "Card",
  "@sb727b512bb": {
   "description": "fi: Kortti",
-  "x-where": "ui/home_page.dart:2076"
+  "x-where": "ui/home_page.dart:2078"
  },
  "scdb37d7c2d": "Move up",
  "@scdb37d7c2d": {
   "description": "fi: Siirrä ylös",
-  "x-where": "ui/home_page.dart:2105"
+  "x-where": "ui/home_page.dart:2107"
  },
  "sf307048730": "Move down",
  "@sf307048730": {
   "description": "fi: Siirrä alas",
-  "x-where": "ui/home_page.dart:2112"
+  "x-where": "ui/home_page.dart:2114"
  },
  "s50d6f0a49a": "Card look",
  "@s50d6f0a49a": {
   "description": "fi: Kortin ulkoasu",
-  "x-where": "ui/home_page.dart:2126"
+  "x-where": "ui/home_page.dart:2128"
  },
  "s9eba4fc115": "Delete card",
  "@s9eba4fc115": {
   "description": "fi: Poista kortti",
-  "x-where": "ui/home_page.dart:2132"
+  "x-where": "ui/home_page.dart:2134"
  },
  "sbeef9a7f21": "Move",
  "@sbeef9a7f21": {
   "description": "fi: Siirrä",
-  "x-where": "ui/home_page.dart:2177"
+  "x-where": "ui/home_page.dart:2179"
  },
  "sdb0cb19db6": "Move left",
  "@sdb0cb19db6": {
   "description": "fi: Siirrä vasemmalle",
-  "x-where": "ui/home_page.dart:2193"
+  "x-where": "ui/home_page.dart:2195"
  },
  "s5570ed5144": "Move right",
  "@s5570ed5144": {
   "description": "fi: Siirrä oikealle",
-  "x-where": "ui/home_page.dart:2199"
+  "x-where": "ui/home_page.dart:2201"
  },
  "sc3abd09cd9": "Custom colour",
  "@sc3abd09cd9": {
@@ -13491,7 +13491,7 @@
  "s23d13274b5": "today {p0}",
  "@s23d13274b5": {
   "description": "fi: tänään {p0}",
-  "x-where": "ui/sync_status.dart:23",
+  "x-where": "ui/sync_status.dart:24",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -13501,42 +13501,47 @@
  "s3b880daff9": "Not syncing: you are not signed in",
  "@s3b880daff9": {
   "description": "fi: Ei synkronointia: et ole kirjautunut",
-  "x-where": "ui/sync_status.dart:55"
+  "x-where": "ui/sync_status.dart:58"
+ },
+ "sfcc645700b": "Your sign-in is gone from this device (the browser or home-screen app data was cleared, or the session expired). Sign in again to the same account to get your data back.",
+ "@sfcc645700b": {
+  "description": "fi: Kirjautumisesi on poistunut tältä laitteelta (selaimen tai kotivalikon sovelluksen tiedot tyhjentyivät tai istunto vanhe",
+  "x-where": "ui/sync_status.dart:66"
  },
  "sf0e75f35a9": "Sign in to the same account on every device (the home-screen app separately too) to get the same places, rooms, devices and cards everywhere.",
  "@sf0e75f35a9": {
   "description": "fi: Kirjaudu samalle tilille jokaisella laitteella (myös kotivalikon sovellukseen erikseen), niin paikat, huoneet, laitteet ",
-  "x-where": "ui/sync_status.dart:57"
+  "x-where": "ui/sync_status.dart:71"
  },
  "sc081a0ba5c": "Sync is working",
  "@sc081a0ba5c": {
   "description": "fi: Synkronointi toimii",
-  "x-where": "ui/sync_status.dart:70"
+  "x-where": "ui/sync_status.dart:93"
  },
  "s951752ca92": "Offline",
  "@s951752ca92": {
   "description": "fi: Ei nettiä",
-  "x-where": "ui/sync_status.dart:71"
+  "x-where": "ui/sync_status.dart:97"
  },
  "sd28111f347": "Sync failed",
  "@sd28111f347": {
   "description": "fi: Synkronointi epäonnistui",
-  "x-where": "ui/sync_status.dart:72"
+  "x-where": "ui/sync_status.dart:101"
  },
  "s3630470f41": "This device last synced",
  "@s3630470f41": {
   "description": "fi: Tämä laite synkattu viimeksi",
-  "x-where": "ui/sync_status.dart:93"
+  "x-where": "ui/sync_status.dart:126"
  },
  "sf0cbaba6b2": "The account was last saved by",
  "@sf0cbaba6b2": {
   "description": "fi: Tilin tiedot tallensi viimeksi",
-  "x-where": "ui/sync_status.dart:94"
+  "x-where": "ui/sync_status.dart:127"
  },
  "sb43fb52ec4": "On this device: {p0} places · {p1} rooms · {p2} cards · {p3} devices",
  "@sb43fb52ec4": {
   "description": "fi: Tällä laitteella: {p0} paikkaa · {p1} huonetta · {p2} korttia · {p3} laitetta",
-  "x-where": "ui/sync_status.dart:101",
+  "x-where": "ui/sync_status.dart:134",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -13555,7 +13560,7 @@
  "s5026701d5e": "{p0} devices use a home-network address (e.g. 192.168.x.x). The device setup syncs, but the address only works on the home network – elsewhere you need a home bridge. Passwords sync encrypted.",
  "@s5026701d5e": {
   "description": "fi: {p0} laitetta käyttää kotiverkon osoitetta (esim. 192.168.x.x). Laitteen määritys synkataan, mutta osoite toimii vain ko",
-  "x-where": "ui/sync_status.dart:112",
+  "x-where": "ui/sync_status.dart:145",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -13565,17 +13570,17 @@
  "s757235e722": "Choose how to combine this device''s setup",
  "@s757235e722": {
   "description": "fi: Valitse, miten tämän laitteen asetukset yhdistetään",
-  "x-where": "ui/sync_status.dart:126"
+  "x-where": "ui/sync_status.dart:160"
  },
  "sba367440e6": "Device passwords are locked on this device: open them on the Account page.",
  "@sba367440e6": {
   "description": "fi: Laitteiden salasanat ovat lukittuina tällä laitteella: avaa ne Tili-sivulla.",
-  "x-where": "ui/sync_status.dart:132"
+  "x-where": "ui/sync_status.dart:171"
  },
  "sbb1ccd75a0": "Account sync is not working",
  "@sbb1ccd75a0": {
   "description": "fi: Tilin synkronointi ei toimi",
-  "x-where": "ui/sync_status.dart:181"
+  "x-where": "ui/sync_status.dart:233"
  },
  "s7ba50ea69e": "Bedroom",
  "@s7ba50ea69e": {
@@ -23755,7 +23760,7 @@
  "sb9964cfb3b": "Power {p0}",
  "@sb9964cfb3b": {
   "description": "fi: Teho {p0}",
-  "x-where": "state/app_state.dart:2309",
+  "x-where": "state/app_state.dart:2318",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -23765,7 +23770,7 @@
  "s08d04d58a9": "Channel {p0}",
  "@s08d04d58a9": {
   "description": "fi: Kanava {p0}",
-  "x-where": "state/app_state.dart:2310",
+  "x-where": "state/app_state.dart:2319",
   "placeholders": {
    "p0": {
     "type": "String"

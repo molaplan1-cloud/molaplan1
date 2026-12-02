@@ -2101,9 +2101,21 @@
  "@s32b09cc152": {
   "x-mt": true
  },
+ "s08b250f013": "de un vistazo",
+ "@s08b250f013": {
+  "x-mt": true
+ },
+ "se6ea20d174": ". El look se guarda en tu cuenta y es el mismo en la web, Windows y Android. Tus tarjetas y dispositivos de acogerse a ellos. Puedes cambiarlo o reiniciarlo más tarde bajo Plantillas.",
+ "@se6ea20d174": {
+  "x-mt": true
+ },
  "s35e8cce8a9": "Por defecto",
  "s2b8a2754c6": "Tema",
  "@s2b8a2754c6": {
+  "x-mt": true
+ },
+ "sa7a94cd533": ". Ver las plantillas",
+ "@sa7a94cd533": {
   "x-mt": true
  },
  "s4b0709973b": "Aún no hay dispositivos que coincidan – el reloj y las partidas aparecen ahora, el resto se llena a medida que se añaden dispositivos.",
@@ -2129,6 +2141,10 @@
  },
  "s1e155c9f4a": "Vista previa",
  "s3d00dee1a9": "Usar",
+ "s9e3b13b908": "de las tarjetas “{p0}”. Tus tarjetas se quedaron.",
+ "@s9e3b13b908": {
+  "x-mt": true
+ },
  "s4327426482": "Consejo: encienda el modo de pantalla completa (desde las Plantillas y el menú de look).",
  "@s4327426482": {
   "x-mt": true
@@ -2137,6 +2153,10 @@
  "s736bfe48bd": "Restablecer el aspecto de la plantilla",
  "s960e534e26": "Nombre de la sala",
  "s137d2414f1": "Crear una sala con esta plantilla",
+ "s10fa3c75b9": "de la habitación actual, utilice sólo la mirada en la habitación actual",
+ "@s10fa3c75b9": {
+  "x-mt": true
+ },
  "sf6650a6f49": "Los dispositivos son copiados en la nueva habitación. Sus habitaciones actuales permanecen como están.",
  "@sf6650a6f49": {
   "x-mt": true
@@ -7518,6 +7538,7 @@
  },
  "s23d13274b5": "hoy {p0}",
  "s3b880daff9": "Sin sincronización: no has iniciado sesión",
+ "sfcc645700b": "Tu inicio de sesión ha desaparecido de este dispositivo (se borraron los datos del navegador o de la app de la pantalla de inicio, o la sesión caducó). Inicia sesión de nuevo en la misma cuenta para recuperar tus datos.",
  "sf0e75f35a9": "Inicia sesión en la misma cuenta en cada dispositivo (también en la app de la pantalla de inicio, por separado) para tener los mismos lugares, salas, dispositivos y tarjetas en todas partes.",
  "sc081a0ba5c": "La sincronización funciona",
  "s951752ca92": "Sin conexión",
@@ -14788,26 +14809,6 @@
  },
  "s93cc7b53b6": "Una vista de luz fresca: calefacción, luces, calibres y el precio de la electricidad.",
  "@s93cc7b53b6": {
-  "x-mt": true
- },
- "s08b250f013": "de un vistazo",
- "@s08b250f013": {
-  "x-mt": true
- },
- "se6ea20d174": ". El look se guarda en tu cuenta y es el mismo en la web, Windows y Android. Tus tarjetas y dispositivos de acogerse a ellos. Puedes cambiarlo o reiniciarlo más tarde bajo Plantillas.",
- "@se6ea20d174": {
-  "x-mt": true
- },
- "sa7a94cd533": ". Ver las plantillas",
- "@sa7a94cd533": {
-  "x-mt": true
- },
- "s9e3b13b908": "de las tarjetas “{p0}”. Tus tarjetas se quedaron.",
- "@s9e3b13b908": {
-  "x-mt": true
- },
- "s10fa3c75b9": "de la habitación actual, utilice sólo la mirada en la habitación actual",
- "@s10fa3c75b9": {
   "x-mt": true
  }
 }

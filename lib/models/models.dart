@@ -797,6 +797,11 @@ class AppConfig {
   /// t211u: an unattended Android bridge installs new releases by itself (opt-in).
   bool bridgeAutoUpdate;
 
+  /// R769 (t364u): this device has been signed in to the account (device-local, not synced). When
+  /// the sign-in is gone without a deliberate sign-out (browser/home-screen app data cleared, the
+  /// session expired) Settings says so instead of silently not syncing.
+  bool accountSignedBefore;
+
   /// Custom relay (null = Molaplan's own relay).
   String? relayUrl;
 
@@ -897,6 +902,7 @@ class AppConfig {
     this.onboardingDone = false,
     this.bridgeMode = false,
     this.bridgeAutoUpdate = false,
+    this.accountSignedBefore = false,
     this.relayUrl,
     this.remoteCameraSeconds = 2,
     this.updateCheckedAt,
@@ -952,6 +958,7 @@ class AppConfig {
     'onboardingDone': onboardingDone,
     if (bridgeMode) 'bridgeMode': true,
     if (bridgeAutoUpdate) 'bridgeAutoUpdate': true,
+    if (accountSignedBefore) 'accountSignedBefore': true,
     if (advanced) 'advanced': true,
     if (viewLocked) 'viewLocked': true,
     if (tileDensity != 'normal') 'tileDensity': tileDensity,
@@ -1001,6 +1008,7 @@ class AppConfig {
       onboardingDone: (j['onboardingDone'] ?? false) as bool,
       bridgeMode: (j['bridgeMode'] ?? false) as bool,
       bridgeAutoUpdate: j['bridgeAutoUpdate'] == true,
+      accountSignedBefore: j['accountSignedBefore'] == true,
       advanced: j['advanced'] == true,
       viewLocked: j['viewLocked'] == true,
       tileDensity: const ['small', 'large'].contains(j['tileDensity'])

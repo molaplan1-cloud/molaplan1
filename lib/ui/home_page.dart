@@ -135,6 +135,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (state == AppLifecycleState.paused) {
       // Keep the measurement history (trends, last values for offline).
       unawaited(AppScope.read(context).saveHistory());
+      // R768 (t364u): an iPhone suspends the page within seconds – push unsynced changes right away.
+      unawaited(AppScope.read(context).account.syncNow(quiet: true));
       return;
     }
     if (state != AppLifecycleState.resumed) return;

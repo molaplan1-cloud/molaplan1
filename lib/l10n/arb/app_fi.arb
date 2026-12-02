@@ -2498,6 +2498,7 @@
  "s0a972aa85e": "Salasanat ja tokenit tallennetaan laitteen suojattuun tallennustilaan.",
  "s23d13274b5": "tänään {p0}",
  "s3b880daff9": "Ei synkronointia: et ole kirjautunut",
+ "sfcc645700b": "Kirjautumisesi on poistunut tältä laitteelta (selaimen tai kotivalikon sovelluksen tiedot tyhjentyivät tai istunto vanheni). Kirjaudu uudelleen samalle tilille, niin tiedot palaavat.",
  "sf0e75f35a9": "Kirjaudu samalle tilille jokaisella laitteella (myös kotivalikon sovellukseen erikseen), niin paikat, huoneet, laitteet ja ruudut ovat samat kaikkialla.",
  "sc081a0ba5c": "Synkronointi toimii",
  "s951752ca92": "Ei nettiä",

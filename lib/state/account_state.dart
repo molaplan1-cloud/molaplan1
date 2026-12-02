@@ -95,6 +95,9 @@ class AccountState extends ChangeNotifier {
   String? lastWriter;
   DateTime? lastWriterAt;
 
+  /// R769 (t364u): the last sign-out was not the user's choice (the session expired / was revoked).
+  bool sessionEnded = false;
+
   bool _repairChecked = false;
   bool _forcePush = false;
 
@@ -240,6 +243,7 @@ class AccountState extends ChangeNotifier {
   Future<void> _afterSignIn(Session s, {String? password, bool resetIfLocked = false}) async {
     final changedUser = session?.userId != s.userId;
     session = s;
+    sessionEnded = false;
     if (changedUser) {
       lastRev = null;
       lastHash = null;
@@ -360,8 +364,9 @@ class AccountState extends ChangeNotifier {
 
   // ---------------------------------------------------------------- sign out / delete
 
-  Future<void> signOut({bool keepLocal = false}) async {
+  Future<void> signOut({bool keepLocal = false, bool expired = false}) async {
     preserveLocalOnSignOut = keepLocal;
+    sessionEnded = expired;
     final s = session;
     _poll?.cancel();
     _push?.cancel();
@@ -417,7 +422,7 @@ class AccountState extends ChangeNotifier {
       } on AccountError catch (e) {
         if (e.problem == AccountProblem.sessionExpired || e.problem == AccountProblem.server) {
           // Refresh token gone (signed out elsewhere / account deleted): back to local mode.
-          await signOut();
+          await signOut(expired: true);
           lastError = e;
         }
         rethrow;
@@ -473,9 +478,11 @@ class AccountState extends ChangeNotifier {
         }
         if (rev != lastRev) {
           final row = (await api.fetch(s))!;
-          final localNewer =
-              dirty && lastRev != null && (localChangedAt ?? 0) > (row.updatedAt?.millisecondsSinceEpoch ?? 0);
-          if (!localNewer) {
+          // R767 (t364u): a local change is never dropped because the account's write is newer (or the
+          // device clock is off): whenever this device changed something since the last sync, its
+          // changes go on top of the account's version (three-way merge), only a clean device adopts.
+          final localChanged = dirty && lastRev != null;
+          if (!localChanged) {
             await _adopt(row);
             if (_pendingWrap == null && !_ownBridgeStale) break;
             continue;
