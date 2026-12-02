@@ -1655,7 +1655,9 @@ class _TileWidgetState extends State<TileWidget> {
     final hasBg = t.bgImage != null;
     final rawAccent = accentInt != null
         ? Color(accentInt)
-        : (on && t.type == TileType.toggle ? (look ?? cs.primary) : (t.type != TileType.toggle ? look : null));
+        : (on && t.type == TileType.toggle
+              ? (look ?? cs.primary)
+              : (t.type != TileType.toggle ? (look ?? (t.type == TileType.button ? cs.primary : null)) : null));
     // R468: a security button that matches the device's current state is highlighted.
     final active = t.type == TileType.button && securityActive(t.read['activeWhen'] as String?, r.value);
     final activeColor = active ? securityLook(context, r.value).color : null;
@@ -1669,7 +1671,12 @@ class _TileWidgetState extends State<TileWidget> {
         ? Color.alphaBlend(activeColor.withValues(alpha: 0.28), cs.surfaceContainer)
         : t.type == TileType.toggle && on
         ? (look ?? cs.primaryContainer).withValues(alpha: look != null ? 0.28 : 0.55)
-        : (look != null ? Color.alphaBlend(look.withValues(alpha: 0.08), cs.surfaceContainer) : cs.surfaceContainer);
+        : (look != null
+              ? Color.alphaBlend(look.withValues(alpha: 0.08), cs.surfaceContainer)
+              // R756 (t361u): action buttons / scripts have their own soft colour.
+              : t.type == TileType.button && !hasBg
+              ? Color.alphaBlend(cs.primary.withValues(alpha: 0.09), cs.surfaceContainer)
+              : cs.surfaceContainer);
     final light = isLightTile(t);
     final meter = isMeterTile(t) && !_isLog && !_isChart;
     final dial = isSetpointTile(t);

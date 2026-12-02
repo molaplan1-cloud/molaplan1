@@ -141,6 +141,110 @@ Future<void> showDashBuilderSheet(
   }
 }
 
+/// Tests switch the first-run prompt off (test/flutter_test_config.dart) unless they test it.
+bool lookPromptEnabled = true;
+
+/// R757 (t361u): the one-time "Valitse ulkoasu" prompt. Offers the palettes for the whole account
+/// (cards and devices stay as they are); each tap shows the result straight away behind the sheet.
+Future<void> showLookPrompt(BuildContext context) async {
+  final st = AppScope.read(context);
+  await showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (c) => AppScope(
+      state: st,
+      child: ListenableBuilder(
+        listenable: st,
+        builder: (c, _) {
+          final lang = st.lang;
+          final cur = st.defaultLook;
+          final cs = Theme.of(c).colorScheme;
+          return SafeArea(
+            child: SingleChildScrollView(
+              key: const ValueKey('look-prompt'),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(tr(lang, 'Valitse ulkoasu', 'Choose a look'), style: Theme.of(c).textTheme.titleLarge),
+                  const SizedBox(height: 4),
+                  Text(
+                    tr(
+                      lang,
+                      'Ulkoasu tallentuu tiliisi ja näkyy samana verkossa, Windowsissa ja Androidissa. Kortit ja laitteet pysyvät ennallaan. Voit vaihtaa tai palauttaa sen myöhemmin kohdasta Pohjat.',
+                      'The look is saved to your account and is the same on web, Windows and Android. Your cards and devices stay as they are. You can change or reset it later under Templates.',
+                    ),
+                    style: Theme.of(c).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: [
+                      _Swatch(
+                        key: const ValueKey('look-prompt-default'),
+                        label: tr(lang, 'Oletus', 'Default'),
+                        selected: cur.palette == null,
+                        colors: [cs.surfaceContainerHighest, cs.primary],
+                        onTap: () => st.setDefaultLook({}),
+                      ),
+                      for (final p in dashPalettes)
+                        _Swatch(
+                          key: ValueKey('look-prompt-${p.id}'),
+                          label: p.name(lang),
+                          selected: cur.palette == p.id,
+                          colors: [p.bg2, p.accent],
+                          onTap: () => st.setDefaultLook((DashStyle()..palette = p.id).toJson()),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Text(tr(lang, 'Teema', 'Theme'), style: Theme.of(c).textTheme.labelLarge),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final (id, fi, en) in const [
+                        ('system', 'Järjestelmän mukaan', 'Follow the system'),
+                        ('light', 'Vaalea', 'Light'),
+                        ('dark', 'Tumma', 'Dark'),
+                      ])
+                        ChoiceChip(
+                          key: ValueKey('look-prompt-theme-$id'),
+                          label: Text(tr(lang, fi, en)),
+                          selected: st.themeChoice == id,
+                          onSelected: (_) => st.setTheme(id),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  FilledButton(
+                    key: const ValueKey('look-prompt-done'),
+                    onPressed: () => Navigator.pop(c),
+                    child: Text(tr(lang, 'Valmis', 'Done')),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    key: const ValueKey('look-prompt-templates'),
+                    icon: const Icon(Icons.auto_awesome_outlined),
+                    label: Text(tr(lang, 'Katso valmiit pohjat', 'See the templates')),
+                    onPressed: () {
+                      Navigator.pop(c);
+                      showDashGallery(context, target: st.config.dashboards.firstOrNull);
+                    },
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    ),
+  );
+}
+
 class _SheetChoice extends StatelessWidget {
   const _SheetChoice({
     super.key,
@@ -501,6 +605,21 @@ class _DashTemplatePageState extends State<DashTemplatePage> {
     );
   }
 
+  /// R757 (t361u): only the look goes on the existing room; its cards and devices are untouched.
+  Future<void> _useLookOnly() async {
+    final st = AppScope.read(context);
+    final target = widget.target!;
+    final before = Map<String, dynamic>.from(target.style);
+    await st.setDashboardStyle(target, _style.toJson());
+    if (!mounted) return;
+    Navigator.of(context).popUntil((r) => r.isFirst);
+    showUndo(
+      context,
+      tx(context, 'Ulkoasu käytössä näkymässä ”${target.name}”. Kortit säilyivät.', 'Look applied to “${target.name}”. Your cards stayed.'),
+      () => st.setDashboardStyle(target, before),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final st = AppScope.of(context);
@@ -586,6 +705,21 @@ class _DashTemplatePageState extends State<DashTemplatePage> {
             ),
           ),
         ),
+        if (widget.target != null && widget.target!.tiles.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            key: const ValueKey('dash-template-look-only'),
+            onPressed: _busy ? null : _useLookOnly,
+            icon: const Icon(Icons.palette_outlined),
+            label: Text(
+              tx(
+                context,
+                'Käytä vain ulkoasua nykyiseen näkymään',
+                'Use only the look on the current room',
+              ),
+            ),
+          ),
+        ],
         const SizedBox(height: 6),
         Text(
           tx(

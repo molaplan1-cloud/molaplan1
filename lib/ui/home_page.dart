@@ -997,6 +997,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   /// t245u: in the normal (control) view the side menu shows one view or all of them.
   String? _viewFilter;
   bool _startApplied = false;
+  bool _lookPrompted = false;
 
   Widget _nav(
     BuildContext context, {
@@ -1210,6 +1211,16 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final st = AppScope.of(context);
     if (!st.loaded) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    // R757 (t361u): once, after an update, offer to choose a look (cards and devices stay).
+    if (!_lookPrompted && lookPromptEnabled && st.shouldOfferLookPrompt) {
+      _lookPrompted = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!mounted) return;
+        await st.setLookPromptDone();
+        if (!context.mounted) return;
+        await showLookPrompt(context);
+      });
     }
     // R749 (t358u): this device opens its chosen start room first.
     if (!_startApplied) {

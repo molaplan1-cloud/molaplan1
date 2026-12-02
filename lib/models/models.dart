@@ -835,6 +835,9 @@ class AppConfig {
   /// R752 (t360u): this device follows the account's look (default). Off = it uses [deviceStyle].
   /// Both are device-local.
   bool followAccountStyle;
+
+  /// R757 (t361u): the one-time "Valitse ulkoasu" prompt has been answered on this device.
+  bool lookPromptDone;
   Map<String, dynamic> deviceStyle;
 
   /// t162u: "Teema" of THIS device: light / dark / system / sun ('' = not chosen here,
@@ -908,6 +911,7 @@ class AppConfig {
     this.startView,
     Map<String, dynamic>? accountStyle,
     this.followAccountStyle = true,
+    this.lookPromptDone = false,
     Map<String, dynamic>? deviceStyle,
     this.theme = '',
     this.defaultTheme = 'dark',
@@ -954,6 +958,7 @@ class AppConfig {
     'startView': ?startView,
     if (accountStyle.isNotEmpty) 'accountStyle': accountStyle,
     if (!followAccountStyle) 'followAccountStyle': false,
+    if (lookPromptDone) 'lookPromptDone': true,
     if (deviceStyle.isNotEmpty) 'deviceStyle': deviceStyle,
     if (theme.isNotEmpty) 'theme': theme,
     if (defaultTheme != 'dark') 'defaultTheme': defaultTheme,
@@ -1004,6 +1009,7 @@ class AppConfig {
       startView: j['startView'] as String?,
       accountStyle: (j['accountStyle'] as Map?)?.cast<String, dynamic>(),
       followAccountStyle: j['followAccountStyle'] != false,
+      lookPromptDone: j['lookPromptDone'] == true,
       deviceStyle: (j['deviceStyle'] as Map?)?.cast<String, dynamic>(),
       theme: themeChoices.contains(j['theme']) ? j['theme'] as String : '',
       defaultTheme: themeChoices.contains(j['defaultTheme'])

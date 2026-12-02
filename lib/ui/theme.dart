@@ -8,7 +8,16 @@ ThemeData molaplanTheme({Brightness brightness = Brightness.dark}) {
   final dark = brightness == Brightness.dark;
   final cs = dark
       ? ColorScheme.fromSeed(seedColor: seed, brightness: Brightness.dark, surface: const Color(0xFF101418))
-      : ColorScheme.fromSeed(seedColor: seed, brightness: Brightness.light);
+      // R755 (t361u): the light theme is a crisp cool white-and-blue-grey, not the tinted beige-grey
+      // that the plain seed scheme gives: white cards on a pale blue-grey page.
+      : ColorScheme.fromSeed(seedColor: seed, brightness: Brightness.light).copyWith(
+          surface: const Color(0xFFF3F6FA),
+          surfaceContainerLowest: Colors.white,
+          surfaceContainerLow: const Color(0xFFF8FAFD),
+          surfaceContainer: Colors.white,
+          surfaceContainerHigh: const Color(0xFFEBF0F7),
+          surfaceContainerHighest: const Color(0xFFE2E8F1),
+        );
   final base = ThemeData(useMaterial3: true, colorScheme: cs, brightness: brightness);
   final background = dark ? const Color(0xFF0B0F12) : cs.surface;
   // Slightly larger, easy to read text everywhere.
@@ -35,7 +44,10 @@ ThemeData molaplanTheme({Brightness brightness = Brightness.dark}) {
       color: cs.surfaceContainer,
       elevation: 0,
       margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: dark ? BorderSide.none : const BorderSide(color: Color(0xFFE1E7F0)),
+      ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,

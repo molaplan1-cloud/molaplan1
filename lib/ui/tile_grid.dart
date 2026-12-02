@@ -58,7 +58,9 @@ TileGridMetrics tileGridFor(double width, String density, {int cols = 0, double 
   gap = gap > 0 ? gap : gap0;
   cols = cols > 0 ? cols : ((width - gap) / (target + gap)).floor().clamp(2, 14);
   final cell = (width - gap * (cols + 1)) / cols;
-  final cellH = (cell * 0.82).clamp(100.0, 190.0);
+  // R756 (t361u): on a phone the cards are compact (about 110 px) instead of near-square; the
+  // 0,5/1-unit cards were mostly empty space there. Tablets and desktops keep the roomier cells.
+  final cellH = width < 600 ? (cell * 0.6).clamp(100.0, 116.0) : (cell * 0.82).clamp(100.0, 190.0);
   return TileGridMetrics(cols, cell, cellH, gap);
 }
 

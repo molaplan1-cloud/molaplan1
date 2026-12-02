@@ -1409,6 +1409,7 @@ class AppState extends ChangeNotifier implements SyncHost {
     'viewLocked',
     'startView',
     'followAccountStyle',
+    'lookPromptDone',
     'deviceStyle',
     'autoLocal',
     'notifyInApp',
@@ -2450,6 +2451,23 @@ class AppState extends ChangeNotifier implements SyncHost {
   }
 
   /// R744 (t358u): sets a room's look and placement (an empty map = the app's look).
+  /// R757 (t361u): true while the one-time "Valitse ulkoasu" prompt should be offered: set up,
+  /// has cards, no look chosen or reset anywhere yet, not answered on this device.
+  bool get shouldOfferLookPrompt =>
+      loaded &&
+      config.onboardingDone &&
+      !config.lookPromptDone &&
+      hasTiles &&
+      config.accountStyle.isEmpty &&
+      DashStyle.fromJson(config.deviceStyle).isDefault &&
+      !config.dashboards.any((d) => !DashStyle.fromJson(d.style).isDefault);
+
+  Future<void> setLookPromptDone() async {
+    if (config.lookPromptDone) return;
+    config.lookPromptDone = true;
+    await save();
+  }
+
   Future<void> setDashboardStyle(Dashboard d, Map<String, dynamic> style) async {
     d.style = Map<String, dynamic>.from(style);
     await save();
