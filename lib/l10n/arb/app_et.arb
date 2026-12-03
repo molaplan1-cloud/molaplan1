@@ -732,6 +732,7 @@
   "x-mt": true
  },
  "s2dedf0194b": "Nimeta koht ümber",
+ "sc5f6613141": "Koha nimi on nüüd: {p0}",
  "sfac47eec9b": "See kodusild ei ole arvele võetud.",
  "@sfac47eec9b": {
   "x-mt": true
@@ -744,6 +745,8 @@
  "@s0043037af2": {
   "x-mt": true
  },
+ "sfef1f4b6eb": "See muudab ainult koduilla nime. Koha \"{p0}\" nime muudad menüüst: Nimeta koht ümber.",
+ "s63bfe449b0": "Koduilla nimi on nüüd: {p0}",
  "s163234bfd1": "Kas eemaldada kodusild?",
  "sdc37e547c8": "Koht, ruumid ja seadmed jäävad alles. Kaugjuhtimine läbi selle kodusilla lahutatakse sellest kohast.",
  "@sdc37e547c8": {
@@ -863,6 +866,7 @@
  "s996225913a": "KOHAD",
  "s752fce05a3": "Kõik kohad",
  "s4629a1695c": "Menüü",
+ "s4079d62344": "Nimeta kodusild ümber (ainult silla nimi)",
  "sd04d0c5e00": "Eemalda kodusild",
  "@sd04d0c5e00": {
   "x-mt": true

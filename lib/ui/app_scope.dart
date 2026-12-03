@@ -175,17 +175,29 @@ Future<bool> confirmDialog(BuildContext context, String title, String body, {Str
   return r ?? false;
 }
 
-Future<String?> promptText(BuildContext context, String title, {String initial = '', String? hint}) {
+Future<String?> promptText(BuildContext context, String title, {String initial = '', String? hint, String? note}) {
   final ctl = TextEditingController(text: initial);
+  // R770 (t366u): an existing name is selected, so typing replaces it instead of editing a typo in place.
+  ctl.selection = TextSelection(baseOffset: 0, extentOffset: initial.length);
   return showDialog<String>(
     context: context,
     builder: (c) => AlertDialog(
       title: Text(title),
-      content: TextField(
-        controller: ctl,
-        autofocus: true,
-        decoration: InputDecoration(hintText: hint),
-        onSubmitted: (v) => Navigator.pop(c, v.trim()),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: ctl,
+            autofocus: true,
+            decoration: InputDecoration(hintText: hint),
+            onSubmitted: (v) => Navigator.pop(c, v.trim()),
+          ),
+          if (note != null) ...[
+            const SizedBox(height: 12),
+            Text(note, style: Theme.of(c).textTheme.bodySmall),
+          ],
+        ],
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(c), child: Text(tx(context, 'Peruuta', 'Cancel'))),

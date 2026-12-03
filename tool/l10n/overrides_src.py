@@ -1090,6 +1090,11 @@ T = {
  'Try again': ('Försök igen', 'Proovi uuesti', 'Reintentar'),
  # R769 (t364u): sign-in gone
  'Your sign-in is gone from this device (the browser or home-screen app data was cleared, or the session expired). Sign in again to the same account to get your data back.': ('Din inloggning har försvunnit från den här enheten (webbläsarens eller hemskärmsappens data rensades, eller sessionen gick ut). Logga in igen på samma konto för att få tillbaka dina uppgifter.', 'Sinu sisselogimine on sellelt seadmelt kadunud (brauseri või avaekraani rakenduse andmed tühjendati või seanss aegus). Logi uuesti samale kontole, et andmed tagasi saada.', 'Tu inicio de sesión ha desaparecido de este dispositivo (se borraron los datos del navegador o de la app de la pantalla de inicio, o la sesión caducó). Inicia sesión de nuevo en la misma cuenta para recuperar tus datos.'),
+ # R770 (t366u): place rename vs home bridge rename
+ 'The place is now called: {p0}': ('Platsen heter nu: {p0}', 'Koha nimi on nüüd: {p0}', 'El lugar ahora se llama: {p0}'),
+ 'The home bridge is now called: {p0}': ('Hembryggan heter nu: {p0}', 'Koduilla nimi on nüüd: {p0}', 'El puente doméstico ahora se llama: {p0}'),
+ 'Rename home bridge (bridge name only)': ('Byt namn på hembryggan (bara bryggans namn)', 'Nimeta kodusild ümber (ainult silla nimi)', 'Renombrar el puente doméstico (solo el nombre del puente)'),
+ 'This only changes the home bridge\'s name. To rename the place "{p0}", use the menu: Rename place.': ('Det här ändrar bara hembryggans namn. Platsen "{p0}" byter du namn på via menyn: Byt namn på plats.', 'See muudab ainult koduilla nime. Koha "{p0}" nime muudad menüüst: Nimeta koht ümber.', 'Esto solo cambia el nombre del puente doméstico. Para renombrar el lugar "{p0}", usa el menú: Renombrar lugar.'),
 }
 
 

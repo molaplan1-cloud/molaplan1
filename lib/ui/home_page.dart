@@ -429,9 +429,16 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   Future<void> _renamePlace(PlaceConfig p) async {
-    final name = await promptText(context, tx(context, 'Nimeä paikka', 'Rename place'), initial: p.name);
+    final name = await promptText(
+      context,
+      tx(context, 'Nimeä paikka', 'Rename place'),
+      initial: p.name,
+      hint: tx(context, 'esim. Koti, Mökki tai Varasto', 'e.g. Home, Cottage or Warehouse'),
+    );
+    if (!mounted || name == null || name.trim().isEmpty) return;
+    await AppScope.read(context).renamePlace(p, name);
     if (!mounted) return;
-    if (name != null && name.trim().isNotEmpty) await AppScope.read(context).renamePlace(p, name);
+    showSnack(context, tx(context, 'Paikan nimi on nyt: ${name.trim()}', 'The place is now called: ${name.trim()}'));
   }
 
   Future<void> _renamePlaceBridge(PlaceConfig p) async {
@@ -448,9 +455,16 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       tx(context, 'Nimeä kotisilta', 'Rename home bridge'),
       hint: tx(context, 'esim. Varaston kotisilta', 'e.g. Warehouse bridge'),
       initial: bridge.name,
+      note: tx(
+        context,
+        'Tämä vaihtaa vain kotisillan nimen. Paikan "${p.name}" nimen vaihdat valikosta: Nimeä paikka.',
+        'This only changes the home bridge\'s name. To rename the place "${p.name}", use the menu: Rename place.',
+      ),
     );
     if (!mounted || name == null || name.trim().isEmpty) return;
     await st.renameBridge(bridge, name);
+    if (!mounted) return;
+    showSnack(context, tx(context, 'Kotisillan nimi on nyt: ${name.trim()}', 'The home bridge is now called: ${name.trim()}'));
   }
 
   Future<void> _unlinkPlaceBridge(PlaceConfig p) async {
@@ -1137,7 +1151,18 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       leading: const Icon(Icons.home_work_outlined),
                       title: compact ? null : Text(st.placeName(p), overflow: TextOverflow.ellipsis),
-                      trailing: compact ? null : PopupMenuButton<String>(
+                      trailing: compact ? null : Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            key: ValueKey('nav-place-rename-${p.id}'),
+                            tooltip: tx(context, 'Nimeä paikka', 'Rename place'),
+                            visualDensity: VisualDensity.compact,
+                            iconSize: 18,
+                            icon: const Icon(Icons.drive_file_rename_outline),
+                            onPressed: () => _renamePlace(p),
+                          ),
+                          PopupMenuButton<String>(
                       key: ValueKey('nav-place-menu-${p.id}'),
                       tooltip: tx(context, 'Valikko', 'Menu'),
                       onSelected: (v) {
@@ -1153,7 +1178,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                           PopupMenuItem(
                             key: ValueKey('rename-place-bridge-${p.id}'),
                             value: 'rename-bridge',
-                            child: Text(tx(context, 'Nimeä kotisilta', 'Rename home bridge')),
+                            child: Text(tx(context, 'Nimeä kotisilta (vain sillan nimi)', 'Rename home bridge (bridge name only)')),
                           ),
                         PopupMenuItem(
                           value: 'link',
@@ -1167,6 +1192,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                           PopupMenuItem(value: 'unlink', child: Text(tx(context, 'Irrota kotisilta', 'Unlink home bridge'))),
                         PopupMenuItem(value: 'delete', child: Text(tx(context, 'Poista tyhjä paikka', 'Delete empty place'))),
                       ],
+                      ),
+                        ],
                       ),
                       onTap: () {
                         final first = st.config.dashboards.where((d) => d.placeId == p.id).firstOrNull;
