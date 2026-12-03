@@ -23,15 +23,19 @@ typedef NetworkScanner = Future<(List<ScanHit>, bool viaBridge)> Function(BuildC
 /// Starts the scan when the page opens (off in widget tests: they tap the button).
 bool autoNetworkScan = !Plat.isFlutterTest;
 
-Future<(List<ScanHit>, bool)> defaultNetworkScan(BuildContext context) async {
+Future<(List<ScanHit>, bool)> defaultNetworkScan(BuildContext context, {String? bridgeHome}) async {
   final st = AppScope.read(context);
   final locals = await localIPv4s();
-  // Scan both networks when this installation is also hosting a bridge.
-  final viaBridge = st.remote.isPaired;
+  // R772 (t368u): ask the bridge of the place the device is being added to (any bridge of the
+  // account), not just the one this device happens to be paired to.
+  final home = bridgeHome ?? st.remote.paired?.home;
   final router = st.remote.router;
+  final canAsk = home != null && (st.remote.paired?.home == home || st.ownBridges.any((b) => b.home == home && b.grant != null));
+  // Scan both networks when this installation is also hosting a bridge.
+  final viaBridge = canAsk;
   final r = await Future.wait([
     if (locals.isNotEmpty) scanNetwork(locals: locals).catchError((_) => <ScanHit>[]),
-    if (viaBridge) scanViaBridge(router).catchError((_) => <ScanHit>[]),
+    if (viaBridge) scanViaBridge(router, bridgeHome: home).catchError((_) => <ScanHit>[]),
   ]);
   return (mergeScanResults(r.expand((l) => l), sameNetwork: router.sameNetwork == true), viaBridge && locals.isEmpty);
 }
@@ -169,14 +173,20 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
   }
 
   /// R250: a browser cannot scan the network itself – only the home bridge can.
-  bool get _webWithoutBridge => Plat.isWeb && widget.scanner == null && !AppScope.read(context).remote.isPaired;
+  bool get _webWithoutBridge {
+    if (!Plat.isWeb || widget.scanner != null) return false;
+    final st = AppScope.read(context);
+    final home = st.bridgeForRoom(widget.dashboard);
+    return !st.remote.isPaired && !(home != null && st.ownBridges.any((b) => b.home == home && b.grant != null));
+  }
 
   Future<void> _scan() async {
     if (scanning || !mounted) return;
     setState(() => scanning = true);
     var r = (<ScanHit>[], false);
     try {
-      r = await (widget.scanner ?? defaultNetworkScan)(context);
+      final home = AppScope.read(context).bridgeForRoom(widget.dashboard);
+      r = await (widget.scanner ?? ((c) => defaultNetworkScan(c, bridgeHome: home)))(context);
     } catch (_) {}
     if (!mounted) return;
     setState(() {
@@ -465,7 +475,7 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
     final split = bridged.isNotEmpty && st.remote.router.sameNetwork != true;
     final bridgeModel = bridged.where((h) => h.role == 'self').map((h) => h.names['Tämä laite'] ?? h.model).firstOrNull ?? '';
     final homeLabel =
-        '${st.remote.paired?.name ?? tx(context, 'Koti', 'Home')}${bridgeModel.isEmpty ? '' : ' ($bridgeModel)'} – ${tx(context, 'kotisillan kautta', 'via the home bridge')}';
+        '${st.ownBridges.where((b) => b.home == bridged.firstOrNull?.bridgeHome).firstOrNull?.name ?? st.remote.paired?.name ?? tx(context, 'Koti', 'Home')}${bridgeModel.isEmpty ? '' : ' ($bridgeModel)'} – ${tx(context, 'kotisillan kautta', 'via the home bridge')}';
     return Card(
       key: const ValueKey('network-scan'),
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 4),

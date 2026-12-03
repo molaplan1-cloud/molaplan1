@@ -636,16 +636,185 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s9eb77670df => 'Okänd';
 
   @override
-  String get scb28b11e70 => 'Ny vy';
+  String get s0510ffc7e6 => 'Layout och mallar';
 
   @override
-  String get s1f9799af4e => 't.ex. stuga';
+  String get sb5ae2cc1b7 => 'Mallar och utseende';
 
   @override
-  String get s3a13f9d077 => 'Rename Dashboard';
+  String get s3b833041db =>
+      'Mallar med levande förhandsvisningar, färger, kortstil och full skärm.';
 
   @override
-  String get sa5bf37213b => 'Radera Dashboard?';
+  String get sf43df605ca => 'Redogjorda layouter';
+
+  @override
+  String get s45271e0df8 => 'Rekommenderad layout';
+
+  @override
+  String get sdef003b842 =>
+      'Passa kortstorlekar till deras innehåll. Kort och deras order förblir densamma.';
+
+  @override
+  String get s8f51e68807 => 'Kompakt kontrollpanel';
+
+  @override
+  String get s58fe624e8c =>
+      'Mindre kontroller med viktiga mätningar och diagram hålls breda.';
+
+  @override
+  String get s49aafd1d9e => 'Showcase vy';
+
+  @override
+  String get s08c22b29f5 => 'Stort väder, kamera, energi och diagramkort.';
+
+  @override
+  String get sd0a7799ef7 => 'Kort arrangemang';
+
+  @override
+  String get sc3b95c4a78 => 'Horisontell stack';
+
+  @override
+  String get saa8dbc54b6 => 'Vertikal stack';
+
+  @override
+  String get sb8ef66c33e => 'Grid';
+
+  @override
+  String get s5aaf012537 => 'Kort sida vid sida. Rulla raden horisontellt.';
+
+  @override
+  String get s3d0c0fd070 =>
+      'Ett kort per rad. Lätt att läsa på telefoner och surfplattor.';
+
+  @override
+  String get sa8d5abe27a => 'Kort flödar in i rader för att passa skärmen.';
+
+  @override
+  String get sbc425a54b7 =>
+      'Layout tillämpas. Du kan flytta och ändra storlek kort i den här vyn.';
+
+  @override
+  String get s7c2c0a1399 => 'Lägg till rum';
+
+  @override
+  String get sefe12e13dd => 't.ex. vardagsrum eller kök';
+
+  @override
+  String get s9343a762d5 => 'Ny plats';
+
+  @override
+  String get s670987917b => 'e.g. Hem, stuga eller Warehouse';
+
+  @override
+  String get s2dedf0194b => 'Byt namn på platsen';
+
+  @override
+  String sc5f6613141(String p0) {
+    return 'Platsen heter nu: $p0';
+  }
+
+  @override
+  String get sfac47eec9b => 'Denna hembro är inte på kontot.';
+
+  @override
+  String get s2dcc20cd68 => 'Rename Home Bridge';
+
+  @override
+  String get s0043037af2 => 't.ex. Warehouse bridge';
+
+  @override
+  String sfef1f4b6eb(String p0) {
+    return 'Det här ändrar bara hembryggans namn. Platsen \"$p0\" byter du namn på via menyn: Byt namn på plats.';
+  }
+
+  @override
+  String s63bfe449b0(String p0) {
+    return 'Hembryggan heter nu: $p0';
+  }
+
+  @override
+  String get s163234bfd1 => 'Koppla från hemcentralen?';
+
+  @override
+  String get sdc37e547c8 =>
+      'Platsen, rummen och enheterna kommer att förbli. Fjärrkontroll genom denna hembro kommer att kopplas från denna plats.';
+
+  @override
+  String get s809d0eb368 => 'Avbryt';
+
+  @override
+  String get s6bd5ef719c => 'Unlink';
+
+  @override
+  String get sa2729727cd => 'Det finns inga hemcentraler på det här kontot än.';
+
+  @override
+  String get se316c06fbe => 'Välj hemcentral för den här platsen';
+
+  @override
+  String get sda57de9408 => 'Nuvarande plats';
+
+  @override
+  String get s81e03bb306 => 'Ändra platsens hembro?';
+
+  @override
+  String get s05812cbd24 =>
+      'Den valda bron kommer att tilldelas här. Den aktuella bron kommer att vara olämplig; rum och enheter kommer att förbli.';
+
+  @override
+  String get s59a1439922 => 'Förändring';
+
+  @override
+  String get s3d14f5c9af => 'Flytta hemcentralen?';
+
+  @override
+  String get s72f6e32de3 =>
+      'Hemcentralen kopplas till den här platsen. Det gamla ställets rum och enheter finns kvar.';
+
+  @override
+  String get s0f7b2c3387 => 'Flytta bro';
+
+  @override
+  String get s9559e8d818 =>
+      'Ta bort eller flytta denna platsens enheter först.';
+
+  @override
+  String get sb4e09777fe => 'Radera plats?';
+
+  @override
+  String get sc1845eb440 => 'Radera';
+
+  @override
+  String get s625e68a44c =>
+      'Denna plats har enheter. Flytta eller ta bort dem först.';
+
+  @override
+  String get s9870674404 => 'Var ska enheten läggas till?';
+
+  @override
+  String get s8d3da60113 => 'Ingen hemcentral';
+
+  @override
+  String get s426f2aa2a9 => 'Hemcentralen är kopplad till den här platsen';
+
+  @override
+  String get sb38b582dab => 'Hembrygga';
+
+  @override
+  String get sdb19665380 => 'Vilket rum ska innehålla enheten?';
+
+  @override
+  String get s0b2e9ee675 => 'Byt namn på rum';
+
+  @override
+  String get sc1714a3f0e => 'Lägg till ett rum till denna plats först.';
+
+  @override
+  String get sc7208fd916 => 'Välj ett rum att redigera';
+
+  @override
+  String get s4a56b76170 => 'Radera rummet?';
 
   @override
   String s10671afc00(String p0, String p1) {
@@ -653,30 +822,120 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get sc1845eb440 => 'Radera';
-
-  @override
-  String s897761b5f4(String p0) {
-    return 'Dashboard \"$p0\" raderad';
+  String sf1ec3373f8(String p0) {
+    return 'Rum \"$p0\" raderat';
   }
 
   @override
-  String get scc5cf9957d => 'Välj kakeltyp';
+  String get safedc10c48 => 'Alla rum';
+
+  @override
+  String get s987911fbe8 => 'Rumsinställningar';
+
+  @override
+  String get s0569a8d840 => 'Ta bort rum';
+
+  @override
+  String get s0aa0298041 => 'Lägg till i den här vyn';
 
   @override
   String get s7cf6340503 => 'Ny enhet med färdiga kort';
 
   @override
-  String get se6ca707cf3 => 'Lättast: Shelly, ESP32-CAM, Home Assistant';
+  String get s6ccc421a91 =>
+      'Hitta enheter på ditt nätverk eller lägg till en anslutning.';
 
   @override
-  String get s0789f5f14f => 'DASHBOARDS';
+  String get sb8939b24f1 => 'Lägg till ett kort eller en service...';
 
   @override
-  String get sedb7b77645 => 'Alla';
+  String get s7ab9bb51d7 =>
+      'Rubriker, text, datum, klocka, väder, elpris och andra kort.';
+
+  @override
+  String get s050f388323 => 'Enhetskort';
+
+  @override
+  String get sb58196ac96 => 'ingen hembrygga';
+
+  @override
+  String get s2d48871069 => 'Home Bridge länkad';
+
+  @override
+  String get s523188ecd8 => 'Home Bridge';
+
+  @override
+  String get sc52d434ee0 => 'rum rum rum';
+
+  @override
+  String get s23baecde5b => 'Enheter';
+
+  @override
+  String get s9c1d839470 => 'genom bron';
+
+  @override
+  String get s8ba049e95d => 'ingen plats';
+
+  @override
+  String get s93b7a5a590 => 'Expandera sidebar';
+
+  @override
+  String get sbb14cf86c8 => 'Minimera sidomenyn';
+
+  @override
+  String get s996225913a => 'PLATSER';
+
+  @override
+  String get s752fce05a3 => 'Alla platser';
+
+  @override
+  String get s4629a1695c => 'Meny';
+
+  @override
+  String get se6271a13a5 => 'Lägg till enheter på den här platsen';
+
+  @override
+  String get s4079d62344 => 'Byt namn på hembryggan (bara bryggans namn)';
+
+  @override
+  String get sd04d0c5e00 => 'Unlink home bridge';
+
+  @override
+  String get s6201e453a8 => 'Ta bort tom plats';
+
+  @override
+  String get sa3870937a3 => 'SAMMANFATTNING';
+
+  @override
+  String get s3c7f9134ea => 'Platser';
+
+  @override
+  String get sc58908eea2 => 'Rum';
+
+  @override
+  String get sdd571b590b => 'Enheter';
+
+  @override
+  String get sab1c3db144 => 'Kort';
+
+  @override
+  String get sf39bff5a77 => 'HEMBRYGGOR';
+
+  @override
+  String get s2d9a143578 =>
+      'Inga hembroar. En hembro är en enhet som styr ditt hem på distans - det är inte en plats.';
+
+  @override
+  String get s2acab0eccd => 'Klar';
+
+  @override
+  String get sd44c35f2c1 => 'Lägg till en plats';
 
   @override
   String get s78d94155f1 => 'Anslutningar';
+
+  @override
+  String get s49de879696 => 'Energi';
 
   @override
   String get se9ca7cb470 => 'Automatiseringar';
@@ -685,28 +944,22 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s798f7b2876 => 'Smart uppvärmning';
 
   @override
-  String get s356d822497 => 'av';
-
-  @override
   String get s41bb837a83 => 'Meddelanden och påminnelser';
 
   @override
-  String get s49de879696 => 'Energi';
+  String get s2b6f77fa62 => 'Loggar och trender';
 
   @override
   String get s1da81fd6c3 => 'Inställningar';
 
   @override
+  String get s0dd3c31c39 => 'Denna plats har inga rum ännu.';
+
+  @override
   String get s59622d792b => 'Byt namn';
 
   @override
-  String get sfb3e3c456c => 'Delete Dashboard';
-
-  @override
-  String get s2acab0eccd => 'Klar';
-
-  @override
-  String get s187d328bb1 => 'Redigera';
+  String get sddb03e2dc9 => 'Redigera rum';
 
   @override
   String get s71af34b8e9 => 'Tom vy';
@@ -716,13 +969,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Din enhet plattor visas här: temperaturer, växlar, kameror och genvägar. Börja med att lägga till en enhet.';
 
   @override
-  String get s4229fb4103 => 'Lägg till din första enhet';
+  String get sf806d71a4a => 'Lägg till en enhet eller ett kort';
 
   @override
-  String get s41c3cebc48 => 'Lägg till enhet';
-
-  @override
-  String get s147f47be4c => 'Lägg till kort';
+  String get sbe81083b31 => 'Kortinställningar';
 
   @override
   String get sf67e0d5752 => 'Radera kortet?';
@@ -731,6 +981,21 @@ class AppLocalizationsSv extends AppLocalizations {
   String s97f46743e0(String p0) {
     return 'Tile \"$p0\" raderad';
   }
+
+  @override
+  String get sb727b512bb => 'Kort';
+
+  @override
+  String get scdb37d7c2d => 'Flytta upp';
+
+  @override
+  String get sf307048730 => 'Flytta ner';
+
+  @override
+  String get s50d6f0a49a => 'Kortets utseende';
+
+  @override
+  String get s9eba4fc115 => 'Ta bort kortet';
 
   @override
   String get sbeef9a7f21 => 'Flytta';
@@ -754,9 +1019,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s750ed8d878 => 'Ljushet';
 
   @override
-  String get s809d0eb368 => 'Avbryt';
-
-  @override
   String get sa39e78050c => 'Välj Välj Välj Välj';
 
   @override
@@ -777,11 +1039,63 @@ class AppLocalizationsSv extends AppLocalizations {
       'Elpris, väder, kamera, mätning, meddelande eller kommando – ingen ny enhet behövs.';
 
   @override
+  String get sa8998ed3d1 => 'Färdig mall';
+
+  @override
+  String get s2666cbb0d7 =>
+      'Hem, energi, väggpanel, kameror ... Live förhandsgranskning som fyller sig med dina enheter.';
+
+  @override
   String get s1b359d69e2 => 'Skapa automatisering';
 
   @override
   String get sf00aa23cf6 =>
       'När... gör: lampor vid solnedgången, en läckagevarning, de billigaste timmarna, skript och scener.';
+
+  @override
+  String get s5f834e4528 => 'Lägga till ett kort i vyn';
+
+  @override
+  String get s1b1b0241ce => 'Heading';
+
+  @override
+  String get s34900f9d58 => 'Texttext';
+
+  @override
+  String get s9b3cf7d503 => 'Bild';
+
+  @override
+  String get s06778e7866 => 'Kalender';
+
+  @override
+  String get sea20bbd75c => 'Karta';
+
+  @override
+  String get sff11f5be29 => 'Datum';
+
+  @override
+  String get s802a34b55c => 'Klockan';
+
+  @override
+  String get saec341187a => 'Stor klocka';
+
+  @override
+  String get safd53f8d13 => 'Statusrad';
+
+  @override
+  String get s176ffe98f2 => 'Snabbknappar';
+
+  @override
+  String get s6f1f6c465e => 'Uppgiftslista';
+
+  @override
+  String get sc29c33cc64 => 'Entities';
+
+  @override
+  String get s6d7039294f => 'Entity filter';
+
+  @override
+  String get s9684286457 => 'Villkor';
 
   @override
   String get s3c98732a8c => 'Mätare';
@@ -1162,6 +1476,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s9773c92c92 => 'Energi och kostnader';
 
   @override
+  String get s16d0370c48 => 'Plats';
+
+  @override
   String get s43dead6994 => 'Elavtal';
 
   @override
@@ -1248,7 +1565,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sb7937e4b91 => 'Elnät';
 
   @override
-  String get s0f89840226 => 'Enkeltariff';
+  String get s0f89840226 => 'Platt';
 
   @override
   String get sa768f1b352 => 'Elnätspris';
@@ -2071,10 +2388,374 @@ class AppLocalizationsSv extends AppLocalizations {
       'Bron går nu med i hemmet Wi-Fi (ljus på med ett kort dopp var tredje när den är ansluten). Byt telefonen tillbaka till hemmet Wi-Fi eller mobildata - Fjärråtkomst visar brostatus.';
 
   @override
-  String get s876c7230a2 => 'Lägg till enhet';
+  String get s87ce497eac => 'Redigera detta kort';
+
+  @override
+  String get s0e983683f1 => 'State, ikoner och andra kortinställningar.';
+
+  @override
+  String get s0d83798030 => 'Storlek';
+
+  @override
+  String get s32f2db394b => 'Storlek och placering';
+
+  @override
+  String get sa611d704ae =>
+      'Välj bredd och höjd. Dra kortet för att flytta det.';
+
+  @override
+  String get sdf586580b0 => 'Välj hur du visar denna mätning.';
+
+  @override
+  String get se5a46817ee => 'Nummernummer';
+
+  @override
+  String get s6f29aeb685 => 'Trend';
+
+  @override
+  String get scf5b7d1c37 => 'Gauge och trend';
+
+  @override
+  String get s8a36cc993d => 'Ring';
+
+  @override
+  String get sd9c589148f => 'Stort tal';
+
+  @override
+  String get sc36b460058 => 'Lägg till ett annat kort för den här enheten';
+
+  @override
+  String get s49f6114018 => 'Statlig text';
+
+  @override
+  String get s1736bf06f6 => 'Visar enhetsstatus som text och en ikon.';
+
+  @override
+  String get sa21aa593b8 => 'staten stat stat';
+
+  @override
+  String get s4bf8791284 => 'Knapp (toggle state)';
+
+  @override
+  String get sc98cc5e33b =>
+      'Lägger till en separat knapp som styr den här enheten.';
+
+  @override
+  String get sf29cd3eaa4 => 'Knapp knapp';
+
+  @override
+  String get sc14dfdfaa1 => 'Ljusa reglaget';
+
+  @override
+  String get s9ae6f25c47 => 'Lägger till en separat 0-100% kontroll.';
+
+  @override
+  String get see129fb410 => 'ljusstyrka';
+
+  @override
+  String get s0e71fc2b06 => 'Lägg till ett temperaturkort';
+
+  @override
+  String get se8d0594cf3 => 'Temperatur som nummer';
+
+  @override
+  String get s2b3ed70d59 => 'Temperaturmätare';
+
+  @override
+  String get s4cc73af255 => 'Temperaturtrender';
+
+  @override
+  String get s68e711123b => 'Temperatur';
+
+  @override
+  String get sfcf397aed6 => 'Setpoint slider';
+
+  @override
+  String get s6783b93af0 =>
+      'Lägger till en separat kontroll för termostatens måltemperatur.';
+
+  @override
+  String get s074c11eb1a => 'börvärde';
+
+  @override
+  String get sbbae3e9119 => 'Redigera nuvarande grupp';
+
+  @override
+  String get s621155365f => 'Gruppera detta kort';
+
+  @override
+  String get s99d0e5d45e =>
+      'Du kan lägga till andra enheter från den här vyn till gruppen.';
+
+  @override
+  String get sfeab9bd26f => 'Bredd';
+
+  @override
+  String get s58be670598 => 'Höjd';
+
+  @override
+  String get s3af8f69bec =>
+      'Bygg en polerad utsikt i några kranar. Finjustering är under Avancerad.';
+
+  @override
+  String get s5d5b7a7865 => 'Börja från en mall';
+
+  @override
+  String get sd91987c7bf =>
+      'Välj från live förhandsvisningar: fyller sig själv med dina egna enheter.';
+
+  @override
+  String get sc605f69b7e => 'Ändra det här rummets utseende';
+
+  @override
+  String get s98fe61737b =>
+      'Färger, kortstil, hörn, textstorlek, bakgrund och placering.';
+
+  @override
+  String get s83cd41be78 => 'Kontots utseende (alla enheter)';
+
+  @override
+  String get s0966c6803e =>
+      'Samma färgpalett och kortstil på webben, i Windows och Android. En enhet kan välja bort det under Avancerat.';
+
+  @override
+  String get s334f15666a => 'Helskärm (kiosk)';
+
+  @override
+  String get s32b09cc152 =>
+      'Döljer menyerna och håller skärmen på - för en väggmonterad skärm.';
+
+  @override
+  String get s08b250f013 => 'ktigt bättre än en blick';
+
+  @override
+  String get se6ea20d174 =>
+      'ktigt<blank> utseende sparas på dittnes kontofria avseddror<blank> |ran avslutningsvis är detsamma på nätet, Windows och Android. Synatt<blank> Din |kort och TV-kort och intedenskort och enheterna stannarran kan som de är. Du kan';
+
+  @override
+  String get s35e8cce8a9 => 'Standard';
+
+  @override
+  String get s2b8a2754c6 => 'Tema';
+
+  @override
+  String get sa7a94cd533 => 'Se ma<blank>s';
+
+  @override
+  String get s4b0709973b =>
+      'Inga matchande enheter ännu - klockan och rubrikerna visas nu, resten fyller i när du lägger till enheter.';
+
+  @override
+  String s62ab60cf57(String p0) {
+    return '$p0 kort fyllda från dina enheter.';
+  }
+
+  @override
+  String get sce2a4169f2 => 'Saknar';
+
+  @override
+  String get s13a592f2c3 =>
+      'Välj en mall. Det fyller sig med dina egna enheter och dina nuvarande rum vistelse som de är - ett nytt rum görs bredvid dem. Du kan ändra allt efteråt.';
+
+  @override
+  String get s0c6042ebc3 => 'Förhandsvisningarna visar exempeldata.';
+
+  @override
+  String s61859b5c6b(String p0, String p1) {
+    return 'Rum \"$p0\" skapad. $p1';
+  }
+
+  @override
+  String get s1e155c9f4a => 'Förhandsgranskning';
 
   @override
   String get s3d00dee1a9 => 'Använd';
+
+  @override
+  String s9e3b13b908(String p0) {
+    return 'Se applicerats på \"$p0\". dina kort stannade.';
+  }
+
+  @override
+  String get s4327426482 =>
+      'Tips: Slå på Full skärmläge (från mallarna och titta på menyn).';
+
+  @override
+  String get s12a7d631af => 'Utseende';
+
+  @override
+  String get s736bfe48bd => 'Återställ mallens utseende';
+
+  @override
+  String get s960e534e26 => 'Rummets namn';
+
+  @override
+  String get s137d2414f1 => 'Skapa ett rum från den här mallen';
+
+  @override
+  String get s10fa3c75b9 =>
+      'rummet tack vare dets nuvarande rumns rumpl nämligenror<blank> rummetran av det aktuella rummet rummet rummet rummet';
+
+  @override
+  String get sf6650a6f49 =>
+      'Enheter kopieras in i det nya rummet. Dina nuvarande rum stannar som de är.';
+
+  @override
+  String s4cc7f200ab(String p0) {
+    return 'Fyller med dina enheter: $p0 kort';
+  }
+
+  @override
+  String get sa29f8fdf1a => 'Fyll i när du lägger till enheter';
+
+  @override
+  String get s33805ca8c2 => 'Inte hittat ännu (vänster ut prydligt)';
+
+  @override
+  String get sb6c23efd84 => 'Färger';
+
+  @override
+  String get s5f3f56b6a8 => 'Kortstil';
+
+  @override
+  String get s1925f3d1d5 => 'Hörnradie';
+
+  @override
+  String get s5a62edb2fb => 'Textstorlek';
+
+  @override
+  String get sb81e7ad734 => 'Bakgrund';
+
+  @override
+  String get sdde5f9f6ff => 'Andra färgen';
+
+  @override
+  String get s31e42be887 => 'Kortens placering';
+
+  @override
+  String get s482886fc26 =>
+      'Det här utseendet sparas på ditt konto och är detsamma på webben, i Windows och Android. Ett rum med eget utseende behåller det.';
+
+  @override
+  String get s956bbb8fef =>
+      'Den här enheten följer inte kontots utseende: utseendet gäller bara den här enheten.';
+
+  @override
+  String get sff68b14a4c =>
+      'Förändringar sparas direkt. Förhandsgranskningen använder provdata och ditt rums kortstorlekar.';
+
+  @override
+  String get s62b311acf4 => 'Återställ appens eget utseende';
+
+  @override
+  String get s0a39287d95 => 'Kontots utseende';
+
+  @override
+  String get s492c38d912 => 'Den här enhetens utseende';
+
+  @override
+  String get sbd3047cec9 => 'Exportera hela rummet (JSON)';
+
+  @override
+  String get s1e3313cffd => 'Exportera utseendet (JSON)';
+
+  @override
+  String get s21a2c0c187 => 'Kopierad till klippbordet.';
+
+  @override
+  String get sef51ab9e52 => 'Importera JSON';
+
+  @override
+  String get sc5e36d2efb =>
+      'Klistra på en titt eller ett helt rum du exporterade tidigare. En titt ersätter detta rums utseende; ett helt rum blir ett nytt rum.';
+
+  @override
+  String get s8c4b5fe9c4 => 'Paste från Clipboard';
+
+  @override
+  String get s580678cb10 => 'Importera';
+
+  @override
+  String s991dd5ff32(String p0) {
+    return 'Rummet \"$p0\" importeras.';
+  }
+
+  @override
+  String get s3299f60275 => 'Titta importerad.';
+
+  @override
+  String get sa602f7c6dd => 'Exakta storlekar, färgvärden, export och import';
+
+  @override
+  String get s81135bbda8 => 'Följ kontots utseende';
+
+  @override
+  String get se6fec53577 =>
+      'Av: den här enheten använder sitt eget utseende och ändrar inte utseendet på dina andra enheter.';
+
+  @override
+  String get s6c4f4bbf33 => 'Kolumner';
+
+  @override
+  String get s38ad0fcd4c => 'automatiskt';
+
+  @override
+  String get s56f6fea903 => 'Avstånd mellan korten';
+
+  @override
+  String get s7f34dfdb35 => 'Bredaste innehåll';
+
+  @override
+  String get s0b4233ac5b => 'Hela skärmen';
+
+  @override
+  String get sc217dce30c => 'Accentfärg';
+
+  @override
+  String get sfa0d6d6033 => 'Bakgrundsfärg (endast färg / gradient)';
+
+  @override
+  String get s2e0b3ab4c7 => 'Andra gradient färg';
+
+  @override
+  String get s884e3296e0 => 'Startrum på den här enheten';
+
+  @override
+  String get s665b22e6c1 => 'Appen öppnas i detta rum.';
+
+  @override
+  String get sb2d3c306ef => 'Kopiera det här rummet';
+
+  @override
+  String get s03697b3c59 => '(kopia)';
+
+  @override
+  String s589555496e(String p0) {
+    return 'Rummet kopierade: $p0.';
+  }
+
+  @override
+  String get sf4f8de13a4 => 'Exportera utseende';
+
+  @override
+  String get sb126a6d99e => 'Exportera hela rummet';
+
+  @override
+  String get sba2d45dcd4 => 'Använd i alla rum';
+
+  @override
+  String get s6190bcdf81 => 'Använd denna look i alla rum?';
+
+  @override
+  String get s361adc8b9c =>
+      'Varje rums nuvarande utseende ersätts av detta. Kort ändras inte.';
+
+  @override
+  String get s9033564447 =>
+      'Exporter innehåller aldrig lösenord eller inloggningsuppgifter.';
+
+  @override
+  String get s876c7230a2 => 'Lägg till enhet';
 
   @override
   String get sa252f06bff =>
@@ -2083,6 +2764,9 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get s5b3b5e5a24 =>
       'Sök varumärke eller enhet (t.ex. Shelly, Hue, IKEA)';
+
+  @override
+  String get s8dd653c36b => 'Molntjänster';
 
   @override
   String get sa427be10c9 => 'Hitta och ansluta automatiskt';
@@ -2169,6 +2853,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String s2967a37e01(String p0, String p1) {
     return 'Hittade: $p0 – $p1';
   }
+
+  @override
+  String get scaaedab161 => 'WebSocket port (1–65535)';
 
   @override
   String get s43370d968c => 'Fyll i första';
@@ -2368,6 +3055,18 @@ class AppLocalizationsSv extends AppLocalizations {
       'Status, kraft, volym, mute, kanaler och uppspelning som kort och för automationer - rakt över hemnätverket, inget moln och ingen Home Assistant. Android TV och Google TV: Chromecast (status och volym) eller fjärrkontrollen (nycklar, kanaler, ström).';
 
   @override
+  String get s4719631e05 =>
+      'Denna plats har ingen hembro: enhetsökningen använder den här enhetens nätverk. molntjänster (t.ex. Shelly Cloud) fungerar utan en bro.';
+
+  @override
+  String sf10f0b296e(String p0) {
+    return 'Hembro: Enhetssökningen använder också sitt nätverk. Cloud-tjänster (t.ex. Shelly Cloud) fungerar utan en bro också.';
+  }
+
+  @override
+  String get se79e1eec0c => 'Läggs till i';
+
+  @override
   String get sca7e088857 => 'Elpris';
 
   @override
@@ -2384,6 +3083,45 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sf80835a318 => 'Ankomst (förvärmning)';
+
+  @override
+  String get s49e6af4fbd => 'Avlarmat';
+
+  @override
+  String get sa48db2703f => 'Utpasseringstid';
+
+  @override
+  String get s93b4695981 => 'Larmat';
+
+  @override
+  String get sc695541f87 => 'Beväpnad hemma';
+
+  @override
+  String get sfcf7462d8b => 'Inpasseringstid';
+
+  @override
+  String get s8d06ee5308 => 'Larm';
+
+  @override
+  String get sa0c950bdca => 'Svara inte';
+
+  @override
+  String get s9ce4e475fb => 'Avlarmat';
+
+  @override
+  String get sf9c660f557 => 'Beväpnad';
+
+  @override
+  String get scc78a71d8e => 'Beväpnade hem';
+
+  @override
+  String get s04c29353fd => 'Beväpnad natt';
+
+  @override
+  String get s6e0096dc47 => 'Semester';
+
+  @override
+  String get se930850823 => 'Anpassad bypass';
 
   @override
   String get s9a37dbb58a => 'i morgon';
@@ -2529,7 +3267,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s38ac222392 => 'Värde';
 
   @override
-  String get sa8e43f2b0e => 'Offline';
+  String get sdd1132ae66 =>
+      'Meddela när mätningen stiger över eller faller under en gräns.';
+
+  @override
+  String get s9f05739709 => 'Meddela när staten är';
 
   @override
   String get s65f512f499 => 'När offline för';
@@ -2581,7 +3323,18 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s7a09198c53 => '5 (även i tysta timmar)';
 
   @override
-  String get se8e58d6206 => 'Inte igen inom';
+  String get s8bb220bd89 => 'Begränsa upprepade meddelanden';
+
+  @override
+  String get s72611e83a1 =>
+      'Som standard, rapporteras varje ny statlig förändring.';
+
+  @override
+  String get s5e7f36017a => 'Vänta innan du upprepar samma meddelande';
+
+  @override
+  String get s5db2bfe470 =>
+      'Statliga förändringar rapporteras fortfarande omedelbart.';
 
   @override
   String get s7d773a4dc9 => 'Inte förrän';
@@ -2795,7 +3548,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sa9b5a0b2df => 'Ändra lösenord och logga in';
 
   @override
-  String get se10ce6962a => 'Synkar…';
+  String get se10ce6962a => 'Synkroniserar…';
 
   @override
   String get s94d5ea139c => 'Upp till datum på alla dina enheter';
@@ -2814,7 +3567,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s40ea946050 => 'Inloggad';
 
   @override
-  String get s456721b668 => 'Synka nu';
+  String get s456721b668 => 'Synkronisera nu';
 
   @override
   String get sa9df24980f =>
@@ -3002,6 +3755,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get se893c16dba => 'Logg / trend';
 
   @override
+  String get s459297a847 => 'Kortets stil och grupper';
+
+  @override
   String get s46d0983ce8 => 'Lägg till på startskärmen';
 
   @override
@@ -3026,7 +3782,92 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sfb1a18d11f => 'Uppdatera';
 
   @override
+  String get s723b55b036 =>
+      'Lägg till ett annat rum eller område till denna plats först.';
+
+  @override
+  String get sd829c1a6a6 => 'Flytta till rum eller område';
+
+  @override
+  String sc4aba195b6(String p0) {
+    return 'Enheten flyttade till $p0.';
+  }
+
+  @override
+  String get s4729724405 => 'Redigera detta kort för att lägga till uppgifter.';
+
+  @override
+  String get s5f03cc5d83 => 'Redigera kortet för att lägga till en bild URL.';
+
+  @override
+  String get sfe4dbbafc2 => 'Bilden URL är ogiltig.';
+
+  @override
+  String get s218225f47e => 'Bilden kunde inte laddas.';
+
+  @override
+  String get sc5e1f66b16 => 'Öppna länken';
+
+  @override
+  String get sd55fd2eeea => 'Bild';
+
+  @override
+  String get secbf1ba9ed =>
+      'Redigera detta kort och ange en giltig sida adress.';
+
+  @override
+  String get s7addcb5fae => 'Sidan öppnas i en webbläsare i appen.';
+
+  @override
+  String get s02eab40b60 => 'Öppen sida i webbläsare';
+
+  @override
+  String get s8ca6c020d1 =>
+      'Redigera detta kort för att lägga till händelser. Home Assistant kalendrar importeras inte här automatiskt ännu.';
+
+  @override
+  String get s8eb9398d15 =>
+      'Redigera detta kort och lägg till platskoordinater.';
+
+  @override
+  String get sc44667a870 => 'Kartan öppnas i en webbläsare i appen.';
+
+  @override
+  String get s34ba4b8f79 => 'Öppen karta';
+
+  @override
+  String get s9930a72f1e => 'Redigera detta kort och välj enheter att visa.';
+
+  @override
+  String get seb538f6048 => 'Ingen av de valda enheterna är på.';
+
+  @override
+  String get sd87a333062 => 'Ingen av de valda enheterna är avstängd.';
+
+  @override
+  String get sd298cecc7c => 'Redigera detta kort och välj enheter.';
+
+  @override
+  String get s33a927ac5a => 'Redigera detta kort och välj knappar.';
+
+  @override
+  String get s285003d742 =>
+      'Redigera detta kort för att lägga till kort i gruppen.';
+
+  @override
   String get sbb9e9b1229 => 'Ange PIN';
+
+  @override
+  String get s243ba3c098 => 'Enhetsmenyn';
+
+  @override
+  String get s240e177b63 => 'Flytta till rum / område';
+
+  @override
+  String get s5b1d3bce4d => 'Via Home Bridge';
+
+  @override
+  String get s3ad52b09d2 => 'Bridge';
 
   @override
   String get se38a9bb2ed => 'Senaste';
@@ -3481,9 +4322,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sfe54134176 => 'Alla enheter';
 
   @override
-  String get s23baecde5b => 'Enheter';
-
-  @override
   String get s776f46ed8d => 'styrning + inställningar';
 
   @override
@@ -3759,6 +4597,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sfee2ce49ea => 'status borttagen';
 
   @override
+  String get s187d328bb1 => 'Redigera';
+
+  @override
   String get s3ecd52ffc6 => 'Ansökningar';
 
   @override
@@ -3792,12 +4633,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sceafe9ce2a => 'Filen är inte en bild';
-
-  @override
-  String get s12a7d631af => 'Utseende';
-
-  @override
-  String get s0d83798030 => 'Storlek';
 
   @override
   String get s64c916e299 => 'Liten';
@@ -3904,6 +4739,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Kameran känner inte till den här videoadressen (RTSP 404). Lägg till kameran igen eller skriv RTSP-adressen för hand.';
 
   @override
+  String get s86a169b9cb =>
+      'Kameran svarade men avvisade denna RTSP-resurs (454). Kontrollera att den vanliga URL-adressen matchar kameramärket och modellen, och att RTSP-inloggningen kommer från kamerainställningarna.';
+
+  @override
   String s4c88b1dfe4(String p0) {
     return 'Kameran svarade, men videon kunde inte spelas $p0. Försök igen; om den fortsätter att misslyckas, se tekniska detaljer.';
   }
@@ -3956,6 +4795,47 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s7172c54c2c => 'Håller temperaturen på inställt värde.';
+
+  @override
+  String get s533b403dfb => 'Inga nya enhetskort hittades i detta rum.';
+
+  @override
+  String s0e1e53f9f2(String p0) {
+    return '$p0 enhetskort läggs till i gruppen.';
+  }
+
+  @override
+  String get s6ec426599a => 'Lägg till en grupp inuti detta kort';
+
+  @override
+  String get s87d4cb2147 => 'Välj enheter för denna grupp nästa.';
+
+  @override
+  String get s95be4c3881 => 'Entity list';
+
+  @override
+  String get s71dfc6f503 => 'Gruppförändringar kasserades.';
+
+  @override
+  String get sfa7ae0350a => 'Kontrollera bild och länka webbadresser.';
+
+  @override
+  String get s575f2d0dfc =>
+      'Ange en giltig http eller https-adress för iFrame-kortet.';
+
+  @override
+  String get s8c5a5c9cc5 =>
+      'Ange giltig latitud och longitud (latitud −90...90, longitud −180...180).';
+
+  @override
+  String get sde31f041ab => 'Ange varje händelse som YYY-MM-DD | händelsenamn.';
+
+  @override
+  String get sb7bb85bc5e =>
+      'Välj minst en enhet eller ett kort för detta kort.';
+
+  @override
+  String get s1937c23af5 => 'Välj en enhet och tillstånd för tillståndet.';
 
   @override
   String get s4b9bb0710d => 'Rätta färgintervallens gränser innan du sparar.';
@@ -4022,13 +4902,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s0483226428 => 'Välj en temperatursensor';
 
   @override
-  String get sfeab9bd26f => 'Bredd';
+  String get sf78aafd0ec => 'Statusnamn';
 
   @override
-  String get s58be670598 => 'Höjd';
-
-  @override
-  String get sd7314e8237 => 'Visning';
+  String get s4aae179c52 => '0=Off;1=Home;2=Away';
 
   @override
   String get s1c72b8c56a => 'Trendlängd';
@@ -4085,9 +4962,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s4f7007db78 => 'Värdenamn';
 
   @override
-  String get s4aae179c52 => '0=Off;1=Home;2=Away';
-
-  @override
   String get s0c12fda7ca => 'Toggle kommandon';
 
   @override
@@ -4121,6 +4995,238 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sdaef43c622 => 'Be om bekräftelse';
+
+  @override
+  String get s3342dd4e1e => 'Nytt kort';
+
+  @override
+  String get s1414be92a7 => 'Redigera kort';
+
+  @override
+  String get sa42850b689 => 'Heading card';
+
+  @override
+  String get s2f8764bd53 => 'Textkort';
+
+  @override
+  String get sa5f6aa94e9 => 'Bildkort';
+
+  @override
+  String get s81d473206e => 'Kalenderkort';
+
+  @override
+  String get s785c5b03d1 => 'Karta kort';
+
+  @override
+  String get sa126afb25b => 'Datumkort';
+
+  @override
+  String get s607e2035f3 => 'Klockkort';
+
+  @override
+  String get sd98ddbc81f => 'Uppgiftslista kort';
+
+  @override
+  String get s91fdb9d7aa => 'Visar en rubrik bland rummets enheter och kort.';
+
+  @override
+  String get s6b59142ac0 =>
+      'Skriv en anteckning eller instruktioner för detta rum. Du kan använda **bold ** text och - listobjekt.';
+
+  @override
+  String get se25e1a6068 =>
+      'Visa en bild från en webbadress. Länken är valfri; det tillgängliga namnet beskriver bilden till skärmläsare.';
+
+  @override
+  String get s366ff7c3a2 =>
+      'Sidan är inbäddad i webbversionen. PC- och Android-appar öppnar den i en webbläsare. Vissa webbplatser blockerar inbäddning.';
+
+  @override
+  String get s63e9ae10d5 =>
+      'Lägg till daterade händelser här. Detta är en Molaplan-evenemangslista; Home Assistant-kalendrar importeras inte automatiskt ännu.';
+
+  @override
+  String get s37c0788d90 =>
+      'Visa en OpenStreetMap från koordinater. Tapping öppnar kartan i en webbläsare.';
+
+  @override
+  String get s5d58bb825d => 'Datumet uppdateras automatiskt.';
+
+  @override
+  String get sbe8755e935 => 'Tiden uppdateras automatiskt.';
+
+  @override
+  String get se0221dcc14 =>
+      'En stor tid, datum och hälsning som fyller kortet. Tillverkad för en väggdisplay.';
+
+  @override
+  String get s7411c25e10 =>
+      'Välj enheter vars tillstånd visas sida vid sida i en rad.';
+
+  @override
+  String get sd20542d7d0 =>
+      'Välj växlar, ljus och knappar som visas som stora snabba knappar.';
+
+  @override
+  String get s2f2c7b394d =>
+      'Redigera uppgiftsnamn här. Slutförda uppgifter sparas och synkroniseras till dina andra enheter.';
+
+  @override
+  String get sfb9c06052c =>
+      'Välj enheterna för denna grupp. Endast utvalda enheter flyttar in i denna rad; resten av vyn stannar som det är.';
+
+  @override
+  String get s13996c0f8d =>
+      'Välj enheterna för denna grupp. Endast utvalda enheter flyttar in i denna kolumn; resten av vyn stannar som det är.';
+
+  @override
+  String get s1a55230944 =>
+      'Välj enheterna för denna grupp. Endast utvalda enheter flyttar in i detta rutnät; resten av vyn stannar som det är.';
+
+  @override
+  String get s8487203578 =>
+      'Visa de valda enheterna och deras tillstånd i en kompakt lista. Endast utvalda enheter visas i detta kort.';
+
+  @override
+  String get sc2f02e074c =>
+      'Välj enheter och visa bara de som är på, av eller alla av dem. Filtret uppdateringar lever.';
+
+  @override
+  String get sc61c1e8420 =>
+      'Välj en enhet vars stat kontrollerar synlighet, sedan korten visas endast medan tillståndet matchar.';
+
+  @override
+  String get s8a71ba16ad => 'Visa datumet';
+
+  @override
+  String get s9a903f3931 => 'Visa en hälsning (bra morgon)';
+
+  @override
+  String get s9471ee2f20 => 'Visa sekunder';
+
+  @override
+  String get s068aaad7a3 => 'Visa enheter vars tillstånd är';
+
+  @override
+  String get s0872515cb6 =>
+      'Enheter utan ett tillstånd visas endast när alla väljs.';
+
+  @override
+  String get se755440f73 => 'Villkor Enhet';
+
+  @override
+  String get s0990eb3da4 => 'Välj en enhet från den här vyn';
+
+  @override
+  String get sd435a92e94 => 'Vilket enhetstillstånd bör kontrolleras?';
+
+  @override
+  String get s32c0e8f31f => 'På / aktiv';
+
+  @override
+  String get s7497a33f14 => 'Off / clear';
+
+  @override
+  String get s36f099fbcd => 'Likaså';
+
+  @override
+  String get s884c36960c => 'Exakt enhet tillstånd';
+
+  @override
+  String get sb6ee8e8ad3 =>
+      'Ange rå enhet tillstånd, t.ex. armed_away eller 23.5.';
+
+  @override
+  String get s1d8e549e3b => 'Kort i denna grupp';
+
+  @override
+  String get s50fae78dc2 => 'Välj kort eller lägg till en ny.';
+
+  @override
+  String get sc1950a9c6d => 'Välj kort för denna grupp';
+
+  @override
+  String s50966c9ea0(String p0) {
+    return '$p0 kort · Redigera gruppinnehåll';
+  }
+
+  @override
+  String get s91497b0d2a => 'Hitta och lägg till en enhet';
+
+  @override
+  String get s090711d932 => 'Lägg till ett kort i denna grupp';
+
+  @override
+  String get s47561abf6a => 'Lägg till ett rutnät eller stack';
+
+  @override
+  String get s5afe0c19a3 => 'Bild URL';
+
+  @override
+  String get sfec9f6c969 =>
+      'Bilden måste nås över nätverket från den här enheten.';
+
+  @override
+  String get s2fa67dc86b => 'Tryck länk (valfritt)';
+
+  @override
+  String get sddfc724cfd => 'Tryck på bilden öppnar denna adress.';
+
+  @override
+  String get sb61d806368 => 'Tillgängligt bildnamn';
+
+  @override
+  String get s83d03aa9f1 =>
+      'Kortfattat beskriva bilden. Kortnamnet används om detta är tomt.';
+
+  @override
+  String get s09a3a9aab6 => 'Förhandsgranskning';
+
+  @override
+  String get s020f3107b4 => 'Sidan URL';
+
+  @override
+  String get s221e2d1e6b => 'Endast http- och https-adresser är tillåtna.';
+
+  @override
+  String get s3509346d34 => 'Platskoordinater';
+
+  @override
+  String get s268d0aa174 => 'Latitud';
+
+  @override
+  String get sb52bd4b04a => 'Längd';
+
+  @override
+  String get s8136103ea0 =>
+      'Du kan få koordinater från en karttjänst. Platsen är inte härledd från en enhet.';
+
+  @override
+  String get sf38dea1121 => 'Händelser';
+
+  @override
+  String get sfc8151ffc9 => 'En händelse per rad i formatet YYYY-MM-DD | namn.';
+
+  @override
+  String get se3f47dac5d => 'Skriv här...';
+
+  @override
+  String get s65bddc5f96 =>
+      'Lägg till uppgifter här. Du kan markera dem färdiga senare på vyn.';
+
+  @override
+  String s8a313cdd8b(String p0) {
+    return 'Uppgift $p0';
+  }
+
+  @override
+  String get s8ff25496d5 => 'Ta bort uppgiften';
+
+  @override
+  String get s8a4fed9a1e => 'Lägg till uppgift';
+
+  @override
+  String get s98a57ce525 => 'Ange en bild URL för att förhandsgranska den.';
 
   @override
   String get s8daad6220b => 'Kraftanvändning';
@@ -4169,6 +5275,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s77d2309fd5 => 'Fördröjning före (ms)';
+
+  @override
+  String get sd7314e8237 => 'Visning';
 
   @override
   String get sc18ac46162 => 'Staplar';
@@ -4280,9 +5389,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sd6c2de0256 => 'Horisontell';
 
   @override
-  String get sb8ef66c33e => 'Grid';
-
-  @override
   String get s0bee1b8ed3 => 'Värdeskala';
 
   @override
@@ -4318,6 +5424,13 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get s25d9db075e =>
       'Egna gränser och färger: Inställningar → Avancerade.';
+
+  @override
+  String get sdfaa19b672 => 'Ikoner för varje status';
+
+  @override
+  String get s3a5cf8303d =>
+      'Välj en ikon för varje namngiven status. Ett tomt val använder kortets huvudikon.';
 
   @override
   String get s90b5b7e33f => 'Färgintervall';
@@ -4390,6 +5503,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s3d29895a40 => 'Starta undersökningen';
 
   @override
+  String get sa3a093e55e => 'Värmer';
+
+  @override
   String get sb0d738492d => 'Fireplace läge på';
 
   @override
@@ -4407,8 +5523,8 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s035459d8bb => 'Värme följer pris och väder';
 
   @override
-  String get sbde5e80158 =>
-      'Behöver en hembro: ställ in fjärråtkomst på en enhet i hemmet (Inställningar → Fjärråtkomst).';
+  String get se5c221a74e =>
+      'Planer behöver en hembro eller annan alltid-på-kontroller. Värmeanordningen kan vara någon annanstans om den är nåbar via sin molntjänst eller en fjärradress.';
 
   @override
   String get s830cace8fe => 'Uppdatera hembron (behöver Molaplan 0.10.0).';
@@ -4732,9 +5848,6 @@ class AppLocalizationsSv extends AppLocalizations {
       'Du kan ändra metoden och siffrorna senare på enhetssidan under Avancerad.';
 
   @override
-  String get sa3a093e55e => 'Värmer';
-
-  @override
   String get s1706667040 => 'Hus Hus Hus';
 
   @override
@@ -4752,7 +5865,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sda588a203b => 'Använd dessa';
 
   @override
-  String get sba1684ff6c => 'Inte ännu';
+  String get sba1684ff6c => 'ännu inte';
 
   @override
   String get sef20071510 => 'Kör historia';
@@ -4791,6 +5904,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s456d234874 => '(Enhet saknas)';
 
   @override
+  String get s356d822497 => 'av';
+
+  @override
   String get sf3779b50c6 => 'på';
 
   @override
@@ -4827,6 +5943,15 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get sf313d41761 => 'Dagsljus';
+
+  @override
+  String get s21ab4b1ff6 => 'Twilight eller mörk';
+
+  @override
+  String get se2b3e45118 => 'mörkt mörkt mörkt';
+
+  @override
   String get s835865fd04 => 'Mallar';
 
   @override
@@ -4838,16 +5963,53 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s8039add5ed => 'Untitled';
 
   @override
+  String get s2b5f912dd7 => 'Först när';
+
+  @override
   String get sf2d3a43ee8 => 'Inga runs ännu.';
 
   @override
+  String get s239b53b6c1 => 'När ska lamporna stängas av?';
+
+  @override
+  String get sea73c312ec => 'Efter att ingen rörelse har upptäckts så länge.';
+
+  @override
+  String get s1153df3d03 => 'Delay';
+
+  @override
+  String get saf195fb69e => 'sekunder';
+
+  @override
+  String get sffb2774a57 => 'minuter minuter minuter';
+
+  @override
+  String get sd62c460e3d => 'Fortsätt';
+
+  @override
   String get s5c7338ab38 => 'Redogjorda automationer';
+
+  @override
+  String get s9571e8c86a => 'Lägg till en rörelsesensor till ett rum först.';
+
+  @override
+  String get s5882f735d9 => 'Välj en rörelsesensor';
+
+  @override
+  String get saf8ba8d406 => 'Lägg till ett kontrollerbart ljus först.';
+
+  @override
+  String get sdd5067e1a0 => 'Välj lamporna för att slå på';
 
   @override
   String get sa50094ffdb => 'Välj elnätet (+import/−export)';
 
   @override
   String get s3cc31bcfdc => 'Välj laddaren (laddning på/av)';
+
+  @override
+  String get s5b70766557 =>
+      'Ingen uppvärmning på/av kontroll hittades. Lägg till eller byt namn på ett värmekontrollkort först.';
 
   @override
   String get s73a65d7dff => 'Välj enheterna';
@@ -4895,9 +6057,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s0b70275d6c => 'Meddela när denna automatisering körs';
-
-  @override
-  String get s35e8cce8a9 => 'Standard';
 
   @override
   String get s4c4ab28899 => 'Testa nu';
@@ -4957,6 +6116,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sbfd08915bd => 'Off / lugn';
+
+  @override
+  String get s1e8e1304db => 'Håll detta tillstånd så länge innan du utlöser.';
 
   @override
   String get s0aaa16b331 => 'Tid (HH:MM)';
@@ -5040,9 +6202,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sd7232b8464 => 'Billigaste timmar / dag';
 
   @override
-  String get se2b3e45118 => 'mörkt mörkt mörkt';
-
-  @override
   String get s709da04ca2 => 'ljust ljust ljus';
 
   @override
@@ -5083,9 +6242,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s4f330bfcfb => '(inga skript)';
-
-  @override
-  String get s34900f9d58 => 'Texttext';
 
   @override
   String get s3c2ee8fe0d => '{summary} = väder, pris och hemstat';
@@ -5490,9 +6646,6 @@ class AppLocalizationsSv extends AppLocalizations {
       'Alla aktuella anslutningar och instrumentpaneler ersätts av filinnehållet.';
 
   @override
-  String get s580678cb10 => 'Importera';
-
-  @override
   String get s5f2ec17730 => 'Konfiguration importerad';
 
   @override
@@ -5520,9 +6673,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s08d62fd281 => 'Utseende';
-
-  @override
-  String get s2b8a2754c6 => 'Tema';
 
   @override
   String get s79f67deb42 => 'Lampa';
@@ -5599,9 +6749,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sc84689a549 => 'Enheter och integrationer';
-
-  @override
-  String get s2b6f77fa62 => 'Loggar och trender';
 
   @override
   String get sca4c8b88b7 => 'Home Assistant: Lägg till enheter';
@@ -5928,16 +7075,16 @@ class AppLocalizationsSv extends AppLocalizations {
       'Hemma pratar Molaplan med dina enheter direkt, någon annanstans krypterad genom din hembro. Ingenting att ställa in på routern.';
 
   @override
-  String sdde4ff19ce(String p0) {
-    return 'Visa enheterna av $p0 här';
+  String seb5ecdebac(String p0) {
+    return 'Enheter på $p0';
   }
 
   @override
-  String get sc5328cbb8f =>
-      'Kopiera hembroens vyer till den här enheten. Läsningar och kontroller går sedan igenom hembron.';
+  String get sfdd590fbda =>
+      'Importera brons rum och enheter här. Försvunna vyer och enheter återställs; befintliga redigeringar hålls.';
 
   @override
-  String get s86ad95fa48 => 'Kopiera hemmets vyer';
+  String get s265cba95ad => 'Importera / återställa enheter';
 
   @override
   String get s9b8f1f4a7e => 'Lägg till en hembro';
@@ -5961,7 +7108,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s19cec9667e => 'Test fjärråtkomst';
 
   @override
-  String get s3563cb1635 => 'Ta bort fjärråtkomst';
+  String get s80e248b795 => 'Koppla bort den här enheten';
 
   @override
   String get s528c4f3a4c => 'Den här enheten är hembron';
@@ -6004,9 +7151,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String s2db971daf4(String p0) {
     return 'Uppdatering misslyckades: $p0';
   }
-
-  @override
-  String get sb38b582dab => 'Hembrygga';
 
   @override
   String get s51fb400921 => ' · uppdateringar tyst';
@@ -6080,6 +7224,25 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get s21d5ba95a6 => 'Ta bort gammal hembro?';
+
+  @override
+  String se4ab618d07(String p0) {
+    return '$p0 kommer att tas bort från detta kontos brolista. Platsrum, enheter och anslutningar stannar. Aktiva broar ändras inte.';
+  }
+
+  @override
+  String get s3d7132d2fe => 'Ta bort från listan';
+
+  @override
+  String get s5c4445bcb5 =>
+      'Gammal bro bort från listan. Placera enheter och anslutningar stannade.';
+
+  @override
+  String get s78b78475c2 =>
+      'Kunde inte ta bort bron från kontot. Uppdatera listan och försök igen.';
+
+  @override
   String get sc4abf59272 => 'kontrollera...';
 
   @override
@@ -6113,14 +7276,39 @@ class AppLocalizationsSv extends AppLocalizations {
       'Denna hembro kör en gammal Molaplan som inte kan uppdatera sig på distans ännu.\n\nEngångsuppdatering: Öppna Molaplan på bryggan → Inställningar → Kontrollera för uppdateringar → Uppdatera och godkänna installationen. Eller installera det senaste APK över USB.\n\nDärefter fungerar Update från den här listan på distans.';
 
   @override
+  String get sa21950b5c9 =>
+      'Ingen plats – tilldela bron till en plats från menyn';
+
+  @override
+  String get s98512d16b5 =>
+      'Detta ändrar bara hembroens namn. Namnge en plats från sidan menyn på huvudsidan.';
+
+  @override
+  String s96ee64d738(String p0) {
+    return 'Vilken plats är $p0 tilldelad?';
+  }
+
+  @override
+  String get sabdc2f9997 => 'Denna bro är redan tilldelad här';
+
+  @override
+  String get s4afedde8a6 =>
+      'En annan bro är tilldelad - den kommer att ersättas';
+
+  @override
+  String sbd413d9347(String p0, String p1) {
+    return '$p0 är nu tilldelad till $p1.';
+  }
+
+  @override
   String get s356b6d4d13 => 'Hem broar';
 
   @override
   String get s57117babe8 => 'Uppdatera';
 
   @override
-  String get s5160bf55ae =>
-      'Öppna = använd det hemmet på den här enheten. Uppdatera = installera den senaste Molaplan på bron.';
+  String get sa268f778fe =>
+      'En hembro är en enhet som styr ditt hem på distans - det är inte en plats. Varje bro tilldelas en plats. Öppna = använd det hemmet på den här enheten. Uppdatera = installera den senaste Molaplan på bron.';
 
   @override
   String get s9b2c8181e4 => 'Denna enhet';
@@ -6130,6 +7318,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sfbf490ec3f => 'Uppdatera';
+
+  @override
+  String get s2fc974f36b => 'Koppla till en plats…';
+
+  @override
+  String get s639f3870f4 => 'Ta bort gammal bro från konto';
 
   @override
   String get s72da730a42 => 'Fjärrservice: ansluten';
@@ -6142,11 +7336,35 @@ class AppLocalizationsSv extends AppLocalizations {
       'Ingen anslutning till fjärrtjänsten – retrying automatiskt. Kontrollera internetanslutningen.';
 
   @override
+  String get sd6031f34eb => 'Anslut till en hembro först.';
+
+  @override
   String get sa1d085d92c => 'Hembron har inga instrumentpaneler att kopiera.';
 
   @override
-  String sa13ef6f8d9(String p0) {
-    return 'Copied: $p0 dashboards';
+  String get s18f859a1ee => 'Vilken plats tillhör dessa rum?';
+
+  @override
+  String get s0f6a2383d9 => 'Ingen bro tilldelad';
+
+  @override
+  String get sfc14c6da43 => 'Denna brons plats';
+
+  @override
+  String get s011ca3f90f => 'En annan bro tilldelas';
+
+  @override
+  String get s026cade82a => 'Skapa en ny plats';
+
+  @override
+  String get se0bcf37595 => 'Namnet på den nya platsen';
+
+  @override
+  String get s642aacea0f => 't.ex. Hem, stuga eller lager';
+
+  @override
+  String s31f8be8a4c(String p0) {
+    return 'Återställd till den valda platsen: $p0 rum';
   }
 
   @override
@@ -6211,9 +7429,6 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get s8e1fcae1fe =>
       'För att bron ska fungera med skärmen måste Android låta Molaplan köras i bakgrunden utan batteribegränsningar. Välj \"Tillåt\" i nästa fönster.';
-
-  @override
-  String get sd62c460e3d => 'Fortsätt';
 
   @override
   String s7132345f20(String p0) {
@@ -6334,9 +7549,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sc7d02fbe84 => 'Värmepump';
-
-  @override
-  String get s8d06ee5308 => 'Larm';
 
   @override
   String get sfb63e3c23f => 'Lås';
@@ -6642,6 +7854,21 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sb97a2b7ed6 => 'ESP32-enhet';
 
   @override
+  String get s87f0c4a71f => 'Var ska det läggas till?';
+
+  @override
+  String get sd28f1ec756 => 'Home bridge kopplad';
+
+  @override
+  String get s938e71a95c => 'Skapa en plats';
+
+  @override
+  String get s8d735aad28 => 'Vilket rum?';
+
+  @override
+  String get s61151fb9b9 => 'Skapa ett rum';
+
+  @override
   String get s23f4820db7 => 'Inte kontrollerbar ännu';
 
   @override
@@ -6676,6 +7903,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s1d5ed84aed => 'Sparas på den här enheten.';
 
   @override
+  String get s41c3cebc48 => 'Lägg till enhet';
+
+  @override
   String get s3e6dd6ff2d => 'Lägg till som kommandoenhet';
 
   @override
@@ -6696,16 +7926,21 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s55b85f29a6 => 'Söker ditt hemnätverk...';
 
   @override
-  String get se9c923ff0b =>
-      'Molaplan letar efter enheter som den känner igen på ditt hemnätverk.';
+  String get sd9815d4223 =>
+      'Home Assistant behövs inte. Molaplan söker efter enheter direkt i det här lokala nätverket.';
 
   @override
   String get s3ff2220816 =>
       'Inga kända enheter hittades. Välj varumärket nedan.';
 
   @override
-  String s2a9142dc3e(String p0) {
-    return 'Hittade $p0. Tryck på att lägga till.';
+  String sc2b086efb0(String p0) {
+    return 'Hittade $p0 enheter som kan läggas till. Välj en och Molaplan hittar sina kort.';
+  }
+
+  @override
+  String s5b92930a9d(String p0, String p1) {
+    return 'Hittade $p0 kända enheter; $p1 kan läggas till. Välj en enhet så hämtar Molaplan dess kort.';
   }
 
   @override
@@ -6715,15 +7950,18 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s0a9acb5af1 => 'Sök efter Sök';
 
   @override
+  String get sad9c0f1299 =>
+      'Välj Lägg till enhet. Nästa, välj en plats och rum, sedan kontroller och avläsningar att lägga till. Om referenser, godkännande, en parningskod eller en port behövs, kommer Molaplan att fråga och visa instruktioner.';
+
+  @override
   String get s9a018b8166 => 'Du är borta: hembron sökte ditt hemnätverk.';
 
   @override
   String get s55d0b95fd2 => 'Detta nätverk';
 
   @override
-  String s955b44aaa4(String p0) {
-    return 'Dessa är på den här enhetens eget nätverk, inte på $p0. De läggs inte till i det hemmet.';
-  }
+  String get s9cf1c52e40 =>
+      'Dessa hittades på den här enhetens lokala nätverk. Välj deras plats; de kommer inte att läggas till på den avlägsna brons plats.';
 
   @override
   String sf16a25c313(String p0) {
@@ -6731,8 +7969,8 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get s9e8430c37b =>
-      'Molaplan styr inte dessa. iPhones visar sitt namn bara när de vakna.';
+  String get sbe7c1bd92b =>
+      'Dessa enheter kan inte läggas till direkt ännu. Välj märket nedan om det saknas från listan. iPhones visar sitt namn endast när de är vakna.';
 
   @override
   String get s22237546b7 => 'Windows ber om tillstånd';
@@ -6986,6 +8224,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String get scaaff6345d => 'max max max max max';
 
   @override
+  String get sa7232daace =>
+      'Beräknad från ditt elavtal: spot + moms + margin + överföring + skatt';
+
+  @override
+  String get sfcd3391298 =>
+      'Totalt pris. Platspriset visas separat i toppbaren.';
+
+  @override
   String get s5f131c3ec4 => 'Förbrukning';
 
   @override
@@ -6996,6 +8242,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s3ddd2678bf => 'Hoppa över guiden';
+
+  @override
+  String get s4229fb4103 => 'Lägg till din första enhet';
 
   @override
   String get s171ac59e67 =>
@@ -7144,6 +8393,58 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get s0a972aa85e =>
       'Lösenord och tokens lagras i enhetens säkra lagring.';
+
+  @override
+  String s23d13274b5(String p0) {
+    return 'i dag $p0';
+  }
+
+  @override
+  String get s3b880daff9 => 'Ingen synkronisering: du är inte inloggad';
+
+  @override
+  String get sfcc645700b =>
+      'Din inloggning har försvunnit från den här enheten (webbläsarens eller hemskärmsappens data rensades, eller sessionen gick ut). Logga in igen på samma konto för att få tillbaka dina uppgifter.';
+
+  @override
+  String get sf0e75f35a9 =>
+      'Logga in på samma konto på varje enhet (även i appen på hemskärmen, separat) så får du samma platser, rum, enheter och kort överallt.';
+
+  @override
+  String get sc081a0ba5c => 'Synkroniseringen fungerar';
+
+  @override
+  String get s951752ca92 => 'Offline';
+
+  @override
+  String get sd28111f347 => 'Synkroniseringen misslyckades';
+
+  @override
+  String get s3630470f41 => 'Den här enheten synkroniserades senast';
+
+  @override
+  String get sf0cbaba6b2 => 'Kontots uppgifter sparades senast av';
+
+  @override
+  String sb43fb52ec4(String p0, String p1, String p2, String p3) {
+    return 'På den här enheten: $p0 platser · $p1 rum · $p2 kort · $p3 enheter';
+  }
+
+  @override
+  String s5026701d5e(String p0) {
+    return '$p0 enheter använder en hemnätsadress (t.ex. 192.168.x.x). Enhetens inställningar synkas, men adressen fungerar bara i hemnätet – på andra ställen behövs en hembrygga. Lösenord synkas krypterade.';
+  }
+
+  @override
+  String get s757235e722 =>
+      'Välj hur den här enhetens inställningar kombineras';
+
+  @override
+  String get sba367440e6 =>
+      'Enheternas lösenord är låsta på den här enheten: öppna dem på kontosidan.';
+
+  @override
+  String get sbb1ccd75a0 => 'Kontosynkroniseringen fungerar inte';
 
   @override
   String get s7ba50ea69e => 'Sovrum';
@@ -7393,6 +8694,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get se7272a5713 => 'Namn för aktien (valfritt)';
 
   @override
+  String get s1f9799af4e => 't.ex. stuga';
+
+  @override
   String get s03f60936b0 => 'Rättigheter per enhet';
 
   @override
@@ -7541,9 +8845,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get s6f29aeb685 => 'Trend';
-
-  @override
   String get s3298699c1a => 'Mätare + trend';
 
   @override
@@ -7583,16 +8884,31 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sf9e22ac5e7 => 'gamla priser';
 
   @override
+  String get s69a5c387d1 => 'Lämna helskärm';
+
+  @override
   String get s58aaa6dade => 'Utsikten är låst';
+
+  @override
+  String get s9abb1f164b => 'Den här platsen har inga rum än.';
+
+  @override
+  String get s9846928984 => 'Detta rum har inga enheter ännu.';
+
+  @override
+  String get s4f19bf0bc6 => 'Det finns inga enheter på denna plats ännu.';
+
+  @override
+  String get s10884579a5 => 'Lägg till ett rum';
+
+  @override
+  String get sb33a3320ba => 'Nytt rum';
 
   @override
   String get sdf1af3409c => 'Lås upp';
 
   @override
-  String get s4629a1695c => 'Menyn';
-
-  @override
-  String get scd04aa5d9e => 'Redigera utsikten';
+  String get s1ce0decfa6 => 'Helskärm';
 
   @override
   String get sf98121cd3d => 'Rum foto';
@@ -7624,6 +8940,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sca710b76b5 => 'Fel PIN-kod';
+
+  @override
+  String get s2f357ff0e2 => 'Mallar';
 
   @override
   String get s72a2328ddd => 'Lampor';
@@ -7674,6 +8993,60 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s28cdff43bf => 'Humidifiers';
 
   @override
+  String get s88adad8fe0 => 'Switch · på och av';
+
+  @override
+  String get s6d4279b12b => 'Dimmer · Ljusstyrka';
+
+  @override
+  String get s53eb2643d4 => 'Knappa · vrid ljuset på';
+
+  @override
+  String get s1bf09211ee => 'Statliga ikoner · olika ikoner för på och av';
+
+  @override
+  String get sfada14dd42 => 'Statlig text · på eller av';
+
+  @override
+  String get s6d9370f67a => 'Sensorkort';
+
+  @override
+  String get s4652381971 => 'Statlig ikon · olika ikoner för varje stat';
+
+  @override
+  String get s722b3bc2f0 => 'Staten som text';
+
+  @override
+  String get s695fe25f79 => 'Nummernummer';
+
+  @override
+  String get s4875600579 => 'Switch · kontroll på och av';
+
+  @override
+  String get s844504f6ad => 'Knapp · Slå på';
+
+  @override
+  String get s195198ec03 => 'Switch · fan på och av';
+
+  @override
+  String get s70850f7618 => 'Hastighet · reglage';
+
+  @override
+  String get sa93ee87fcc => 'Statlig ikon · olika ikoner för varje stat';
+
+  @override
+  String get sd6f2c54102 => 'Öppna och stänga';
+
+  @override
+  String get scf6fc63fba => 'Position · reglage';
+
+  @override
+  String get s9505c86692 => 'Statlig ikon · öppen eller stängd';
+
+  @override
+  String get s9c7e42cb7b => 'Reglage';
+
+  @override
   String get sbcb95e1e78 =>
       'Token accepteras inte. Skapa en ny i Home Assistant.';
 
@@ -7682,7 +9055,19 @@ class AppLocalizationsSv extends AppLocalizations {
       'Kunde inte nå Home Assistant. kontrollera adressen.';
 
   @override
+  String get seaf12c951e => 'Välj hur varje kort visas';
+
+  @override
+  String get s7580e09086 =>
+      'Välj om informationen visas som text, en ikon, en mätare eller en trend.';
+
+  @override
   String get sf32b7f15d8 => 'Kameror';
+
+  @override
+  String see4b3b0d04(String p0, String p1, String p2) {
+    return '$p0 kort tillagda · $p1 flyttade';
+  }
 
   @override
   String get sa7a829cefb => 'Välj Home Assistant-enheter';
@@ -7691,16 +9076,25 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sefdf8e3316 => 'Hämtar enheter…';
 
   @override
-  String get s26583a1933 => 'En vy per rum';
+  String get s5dc9e225e6 => 'Lägg till utvalda enheter till ett rum';
+
+  @override
+  String get se40326f720 => 'Välj en plats och rum';
+
+  @override
+  String get secf221c815 => 'Match Home Assistant områden';
 
   @override
   String get sb3e6b54bce => 'Sök efter namn eller id';
 
   @override
-  String get safedc10c48 => 'Alla rum';
+  String get sa0c97ca5b3 => 'HA-området: allt';
 
   @override
   String get s407f3f7a0c => 'Inget rum';
+
+  @override
+  String get sedb7b77645 => 'Alla';
 
   @override
   String s140aba8cd7(String p0) {
@@ -7741,16 +9135,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s8352b34316 => 'Larmat (hemma)';
 
   @override
-  String get s49e6af4fbd => 'Avlarmat';
-
-  @override
   String get s3dfa789b85 => 'LARM';
 
   @override
   String get s06273ba893 => 'Utpasseringstid';
-
-  @override
-  String get sfcf7462d8b => 'Inpasseringstid';
 
   @override
   String get s55142f0816 => 'Larm / öppen / rörelse';
@@ -7790,6 +9178,18 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sc0d4464ce2 => 'Du kan ha högst 40 loggar.';
+
+  @override
+  String get s9e0a533922 => 'Denna vy har inga numeriska mätkort.';
+
+  @override
+  String get sa9d8de987c => 'Den här vyn har inga enhetskort som kan loggas.';
+
+  @override
+  String get sdec4f7ba2a => 'Välj en mätning';
+
+  @override
+  String get sac8a8d5d30 => 'Välj ett enhetstillstånd';
 
   @override
   String get s7001f80c75 => 'Inga kort att logga ännu.';
@@ -8162,12 +9562,8 @@ class AppLocalizationsSv extends AppLocalizations {
       'När du är inloggad når hemanslutningen alla dina enheter automatiskt.';
 
   @override
-  String get s96feb2f60a =>
-      'Den här enheten stannar alltid hemma – gör den till bron';
-
-  @override
-  String get sb2a33a1ec4 =>
-      'Håll den laddning med Molaplan öppen. Andra enheter ansluter med en QR-kod eller genom att logga in på samma konto.';
+  String get sfe11a829aa =>
+      'Valfritt: gör den här enheten till hemcentral (endast för en enhet som alltid är på hemma)';
 
   @override
   String get s1b9f4ae6d5 => 'Bron är på en annan enhet - anslut till den';
@@ -8281,6 +9677,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sac4debdb9c => 'Välj vad som går på hemvyn och namnge dem.';
 
   @override
+  String get sa4c212af58 => 'Lägg till plats och rum';
+
+  @override
+  String get s029600085e =>
+      'Enheter läggs till i ett Molaplan-rum. Hemassistenta områden skapas inte här automatiskt.';
+
+  @override
   String get sfe5661e401 => 'Avmarkera alla';
 
   @override
@@ -8308,8 +9711,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'Brickorna arbetar hemma och bort genom hembron - inget annat att göra.';
 
   @override
-  String get sbc8469cce1 =>
-      'Brickorna fungerar på ditt hemnätverk. För att styra från var som helst, ställa in hembron.';
+  String get sdd0d3eb5bf =>
+      'Korten fungerar på detta nätverk. Fjärrkontroll kan använda enhetens egen molntjänst eller en nåbar fjärradress. En hembro behövs bara för enheter som kräver lokal nätverksåtkomst; den broen måste stanna på webbplatsen.';
+
+  @override
+  String get s85493f09d6 => 'Fjärråtkomst: moln, adress eller bro';
 
   @override
   String get s4de5ee4441 => 'import import import import';
@@ -8336,12 +9742,30 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s0f696df379 => 'matning';
 
   @override
+  String get s8768d7061d => 'Meter';
+
+  @override
   String sd8070dcde7(String p0) {
     return '+$p0 mer';
   }
 
   @override
+  String get sefefead6d2 => 'Använd som nätmätning';
+
+  @override
   String get s0e776e1574 => 'Visa mindre';
+
+  @override
+  String get sa94d3153cf =>
+      'Inga enskilda belastningar väljs. Redigera energiflöde och välj enheter.';
+
+  @override
+  String get s23e6b8779a =>
+      'Vissa utvalda enheter är otillgängliga. Kontrollera enhetsvalet.';
+
+  @override
+  String get saa8bbebea8 =>
+      'Vissa enheter har ingen strömmätning eller nominell watt. Deras växelstatus visas; den obemärkta andelen visas som uppskattad Annan användning när den totala hemanvändningen är känd.';
 
   @override
   String get s2aaf585b6f =>
@@ -8474,6 +9898,26 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s1de79b4241 => 'värde';
 
   @override
+  String get seaf799cd05 =>
+      'Hemanvändning minus individuellt visade enheter; inte en separat mätning.';
+
+  @override
+  String get s6e3adeddf2 => 'Växla på';
+
+  @override
+  String get s867b906dc2 => 'Switch Off';
+
+  @override
+  String get sb51f566cf2 =>
+      'Ingen effektmätning eller nominell watt är tillgänglig.';
+
+  @override
+  String get s2e8c5c3181 => 'Ingen strömmätning';
+
+  @override
+  String get s7b0bc8e90f => 'Inga data';
+
+  @override
   String get scec6bf6cd3 => 'Faser';
 
   @override
@@ -8508,6 +9952,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sf43fda9dad => 'på (uppskattning)';
 
   @override
+  String get s749060957f => 'Endast staten är varken mätt eller uppskattat.';
+
+  @override
   String get s036ab2e742 => 'Mätad kraft';
 
   @override
@@ -8535,10 +9982,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s737f142c48 => '3 faser';
 
   @override
-  String get sdda3018439 => 'Tre faser hittades';
+  String get sacb83a0bc9 => 'Hela platsen trefas läsning hittades';
 
   @override
-  String get sf3fe5a0c52 => 'Fyll i L1–L3';
+  String get sd81c68dd53 => 'Använd L1–L3 totalt';
 
   @override
   String s083754ccd4(String p0) {
@@ -8554,8 +10001,8 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s3d36c35e44 => 'Om fasen visar export som positiv.';
 
   @override
-  String get sb3cb340ba1 =>
-      'Nätets effekt är summan av faserna. Om en fas saknas eller inte uppdateras visas summan som ofullständig (*).';
+  String get s027853f63d =>
+      'Hela elnätet är summan av faserna L1, L2 och L3. Om en fas saknas eller inte uppdateras visas den totala som partiell (*).';
 
   @override
   String get sef19b9c914 => 'Grid power';
@@ -8631,14 +10078,20 @@ class AppLocalizationsSv extends AppLocalizations {
   String get scb742074fc => 'Lägg till en laddare';
 
   @override
-  String get sa5564fdf2d =>
-      'Visa enskilda enheter bredvid hemmet. För en konstant kraftenhet (t.ex. en värmare, bastu eller pump) kan du ställa in en nominell effekt i sina växelkortsinställningar (Avancerad); dess användning visar sedan som en uppskattning (≈).';
+  String s3172caa3c9(String p0) {
+    return 'Enheter · $p0 utvalda';
+  }
+
+  @override
+  String get s5fc06a907c =>
+      'Kryssa de enheter du vill visa som enskilda konsumenter. En vald enhet förblir synlig medan den är på. För en konstant kraftenhet (t.ex. värmare, bastu, pump), ställa nominell effekt i sina växelkortsinställningar (Avancerad); Använd sedan visas som en uppskattning ().';
 
   @override
   String get s16e6172f72 => 'Inga enheter som rapporterar ström ännu.';
 
   @override
-  String get sefefead6d2 => 'Använd som nätmätning';
+  String get s39fcf3dc95 =>
+      'En separat W-sensor ersätter omkopplarens nominella effektuppskattning.';
 
   @override
   String get s5b72e0dd48 => 'Flytta flöde prickar';
@@ -8699,9 +10152,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sec0a5085e5 => 'Kaffebryggare';
 
   @override
-  String get sb6c23efd84 => 'Färger';
-
-  @override
   String get s0a1d4b60b7 => 'Klara';
 
   @override
@@ -8709,12 +10159,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sec7195c992 => 'Temafärger';
-
-  @override
-  String get sb81e7ad734 => 'Bakgrund';
-
-  @override
-  String get sb727b512bb => 'Kort';
 
   @override
   String get sc108a932a2 => 'Genomskinlig';
@@ -8800,9 +10244,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s9909138be0 => 'Orsak';
-
-  @override
-  String get s93b4695981 => 'Larmat';
 
   @override
   String get s489ed73bfa => 'Larmat (hemma)';
@@ -9207,6 +10648,41 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s02402a38eb => 'De utvalda ljusen slås på när solen sätter.';
 
   @override
+  String get s18d768c11c => 'Rörelse tänder lamporna när det är mörkt';
+
+  @override
+  String get s4cb2376dd6 =>
+      'Valda lampor tänds när rörelsesensorn upptäcker rörelse i skymning eller mörker. Kräver en hemposition.';
+
+  @override
+  String get sadbf396c75 => 'Sänk fläkthastigheten på natten';
+
+  @override
+  String get s9827d9f568 =>
+      'Ställer in den valda fläkten på 25 % kl. 22. Ändra tid och hastighet i automationsinställningarna.';
+
+  @override
+  String get scc2712019f => 'Sänk värmens börvärde på natten';
+
+  @override
+  String get sb35c8c0de2 =>
+      'Ställer in den valda termostaten på 18° kl. 22. Ändra tid och temperatur i automationsinställningarna.';
+
+  @override
+  String get s341fcbe7d3 => 'Stäng av värmen på natten';
+
+  @override
+  String get s009ac6a65d =>
+      'Stänger av den valda värmeenheten kl. 23. Ändra tiden i automationsinställningarna.';
+
+  @override
+  String get sca658746b0 => 'Slå på värmen på morgonen';
+
+  @override
+  String get s17f1d27c34 =>
+      'Slår på den valda värmeenheten kl. 06. Ändra tiden i automationsinställningarna.';
+
+  @override
   String get s386fda8330 => 'Allt utanför kl. 23.00';
 
   @override
@@ -9277,6 +10753,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sc797ab9c4c => 'God morgon';
+
+  @override
+  String get sd22b57977b => 'Vrid rörelsen lyser av efter en fördröjning';
 
   @override
   String get scec02139b6 => 'Kort saknas';
@@ -9410,9 +10889,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get see129fb410 => 'ljusstyrka';
-
-  @override
   String get sc8b1b10046 => 'Färgtemperatur';
 
   @override
@@ -9426,9 +10902,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s37f61ae645 => 'Nuvarande';
-
-  @override
-  String get s68e711123b => 'Temperatur';
 
   @override
   String get s736646b3b0 => 'Fuktighet';
@@ -9530,9 +11003,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s8c8b6cb6d4 => 'On/off';
-
-  @override
-  String get s695fe25f79 => 'Nummernummer';
 
   @override
   String s9abc332fb8(String p0) {
@@ -10654,6 +12124,9 @@ class AppLocalizationsSv extends AppLocalizations {
       'cleaning=Cleaning;docked=Docked;returning=Returning;idle=Idle;paused=Paused;error=ERROR';
 
   @override
+  String get s68818a03d7 => 'målfuktighet';
+
+  @override
   String get s5b1e227dc4 => 'on=På;off=Av';
 
   @override
@@ -10729,8 +12202,21 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get sf0a8a9a3c7 =>
+      'Standard: TCP 1883, TLS 8883. För WebSocket anger du förmedlarens WebSocket-port.';
+
+  @override
   String get s7e461faf91 =>
       'Hitta det i routerns enhetslista eller enhetsappen. Du kan också trycka på \"Söknätverk\".';
+
+  @override
+  String get s65f3bdd9d0 => 'TCP · 1883, okrypterad';
+
+  @override
+  String get saba091e323 => 'TLS · 8883, krypterad';
+
+  @override
+  String get s8a95fc316e => 'WebSocket · egen port';
 
   @override
   String get saf4b222a68 => 'Enhetens IP-adress';
@@ -10883,6 +12369,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s53e472c976 => 'Maskin som kör Mosquitto (ofta HA-boxen).';
+
+  @override
+  String get sf0c151d02c => 'Anslutningssätt';
+
+  @override
+  String get s95c9c32bdb => 'Välj anslutningssättet som förmedlaren använder.';
 
   @override
   String get s29aff3d2a0 => 'MQTT användarnamn';
@@ -11092,11 +12584,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'På när hembron (t.ex. en enhet som alltid är på nära mätaren) gör Bluetooth-läsningen.';
 
   @override
-  String get s3330126b01 => 'Ventilationsenhet eller värmepump (Modbus TCP)';
+  String get s75b72141bd => 'IV-aggregat eller värmepump (Modbus)';
 
   @override
-  String get sc16ab2836c =>
-      'Temperaturer, fläkthastighet och inställningar. Ready registerkartor för varumärken (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia) - verifiera med din manual.';
+  String get s46801b2f12 =>
+      'Temperaturer, fläkthastighet och inställningar. Registerkartor för Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia och Zehnder – kontrollera enhetens manual.';
 
   @override
   String get sb75966bb58 => 'Enhet eller gateway IP';
@@ -11505,8 +12997,8 @@ class AppLocalizationsSv extends AppLocalizations {
       'IP-adress för inverteraren, SDongle eller mätaren (från routernhetslistan).';
 
   @override
-  String get sa163739d18 =>
-      'Tomma = standard (Modbus 502, SolarEdge 1502, Huawei inverter Wi-Fi 6607).';
+  String get sd786c6ba1e =>
+      'Tomt = standard. SolarEdge försöker portar 1502 och 502; Huawei inverter Wi-Fi: 6607; andra Modbus-enheter brukar använda 502.';
 
   @override
   String get s58f0665e29 => 'Modbus unit id';
@@ -11923,9 +13415,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get sa0c950bdca => 'Svara inte';
-
-  @override
   String get sc3b0eaf426 => 'Svar';
 
   @override
@@ -12283,8 +13772,8 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get s1345214178 =>
-      'SolarEdge inverter, mätare och batteri över SunSpec Modbus på ditt nätverk (port 1502).';
+  String get s4aef5970ce =>
+      'SolarEdge inverter, mätare och batteri över SunSpec Modbus. Standardporten varierar beroende på modell; Molaplan försöker hamnar 1502 och 502.';
 
   @override
   String s1f7b006036(String p0) {
@@ -14355,12 +15844,150 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s06444f278d => 'position (100 = stängd)';
+
   @override
-  String get sa9b5ce3739 => 'PLATSER OCH RUM';
+  String get sd94da20d5f => 'Kraften nu';
+
   @override
-  String get s9343a762d5 => 'Ny plats';
+  String get sab5d501c70 => 'Användning idag';
+
   @override
-  String get sfe46346396 => 'Scheman behöver en hemcentral eller en annan styrenhet som alltid är på. Värmenheten kan finnas på en annan plats om den nås via molntjänsten eller en fjärradress.';
+  String get s774cbd6947 => 'Clear · Vind 3 m/s';
+
   @override
-  String get sfe11a829aa => 'Valfritt: gör den här enheten till hemcentral (endast för en enhet som alltid är på hemma)';
+  String get s0e84384432 => 'Mon Mon Mon Mon Mon Mon Mon Mon';
+
+  @override
+  String get sdcb7d01c0e => 'Tue';
+
+  @override
+  String get s99e64d0ff1 => 'Wed';
+
+  @override
+  String get sc5f40c7f79 => 'Thu';
+
+  @override
+  String get s9a5c933278 => 'Hall Hall';
+
+  @override
+  String get s747066ab42 => 'Laddning';
+
+  @override
+  String get safd77a08e9 => 'Värme på';
+
+  @override
+  String get s41ec272e1e => 'Billig timme 3.1 c/kWh';
+
+  @override
+  String get s69d5e714b8 => 'Temp';
+
+  @override
+  String get s30f108c9d1 => 'Stängt';
+
+  @override
+  String get sca62287427 => 'Texten är inte giltig JSON.';
+
+  @override
+  String get sdd11e8981a => 'Förväntat ett JSON-objekt.';
+
+  @override
+  String get s5d09dba00f => 'Ingen titt på detta.';
+
+  @override
+  String get s5a212ded88 => 'Glas';
+
+  @override
+  String get se27aea3679 => 'Accent';
+
+  @override
+  String get s497121dfc1 => 'Kontur';
+
+  @override
+  String get sc9d198aa37 => 'Platt';
+
+  @override
+  String get s1c17451189 => 'Centrerad';
+
+  @override
+  String get s77332c81f1 => 'Utspridd';
+
+  @override
+  String get s7232b807c9 => 'Toning';
+
+  @override
+  String get s80e6b07e6b => 'Ingen';
+
+  @override
+  String get s17f2bb6261 => 'Färgpalett';
+
+  @override
+  String get s8f1ef59761 => 'Väder (ange hemmets plats)';
+
+  @override
+  String get s0b06a99123 => 'Knapp eller scen';
+
+  @override
+  String get s58ac21aeab => 'Fuktighetssensor';
+
+  @override
+  String get scd1800f6a2 => 'Luftkvalitet (CO₂)';
+
+  @override
+  String get s5d3135b1ba => 'Effektmätare';
+
+  @override
+  String get s1ff04a6daf => 'Energimätare (kWh)';
+
+  @override
+  String get se627455680 => 'Larmsensor';
+
+  @override
+  String get s4eb65de0c1 => 'Hem – översikt';
+
+  @override
+  String get s56a8ee270c =>
+      'Klocka, väder, nyckelavläsningar, lampor och en kamera vid en blick.';
+
+  @override
+  String get s835d674495 =>
+      'Energiflöde, effekt som ringar, elpris och förbrukning.';
+
+  @override
+  String get scccdf6893d => 'Väggpanel';
+
+  @override
+  String get s4b5e3e33f8 =>
+      'En stor klocka och tydliga kort för en väggmonterad skärm. Tillverkad för fullskärmsläge.';
+
+  @override
+  String get s49903bb8d4 =>
+      'Kamera bilder som stora kort med snabba knappar nedan.';
+
+  @override
+  String get sb60264aecd => 'Värme och luftkvalitet';
+
+  @override
+  String get s802a051784 =>
+      'Uppvärmning, termostater, temperaturer och luftkvalitet som ringar.';
+
+  @override
+  String get s75f2a0ecb3 => 'Värme och luft';
+
+  @override
+  String get s9a808b65ee => 'Minimalistisk';
+
+  @override
+  String get s6f243fdcee =>
+      'Lugn: en klocka, vädret och några viktiga avläsningar i skisserade kort.';
+
+  @override
+  String get s21bc7ba8e2 => 'Mörk natt';
+
+  @override
+  String get sae699c915e =>
+      'En violett glaskortsvy: ljus, klocka, väder och en kamera.';
+
+  @override
+  String get s93cc7b53b6 =>
+      'En ny ljusvy: uppvärmning, ljus, mätare och elpriset.';
 }

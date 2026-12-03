@@ -850,14 +850,12 @@
  "@s050f388323": {
   "x-mt": true
  },
- "sb907842e14": "Kodusild ühendatud",
- "@sb907842e14": {
+ "sb58196ac96": "kodusilda puudub",
+ "s23baecde5b": "seadmeid",
+ "@s23baecde5b": {
   "x-mt": true
  },
- "sc58908eea2": "Tube",
- "sdd571b590b": "Seadmed",
- "s471dd9b52f": "silla kaudu",
- "s8bce6fe492": "kaarte",
+ "s8ba049e95d": "kohta pole",
  "s93b7a5a590": "Külgriba laiendamine",
  "@s93b7a5a590": {
   "x-mt": true
@@ -866,6 +864,7 @@
  "s996225913a": "KOHAD",
  "s752fce05a3": "Kõik kohad",
  "s4629a1695c": "Menüü",
+ "se6271a13a5": "Lisa sellele kohale seadmeid",
  "s4079d62344": "Nimeta kodusild ümber (ainult silla nimi)",
  "sd04d0c5e00": "Eemalda kodusild",
  "@sd04d0c5e00": {
@@ -877,8 +876,10 @@
  },
  "sa3870937a3": "KOKKUVÕTE",
  "s3c7f9134ea": "Kohad",
- "sf360abb500": "Kodussilla kaudu",
+ "sc58908eea2": "Tube",
+ "sdd571b590b": "Seadmed",
  "sab1c3db144": "Kaardid",
+ "sf39bff5a77": "KODUSILLAD",
  "s2acab0eccd": "Valmis",
  "sd44c35f2c1": "Lisa koht",
  "s78d94155f1": "Ühendused",
@@ -2293,6 +2294,7 @@
  "@s5b3b5e5a24": {
   "x-mt": true
  },
+ "s8dd653c36b": "Pilveteenused",
  "sa427be10c9": "Otsi ja ühendu automaatselt",
  "@sa427be10c9": {
   "x-mt": true
@@ -2565,6 +2567,7 @@
  "@s512db00a17": {
   "x-mt": true
  },
+ "se79e1eec0c": "Lisatakse kohta",
  "sca7e088857": "Elektri hind",
  "s83f816fbe3": "Erakordselt kallis elekter",
  "@s83f816fbe3": {
@@ -3787,10 +3790,6 @@
  "se24b0e7f60": "Kehtib ainult selles brauseris. Teistes seadmetes jääb ruut paigale.",
  "sbfd72f3328": "Peida automaatselt",
  "sfe54134176": "Kõik seadmed",
- "s23baecde5b": "seadmeid",
- "@s23baecde5b": {
-  "x-mt": true
- },
  "s776f46ed8d": "juhtimine + seaded",
  "sa7cfbebc2f": "juhtimine",
  "seff7e04d91": "Kas tühistada paigaldaja juurdepääs?",
@@ -6565,10 +6564,6 @@
   "x-mt": true
  },
  "s57117babe8": "Värskenda",
- "s5160bf55ae": "Ava = kasuta seda kodu selles seadmes. Uuenda = paigalda sillale uusim Molaplan.",
- "@s5160bf55ae": {
-  "x-mt": true
- },
  "s9b2c8181e4": "seadeldist",
  "@s9b2c8181e4": {
   "x-mt": true
@@ -6578,6 +6573,7 @@
   "x-mt": true
  },
  "sfbf490ec3f": "Uuenda",
+ "s2fc974f36b": "Seo kohaga…",
  "s639f3870f4": "Eemalda vana sild kontolt",
  "@s639f3870f4": {
   "x-mt": true
@@ -14870,6 +14866,62 @@
  },
  "s93cc7b53b6": "Värske valgusvaade: küte, tuled, gabariidid ja elektrihind.",
  "@s93cc7b53b6": {
+  "x-mt": true
+ },
+ "s2d48871069": "kodusild",
+ "@s2d48871069": {
+  "x-mt": true
+ },
+ "s523188ecd8": "kodusild",
+ "@s523188ecd8": {
+  "x-mt": true
+ },
+ "sc52d434ee0": "tubades",
+ "@sc52d434ee0": {
+  "x-mt": true
+ },
+ "s9c1d839470": "sillast",
+ "@s9c1d839470": {
+  "x-mt": true
+ },
+ "s2d9a143578": "Kodusild on seade, mis juhib teie kodu eemalt – see ei ole koht.",
+ "@s2d9a143578": {
+  "x-mt": true
+ },
+ "s4719631e05": "Sellel kohal ei ole kodusilla: seadme otsing kasutab selle seadme võrku. Pilveteenused (nt Shelly Cloud) töötavad ilma sillata.",
+ "@s4719631e05": {
+  "x-mt": true
+ },
+ "sf10f0b296e": "Kodusild: – seadme otsing kasutab ka oma võrku. Pilveteenused (nt Shelly Cloud) töötavad ka ilma sillata.",
+ "@sf10f0b296e": {
+  "x-mt": true
+ },
+ "sa21950b5c9": "Puudub koht – määra sild menüüst mingisse kohta",
+ "@sa21950b5c9": {
+  "x-mt": true
+ },
+ "s98512d16b5": "See muudab ainult kodusilla nime. Nimeta koht pealehekülje külgmenüüst ümber.",
+ "@s98512d16b5": {
+  "x-mt": true
+ },
+ "s96ee64d738": "Millisesse kohta on määratud {p0}?",
+ "@s96ee64d738": {
+  "x-mt": true
+ },
+ "sabdc2f9997": "See sild on juba määratud siia",
+ "@sabdc2f9997": {
+  "x-mt": true
+ },
+ "s4afedde8a6": "Veel üks sild on määratud - see vahetatakse välja",
+ "@s4afedde8a6": {
+  "x-mt": true
+ },
+ "sbd413d9347": "{p0} on nüüd määratud {p1}-le.",
+ "@sbd413d9347": {
+  "x-mt": true
+ },
+ "sa268f778fe": "Kodusild on seade, mis juhib sinu kodu eemalt – see ei ole koht. Iga sild on määratud ühte kohta. Ava = kasuta seda kodu selles seadmes. Uuenda = paigalda sillale uusim Molaplan.",
+ "@sa268f778fe": {
   "x-mt": true
  }
 }

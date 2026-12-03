@@ -642,16 +642,187 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s9eb77670df => 'ei tiedossa';
 
   @override
-  String get scb28b11e70 => 'Uusi näkymä';
+  String get s0510ffc7e6 => 'Asettelu ja pohjat';
 
   @override
-  String get s1f9799af4e => 'esim. Mökki';
+  String get sb5ae2cc1b7 => 'Pohjat ja ulkoasu';
 
   @override
-  String get s3a13f9d077 => 'Nimeä näkymä';
+  String get s3b833041db =>
+      'Valmiit pohjat esikatselulla, värit, korttien tyyli ja koko näyttö.';
 
   @override
-  String get sa5bf37213b => 'Poistetaanko näkymä?';
+  String get sf43df605ca => 'Valmiit pohjat';
+
+  @override
+  String get s45271e0df8 => 'Suositeltu asettelu';
+
+  @override
+  String get sdef003b842 =>
+      'Sovita korttien koot sisältöön. Kortit ja niiden järjestys säilyvät.';
+
+  @override
+  String get s8f51e68807 => 'Tiivis ohjauspaneeli';
+
+  @override
+  String get s58fe624e8c =>
+      'Pienemmät ohjaimet, tärkeät mittaukset ja graafit leveämpinä.';
+
+  @override
+  String get s49aafd1d9e => 'Esittelynäkymä';
+
+  @override
+  String get s08c22b29f5 =>
+      'Suurikokoiset sää-, kamera-, energia- ja graafikortit.';
+
+  @override
+  String get sd0a7799ef7 => 'Korttien asettelu';
+
+  @override
+  String get sc3b95c4a78 => 'Vaakapino';
+
+  @override
+  String get saa8dbc54b6 => 'Pystypino';
+
+  @override
+  String get sb8ef66c33e => 'Ruudukko';
+
+  @override
+  String get s5aaf012537 =>
+      'Kortit vierekkäin. Voit selata riviä sivusuunnassa.';
+
+  @override
+  String get s3d0c0fd070 =>
+      'Yksi kortti rivillä. Helppo lukea puhelimella ja tabletilla.';
+
+  @override
+  String get sa8d5abe27a => 'Kortit asettuvat näytön leveyden mukaan riveihin.';
+
+  @override
+  String get sbc425a54b7 =>
+      'Asettelu käytössä. Voit järjestää ja muuttaa kortteja tässä näkymässä.';
+
+  @override
+  String get s7c2c0a1399 => 'Lisää huone';
+
+  @override
+  String get sefe12e13dd => 'esim. Olohuone tai keittiö';
+
+  @override
+  String get s9343a762d5 => 'Uusi paikka';
+
+  @override
+  String get s670987917b => 'esim. Koti, Mökki tai Varasto';
+
+  @override
+  String get s2dedf0194b => 'Nimeä paikka';
+
+  @override
+  String sc5f6613141(String p0) {
+    return 'Paikan nimi on nyt: $p0';
+  }
+
+  @override
+  String get sfac47eec9b => 'Kotisiltaa ei löydy tililtä.';
+
+  @override
+  String get s2dcc20cd68 => 'Nimeä kotisilta';
+
+  @override
+  String get s0043037af2 => 'esim. Varaston kotisilta';
+
+  @override
+  String sfef1f4b6eb(String p0) {
+    return 'Tämä vaihtaa vain kotisillan nimen. Paikan \"$p0\" nimen vaihdat valikosta: Nimeä paikka.';
+  }
+
+  @override
+  String s63bfe449b0(String p0) {
+    return 'Kotisillan nimi on nyt: $p0';
+  }
+
+  @override
+  String get s163234bfd1 => 'Irrota kotisilta?';
+
+  @override
+  String get sdc37e547c8 =>
+      'Paikka, huoneet ja laitteet säilyvät. Etäohjaus tämän kotisillan kautta poistuu tältä paikalta.';
+
+  @override
+  String get s809d0eb368 => 'Peruuta';
+
+  @override
+  String get s6bd5ef719c => 'Irrota';
+
+  @override
+  String get sa2729727cd => 'Tälle tilille ei ole vielä kotisiltoja.';
+
+  @override
+  String get se316c06fbe => 'Valitse tämän paikan kotisilta';
+
+  @override
+  String get sda57de9408 => 'Nykyinen paikka';
+
+  @override
+  String get s81e03bb306 => 'Vaihda paikan kotisilta?';
+
+  @override
+  String get s05812cbd24 =>
+      'Valittu kotisilta liitetään tähän paikkaan. Nykyinen kotisilta irrotetaan, mutta huoneet ja laitteet säilyvät.';
+
+  @override
+  String get s59a1439922 => 'Vaihda';
+
+  @override
+  String get s3d14f5c9af => 'Vaihda kotisillan paikka?';
+
+  @override
+  String get s72f6e32de3 =>
+      'Kotisilta liitetään tähän paikkaan. Vanhan paikan huoneet ja laitteet säilyvät.';
+
+  @override
+  String get s0f7b2c3387 => 'Vaihda paikka';
+
+  @override
+  String get s9559e8d818 =>
+      'Poista ensin paikan laitteet tai siirrä ne toiseen paikkaan.';
+
+  @override
+  String get sb4e09777fe => 'Poista paikka?';
+
+  @override
+  String get sc1845eb440 => 'Poista';
+
+  @override
+  String get s625e68a44c =>
+      'Paikkaan on lisätty laitteita. Siirrä tai poista ne ensin.';
+
+  @override
+  String get s9870674404 => 'Mihin paikkaan lisätään?';
+
+  @override
+  String get s8d3da60113 => 'Ei kotisiltaa';
+
+  @override
+  String get s426f2aa2a9 => 'Kotisilta yhdistetty tähän paikkaan';
+
+  @override
+  String get sb38b582dab => 'Kotisilta';
+
+  @override
+  String get sdb19665380 => 'Mihin huoneeseen lisätään?';
+
+  @override
+  String get s0b2e9ee675 => 'Nimeä huone';
+
+  @override
+  String get sc1714a3f0e => 'Lisää ensin huone tähän paikkaan.';
+
+  @override
+  String get sc7208fd916 => 'Valitse muokattava huone';
+
+  @override
+  String get s4a56b76170 => 'Poistetaanko huone?';
 
   @override
   String s10671afc00(String p0, String p1) {
@@ -659,31 +830,119 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get sc1845eb440 => 'Poista';
-
-  @override
-  String s897761b5f4(String p0) {
-    return 'Näkymä \"$p0\" poistettu';
+  String sf1ec3373f8(String p0) {
+    return 'Huone \"$p0\" poistettu';
   }
 
   @override
-  String get scc5cf9957d => 'Valitse ruudun tyyppi';
+  String get safedc10c48 => 'Kaikki huoneet';
+
+  @override
+  String get s987911fbe8 => 'Huoneen asetukset';
+
+  @override
+  String get s0569a8d840 => 'Poista huone';
+
+  @override
+  String get s0aa0298041 => 'Lisää sisältöä näkymään';
 
   @override
   String get s7cf6340503 => 'Uusi laite valmiilla ruuduilla';
 
   @override
-  String get se6ca707cf3 =>
-      'Helpoin tapa: Shelly, ESP32-CAM, Home Assistant, IV-kone…';
+  String get s6ccc421a91 => 'Hae lähiverkosta tai lisää yhteys.';
 
   @override
-  String get s0789f5f14f => 'NÄKYMÄT';
+  String get sb8939b24f1 => 'Lisää kortti tai palvelu…';
 
   @override
-  String get sedb7b77645 => 'Kaikki';
+  String get s7ab9bb51d7 =>
+      'Otsikko, teksti, päiväys, kello, sää, sähköhinta ja muut kortit.';
+
+  @override
+  String get s050f388323 => 'Laitteen kortti';
+
+  @override
+  String get sb58196ac96 => 'ei kotisiltaa';
+
+  @override
+  String get s2d48871069 => 'kotisilta liitetty';
+
+  @override
+  String get s523188ecd8 => 'kotisilta';
+
+  @override
+  String get sc52d434ee0 => 'huonetta';
+
+  @override
+  String get s23baecde5b => 'laitetta';
+
+  @override
+  String get s9c1d839470 => 'sillan kautta';
+
+  @override
+  String get s8ba049e95d => 'ei paikkaa';
+
+  @override
+  String get s93b7a5a590 => 'Avaa sivuvalikko';
+
+  @override
+  String get sbb14cf86c8 => 'Kutista sivuvalikko';
+
+  @override
+  String get s996225913a => 'PAIKAT';
+
+  @override
+  String get s752fce05a3 => 'Kaikki paikat';
+
+  @override
+  String get s4629a1695c => 'Valikko';
+
+  @override
+  String get se6271a13a5 => 'Lisää laitteita tähän paikkaan';
+
+  @override
+  String get s4079d62344 => 'Nimeä kotisilta (vain sillan nimi)';
+
+  @override
+  String get sd04d0c5e00 => 'Irrota kotisilta';
+
+  @override
+  String get s6201e453a8 => 'Poista tyhjä paikka';
+
+  @override
+  String get sa3870937a3 => 'YHTEENVETO';
+
+  @override
+  String get s3c7f9134ea => 'Paikkoja';
+
+  @override
+  String get sc58908eea2 => 'Huoneita';
+
+  @override
+  String get sdd571b590b => 'Laitteita';
+
+  @override
+  String get sab1c3db144 => 'Kortteja';
+
+  @override
+  String get sf39bff5a77 => 'KOTISILLAT';
+
+  @override
+  String get s2d9a143578 =>
+      'Ei kotisiltoja. Kotisilta on laite, joka ohjaa kodin laitteita etänä – se ei ole paikka.';
+
+  @override
+  String get s2acab0eccd => 'Valmis';
+
+  @override
+  String get sd44c35f2c1 => 'Lisää paikka';
 
   @override
   String get s78d94155f1 => 'Yhteydet';
+
+  @override
+  String get s49de879696 => 'Energia';
 
   @override
   String get se9ca7cb470 => 'Automaatiot';
@@ -692,28 +951,22 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s798f7b2876 => 'Älykäs lämmitys';
 
   @override
-  String get s356d822497 => 'pois';
-
-  @override
   String get s41bb837a83 => 'Ilmoitukset ja muistutukset';
 
   @override
-  String get s49de879696 => 'Energia';
+  String get s2b6f77fa62 => 'Lokit ja trendit';
 
   @override
   String get s1da81fd6c3 => 'Asetukset';
 
   @override
+  String get s0dd3c31c39 => 'Tässä kohteessa ei ole huoneita.';
+
+  @override
   String get s59622d792b => 'Nimeä';
 
   @override
-  String get sfb3e3c456c => 'Poista näkymä';
-
-  @override
-  String get s2acab0eccd => 'Valmis';
-
-  @override
-  String get s187d328bb1 => 'Muokkaa';
+  String get sddb03e2dc9 => 'Muokkaa huonetta';
 
   @override
   String get s71af34b8e9 => 'Tyhjä näkymä';
@@ -723,13 +976,10 @@ class AppLocalizationsFi extends AppLocalizations {
       'Täällä näkyvät laitteidesi ruudut: lämpötilat, kytkimet, kamerat ja pikakomennot. Aloita lisäämällä laite.';
 
   @override
-  String get s4229fb4103 => 'Lisää ensimmäinen laite';
+  String get sf806d71a4a => 'Lisää laite tai kortti';
 
   @override
-  String get s41c3cebc48 => 'Lisää laite';
-
-  @override
-  String get s147f47be4c => 'Lisää ruutu';
+  String get sbe81083b31 => 'Kortin asetukset';
 
   @override
   String get sf67e0d5752 => 'Poistetaanko ruutu?';
@@ -738,6 +988,21 @@ class AppLocalizationsFi extends AppLocalizations {
   String s97f46743e0(String p0) {
     return 'Ruutu \"$p0\" poistettu';
   }
+
+  @override
+  String get sb727b512bb => 'Kortti';
+
+  @override
+  String get scdb37d7c2d => 'Siirrä ylös';
+
+  @override
+  String get sf307048730 => 'Siirrä alas';
+
+  @override
+  String get s50d6f0a49a => 'Kortin ulkoasu';
+
+  @override
+  String get s9eba4fc115 => 'Poista kortti';
 
   @override
   String get sbeef9a7f21 => 'Siirrä';
@@ -761,9 +1026,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s750ed8d878 => 'Vaaleus';
 
   @override
-  String get s809d0eb368 => 'Peruuta';
-
-  @override
   String get sa39e78050c => 'Valitse';
 
   @override
@@ -784,11 +1046,63 @@ class AppLocalizationsFi extends AppLocalizations {
       'Sähkön hinta, sää, kamera, mittari, ilmoitus tai komento – ei vaadi uutta laitetta.';
 
   @override
+  String get sa8998ed3d1 => 'Valmis pohja';
+
+  @override
+  String get s2666cbb0d7 =>
+      'Koti, energia, seinänäyttö, kamerat… Esikatselu ja automaattinen täyttö omilla laitteillasi.';
+
+  @override
   String get s1b359d69e2 => 'Luo automaatio';
 
   @override
   String get sf00aa23cf6 =>
       'Kun… jos… tee: valot auringonlaskussa, ilmoitus vuodosta, halvimmat tunnit, skriptit ja tilannekuvat.';
+
+  @override
+  String get s5f834e4528 => 'Lisää kortti näkymään';
+
+  @override
+  String get s1b1b0241ce => 'Otsikko';
+
+  @override
+  String get s34900f9d58 => 'Teksti';
+
+  @override
+  String get s9b3cf7d503 => 'Kuva';
+
+  @override
+  String get s06778e7866 => 'Kalenteri';
+
+  @override
+  String get sea20bbd75c => 'Kartta';
+
+  @override
+  String get sff11f5be29 => 'Päiväys';
+
+  @override
+  String get s802a34b55c => 'Kello';
+
+  @override
+  String get saec341187a => 'Iso kello';
+
+  @override
+  String get safd53f8d13 => 'Tilarivi';
+
+  @override
+  String get s176ffe98f2 => 'Pikapainikkeet';
+
+  @override
+  String get s6f1f6c465e => 'Tehtävälista';
+
+  @override
+  String get sc29c33cc64 => 'Entiteetit';
+
+  @override
+  String get s6d7039294f => 'Entiteettisuodatin';
+
+  @override
+  String get s9684286457 => 'Ehdollinen';
 
   @override
   String get s3c98732a8c => 'Mittari';
@@ -1169,6 +1483,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s9773c92c92 => 'Energia ja kustannukset';
+
+  @override
+  String get s16d0370c48 => 'Paikka';
 
   @override
   String get s43dead6994 => 'Sähkösopimus';
@@ -2081,10 +2398,372 @@ class AppLocalizationsFi extends AppLocalizations {
       'Silta liittyy nyt kodin Wi-Fiin (valo palaa ja välähtää pois 3 s välein, kun yhteys on kunnossa). Vaihda puhelin takaisin kodin Wi-Fiin tai mobiilidataan – Etäkäyttö näyttää sillan tilan.';
 
   @override
-  String get s876c7230a2 => 'Lisää laite';
+  String get s87ce497eac => 'Muokkaa tätä korttia';
+
+  @override
+  String get s0e983683f1 => 'Tila, kuvakkeet ja muut kortin asetukset.';
+
+  @override
+  String get s0d83798030 => 'Koko';
+
+  @override
+  String get s32f2db394b => 'Koko ja sijoittelu';
+
+  @override
+  String get sa611d704ae =>
+      'Valitse leveys ja korkeus. Paikkaa muutetaan vetämällä korttia.';
+
+  @override
+  String get sdf586580b0 => 'Valitse, miten tämä mittaus näytetään.';
+
+  @override
+  String get se5a46817ee => 'Lukema';
+
+  @override
+  String get s6f29aeb685 => 'Trendi';
+
+  @override
+  String get scf5b7d1c37 => 'Mittari ja trendi';
+
+  @override
+  String get s8a36cc993d => 'Rengas';
+
+  @override
+  String get sd9c589148f => 'Iso luku';
+
+  @override
+  String get sc36b460058 => 'Lisää toinen kortti tälle laitteelle';
+
+  @override
+  String get s49f6114018 => 'Tilatieto';
+
+  @override
+  String get s1736bf06f6 => 'Näyttää laitteen tilan tekstinä ja kuvakkeena.';
+
+  @override
+  String get sa21aa593b8 => 'tila';
+
+  @override
+  String get s4bf8791284 => 'Painike (vaihda tilaa)';
+
+  @override
+  String get sc98cc5e33b =>
+      'Lisää erillinen painike, joka ohjaa tätä laitetta.';
+
+  @override
+  String get sf29cd3eaa4 => 'painike';
+
+  @override
+  String get sc14dfdfaa1 => 'Himmennyksen liukusäädin';
+
+  @override
+  String get s9ae6f25c47 => 'Lisää erillisen 0–100 % säätimen.';
+
+  @override
+  String get see129fb410 => 'kirkkaus';
+
+  @override
+  String get s0e71fc2b06 => 'Lisää lämpötilakortti';
+
+  @override
+  String get se8d0594cf3 => 'Lämpötila numerona';
+
+  @override
+  String get s2b3ed70d59 => 'Lämpötila mittarina';
+
+  @override
+  String get s4cc73af255 => 'Lämpötilan trendi';
+
+  @override
+  String get s68e711123b => 'lämpötila';
+
+  @override
+  String get sfcf397aed6 => 'Asetusarvon liukusäädin';
+
+  @override
+  String get s6783b93af0 =>
+      'Lisää erillisen säätimen termostaatin tavoitelämpötilalle.';
+
+  @override
+  String get s074c11eb1a => 'asetusarvo';
+
+  @override
+  String get sbbae3e9119 => 'Muokkaa nykyistä ryhmää';
+
+  @override
+  String get s621155365f => 'Ryhmitä tämä laatta';
+
+  @override
+  String get s99d0e5d45e =>
+      'Voit lisätä ryhmään muita saman näkymän laitteita.';
+
+  @override
+  String get sfeab9bd26f => 'Leveys';
+
+  @override
+  String get s58be670598 => 'Korkeus';
+
+  @override
+  String get s3af8f69bec =>
+      'Rakenna näyttävä näkymä muutamalla napautuksella. Hienosäädöt löytyvät Edistyneet-kohdasta.';
+
+  @override
+  String get s5d5b7a7865 => 'Aloita valmiista pohjasta';
+
+  @override
+  String get sd91987c7bf =>
+      'Valitse esikatselusta: täyttyy automaattisesti omilla laitteillasi.';
+
+  @override
+  String get sc605f69b7e => 'Muuta tämän näkymän ulkoasua';
+
+  @override
+  String get s98fe61737b =>
+      'Värit, korttien tyyli, kulmat, tekstin koko, tausta ja sijoittelu.';
+
+  @override
+  String get s83cd41be78 => 'Tilin tyyli (kaikki laitteet)';
+
+  @override
+  String get s0966c6803e =>
+      'Sama väripaletti ja korttityyli verkossa, Windowsissa ja Androidissa. Laite voi ohittaa sen Edistyneet-kohdasta.';
+
+  @override
+  String get s334f15666a => 'Koko näyttö (kioskitila)';
+
+  @override
+  String get s32b09cc152 =>
+      'Piilottaa valikot ja pitää näytön päällä – seinätabletille.';
+
+  @override
+  String get s08b250f013 => 'Valitse ulkoasu';
+
+  @override
+  String get se6ea20d174 =>
+      'Ulkoasu tallentuu tiliisi ja näkyy samana verkossa, Windowsissa ja Androidissa. Kortit ja laitteet pysyvät ennallaan. Voit vaihtaa tai palauttaa sen myöhemmin kohdasta Pohjat.';
+
+  @override
+  String get s35e8cce8a9 => 'Oletus';
+
+  @override
+  String get s2b8a2754c6 => 'Teema';
+
+  @override
+  String get sa7a94cd533 => 'Katso valmiit pohjat';
+
+  @override
+  String get s4b0709973b =>
+      'Ei vielä sopivia laitteita – kello ja otsikot tulevat heti, loput täyttyvät kun lisäät laitteita.';
+
+  @override
+  String s62ab60cf57(String p0) {
+    return '$p0 korttia täyttyy laitteistasi.';
+  }
+
+  @override
+  String get sce2a4169f2 => 'Puuttuu';
+
+  @override
+  String get s13a592f2c3 =>
+      'Valitse pohja. Se täyttyy omilla laitteillasi, eikä nykyisiä näkymiäsi muuteta – uusi näkymä syntyy niiden viereen. Voit muokata kaikkea jälkeenpäin.';
+
+  @override
+  String get s0c6042ebc3 => 'Esikatselu näyttää esimerkkitietoja.';
+
+  @override
+  String s61859b5c6b(String p0, String p1) {
+    return 'Näkymä ”$p0” luotu. $p1';
+  }
+
+  @override
+  String get s1e155c9f4a => 'Esikatsele';
 
   @override
   String get s3d00dee1a9 => 'Käytä';
+
+  @override
+  String s9e3b13b908(String p0) {
+    return 'Ulkoasu käytössä näkymässä ”$p0”. Kortit säilyivät.';
+  }
+
+  @override
+  String get s4327426482 =>
+      'Vinkki: ota käyttöön Koko näyttö -tila (Pohjat ja ulkoasu -valikosta).';
+
+  @override
+  String get s12a7d631af => 'Ulkoasu';
+
+  @override
+  String get s736bfe48bd => 'Palauta pohjan oletusulkoasu';
+
+  @override
+  String get s960e534e26 => 'Näkymän nimi';
+
+  @override
+  String get s137d2414f1 => 'Luo näkymä tästä pohjasta';
+
+  @override
+  String get s10fa3c75b9 => 'Käytä vain ulkoasua nykyiseen näkymään';
+
+  @override
+  String get sf6650a6f49 =>
+      'Laitteet kopioidaan uuteen näkymään. Nykyiset näkymäsi säilyvät ennallaan.';
+
+  @override
+  String s4cc7f200ab(String p0) {
+    return 'Täyttyy omilla laitteillasi: $p0 korttia';
+  }
+
+  @override
+  String get sa29f8fdf1a => 'Täyttyy, kun lisäät laitteita';
+
+  @override
+  String get s33805ca8c2 => 'Ei vielä löytynyt (jätetään pois siististi)';
+
+  @override
+  String get sb6c23efd84 => 'Värit';
+
+  @override
+  String get s5f3f56b6a8 => 'Kortin tyyli';
+
+  @override
+  String get s1925f3d1d5 => 'Kulmien pyöristys';
+
+  @override
+  String get s5a62edb2fb => 'Tekstin koko';
+
+  @override
+  String get sb81e7ad734 => 'Tausta';
+
+  @override
+  String get sdde5f9f6ff => 'Toinen väri';
+
+  @override
+  String get s31e42be887 => 'Korttien sijoittelu';
+
+  @override
+  String get s482886fc26 =>
+      'Tämä tyyli tallentuu tilillesi ja näkyy samana verkossa, Windowsissa ja Androidissa. Näkymä, jolla on oma ulkoasu, käyttää omaansa.';
+
+  @override
+  String get s956bbb8fef =>
+      'Tämä laite ei seuraa tilin tyyliä: tämä ulkoasu koskee vain tätä laitetta.';
+
+  @override
+  String get sff68b14a4c =>
+      'Muutokset tallentuvat heti. Esikatselu käyttää esimerkkitietoja ja näkymäsi korttien kokoja.';
+
+  @override
+  String get s62b311acf4 => 'Palauta sovelluksen oma ulkoasu';
+
+  @override
+  String get s0a39287d95 => 'Tilin tyyli';
+
+  @override
+  String get s492c38d912 => 'Tämän laitteen tyyli';
+
+  @override
+  String get sbd3047cec9 => 'Vie koko näkymä (JSON)';
+
+  @override
+  String get s1e3313cffd => 'Vie ulkoasu (JSON)';
+
+  @override
+  String get s21a2c0c187 => 'Kopioitu leikepöydälle.';
+
+  @override
+  String get sef51ab9e52 => 'Tuo JSON';
+
+  @override
+  String get sc5e36d2efb =>
+      'Liitä tähän aiemmin viety ulkoasu tai koko näkymä. Ulkoasu korvaa tämän näkymän ulkoasun; koko näkymä tulee uutena näkymänä.';
+
+  @override
+  String get s8c4b5fe9c4 => 'Liitä leikepöydältä';
+
+  @override
+  String get s580678cb10 => 'Tuo';
+
+  @override
+  String s991dd5ff32(String p0) {
+    return 'Näkymä ”$p0” tuotu.';
+  }
+
+  @override
+  String get s3299f60275 => 'Ulkoasu tuotu.';
+
+  @override
+  String get sa602f7c6dd => 'Tarkat mitat, väriarvot, vienti ja tuonti';
+
+  @override
+  String get s81135bbda8 => 'Seuraa tilin tyyliä';
+
+  @override
+  String get se6fec53577 =>
+      'Pois päältä tämä laite käyttää omaa tyyliään eikä muuta muiden laitteiden tyyliä.';
+
+  @override
+  String get s6c4f4bbf33 => 'Sarakkeet';
+
+  @override
+  String get s38ad0fcd4c => 'automaattinen';
+
+  @override
+  String get s56f6fea903 => 'Korttien väli';
+
+  @override
+  String get s7f34dfdb35 => 'Sisällön enimmäisleveys';
+
+  @override
+  String get s0b4233ac5b => 'koko näyttö';
+
+  @override
+  String get sc217dce30c => 'Korostusväri';
+
+  @override
+  String get sfa0d6d6033 => 'Taustaväri (vain Väri / Liukuväri)';
+
+  @override
+  String get s2e0b3ab4c7 => 'Liukuvärin toinen väri';
+
+  @override
+  String get s884e3296e0 => 'Oletusnäkymä tällä laitteella';
+
+  @override
+  String get s665b22e6c1 => 'Sovellus avautuu tähän näkymään.';
+
+  @override
+  String get sb2d3c306ef => 'Kopioi näkymä';
+
+  @override
+  String get s03697b3c59 => '(kopio)';
+
+  @override
+  String s589555496e(String p0) {
+    return 'Näkymä kopioitu: $p0.';
+  }
+
+  @override
+  String get sf4f8de13a4 => 'Vie ulkoasu';
+
+  @override
+  String get sb126a6d99e => 'Vie koko näkymä';
+
+  @override
+  String get sba2d45dcd4 => 'Käytä kaikissa näkymissä';
+
+  @override
+  String get s6190bcdf81 => 'Käytetäänkö ulkoasua kaikissa näkymissä?';
+
+  @override
+  String get s361adc8b9c =>
+      'Jokaisen näkymän nykyinen ulkoasu korvataan tällä. Kortit eivät muutu.';
+
+  @override
+  String get s9033564447 => 'Vienti ei sisällä salasanoja eikä tunnuksia.';
+
+  @override
+  String get s876c7230a2 => 'Lisää laite';
 
   @override
   String get sa252f06bff =>
@@ -2093,6 +2772,9 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get s5b3b5e5a24 =>
       'Hae merkkiä tai laitetta (esim. Shelly, Hue, IKEA)';
+
+  @override
+  String get s8dd653c36b => 'Pilvipalvelut';
 
   @override
   String get sa427be10c9 => 'Löydä ja yhdistä automaattisesti';
@@ -2181,6 +2863,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String s2967a37e01(String p0, String p1) {
     return 'Löytyi: $p0 – $p1';
   }
+
+  @override
+  String get scaaedab161 => 'WebSocket-portti (1–65535)';
 
   @override
   String get s43370d968c => 'Täytä ensin';
@@ -2381,6 +3066,18 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tila, virta, äänenvoimakkuus, mykistys, kanavat ja toisto ruutuihin ja automaatioihin – suoraan kotiverkossa, ilman pilveä ja ilman Home Assistantia. Android TV ja Google TV: Chromecast (tila ja ääni) tai kaukosäädin (näppäimet, kanavat, virta).';
 
   @override
+  String get s4719631e05 =>
+      'Tällä paikalla ei ole kotisiltaa: laitehaku käyttää tämän laitteen verkkoa. Pilvipalvelut (esim. Shelly Cloud) toimivat ilman siltaa.';
+
+  @override
+  String sf10f0b296e(String p0) {
+    return 'Kotisilta: $p0 – laitehaku käyttää myös sen verkkoa. Pilvipalvelut (esim. Shelly Cloud) toimivat myös ilman siltaa.';
+  }
+
+  @override
+  String get se79e1eec0c => 'Lisätään';
+
+  @override
   String get sca7e088857 => 'Sähkön hinta';
 
   @override
@@ -2397,6 +3094,45 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sf80835a318 => 'Saapuminen (esilämmitys)';
+
+  @override
+  String get s49e6af4fbd => 'Valvonta pois';
+
+  @override
+  String get sa48db2703f => 'Poistumisviive';
+
+  @override
+  String get s93b4695981 => 'Valvonta päällä';
+
+  @override
+  String get sc695541f87 => 'Valvonta päällä kotona';
+
+  @override
+  String get sfcf7462d8b => 'Tuloviive';
+
+  @override
+  String get s8d06ee5308 => 'Hälytys';
+
+  @override
+  String get sa0c950bdca => 'Ei vastaa';
+
+  @override
+  String get s9ce4e475fb => 'Pois';
+
+  @override
+  String get sf9c660f557 => 'Poissa';
+
+  @override
+  String get scc78a71d8e => 'Kotona';
+
+  @override
+  String get s04c29353fd => 'Yö';
+
+  @override
+  String get s6e0096dc47 => 'Loma';
+
+  @override
+  String get se930850823 => 'Ohitus';
 
   @override
   String get s9a37dbb58a => 'huomenna';
@@ -2543,7 +3279,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s38ac222392 => 'Arvo';
 
   @override
-  String get sa8e43f2b0e => 'Ei vastaa';
+  String get sdd1132ae66 => 'Ilmoita, kun mittaus ylittää tai alittaa rajan.';
+
+  @override
+  String get s9f05739709 => 'Ilmoita, kun tila on';
 
   @override
   String get s65f512f499 => 'Kun ei vastaa';
@@ -2595,7 +3334,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s7a09198c53 => '5 (myös hiljaisina tunteina)';
 
   @override
-  String get se8e58d6206 => 'Ei uudelleen ennen';
+  String get s8bb220bd89 => 'Rajoita toistuvia ilmoituksia';
+
+  @override
+  String get s72611e83a1 => 'Oletuksena jokainen uusi tilamuutos ilmoitetaan.';
+
+  @override
+  String get s5e7f36017a => 'Odota ennen saman ilmoituksen toistoa';
+
+  @override
+  String get s5db2bfe470 => 'Tilamuutos ilmoitetaan silti heti.';
 
   @override
   String get s7d773a4dc9 => 'Ei ennen kello';
@@ -3017,6 +3765,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get se893c16dba => 'Loki / trendi';
 
   @override
+  String get s459297a847 => 'Kortin tyyli ja ryhmittely';
+
+  @override
   String get s46d0983ce8 => 'Lisää aloitusnäytölle';
 
   @override
@@ -3041,7 +3792,89 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sfb1a18d11f => 'Päivitä';
 
   @override
+  String get s723b55b036 => 'Lisää ensin toinen huone tai alue tähän paikkaan.';
+
+  @override
+  String get sd829c1a6a6 => 'Siirrä huoneeseen tai alueelle';
+
+  @override
+  String sc4aba195b6(String p0) {
+    return 'Laite siirretty huoneeseen $p0.';
+  }
+
+  @override
+  String get s4729724405 => 'Muokkaa korttia ja lisää tehtäviä.';
+
+  @override
+  String get s5f03cc5d83 => 'Lisää kuvan URL muokkaamalla korttia.';
+
+  @override
+  String get sfe4dbbafc2 => 'Kuvan URL-osoite ei kelpaa.';
+
+  @override
+  String get s218225f47e => 'Kuvaa ei voitu ladata.';
+
+  @override
+  String get sc5e1f66b16 => 'Avaa linkki';
+
+  @override
+  String get sd55fd2eeea => 'Kuva';
+
+  @override
+  String get secbf1ba9ed =>
+      'Muokkaa korttia ja lisää kelvollinen sivun osoite.';
+
+  @override
+  String get s7addcb5fae => 'Sivu avataan selaimessa sovelluksessa.';
+
+  @override
+  String get s02eab40b60 => 'Avaa sivu selaimessa';
+
+  @override
+  String get s8ca6c020d1 =>
+      'Lisää tapahtumat muokkaamalla korttia. Home Assistant -kalentereita ei vielä tuoda tähän automaattisesti.';
+
+  @override
+  String get s8eb9398d15 => 'Muokkaa korttia ja lisää sijainnin koordinaatit.';
+
+  @override
+  String get sc44667a870 => 'Kartta avataan selaimessa sovelluksessa.';
+
+  @override
+  String get s34ba4b8f79 => 'Avaa kartta';
+
+  @override
+  String get s9930a72f1e => 'Muokkaa korttia ja valitse tähän laitteita.';
+
+  @override
+  String get seb538f6048 => 'Mikään valittu laite ei ole päällä.';
+
+  @override
+  String get sd87a333062 => 'Mikään valittu laite ei ole pois päältä.';
+
+  @override
+  String get sd298cecc7c => 'Muokkaa korttia ja valitse laitteet.';
+
+  @override
+  String get s33a927ac5a => 'Muokkaa korttia ja valitse painikkeet.';
+
+  @override
+  String get s285003d742 => 'Muokkaa korttia ja lisää tähän kortteja.';
+
+  @override
   String get sbb9e9b1229 => 'Syötä PIN';
+
+  @override
+  String get s243ba3c098 => 'Laitteen valikko';
+
+  @override
+  String get s240e177b63 => 'Siirrä huoneeseen/alueelle';
+
+  @override
+  String get s5b1d3bce4d => 'Kotisillan kautta';
+
+  @override
+  String get s3ad52b09d2 => 'Kotisilta';
 
   @override
   String get se38a9bb2ed => 'Viimeksi';
@@ -3497,9 +4330,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sfe54134176 => 'Kaikki laitteet';
 
   @override
-  String get s23baecde5b => 'laitetta';
-
-  @override
   String get s776f46ed8d => 'ohjaus + asetukset';
 
   @override
@@ -3775,6 +4605,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sfee2ce49ea => 'tila poistettu';
 
   @override
+  String get s187d328bb1 => 'Muokkaa';
+
+  @override
   String get s3ecd52ffc6 => 'Hakemukset';
 
   @override
@@ -3808,12 +4641,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sceafe9ce2a => 'Tiedosto ei ole kuva';
-
-  @override
-  String get s12a7d631af => 'Ulkoasu';
-
-  @override
-  String get s0d83798030 => 'Koko';
 
   @override
   String get s64c916e299 => 'Pieni';
@@ -3920,6 +4747,10 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kamera ei tunne videon osoitetta (RTSP 404). Lisää kamera uudelleen tai kirjoita RTSP-osoite käsin.';
 
   @override
+  String get s86a169b9cb =>
+      'Kamera vastasi, mutta hylkäsi RTSP-osoitteen (454). Tarkista, että kameran merkille ja mallille oikea päävirran osoite on käytössä ja että RTSP-tunnukset ovat kameran asetuksista.';
+
+  @override
   String s4c88b1dfe4(String p0) {
     return 'Kamera vastasi, mutta kuvaa ei saatu toistettua$p0. Yritä uudelleen; jos vika jatkuu, katso tekniset tiedot.';
   }
@@ -3972,6 +4803,48 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s7172c54c2c => 'Pitää lämpötilan halutussa arvossa.';
+
+  @override
+  String get s533b403dfb => 'Uusia laiteruutuja ei löytynyt tästä huoneesta.';
+
+  @override
+  String s0e1e53f9f2(String p0) {
+    return '$p0 laiteruutua lisätty ryhmään.';
+  }
+
+  @override
+  String get s6ec426599a => 'Lisää ryhmä tähän korttiin';
+
+  @override
+  String get s87d4cb2147 => 'Valitse laitteet tähän ryhmään seuraavaksi.';
+
+  @override
+  String get s95be4c3881 => 'Entiteettilista';
+
+  @override
+  String get s71dfc6f503 => 'Ryhmän muutokset hylättiin.';
+
+  @override
+  String get sfa7ae0350a => 'Tarkista kuvan ja linkin verkko-osoitteet.';
+
+  @override
+  String get s575f2d0dfc =>
+      'Anna iFrame-kortille kelvollinen http- tai https-osoite.';
+
+  @override
+  String get s8c5a5c9cc5 =>
+      'Anna kelvollinen leveys- ja pituusaste (leveys −90…90, pituus −180…180).';
+
+  @override
+  String get sde31f041ab =>
+      'Kirjoita jokainen tapahtuma muodossa VVVV-KK-PP | tapahtuman nimi.';
+
+  @override
+  String get sb7bb85bc5e =>
+      'Valitse tähän korttiin vähintään yksi laite tai ruutu.';
+
+  @override
+  String get s1937c23af5 => 'Valitse ehdon laite ja tila.';
 
   @override
   String get s4b9bb0710d => 'Korjaa värialueiden rajat ennen tallennusta.';
@@ -4040,13 +4913,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s0483226428 => 'Valitse lämpöanturi';
 
   @override
-  String get sfeab9bd26f => 'Leveys';
+  String get sf78aafd0ec => 'Tilojen nimet';
 
   @override
-  String get s58be670598 => 'Korkeus';
-
-  @override
-  String get sd7314e8237 => 'Näyttötapa';
+  String get s4aae179c52 => '0=Pois;1=Kotona;2=Poissa';
 
   @override
   String get s1c72b8c56a => 'Trendin pituus';
@@ -4103,9 +4973,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s4f7007db78 => 'Arvojen nimet';
 
   @override
-  String get s4aae179c52 => '0=Pois;1=Kotona;2=Poissa';
-
-  @override
   String get s0c12fda7ca => 'Kytkimen komennot';
 
   @override
@@ -4138,6 +5005,240 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sdaef43c622 => 'Kysy vahvistus ennen komentoa';
+
+  @override
+  String get s3342dd4e1e => 'Uusi kortti';
+
+  @override
+  String get s1414be92a7 => 'Muokkaa korttia';
+
+  @override
+  String get sa42850b689 => 'Otsikkokortti';
+
+  @override
+  String get s2f8764bd53 => 'Tekstikortti';
+
+  @override
+  String get sa5f6aa94e9 => 'Kuvakortti';
+
+  @override
+  String get s81d473206e => 'Kalenterikortti';
+
+  @override
+  String get s785c5b03d1 => 'Karttakortti';
+
+  @override
+  String get sa126afb25b => 'Päiväyskortti';
+
+  @override
+  String get s607e2035f3 => 'Kellokortti';
+
+  @override
+  String get sd98ddbc81f => 'Tehtävälistakortti';
+
+  @override
+  String get s91fdb9d7aa =>
+      'Näyttää otsikon huoneen laitteiden ja korttien joukossa.';
+
+  @override
+  String get s6b59142ac0 =>
+      'Kirjoita huoneeseen oma ohje tai viesti. Voit käyttää **lihavoitua** tekstiä ja luettelomerkkiä -.';
+
+  @override
+  String get se25e1a6068 =>
+      'Näytä kuva verkko-osoitteesta. Linkki on valinnainen; saavutettava nimi kertoo kuvan sisällön ruudunlukijalle.';
+
+  @override
+  String get s366ff7c3a2 =>
+      'Sivu näytetään upotettuna verkkoversiossa. PC- ja Android-sovelluksessa se avataan selaimessa. Osa sivuista estää upottamisen.';
+
+  @override
+  String get s63e9ae10d5 =>
+      'Lisää tapahtumat päivämäärineen. Tämä on Molaplanin oma tapahtumalista; Home Assistantin kalentereita ei vielä haeta automaattisesti.';
+
+  @override
+  String get s37c0788d90 =>
+      'Näytä OpenStreetMap-kartta koordinaateista. Napautus avaa kartan selaimessa.';
+
+  @override
+  String get s5d58bb825d => 'Päivämäärä päivittyy automaattisesti.';
+
+  @override
+  String get sbe8755e935 => 'Kellonaika päivittyy automaattisesti.';
+
+  @override
+  String get se0221dcc14 =>
+      'Iso kellonaika, päivämäärä ja tervehdys koko kortin kokoisena. Sopii seinänäytölle.';
+
+  @override
+  String get s7411c25e10 =>
+      'Valitse laitteet, joiden tila näytetään vierekkäin yhdellä rivillä.';
+
+  @override
+  String get sd20542d7d0 =>
+      'Valitse kytkimet, valot ja painikkeet, jotka näytetään isoina pikapainikkeina.';
+
+  @override
+  String get s2f2c7b394d =>
+      'Muokkaa tehtävien nimiä tässä. Valmiiksi merkityt tehtävät tallentuvat ja näkyvät muilla laitteillasi.';
+
+  @override
+  String get sfb9c06052c =>
+      'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän riviin; muu näkymä pysyy ennallaan.';
+
+  @override
+  String get s13996c0f8d =>
+      'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän sarakkeeseen; muu näkymä pysyy ennallaan.';
+
+  @override
+  String get s1a55230944 =>
+      'Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän ruudukkoon; muu näkymä pysyy ennallaan.';
+
+  @override
+  String get s8487203578 =>
+      'Näytä valitut laitteet ja niiden tilat tiiviinä listana. Vain valitut laitteet näkyvät tässä kortissa.';
+
+  @override
+  String get sc2f02e074c =>
+      'Valitse laitteet ja näytä niistä vain päällä olevat, pois olevat tai kaikki. Tila päivittyy heti.';
+
+  @override
+  String get sc61c1e8420 =>
+      'Valitse laite, jonka tila ohjaa näkymistä, ja kortit, jotka näytetään vain ehdon täyttyessä.';
+
+  @override
+  String get s8a71ba16ad => 'Näytä päivämäärä';
+
+  @override
+  String get s9a903f3931 => 'Näytä tervehdys (huomenta, iltaa…)';
+
+  @override
+  String get s9471ee2f20 => 'Näytä sekunnit';
+
+  @override
+  String get s068aaad7a3 => 'Näytä laitteet, joiden tila on';
+
+  @override
+  String get s0872515cb6 =>
+      'Laite ilman tilatietoa näkyy vain valinnalla Kaikki.';
+
+  @override
+  String get se755440f73 => 'Ehdon laite';
+
+  @override
+  String get s0990eb3da4 => 'Valitse laite tästä näkymästä';
+
+  @override
+  String get sd435a92e94 => 'Minkä laitteen tilaa seurataan?';
+
+  @override
+  String get s32c0e8f31f => 'Päällä / aktiivinen';
+
+  @override
+  String get s7497a33f14 => 'Pois / rauhallinen';
+
+  @override
+  String get s36f099fbcd => 'Täsmälleen';
+
+  @override
+  String get s884c36960c => 'Laitteen tarkka tila';
+
+  @override
+  String get sb6ee8e8ad3 =>
+      'Kirjoita laitteen raaka tila, esim. armed_away tai 23.5.';
+
+  @override
+  String get s1d8e549e3b => 'Kortit tässä ryhmässä';
+
+  @override
+  String get s50fae78dc2 => 'Valitse kortit tai lisää uusi.';
+
+  @override
+  String get sc1950a9c6d => 'Valitse kortit tähän ryhmään';
+
+  @override
+  String s50966c9ea0(String p0) {
+    return '$p0 korttia · Muokkaa ryhmän sisältöä';
+  }
+
+  @override
+  String get s91497b0d2a => 'Etsi ja lisää laite';
+
+  @override
+  String get s090711d932 => 'Lisää kortti tähän ryhmään';
+
+  @override
+  String get s47561abf6a => 'Lisää ruudukko tai pino';
+
+  @override
+  String get s5afe0c19a3 => 'Kuvan URL-osoite';
+
+  @override
+  String get sfec9f6c969 =>
+      'Kuvan pitää olla saatavilla tällä laitteella verkon kautta.';
+
+  @override
+  String get s2fa67dc86b => 'Avattava linkki (valinnainen)';
+
+  @override
+  String get sddfc724cfd => 'Kuvan napautus avaa tämän osoitteen.';
+
+  @override
+  String get sb61d806368 => 'Kuvan saavutettava nimi';
+
+  @override
+  String get s83d03aa9f1 =>
+      'Kerro lyhyesti, mitä kuvassa näkyy. Tyhjänä käytetään kortin nimeä.';
+
+  @override
+  String get s09a3a9aab6 => 'Esikatselu';
+
+  @override
+  String get s020f3107b4 => 'Sivun URL-osoite';
+
+  @override
+  String get s221e2d1e6b => 'Vain http- ja https-osoitteet sallitaan.';
+
+  @override
+  String get s3509346d34 => 'Sijainnin koordinaatit';
+
+  @override
+  String get s268d0aa174 => 'Leveysaste';
+
+  @override
+  String get sb52bd4b04a => 'Pituusaste';
+
+  @override
+  String get s8136103ea0 =>
+      'Voit hakea koordinaatit karttapalvelusta. Sijaintia ei päätellä laitteesta.';
+
+  @override
+  String get sf38dea1121 => 'Tapahtumat';
+
+  @override
+  String get sfc8151ffc9 =>
+      'Yksi tapahtuma riville muodossa VVVV-KK-PP | nimi.';
+
+  @override
+  String get se3f47dac5d => 'Kirjoita tähän…';
+
+  @override
+  String get s65bddc5f96 =>
+      'Lisää tehtävät. Voit merkitä ne myöhemmin valmiiksi näkymässä.';
+
+  @override
+  String s8a313cdd8b(String p0) {
+    return 'Tehtävä $p0';
+  }
+
+  @override
+  String get s8ff25496d5 => 'Poista tehtävä';
+
+  @override
+  String get s8a4fed9a1e => 'Lisää tehtävä';
+
+  @override
+  String get s98a57ce525 => 'Lisää kuvan URL-osoite esikatselua varten.';
 
   @override
   String get s8daad6220b => 'Kulutus';
@@ -4186,6 +5287,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s77d2309fd5 => 'Viive ennen (ms)';
+
+  @override
+  String get sd7314e8237 => 'Näyttötapa';
 
   @override
   String get sc18ac46162 => 'Pylväät';
@@ -4297,9 +5401,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sd6c2de0256 => 'Vaaka';
 
   @override
-  String get sb8ef66c33e => 'Ruudukko';
-
-  @override
   String get s0bee1b8ed3 => 'Arvoasteikko';
 
   @override
@@ -4334,6 +5435,13 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s25d9db075e => 'Omat rajat ja värit: Asetukset → Edistyneet.';
+
+  @override
+  String get sdfaa19b672 => 'Tilakohtaiset kuvakkeet';
+
+  @override
+  String get s3a5cf8303d =>
+      'Valitse kuvake jokaiselle nimetylle tilalle. Tyhjä valinta käyttää ruudun yleistä kuvaketta.';
 
   @override
   String get s90b5b7e33f => 'Värialueet';
@@ -4406,6 +5514,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s3d29895a40 => 'Aloita kartoitus';
 
   @override
+  String get sa3a093e55e => 'Lämmitys';
+
+  @override
   String get sb0d738492d => 'Takka-tila päällä';
 
   @override
@@ -4423,8 +5534,8 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s035459d8bb => 'Lämmitys toimii hinnan ja sään mukaan';
 
   @override
-  String get sbde5e80158 =>
-      'Tarvitsee kotisillan: ota etäyhteys käyttöön kotona olevalla laitteella (Asetukset → Etäkäyttö).';
+  String get se5c221a74e =>
+      'Tarvitsee kotisillan tai muun aina päällä olevan ohjaimen ajastuksiin. Lämmityslaite voi olla eri paikassa, jos siihen saa etäyhteyden pilven tai osoitteen kautta.';
 
   @override
   String get s830cace8fe => 'Päivitä kotisilta (vaatii Molaplan 0.10.0).';
@@ -4748,9 +5859,6 @@ class AppLocalizationsFi extends AppLocalizations {
       'Voit muuttaa ohjaustapaa ja lukuja myöhemmin laitteen sivulla kohdassa Edistyneet.';
 
   @override
-  String get sa3a093e55e => 'Lämmitys';
-
-  @override
   String get s1706667040 => 'Talo';
 
   @override
@@ -4808,6 +5916,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s456d234874 => '(laite puuttuu)';
 
   @override
+  String get s356d822497 => 'pois';
+
+  @override
   String get sf3779b50c6 => 'päälle';
 
   @override
@@ -4843,6 +5954,15 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get sf313d41761 => 'valoisaa';
+
+  @override
+  String get s21ab4b1ff6 => 'hämärää tai pimeää';
+
+  @override
+  String get se2b3e45118 => 'pimeää';
+
+  @override
   String get s835865fd04 => 'Valmiit';
 
   @override
@@ -4854,16 +5974,53 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s8039add5ed => 'Nimetön';
 
   @override
+  String get s2b5f912dd7 => 'Vain kun';
+
+  @override
   String get sf2d3a43ee8 => 'Ei ajoja vielä.';
 
   @override
+  String get s239b53b6c1 => 'Milloin valot sammutetaan?';
+
+  @override
+  String get sea73c312ec => 'Kun liikettä ei ole havaittu tämän ajan verran.';
+
+  @override
+  String get s1153df3d03 => 'Viive';
+
+  @override
+  String get saf195fb69e => 'sekuntia';
+
+  @override
+  String get sffb2774a57 => 'minuuttia';
+
+  @override
+  String get sd62c460e3d => 'Jatka';
+
+  @override
   String get s5c7338ab38 => 'Valmiit automaatiot';
+
+  @override
+  String get s9571e8c86a => 'Lisää ensin liiketunnistin huoneeseen.';
+
+  @override
+  String get s5882f735d9 => 'Valitse liiketunnistin';
+
+  @override
+  String get saf8ba8d406 => 'Lisää ensin ohjattava valaisin.';
+
+  @override
+  String get sdd5067e1a0 => 'Valitse syttyvät valot';
 
   @override
   String get sa50094ffdb => 'Valitse verkon teho (+osto / −myynti)';
 
   @override
   String get s3cc31bcfdc => 'Valitse laturi (lataus päälle/pois)';
+
+  @override
+  String get s5b70766557 =>
+      'Lämmitykselle ei löytynyt päälle/pois-ohjausta. Lisää tai nimeä lämmityksen ohjausruutu ensin.';
 
   @override
   String get s73a65d7dff => 'Valitse laitteet';
@@ -4910,9 +6067,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s0b70275d6c => 'Ilmoitus kun tämä automaatio laukeaa';
-
-  @override
-  String get s35e8cce8a9 => 'Oletus';
 
   @override
   String get s4c4ab28899 => 'Testaa nyt';
@@ -4972,6 +6126,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sbfd08915bd => 'pois / rauhoittuu';
+
+  @override
+  String get s1e8e1304db => 'Pidä tilaa näin kauan ennen käynnistystä.';
 
   @override
   String get s0aaa16b331 => 'Kellonaika (HH:MM)';
@@ -5055,9 +6212,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sd7232b8464 => 'Halvinta tuntia / vrk';
 
   @override
-  String get se2b3e45118 => 'pimeää';
-
-  @override
   String get s709da04ca2 => 'valoisaa';
 
   @override
@@ -5098,9 +6252,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s4f330bfcfb => '(ei skriptejä)';
-
-  @override
-  String get s34900f9d58 => 'Teksti';
 
   @override
   String get s3c2ee8fe0d => '{summary} = sää, sähkö ja kodin tila';
@@ -5505,9 +6656,6 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kaikki nykyiset yhteydet ja näkymät korvataan tiedoston sisällöllä.';
 
   @override
-  String get s580678cb10 => 'Tuo';
-
-  @override
   String get s5f2ec17730 => 'Asetukset tuotu';
 
   @override
@@ -5535,9 +6683,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s08d62fd281 => 'Ulkoasu';
-
-  @override
-  String get s2b8a2754c6 => 'Teema';
 
   @override
   String get s79f67deb42 => 'Vaalea';
@@ -5614,9 +6759,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sc84689a549 => 'Laitteet ja integraatiot';
-
-  @override
-  String get s2b6f77fa62 => 'Lokit ja trendit';
 
   @override
   String get sca4c8b88b7 => 'Home Assistant: lisää laitteita';
@@ -5945,16 +7087,16 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kotona Molaplan puhuu laitteille suoraan, muualla salattuna kotisillan kautta. Mitään ei tarvitse säätää reitittimestä.';
 
   @override
-  String sdde4ff19ce(String p0) {
-    return 'Näytä kodin $p0 laitteet täällä';
+  String seb5ecdebac(String p0) {
+    return 'Kodissa $p0 olevat laitteet';
   }
 
   @override
-  String get sc5328cbb8f =>
-      'Kopioi kotisillan näkymät tähän laitteeseen. Lukemat ja ohjaukset kulkevat sen jälkeen kotisillan kautta.';
+  String get sfdd590fbda =>
+      'Tuo kotisillan huoneet ja laitteet tähän laitteeseen. Palauta samalla puuttuvat näkymät ja laitteet; nykyisiä muokkauksia ei korvata.';
 
   @override
-  String get s86ad95fa48 => 'Kopioi kodin näkymät';
+  String get s265cba95ad => 'Tuo / palauta laitteet';
 
   @override
   String get s9b8f1f4a7e => 'Lisää kotisilta';
@@ -5978,7 +7120,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s19cec9667e => 'Testaa etäyhteys';
 
   @override
-  String get s3563cb1635 => 'Poista etäyhteys';
+  String get s80e248b795 => 'Katkaise tämän laitteen yhteys';
 
   @override
   String get s528c4f3a4c => 'Tämä laite on kotisilta';
@@ -6022,9 +7164,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String s2db971daf4(String p0) {
     return 'Päivitys epäonnistui: $p0';
   }
-
-  @override
-  String get sb38b582dab => 'Kotisilta';
 
   @override
   String get s51fb400921 => ' · päivittyy etänä hiljaisesti';
@@ -6098,6 +7237,25 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get s21d5ba95a6 => 'Poista vanha kotisilta?';
+
+  @override
+  String se4ab618d07(String p0) {
+    return '$p0 poistetaan tämän tilin kotisiltalistasta. Paikan huoneet, laitteet ja yhteydet säilyvät. Aktiivisia kotisiltoja ei muuteta.';
+  }
+
+  @override
+  String get s3d7132d2fe => 'Poista listalta';
+
+  @override
+  String get s5c4445bcb5 =>
+      'Vanha kotisilta poistettu listalta. Paikan laitteet ja yhteydet säilyivät.';
+
+  @override
+  String get s78b78475c2 =>
+      'Kotisiltaa ei voitu poistaa tililtä. Päivitä lista ja yritä uudelleen.';
+
+  @override
   String get sc4abf59272 => 'haetaan…';
 
   @override
@@ -6131,14 +7289,37 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tämä kotisilta käyttää vanhaa Molaplania, joka ei vielä osaa päivittää itseään etänä.\n\nKerran tehtävä päivitys: avaa Molaplan kotisillan laitteella → Asetukset → Tarkista päivitykset → Päivitä ja hyväksy asennus. Vaihtoehtoisesti asenna uusin APK USB-kaapelilla.\n\nSen jälkeen Päivitä toimii tästä listasta etänä.';
 
   @override
+  String get sa21950b5c9 => 'Ei paikkaa – liitä silta paikkaan valikosta';
+
+  @override
+  String get s98512d16b5 =>
+      'Tämä vaihtaa vain kotisillan nimen. Paikan nimen vaihdat pääsivun sivuvalikosta.';
+
+  @override
+  String s96ee64d738(String p0) {
+    return 'Mihin paikkaan $p0 liitetään?';
+  }
+
+  @override
+  String get sabdc2f9997 => 'Tämä silta on jo liitetty tähän';
+
+  @override
+  String get s4afedde8a6 => 'Toinen kotisilta liitetty – vaihtuu';
+
+  @override
+  String sbd413d9347(String p0, String p1) {
+    return '$p0 on nyt paikassa $p1.';
+  }
+
+  @override
   String get s356b6d4d13 => 'Kotisillat';
 
   @override
   String get s57117babe8 => 'Päivitä tiedot';
 
   @override
-  String get s5160bf55ae =>
-      'Avaa = näytä se koti tällä laitteella. Päivitä = asenna kotisillalle uusin Molaplan.';
+  String get sa268f778fe =>
+      'Kotisilta on laite, joka ohjaa kodin laitteita etänä – se ei ole paikka. Jokainen silta liitetään yhteen paikkaan. Avaa = näytä se koti tällä laitteella. Päivitä = asenna kotisillalle uusin Molaplan.';
 
   @override
   String get s9b2c8181e4 => 'tämä laite';
@@ -6148,6 +7329,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sfbf490ec3f => 'Päivitä';
+
+  @override
+  String get s2fc974f36b => 'Liitä paikkaan…';
+
+  @override
+  String get s639f3870f4 => 'Poista vanha kotisilta tililtä';
 
   @override
   String get s72da730a42 => 'Yhteys etäpalveluun: kunnossa';
@@ -6160,11 +7347,35 @@ class AppLocalizationsFi extends AppLocalizations {
       'Ei yhteyttä etäpalveluun – yritetään uudelleen automaattisesti. Tarkista nettiyhteys.';
 
   @override
+  String get sd6031f34eb => 'Yhdistä ensin kotisiltaan.';
+
+  @override
   String get sa1d085d92c => 'Kotisillalla ei ole näkymiä kopioitavaksi.';
 
   @override
-  String sa13ef6f8d9(String p0) {
-    return 'Kopioitu: $p0 näkymää';
+  String get s18f859a1ee => 'Mihin paikkaan nämä huoneet kuuluvat?';
+
+  @override
+  String get s0f6a2383d9 => 'Ei kotisiltaa liitetty';
+
+  @override
+  String get sfc14c6da43 => 'Tämän kotisillan paikka';
+
+  @override
+  String get s011ca3f90f => 'Toinen kotisilta liitetty';
+
+  @override
+  String get s026cade82a => 'Luo uusi paikka';
+
+  @override
+  String get se0bcf37595 => 'Uuden paikan nimi';
+
+  @override
+  String get s642aacea0f => 'esim. Koti, mökki tai varasto';
+
+  @override
+  String s31f8be8a4c(String p0) {
+    return 'Palautettu valittuun paikkaan: $p0 huonetta';
   }
 
   @override
@@ -6229,9 +7440,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get s8e1fcae1fe =>
       'Jotta kotisilta toimii näytön ollessa pois päältä, Android pitää sallia ajaa Molaplania taustalla ilman akunsäästörajoituksia. Valitse seuraavassa ikkunassa \"Salli\".';
-
-  @override
-  String get sd62c460e3d => 'Jatka';
 
   @override
   String s7132345f20(String p0) {
@@ -6351,9 +7559,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sc7d02fbe84 => 'Lämpöpumppu';
-
-  @override
-  String get s8d06ee5308 => 'Hälytys';
 
   @override
   String get sfb63e3c23f => 'Lukko';
@@ -6659,6 +7864,21 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sb97a2b7ed6 => 'ESP32-laite';
 
   @override
+  String get s87f0c4a71f => 'Mihin paikkaan lisätään?';
+
+  @override
+  String get sd28f1ec756 => 'Kotisilta liitetty';
+
+  @override
+  String get s938e71a95c => 'Luo uusi paikka';
+
+  @override
+  String get s8d735aad28 => 'Mihin huoneeseen?';
+
+  @override
+  String get s61151fb9b9 => 'Luo uusi huone';
+
+  @override
   String get s23f4820db7 => 'ei vielä ohjattavissa';
 
   @override
@@ -6693,6 +7913,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s1d5ed84aed => 'Nimi muistetaan tällä laitteella.';
 
   @override
+  String get s41c3cebc48 => 'Lisää laite';
+
+  @override
   String get s3e6dd6ff2d => 'Lisää komentolaitteena';
 
   @override
@@ -6712,16 +7935,21 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s55b85f29a6 => 'Etsitään kotiverkosta…';
 
   @override
-  String get se9c923ff0b =>
-      'Molaplan etsii kotiverkosta laitteet, jotka se tunnistaa.';
+  String get sd9815d4223 =>
+      'Home Assistantia ei tarvita. Molaplan etsii suoraan tämän lähiverkon laitteita.';
 
   @override
   String get s3ff2220816 =>
       'Tunnettuja laitteita ei löytynyt. Valitse merkki alta.';
 
   @override
-  String s2a9142dc3e(String p0) {
-    return 'Löytyi $p0. Lisää napauttamalla.';
+  String sc2b086efb0(String p0) {
+    return 'Löytyi $p0 lisättävää laitetta. Valitse laite, niin Molaplan hakee sen kortit.';
+  }
+
+  @override
+  String s5b92930a9d(String p0, String p1) {
+    return 'Löytyi $p0 tunnettua laitetta; $p1 voi lisätä. Valitse laite, niin Molaplan hakee sen kortit.';
   }
 
   @override
@@ -6731,6 +7959,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s0a9acb5af1 => 'Etsi';
 
   @override
+  String get sad9c0f1299 =>
+      'Valitse Lisää laite. Seuraavaksi valitset paikan ja huoneen sekä laitteesta tuotavat ohjaukset ja mittaukset. Jos tarvitaan tunnus, hyväksyntä, parituskoodi tai portti, Molaplan pyytää sitä ja näyttää ohjeet.';
+
+  @override
   String get s9a018b8166 =>
       'Et ole kotona: kotisilta etsi laitteet kotiverkosta.';
 
@@ -6738,9 +7970,8 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s55d0b95fd2 => 'Tämä verkko';
 
   @override
-  String s955b44aaa4(String p0) {
-    return 'Nämä ovat tämän laitteen omassa verkossa, eivät kodissa $p0. Niitä ei lisätä siihen kotiin.';
-  }
+  String get s9cf1c52e40 =>
+      'Nämä löytyivät tämän laitteen lähiverkosta. Valitse niille oma paikka; niitä ei lisätä etäkotisillan paikkaan.';
 
   @override
   String sf16a25c313(String p0) {
@@ -6748,8 +7979,8 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get s9e8430c37b =>
-      'Näitä Molaplan ei ohjaa. iPhonet näkyvät nimellä vain hereillä ollessaan.';
+  String get sbe7c1bd92b =>
+      'Näitä laitteita ei vielä voi lisätä suoraan. Valitse laitteen merkki alta, jos se puuttuu listasta. iPhone näkyy nimellä vain hereillä ollessaan.';
 
   @override
   String get s22237546b7 => 'Windows kysyy luvan';
@@ -7000,6 +8231,14 @@ class AppLocalizationsFi extends AppLocalizations {
   String get scaaff6345d => 'kallein';
 
   @override
+  String get sa7232daace =>
+      'Laskettu sähkösopimuksesi mukaan: pörssi + ALV + marginaali + siirto + vero';
+
+  @override
+  String get sfcd3391298 =>
+      'Kokonaishinta. Pörssihinta näkyy yläpalkissa erikseen.';
+
+  @override
   String get s5f131c3ec4 => 'Kulutus';
 
   @override
@@ -7010,6 +8249,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s3ddd2678bf => 'Ohita opas';
+
+  @override
+  String get s4229fb4103 => 'Lisää ensimmäinen laite';
 
   @override
   String get s171ac59e67 =>
@@ -7161,6 +8403,58 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get s0a972aa85e =>
       'Salasanat ja tokenit tallennetaan laitteen suojattuun tallennustilaan.';
+
+  @override
+  String s23d13274b5(String p0) {
+    return 'tänään $p0';
+  }
+
+  @override
+  String get s3b880daff9 => 'Ei synkronointia: et ole kirjautunut';
+
+  @override
+  String get sfcc645700b =>
+      'Kirjautumisesi on poistunut tältä laitteelta (selaimen tai kotivalikon sovelluksen tiedot tyhjentyivät tai istunto vanheni). Kirjaudu uudelleen samalle tilille, niin tiedot palaavat.';
+
+  @override
+  String get sf0e75f35a9 =>
+      'Kirjaudu samalle tilille jokaisella laitteella (myös kotivalikon sovellukseen erikseen), niin paikat, huoneet, laitteet ja ruudut ovat samat kaikkialla.';
+
+  @override
+  String get sc081a0ba5c => 'Synkronointi toimii';
+
+  @override
+  String get s951752ca92 => 'Ei nettiä';
+
+  @override
+  String get sd28111f347 => 'Synkronointi epäonnistui';
+
+  @override
+  String get s3630470f41 => 'Tämä laite synkattu viimeksi';
+
+  @override
+  String get sf0cbaba6b2 => 'Tilin tiedot tallensi viimeksi';
+
+  @override
+  String sb43fb52ec4(String p0, String p1, String p2, String p3) {
+    return 'Tällä laitteella: $p0 paikkaa · $p1 huonetta · $p2 korttia · $p3 laitetta';
+  }
+
+  @override
+  String s5026701d5e(String p0) {
+    return '$p0 laitetta käyttää kotiverkon osoitetta (esim. 192.168.x.x). Laitteen määritys synkataan, mutta osoite toimii vain kotiverkossa – muualla tarvitaan kotisilta. Salasanat synkataan salattuina.';
+  }
+
+  @override
+  String get s757235e722 =>
+      'Valitse, miten tämän laitteen asetukset yhdistetään';
+
+  @override
+  String get sba367440e6 =>
+      'Laitteiden salasanat ovat lukittuina tällä laitteella: avaa ne Tili-sivulla.';
+
+  @override
+  String get sbb1ccd75a0 => 'Tilin synkronointi ei toimi';
 
   @override
   String get s7ba50ea69e => 'Makuuhuone';
@@ -7409,6 +8703,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get se7272a5713 => 'Nimi jaolle (valinnainen)';
 
   @override
+  String get s1f9799af4e => 'esim. Mökki';
+
+  @override
   String get s03f60936b0 => 'Oikeudet laitekohtaisesti';
 
   @override
@@ -7556,9 +8853,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get s6f29aeb685 => 'Trendi';
-
-  @override
   String get s3298699c1a => 'Mittari + trendi';
 
   @override
@@ -7598,16 +8892,31 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sf9e22ac5e7 => 'vanhat hinnat';
 
   @override
+  String get s69a5c387d1 => 'Poistu koko näytöstä';
+
+  @override
   String get s58aaa6dade => 'Näkymä on lukittu';
+
+  @override
+  String get s9abb1f164b => 'Tässä paikassa ei ole huoneita vielä.';
+
+  @override
+  String get s9846928984 => 'Tässä huoneessa ei ole laitteita vielä.';
+
+  @override
+  String get s4f19bf0bc6 => 'Tässä paikassa ei ole laitteita vielä.';
+
+  @override
+  String get s10884579a5 => 'Luo huone';
+
+  @override
+  String get sb33a3320ba => 'Uusi huone';
 
   @override
   String get sdf1af3409c => 'Avaa lukitus';
 
   @override
-  String get s4629a1695c => 'Valikko';
-
-  @override
-  String get scd04aa5d9e => 'Muokkaa näkymää';
+  String get s1ce0decfa6 => 'Koko näyttö';
 
   @override
   String get sf98121cd3d => 'Huoneen kuva';
@@ -7640,6 +8949,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sca710b76b5 => 'Väärä PIN-koodi';
+
+  @override
+  String get s2f357ff0e2 => 'Pohjat';
 
   @override
   String get s72a2328ddd => 'Valot';
@@ -7690,6 +9002,60 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s28cdff43bf => 'Ilmankostuttimet';
 
   @override
+  String get s88adad8fe0 => 'Kytkin · päälle ja pois';
+
+  @override
+  String get s6d4279b12b => 'Himmennin · kirkkauden liukusäädin';
+
+  @override
+  String get s53eb2643d4 => 'Painike · sytytä valo';
+
+  @override
+  String get s1bf09211ee => 'Tilakuvake · oma kuvake päälle ja pois -tiloille';
+
+  @override
+  String get sfada14dd42 => 'Tila tekstinä · päälle tai pois';
+
+  @override
+  String get s6d9370f67a => 'Anturikortti';
+
+  @override
+  String get s4652381971 => 'Tilakuvake · oma kuvake kummallekin tilalle';
+
+  @override
+  String get s722b3bc2f0 => 'Tila tekstinä';
+
+  @override
+  String get s695fe25f79 => 'Numero';
+
+  @override
+  String get s4875600579 => 'Kytkin · ohjaa päälle ja pois';
+
+  @override
+  String get s844504f6ad => 'Painike · kytke päälle';
+
+  @override
+  String get s195198ec03 => 'Kytkin · puhallin päälle ja pois';
+
+  @override
+  String get s70850f7618 => 'Nopeus · liukusäädin';
+
+  @override
+  String get sa93ee87fcc => 'Tilakuvake · oma kuvake päälle ja pois -tiloille';
+
+  @override
+  String get sd6f2c54102 => 'Avaa ja sulje';
+
+  @override
+  String get scf6fc63fba => 'Asento · liukusäädin';
+
+  @override
+  String get s9505c86692 => 'Tilakuvake · auki tai kiinni';
+
+  @override
+  String get s9c7e42cb7b => 'Liukusäädin';
+
+  @override
   String get sbcb95e1e78 =>
       'Tunnus (token) ei kelpaa. Luo uusi Home Assistantissa.';
 
@@ -7698,7 +9064,19 @@ class AppLocalizationsFi extends AppLocalizations {
       'Home Assistantiin ei saatu yhteyttä. Tarkista osoite.';
 
   @override
+  String get seaf12c951e => 'Valitse ruudun esitystapa';
+
+  @override
+  String get s7580e09086 =>
+      'Valinta määrittää, näytetäänkö tieto tekstinä, kuvakkeena, mittarina vai trendinä.';
+
+  @override
   String get sf32b7f15d8 => 'kamerat';
+
+  @override
+  String see4b3b0d04(String p0, String p1, String p2) {
+    return '$p0 ruutua lisätty · $p1 siirretty$p2';
+  }
 
   @override
   String get sa7a829cefb => 'Valitse Home Assistantin laitteet';
@@ -7707,16 +9085,25 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sefdf8e3316 => 'Haetaan laitteita…';
 
   @override
-  String get s26583a1933 => 'Huoneittain omiin näkymiin';
+  String get s5dc9e225e6 => 'Lisää valitut laitteet huoneeseen';
+
+  @override
+  String get se40326f720 => 'Valitse paikka ja huone';
+
+  @override
+  String get secf221c815 => 'HA-alueen mukaan';
 
   @override
   String get sb3e6b54bce => 'Hae nimellä tai tunnuksella';
 
   @override
-  String get safedc10c48 => 'Kaikki huoneet';
+  String get sa0c97ca5b3 => 'HA-alue: kaikki';
 
   @override
   String get s407f3f7a0c => 'Ei huonetta';
+
+  @override
+  String get sedb7b77645 => 'Kaikki';
 
   @override
   String s140aba8cd7(String p0) {
@@ -7758,16 +9145,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s8352b34316 => 'Valvonta päälle (kotona)';
 
   @override
-  String get s49e6af4fbd => 'Valvonta pois';
-
-  @override
   String get s3dfa789b85 => 'HÄLYTYS';
 
   @override
   String get s06273ba893 => 'Lähtöviive';
-
-  @override
-  String get sfcf7462d8b => 'Tuloviive';
 
   @override
   String get s55142f0816 => 'Hälytys / auki / liike';
@@ -7807,6 +9188,19 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sc0d4464ce2 => 'Lokeja voi olla enintään 40.';
+
+  @override
+  String get s9e0a533922 => 'Tässä näkymässä ei ole numeerisia mittausruutuja.';
+
+  @override
+  String get sa9d8de987c =>
+      'Tässä näkymässä ei ole lokiin sopivia laiteruutuja.';
+
+  @override
+  String get sdec4f7ba2a => 'Valitse mittaus';
+
+  @override
+  String get sac8a8d5d30 => 'Valitse laitteen tila';
 
   @override
   String get s7001f80c75 => 'Ei ruutuja, joista voisi kerätä lokia.';
@@ -8177,11 +9571,8 @@ class AppLocalizationsFi extends AppLocalizations {
       'Koska olet kirjautunut, kotiyhteys siirtyy kaikille laitteillesi automaattisesti.';
 
   @override
-  String get s96feb2f60a => 'Tämä laite jää aina kotiin – tee siitä kotisilta';
-
-  @override
-  String get sb2a33a1ec4 =>
-      'Pidä laite laturissa ja Molaplan auki. Muut laitteet yhdistetään siihen QR-koodilla tai kirjautumalla samalle tilille.';
+  String get sfe11a829aa =>
+      'Valinnainen: tee tästä laitteesta kotisilta (vain aina päällä olevalle kotilaitteelle)';
 
   @override
   String get s1b9f4ae6d5 =>
@@ -8298,6 +9689,13 @@ class AppLocalizationsFi extends AppLocalizations {
       'Valitse mitkä tulevat kotinäkymään ja anna niille nimet (esim. Lämmitys, Ulkovalot).';
 
   @override
+  String get sa4c212af58 => 'Lisää paikkaan ja huoneeseen';
+
+  @override
+  String get s029600085e =>
+      'Laitteet lisätään Molaplanin huoneeseen. Home Assistantin alueita ei luoda tänne automaattisesti.';
+
+  @override
   String get sfe5661e401 => 'Poista valinnat';
 
   @override
@@ -8325,8 +9723,11 @@ class AppLocalizationsFi extends AppLocalizations {
       'Ruudut toimivat kotona ja kodin ulkopuolella kotisillan kautta – mitään muuta ei tarvitse tehdä.';
 
   @override
-  String get sbc8469cce1 =>
-      'Ruudut toimivat nyt kotiverkossa. Jotta voit ohjata kotia mistä tahansa, ota kotisilta käyttöön.';
+  String get sdd0d3eb5bf =>
+      'Ruudut toimivat nyt tässä verkossa. Etäohjaus onnistuu laitteen omalla pilvipalvelulla tai etäosoitteella. Kotisilta tarvitaan vain, jos laite vaatii yhteyden paikallisverkkoon; silloin sillan pitää olla aina päällä samassa paikassa.';
+
+  @override
+  String get s85493f09d6 => 'Etäkäyttö: pilvi, osoite tai kotisilta';
 
   @override
   String get s4de5ee4441 => 'osto';
@@ -8353,12 +9754,30 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s0f696df379 => 'syöttää';
 
   @override
+  String get s8768d7061d => 'Mittari';
+
+  @override
   String sd8070dcde7(String p0) {
     return '+$p0 muuta';
   }
 
   @override
+  String get sefefead6d2 => 'Käytä verkon mittauksena';
+
+  @override
   String get s0e776e1574 => 'Vähemmän';
+
+  @override
+  String get sa94d3153cf =>
+      'Yksittäisiä kulutuslaitteita ei ole valittu. Muokkaa Energiavirtaa ja valitse laitteet.';
+
+  @override
+  String get s23e6b8779a =>
+      'Osa valituista laitteista ei ole käytettävissä. Tarkista laitteen valinta.';
+
+  @override
+  String get saa8bbebea8 =>
+      'Osalta laitteista puuttuu tehomittaus tai nimellisteho. Kytkimen tila näkyy; mittaamaton osuus näkyy Muu kulutus -arviona, kun kodin kokonaiskulutus tunnetaan.';
 
   @override
   String get s2aaf585b6f =>
@@ -8491,6 +9910,25 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s1de79b4241 => 'arvo';
 
   @override
+  String get seaf799cd05 =>
+      'Kodin kulutus miinus yksittäin näytetyt laitteet; ei oma mittaus.';
+
+  @override
+  String get s6e3adeddf2 => 'Kytkin päällä';
+
+  @override
+  String get s867b906dc2 => 'Kytkin pois';
+
+  @override
+  String get sb51f566cf2 => 'Ei tehomittausta tai asetettua nimellistehoa.';
+
+  @override
+  String get s2e8c5c3181 => 'ei tehomittausta';
+
+  @override
+  String get s7b0bc8e90f => 'ei tietoja';
+
+  @override
   String get scec6bf6cd3 => 'Vaiheet';
 
   @override
@@ -8525,6 +9963,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sf43fda9dad => 'päällä ollessa (arvio)';
 
   @override
+  String get s749060957f => 'Tilatieto. Tehoa ei mitata eikä arvioida.';
+
+  @override
   String get s036ab2e742 => 'Mitattu teho';
 
   @override
@@ -8552,10 +9993,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s737f142c48 => '3 vaihetta';
 
   @override
-  String get sdda3018439 => 'Kolme vaihetta löytyi';
+  String get sacb83a0bc9 => 'Koko kohteen 3-vaihemittaus löytyi';
 
   @override
-  String get sf3fe5a0c52 => 'Täytä L1–L3';
+  String get sd81c68dd53 => 'Käytä L1–L3 summana';
 
   @override
   String s083754ccd4(String p0) {
@@ -8571,8 +10012,8 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s3d36c35e44 => 'Jos tämä vaihe näyttää myynnin positiivisena.';
 
   @override
-  String get sb3cb340ba1 =>
-      'Verkon teho on vaiheiden summa. Jos jokin vaihe puuttuu tai ei päivity, summa näytetään osittaisena (*).';
+  String get s027853f63d =>
+      'Koko kohteen verkkoteho lasketaan L1-, L2- ja L3-vaiheen summana. Jos jokin vaihe puuttuu tai ei päivity, summa näytetään osittaisena (*).';
 
   @override
   String get sef19b9c914 => 'Verkon teho';
@@ -8649,14 +10090,20 @@ class AppLocalizationsFi extends AppLocalizations {
   String get scb742074fc => 'Lisää laturi';
 
   @override
-  String get sa5564fdf2d =>
-      'Näytä yksittäisiä laitteita kodin vieressä. Vakiotehoiselle laitteelle (esim. lämmitin, sauna, pumppu) voit asettaa nimellistehon sen kytkinruudun asetuksissa (Lisäasetukset); sen kulutus näkyy silloin arviona (≈).';
+  String s3172caa3c9(String p0) {
+    return 'Laitteet · valittuja $p0';
+  }
+
+  @override
+  String get s5fc06a907c =>
+      'Valitse alla rastilla laitteet, jotka haluat näyttää omana kuluttajana. Valittu laite näkyy myös silloin, kun se on päällä. Vakiotehoiselle laitteelle (esim. lämmitin, sauna, pumppu) voit asettaa nimellistehon sen kytkinruudun asetuksissa (Lisäasetukset); kulutus näkyy silloin arviona (≈).';
 
   @override
   String get s16e6172f72 => 'Ei vielä laitteita, jotka kertovat tehon.';
 
   @override
-  String get sefefead6d2 => 'Käytä verkon mittauksena';
+  String get s39fcf3dc95 =>
+      'Erillinen W-anturi korvaa kytkimen nimellistehoarvion.';
 
   @override
   String get s5b72e0dd48 => 'Liikkuvat virtapisteet';
@@ -8717,9 +10164,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sec0a5085e5 => 'Kahvinkeitin';
 
   @override
-  String get sb6c23efd84 => 'Värit';
-
-  @override
   String get s0a1d4b60b7 => 'Kirkas';
 
   @override
@@ -8727,12 +10171,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sec7195c992 => 'Teeman värit';
-
-  @override
-  String get sb81e7ad734 => 'Tausta';
-
-  @override
-  String get sb727b512bb => 'Kortti';
 
   @override
   String get sc108a932a2 => 'Läpinäkyvä';
@@ -8818,9 +10256,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s9909138be0 => 'Syy';
-
-  @override
-  String get s93b4695981 => 'Valvonta päällä';
 
   @override
   String get s489ed73bfa => 'Valvonta päällä (kotona)';
@@ -9226,6 +10661,41 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s02402a38eb => 'Valitut valot syttyvät, kun aurinko laskee.';
 
   @override
+  String get s18d768c11c => 'Liikkeestä valot päälle pimeällä';
+
+  @override
+  String get s4cb2376dd6 =>
+      'Valitut valot syttyvät liiketunnistimesta hämärässä ja pimeässä. Vaatii kodin sijainnin.';
+
+  @override
+  String get sadbf396c75 => 'Puhallin hiljaiselle illalla';
+
+  @override
+  String get s9827d9f568 =>
+      'Valitun puhaltimen nopeus asetetaan arvoon 25 % klo 22. Aikaa ja nopeutta voi muuttaa automaation asetuksista.';
+
+  @override
+  String get scc2712019f => 'Laske lämmitystä yöksi';
+
+  @override
+  String get sb35c8c0de2 =>
+      'Valitun termostaatin asetusarvo lasketaan 18 asteeseen klo 22. Aikaa ja arvoa voi muuttaa automaation asetuksista.';
+
+  @override
+  String get s341fcbe7d3 => 'Lämmitys pois yöksi';
+
+  @override
+  String get s009ac6a65d =>
+      'Sammuttaa valitun lämmityslaitteen klo 23. Aikaa voi muuttaa automaation asetuksista.';
+
+  @override
+  String get sca658746b0 => 'Lämmitys päälle aamulla';
+
+  @override
+  String get s17f1d27c34 =>
+      'Käynnistää valitun lämmityslaitteen klo 6. Aikaa voi muuttaa automaation asetuksista.';
+
+  @override
   String get s386fda8330 => 'Kaikki pois klo 23';
 
   @override
@@ -9295,6 +10765,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sc797ab9c4c => 'Huomenta';
+
+  @override
+  String get sd22b57977b => 'Liikevalot pois viiveellä';
 
   @override
   String get scec02139b6 => 'Ruutu puuttuu';
@@ -9431,9 +10904,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get see129fb410 => 'kirkkaus';
-
-  @override
   String get sc8b1b10046 => 'värilämpötila';
 
   @override
@@ -9447,9 +10917,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s37f61ae645 => 'virta';
-
-  @override
-  String get s68e711123b => 'lämpötila';
 
   @override
   String get s736646b3b0 => 'kosteus';
@@ -9551,9 +11018,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s8c8b6cb6d4 => 'Päällä/pois';
-
-  @override
-  String get s695fe25f79 => 'Numero';
 
   @override
   String s9abc332fb8(String p0) {
@@ -10683,6 +12147,9 @@ class AppLocalizationsFi extends AppLocalizations {
       'cleaning=Imuroi;docked=Telakassa;returning=Palaa telakkaan;idle=Valmiina;paused=Tauolla;error=VIRHE';
 
   @override
+  String get s68818a03d7 => 'tavoitekosteus';
+
+  @override
   String get s5b1e227dc4 => 'on=Päällä;off=Pois';
 
   @override
@@ -10760,8 +12227,21 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get sf0a8a9a3c7 =>
+      'Oletus: TCP 1883, TLS 8883. WebSocket-yhteydelle anna välittäjän WebSocket-portti.';
+
+  @override
   String get s7e461faf91 =>
       'Löytyy reitittimen laitelistasta tai laitteen sovelluksesta. Voit myös painaa \"Etsi verkosta\".';
+
+  @override
+  String get s65f3bdd9d0 => 'TCP · 1883, salaamaton';
+
+  @override
+  String get saba091e323 => 'TLS · 8883, salattu';
+
+  @override
+  String get s8a95fc316e => 'WebSocket · oma portti';
 
   @override
   String get saf4b222a68 => 'Laitteen IP-osoite';
@@ -10923,6 +12403,12 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get s53e472c976 =>
       'Kone, jolla Mosquitto tai muu MQTT-välittäjä pyörii (usein Home Assistant -kone).';
+
+  @override
+  String get sf0c151d02c => 'Yhteystapa';
+
+  @override
+  String get s95c9c32bdb => 'Valitse välittäjän käyttämä yhteystapa.';
 
   @override
   String get s29aff3d2a0 => 'MQTT-tunnus';
@@ -11139,11 +12625,11 @@ class AppLocalizationsFi extends AppLocalizations {
       'Päälle, kun Bluetooth-lukija on kotisilta (esim. aina päällä oleva laite mittarin lähellä).';
 
   @override
-  String get s3330126b01 => 'IV-kone tai lämpöpumppu (Modbus TCP)';
+  String get s75b72141bd => 'IV-kone tai lämpöpumppu (Modbus)';
 
   @override
-  String get sc16ab2836c =>
-      'Lämpötilat, puhallinnopeus ja asetukset. Valmiit rekisterikartat merkeille (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia) – tarkista oman laitteesi ohjeesta.';
+  String get s46801b2f12 =>
+      'Lämpötilat, puhallinnopeus ja asetukset. Valmiit rekisterikartat merkeille (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia ja Zehnder) – tarkista oman laitteesi ohjeesta.';
 
   @override
   String get sb75966bb58 => 'IV-koneen tai yhdyskäytävän IP-osoite';
@@ -11558,8 +13044,8 @@ class AppLocalizationsFi extends AppLocalizations {
       'Invertterin, SDonglen tai mittarin IP-osoite (reitittimen laitelistasta).';
 
   @override
-  String get sa163739d18 =>
-      'Tyhjä = oletus (Modbus 502, SolarEdge 1502, Huawein invertterin oma wifi 6607).';
+  String get sd786c6ba1e =>
+      'Tyhjä = oletus. SolarEdge: kokeilee portteja 1502 ja 502; Huawei-invertterin oma Wi-Fi: 6607; muut Modbus-laitteet yleensä 502.';
 
   @override
   String get s58f0665e29 => 'Modbus unit id';
@@ -11974,9 +13460,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get sa0c950bdca => 'Ei vastaa';
-
-  @override
   String get sc3b0eaf426 => 'Vastaa';
 
   @override
@@ -12333,8 +13816,8 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get s1345214178 =>
-      'SolarEdge-invertteri, mittari ja akku SunSpec Modbusilla kotiverkossa (portti 1502).';
+  String get s4aef5970ce =>
+      'SolarEdge-invertteri, mittari ja akku SunSpec Modbusilla. Oletusportti vaihtelee mallin mukaan; Molaplan kokeilee portteja 1502 ja 502.';
 
   @override
   String s1f7b006036(String p0) {
@@ -14404,12 +15887,150 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s06444f278d => 'asento (100 = kiinni)';
+
   @override
-  String get sa9b5ce3739 => 'PAIKAT JA HUONEET';
+  String get sd94da20d5f => 'Teho nyt';
+
   @override
-  String get s9343a762d5 => 'Uusi paikka';
+  String get sab5d501c70 => 'Kulutus tänään';
+
   @override
-  String get sfe46346396 => 'Tarvitsee kotisillan tai muun aina päällä olevan ohjaimen ajastuksiin. Lämmityslaite voi olla eri paikassa, jos siihen saa yhteyden pilven tai etäosoitteen kautta.';
+  String get s774cbd6947 => 'Selkeää · tuuli 3 m/s';
+
   @override
-  String get sfe11a829aa => 'Valinnainen: tee tästä laitteesta kotisilta (vain aina päällä olevalle kotilaitteelle)';
+  String get s0e84384432 => 'Ma';
+
+  @override
+  String get sdcb7d01c0e => 'Ti';
+
+  @override
+  String get s99e64d0ff1 => 'Ke';
+
+  @override
+  String get sc5f40c7f79 => 'To';
+
+  @override
+  String get s9a5c933278 => 'Eteinen';
+
+  @override
+  String get s747066ab42 => 'Lataus';
+
+  @override
+  String get safd77a08e9 => 'Lämmitys päällä';
+
+  @override
+  String get s41ec272e1e => 'Halpa tunti · 3,1 c/kWh';
+
+  @override
+  String get s69d5e714b8 => 'Lämpö';
+
+  @override
+  String get s30f108c9d1 => 'Kiinni';
+
+  @override
+  String get sca62287427 => 'Teksti ei ole kelvollista JSONia.';
+
+  @override
+  String get sdd11e8981a => 'Odotin JSON-objektia.';
+
+  @override
+  String get s5d09dba00f => 'Tästä ei löytynyt ulkoasua.';
+
+  @override
+  String get s5a212ded88 => 'Lasi';
+
+  @override
+  String get se27aea3679 => 'Korostettu';
+
+  @override
+  String get s497121dfc1 => 'Reunaviiva';
+
+  @override
+  String get sc9d198aa37 => 'Tasainen';
+
+  @override
+  String get s1c17451189 => 'Keskitetty';
+
+  @override
+  String get s77332c81f1 => 'Tasaa väleillä';
+
+  @override
+  String get s7232b807c9 => 'Liukuväri';
+
+  @override
+  String get s80e6b07e6b => 'Ei taustaa';
+
+  @override
+  String get s17f2bb6261 => 'Paletin tausta';
+
+  @override
+  String get s8f1ef59761 => 'Sää (aseta kodin sijainti)';
+
+  @override
+  String get s0b06a99123 => 'Painike tai tilanne';
+
+  @override
+  String get s58ac21aeab => 'Kosteusanturi';
+
+  @override
+  String get scd1800f6a2 => 'Ilmanlaatu (CO₂)';
+
+  @override
+  String get s5d3135b1ba => 'Tehomittari';
+
+  @override
+  String get s1ff04a6daf => 'Energiamittari (kWh)';
+
+  @override
+  String get se627455680 => 'Hälytysanturi';
+
+  @override
+  String get s4eb65de0c1 => 'Koti – yleisnäkymä';
+
+  @override
+  String get s56a8ee270c =>
+      'Kello, sää, tärkeimmät lukemat, valot ja kamera yhdellä silmäyksellä.';
+
+  @override
+  String get s835d674495 =>
+      'Energiavirta, tehomittarit renkaina, sähkön hinta ja kulutus.';
+
+  @override
+  String get scccdf6893d => 'Wallpanel – seinänäyttö';
+
+  @override
+  String get s4b5e3e33f8 =>
+      'Iso kello ja selkeät kortit tabletille seinällä. Sopii koko näytön tilaan.';
+
+  @override
+  String get s49903bb8d4 =>
+      'Kamerakuvat isoina ruutuina ja pikapainikkeet alla.';
+
+  @override
+  String get sb60264aecd => 'Lämmitys ja ilmanlaatu';
+
+  @override
+  String get s802a051784 =>
+      'Lämmitys, termostaatit, lämpötilat ja ilmanlaatu renkaina.';
+
+  @override
+  String get s75f2a0ecb3 => 'Lämmitys ja ilma';
+
+  @override
+  String get s9a808b65ee => 'Minimalistinen';
+
+  @override
+  String get s6f243fdcee =>
+      'Rauhallinen: kello, sää ja muutama tärkeä lukema reunaviivakorteissa.';
+
+  @override
+  String get s21bc7ba8e2 => 'Tumma yö';
+
+  @override
+  String get sae699c915e =>
+      'Violetti lasikorttinäkymä: valot, kello, sää ja kamera.';
+
+  @override
+  String get s93cc7b53b6 =>
+      'Raikas vaalea näkymä: lämmitys, valot, mittarit ja sähkön hinta.';
 }

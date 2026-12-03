@@ -22,6 +22,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/models.dart';
 import '../state/app_state.dart';
+import '../state/remote_state.dart' show OwnBridge;
 import 'account_nudge.dart';
 import 'add_sheet.dart';
 import 'app_scope.dart';
@@ -1028,8 +1029,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     final totalTiles = st.config.dashboards.fold<int>(0, (sum, d) => sum + d.tiles.length);
     List<Dashboard> placeRooms(PlaceConfig p) =>
         st.config.dashboards.where((d) => d.placeId == p.id).toList();
-    int placeTiles(PlaceConfig p) =>
-        placeRooms(p).fold<int>(0, (sum, d) => sum + d.tiles.length);
     List<TileConfig> placeDeviceTiles(PlaceConfig p) => [
       for (final d in placeRooms(p))
         for (final t in d.tiles)
@@ -1057,19 +1056,25 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       0,
       (sum, place) => sum + placeDeviceCount(place),
     );
+    // R771 (t368u): a place line and a bridge line are different things: "Paikka: huoneet · laitteet ·
+    // kotisilta" and "Silta → paikka".
     String placeSummary(PlaceConfig p) {
       final bridge = st.ownBridges.where((b) => b.home == p.bridgeHome).firstOrNull;
-      final model = bridge?.known?['model'];
       final bridgeText = p.bridgeHome == null
-          ? tx(context, 'Ei kotisiltaa', 'No home bridge')
+          ? tx(context, 'ei kotisiltaa', 'no home bridge')
           : bridge == null
-              ? tx(context, 'Kotisilta yhdistetty', 'Home bridge linked')
-              : '${tx(context, 'Kotisilta', 'Home bridge')}: ${bridge.name}${model is String && model.isNotEmpty ? ' · $model' : ''}';
-      return '${st.placeName(p)} · $bridgeText · '
-          '${tx(context, 'Huoneita', 'Rooms')}: ${placeRooms(p).length} · '
-          '${tx(context, 'Laitteita', 'Devices')}: ${placeDeviceCount(p)} · '
-          '${tx(context, 'sillan kautta', 'through bridge')}: ${bridgeConnectionCount(p)} · '
-          '${tx(context, 'kortteja', 'cards')}: ${placeTiles(p)}';
+              ? tx(context, 'kotisilta liitetty', 'home bridge linked')
+              : '${tx(context, 'kotisilta', 'home bridge')} ${bridge.name}';
+      final viaBridge = bridgeConnectionCount(p);
+      return '${st.placeName(p)}: '
+          '${placeRooms(p).length} ${tx(context, 'huonetta', 'rooms')} · '
+          '${placeDeviceCount(p)} ${tx(context, 'laitetta', 'devices')}'
+          '${viaBridge > 0 ? ' (${tx(context, 'sillan kautta', 'through the bridge')} $viaBridge)' : ''} · '
+          '$bridgeText';
+    }
+    String bridgeSummary(OwnBridge b) {
+      final places = st.placesOfBridge(b.home);
+      return '${b.name} → ${places.isEmpty ? tx(context, 'ei paikkaa', 'no place') : places.map(st.placeName).join(', ')}';
     }
     void close() {
       if (drawer) Navigator.pop(context);
@@ -1166,6 +1171,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       key: ValueKey('nav-place-menu-${p.id}'),
                       tooltip: tx(context, 'Valikko', 'Menu'),
                       onSelected: (v) {
+                        if (v == 'add-devices') {
+                          setState(() => _viewFilter = 'place:${p.id}');
+                          _addDevice();
+                        }
                         if (v == 'rename') _renamePlace(p);
                         if (v == 'rename-bridge') _renamePlaceBridge(p);
                         if (v == 'link') _linkPlaceBridge(p);
@@ -1173,6 +1182,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                         if (v == 'delete') _deletePlace(p);
                       },
                       itemBuilder: (_) => [
+                        PopupMenuItem(
+                          key: ValueKey('add-devices-place-${p.id}'),
+                          value: 'add-devices',
+                          child: Text(tx(context, 'Lisää laitteita tähän paikkaan', 'Add devices to this place')),
+                        ),
                         PopupMenuItem(value: 'rename', child: Text(tx(context, 'Nimeä paikka', 'Rename place'))),
                         if (p.bridgeHome != null)
                           PopupMenuItem(
@@ -1218,9 +1232,22 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                         '${tx(context, 'Paikkoja', 'Places')}: ${st.config.places.length} · '
                         '${tx(context, 'Huoneita', 'Rooms')}: $totalRooms\n'
                         '${tx(context, 'Laitteita', 'Devices')}: $totalDevices · '
-                        '${tx(context, 'Kotisillan kautta', 'Through bridges')}: ${st.config.places.fold<int>(0, (sum, p) => sum + bridgeConnectionCount(p))} · '
                         '${tx(context, 'Kortteja', 'Cards')}: $totalTiles\n\n'
                         '${st.config.places.map(placeSummary).join('\n')}',
+                        key: const ValueKey('summary-places'),
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        '${tx(context, 'KOTISILLAT', 'HOME BRIDGES')}: ${st.ownBridges.length}',
+                        style: Theme.of(context).textTheme.labelSmall,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        st.ownBridges.isEmpty
+                            ? tx(context, 'Ei kotisiltoja. Kotisilta on laite, joka ohjaa kodin laitteita etänä – se ei ole paikka.', 'No home bridges. A home bridge is a device that controls your home remotely – it is not a place.')
+                            : st.ownBridges.map(bridgeSummary).join('\n'),
+                        key: const ValueKey('summary-bridges'),
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],

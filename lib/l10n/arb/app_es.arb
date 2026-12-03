@@ -850,14 +850,12 @@
  "@s050f388323": {
   "x-mt": true
  },
- "sb907842e14": "Puente de casa enlazado",
- "@sb907842e14": {
+ "sb58196ac96": "sin puente doméstico",
+ "s23baecde5b": "dispositivos",
+ "@s23baecde5b": {
   "x-mt": true
  },
- "sc58908eea2": "Habitaciones",
- "sdd571b590b": "Dispositivos",
- "s471dd9b52f": "a través del puente",
- "s8bce6fe492": "tarjetas",
+ "s8ba049e95d": "sin lugar",
  "s93b7a5a590": "Ampliar la barra lateral",
  "@s93b7a5a590": {
   "x-mt": true
@@ -866,6 +864,7 @@
  "s996225913a": "LUGARES",
  "s752fce05a3": "Todos los lugares",
  "s4629a1695c": "Menú",
+ "se6271a13a5": "Añadir dispositivos a este lugar",
  "s4079d62344": "Renombrar el puente doméstico (solo el nombre del puente)",
  "sd04d0c5e00": "Unlink puente casero",
  "@sd04d0c5e00": {
@@ -877,8 +876,10 @@
  },
  "sa3870937a3": "RESUMEN",
  "s3c7f9134ea": "Lugares",
- "sf360abb500": "A través de puentes",
+ "sc58908eea2": "Habitaciones",
+ "sdd571b590b": "Dispositivos",
  "sab1c3db144": "Tarjetas",
+ "sf39bff5a77": "PUENTES DOMÉSTICOS",
  "s2acab0eccd": "Listo",
  "sd44c35f2c1": "Añadir lugar",
  "s78d94155f1": "Conexiones",
@@ -2293,6 +2294,7 @@
  "@s5b3b5e5a24": {
   "x-mt": true
  },
+ "s8dd653c36b": "Servicios en la nube",
  "sa427be10c9": "Encontrar y conectar automáticamente",
  "@sa427be10c9": {
   "x-mt": true
@@ -2562,6 +2564,7 @@
  "@s512db00a17": {
   "x-mt": true
  },
+ "se79e1eec0c": "Añadiendo a",
  "sca7e088857": "Precio de la electricidad",
  "s83f816fbe3": "Electricidad excepcionalmente costosa",
  "@s83f816fbe3": {
@@ -3784,10 +3787,6 @@
  "se24b0e7f60": "Se aplica solo en este navegador. En otros dispositivos el recuadro permanece en su sitio.",
  "sbfd72f3328": "Ocultar automáticamente",
  "sfe54134176": "Todos los dispositivos",
- "s23baecde5b": "dispositivos",
- "@s23baecde5b": {
-  "x-mt": true
- },
  "s776f46ed8d": "control + ajustes",
  "sa7cfbebc2f": "control",
  "seff7e04d91": "¿Revocar el acceso del instalador?",
@@ -6547,10 +6546,6 @@
   "x-mt": true
  },
  "s57117babe8": "Actualizar",
- "s5160bf55ae": "Abrir = usar esa casa en este dispositivo. Actualizar = instalar el último Molaplan en el puente.",
- "@s5160bf55ae": {
-  "x-mt": true
- },
  "s9b2c8181e4": "este dispositivo",
  "@s9b2c8181e4": {
   "x-mt": true
@@ -6560,6 +6555,7 @@
   "x-mt": true
  },
  "sfbf490ec3f": "Actualizar",
+ "s2fc974f36b": "Asignar a un lugar…",
  "s639f3870f4": "Eliminar el puente antiguo de la cuenta",
  "@s639f3870f4": {
   "x-mt": true
@@ -14813,6 +14809,62 @@
  },
  "s93cc7b53b6": "Una vista de luz fresca: calefacción, luces, calibres y el precio de la electricidad.",
  "@s93cc7b53b6": {
+  "x-mt": true
+ },
+ "s2d48871069": "puente de inicio conectado",
+ "@s2d48871069": {
+  "x-mt": true
+ },
+ "s523188ecd8": "casa puente",
+ "@s523188ecd8": {
+  "x-mt": true
+ },
+ "sc52d434ee0": "habitaciones",
+ "@sc52d434ee0": {
+  "x-mt": true
+ },
+ "s9c1d839470": "a través del puente",
+ "@s9c1d839470": {
+  "x-mt": true
+ },
+ "s2d9a143578": "No hay puentes caseros. Un puente casero es un dispositivo que controla tu hogar de forma remota – no es un lugar.",
+ "@s2d9a143578": {
+  "x-mt": true
+ },
+ "s4719631e05": "Este lugar no tiene puente de inicio: la búsqueda de dispositivos utiliza la red de este dispositivo. Los servicios en la nube (por ejemplo, Shelly Cloud) funcionan sin un puente.",
+ "@s4719631e05": {
+  "x-mt": true
+ },
+ "sf10f0b296e": "Puente de inicio: – la búsqueda de dispositivos también utiliza su red. Los servicios de nube (por ejemplo, Shelly Cloud) funcionan sin un puente también.",
+ "@sf10f0b296e": {
+  "x-mt": true
+ },
+ "sa21950b5c9": "No hay lugar – asignar el puente a un lugar desde el menú",
+ "@sa21950b5c9": {
+  "x-mt": true
+ },
+ "s98512d16b5": "Esto sólo cambia el nombre del puente casero. Renombrar un lugar del menú lateral en la página principal.",
+ "@s98512d16b5": {
+  "x-mt": true
+ },
+ "s96ee64d738": "¿A qué lugar está asignado {p0}?",
+ "@s96ee64d738": {
+  "x-mt": true
+ },
+ "sabdc2f9997": "Este puente ya está asignado aquí",
+ "@sabdc2f9997": {
+  "x-mt": true
+ },
+ "s4afedde8a6": "Otro puente es asignado – será reemplazado",
+ "@s4afedde8a6": {
+  "x-mt": true
+ },
+ "sbd413d9347": "{p0} se asigna ahora a {p1}.",
+ "@sbd413d9347": {
+  "x-mt": true
+ },
+ "sa268f778fe": "Un puente casero es un dispositivo que controla su hogar de forma remota – no es un lugar. Cada puente se asigna a un lugar. Abierto = utilizar ese hogar en este dispositivo. Actualización = instalar el último Molaplan en el puente.",
+ "@sa268f778fe": {
   "x-mt": true
  }
 }

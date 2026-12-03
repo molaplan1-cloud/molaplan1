@@ -798,6 +798,69 @@ class _OwnBridgesCardState extends State<OwnBridgesCard> {
     ),
   );
 
+  /// R771 (t368u): "Paikka: X" / "Ei paikkaa".
+  String _placeLine(BuildContext context, AppState st, OwnBridge b) {
+    final places = st.placesOfBridge(b.home);
+    return places.isEmpty
+        ? tx(context, 'Ei paikkaa – liitä silta paikkaan valikosta', 'No place – assign the bridge to a place from the menu')
+        : '${tx(context, 'Paikka', 'Place')}: ${places.map(st.placeName).join(', ')}';
+  }
+
+  Future<void> _rename(OwnBridge b) async {
+    final st = AppScope.read(context);
+    final name = await promptText(
+      context,
+      tx(context, 'Nimeä kotisilta', 'Rename home bridge'),
+      initial: b.name,
+      hint: tx(context, 'esim. Varaston kotisilta', 'e.g. Warehouse bridge'),
+      note: tx(
+        context,
+        'Tämä vaihtaa vain kotisillan nimen. Paikan nimen vaihdat pääsivun sivuvalikosta.',
+        'This only changes the home bridge\'s name. Rename a place from the side menu on the main page.',
+      ),
+    );
+    if (!mounted || name == null || name.trim().isEmpty) return;
+    await st.renameBridge(b, name);
+    if (mounted) showSnack(context, tx(context, 'Kotisillan nimi on nyt: ${name.trim()}', 'The home bridge is now called: ${name.trim()}'));
+  }
+
+  Future<void> _assign(OwnBridge b) async {
+    final st = AppScope.read(context);
+    if (st.config.places.isEmpty) return;
+    final place = await showDialog<PlaceConfig>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tx(c, 'Mihin paikkaan ${b.name} liitetään?', 'Which place is ${b.name} assigned to?')),
+        content: SizedBox(
+          width: 420,
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              for (final p in st.config.places)
+                ListTile(
+                  key: ValueKey('own-bridge-assign-place-${p.id}'),
+                  leading: Icon(p.bridgeHome == b.home ? Icons.check_circle : Icons.home_work_outlined),
+                  title: Text(p.name),
+                  subtitle: Text(
+                    p.bridgeHome == null
+                        ? tx(c, 'Ei kotisiltaa', 'No home bridge')
+                        : p.bridgeHome == b.home
+                            ? tx(c, 'Tämä silta on jo liitetty tähän', 'This bridge is already assigned here')
+                            : tx(c, 'Toinen kotisilta liitetty – vaihtuu', 'Another bridge is assigned – it will be replaced'),
+                  ),
+                  onTap: () => Navigator.pop(c, p),
+                ),
+            ],
+          ),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(tx(c, 'Peruuta', 'Cancel')))],
+      ),
+    );
+    if (place == null || !mounted) return;
+    await st.linkPlaceBridge(place, b.home);
+    if (mounted) showSnack(context, tx(context, '${b.name} on nyt paikassa ${place.name}.', '${b.name} is now assigned to ${place.name}.'));
+  }
+
   bool _canPair(AppState st, OwnBridge b) =>
       !b.self && b.grant != null && st.remote.paired?.home != b.home && _info[b.home]?['online'] == true;
 
@@ -835,7 +898,7 @@ class _OwnBridgesCardState extends State<OwnBridgesCard> {
           children: [
             Row(
               children: [
-                Expanded(child: Text(tx(context, 'Kotisillat', 'Home bridges'), style: text.titleMedium)),
+                Expanded(child: Text('${tx(context, 'Kotisillat', 'Home bridges')}: ${list.length}', style: text.titleMedium)),
                 IconButton(
                   key: const ValueKey('own-bridges-refresh'),
                   tooltip: tx(context, 'Päivitä tiedot', 'Refresh'),
@@ -847,8 +910,8 @@ class _OwnBridgesCardState extends State<OwnBridgesCard> {
             Text(
               tx(
                 context,
-                'Avaa = näytä se koti tällä laitteella. Päivitä = asenna kotisillalle uusin Molaplan.',
-                'Open = use that home on this device. Update = install the latest Molaplan on the bridge.',
+                'Kotisilta on laite, joka ohjaa kodin laitteita etänä – se ei ole paikka. Jokainen silta liitetään yhteen paikkaan. Avaa = näytä se koti tällä laitteella. Päivitä = asenna kotisillalle uusin Molaplan.',
+                'A home bridge is a device that controls your home remotely – it is not a place. Each bridge is assigned to one place. Open = use that home on this device. Update = install the latest Molaplan on the bridge.',
               ),
               style: text.bodySmall,
             ),
@@ -858,7 +921,10 @@ class _OwnBridgesCardState extends State<OwnBridgesCard> {
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(b.self ? Icons.computer : Icons.router_outlined),
                 title: Text(b.self ? '${b.name} (${tx(context, 'tämä laite', 'this device')})' : b.name),
-                subtitle: Text(_line(context, b)),
+                subtitle: Text(
+                  '${_line(context, b)}\n${_placeLine(context, st, b)}',
+                  key: ValueKey('own-bridge-place-${b.home}'),
+                ),
                 trailing: _updating.contains(b.home)
                     ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
                     : Wrap(
@@ -879,6 +945,26 @@ class _OwnBridgesCardState extends State<OwnBridgesCard> {
                               onPressed: () => _isOld(b) ? _oldHelp(b) : _update(b),
                               child: Text(tx(context, 'Päivitä', 'Update')),
                             ),
+                          PopupMenuButton<String>(
+                            key: ValueKey('own-bridge-menu-${b.home}'),
+                            tooltip: tx(context, 'Valikko', 'Menu'),
+                            onSelected: (v) {
+                              if (v == 'rename') _rename(b);
+                              if (v == 'assign') _assign(b);
+                            },
+                            itemBuilder: (_) => [
+                              PopupMenuItem(
+                                key: ValueKey('own-bridge-rename-${b.home}'),
+                                value: 'rename',
+                                child: Text(tx(context, 'Nimeä kotisilta', 'Rename home bridge')),
+                              ),
+                              PopupMenuItem(
+                                key: ValueKey('own-bridge-assign-${b.home}'),
+                                value: 'assign',
+                                child: Text(tx(context, 'Liitä paikkaan…', 'Assign to a place…')),
+                              ),
+                            ],
+                          ),
                           if (!b.self &&
                               b.known != null &&
                               st.remote.paired?.home != b.home &&

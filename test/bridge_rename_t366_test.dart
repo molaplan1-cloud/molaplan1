@@ -117,7 +117,7 @@ void main() {
     expect(st.config.places.first.name, 'Varasto');
     expect(st.config.places.first.bridgeHome, home);
     expect(find.text('Varasto'), findsWidgets);
-    expect(find.textContaining('Varasto · Kotisilta: Vrasto'), findsOneWidget);
+    expect(find.textContaining('Varasto: 1 huonetta'), findsOneWidget);
     expect(find.textContaining('Paikan nimi on nyt: Varasto'), findsOneWidget);
   });
 
@@ -134,7 +134,7 @@ void main() {
     await st.save();
     await tester.pumpWidget(MolaplanApp(state: st));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Kotisilta: Vrasto'), findsWidgets);
+    expect(find.textContaining('kotisilta Vrasto'), findsWidgets);
     await tester.tap(find.byKey(ValueKey('nav-place-menu-${place.id}')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(ValueKey('rename-place-bridge-${place.id}')));
@@ -143,7 +143,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Varasto');
     await tester.tap(find.widgetWithText(FilledButton, 'OK'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Kotisilta: Varasto'), findsWidgets);
-    expect(find.textContaining('Kotisilta: Vrasto'), findsNothing);
+    expect(find.textContaining('kotisilta Varasto'), findsWidgets);
+    expect(find.textContaining('kotisilta Vrasto'), findsNothing);
   });
 }

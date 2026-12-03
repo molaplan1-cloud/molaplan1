@@ -637,16 +637,184 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s9eb77670df => 'unknown';
 
   @override
-  String get scb28b11e70 => 'New dashboard';
+  String get s0510ffc7e6 => 'Layout and presets';
 
   @override
-  String get s1f9799af4e => 'e.g. Cottage';
+  String get sb5ae2cc1b7 => 'Templates and look';
 
   @override
-  String get s3a13f9d077 => 'Rename dashboard';
+  String get s3b833041db =>
+      'Templates with live previews, colours, card style and full screen.';
 
   @override
-  String get sa5bf37213b => 'Delete dashboard?';
+  String get sf43df605ca => 'Ready-made layouts';
+
+  @override
+  String get s45271e0df8 => 'Recommended layout';
+
+  @override
+  String get sdef003b842 =>
+      'Fit card sizes to their content. Cards and their order stay the same.';
+
+  @override
+  String get s8f51e68807 => 'Compact control panel';
+
+  @override
+  String get s58fe624e8c =>
+      'Smaller controls with important measurements and charts kept wide.';
+
+  @override
+  String get s49aafd1d9e => 'Showcase dashboard';
+
+  @override
+  String get s08c22b29f5 => 'Large weather, camera, energy and chart cards.';
+
+  @override
+  String get sd0a7799ef7 => 'Card arrangement';
+
+  @override
+  String get sc3b95c4a78 => 'Horizontal stack';
+
+  @override
+  String get saa8dbc54b6 => 'Vertical stack';
+
+  @override
+  String get sb8ef66c33e => 'Grid';
+
+  @override
+  String get s5aaf012537 => 'Cards side by side. Scroll the row horizontally.';
+
+  @override
+  String get s3d0c0fd070 =>
+      'One card per row. Easy to read on phones and tablets.';
+
+  @override
+  String get sa8d5abe27a => 'Cards flow into rows to fit the screen.';
+
+  @override
+  String get sbc425a54b7 =>
+      'Layout applied. You can move and resize cards in this view.';
+
+  @override
+  String get s7c2c0a1399 => 'Add room';
+
+  @override
+  String get sefe12e13dd => 'e.g. Living room or kitchen';
+
+  @override
+  String get s9343a762d5 => 'New place';
+
+  @override
+  String get s670987917b => 'e.g. Home, Cottage or Warehouse';
+
+  @override
+  String get s2dedf0194b => 'Rename place';
+
+  @override
+  String sc5f6613141(String p0) {
+    return 'The place is now called: $p0';
+  }
+
+  @override
+  String get sfac47eec9b => 'This home bridge is not on the account.';
+
+  @override
+  String get s2dcc20cd68 => 'Rename home bridge';
+
+  @override
+  String get s0043037af2 => 'e.g. Warehouse bridge';
+
+  @override
+  String sfef1f4b6eb(String p0) {
+    return 'This only changes the home bridge\'s name. To rename the place \"$p0\", use the menu: Rename place.';
+  }
+
+  @override
+  String s63bfe449b0(String p0) {
+    return 'The home bridge is now called: $p0';
+  }
+
+  @override
+  String get s163234bfd1 => 'Unlink home bridge?';
+
+  @override
+  String get sdc37e547c8 =>
+      'The place, rooms and devices will remain. Remote control through this home bridge will be disconnected from this place.';
+
+  @override
+  String get s809d0eb368 => 'Cancel';
+
+  @override
+  String get s6bd5ef719c => 'Unlink';
+
+  @override
+  String get sa2729727cd => 'There are no home bridges on this account yet.';
+
+  @override
+  String get se316c06fbe => 'Choose this place’s home bridge';
+
+  @override
+  String get sda57de9408 => 'Current place';
+
+  @override
+  String get s81e03bb306 => 'Change this place’s home bridge?';
+
+  @override
+  String get s05812cbd24 =>
+      'The selected bridge will be assigned here. The current bridge will be unlinked; rooms and devices will remain.';
+
+  @override
+  String get s59a1439922 => 'Change';
+
+  @override
+  String get s3d14f5c9af => 'Move the home bridge?';
+
+  @override
+  String get s72f6e32de3 =>
+      'The home bridge will be linked here. The old place’s rooms and devices will remain.';
+
+  @override
+  String get s0f7b2c3387 => 'Move bridge';
+
+  @override
+  String get s9559e8d818 => 'Remove or move this place’s devices first.';
+
+  @override
+  String get sb4e09777fe => 'Delete place?';
+
+  @override
+  String get sc1845eb440 => 'Delete';
+
+  @override
+  String get s625e68a44c =>
+      'This place has devices. Move or remove them first.';
+
+  @override
+  String get s9870674404 => 'Where should the device be added?';
+
+  @override
+  String get s8d3da60113 => 'No home bridge';
+
+  @override
+  String get s426f2aa2a9 => 'Home bridge linked to this place';
+
+  @override
+  String get sb38b582dab => 'Home bridge';
+
+  @override
+  String get sdb19665380 => 'Which room should contain the device?';
+
+  @override
+  String get s0b2e9ee675 => 'Rename room';
+
+  @override
+  String get sc1714a3f0e => 'Add a room to this place first.';
+
+  @override
+  String get sc7208fd916 => 'Choose a room to edit';
+
+  @override
+  String get s4a56b76170 => 'Delete room?';
 
   @override
   String s10671afc00(String p0, String p1) {
@@ -654,30 +822,119 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sc1845eb440 => 'Delete';
-
-  @override
-  String s897761b5f4(String p0) {
-    return 'Dashboard \"$p0\" deleted';
+  String sf1ec3373f8(String p0) {
+    return 'Room \"$p0\" deleted';
   }
 
   @override
-  String get scc5cf9957d => 'Choose tile type';
+  String get safedc10c48 => 'All rooms';
+
+  @override
+  String get s987911fbe8 => 'Room options';
+
+  @override
+  String get s0569a8d840 => 'Delete room';
+
+  @override
+  String get s0aa0298041 => 'Add to this dashboard';
 
   @override
   String get s7cf6340503 => 'New device with ready tiles';
 
   @override
-  String get se6ca707cf3 => 'Easiest: Shelly, ESP32-CAM, Home Assistant…';
+  String get s6ccc421a91 => 'Find devices on your network or add a connection.';
 
   @override
-  String get s0789f5f14f => 'DASHBOARDS';
+  String get sb8939b24f1 => 'Add a card or service…';
 
   @override
-  String get sedb7b77645 => 'All';
+  String get s7ab9bb51d7 =>
+      'Heading, text, date, clock, weather, electricity price and other cards.';
+
+  @override
+  String get s050f388323 => 'Device card';
+
+  @override
+  String get sb58196ac96 => 'no home bridge';
+
+  @override
+  String get s2d48871069 => 'home bridge linked';
+
+  @override
+  String get s523188ecd8 => 'home bridge';
+
+  @override
+  String get sc52d434ee0 => 'rooms';
+
+  @override
+  String get s23baecde5b => 'devices';
+
+  @override
+  String get s9c1d839470 => 'through the bridge';
+
+  @override
+  String get s8ba049e95d => 'no place';
+
+  @override
+  String get s93b7a5a590 => 'Expand sidebar';
+
+  @override
+  String get sbb14cf86c8 => 'Collapse sidebar';
+
+  @override
+  String get s996225913a => 'PLACES';
+
+  @override
+  String get s752fce05a3 => 'All places';
+
+  @override
+  String get s4629a1695c => 'Menu';
+
+  @override
+  String get se6271a13a5 => 'Add devices to this place';
+
+  @override
+  String get s4079d62344 => 'Rename home bridge (bridge name only)';
+
+  @override
+  String get sd04d0c5e00 => 'Unlink home bridge';
+
+  @override
+  String get s6201e453a8 => 'Delete empty place';
+
+  @override
+  String get sa3870937a3 => 'SUMMARY';
+
+  @override
+  String get s3c7f9134ea => 'Places';
+
+  @override
+  String get sc58908eea2 => 'Rooms';
+
+  @override
+  String get sdd571b590b => 'Devices';
+
+  @override
+  String get sab1c3db144 => 'Cards';
+
+  @override
+  String get sf39bff5a77 => 'HOME BRIDGES';
+
+  @override
+  String get s2d9a143578 =>
+      'No home bridges. A home bridge is a device that controls your home remotely – it is not a place.';
+
+  @override
+  String get s2acab0eccd => 'Done';
+
+  @override
+  String get sd44c35f2c1 => 'Add a place';
 
   @override
   String get s78d94155f1 => 'Connections';
+
+  @override
+  String get s49de879696 => 'Energy';
 
   @override
   String get se9ca7cb470 => 'Automations';
@@ -686,28 +943,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s798f7b2876 => 'Smart heating';
 
   @override
-  String get s356d822497 => 'off';
-
-  @override
   String get s41bb837a83 => 'Notifications and reminders';
 
   @override
-  String get s49de879696 => 'Energy';
+  String get s2b6f77fa62 => 'Logs and trends';
 
   @override
   String get s1da81fd6c3 => 'Settings';
 
   @override
+  String get s0dd3c31c39 => 'This place has no rooms yet.';
+
+  @override
   String get s59622d792b => 'Rename';
 
   @override
-  String get sfb3e3c456c => 'Delete dashboard';
-
-  @override
-  String get s2acab0eccd => 'Done';
-
-  @override
-  String get s187d328bb1 => 'Edit';
+  String get sddb03e2dc9 => 'Edit room';
 
   @override
   String get s71af34b8e9 => 'Empty dashboard';
@@ -717,13 +968,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your device tiles appear here: temperatures, switches, cameras and shortcuts. Start by adding a device.';
 
   @override
-  String get s4229fb4103 => 'Add your first device';
+  String get sf806d71a4a => 'Add a device or card';
 
   @override
-  String get s41c3cebc48 => 'Add device';
-
-  @override
-  String get s147f47be4c => 'Add a tile';
+  String get sbe81083b31 => 'Card options';
 
   @override
   String get sf67e0d5752 => 'Delete tile?';
@@ -732,6 +980,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String s97f46743e0(String p0) {
     return 'Tile \"$p0\" deleted';
   }
+
+  @override
+  String get sb727b512bb => 'Card';
+
+  @override
+  String get scdb37d7c2d => 'Move up';
+
+  @override
+  String get sf307048730 => 'Move down';
+
+  @override
+  String get s50d6f0a49a => 'Card look';
+
+  @override
+  String get s9eba4fc115 => 'Delete card';
 
   @override
   String get sbeef9a7f21 => 'Move';
@@ -755,9 +1018,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s750ed8d878 => 'Lightness';
 
   @override
-  String get s809d0eb368 => 'Cancel';
-
-  @override
   String get sa39e78050c => 'Choose';
 
   @override
@@ -778,11 +1038,63 @@ class AppLocalizationsEn extends AppLocalizations {
       'Electricity price, weather, camera, gauge, notification or command – no new device needed.';
 
   @override
+  String get sa8998ed3d1 => 'Ready-made template';
+
+  @override
+  String get s2666cbb0d7 =>
+      'Home, energy, wall panel, cameras… Live preview that fills itself with your devices.';
+
+  @override
   String get s1b359d69e2 => 'Create automation';
 
   @override
   String get sf00aa23cf6 =>
       'When… if… do: lights at sunset, a leak alert, the cheapest hours, scripts and scenes.';
+
+  @override
+  String get s5f834e4528 => 'Add a card to the dashboard';
+
+  @override
+  String get s1b1b0241ce => 'Heading';
+
+  @override
+  String get s34900f9d58 => 'Text';
+
+  @override
+  String get s9b3cf7d503 => 'Picture';
+
+  @override
+  String get s06778e7866 => 'Calendar';
+
+  @override
+  String get sea20bbd75c => 'Map';
+
+  @override
+  String get sff11f5be29 => 'Date';
+
+  @override
+  String get s802a34b55c => 'Clock';
+
+  @override
+  String get saec341187a => 'Big clock';
+
+  @override
+  String get safd53f8d13 => 'Status row';
+
+  @override
+  String get s176ffe98f2 => 'Quick buttons';
+
+  @override
+  String get s6f1f6c465e => 'Task list';
+
+  @override
+  String get sc29c33cc64 => 'Entities';
+
+  @override
+  String get s6d7039294f => 'Entity filter';
+
+  @override
+  String get s9684286457 => 'Conditional';
 
   @override
   String get s3c98732a8c => 'Gauge';
@@ -1162,6 +1474,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s9773c92c92 => 'Energy and costs';
+
+  @override
+  String get s16d0370c48 => 'Place';
 
   @override
   String get s43dead6994 => 'Electricity contract';
@@ -2074,10 +2389,371 @@ class AppLocalizationsEn extends AppLocalizations {
       'The bridge is now joining the home Wi-Fi (light on with a short dip every 3 s when connected). Switch the phone back to the home Wi-Fi or mobile data – Remote access shows the bridge status.';
 
   @override
-  String get s876c7230a2 => 'Add a device';
+  String get s87ce497eac => 'Edit this card';
+
+  @override
+  String get s0e983683f1 => 'State, icons and other card settings.';
+
+  @override
+  String get s0d83798030 => 'Size';
+
+  @override
+  String get s32f2db394b => 'Size and placement';
+
+  @override
+  String get sa611d704ae =>
+      'Choose the width and height. Drag the card to move it.';
+
+  @override
+  String get sdf586580b0 => 'Choose how to display this measurement.';
+
+  @override
+  String get se5a46817ee => 'Number';
+
+  @override
+  String get s6f29aeb685 => 'Trend';
+
+  @override
+  String get scf5b7d1c37 => 'Gauge and trend';
+
+  @override
+  String get s8a36cc993d => 'Ring';
+
+  @override
+  String get sd9c589148f => 'Big number';
+
+  @override
+  String get sc36b460058 => 'Add another card for this device';
+
+  @override
+  String get s49f6114018 => 'State text';
+
+  @override
+  String get s1736bf06f6 => 'Shows the device state as text and an icon.';
+
+  @override
+  String get sa21aa593b8 => 'state';
+
+  @override
+  String get s4bf8791284 => 'Button (toggle state)';
+
+  @override
+  String get sc98cc5e33b => 'Adds a separate button that controls this device.';
+
+  @override
+  String get sf29cd3eaa4 => 'button';
+
+  @override
+  String get sc14dfdfaa1 => 'Brightness slider';
+
+  @override
+  String get s9ae6f25c47 => 'Adds a separate 0–100% control.';
+
+  @override
+  String get see129fb410 => 'brightness';
+
+  @override
+  String get s0e71fc2b06 => 'Add a temperature card';
+
+  @override
+  String get se8d0594cf3 => 'Temperature as a number';
+
+  @override
+  String get s2b3ed70d59 => 'Temperature gauge';
+
+  @override
+  String get s4cc73af255 => 'Temperature trend';
+
+  @override
+  String get s68e711123b => 'temperature';
+
+  @override
+  String get sfcf397aed6 => 'Setpoint slider';
+
+  @override
+  String get s6783b93af0 =>
+      'Adds a separate control for the thermostat target temperature.';
+
+  @override
+  String get s074c11eb1a => 'setpoint';
+
+  @override
+  String get sbbae3e9119 => 'Edit current group';
+
+  @override
+  String get s621155365f => 'Group this tile';
+
+  @override
+  String get s99d0e5d45e =>
+      'You can add other devices from this view to the group.';
+
+  @override
+  String get sfeab9bd26f => 'Width';
+
+  @override
+  String get s58be670598 => 'Height';
+
+  @override
+  String get s3af8f69bec =>
+      'Build a polished dashboard in a few taps. Fine tuning is under Advanced.';
+
+  @override
+  String get s5d5b7a7865 => 'Start from a template';
+
+  @override
+  String get sd91987c7bf =>
+      'Pick from live previews: fills itself with your own devices.';
+
+  @override
+  String get sc605f69b7e => 'Change this room’s look';
+
+  @override
+  String get s98fe61737b =>
+      'Colours, card style, corners, text size, background and placement.';
+
+  @override
+  String get s83cd41be78 => 'Account look (all devices)';
+
+  @override
+  String get s0966c6803e =>
+      'The same palette and card style on web, Windows and Android. A device can opt out under Advanced.';
+
+  @override
+  String get s334f15666a => 'Full screen (kiosk)';
+
+  @override
+  String get s32b09cc152 =>
+      'Hides the menus and keeps the screen on – for a wall-mounted screen.';
+
+  @override
+  String get s08b250f013 => 'Choose a look';
+
+  @override
+  String get se6ea20d174 =>
+      'The look is saved to your account and is the same on web, Windows and Android. Your cards and devices stay as they are. You can change or reset it later under Templates.';
+
+  @override
+  String get s35e8cce8a9 => 'Default';
+
+  @override
+  String get s2b8a2754c6 => 'Theme';
+
+  @override
+  String get sa7a94cd533 => 'See the templates';
+
+  @override
+  String get s4b0709973b =>
+      'No matching devices yet – the clock and headings appear now, the rest fills in as you add devices.';
+
+  @override
+  String s62ab60cf57(String p0) {
+    return '$p0 cards fill from your devices.';
+  }
+
+  @override
+  String get sce2a4169f2 => 'Missing';
+
+  @override
+  String get s13a592f2c3 =>
+      'Pick a template. It fills itself with your own devices and your current rooms stay as they are – a new room is made next to them. You can change everything afterwards.';
+
+  @override
+  String get s0c6042ebc3 => 'The previews show sample data.';
+
+  @override
+  String s61859b5c6b(String p0, String p1) {
+    return 'Room “$p0” created. $p1';
+  }
+
+  @override
+  String get s1e155c9f4a => 'Preview';
 
   @override
   String get s3d00dee1a9 => 'Use';
+
+  @override
+  String s9e3b13b908(String p0) {
+    return 'Look applied to “$p0”. Your cards stayed.';
+  }
+
+  @override
+  String get s4327426482 =>
+      'Tip: turn on Full screen mode (from the Templates and look menu).';
+
+  @override
+  String get s12a7d631af => 'Look';
+
+  @override
+  String get s736bfe48bd => 'Reset to the template’s look';
+
+  @override
+  String get s960e534e26 => 'Room name';
+
+  @override
+  String get s137d2414f1 => 'Create a room from this template';
+
+  @override
+  String get s10fa3c75b9 => 'Use only the look on the current room';
+
+  @override
+  String get sf6650a6f49 =>
+      'Devices are copied into the new room. Your current rooms stay as they are.';
+
+  @override
+  String s4cc7f200ab(String p0) {
+    return 'Fills with your devices: $p0 cards';
+  }
+
+  @override
+  String get sa29f8fdf1a => 'Fills in once you add devices';
+
+  @override
+  String get s33805ca8c2 => 'Not found yet (left out neatly)';
+
+  @override
+  String get sb6c23efd84 => 'Colours';
+
+  @override
+  String get s5f3f56b6a8 => 'Card style';
+
+  @override
+  String get s1925f3d1d5 => 'Corner radius';
+
+  @override
+  String get s5a62edb2fb => 'Text size';
+
+  @override
+  String get sb81e7ad734 => 'Background';
+
+  @override
+  String get sdde5f9f6ff => 'Second colour';
+
+  @override
+  String get s31e42be887 => 'Card placement';
+
+  @override
+  String get s482886fc26 =>
+      'This look is saved to your account and is the same on web, Windows and Android. A room with its own look keeps it.';
+
+  @override
+  String get s956bbb8fef =>
+      'This device does not follow the account’s look: this look applies to this device only.';
+
+  @override
+  String get sff68b14a4c =>
+      'Changes are saved right away. The preview uses sample data and your room’s card sizes.';
+
+  @override
+  String get s62b311acf4 => 'Reset to the app’s own look';
+
+  @override
+  String get s0a39287d95 => 'Account look';
+
+  @override
+  String get s492c38d912 => 'This device’s look';
+
+  @override
+  String get sbd3047cec9 => 'Export the whole room (JSON)';
+
+  @override
+  String get s1e3313cffd => 'Export the look (JSON)';
+
+  @override
+  String get s21a2c0c187 => 'Copied to the clipboard.';
+
+  @override
+  String get sef51ab9e52 => 'Import JSON';
+
+  @override
+  String get sc5e36d2efb =>
+      'Paste a look or a whole room you exported earlier. A look replaces this room’s look; a whole room becomes a new room.';
+
+  @override
+  String get s8c4b5fe9c4 => 'Paste from clipboard';
+
+  @override
+  String get s580678cb10 => 'Import';
+
+  @override
+  String s991dd5ff32(String p0) {
+    return 'Room “$p0” imported.';
+  }
+
+  @override
+  String get s3299f60275 => 'Look imported.';
+
+  @override
+  String get sa602f7c6dd => 'Exact sizes, colour values, export and import';
+
+  @override
+  String get s81135bbda8 => 'Follow the account’s look';
+
+  @override
+  String get se6fec53577 =>
+      'Off: this device uses its own look and does not change the look on your other devices.';
+
+  @override
+  String get s6c4f4bbf33 => 'Columns';
+
+  @override
+  String get s38ad0fcd4c => 'automatic';
+
+  @override
+  String get s56f6fea903 => 'Gap between cards';
+
+  @override
+  String get s7f34dfdb35 => 'Widest content';
+
+  @override
+  String get s0b4233ac5b => 'whole screen';
+
+  @override
+  String get sc217dce30c => 'Accent colour';
+
+  @override
+  String get sfa0d6d6033 => 'Background colour (Colour / Gradient only)';
+
+  @override
+  String get s2e0b3ab4c7 => 'Second gradient colour';
+
+  @override
+  String get s884e3296e0 => 'Start room on this device';
+
+  @override
+  String get s665b22e6c1 => 'The app opens in this room.';
+
+  @override
+  String get sb2d3c306ef => 'Copy this room';
+
+  @override
+  String get s03697b3c59 => '(copy)';
+
+  @override
+  String s589555496e(String p0) {
+    return 'Room copied: $p0.';
+  }
+
+  @override
+  String get sf4f8de13a4 => 'Export look';
+
+  @override
+  String get sb126a6d99e => 'Export whole room';
+
+  @override
+  String get sba2d45dcd4 => 'Use in all rooms';
+
+  @override
+  String get s6190bcdf81 => 'Use this look in all rooms?';
+
+  @override
+  String get s361adc8b9c =>
+      'Every room’s current look is replaced by this one. Cards do not change.';
+
+  @override
+  String get s9033564447 => 'Exports never contain passwords or credentials.';
+
+  @override
+  String get s876c7230a2 => 'Add a device';
 
   @override
   String get sa252f06bff =>
@@ -2085,6 +2761,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s5b3b5e5a24 => 'Search brand or device (e.g. Shelly, Hue, IKEA)';
+
+  @override
+  String get s8dd653c36b => 'Cloud services';
 
   @override
   String get sa427be10c9 => 'Find and connect automatically';
@@ -2171,6 +2850,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String s2967a37e01(String p0, String p1) {
     return 'Found: $p0 – $p1';
   }
+
+  @override
+  String get scaaedab161 => 'WebSocket port (1–65535)';
 
   @override
   String get s43370d968c => 'Fill in first';
@@ -2371,6 +3053,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Status, power, volume, mute, channels and playback as tiles and for automations – straight over the home network, no cloud and no Home Assistant. Android TV and Google TV: Chromecast (status and volume) or the remote (keys, channels, power).';
 
   @override
+  String get s4719631e05 =>
+      'This place has no home bridge: the device search uses this device\'s network. Cloud services (e.g. Shelly Cloud) work without a bridge.';
+
+  @override
+  String sf10f0b296e(String p0) {
+    return 'Home bridge:  – the device search also uses its network. Cloud services (e.g. Shelly Cloud) work without a bridge too.';
+  }
+
+  @override
+  String get se79e1eec0c => 'Adding to';
+
+  @override
   String get sca7e088857 => 'Electricity price';
 
   @override
@@ -2387,6 +3081,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sf80835a318 => 'Arrival (pre-heating)';
+
+  @override
+  String get s49e6af4fbd => 'Disarmed';
+
+  @override
+  String get sa48db2703f => 'Exit delay';
+
+  @override
+  String get s93b4695981 => 'Armed';
+
+  @override
+  String get sc695541f87 => 'Armed at home';
+
+  @override
+  String get sfcf7462d8b => 'Entry delay';
+
+  @override
+  String get s8d06ee5308 => 'Alarm';
+
+  @override
+  String get sa0c950bdca => 'Not responding';
+
+  @override
+  String get s9ce4e475fb => 'Disarmed';
+
+  @override
+  String get sf9c660f557 => 'Armed away';
+
+  @override
+  String get scc78a71d8e => 'Armed home';
+
+  @override
+  String get s04c29353fd => 'Armed night';
+
+  @override
+  String get s6e0096dc47 => 'Vacation';
+
+  @override
+  String get se930850823 => 'Custom bypass';
 
   @override
   String get s9a37dbb58a => 'tomorrow';
@@ -2533,7 +3266,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s38ac222392 => 'Value';
 
   @override
-  String get sa8e43f2b0e => 'Offline';
+  String get sdd1132ae66 =>
+      'Notify when the measurement rises above or falls below a limit.';
+
+  @override
+  String get s9f05739709 => 'Notify when state is';
 
   @override
   String get s65f512f499 => 'When offline for';
@@ -2585,7 +3322,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s7a09198c53 => '5 (also in quiet hours)';
 
   @override
-  String get se8e58d6206 => 'Not again within';
+  String get s8bb220bd89 => 'Limit repeated notifications';
+
+  @override
+  String get s72611e83a1 =>
+      'Off by default; every new state change is reported.';
+
+  @override
+  String get s5e7f36017a => 'Wait before repeating the same notification';
+
+  @override
+  String get s5db2bfe470 => 'State changes are still reported immediately.';
 
   @override
   String get s7d773a4dc9 => 'Not before';
@@ -3004,6 +3751,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get se893c16dba => 'Log / trend';
 
   @override
+  String get s459297a847 => 'Card style and groups';
+
+  @override
   String get s46d0983ce8 => 'Add to home screen';
 
   @override
@@ -3028,7 +3778,88 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sfb1a18d11f => 'Refresh';
 
   @override
+  String get s723b55b036 => 'Add another room or area to this place first.';
+
+  @override
+  String get sd829c1a6a6 => 'Move to room or area';
+
+  @override
+  String sc4aba195b6(String p0) {
+    return 'Device moved to $p0.';
+  }
+
+  @override
+  String get s4729724405 => 'Edit this card to add tasks.';
+
+  @override
+  String get s5f03cc5d83 => 'Edit the card to add an image URL.';
+
+  @override
+  String get sfe4dbbafc2 => 'The image URL is invalid.';
+
+  @override
+  String get s218225f47e => 'The image could not be loaded.';
+
+  @override
+  String get sc5e1f66b16 => 'Open link';
+
+  @override
+  String get sd55fd2eeea => 'Image';
+
+  @override
+  String get secbf1ba9ed => 'Edit this card and enter a valid page address.';
+
+  @override
+  String get s7addcb5fae => 'The page opens in a browser in the app.';
+
+  @override
+  String get s02eab40b60 => 'Open page in browser';
+
+  @override
+  String get s8ca6c020d1 =>
+      'Edit this card to add events. Home Assistant calendars are not imported here automatically yet.';
+
+  @override
+  String get s8eb9398d15 => 'Edit this card and add location coordinates.';
+
+  @override
+  String get sc44667a870 => 'The map opens in a browser in the app.';
+
+  @override
+  String get s34ba4b8f79 => 'Open map';
+
+  @override
+  String get s9930a72f1e => 'Edit this card and choose devices to show.';
+
+  @override
+  String get seb538f6048 => 'None of the selected devices are on.';
+
+  @override
+  String get sd87a333062 => 'None of the selected devices are off.';
+
+  @override
+  String get sd298cecc7c => 'Edit this card and choose devices.';
+
+  @override
+  String get s33a927ac5a => 'Edit this card and choose buttons.';
+
+  @override
+  String get s285003d742 => 'Edit this card to add cards to the group.';
+
+  @override
   String get sbb9e9b1229 => 'Enter PIN';
+
+  @override
+  String get s243ba3c098 => 'Device menu';
+
+  @override
+  String get s240e177b63 => 'Move to room/area';
+
+  @override
+  String get s5b1d3bce4d => 'Via home bridge';
+
+  @override
+  String get s3ad52b09d2 => 'Bridge';
 
   @override
   String get se38a9bb2ed => 'Last';
@@ -3481,9 +4312,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sfe54134176 => 'All devices';
 
   @override
-  String get s23baecde5b => 'devices';
-
-  @override
   String get s776f46ed8d => 'control + settings';
 
   @override
@@ -3759,6 +4587,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sfee2ce49ea => 'status removed';
 
   @override
+  String get s187d328bb1 => 'Edit';
+
+  @override
   String get s3ecd52ffc6 => 'Applications';
 
   @override
@@ -3792,12 +4623,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sceafe9ce2a => 'The file is not a picture';
-
-  @override
-  String get s12a7d631af => 'Look';
-
-  @override
-  String get s0d83798030 => 'Size';
 
   @override
   String get s64c916e299 => 'Small';
@@ -3904,6 +4729,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The camera does not know this video address (RTSP 404). Add the camera again or type the RTSP address by hand.';
 
   @override
+  String get s86a169b9cb =>
+      'The camera answered but rejected this RTSP resource (454). Check that the main-stream URL matches the camera brand and model, and that the RTSP login comes from the camera settings.';
+
+  @override
   String s4c88b1dfe4(String p0) {
     return 'The camera answered, but the video could not be played$p0. Try again; if it keeps failing, see the technical details.';
   }
@@ -3956,6 +4785,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s7172c54c2c => 'Keeps the temperature at the set value.';
+
+  @override
+  String get s533b403dfb => 'No new device tiles were found in this room.';
+
+  @override
+  String s0e1e53f9f2(String p0) {
+    return '$p0 device tiles added to the group.';
+  }
+
+  @override
+  String get s6ec426599a => 'Add a group inside this card';
+
+  @override
+  String get s87d4cb2147 => 'Choose devices for this group next.';
+
+  @override
+  String get s95be4c3881 => 'Entity list';
+
+  @override
+  String get s71dfc6f503 => 'Group changes were discarded.';
+
+  @override
+  String get sfa7ae0350a => 'Check the image and link web addresses.';
+
+  @override
+  String get s575f2d0dfc =>
+      'Enter a valid http or https address for the iFrame card.';
+
+  @override
+  String get s8c5a5c9cc5 =>
+      'Enter valid latitude and longitude (latitude −90…90, longitude −180…180).';
+
+  @override
+  String get sde31f041ab => 'Enter each event as YYYY-MM-DD | event name.';
+
+  @override
+  String get sb7bb85bc5e => 'Choose at least one device or tile for this card.';
+
+  @override
+  String get s1937c23af5 => 'Choose a device and state for the condition.';
 
   @override
   String get s4b9bb0710d => 'Fix the colour range limits before saving.';
@@ -4021,13 +4890,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s0483226428 => 'Choose a temperature sensor';
 
   @override
-  String get sfeab9bd26f => 'Width';
+  String get sf78aafd0ec => 'State names';
 
   @override
-  String get s58be670598 => 'Height';
-
-  @override
-  String get sd7314e8237 => 'Display';
+  String get s4aae179c52 => '0=Off;1=Home;2=Away';
 
   @override
   String get s1c72b8c56a => 'Trend length';
@@ -4084,9 +4950,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s4f7007db78 => 'Value names';
 
   @override
-  String get s4aae179c52 => '0=Off;1=Home;2=Away';
-
-  @override
   String get s0c12fda7ca => 'Toggle commands';
 
   @override
@@ -4120,6 +4983,240 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sdaef43c622 => 'Ask for confirmation';
+
+  @override
+  String get s3342dd4e1e => 'New card';
+
+  @override
+  String get s1414be92a7 => 'Edit card';
+
+  @override
+  String get sa42850b689 => 'Heading card';
+
+  @override
+  String get s2f8764bd53 => 'Text card';
+
+  @override
+  String get sa5f6aa94e9 => 'Picture card';
+
+  @override
+  String get s81d473206e => 'Calendar card';
+
+  @override
+  String get s785c5b03d1 => 'Map card';
+
+  @override
+  String get sa126afb25b => 'Date card';
+
+  @override
+  String get s607e2035f3 => 'Clock card';
+
+  @override
+  String get sd98ddbc81f => 'Task list card';
+
+  @override
+  String get s91fdb9d7aa =>
+      'Shows a heading among the room’s devices and cards.';
+
+  @override
+  String get s6b59142ac0 =>
+      'Write a note or instructions for this room. You can use **bold** text and - list items.';
+
+  @override
+  String get se25e1a6068 =>
+      'Show an image from a web address. The link is optional; the accessible name describes the image to screen readers.';
+
+  @override
+  String get s366ff7c3a2 =>
+      'The page is embedded in the web version. The PC and Android apps open it in a browser. Some sites block embedding.';
+
+  @override
+  String get s63e9ae10d5 =>
+      'Add dated events here. This is a Molaplan event list; Home Assistant calendars are not imported automatically yet.';
+
+  @override
+  String get s37c0788d90 =>
+      'Show an OpenStreetMap from coordinates. Tapping opens the map in a browser.';
+
+  @override
+  String get s5d58bb825d => 'The date updates automatically.';
+
+  @override
+  String get sbe8755e935 => 'The time updates automatically.';
+
+  @override
+  String get se0221dcc14 =>
+      'A large time, date and greeting that fill the card. Made for a wall display.';
+
+  @override
+  String get s7411c25e10 =>
+      'Choose devices whose state is shown side by side in one row.';
+
+  @override
+  String get sd20542d7d0 =>
+      'Choose switches, lights and buttons shown as large quick buttons.';
+
+  @override
+  String get s2f2c7b394d =>
+      'Edit task names here. Completed tasks are saved and sync to your other devices.';
+
+  @override
+  String get sfb9c06052c =>
+      'Choose the devices for this group. Only selected devices move into this row; the rest of the dashboard stays as it is.';
+
+  @override
+  String get s13996c0f8d =>
+      'Choose the devices for this group. Only selected devices move into this column; the rest of the dashboard stays as it is.';
+
+  @override
+  String get s1a55230944 =>
+      'Choose the devices for this group. Only selected devices move into this grid; the rest of the dashboard stays as it is.';
+
+  @override
+  String get s8487203578 =>
+      'Show the selected devices and their states in a compact list. Only selected devices appear in this card.';
+
+  @override
+  String get sc2f02e074c =>
+      'Choose devices and show only those that are on, off, or all of them. The filter updates live.';
+
+  @override
+  String get sc61c1e8420 =>
+      'Choose a device whose state controls visibility, then the cards shown only while the condition matches.';
+
+  @override
+  String get s8a71ba16ad => 'Show the date';
+
+  @override
+  String get s9a903f3931 => 'Show a greeting (good morning…)';
+
+  @override
+  String get s9471ee2f20 => 'Show seconds';
+
+  @override
+  String get s068aaad7a3 => 'Show devices whose state is';
+
+  @override
+  String get s0872515cb6 =>
+      'Devices without a state appear only when All is selected.';
+
+  @override
+  String get se755440f73 => 'Condition device';
+
+  @override
+  String get s0990eb3da4 => 'Choose a device from this dashboard';
+
+  @override
+  String get sd435a92e94 => 'Which device state should be checked?';
+
+  @override
+  String get s32c0e8f31f => 'On / active';
+
+  @override
+  String get s7497a33f14 => 'Off / clear';
+
+  @override
+  String get s36f099fbcd => 'Equals';
+
+  @override
+  String get s884c36960c => 'Exact device state';
+
+  @override
+  String get sb6ee8e8ad3 =>
+      'Enter the raw device state, e.g. armed_away or 23.5.';
+
+  @override
+  String get s1d8e549e3b => 'Cards in this group';
+
+  @override
+  String get s50fae78dc2 => 'Choose cards or add a new one.';
+
+  @override
+  String get sc1950a9c6d => 'Choose cards for this group';
+
+  @override
+  String s50966c9ea0(String p0) {
+    return '$p0 cards · Edit group contents';
+  }
+
+  @override
+  String get s91497b0d2a => 'Find and add a device';
+
+  @override
+  String get s090711d932 => 'Add a card to this group';
+
+  @override
+  String get s47561abf6a => 'Add a grid or stack';
+
+  @override
+  String get s5afe0c19a3 => 'Image URL';
+
+  @override
+  String get sfec9f6c969 =>
+      'The image must be reachable over the network from this device.';
+
+  @override
+  String get s2fa67dc86b => 'Tap link (optional)';
+
+  @override
+  String get sddfc724cfd => 'Tapping the image opens this address.';
+
+  @override
+  String get sb61d806368 => 'Accessible image name';
+
+  @override
+  String get s83d03aa9f1 =>
+      'Briefly describe the image. The card title is used if this is empty.';
+
+  @override
+  String get s09a3a9aab6 => 'Preview';
+
+  @override
+  String get s020f3107b4 => 'Page URL';
+
+  @override
+  String get s221e2d1e6b => 'Only http and https addresses are allowed.';
+
+  @override
+  String get s3509346d34 => 'Location coordinates';
+
+  @override
+  String get s268d0aa174 => 'Latitude';
+
+  @override
+  String get sb52bd4b04a => 'Longitude';
+
+  @override
+  String get s8136103ea0 =>
+      'You can get coordinates from a map service. The location is not inferred from a device.';
+
+  @override
+  String get sf38dea1121 => 'Events';
+
+  @override
+  String get sfc8151ffc9 =>
+      'One event per line in the format YYYY-MM-DD | name.';
+
+  @override
+  String get se3f47dac5d => 'Write here…';
+
+  @override
+  String get s65bddc5f96 =>
+      'Add tasks here. You can mark them complete later on the dashboard.';
+
+  @override
+  String s8a313cdd8b(String p0) {
+    return 'Task $p0';
+  }
+
+  @override
+  String get s8ff25496d5 => 'Remove task';
+
+  @override
+  String get s8a4fed9a1e => 'Add task';
+
+  @override
+  String get s98a57ce525 => 'Enter an image URL to preview it.';
 
   @override
   String get s8daad6220b => 'Power use';
@@ -4168,6 +5265,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s77d2309fd5 => 'Delay before (ms)';
+
+  @override
+  String get sd7314e8237 => 'Display';
 
   @override
   String get sc18ac46162 => 'Bars';
@@ -4279,9 +5379,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sd6c2de0256 => 'Horizontal';
 
   @override
-  String get sb8ef66c33e => 'Grid';
-
-  @override
   String get s0bee1b8ed3 => 'Value scale';
 
   @override
@@ -4316,6 +5413,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s25d9db075e => 'Own limits and colours: Settings → Advanced.';
+
+  @override
+  String get sdfaa19b672 => 'Icons for each state';
+
+  @override
+  String get s3a5cf8303d =>
+      'Choose an icon for each named state. An empty choice uses the tile’s main icon.';
 
   @override
   String get s90b5b7e33f => 'Colour ranges';
@@ -4388,6 +5492,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s3d29895a40 => 'Start the survey';
 
   @override
+  String get sa3a093e55e => 'Heating';
+
+  @override
   String get sb0d738492d => 'Fireplace mode on';
 
   @override
@@ -4405,8 +5512,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s035459d8bb => 'Heating follows price and weather';
 
   @override
-  String get sbde5e80158 =>
-      'Needs a home bridge: set up remote access on a device at home (Settings → Remote access).';
+  String get se5c221a74e =>
+      'Schedules need a home bridge or another always-on controller. The heating device can be elsewhere if it is reachable through its cloud service or a remote address.';
 
   @override
   String get s830cace8fe => 'Update the home bridge (needs Molaplan 0.10.0).';
@@ -4731,9 +5838,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'You can change the method and numbers later on the device page under Advanced.';
 
   @override
-  String get sa3a093e55e => 'Heating';
-
-  @override
   String get s1706667040 => 'House';
 
   @override
@@ -4791,6 +5895,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s456d234874 => '(device missing)';
 
   @override
+  String get s356d822497 => 'off';
+
+  @override
   String get sf3779b50c6 => 'on';
 
   @override
@@ -4826,6 +5933,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sf313d41761 => 'daylight';
+
+  @override
+  String get s21ab4b1ff6 => 'twilight or dark';
+
+  @override
+  String get se2b3e45118 => 'dark';
+
+  @override
   String get s835865fd04 => 'Templates';
 
   @override
@@ -4837,16 +5953,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s8039add5ed => 'Untitled';
 
   @override
+  String get s2b5f912dd7 => 'Only when';
+
+  @override
   String get sf2d3a43ee8 => 'No runs yet.';
 
   @override
+  String get s239b53b6c1 => 'When should the lights turn off?';
+
+  @override
+  String get sea73c312ec => 'After no motion has been detected for this long.';
+
+  @override
+  String get s1153df3d03 => 'Delay';
+
+  @override
+  String get saf195fb69e => 'seconds';
+
+  @override
+  String get sffb2774a57 => 'minutes';
+
+  @override
+  String get sd62c460e3d => 'Continue';
+
+  @override
   String get s5c7338ab38 => 'Ready-made automations';
+
+  @override
+  String get s9571e8c86a => 'Add a motion sensor to a room first.';
+
+  @override
+  String get s5882f735d9 => 'Choose a motion sensor';
+
+  @override
+  String get saf8ba8d406 => 'Add a controllable light first.';
+
+  @override
+  String get sdd5067e1a0 => 'Choose the lights to turn on';
 
   @override
   String get sa50094ffdb => 'Choose the grid power (+import / −export)';
 
   @override
   String get s3cc31bcfdc => 'Choose the charger (charging on/off)';
+
+  @override
+  String get s5b70766557 =>
+      'No heating on/off control was found. Add or rename a heating control tile first.';
 
   @override
   String get s73a65d7dff => 'Choose the devices';
@@ -4893,9 +6046,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s0b70275d6c => 'Notify when this automation runs';
-
-  @override
-  String get s35e8cce8a9 => 'Default';
 
   @override
   String get s4c4ab28899 => 'Test now';
@@ -4955,6 +6105,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sbfd08915bd => 'off / calm';
+
+  @override
+  String get s1e8e1304db => 'Keep this state for this long before triggering.';
 
   @override
   String get s0aaa16b331 => 'Time (HH:MM)';
@@ -5038,9 +6191,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sd7232b8464 => 'Cheapest hours / day';
 
   @override
-  String get se2b3e45118 => 'dark';
-
-  @override
   String get s709da04ca2 => 'light';
 
   @override
@@ -5081,9 +6231,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s4f330bfcfb => '(no scripts)';
-
-  @override
-  String get s34900f9d58 => 'Text';
 
   @override
   String get s3c2ee8fe0d => '{summary} = weather, price and home state';
@@ -5487,9 +6634,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'All current connections and dashboards are replaced by the file contents.';
 
   @override
-  String get s580678cb10 => 'Import';
-
-  @override
   String get s5f2ec17730 => 'Configuration imported';
 
   @override
@@ -5517,9 +6661,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s08d62fd281 => 'Appearance';
-
-  @override
-  String get s2b8a2754c6 => 'Theme';
 
   @override
   String get s79f67deb42 => 'Light';
@@ -5596,9 +6737,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sc84689a549 => 'Devices and integrations';
-
-  @override
-  String get s2b6f77fa62 => 'Logs and trends';
 
   @override
   String get sca4c8b88b7 => 'Home Assistant: add devices';
@@ -5925,16 +7063,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'At home Molaplan talks to your devices directly, elsewhere encrypted through your home bridge. Nothing to set up on the router.';
 
   @override
-  String sdde4ff19ce(String p0) {
-    return 'Show the devices of $p0 here';
+  String seb5ecdebac(String p0) {
+    return 'Devices at $p0';
   }
 
   @override
-  String get sc5328cbb8f =>
-      'Copy the home bridge\'s dashboards to this device. Readings and controls then go through the home bridge.';
+  String get sfdd590fbda =>
+      'Import the bridge\'s rooms and devices here. Missing views and devices are restored; existing edits are kept.';
 
   @override
-  String get s86ad95fa48 => 'Copy home dashboards';
+  String get s265cba95ad => 'Import / restore devices';
 
   @override
   String get s9b8f1f4a7e => 'Add a home bridge';
@@ -5958,7 +7096,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s19cec9667e => 'Test remote access';
 
   @override
-  String get s3563cb1635 => 'Remove remote access';
+  String get s80e248b795 => 'Disconnect this device';
 
   @override
   String get s528c4f3a4c => 'This device is the home bridge';
@@ -6001,9 +7139,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String s2db971daf4(String p0) {
     return 'Update failed: $p0';
   }
-
-  @override
-  String get sb38b582dab => 'Home bridge';
 
   @override
   String get s51fb400921 => ' · updates silently';
@@ -6077,6 +7212,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get s21d5ba95a6 => 'Remove old home bridge?';
+
+  @override
+  String se4ab618d07(String p0) {
+    return '$p0 will be removed from this account’s bridge list. Place rooms, devices and connections stay. Active bridges are not changed.';
+  }
+
+  @override
+  String get s3d7132d2fe => 'Remove from list';
+
+  @override
+  String get s5c4445bcb5 =>
+      'Old bridge removed from the list. Place devices and connections stayed.';
+
+  @override
+  String get s78b78475c2 =>
+      'Could not remove the bridge from the account. Refresh the list and try again.';
+
+  @override
   String get sc4abf59272 => 'checking…';
 
   @override
@@ -6110,14 +7264,38 @@ class AppLocalizationsEn extends AppLocalizations {
       'This home bridge runs an old Molaplan that cannot update itself remotely yet.\n\nOne-time update: open Molaplan on the bridge device → Settings → Check for updates → Update and approve the install. Or install the latest APK over USB.\n\nAfter that, Update works from this list remotely.';
 
   @override
+  String get sa21950b5c9 =>
+      'No place – assign the bridge to a place from the menu';
+
+  @override
+  String get s98512d16b5 =>
+      'This only changes the home bridge\'s name. Rename a place from the side menu on the main page.';
+
+  @override
+  String s96ee64d738(String p0) {
+    return 'Which place is $p0 assigned to?';
+  }
+
+  @override
+  String get sabdc2f9997 => 'This bridge is already assigned here';
+
+  @override
+  String get s4afedde8a6 => 'Another bridge is assigned – it will be replaced';
+
+  @override
+  String sbd413d9347(String p0, String p1) {
+    return '$p0 is now assigned to $p1.';
+  }
+
+  @override
   String get s356b6d4d13 => 'Home bridges';
 
   @override
   String get s57117babe8 => 'Refresh';
 
   @override
-  String get s5160bf55ae =>
-      'Open = use that home on this device. Update = install the latest Molaplan on the bridge.';
+  String get sa268f778fe =>
+      'A home bridge is a device that controls your home remotely – it is not a place. Each bridge is assigned to one place. Open = use that home on this device. Update = install the latest Molaplan on the bridge.';
 
   @override
   String get s9b2c8181e4 => 'this device';
@@ -6127,6 +7305,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sfbf490ec3f => 'Update';
+
+  @override
+  String get s2fc974f36b => 'Assign to a place…';
+
+  @override
+  String get s639f3870f4 => 'Remove old bridge from account';
 
   @override
   String get s72da730a42 => 'Remote service: connected';
@@ -6139,11 +7323,35 @@ class AppLocalizationsEn extends AppLocalizations {
       'No connection to the remote service – retrying automatically. Check the internet connection.';
 
   @override
+  String get sd6031f34eb => 'Connect to a home bridge first.';
+
+  @override
   String get sa1d085d92c => 'The home bridge has no dashboards to copy.';
 
   @override
-  String sa13ef6f8d9(String p0) {
-    return 'Copied: $p0 dashboards';
+  String get s18f859a1ee => 'Which place do these rooms belong to?';
+
+  @override
+  String get s0f6a2383d9 => 'No bridge assigned';
+
+  @override
+  String get sfc14c6da43 => 'This bridge’s place';
+
+  @override
+  String get s011ca3f90f => 'Another bridge is assigned';
+
+  @override
+  String get s026cade82a => 'Create a new place';
+
+  @override
+  String get se0bcf37595 => 'Name the new place';
+
+  @override
+  String get s642aacea0f => 'e.g. Home, cottage or warehouse';
+
+  @override
+  String s31f8be8a4c(String p0) {
+    return 'Restored to the selected place: $p0 rooms';
   }
 
   @override
@@ -6208,9 +7416,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get s8e1fcae1fe =>
       'For the bridge to work with the screen off, Android must let Molaplan run in the background without battery restrictions. Choose \"Allow\" in the next window.';
-
-  @override
-  String get sd62c460e3d => 'Continue';
 
   @override
   String s7132345f20(String p0) {
@@ -6331,9 +7536,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sc7d02fbe84 => 'Heat pump';
-
-  @override
-  String get s8d06ee5308 => 'Alarm';
 
   @override
   String get sfb63e3c23f => 'Lock';
@@ -6639,6 +7841,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sb97a2b7ed6 => 'ESP32 device';
 
   @override
+  String get s87f0c4a71f => 'Where should it be added?';
+
+  @override
+  String get sd28f1ec756 => 'Home bridge linked';
+
+  @override
+  String get s938e71a95c => 'Create a place';
+
+  @override
+  String get s8d735aad28 => 'Which room?';
+
+  @override
+  String get s61151fb9b9 => 'Create a room';
+
+  @override
   String get s23f4820db7 => 'not controllable yet';
 
   @override
@@ -6673,6 +7890,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s1d5ed84aed => 'Remembered on this device.';
 
   @override
+  String get s41c3cebc48 => 'Add device';
+
+  @override
   String get s3e6dd6ff2d => 'Add as command device';
 
   @override
@@ -6692,15 +7912,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s55b85f29a6 => 'Searching your home network…';
 
   @override
-  String get se9c923ff0b =>
-      'Molaplan looks for devices it recognises on your home network.';
+  String get sd9815d4223 =>
+      'Home Assistant is not required. Molaplan searches for devices directly on this local network.';
 
   @override
   String get s3ff2220816 => 'No known devices found. Pick the brand below.';
 
   @override
-  String s2a9142dc3e(String p0) {
-    return 'Found $p0. Tap to add.';
+  String sc2b086efb0(String p0) {
+    return 'Found $p0 devices that can be added. Choose one and Molaplan will find its cards.';
+  }
+
+  @override
+  String s5b92930a9d(String p0, String p1) {
+    return 'Found $p0 recognised devices; $p1 can be added. Choose one and Molaplan will find its cards.';
   }
 
   @override
@@ -6710,6 +7935,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s0a9acb5af1 => 'Search';
 
   @override
+  String get sad9c0f1299 =>
+      'Choose Add device. Next, choose a place and room, then the controls and readings to add. If credentials, approval, a pairing code or a port are needed, Molaplan will ask and show instructions.';
+
+  @override
   String get s9a018b8166 =>
       'You are away: the home bridge searched your home network.';
 
@@ -6717,9 +7946,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s55d0b95fd2 => 'This network';
 
   @override
-  String s955b44aaa4(String p0) {
-    return 'These are on this device\'s own network, not at $p0. They are not added to that home.';
-  }
+  String get s9cf1c52e40 =>
+      'These were found on this device’s local network. Choose their place; they will not be added to the remote bridge’s place.';
 
   @override
   String sf16a25c313(String p0) {
@@ -6727,8 +7955,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get s9e8430c37b =>
-      'Molaplan does not control these. iPhones show their name only while awake.';
+  String get sbe7c1bd92b =>
+      'These devices cannot be added directly yet. Choose the brand below if it is missing from the list. iPhones show their name only while awake.';
 
   @override
   String get s22237546b7 => 'Windows will ask for permission';
@@ -6980,6 +8208,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scaaff6345d => 'max';
 
   @override
+  String get sa7232daace =>
+      'Calculated from your electricity contract: spot + VAT + margin + transfer + tax';
+
+  @override
+  String get sfcd3391298 =>
+      'Total price. The spot price is shown separately in the top bar.';
+
+  @override
   String get s5f131c3ec4 => 'Usage';
 
   @override
@@ -6990,6 +8226,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s3ddd2678bf => 'Skip guide';
+
+  @override
+  String get s4229fb4103 => 'Add your first device';
 
   @override
   String get s171ac59e67 =>
@@ -7138,6 +8377,57 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get s0a972aa85e =>
       'Passwords and tokens are stored in the device\'s secure storage.';
+
+  @override
+  String s23d13274b5(String p0) {
+    return 'today $p0';
+  }
+
+  @override
+  String get s3b880daff9 => 'Not syncing: you are not signed in';
+
+  @override
+  String get sfcc645700b =>
+      'Your sign-in is gone from this device (the browser or home-screen app data was cleared, or the session expired). Sign in again to the same account to get your data back.';
+
+  @override
+  String get sf0e75f35a9 =>
+      'Sign in to the same account on every device (the home-screen app separately too) to get the same places, rooms, devices and cards everywhere.';
+
+  @override
+  String get sc081a0ba5c => 'Sync is working';
+
+  @override
+  String get s951752ca92 => 'Offline';
+
+  @override
+  String get sd28111f347 => 'Sync failed';
+
+  @override
+  String get s3630470f41 => 'This device last synced';
+
+  @override
+  String get sf0cbaba6b2 => 'The account was last saved by';
+
+  @override
+  String sb43fb52ec4(String p0, String p1, String p2, String p3) {
+    return 'On this device: $p0 places · $p1 rooms · $p2 cards · $p3 devices';
+  }
+
+  @override
+  String s5026701d5e(String p0) {
+    return '$p0 devices use a home-network address (e.g. 192.168.x.x). The device setup syncs, but the address only works on the home network – elsewhere you need a home bridge. Passwords sync encrypted.';
+  }
+
+  @override
+  String get s757235e722 => 'Choose how to combine this device\'s setup';
+
+  @override
+  String get sba367440e6 =>
+      'Device passwords are locked on this device: open them on the Account page.';
+
+  @override
+  String get sbb1ccd75a0 => 'Account sync is not working';
 
   @override
   String get s7ba50ea69e => 'Bedroom';
@@ -7386,6 +8676,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get se7272a5713 => 'Name for the share (optional)';
 
   @override
+  String get s1f9799af4e => 'e.g. Cottage';
+
+  @override
   String get s03f60936b0 => 'Rights per device';
 
   @override
@@ -7533,9 +8826,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get s6f29aeb685 => 'Trend';
-
-  @override
   String get s3298699c1a => 'Gauge + trend';
 
   @override
@@ -7575,16 +8865,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sf9e22ac5e7 => 'old prices';
 
   @override
+  String get s69a5c387d1 => 'Leave full screen';
+
+  @override
   String get s58aaa6dade => 'The view is locked';
+
+  @override
+  String get s9abb1f164b => 'This place has no rooms yet.';
+
+  @override
+  String get s9846928984 => 'This room has no devices yet.';
+
+  @override
+  String get s4f19bf0bc6 => 'There are no devices at this place yet.';
+
+  @override
+  String get s10884579a5 => 'Add a room';
+
+  @override
+  String get sb33a3320ba => 'New room';
 
   @override
   String get sdf1af3409c => 'Unlock';
 
   @override
-  String get s4629a1695c => 'Menu';
-
-  @override
-  String get scd04aa5d9e => 'Edit the view';
+  String get s1ce0decfa6 => 'Full screen';
 
   @override
   String get sf98121cd3d => 'Room photo';
@@ -7616,6 +8921,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sca710b76b5 => 'Wrong PIN code';
+
+  @override
+  String get s2f357ff0e2 => 'Templates';
 
   @override
   String get s72a2328ddd => 'Lights';
@@ -7666,6 +8974,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s28cdff43bf => 'Humidifiers';
 
   @override
+  String get s88adad8fe0 => 'Switch · on and off';
+
+  @override
+  String get s6d4279b12b => 'Dimmer · brightness slider';
+
+  @override
+  String get s53eb2643d4 => 'Button · turn the light on';
+
+  @override
+  String get s1bf09211ee => 'State icon · different icons for on and off';
+
+  @override
+  String get sfada14dd42 => 'State text · on or off';
+
+  @override
+  String get s6d9370f67a => 'Sensor tile';
+
+  @override
+  String get s4652381971 => 'State icon · different icon for each state';
+
+  @override
+  String get s722b3bc2f0 => 'State as text';
+
+  @override
+  String get s695fe25f79 => 'Number';
+
+  @override
+  String get s4875600579 => 'Switch · control on and off';
+
+  @override
+  String get s844504f6ad => 'Button · turn on';
+
+  @override
+  String get s195198ec03 => 'Switch · fan on and off';
+
+  @override
+  String get s70850f7618 => 'Speed · slider';
+
+  @override
+  String get sa93ee87fcc => 'State icon · different icon for each state';
+
+  @override
+  String get sd6f2c54102 => 'Open and close';
+
+  @override
+  String get scf6fc63fba => 'Position · slider';
+
+  @override
+  String get s9505c86692 => 'State icon · open or closed';
+
+  @override
+  String get s9c7e42cb7b => 'Slider';
+
+  @override
   String get sbcb95e1e78 =>
       'The token is not accepted. Create a new one in Home Assistant.';
 
@@ -7674,7 +9036,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not reach Home Assistant. Check the address.';
 
   @override
+  String get seaf12c951e => 'Choose how each tile is shown';
+
+  @override
+  String get s7580e09086 =>
+      'Choose whether the information appears as text, an icon, a gauge or a trend.';
+
+  @override
   String get sf32b7f15d8 => 'cameras';
+
+  @override
+  String see4b3b0d04(String p0, String p1, String p2) {
+    return '$p0 tiles added · $p1 moved';
+  }
 
   @override
   String get sa7a829cefb => 'Pick Home Assistant devices';
@@ -7683,16 +9057,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sefdf8e3316 => 'Loading devices…';
 
   @override
-  String get s26583a1933 => 'One view per room';
+  String get s5dc9e225e6 => 'Add selected devices to a room';
+
+  @override
+  String get se40326f720 => 'Choose a place and room';
+
+  @override
+  String get secf221c815 => 'Match Home Assistant areas';
 
   @override
   String get sb3e6b54bce => 'Search by name or id';
 
   @override
-  String get safedc10c48 => 'All rooms';
+  String get sa0c97ca5b3 => 'HA area: all';
 
   @override
   String get s407f3f7a0c => 'No room';
+
+  @override
+  String get sedb7b77645 => 'All';
 
   @override
   String s140aba8cd7(String p0) {
@@ -7734,16 +9117,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s8352b34316 => 'Armed (at home)';
 
   @override
-  String get s49e6af4fbd => 'Disarmed';
-
-  @override
   String get s3dfa789b85 => 'ALARM';
 
   @override
   String get s06273ba893 => 'Exit delay';
-
-  @override
-  String get sfcf7462d8b => 'Entry delay';
 
   @override
   String get s55142f0816 => 'Alarm / open / motion';
@@ -7783,6 +9160,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sc0d4464ce2 => 'You can have at most 40 logs.';
+
+  @override
+  String get s9e0a533922 => 'This dashboard has no numeric measurement tiles.';
+
+  @override
+  String get sa9d8de987c =>
+      'This dashboard has no device tiles that can be logged.';
+
+  @override
+  String get sdec4f7ba2a => 'Choose a measurement';
+
+  @override
+  String get sac8a8d5d30 => 'Choose a device state';
 
   @override
   String get s7001f80c75 => 'No tiles to log yet.';
@@ -8153,12 +9543,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'As you are signed in, the home connection reaches all your devices automatically.';
 
   @override
-  String get s96feb2f60a =>
-      'This device always stays home – make it the bridge';
-
-  @override
-  String get sb2a33a1ec4 =>
-      'Keep it charging with Molaplan open. Other devices connect with a QR code or by signing in to the same account.';
+  String get sfe11a829aa =>
+      'Optional: make this device the bridge (only for a device that stays on at home)';
 
   @override
   String get s1b9f4ae6d5 => 'The bridge is on another device – connect to it';
@@ -8272,6 +9658,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sac4debdb9c => 'Pick what goes on the home view and name them.';
 
   @override
+  String get sa4c212af58 => 'Add to place and room';
+
+  @override
+  String get s029600085e =>
+      'Devices are added to a Molaplan room. Home Assistant areas are not created here automatically.';
+
+  @override
   String get sfe5661e401 => 'Select none';
 
   @override
@@ -8299,8 +9692,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The tiles work at home and away through the home bridge – nothing else to do.';
 
   @override
-  String get sbc8469cce1 =>
-      'The tiles work on your home network. To control from anywhere, set up the home bridge.';
+  String get sdd0d3eb5bf =>
+      'The tiles work on this network. Remote control can use the device’s own cloud service or a reachable remote address. A home bridge is only needed for devices that require local network access; that bridge must stay on at the site.';
+
+  @override
+  String get s85493f09d6 => 'Remote access: cloud, address or bridge';
 
   @override
   String get s4de5ee4441 => 'import';
@@ -8327,12 +9723,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s0f696df379 => 'feeding';
 
   @override
+  String get s8768d7061d => 'Meter';
+
+  @override
   String sd8070dcde7(String p0) {
     return '+$p0 more';
   }
 
   @override
+  String get sefefead6d2 => 'Use as the grid measurement';
+
+  @override
   String get s0e776e1574 => 'Show less';
+
+  @override
+  String get sa94d3153cf =>
+      'No individual loads are selected. Edit Energy Flow and choose devices.';
+
+  @override
+  String get s23e6b8779a =>
+      'Some selected devices are unavailable. Check the device selection.';
+
+  @override
+  String get saa8bbebea8 =>
+      'Some devices have no power measurement or nominal wattage. Their switch state is shown; the unmeasured share appears as estimated Other use when total home use is known.';
 
   @override
   String get s2aaf585b6f => 'Pick the readings to show in the tile settings.';
@@ -8464,6 +9878,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s1de79b4241 => 'worth';
 
   @override
+  String get seaf799cd05 =>
+      'Home use minus individually shown devices; not a separate measurement.';
+
+  @override
+  String get s6e3adeddf2 => 'Switch on';
+
+  @override
+  String get s867b906dc2 => 'Switch off';
+
+  @override
+  String get sb51f566cf2 =>
+      'No power measurement or nominal wattage is available.';
+
+  @override
+  String get s2e8c5c3181 => 'no power measurement';
+
+  @override
+  String get s7b0bc8e90f => 'no data';
+
+  @override
   String get scec6bf6cd3 => 'Phases';
 
   @override
@@ -8499,6 +9933,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sf43fda9dad => 'while on (estimate)';
 
   @override
+  String get s749060957f =>
+      'State only. Power is neither measured nor estimated.';
+
+  @override
   String get s036ab2e742 => 'Measured power';
 
   @override
@@ -8526,10 +9964,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s737f142c48 => '3 phases';
 
   @override
-  String get sdda3018439 => 'Three phases found';
+  String get sacb83a0bc9 => 'Whole-site three-phase reading found';
 
   @override
-  String get sf3fe5a0c52 => 'Fill L1–L3';
+  String get sd81c68dd53 => 'Use L1–L3 total';
 
   @override
   String s083754ccd4(String p0) {
@@ -8545,8 +9983,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s3d36c35e44 => 'If this phase shows export as positive.';
 
   @override
-  String get sb3cb340ba1 =>
-      'The grid power is the sum of the phases. If a phase is missing or does not update, the total is shown as partial (*).';
+  String get s027853f63d =>
+      'Whole-site grid power is the sum of phases L1, L2 and L3. If a phase is missing or does not update, the total is shown as partial (*).';
 
   @override
   String get sef19b9c914 => 'Grid power';
@@ -8623,14 +10061,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scb742074fc => 'Add a charger';
 
   @override
-  String get sa5564fdf2d =>
-      'Show single devices next to the home. For a constant-power device (e.g. a heater, sauna or pump) you can set a nominal power in its switch tile settings (Advanced); its use then shows as an estimate (≈).';
+  String s3172caa3c9(String p0) {
+    return 'Devices · $p0 selected';
+  }
+
+  @override
+  String get s5fc06a907c =>
+      'Tick the devices you want to show as individual consumers. A selected device remains visible while it is on. For a constant-power device (e.g. heater, sauna, pump), set nominal power in its switch tile settings (Advanced); use then appears as an estimate (≈).';
 
   @override
   String get s16e6172f72 => 'No devices that report power yet.';
 
   @override
-  String get sefefead6d2 => 'Use as the grid measurement';
+  String get s39fcf3dc95 =>
+      'A separate W sensor replaces the switch’s nominal power estimate.';
 
   @override
   String get s5b72e0dd48 => 'Moving flow dots';
@@ -8691,9 +10135,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sec0a5085e5 => 'Coffee maker';
 
   @override
-  String get sb6c23efd84 => 'Colours';
-
-  @override
   String get s0a1d4b60b7 => 'Vivid';
 
   @override
@@ -8701,12 +10142,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sec7195c992 => 'Theme colours';
-
-  @override
-  String get sb81e7ad734 => 'Background';
-
-  @override
-  String get sb727b512bb => 'Card';
 
   @override
   String get sc108a932a2 => 'Transparent';
@@ -8792,9 +10227,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s9909138be0 => 'Cause';
-
-  @override
-  String get s93b4695981 => 'Armed';
 
   @override
   String get s489ed73bfa => 'Armed (at home)';
@@ -9197,6 +10629,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s02402a38eb => 'The chosen lights turn on when the sun sets.';
 
   @override
+  String get s18d768c11c => 'Motion turns lights on in the dark';
+
+  @override
+  String get s4cb2376dd6 =>
+      'Chosen lights turn on when the motion sensor detects movement at dusk or in the dark. Requires a home location.';
+
+  @override
+  String get sadbf396c75 => 'Lower the fan speed at night';
+
+  @override
+  String get s9827d9f568 =>
+      'Sets the selected fan to 25% at 22:00. Change the time and speed in the automation settings.';
+
+  @override
+  String get scc2712019f => 'Lower the heating setpoint at night';
+
+  @override
+  String get sb35c8c0de2 =>
+      'Sets the selected thermostat to 18° at 22:00. Change the time and temperature in the automation settings.';
+
+  @override
+  String get s341fcbe7d3 => 'Turn the heating off at night';
+
+  @override
+  String get s009ac6a65d =>
+      'Turns the selected heating device off at 23:00. Change the time in the automation settings.';
+
+  @override
+  String get sca658746b0 => 'Turn the heating on in the morning';
+
+  @override
+  String get s17f1d27c34 =>
+      'Turns the selected heating device on at 06:00. Change the time in the automation settings.';
+
+  @override
   String get s386fda8330 => 'Everything off at 23:00';
 
   @override
@@ -9268,6 +10735,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sc797ab9c4c => 'Good morning';
+
+  @override
+  String get sd22b57977b => 'Turn motion lights off after a delay';
 
   @override
   String get scec02139b6 => 'Tile missing';
@@ -9402,9 +10872,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get see129fb410 => 'brightness';
-
-  @override
   String get sc8b1b10046 => 'colour temperature';
 
   @override
@@ -9418,9 +10885,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s37f61ae645 => 'current';
-
-  @override
-  String get s68e711123b => 'temperature';
 
   @override
   String get s736646b3b0 => 'humidity';
@@ -9521,9 +10985,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s8c8b6cb6d4 => 'On/off';
-
-  @override
-  String get s695fe25f79 => 'Number';
 
   @override
   String s9abc332fb8(String p0) {
@@ -10646,6 +12107,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'cleaning=Cleaning;docked=Docked;returning=Returning;idle=Idle;paused=Paused;error=ERROR';
 
   @override
+  String get s68818a03d7 => 'target humidity';
+
+  @override
   String get s5b1e227dc4 => 'on=On;off=Off';
 
   @override
@@ -10722,8 +12186,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get sf0a8a9a3c7 =>
+      'Defaults: TCP 1883, TLS 8883. For WebSocket, enter the broker’s WebSocket port.';
+
+  @override
   String get s7e461faf91 =>
       'Find it in your router\'s device list or the device app. You can also tap \"Search network\".';
+
+  @override
+  String get s65f3bdd9d0 => 'TCP · 1883, unencrypted';
+
+  @override
+  String get saba091e323 => 'TLS · 8883, encrypted';
+
+  @override
+  String get s8a95fc316e => 'WebSocket · custom port';
 
   @override
   String get saf4b222a68 => 'Device IP address';
@@ -10875,6 +12352,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s53e472c976 => 'Machine running Mosquitto (often the HA box).';
+
+  @override
+  String get sf0c151d02c => 'Transport';
+
+  @override
+  String get s95c9c32bdb => 'Choose the transport used by the broker.';
 
   @override
   String get s29aff3d2a0 => 'MQTT username';
@@ -11086,11 +12569,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'On when the home bridge (e.g. an always-on device near the sensor) does the Bluetooth reading.';
 
   @override
-  String get s3330126b01 => 'Ventilation unit or heat pump (Modbus TCP)';
+  String get s75b72141bd => 'Ventilation unit or heat pump (Modbus)';
 
   @override
-  String get sc16ab2836c =>
-      'Temperatures, fan speed and settings. Ready register maps for brands (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia) – verify with your manual.';
+  String get s46801b2f12 =>
+      'Temperatures, fan speed and settings. Register maps for Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia and Zehnder – check your device manual.';
 
   @override
   String get sb75966bb58 => 'Unit or gateway IP';
@@ -11501,8 +12984,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'IP address of the inverter, SDongle or meter (from the router device list).';
 
   @override
-  String get sa163739d18 =>
-      'Empty = default (Modbus 502, SolarEdge 1502, Huawei inverter Wi-Fi 6607).';
+  String get sd786c6ba1e =>
+      'Empty = default. SolarEdge tries ports 1502 and 502; Huawei inverter Wi-Fi: 6607; other Modbus devices usually use 502.';
 
   @override
   String get s58f0665e29 => 'Modbus unit id';
@@ -11918,9 +13401,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sa0c950bdca => 'Not responding';
-
-  @override
   String get sc3b0eaf426 => 'Responding';
 
   @override
@@ -12280,8 +13760,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get s1345214178 =>
-      'SolarEdge inverter, meter and battery over SunSpec Modbus on your network (port 1502).';
+  String get s4aef5970ce =>
+      'SolarEdge inverter, meter and battery over SunSpec Modbus. The default port varies by model; Molaplan tries ports 1502 and 502.';
 
   @override
   String s1f7b006036(String p0) {
@@ -14343,12 +15823,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s06444f278d => 'position (100 = closed)';
+
   @override
-  String get sa9b5ce3739 => 'PLACES AND ROOMS';
+  String get sd94da20d5f => 'Power now';
+
   @override
-  String get s9343a762d5 => 'New place';
+  String get sab5d501c70 => 'Usage today';
+
   @override
-  String get sfe46346396 => 'Schedules need a home bridge or another always-on controller. The heating device can be elsewhere if it is reachable through its cloud service or a remote address.';
+  String get s774cbd6947 => 'Clear · wind 3 m/s';
+
   @override
-  String get sfe11a829aa => 'Optional: make this device the bridge (only for a device that stays on at home)';
+  String get s0e84384432 => 'Mon';
+
+  @override
+  String get sdcb7d01c0e => 'Tue';
+
+  @override
+  String get s99e64d0ff1 => 'Wed';
+
+  @override
+  String get sc5f40c7f79 => 'Thu';
+
+  @override
+  String get s9a5c933278 => 'Hall';
+
+  @override
+  String get s747066ab42 => 'Charging';
+
+  @override
+  String get safd77a08e9 => 'Heating on';
+
+  @override
+  String get s41ec272e1e => 'Cheap hour · 3.1 c/kWh';
+
+  @override
+  String get s69d5e714b8 => 'Temp';
+
+  @override
+  String get s30f108c9d1 => 'Closed';
+
+  @override
+  String get sca62287427 => 'The text is not valid JSON.';
+
+  @override
+  String get sdd11e8981a => 'Expected a JSON object.';
+
+  @override
+  String get s5d09dba00f => 'No look found in this.';
+
+  @override
+  String get s5a212ded88 => 'Glass';
+
+  @override
+  String get se27aea3679 => 'Accent';
+
+  @override
+  String get s497121dfc1 => 'Outline';
+
+  @override
+  String get sc9d198aa37 => 'Flat';
+
+  @override
+  String get s1c17451189 => 'Centered';
+
+  @override
+  String get s77332c81f1 => 'Spread out';
+
+  @override
+  String get s7232b807c9 => 'Gradient';
+
+  @override
+  String get s80e6b07e6b => 'None';
+
+  @override
+  String get s17f2bb6261 => 'Palette';
+
+  @override
+  String get s8f1ef59761 => 'Weather (set your home location)';
+
+  @override
+  String get s0b06a99123 => 'Button or scene';
+
+  @override
+  String get s58ac21aeab => 'Humidity sensor';
+
+  @override
+  String get scd1800f6a2 => 'Air quality (CO₂)';
+
+  @override
+  String get s5d3135b1ba => 'Power meter';
+
+  @override
+  String get s1ff04a6daf => 'Energy meter (kWh)';
+
+  @override
+  String get se627455680 => 'Alarm sensor';
+
+  @override
+  String get s4eb65de0c1 => 'Home – overview';
+
+  @override
+  String get s56a8ee270c =>
+      'Clock, weather, key readings, lights and a camera at a glance.';
+
+  @override
+  String get s835d674495 =>
+      'Energy flow, power as rings, electricity price and usage.';
+
+  @override
+  String get scccdf6893d => 'Wall panel';
+
+  @override
+  String get s4b5e3e33f8 =>
+      'A big clock and clear cards for a wall-mounted screen. Made for full-screen mode.';
+
+  @override
+  String get s49903bb8d4 =>
+      'Camera pictures as large tiles with quick buttons below.';
+
+  @override
+  String get sb60264aecd => 'Heating and air quality';
+
+  @override
+  String get s802a051784 =>
+      'Heating, thermostats, temperatures and air quality as rings.';
+
+  @override
+  String get s75f2a0ecb3 => 'Heating and air';
+
+  @override
+  String get s9a808b65ee => 'Minimal';
+
+  @override
+  String get s6f243fdcee =>
+      'Calm: a clock, the weather and a few key readings in outlined cards.';
+
+  @override
+  String get s21bc7ba8e2 => 'Dark night';
+
+  @override
+  String get sae699c915e =>
+      'A violet glass-card view: lights, clock, weather and a camera.';
+
+  @override
+  String get s93cc7b53b6 =>
+      'A fresh light view: heating, lights, gauges and the electricity price.';
 }

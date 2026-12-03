@@ -1262,35 +1262,269 @@ abstract class AppLocalizations {
   /// **'unknown'**
   String get s9eb77670df;
 
-  /// fi: Uusi näkymä
+  /// fi: Asettelu ja pohjat
   ///
   /// In en, this message translates to:
-  /// **'New dashboard'**
-  String get scb28b11e70;
+  /// **'Layout and presets'**
+  String get s0510ffc7e6;
 
-  /// fi: esim. Mökki
+  /// fi: Pohjat ja ulkoasu
   ///
   /// In en, this message translates to:
-  /// **'e.g. Cottage'**
-  String get s1f9799af4e;
+  /// **'Templates and look'**
+  String get sb5ae2cc1b7;
 
-  /// fi: Nimeä näkymä
+  /// fi: Valmiit pohjat esikatselulla, värit, korttien tyyli ja koko näyttö.
   ///
   /// In en, this message translates to:
-  /// **'Rename dashboard'**
-  String get s3a13f9d077;
+  /// **'Templates with live previews, colours, card style and full screen.'**
+  String get s3b833041db;
 
-  /// fi: Poistetaanko näkymä?
+  /// fi: Valmiit pohjat
   ///
   /// In en, this message translates to:
-  /// **'Delete dashboard?'**
-  String get sa5bf37213b;
+  /// **'Ready-made layouts'**
+  String get sf43df605ca;
 
-  /// fi: "{p0}" ja sen {p1} ruutua poistetaan.
+  /// fi: Suositeltu asettelu
   ///
   /// In en, this message translates to:
-  /// **'\"{p0}\" and its {p1} tiles will be deleted.'**
-  String s10671afc00(String p0, String p1);
+  /// **'Recommended layout'**
+  String get s45271e0df8;
+
+  /// fi: Sovita korttien koot sisältöön. Kortit ja niiden järjestys säilyvät.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit card sizes to their content. Cards and their order stay the same.'**
+  String get sdef003b842;
+
+  /// fi: Tiivis ohjauspaneeli
+  ///
+  /// In en, this message translates to:
+  /// **'Compact control panel'**
+  String get s8f51e68807;
+
+  /// fi: Pienemmät ohjaimet, tärkeät mittaukset ja graafit leveämpinä.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller controls with important measurements and charts kept wide.'**
+  String get s58fe624e8c;
+
+  /// fi: Esittelynäkymä
+  ///
+  /// In en, this message translates to:
+  /// **'Showcase dashboard'**
+  String get s49aafd1d9e;
+
+  /// fi: Suurikokoiset sää-, kamera-, energia- ja graafikortit.
+  ///
+  /// In en, this message translates to:
+  /// **'Large weather, camera, energy and chart cards.'**
+  String get s08c22b29f5;
+
+  /// fi: Korttien asettelu
+  ///
+  /// In en, this message translates to:
+  /// **'Card arrangement'**
+  String get sd0a7799ef7;
+
+  /// fi: Vaakapino
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal stack'**
+  String get sc3b95c4a78;
+
+  /// fi: Pystypino
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical stack'**
+  String get saa8dbc54b6;
+
+  /// fi: Ruudukko
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get sb8ef66c33e;
+
+  /// fi: Kortit vierekkäin. Voit selata riviä sivusuunnassa.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards side by side. Scroll the row horizontally.'**
+  String get s5aaf012537;
+
+  /// fi: Yksi kortti rivillä. Helppo lukea puhelimella ja tabletilla.
+  ///
+  /// In en, this message translates to:
+  /// **'One card per row. Easy to read on phones and tablets.'**
+  String get s3d0c0fd070;
+
+  /// fi: Kortit asettuvat näytön leveyden mukaan riveihin.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards flow into rows to fit the screen.'**
+  String get sa8d5abe27a;
+
+  /// fi: Asettelu käytössä. Voit järjestää ja muuttaa kortteja tässä näkymässä.
+  ///
+  /// In en, this message translates to:
+  /// **'Layout applied. You can move and resize cards in this view.'**
+  String get sbc425a54b7;
+
+  /// fi: Lisää huone
+  ///
+  /// In en, this message translates to:
+  /// **'Add room'**
+  String get s7c2c0a1399;
+
+  /// fi: esim. Olohuone tai keittiö
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Living room or kitchen'**
+  String get sefe12e13dd;
+
+  /// fi: Uusi paikka
+  ///
+  /// In en, this message translates to:
+  /// **'New place'**
+  String get s9343a762d5;
+
+  /// fi: esim. Koti, Mökki tai Varasto
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Home, Cottage or Warehouse'**
+  String get s670987917b;
+
+  /// fi: Nimeä paikka
+  ///
+  /// In en, this message translates to:
+  /// **'Rename place'**
+  String get s2dedf0194b;
+
+  /// fi: Paikan nimi on nyt: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'The place is now called: {p0}'**
+  String sc5f6613141(String p0);
+
+  /// fi: Kotisiltaa ei löydy tililtä.
+  ///
+  /// In en, this message translates to:
+  /// **'This home bridge is not on the account.'**
+  String get sfac47eec9b;
+
+  /// fi: Nimeä kotisilta
+  ///
+  /// In en, this message translates to:
+  /// **'Rename home bridge'**
+  String get s2dcc20cd68;
+
+  /// fi: esim. Varaston kotisilta
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Warehouse bridge'**
+  String get s0043037af2;
+
+  /// fi: Tämä vaihtaa vain kotisillan nimen. Paikan "{p0}" nimen vaihdat valikosta: Nimeä paikka.
+  ///
+  /// In en, this message translates to:
+  /// **'This only changes the home bridge\'\'s name. To rename the place \"{p0}\", use the menu: Rename place.'**
+  String sfef1f4b6eb(String p0);
+
+  /// fi: Kotisillan nimi on nyt: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'The home bridge is now called: {p0}'**
+  String s63bfe449b0(String p0);
+
+  /// fi: Irrota kotisilta?
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink home bridge?'**
+  String get s163234bfd1;
+
+  /// fi: Paikka, huoneet ja laitteet säilyvät. Etäohjaus tämän kotisillan kautta poistuu tältä paikalta.
+  ///
+  /// In en, this message translates to:
+  /// **'The place, rooms and devices will remain. Remote control through this home bridge will be disconnected from this place.'**
+  String get sdc37e547c8;
+
+  /// fi: Peruuta
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get s809d0eb368;
+
+  /// fi: Irrota
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink'**
+  String get s6bd5ef719c;
+
+  /// fi: Tälle tilille ei ole vielä kotisiltoja.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no home bridges on this account yet.'**
+  String get sa2729727cd;
+
+  /// fi: Valitse tämän paikan kotisilta
+  ///
+  /// In en, this message translates to:
+  /// **'Choose this place’s home bridge'**
+  String get se316c06fbe;
+
+  /// fi: Nykyinen paikka
+  ///
+  /// In en, this message translates to:
+  /// **'Current place'**
+  String get sda57de9408;
+
+  /// fi: Vaihda paikan kotisilta?
+  ///
+  /// In en, this message translates to:
+  /// **'Change this place’s home bridge?'**
+  String get s81e03bb306;
+
+  /// fi: Valittu kotisilta liitetään tähän paikkaan. Nykyinen kotisilta irrotetaan, mutta huoneet ja laitteet säilyvät.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected bridge will be assigned here. The current bridge will be unlinked; rooms and devices will remain.'**
+  String get s05812cbd24;
+
+  /// fi: Vaihda
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get s59a1439922;
+
+  /// fi: Vaihda kotisillan paikka?
+  ///
+  /// In en, this message translates to:
+  /// **'Move the home bridge?'**
+  String get s3d14f5c9af;
+
+  /// fi: Kotisilta liitetään tähän paikkaan. Vanhan paikan huoneet ja laitteet säilyvät.
+  ///
+  /// In en, this message translates to:
+  /// **'The home bridge will be linked here. The old place’s rooms and devices will remain.'**
+  String get s72f6e32de3;
+
+  /// fi: Vaihda paikka
+  ///
+  /// In en, this message translates to:
+  /// **'Move bridge'**
+  String get s0f7b2c3387;
+
+  /// fi: Poista ensin paikan laitteet tai siirrä ne toiseen paikkaan.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove or move this place’s devices first.'**
+  String get s9559e8d818;
+
+  /// fi: Poista paikka?
+  ///
+  /// In en, this message translates to:
+  /// **'Delete place?'**
+  String get sb4e09777fe;
 
   /// fi: Poista
   ///
@@ -1298,17 +1532,101 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get sc1845eb440;
 
-  /// fi: Näkymä "{p0}" poistettu
+  /// fi: Paikkaan on lisätty laitteita. Siirrä tai poista ne ensin.
   ///
   /// In en, this message translates to:
-  /// **'Dashboard \"{p0}\" deleted'**
-  String s897761b5f4(String p0);
+  /// **'This place has devices. Move or remove them first.'**
+  String get s625e68a44c;
 
-  /// fi: Valitse ruudun tyyppi
+  /// fi: Mihin paikkaan lisätään?
   ///
   /// In en, this message translates to:
-  /// **'Choose tile type'**
-  String get scc5cf9957d;
+  /// **'Where should the device be added?'**
+  String get s9870674404;
+
+  /// fi: Ei kotisiltaa
+  ///
+  /// In en, this message translates to:
+  /// **'No home bridge'**
+  String get s8d3da60113;
+
+  /// fi: Kotisilta yhdistetty tähän paikkaan
+  ///
+  /// In en, this message translates to:
+  /// **'Home bridge linked to this place'**
+  String get s426f2aa2a9;
+
+  /// fi: Kotisilta
+  ///
+  /// In en, this message translates to:
+  /// **'Home bridge'**
+  String get sb38b582dab;
+
+  /// fi: Mihin huoneeseen lisätään?
+  ///
+  /// In en, this message translates to:
+  /// **'Which room should contain the device?'**
+  String get sdb19665380;
+
+  /// fi: Nimeä huone
+  ///
+  /// In en, this message translates to:
+  /// **'Rename room'**
+  String get s0b2e9ee675;
+
+  /// fi: Lisää ensin huone tähän paikkaan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a room to this place first.'**
+  String get sc1714a3f0e;
+
+  /// fi: Valitse muokattava huone
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a room to edit'**
+  String get sc7208fd916;
+
+  /// fi: Poistetaanko huone?
+  ///
+  /// In en, this message translates to:
+  /// **'Delete room?'**
+  String get s4a56b76170;
+
+  /// fi: "{p0}" ja sen {p1} ruutua poistetaan.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{p0}\" and its {p1} tiles will be deleted.'**
+  String s10671afc00(String p0, String p1);
+
+  /// fi: Huone "{p0}" poistettu
+  ///
+  /// In en, this message translates to:
+  /// **'Room \"{p0}\" deleted'**
+  String sf1ec3373f8(String p0);
+
+  /// fi: Kaikki huoneet
+  ///
+  /// In en, this message translates to:
+  /// **'All rooms'**
+  String get safedc10c48;
+
+  /// fi: Huoneen asetukset
+  ///
+  /// In en, this message translates to:
+  /// **'Room options'**
+  String get s987911fbe8;
+
+  /// fi: Poista huone
+  ///
+  /// In en, this message translates to:
+  /// **'Delete room'**
+  String get s0569a8d840;
+
+  /// fi: Lisää sisältöä näkymään
+  ///
+  /// In en, this message translates to:
+  /// **'Add to this dashboard'**
+  String get s0aa0298041;
 
   /// fi: Uusi laite valmiilla ruuduilla
   ///
@@ -1316,29 +1634,191 @@ abstract class AppLocalizations {
   /// **'New device with ready tiles'**
   String get s7cf6340503;
 
-  /// fi: Helpoin tapa: Shelly, ESP32-CAM, Home Assistant, IV-kone…
+  /// fi: Hae lähiverkosta tai lisää yhteys.
   ///
   /// In en, this message translates to:
-  /// **'Easiest: Shelly, ESP32-CAM, Home Assistant…'**
-  String get se6ca707cf3;
+  /// **'Find devices on your network or add a connection.'**
+  String get s6ccc421a91;
 
-  /// fi: NÄKYMÄT
+  /// fi: Lisää kortti tai palvelu…
   ///
   /// In en, this message translates to:
-  /// **'DASHBOARDS'**
-  String get s0789f5f14f;
+  /// **'Add a card or service…'**
+  String get sb8939b24f1;
 
-  /// fi: Kaikki
+  /// fi: Otsikko, teksti, päiväys, kello, sää, sähköhinta ja muut kortit.
   ///
   /// In en, this message translates to:
-  /// **'All'**
-  String get sedb7b77645;
+  /// **'Heading, text, date, clock, weather, electricity price and other cards.'**
+  String get s7ab9bb51d7;
+
+  /// fi: Laitteen kortti
+  ///
+  /// In en, this message translates to:
+  /// **'Device card'**
+  String get s050f388323;
+
+  /// fi: ei kotisiltaa
+  ///
+  /// In en, this message translates to:
+  /// **'no home bridge'**
+  String get sb58196ac96;
+
+  /// fi: kotisilta liitetty
+  ///
+  /// In en, this message translates to:
+  /// **'home bridge linked'**
+  String get s2d48871069;
+
+  /// fi: kotisilta
+  ///
+  /// In en, this message translates to:
+  /// **'home bridge'**
+  String get s523188ecd8;
+
+  /// fi: huonetta
+  ///
+  /// In en, this message translates to:
+  /// **'rooms'**
+  String get sc52d434ee0;
+
+  /// fi: laitetta
+  ///
+  /// In en, this message translates to:
+  /// **'devices'**
+  String get s23baecde5b;
+
+  /// fi: sillan kautta
+  ///
+  /// In en, this message translates to:
+  /// **'through the bridge'**
+  String get s9c1d839470;
+
+  /// fi: ei paikkaa
+  ///
+  /// In en, this message translates to:
+  /// **'no place'**
+  String get s8ba049e95d;
+
+  /// fi: Avaa sivuvalikko
+  ///
+  /// In en, this message translates to:
+  /// **'Expand sidebar'**
+  String get s93b7a5a590;
+
+  /// fi: Kutista sivuvalikko
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse sidebar'**
+  String get sbb14cf86c8;
+
+  /// fi: PAIKAT
+  ///
+  /// In en, this message translates to:
+  /// **'PLACES'**
+  String get s996225913a;
+
+  /// fi: Kaikki paikat
+  ///
+  /// In en, this message translates to:
+  /// **'All places'**
+  String get s752fce05a3;
+
+  /// fi: Valikko
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get s4629a1695c;
+
+  /// fi: Lisää laitteita tähän paikkaan
+  ///
+  /// In en, this message translates to:
+  /// **'Add devices to this place'**
+  String get se6271a13a5;
+
+  /// fi: Nimeä kotisilta (vain sillan nimi)
+  ///
+  /// In en, this message translates to:
+  /// **'Rename home bridge (bridge name only)'**
+  String get s4079d62344;
+
+  /// fi: Irrota kotisilta
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink home bridge'**
+  String get sd04d0c5e00;
+
+  /// fi: Poista tyhjä paikka
+  ///
+  /// In en, this message translates to:
+  /// **'Delete empty place'**
+  String get s6201e453a8;
+
+  /// fi: YHTEENVETO
+  ///
+  /// In en, this message translates to:
+  /// **'SUMMARY'**
+  String get sa3870937a3;
+
+  /// fi: Paikkoja
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get s3c7f9134ea;
+
+  /// fi: Huoneita
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get sc58908eea2;
+
+  /// fi: Laitteita
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get sdd571b590b;
+
+  /// fi: Kortteja
+  ///
+  /// In en, this message translates to:
+  /// **'Cards'**
+  String get sab1c3db144;
+
+  /// fi: KOTISILLAT
+  ///
+  /// In en, this message translates to:
+  /// **'HOME BRIDGES'**
+  String get sf39bff5a77;
+
+  /// fi: Ei kotisiltoja. Kotisilta on laite, joka ohjaa kodin laitteita etänä – se ei ole paikka.
+  ///
+  /// In en, this message translates to:
+  /// **'No home bridges. A home bridge is a device that controls your home remotely – it is not a place.'**
+  String get s2d9a143578;
+
+  /// fi: Valmis
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get s2acab0eccd;
+
+  /// fi: Lisää paikka
+  ///
+  /// In en, this message translates to:
+  /// **'Add a place'**
+  String get sd44c35f2c1;
 
   /// fi: Yhteydet
   ///
   /// In en, this message translates to:
   /// **'Connections'**
   String get s78d94155f1;
+
+  /// fi: Energia
+  ///
+  /// In en, this message translates to:
+  /// **'Energy'**
+  String get s49de879696;
 
   /// fi: Automaatiot
   ///
@@ -1352,23 +1832,17 @@ abstract class AppLocalizations {
   /// **'Smart heating'**
   String get s798f7b2876;
 
-  /// fi: pois
-  ///
-  /// In en, this message translates to:
-  /// **'off'**
-  String get s356d822497;
-
   /// fi: Ilmoitukset ja muistutukset
   ///
   /// In en, this message translates to:
   /// **'Notifications and reminders'**
   String get s41bb837a83;
 
-  /// fi: Energia
+  /// fi: Lokit ja trendit
   ///
   /// In en, this message translates to:
-  /// **'Energy'**
-  String get s49de879696;
+  /// **'Logs and trends'**
+  String get s2b6f77fa62;
 
   /// fi: Asetukset
   ///
@@ -1376,29 +1850,23 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get s1da81fd6c3;
 
+  /// fi: Tässä kohteessa ei ole huoneita.
+  ///
+  /// In en, this message translates to:
+  /// **'This place has no rooms yet.'**
+  String get s0dd3c31c39;
+
   /// fi: Nimeä
   ///
   /// In en, this message translates to:
   /// **'Rename'**
   String get s59622d792b;
 
-  /// fi: Poista näkymä
+  /// fi: Muokkaa huonetta
   ///
   /// In en, this message translates to:
-  /// **'Delete dashboard'**
-  String get sfb3e3c456c;
-
-  /// fi: Valmis
-  ///
-  /// In en, this message translates to:
-  /// **'Done'**
-  String get s2acab0eccd;
-
-  /// fi: Muokkaa
-  ///
-  /// In en, this message translates to:
-  /// **'Edit'**
-  String get s187d328bb1;
+  /// **'Edit room'**
+  String get sddb03e2dc9;
 
   /// fi: Tyhjä näkymä
   ///
@@ -1412,23 +1880,17 @@ abstract class AppLocalizations {
   /// **'Your device tiles appear here: temperatures, switches, cameras and shortcuts. Start by adding a device.'**
   String get s6a210970eb;
 
-  /// fi: Lisää ensimmäinen laite
+  /// fi: Lisää laite tai kortti
   ///
   /// In en, this message translates to:
-  /// **'Add your first device'**
-  String get s4229fb4103;
+  /// **'Add a device or card'**
+  String get sf806d71a4a;
 
-  /// fi: Lisää laite
+  /// fi: Kortin asetukset
   ///
   /// In en, this message translates to:
-  /// **'Add device'**
-  String get s41c3cebc48;
-
-  /// fi: Lisää ruutu
-  ///
-  /// In en, this message translates to:
-  /// **'Add a tile'**
-  String get s147f47be4c;
+  /// **'Card options'**
+  String get sbe81083b31;
 
   /// fi: Poistetaanko ruutu?
   ///
@@ -1441,6 +1903,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tile \"{p0}\" deleted'**
   String s97f46743e0(String p0);
+
+  /// fi: Kortti
+  ///
+  /// In en, this message translates to:
+  /// **'Card'**
+  String get sb727b512bb;
+
+  /// fi: Siirrä ylös
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get scdb37d7c2d;
+
+  /// fi: Siirrä alas
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get sf307048730;
+
+  /// fi: Kortin ulkoasu
+  ///
+  /// In en, this message translates to:
+  /// **'Card look'**
+  String get s50d6f0a49a;
+
+  /// fi: Poista kortti
+  ///
+  /// In en, this message translates to:
+  /// **'Delete card'**
+  String get s9eba4fc115;
 
   /// fi: Siirrä
   ///
@@ -1484,12 +1976,6 @@ abstract class AppLocalizations {
   /// **'Lightness'**
   String get s750ed8d878;
 
-  /// fi: Peruuta
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get s809d0eb368;
-
   /// fi: Valitse
   ///
   /// In en, this message translates to:
@@ -1526,6 +2012,18 @@ abstract class AppLocalizations {
   /// **'Electricity price, weather, camera, gauge, notification or command – no new device needed.'**
   String get sfc846c4cc5;
 
+  /// fi: Valmis pohja
+  ///
+  /// In en, this message translates to:
+  /// **'Ready-made template'**
+  String get sa8998ed3d1;
+
+  /// fi: Koti, energia, seinänäyttö, kamerat… Esikatselu ja automaattinen täyttö omilla laitteillasi.
+  ///
+  /// In en, this message translates to:
+  /// **'Home, energy, wall panel, cameras… Live preview that fills itself with your devices.'**
+  String get s2666cbb0d7;
+
   /// fi: Luo automaatio
   ///
   /// In en, this message translates to:
@@ -1537,6 +2035,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When… if… do: lights at sunset, a leak alert, the cheapest hours, scripts and scenes.'**
   String get sf00aa23cf6;
+
+  /// fi: Lisää kortti näkymään
+  ///
+  /// In en, this message translates to:
+  /// **'Add a card to the dashboard'**
+  String get s5f834e4528;
+
+  /// fi: Otsikko
+  ///
+  /// In en, this message translates to:
+  /// **'Heading'**
+  String get s1b1b0241ce;
+
+  /// fi: Teksti
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get s34900f9d58;
+
+  /// fi: Kuva
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get s9b3cf7d503;
+
+  /// fi: Kalenteri
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get s06778e7866;
+
+  /// fi: Kartta
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get sea20bbd75c;
+
+  /// fi: Päiväys
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get sff11f5be29;
+
+  /// fi: Kello
+  ///
+  /// In en, this message translates to:
+  /// **'Clock'**
+  String get s802a34b55c;
+
+  /// fi: Iso kello
+  ///
+  /// In en, this message translates to:
+  /// **'Big clock'**
+  String get saec341187a;
+
+  /// fi: Tilarivi
+  ///
+  /// In en, this message translates to:
+  /// **'Status row'**
+  String get safd53f8d13;
+
+  /// fi: Pikapainikkeet
+  ///
+  /// In en, this message translates to:
+  /// **'Quick buttons'**
+  String get s176ffe98f2;
+
+  /// fi: Tehtävälista
+  ///
+  /// In en, this message translates to:
+  /// **'Task list'**
+  String get s6f1f6c465e;
+
+  /// fi: Entiteetit
+  ///
+  /// In en, this message translates to:
+  /// **'Entities'**
+  String get sc29c33cc64;
+
+  /// fi: Entiteettisuodatin
+  ///
+  /// In en, this message translates to:
+  /// **'Entity filter'**
+  String get s6d7039294f;
+
+  /// fi: Ehdollinen
+  ///
+  /// In en, this message translates to:
+  /// **'Conditional'**
+  String get s9684286457;
 
   /// fi: Mittari
   ///
@@ -2197,6 +2785,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Energy and costs'**
   String get s9773c92c92;
+
+  /// fi: Paikka
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get s16d0370c48;
 
   /// fi: Sähkösopimus
   ///
@@ -3818,17 +4412,677 @@ abstract class AppLocalizations {
   /// **'The bridge is now joining the home Wi-Fi (light on with a short dip every 3 s when connected). Switch the phone back to the home Wi-Fi or mobile data – Remote access shows the bridge status.'**
   String get s88bc217a1b;
 
-  /// fi: Lisää laite
+  /// fi: Muokkaa tätä korttia
   ///
   /// In en, this message translates to:
-  /// **'Add a device'**
-  String get s876c7230a2;
+  /// **'Edit this card'**
+  String get s87ce497eac;
+
+  /// fi: Tila, kuvakkeet ja muut kortin asetukset.
+  ///
+  /// In en, this message translates to:
+  /// **'State, icons and other card settings.'**
+  String get s0e983683f1;
+
+  /// fi: Koko
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get s0d83798030;
+
+  /// fi: Koko ja sijoittelu
+  ///
+  /// In en, this message translates to:
+  /// **'Size and placement'**
+  String get s32f2db394b;
+
+  /// fi: Valitse leveys ja korkeus. Paikkaa muutetaan vetämällä korttia.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the width and height. Drag the card to move it.'**
+  String get sa611d704ae;
+
+  /// fi: Valitse, miten tämä mittaus näytetään.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to display this measurement.'**
+  String get sdf586580b0;
+
+  /// fi: Lukema
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get se5a46817ee;
+
+  /// fi: Trendi
+  ///
+  /// In en, this message translates to:
+  /// **'Trend'**
+  String get s6f29aeb685;
+
+  /// fi: Mittari ja trendi
+  ///
+  /// In en, this message translates to:
+  /// **'Gauge and trend'**
+  String get scf5b7d1c37;
+
+  /// fi: Rengas
+  ///
+  /// In en, this message translates to:
+  /// **'Ring'**
+  String get s8a36cc993d;
+
+  /// fi: Iso luku
+  ///
+  /// In en, this message translates to:
+  /// **'Big number'**
+  String get sd9c589148f;
+
+  /// fi: Lisää toinen kortti tälle laitteelle
+  ///
+  /// In en, this message translates to:
+  /// **'Add another card for this device'**
+  String get sc36b460058;
+
+  /// fi: Tilatieto
+  ///
+  /// In en, this message translates to:
+  /// **'State text'**
+  String get s49f6114018;
+
+  /// fi: Näyttää laitteen tilan tekstinä ja kuvakkeena.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows the device state as text and an icon.'**
+  String get s1736bf06f6;
+
+  /// fi: tila
+  ///
+  /// In en, this message translates to:
+  /// **'state'**
+  String get sa21aa593b8;
+
+  /// fi: Painike (vaihda tilaa)
+  ///
+  /// In en, this message translates to:
+  /// **'Button (toggle state)'**
+  String get s4bf8791284;
+
+  /// fi: Lisää erillinen painike, joka ohjaa tätä laitetta.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds a separate button that controls this device.'**
+  String get sc98cc5e33b;
+
+  /// fi: painike
+  ///
+  /// In en, this message translates to:
+  /// **'button'**
+  String get sf29cd3eaa4;
+
+  /// fi: Himmennyksen liukusäädin
+  ///
+  /// In en, this message translates to:
+  /// **'Brightness slider'**
+  String get sc14dfdfaa1;
+
+  /// fi: Lisää erillisen 0–100 % säätimen.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds a separate 0–100% control.'**
+  String get s9ae6f25c47;
+
+  /// fi: kirkkaus
+  ///
+  /// In en, this message translates to:
+  /// **'brightness'**
+  String get see129fb410;
+
+  /// fi: Lisää lämpötilakortti
+  ///
+  /// In en, this message translates to:
+  /// **'Add a temperature card'**
+  String get s0e71fc2b06;
+
+  /// fi: Lämpötila numerona
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature as a number'**
+  String get se8d0594cf3;
+
+  /// fi: Lämpötila mittarina
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature gauge'**
+  String get s2b3ed70d59;
+
+  /// fi: Lämpötilan trendi
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature trend'**
+  String get s4cc73af255;
+
+  /// fi: lämpötila
+  ///
+  /// In en, this message translates to:
+  /// **'temperature'**
+  String get s68e711123b;
+
+  /// fi: Asetusarvon liukusäädin
+  ///
+  /// In en, this message translates to:
+  /// **'Setpoint slider'**
+  String get sfcf397aed6;
+
+  /// fi: Lisää erillisen säätimen termostaatin tavoitelämpötilalle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds a separate control for the thermostat target temperature.'**
+  String get s6783b93af0;
+
+  /// fi: asetusarvo
+  ///
+  /// In en, this message translates to:
+  /// **'setpoint'**
+  String get s074c11eb1a;
+
+  /// fi: Muokkaa nykyistä ryhmää
+  ///
+  /// In en, this message translates to:
+  /// **'Edit current group'**
+  String get sbbae3e9119;
+
+  /// fi: Ryhmitä tämä laatta
+  ///
+  /// In en, this message translates to:
+  /// **'Group this tile'**
+  String get s621155365f;
+
+  /// fi: Voit lisätä ryhmään muita saman näkymän laitteita.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add other devices from this view to the group.'**
+  String get s99d0e5d45e;
+
+  /// fi: Leveys
+  ///
+  /// In en, this message translates to:
+  /// **'Width'**
+  String get sfeab9bd26f;
+
+  /// fi: Korkeus
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get s58be670598;
+
+  /// fi: Rakenna näyttävä näkymä muutamalla napautuksella. Hienosäädöt löytyvät Edistyneet-kohdasta.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a polished dashboard in a few taps. Fine tuning is under Advanced.'**
+  String get s3af8f69bec;
+
+  /// fi: Aloita valmiista pohjasta
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a template'**
+  String get s5d5b7a7865;
+
+  /// fi: Valitse esikatselusta: täyttyy automaattisesti omilla laitteillasi.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from live previews: fills itself with your own devices.'**
+  String get sd91987c7bf;
+
+  /// fi: Muuta tämän näkymän ulkoasua
+  ///
+  /// In en, this message translates to:
+  /// **'Change this room’s look'**
+  String get sc605f69b7e;
+
+  /// fi: Värit, korttien tyyli, kulmat, tekstin koko, tausta ja sijoittelu.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours, card style, corners, text size, background and placement.'**
+  String get s98fe61737b;
+
+  /// fi: Tilin tyyli (kaikki laitteet)
+  ///
+  /// In en, this message translates to:
+  /// **'Account look (all devices)'**
+  String get s83cd41be78;
+
+  /// fi: Sama väripaletti ja korttityyli verkossa, Windowsissa ja Androidissa. Laite voi ohittaa sen Edistyneet-kohdasta.
+  ///
+  /// In en, this message translates to:
+  /// **'The same palette and card style on web, Windows and Android. A device can opt out under Advanced.'**
+  String get s0966c6803e;
+
+  /// fi: Koko näyttö (kioskitila)
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen (kiosk)'**
+  String get s334f15666a;
+
+  /// fi: Piilottaa valikot ja pitää näytön päällä – seinätabletille.
+  ///
+  /// In en, this message translates to:
+  /// **'Hides the menus and keeps the screen on – for a wall-mounted screen.'**
+  String get s32b09cc152;
+
+  /// fi: Valitse ulkoasu
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a look'**
+  String get s08b250f013;
+
+  /// fi: Ulkoasu tallentuu tiliisi ja näkyy samana verkossa, Windowsissa ja Androidissa. Kortit ja laitteet pysyvät ennallaan. Vo
+  ///
+  /// In en, this message translates to:
+  /// **'The look is saved to your account and is the same on web, Windows and Android. Your cards and devices stay as they are. You can change or reset it later under Templates.'**
+  String get se6ea20d174;
+
+  /// fi: Oletus
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get s35e8cce8a9;
+
+  /// fi: Teema
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get s2b8a2754c6;
+
+  /// fi: Katso valmiit pohjat
+  ///
+  /// In en, this message translates to:
+  /// **'See the templates'**
+  String get sa7a94cd533;
+
+  /// fi: Ei vielä sopivia laitteita – kello ja otsikot tulevat heti, loput täyttyvät kun lisäät laitteita.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching devices yet – the clock and headings appear now, the rest fills in as you add devices.'**
+  String get s4b0709973b;
+
+  /// fi: {p0} korttia täyttyy laitteistasi.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} cards fill from your devices.'**
+  String s62ab60cf57(String p0);
+
+  /// fi: Puuttuu
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get sce2a4169f2;
+
+  /// fi: Valitse pohja. Se täyttyy omilla laitteillasi, eikä nykyisiä näkymiäsi muuteta – uusi näkymä syntyy niiden viereen. Voit
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a template. It fills itself with your own devices and your current rooms stay as they are – a new room is made next to them. You can change everything afterwards.'**
+  String get s13a592f2c3;
+
+  /// fi: Esikatselu näyttää esimerkkitietoja.
+  ///
+  /// In en, this message translates to:
+  /// **'The previews show sample data.'**
+  String get s0c6042ebc3;
+
+  /// fi: Näkymä ”{p0}” luotu. {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'Room “{p0}” created. {p1}'**
+  String s61859b5c6b(String p0, String p1);
+
+  /// fi: Esikatsele
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get s1e155c9f4a;
 
   /// fi: Käytä
   ///
   /// In en, this message translates to:
   /// **'Use'**
   String get s3d00dee1a9;
+
+  /// fi: Ulkoasu käytössä näkymässä ”{p0}”. Kortit säilyivät.
+  ///
+  /// In en, this message translates to:
+  /// **'Look applied to “{p0}”. Your cards stayed.'**
+  String s9e3b13b908(String p0);
+
+  /// fi: Vinkki: ota käyttöön Koko näyttö -tila (Pohjat ja ulkoasu -valikosta).
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: turn on Full screen mode (from the Templates and look menu).'**
+  String get s4327426482;
+
+  /// fi: Ulkoasu
+  ///
+  /// In en, this message translates to:
+  /// **'Look'**
+  String get s12a7d631af;
+
+  /// fi: Palauta pohjan oletusulkoasu
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to the template’s look'**
+  String get s736bfe48bd;
+
+  /// fi: Näkymän nimi
+  ///
+  /// In en, this message translates to:
+  /// **'Room name'**
+  String get s960e534e26;
+
+  /// fi: Luo näkymä tästä pohjasta
+  ///
+  /// In en, this message translates to:
+  /// **'Create a room from this template'**
+  String get s137d2414f1;
+
+  /// fi: Käytä vain ulkoasua nykyiseen näkymään
+  ///
+  /// In en, this message translates to:
+  /// **'Use only the look on the current room'**
+  String get s10fa3c75b9;
+
+  /// fi: Laitteet kopioidaan uuteen näkymään. Nykyiset näkymäsi säilyvät ennallaan.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices are copied into the new room. Your current rooms stay as they are.'**
+  String get sf6650a6f49;
+
+  /// fi: Täyttyy omilla laitteillasi: {p0} korttia
+  ///
+  /// In en, this message translates to:
+  /// **'Fills with your devices: {p0} cards'**
+  String s4cc7f200ab(String p0);
+
+  /// fi: Täyttyy, kun lisäät laitteita
+  ///
+  /// In en, this message translates to:
+  /// **'Fills in once you add devices'**
+  String get sa29f8fdf1a;
+
+  /// fi: Ei vielä löytynyt (jätetään pois siististi)
+  ///
+  /// In en, this message translates to:
+  /// **'Not found yet (left out neatly)'**
+  String get s33805ca8c2;
+
+  /// fi: Värit
+  ///
+  /// In en, this message translates to:
+  /// **'Colours'**
+  String get sb6c23efd84;
+
+  /// fi: Kortin tyyli
+  ///
+  /// In en, this message translates to:
+  /// **'Card style'**
+  String get s5f3f56b6a8;
+
+  /// fi: Kulmien pyöristys
+  ///
+  /// In en, this message translates to:
+  /// **'Corner radius'**
+  String get s1925f3d1d5;
+
+  /// fi: Tekstin koko
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get s5a62edb2fb;
+
+  /// fi: Tausta
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get sb81e7ad734;
+
+  /// fi: Toinen väri
+  ///
+  /// In en, this message translates to:
+  /// **'Second colour'**
+  String get sdde5f9f6ff;
+
+  /// fi: Korttien sijoittelu
+  ///
+  /// In en, this message translates to:
+  /// **'Card placement'**
+  String get s31e42be887;
+
+  /// fi: Tämä tyyli tallentuu tilillesi ja näkyy samana verkossa, Windowsissa ja Androidissa. Näkymä, jolla on oma ulkoasu, käytt
+  ///
+  /// In en, this message translates to:
+  /// **'This look is saved to your account and is the same on web, Windows and Android. A room with its own look keeps it.'**
+  String get s482886fc26;
+
+  /// fi: Tämä laite ei seuraa tilin tyyliä: tämä ulkoasu koskee vain tätä laitetta.
+  ///
+  /// In en, this message translates to:
+  /// **'This device does not follow the account’s look: this look applies to this device only.'**
+  String get s956bbb8fef;
+
+  /// fi: Muutokset tallentuvat heti. Esikatselu käyttää esimerkkitietoja ja näkymäsi korttien kokoja.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes are saved right away. The preview uses sample data and your room’s card sizes.'**
+  String get sff68b14a4c;
+
+  /// fi: Palauta sovelluksen oma ulkoasu
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to the app’s own look'**
+  String get s62b311acf4;
+
+  /// fi: Tilin tyyli
+  ///
+  /// In en, this message translates to:
+  /// **'Account look'**
+  String get s0a39287d95;
+
+  /// fi: Tämän laitteen tyyli
+  ///
+  /// In en, this message translates to:
+  /// **'This device’s look'**
+  String get s492c38d912;
+
+  /// fi: Vie koko näkymä (JSON)
+  ///
+  /// In en, this message translates to:
+  /// **'Export the whole room (JSON)'**
+  String get sbd3047cec9;
+
+  /// fi: Vie ulkoasu (JSON)
+  ///
+  /// In en, this message translates to:
+  /// **'Export the look (JSON)'**
+  String get s1e3313cffd;
+
+  /// fi: Kopioitu leikepöydälle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to the clipboard.'**
+  String get s21a2c0c187;
+
+  /// fi: Tuo JSON
+  ///
+  /// In en, this message translates to:
+  /// **'Import JSON'**
+  String get sef51ab9e52;
+
+  /// fi: Liitä tähän aiemmin viety ulkoasu tai koko näkymä. Ulkoasu korvaa tämän näkymän ulkoasun; koko näkymä tulee uutena näkym
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a look or a whole room you exported earlier. A look replaces this room’s look; a whole room becomes a new room.'**
+  String get sc5e36d2efb;
+
+  /// fi: Liitä leikepöydältä
+  ///
+  /// In en, this message translates to:
+  /// **'Paste from clipboard'**
+  String get s8c4b5fe9c4;
+
+  /// fi: Tuo
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get s580678cb10;
+
+  /// fi: Näkymä ”{p0}” tuotu.
+  ///
+  /// In en, this message translates to:
+  /// **'Room “{p0}” imported.'**
+  String s991dd5ff32(String p0);
+
+  /// fi: Ulkoasu tuotu.
+  ///
+  /// In en, this message translates to:
+  /// **'Look imported.'**
+  String get s3299f60275;
+
+  /// fi: Tarkat mitat, väriarvot, vienti ja tuonti
+  ///
+  /// In en, this message translates to:
+  /// **'Exact sizes, colour values, export and import'**
+  String get sa602f7c6dd;
+
+  /// fi: Seuraa tilin tyyliä
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the account’s look'**
+  String get s81135bbda8;
+
+  /// fi: Pois päältä tämä laite käyttää omaa tyyliään eikä muuta muiden laitteiden tyyliä.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: this device uses its own look and does not change the look on your other devices.'**
+  String get se6fec53577;
+
+  /// fi: Sarakkeet
+  ///
+  /// In en, this message translates to:
+  /// **'Columns'**
+  String get s6c4f4bbf33;
+
+  /// fi: automaattinen
+  ///
+  /// In en, this message translates to:
+  /// **'automatic'**
+  String get s38ad0fcd4c;
+
+  /// fi: Korttien väli
+  ///
+  /// In en, this message translates to:
+  /// **'Gap between cards'**
+  String get s56f6fea903;
+
+  /// fi: Sisällön enimmäisleveys
+  ///
+  /// In en, this message translates to:
+  /// **'Widest content'**
+  String get s7f34dfdb35;
+
+  /// fi: koko näyttö
+  ///
+  /// In en, this message translates to:
+  /// **'whole screen'**
+  String get s0b4233ac5b;
+
+  /// fi: Korostusväri
+  ///
+  /// In en, this message translates to:
+  /// **'Accent colour'**
+  String get sc217dce30c;
+
+  /// fi: Taustaväri (vain Väri / Liukuväri)
+  ///
+  /// In en, this message translates to:
+  /// **'Background colour (Colour / Gradient only)'**
+  String get sfa0d6d6033;
+
+  /// fi: Liukuvärin toinen väri
+  ///
+  /// In en, this message translates to:
+  /// **'Second gradient colour'**
+  String get s2e0b3ab4c7;
+
+  /// fi: Oletusnäkymä tällä laitteella
+  ///
+  /// In en, this message translates to:
+  /// **'Start room on this device'**
+  String get s884e3296e0;
+
+  /// fi: Sovellus avautuu tähän näkymään.
+  ///
+  /// In en, this message translates to:
+  /// **'The app opens in this room.'**
+  String get s665b22e6c1;
+
+  /// fi: Kopioi näkymä
+  ///
+  /// In en, this message translates to:
+  /// **'Copy this room'**
+  String get sb2d3c306ef;
+
+  /// fi: (kopio)
+  ///
+  /// In en, this message translates to:
+  /// **'(copy)'**
+  String get s03697b3c59;
+
+  /// fi: Näkymä kopioitu: {p0}.
+  ///
+  /// In en, this message translates to:
+  /// **'Room copied: {p0}.'**
+  String s589555496e(String p0);
+
+  /// fi: Vie ulkoasu
+  ///
+  /// In en, this message translates to:
+  /// **'Export look'**
+  String get sf4f8de13a4;
+
+  /// fi: Vie koko näkymä
+  ///
+  /// In en, this message translates to:
+  /// **'Export whole room'**
+  String get sb126a6d99e;
+
+  /// fi: Käytä kaikissa näkymissä
+  ///
+  /// In en, this message translates to:
+  /// **'Use in all rooms'**
+  String get sba2d45dcd4;
+
+  /// fi: Käytetäänkö ulkoasua kaikissa näkymissä?
+  ///
+  /// In en, this message translates to:
+  /// **'Use this look in all rooms?'**
+  String get s6190bcdf81;
+
+  /// fi: Jokaisen näkymän nykyinen ulkoasu korvataan tällä. Kortit eivät muutu.
+  ///
+  /// In en, this message translates to:
+  /// **'Every room’s current look is replaced by this one. Cards do not change.'**
+  String get s361adc8b9c;
+
+  /// fi: Vienti ei sisällä salasanoja eikä tunnuksia.
+  ///
+  /// In en, this message translates to:
+  /// **'Exports never contain passwords or credentials.'**
+  String get s9033564447;
+
+  /// fi: Lisää laite
+  ///
+  /// In en, this message translates to:
+  /// **'Add a device'**
+  String get s876c7230a2;
 
   /// fi: Valitse laitteesi merkki. Molaplan etsii sen ja tekee ruudut valmiiksi.
   ///
@@ -3841,6 +5095,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search brand or device (e.g. Shelly, Hue, IKEA)'**
   String get s5b3b5e5a24;
+
+  /// fi: Pilvipalvelut
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud services'**
+  String get s8dd653c36b;
 
   /// fi: Löydä ja yhdistä automaattisesti
   ///
@@ -3991,6 +5251,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Found: {p0} – {p1}'**
   String s2967a37e01(String p0, String p1);
+
+  /// fi: WebSocket-portti (1–65535)
+  ///
+  /// In en, this message translates to:
+  /// **'WebSocket port (1–65535)'**
+  String get scaaedab161;
 
   /// fi: Täytä ensin
   ///
@@ -4352,6 +5618,24 @@ abstract class AppLocalizations {
   /// **'Status, power, volume, mute, channels and playback as tiles and for automations – straight over the home network, no cloud and no Home Assistant. Android TV and Google TV: Chromecast (status and volume) or the remote (keys, channels, power).'**
   String get s512db00a17;
 
+  /// fi: Tällä paikalla ei ole kotisiltaa: laitehaku käyttää tämän laitteen verkkoa. Pilvipalvelut (esim. Shelly Cloud) toimivat
+  ///
+  /// In en, this message translates to:
+  /// **'This place has no home bridge: the device search uses this device\'\'s network. Cloud services (e.g. Shelly Cloud) work without a bridge.'**
+  String get s4719631e05;
+
+  /// fi: Kotisilta: {p0} – laitehaku käyttää myös sen verkkoa. Pilvipalvelut (esim. Shelly Cloud) toimivat myös ilman siltaa.
+  ///
+  /// In en, this message translates to:
+  /// **'Home bridge:  – the device search also uses its network. Cloud services (e.g. Shelly Cloud) work without a bridge too.'**
+  String sf10f0b296e(String p0);
+
+  /// fi: Lisätään
+  ///
+  /// In en, this message translates to:
+  /// **'Adding to'**
+  String get se79e1eec0c;
+
   /// fi: Sähkön hinta
   ///
   /// In en, this message translates to:
@@ -4387,6 +5671,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arrival (pre-heating)'**
   String get sf80835a318;
+
+  /// fi: Valvonta pois
+  ///
+  /// In en, this message translates to:
+  /// **'Disarmed'**
+  String get s49e6af4fbd;
+
+  /// fi: Poistumisviive
+  ///
+  /// In en, this message translates to:
+  /// **'Exit delay'**
+  String get sa48db2703f;
+
+  /// fi: Valvonta päällä
+  ///
+  /// In en, this message translates to:
+  /// **'Armed'**
+  String get s93b4695981;
+
+  /// fi: Valvonta päällä kotona
+  ///
+  /// In en, this message translates to:
+  /// **'Armed at home'**
+  String get sc695541f87;
+
+  /// fi: Tuloviive
+  ///
+  /// In en, this message translates to:
+  /// **'Entry delay'**
+  String get sfcf7462d8b;
+
+  /// fi: Hälytys
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm'**
+  String get s8d06ee5308;
+
+  /// fi: Ei vastaa
+  ///
+  /// In en, this message translates to:
+  /// **'Not responding'**
+  String get sa0c950bdca;
+
+  /// fi: Pois
+  ///
+  /// In en, this message translates to:
+  /// **'Disarmed'**
+  String get s9ce4e475fb;
+
+  /// fi: Poissa
+  ///
+  /// In en, this message translates to:
+  /// **'Armed away'**
+  String get sf9c660f557;
+
+  /// fi: Kotona
+  ///
+  /// In en, this message translates to:
+  /// **'Armed home'**
+  String get scc78a71d8e;
+
+  /// fi: Yö
+  ///
+  /// In en, this message translates to:
+  /// **'Armed night'**
+  String get s04c29353fd;
+
+  /// fi: Loma
+  ///
+  /// In en, this message translates to:
+  /// **'Vacation'**
+  String get s6e0096dc47;
+
+  /// fi: Ohitus
+  ///
+  /// In en, this message translates to:
+  /// **'Custom bypass'**
+  String get se930850823;
 
   /// fi: huomenna
   ///
@@ -4640,11 +6002,17 @@ abstract class AppLocalizations {
   /// **'Value'**
   String get s38ac222392;
 
-  /// fi: Ei vastaa
+  /// fi: Ilmoita, kun mittaus ylittää tai alittaa rajan.
   ///
   /// In en, this message translates to:
-  /// **'Offline'**
-  String get sa8e43f2b0e;
+  /// **'Notify when the measurement rises above or falls below a limit.'**
+  String get sdd1132ae66;
+
+  /// fi: Ilmoita, kun tila on
+  ///
+  /// In en, this message translates to:
+  /// **'Notify when state is'**
+  String get s9f05739709;
 
   /// fi: Kun ei vastaa
   ///
@@ -4742,11 +6110,29 @@ abstract class AppLocalizations {
   /// **'5 (also in quiet hours)'**
   String get s7a09198c53;
 
-  /// fi: Ei uudelleen ennen
+  /// fi: Rajoita toistuvia ilmoituksia
   ///
   /// In en, this message translates to:
-  /// **'Not again within'**
-  String get se8e58d6206;
+  /// **'Limit repeated notifications'**
+  String get s8bb220bd89;
+
+  /// fi: Oletuksena jokainen uusi tilamuutos ilmoitetaan.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default; every new state change is reported.'**
+  String get s72611e83a1;
+
+  /// fi: Odota ennen saman ilmoituksen toistoa
+  ///
+  /// In en, this message translates to:
+  /// **'Wait before repeating the same notification'**
+  String get s5e7f36017a;
+
+  /// fi: Tilamuutos ilmoitetaan silti heti.
+  ///
+  /// In en, this message translates to:
+  /// **'State changes are still reported immediately.'**
+  String get s5db2bfe470;
 
   /// fi: Ei ennen kello
   ///
@@ -5480,6 +6866,12 @@ abstract class AppLocalizations {
   /// **'Log / trend'**
   String get se893c16dba;
 
+  /// fi: Kortin tyyli ja ryhmittely
+  ///
+  /// In en, this message translates to:
+  /// **'Card style and groups'**
+  String get s459297a847;
+
   /// fi: Lisää aloitusnäytölle
   ///
   /// In en, this message translates to:
@@ -5528,11 +6920,167 @@ abstract class AppLocalizations {
   /// **'Refresh'**
   String get sfb1a18d11f;
 
+  /// fi: Lisää ensin toinen huone tai alue tähän paikkaan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another room or area to this place first.'**
+  String get s723b55b036;
+
+  /// fi: Siirrä huoneeseen tai alueelle
+  ///
+  /// In en, this message translates to:
+  /// **'Move to room or area'**
+  String get sd829c1a6a6;
+
+  /// fi: Laite siirretty huoneeseen {p0}.
+  ///
+  /// In en, this message translates to:
+  /// **'Device moved to {p0}.'**
+  String sc4aba195b6(String p0);
+
+  /// fi: Muokkaa korttia ja lisää tehtäviä.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this card to add tasks.'**
+  String get s4729724405;
+
+  /// fi: Lisää kuvan URL muokkaamalla korttia.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the card to add an image URL.'**
+  String get s5f03cc5d83;
+
+  /// fi: Kuvan URL-osoite ei kelpaa.
+  ///
+  /// In en, this message translates to:
+  /// **'The image URL is invalid.'**
+  String get sfe4dbbafc2;
+
+  /// fi: Kuvaa ei voitu ladata.
+  ///
+  /// In en, this message translates to:
+  /// **'The image could not be loaded.'**
+  String get s218225f47e;
+
+  /// fi: Avaa linkki
+  ///
+  /// In en, this message translates to:
+  /// **'Open link'**
+  String get sc5e1f66b16;
+
+  /// fi: Kuva
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get sd55fd2eeea;
+
+  /// fi: Muokkaa korttia ja lisää kelvollinen sivun osoite.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this card and enter a valid page address.'**
+  String get secbf1ba9ed;
+
+  /// fi: Sivu avataan selaimessa sovelluksessa.
+  ///
+  /// In en, this message translates to:
+  /// **'The page opens in a browser in the app.'**
+  String get s7addcb5fae;
+
+  /// fi: Avaa sivu selaimessa
+  ///
+  /// In en, this message translates to:
+  /// **'Open page in browser'**
+  String get s02eab40b60;
+
+  /// fi: Lisää tapahtumat muokkaamalla korttia. Home Assistant -kalentereita ei vielä tuoda tähän automaattisesti.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this card to add events. Home Assistant calendars are not imported here automatically yet.'**
+  String get s8ca6c020d1;
+
+  /// fi: Muokkaa korttia ja lisää sijainnin koordinaatit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this card and add location coordinates.'**
+  String get s8eb9398d15;
+
+  /// fi: Kartta avataan selaimessa sovelluksessa.
+  ///
+  /// In en, this message translates to:
+  /// **'The map opens in a browser in the app.'**
+  String get sc44667a870;
+
+  /// fi: Avaa kartta
+  ///
+  /// In en, this message translates to:
+  /// **'Open map'**
+  String get s34ba4b8f79;
+
+  /// fi: Muokkaa korttia ja valitse tähän laitteita.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this card and choose devices to show.'**
+  String get s9930a72f1e;
+
+  /// fi: Mikään valittu laite ei ole päällä.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the selected devices are on.'**
+  String get seb538f6048;
+
+  /// fi: Mikään valittu laite ei ole pois päältä.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the selected devices are off.'**
+  String get sd87a333062;
+
+  /// fi: Muokkaa korttia ja valitse laitteet.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this card and choose devices.'**
+  String get sd298cecc7c;
+
+  /// fi: Muokkaa korttia ja valitse painikkeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this card and choose buttons.'**
+  String get s33a927ac5a;
+
+  /// fi: Muokkaa korttia ja lisää tähän kortteja.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit this card to add cards to the group.'**
+  String get s285003d742;
+
   /// fi: Syötä PIN
   ///
   /// In en, this message translates to:
   /// **'Enter PIN'**
   String get sbb9e9b1229;
+
+  /// fi: Laitteen valikko
+  ///
+  /// In en, this message translates to:
+  /// **'Device menu'**
+  String get s243ba3c098;
+
+  /// fi: Siirrä huoneeseen/alueelle
+  ///
+  /// In en, this message translates to:
+  /// **'Move to room/area'**
+  String get s240e177b63;
+
+  /// fi: Kotisillan kautta
+  ///
+  /// In en, this message translates to:
+  /// **'Via home bridge'**
+  String get s5b1d3bce4d;
+
+  /// fi: Kotisilta
+  ///
+  /// In en, this message translates to:
+  /// **'Bridge'**
+  String get s3ad52b09d2;
 
   /// fi: Viimeksi
   ///
@@ -6326,12 +7874,6 @@ abstract class AppLocalizations {
   /// **'All devices'**
   String get sfe54134176;
 
-  /// fi: laitetta
-  ///
-  /// In en, this message translates to:
-  /// **'devices'**
-  String get s23baecde5b;
-
   /// fi: ohjaus + asetukset
   ///
   /// In en, this message translates to:
@@ -6830,6 +8372,12 @@ abstract class AppLocalizations {
   /// **'status removed'**
   String get sfee2ce49ea;
 
+  /// fi: Muokkaa
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get s187d328bb1;
+
   /// fi: Hakemukset
   ///
   /// In en, this message translates to:
@@ -6895,18 +8443,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The file is not a picture'**
   String get sceafe9ce2a;
-
-  /// fi: Ulkoasu
-  ///
-  /// In en, this message translates to:
-  /// **'Look'**
-  String get s12a7d631af;
-
-  /// fi: Koko
-  ///
-  /// In en, this message translates to:
-  /// **'Size'**
-  String get s0d83798030;
 
   /// fi: Pieni
   ///
@@ -7088,6 +8624,12 @@ abstract class AppLocalizations {
   /// **'The camera does not know this video address (RTSP 404). Add the camera again or type the RTSP address by hand.'**
   String get s5f36d79393;
 
+  /// fi: Kamera vastasi, mutta hylkäsi RTSP-osoitteen (454). Tarkista, että kameran merkille ja mallille oikea päävirran osoite o
+  ///
+  /// In en, this message translates to:
+  /// **'The camera answered but rejected this RTSP resource (454). Check that the main-stream URL matches the camera brand and model, and that the RTSP login comes from the camera settings.'**
+  String get s86a169b9cb;
+
   /// fi: Kamera vastasi, mutta kuvaa ei saatu toistettua{p0}. Yritä uudelleen; jos vika jatkuu, katso tekniset tiedot.
   ///
   /// In en, this message translates to:
@@ -7183,6 +8725,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keeps the temperature at the set value.'**
   String get s7172c54c2c;
+
+  /// fi: Uusia laiteruutuja ei löytynyt tästä huoneesta.
+  ///
+  /// In en, this message translates to:
+  /// **'No new device tiles were found in this room.'**
+  String get s533b403dfb;
+
+  /// fi: {p0} laiteruutua lisätty ryhmään.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} device tiles added to the group.'**
+  String s0e1e53f9f2(String p0);
+
+  /// fi: Lisää ryhmä tähän korttiin
+  ///
+  /// In en, this message translates to:
+  /// **'Add a group inside this card'**
+  String get s6ec426599a;
+
+  /// fi: Valitse laitteet tähän ryhmään seuraavaksi.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose devices for this group next.'**
+  String get s87d4cb2147;
+
+  /// fi: Entiteettilista
+  ///
+  /// In en, this message translates to:
+  /// **'Entity list'**
+  String get s95be4c3881;
+
+  /// fi: Ryhmän muutokset hylättiin.
+  ///
+  /// In en, this message translates to:
+  /// **'Group changes were discarded.'**
+  String get s71dfc6f503;
+
+  /// fi: Tarkista kuvan ja linkin verkko-osoitteet.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the image and link web addresses.'**
+  String get sfa7ae0350a;
+
+  /// fi: Anna iFrame-kortille kelvollinen http- tai https-osoite.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid http or https address for the iFrame card.'**
+  String get s575f2d0dfc;
+
+  /// fi: Anna kelvollinen leveys- ja pituusaste (leveys −90…90, pituus −180…180).
+  ///
+  /// In en, this message translates to:
+  /// **'Enter valid latitude and longitude (latitude −90…90, longitude −180…180).'**
+  String get s8c5a5c9cc5;
+
+  /// fi: Kirjoita jokainen tapahtuma muodossa VVVV-KK-PP | tapahtuman nimi.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter each event as YYYY-MM-DD | event name.'**
+  String get sde31f041ab;
+
+  /// fi: Valitse tähän korttiin vähintään yksi laite tai ruutu.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one device or tile for this card.'**
+  String get sb7bb85bc5e;
+
+  /// fi: Valitse ehdon laite ja tila.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a device and state for the condition.'**
+  String get s1937c23af5;
 
   /// fi: Korjaa värialueiden rajat ennen tallennusta.
   ///
@@ -7304,23 +8918,17 @@ abstract class AppLocalizations {
   /// **'Choose a temperature sensor'**
   String get s0483226428;
 
-  /// fi: Leveys
+  /// fi: Tilojen nimet
   ///
   /// In en, this message translates to:
-  /// **'Width'**
-  String get sfeab9bd26f;
+  /// **'State names'**
+  String get sf78aafd0ec;
 
-  /// fi: Korkeus
+  /// fi: 0=Pois;1=Kotona;2=Poissa
   ///
   /// In en, this message translates to:
-  /// **'Height'**
-  String get s58be670598;
-
-  /// fi: Näyttötapa
-  ///
-  /// In en, this message translates to:
-  /// **'Display'**
-  String get sd7314e8237;
+  /// **'0=Off;1=Home;2=Away'**
+  String get s4aae179c52;
 
   /// fi: Trendin pituus
   ///
@@ -7424,12 +9032,6 @@ abstract class AppLocalizations {
   /// **'Value names'**
   String get s4f7007db78;
 
-  /// fi: 0=Pois;1=Kotona;2=Poissa
-  ///
-  /// In en, this message translates to:
-  /// **'0=Off;1=Home;2=Away'**
-  String get s4aae179c52;
-
   /// fi: Kytkimen komennot
   ///
   /// In en, this message translates to:
@@ -7495,6 +9097,420 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask for confirmation'**
   String get sdaef43c622;
+
+  /// fi: Uusi kortti
+  ///
+  /// In en, this message translates to:
+  /// **'New card'**
+  String get s3342dd4e1e;
+
+  /// fi: Muokkaa korttia
+  ///
+  /// In en, this message translates to:
+  /// **'Edit card'**
+  String get s1414be92a7;
+
+  /// fi: Otsikkokortti
+  ///
+  /// In en, this message translates to:
+  /// **'Heading card'**
+  String get sa42850b689;
+
+  /// fi: Tekstikortti
+  ///
+  /// In en, this message translates to:
+  /// **'Text card'**
+  String get s2f8764bd53;
+
+  /// fi: Kuvakortti
+  ///
+  /// In en, this message translates to:
+  /// **'Picture card'**
+  String get sa5f6aa94e9;
+
+  /// fi: Kalenterikortti
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar card'**
+  String get s81d473206e;
+
+  /// fi: Karttakortti
+  ///
+  /// In en, this message translates to:
+  /// **'Map card'**
+  String get s785c5b03d1;
+
+  /// fi: Päiväyskortti
+  ///
+  /// In en, this message translates to:
+  /// **'Date card'**
+  String get sa126afb25b;
+
+  /// fi: Kellokortti
+  ///
+  /// In en, this message translates to:
+  /// **'Clock card'**
+  String get s607e2035f3;
+
+  /// fi: Tehtävälistakortti
+  ///
+  /// In en, this message translates to:
+  /// **'Task list card'**
+  String get sd98ddbc81f;
+
+  /// fi: Näyttää otsikon huoneen laitteiden ja korttien joukossa.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows a heading among the room’s devices and cards.'**
+  String get s91fdb9d7aa;
+
+  /// fi: Kirjoita huoneeseen oma ohje tai viesti. Voit käyttää **lihavoitua** tekstiä ja luettelomerkkiä -.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a note or instructions for this room. You can use **bold** text and - list items.'**
+  String get s6b59142ac0;
+
+  /// fi: Näytä kuva verkko-osoitteesta. Linkki on valinnainen; saavutettava nimi kertoo kuvan sisällön ruudunlukijalle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show an image from a web address. The link is optional; the accessible name describes the image to screen readers.'**
+  String get se25e1a6068;
+
+  /// fi: Sivu näytetään upotettuna verkkoversiossa. PC- ja Android-sovelluksessa se avataan selaimessa. Osa sivuista estää upotta
+  ///
+  /// In en, this message translates to:
+  /// **'The page is embedded in the web version. The PC and Android apps open it in a browser. Some sites block embedding.'**
+  String get s366ff7c3a2;
+
+  /// fi: Lisää tapahtumat päivämäärineen. Tämä on Molaplanin oma tapahtumalista; Home Assistantin kalentereita ei vielä haeta aut
+  ///
+  /// In en, this message translates to:
+  /// **'Add dated events here. This is a Molaplan event list; Home Assistant calendars are not imported automatically yet.'**
+  String get s63e9ae10d5;
+
+  /// fi: Näytä OpenStreetMap-kartta koordinaateista. Napautus avaa kartan selaimessa.
+  ///
+  /// In en, this message translates to:
+  /// **'Show an OpenStreetMap from coordinates. Tapping opens the map in a browser.'**
+  String get s37c0788d90;
+
+  /// fi: Päivämäärä päivittyy automaattisesti.
+  ///
+  /// In en, this message translates to:
+  /// **'The date updates automatically.'**
+  String get s5d58bb825d;
+
+  /// fi: Kellonaika päivittyy automaattisesti.
+  ///
+  /// In en, this message translates to:
+  /// **'The time updates automatically.'**
+  String get sbe8755e935;
+
+  /// fi: Iso kellonaika, päivämäärä ja tervehdys koko kortin kokoisena. Sopii seinänäytölle.
+  ///
+  /// In en, this message translates to:
+  /// **'A large time, date and greeting that fill the card. Made for a wall display.'**
+  String get se0221dcc14;
+
+  /// fi: Valitse laitteet, joiden tila näytetään vierekkäin yhdellä rivillä.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose devices whose state is shown side by side in one row.'**
+  String get s7411c25e10;
+
+  /// fi: Valitse kytkimet, valot ja painikkeet, jotka näytetään isoina pikapainikkeina.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose switches, lights and buttons shown as large quick buttons.'**
+  String get sd20542d7d0;
+
+  /// fi: Muokkaa tehtävien nimiä tässä. Valmiiksi merkityt tehtävät tallentuvat ja näkyvät muilla laitteillasi.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task names here. Completed tasks are saved and sync to your other devices.'**
+  String get s2f2c7b394d;
+
+  /// fi: Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän riviin; muu näkymä pysyy ennallaan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the devices for this group. Only selected devices move into this row; the rest of the dashboard stays as it is.'**
+  String get sfb9c06052c;
+
+  /// fi: Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän sarakkeeseen; muu näkymä pysyy ennallaan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the devices for this group. Only selected devices move into this column; the rest of the dashboard stays as it is.'**
+  String get s13996c0f8d;
+
+  /// fi: Valitse tähän ryhmään tulevat laitteet. Vain valitut siirtyvät tähän ruudukkoon; muu näkymä pysyy ennallaan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the devices for this group. Only selected devices move into this grid; the rest of the dashboard stays as it is.'**
+  String get s1a55230944;
+
+  /// fi: Näytä valitut laitteet ja niiden tilat tiiviinä listana. Vain valitut laitteet näkyvät tässä kortissa.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the selected devices and their states in a compact list. Only selected devices appear in this card.'**
+  String get s8487203578;
+
+  /// fi: Valitse laitteet ja näytä niistä vain päällä olevat, pois olevat tai kaikki. Tila päivittyy heti.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose devices and show only those that are on, off, or all of them. The filter updates live.'**
+  String get sc2f02e074c;
+
+  /// fi: Valitse laite, jonka tila ohjaa näkymistä, ja kortit, jotka näytetään vain ehdon täyttyessä.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a device whose state controls visibility, then the cards shown only while the condition matches.'**
+  String get sc61c1e8420;
+
+  /// fi: Näytä päivämäärä
+  ///
+  /// In en, this message translates to:
+  /// **'Show the date'**
+  String get s8a71ba16ad;
+
+  /// fi: Näytä tervehdys (huomenta, iltaa…)
+  ///
+  /// In en, this message translates to:
+  /// **'Show a greeting (good morning…)'**
+  String get s9a903f3931;
+
+  /// fi: Näytä sekunnit
+  ///
+  /// In en, this message translates to:
+  /// **'Show seconds'**
+  String get s9471ee2f20;
+
+  /// fi: Näytä laitteet, joiden tila on
+  ///
+  /// In en, this message translates to:
+  /// **'Show devices whose state is'**
+  String get s068aaad7a3;
+
+  /// fi: Laite ilman tilatietoa näkyy vain valinnalla Kaikki.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices without a state appear only when All is selected.'**
+  String get s0872515cb6;
+
+  /// fi: Ehdon laite
+  ///
+  /// In en, this message translates to:
+  /// **'Condition device'**
+  String get se755440f73;
+
+  /// fi: Valitse laite tästä näkymästä
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a device from this dashboard'**
+  String get s0990eb3da4;
+
+  /// fi: Minkä laitteen tilaa seurataan?
+  ///
+  /// In en, this message translates to:
+  /// **'Which device state should be checked?'**
+  String get sd435a92e94;
+
+  /// fi: Päällä / aktiivinen
+  ///
+  /// In en, this message translates to:
+  /// **'On / active'**
+  String get s32c0e8f31f;
+
+  /// fi: Pois / rauhallinen
+  ///
+  /// In en, this message translates to:
+  /// **'Off / clear'**
+  String get s7497a33f14;
+
+  /// fi: Täsmälleen
+  ///
+  /// In en, this message translates to:
+  /// **'Equals'**
+  String get s36f099fbcd;
+
+  /// fi: Laitteen tarkka tila
+  ///
+  /// In en, this message translates to:
+  /// **'Exact device state'**
+  String get s884c36960c;
+
+  /// fi: Kirjoita laitteen raaka tila, esim. armed_away tai 23.5.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the raw device state, e.g. armed_away or 23.5.'**
+  String get sb6ee8e8ad3;
+
+  /// fi: Kortit tässä ryhmässä
+  ///
+  /// In en, this message translates to:
+  /// **'Cards in this group'**
+  String get s1d8e549e3b;
+
+  /// fi: Valitse kortit tai lisää uusi.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose cards or add a new one.'**
+  String get s50fae78dc2;
+
+  /// fi: Valitse kortit tähän ryhmään
+  ///
+  /// In en, this message translates to:
+  /// **'Choose cards for this group'**
+  String get sc1950a9c6d;
+
+  /// fi: {p0} korttia · Muokkaa ryhmän sisältöä
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} cards · Edit group contents'**
+  String s50966c9ea0(String p0);
+
+  /// fi: Etsi ja lisää laite
+  ///
+  /// In en, this message translates to:
+  /// **'Find and add a device'**
+  String get s91497b0d2a;
+
+  /// fi: Lisää kortti tähän ryhmään
+  ///
+  /// In en, this message translates to:
+  /// **'Add a card to this group'**
+  String get s090711d932;
+
+  /// fi: Lisää ruudukko tai pino
+  ///
+  /// In en, this message translates to:
+  /// **'Add a grid or stack'**
+  String get s47561abf6a;
+
+  /// fi: Kuvan URL-osoite
+  ///
+  /// In en, this message translates to:
+  /// **'Image URL'**
+  String get s5afe0c19a3;
+
+  /// fi: Kuvan pitää olla saatavilla tällä laitteella verkon kautta.
+  ///
+  /// In en, this message translates to:
+  /// **'The image must be reachable over the network from this device.'**
+  String get sfec9f6c969;
+
+  /// fi: Avattava linkki (valinnainen)
+  ///
+  /// In en, this message translates to:
+  /// **'Tap link (optional)'**
+  String get s2fa67dc86b;
+
+  /// fi: Kuvan napautus avaa tämän osoitteen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapping the image opens this address.'**
+  String get sddfc724cfd;
+
+  /// fi: Kuvan saavutettava nimi
+  ///
+  /// In en, this message translates to:
+  /// **'Accessible image name'**
+  String get sb61d806368;
+
+  /// fi: Kerro lyhyesti, mitä kuvassa näkyy. Tyhjänä käytetään kortin nimeä.
+  ///
+  /// In en, this message translates to:
+  /// **'Briefly describe the image. The card title is used if this is empty.'**
+  String get s83d03aa9f1;
+
+  /// fi: Esikatselu
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get s09a3a9aab6;
+
+  /// fi: Sivun URL-osoite
+  ///
+  /// In en, this message translates to:
+  /// **'Page URL'**
+  String get s020f3107b4;
+
+  /// fi: Vain http- ja https-osoitteet sallitaan.
+  ///
+  /// In en, this message translates to:
+  /// **'Only http and https addresses are allowed.'**
+  String get s221e2d1e6b;
+
+  /// fi: Sijainnin koordinaatit
+  ///
+  /// In en, this message translates to:
+  /// **'Location coordinates'**
+  String get s3509346d34;
+
+  /// fi: Leveysaste
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get s268d0aa174;
+
+  /// fi: Pituusaste
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get sb52bd4b04a;
+
+  /// fi: Voit hakea koordinaatit karttapalvelusta. Sijaintia ei päätellä laitteesta.
+  ///
+  /// In en, this message translates to:
+  /// **'You can get coordinates from a map service. The location is not inferred from a device.'**
+  String get s8136103ea0;
+
+  /// fi: Tapahtumat
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get sf38dea1121;
+
+  /// fi: Yksi tapahtuma riville muodossa VVVV-KK-PP | nimi.
+  ///
+  /// In en, this message translates to:
+  /// **'One event per line in the format YYYY-MM-DD | name.'**
+  String get sfc8151ffc9;
+
+  /// fi: Kirjoita tähän…
+  ///
+  /// In en, this message translates to:
+  /// **'Write here…'**
+  String get se3f47dac5d;
+
+  /// fi: Lisää tehtävät. Voit merkitä ne myöhemmin valmiiksi näkymässä.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tasks here. You can mark them complete later on the dashboard.'**
+  String get s65bddc5f96;
+
+  /// fi: Tehtävä {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Task {p0}'**
+  String s8a313cdd8b(String p0);
+
+  /// fi: Poista tehtävä
+  ///
+  /// In en, this message translates to:
+  /// **'Remove task'**
+  String get s8ff25496d5;
+
+  /// fi: Lisää tehtävä
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get s8a4fed9a1e;
+
+  /// fi: Lisää kuvan URL-osoite esikatselua varten.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an image URL to preview it.'**
+  String get s98a57ce525;
 
   /// fi: Kulutus
   ///
@@ -7585,6 +9601,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delay before (ms)'**
   String get s77d2309fd5;
+
+  /// fi: Näyttötapa
+  ///
+  /// In en, this message translates to:
+  /// **'Display'**
+  String get sd7314e8237;
 
   /// fi: Pylväät
   ///
@@ -7802,12 +9824,6 @@ abstract class AppLocalizations {
   /// **'Horizontal'**
   String get sd6c2de0256;
 
-  /// fi: Ruudukko
-  ///
-  /// In en, this message translates to:
-  /// **'Grid'**
-  String get sb8ef66c33e;
-
   /// fi: Arvoasteikko
   ///
   /// In en, this message translates to:
@@ -7873,6 +9889,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Own limits and colours: Settings → Advanced.'**
   String get s25d9db075e;
+
+  /// fi: Tilakohtaiset kuvakkeet
+  ///
+  /// In en, this message translates to:
+  /// **'Icons for each state'**
+  String get sdfaa19b672;
+
+  /// fi: Valitse kuvake jokaiselle nimetylle tilalle. Tyhjä valinta käyttää ruudun yleistä kuvaketta.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an icon for each named state. An empty choice uses the tile’s main icon.'**
+  String get s3a5cf8303d;
 
   /// fi: Värialueet
   ///
@@ -8006,6 +10034,12 @@ abstract class AppLocalizations {
   /// **'Start the survey'**
   String get s3d29895a40;
 
+  /// fi: Lämmitys
+  ///
+  /// In en, this message translates to:
+  /// **'Heating'**
+  String get sa3a093e55e;
+
   /// fi: Takka-tila päällä
   ///
   /// In en, this message translates to:
@@ -8036,11 +10070,11 @@ abstract class AppLocalizations {
   /// **'Heating follows price and weather'**
   String get s035459d8bb;
 
-  /// fi: Tarvitsee kotisillan: ota etäyhteys käyttöön kotona olevalla laitteella (Asetukset → Etäkäyttö).
+  /// fi: Tarvitsee kotisillan tai muun aina päällä olevan ohjaimen ajastuksiin. Lämmityslaite voi olla eri paikassa, jos siihen s
   ///
   /// In en, this message translates to:
-  /// **'Needs a home bridge: set up remote access on a device at home (Settings → Remote access).'**
-  String get sbde5e80158;
+  /// **'Schedules need a home bridge or another always-on controller. The heating device can be elsewhere if it is reachable through its cloud service or a remote address.'**
+  String get se5c221a74e;
 
   /// fi: Päivitä kotisilta (vaatii Molaplan 0.10.0).
   ///
@@ -8618,12 +10652,6 @@ abstract class AppLocalizations {
   /// **'You can change the method and numbers later on the device page under Advanced.'**
   String get sfb41f90571;
 
-  /// fi: Lämmitys
-  ///
-  /// In en, this message translates to:
-  /// **'Heating'**
-  String get sa3a093e55e;
-
   /// fi: Talo
   ///
   /// In en, this message translates to:
@@ -8726,6 +10754,12 @@ abstract class AppLocalizations {
   /// **'(device missing)'**
   String get s456d234874;
 
+  /// fi: pois
+  ///
+  /// In en, this message translates to:
+  /// **'off'**
+  String get s356d822497;
+
   /// fi: päälle
   ///
   /// In en, this message translates to:
@@ -8780,6 +10814,24 @@ abstract class AppLocalizations {
   /// **'{p0} offline {p1} min'**
   String sf3c2cf0323(String p0, String p1);
 
+  /// fi: valoisaa
+  ///
+  /// In en, this message translates to:
+  /// **'daylight'**
+  String get sf313d41761;
+
+  /// fi: hämärää tai pimeää
+  ///
+  /// In en, this message translates to:
+  /// **'twilight or dark'**
+  String get s21ab4b1ff6;
+
+  /// fi: pimeää
+  ///
+  /// In en, this message translates to:
+  /// **'dark'**
+  String get se2b3e45118;
+
   /// fi: Valmiit
   ///
   /// In en, this message translates to:
@@ -8798,17 +10850,83 @@ abstract class AppLocalizations {
   /// **'Untitled'**
   String get s8039add5ed;
 
+  /// fi: Vain kun
+  ///
+  /// In en, this message translates to:
+  /// **'Only when'**
+  String get s2b5f912dd7;
+
   /// fi: Ei ajoja vielä.
   ///
   /// In en, this message translates to:
   /// **'No runs yet.'**
   String get sf2d3a43ee8;
 
+  /// fi: Milloin valot sammutetaan?
+  ///
+  /// In en, this message translates to:
+  /// **'When should the lights turn off?'**
+  String get s239b53b6c1;
+
+  /// fi: Kun liikettä ei ole havaittu tämän ajan verran.
+  ///
+  /// In en, this message translates to:
+  /// **'After no motion has been detected for this long.'**
+  String get sea73c312ec;
+
+  /// fi: Viive
+  ///
+  /// In en, this message translates to:
+  /// **'Delay'**
+  String get s1153df3d03;
+
+  /// fi: sekuntia
+  ///
+  /// In en, this message translates to:
+  /// **'seconds'**
+  String get saf195fb69e;
+
+  /// fi: minuuttia
+  ///
+  /// In en, this message translates to:
+  /// **'minutes'**
+  String get sffb2774a57;
+
+  /// fi: Jatka
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get sd62c460e3d;
+
   /// fi: Valmiit automaatiot
   ///
   /// In en, this message translates to:
   /// **'Ready-made automations'**
   String get s5c7338ab38;
+
+  /// fi: Lisää ensin liiketunnistin huoneeseen.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a motion sensor to a room first.'**
+  String get s9571e8c86a;
+
+  /// fi: Valitse liiketunnistin
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a motion sensor'**
+  String get s5882f735d9;
+
+  /// fi: Lisää ensin ohjattava valaisin.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a controllable light first.'**
+  String get saf8ba8d406;
+
+  /// fi: Valitse syttyvät valot
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the lights to turn on'**
+  String get sdd5067e1a0;
 
   /// fi: Valitse verkon teho (+osto / −myynti)
   ///
@@ -8821,6 +10939,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the charger (charging on/off)'**
   String get s3cc31bcfdc;
+
+  /// fi: Lämmitykselle ei löytynyt päälle/pois-ohjausta. Lisää tai nimeä lämmityksen ohjausruutu ensin.
+  ///
+  /// In en, this message translates to:
+  /// **'No heating on/off control was found. Add or rename a heating control tile first.'**
+  String get s5b70766557;
 
   /// fi: Valitse laitteet
   ///
@@ -8911,12 +11035,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notify when this automation runs'**
   String get s0b70275d6c;
-
-  /// fi: Oletus
-  ///
-  /// In en, this message translates to:
-  /// **'Default'**
-  String get s35e8cce8a9;
 
   /// fi: Testaa nyt
   ///
@@ -9031,6 +11149,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'off / calm'**
   String get sbfd08915bd;
+
+  /// fi: Pidä tilaa näin kauan ennen käynnistystä.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this state for this long before triggering.'**
+  String get s1e8e1304db;
 
   /// fi: Kellonaika (HH:MM)
   ///
@@ -9194,12 +11318,6 @@ abstract class AppLocalizations {
   /// **'Cheapest hours / day'**
   String get sd7232b8464;
 
-  /// fi: pimeää
-  ///
-  /// In en, this message translates to:
-  /// **'dark'**
-  String get se2b3e45118;
-
   /// fi: valoisaa
   ///
   /// In en, this message translates to:
@@ -9283,12 +11401,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'(no scripts)'**
   String get s4f330bfcfb;
-
-  /// fi: Teksti
-  ///
-  /// In en, this message translates to:
-  /// **'Text'**
-  String get s34900f9d58;
 
   /// fi: {summary} = sää, sähkö ja kodin tila
   ///
@@ -10017,12 +12129,6 @@ abstract class AppLocalizations {
   /// **'All current connections and dashboards are replaced by the file contents.'**
   String get s852dd1795e;
 
-  /// fi: Tuo
-  ///
-  /// In en, this message translates to:
-  /// **'Import'**
-  String get s580678cb10;
-
   /// fi: Asetukset tuotu
   ///
   /// In en, this message translates to:
@@ -10076,12 +12182,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Appearance'**
   String get s08d62fd281;
-
-  /// fi: Teema
-  ///
-  /// In en, this message translates to:
-  /// **'Theme'**
-  String get s2b8a2754c6;
 
   /// fi: Vaalea
   ///
@@ -10214,12 +12314,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Devices and integrations'**
   String get sc84689a549;
-
-  /// fi: Lokit ja trendit
-  ///
-  /// In en, this message translates to:
-  /// **'Logs and trends'**
-  String get s2b6f77fa62;
 
   /// fi: Home Assistant: lisää laitteita
   ///
@@ -10815,23 +12909,23 @@ abstract class AppLocalizations {
   /// **'At home Molaplan talks to your devices directly, elsewhere encrypted through your home bridge. Nothing to set up on the router.'**
   String get s07dc42dc7a;
 
-  /// fi: Näytä kodin {p0} laitteet täällä
+  /// fi: Kodissa {p0} olevat laitteet
   ///
   /// In en, this message translates to:
-  /// **'Show the devices of {p0} here'**
-  String sdde4ff19ce(String p0);
+  /// **'Devices at {p0}'**
+  String seb5ecdebac(String p0);
 
-  /// fi: Kopioi kotisillan näkymät tähän laitteeseen. Lukemat ja ohjaukset kulkevat sen jälkeen kotisillan kautta.
+  /// fi: Tuo kotisillan huoneet ja laitteet tähän laitteeseen. Palauta samalla puuttuvat näkymät ja laitteet; nykyisiä muokkauksi
   ///
   /// In en, this message translates to:
-  /// **'Copy the home bridge\'\'s dashboards to this device. Readings and controls then go through the home bridge.'**
-  String get sc5328cbb8f;
+  /// **'Import the bridge\'\'s rooms and devices here. Missing views and devices are restored; existing edits are kept.'**
+  String get sfdd590fbda;
 
-  /// fi: Kopioi kodin näkymät
+  /// fi: Tuo / palauta laitteet
   ///
   /// In en, this message translates to:
-  /// **'Copy home dashboards'**
-  String get s86ad95fa48;
+  /// **'Import / restore devices'**
+  String get s265cba95ad;
 
   /// fi: Lisää kotisilta
   ///
@@ -10869,11 +12963,11 @@ abstract class AppLocalizations {
   /// **'Test remote access'**
   String get s19cec9667e;
 
-  /// fi: Poista etäyhteys
+  /// fi: Katkaise tämän laitteen yhteys
   ///
   /// In en, this message translates to:
-  /// **'Remove remote access'**
-  String get s3563cb1635;
+  /// **'Disconnect this device'**
+  String get s80e248b795;
 
   /// fi: Tämä laite on kotisilta
   ///
@@ -10934,12 +13028,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update failed: {p0}'**
   String s2db971daf4(String p0);
-
-  /// fi: Kotisilta
-  ///
-  /// In en, this message translates to:
-  /// **'Home bridge'**
-  String get sb38b582dab;
 
   /// fi:  · päivittyy etänä hiljaisesti
   ///
@@ -11043,6 +13131,36 @@ abstract class AppLocalizations {
   /// **'Connected to {p0}.'**
   String s948bfb1114(String p0);
 
+  /// fi: Poista vanha kotisilta?
+  ///
+  /// In en, this message translates to:
+  /// **'Remove old home bridge?'**
+  String get s21d5ba95a6;
+
+  /// fi: {p0} poistetaan tämän tilin kotisiltalistasta. Paikan huoneet, laitteet ja yhteydet säilyvät. Aktiivisia kotisiltoja ei
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} will be removed from this account’s bridge list. Place rooms, devices and connections stay. Active bridges are not changed.'**
+  String se4ab618d07(String p0);
+
+  /// fi: Poista listalta
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from list'**
+  String get s3d7132d2fe;
+
+  /// fi: Vanha kotisilta poistettu listalta. Paikan laitteet ja yhteydet säilyivät.
+  ///
+  /// In en, this message translates to:
+  /// **'Old bridge removed from the list. Place devices and connections stayed.'**
+  String get s5c4445bcb5;
+
+  /// fi: Kotisiltaa ei voitu poistaa tililtä. Päivitä lista ja yritä uudelleen.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove the bridge from the account. Refresh the list and try again.'**
+  String get s78b78475c2;
+
   /// fi: haetaan…
   ///
   /// In en, this message translates to:
@@ -11105,6 +13223,42 @@ abstract class AppLocalizations {
   /// **'This home bridge runs an old Molaplan that cannot update itself remotely yet.\n\nOne-time update: open Molaplan on the bridge device → Settings → Check for updates → Update and approve the install. Or install the latest APK over USB.\n\nAfter that, Update works from this list remotely.'**
   String get secbc1cfea3;
 
+  /// fi: Ei paikkaa – liitä silta paikkaan valikosta
+  ///
+  /// In en, this message translates to:
+  /// **'No place – assign the bridge to a place from the menu'**
+  String get sa21950b5c9;
+
+  /// fi: Tämä vaihtaa vain kotisillan nimen. Paikan nimen vaihdat pääsivun sivuvalikosta.
+  ///
+  /// In en, this message translates to:
+  /// **'This only changes the home bridge\'\'s name. Rename a place from the side menu on the main page.'**
+  String get s98512d16b5;
+
+  /// fi: Mihin paikkaan {p0} liitetään?
+  ///
+  /// In en, this message translates to:
+  /// **'Which place is {p0} assigned to?'**
+  String s96ee64d738(String p0);
+
+  /// fi: Tämä silta on jo liitetty tähän
+  ///
+  /// In en, this message translates to:
+  /// **'This bridge is already assigned here'**
+  String get sabdc2f9997;
+
+  /// fi: Toinen kotisilta liitetty – vaihtuu
+  ///
+  /// In en, this message translates to:
+  /// **'Another bridge is assigned – it will be replaced'**
+  String get s4afedde8a6;
+
+  /// fi: {p0} on nyt paikassa {p1}.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} is now assigned to {p1}.'**
+  String sbd413d9347(String p0, String p1);
+
   /// fi: Kotisillat
   ///
   /// In en, this message translates to:
@@ -11117,11 +13271,11 @@ abstract class AppLocalizations {
   /// **'Refresh'**
   String get s57117babe8;
 
-  /// fi: Avaa = näytä se koti tällä laitteella. Päivitä = asenna kotisillalle uusin Molaplan.
+  /// fi: Kotisilta on laite, joka ohjaa kodin laitteita etänä – se ei ole paikka. Jokainen silta liitetään yhteen paikkaan. Avaa
   ///
   /// In en, this message translates to:
-  /// **'Open = use that home on this device. Update = install the latest Molaplan on the bridge.'**
-  String get s5160bf55ae;
+  /// **'A home bridge is a device that controls your home remotely – it is not a place. Each bridge is assigned to one place. Open = use that home on this device. Update = install the latest Molaplan on the bridge.'**
+  String get sa268f778fe;
 
   /// fi: tämä laite
   ///
@@ -11141,6 +13295,18 @@ abstract class AppLocalizations {
   /// **'Update'**
   String get sfbf490ec3f;
 
+  /// fi: Liitä paikkaan…
+  ///
+  /// In en, this message translates to:
+  /// **'Assign to a place…'**
+  String get s2fc974f36b;
+
+  /// fi: Poista vanha kotisilta tililtä
+  ///
+  /// In en, this message translates to:
+  /// **'Remove old bridge from account'**
+  String get s639f3870f4;
+
   /// fi: Yhteys etäpalveluun: kunnossa
   ///
   /// In en, this message translates to:
@@ -11159,17 +13325,65 @@ abstract class AppLocalizations {
   /// **'No connection to the remote service – retrying automatically. Check the internet connection.'**
   String get s88e2b1dad5;
 
+  /// fi: Yhdistä ensin kotisiltaan.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to a home bridge first.'**
+  String get sd6031f34eb;
+
   /// fi: Kotisillalla ei ole näkymiä kopioitavaksi.
   ///
   /// In en, this message translates to:
   /// **'The home bridge has no dashboards to copy.'**
   String get sa1d085d92c;
 
-  /// fi: Kopioitu: {p0} näkymää
+  /// fi: Mihin paikkaan nämä huoneet kuuluvat?
   ///
   /// In en, this message translates to:
-  /// **'Copied: {p0} dashboards'**
-  String sa13ef6f8d9(String p0);
+  /// **'Which place do these rooms belong to?'**
+  String get s18f859a1ee;
+
+  /// fi: Ei kotisiltaa liitetty
+  ///
+  /// In en, this message translates to:
+  /// **'No bridge assigned'**
+  String get s0f6a2383d9;
+
+  /// fi: Tämän kotisillan paikka
+  ///
+  /// In en, this message translates to:
+  /// **'This bridge’s place'**
+  String get sfc14c6da43;
+
+  /// fi: Toinen kotisilta liitetty
+  ///
+  /// In en, this message translates to:
+  /// **'Another bridge is assigned'**
+  String get s011ca3f90f;
+
+  /// fi: Luo uusi paikka
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new place'**
+  String get s026cade82a;
+
+  /// fi: Uuden paikan nimi
+  ///
+  /// In en, this message translates to:
+  /// **'Name the new place'**
+  String get se0bcf37595;
+
+  /// fi: esim. Koti, mökki tai varasto
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Home, cottage or warehouse'**
+  String get s642aacea0f;
+
+  /// fi: Palautettu valittuun paikkaan: {p0} huonetta
+  ///
+  /// In en, this message translates to:
+  /// **'Restored to the selected place: {p0} rooms'**
+  String s31f8be8a4c(String p0);
 
   /// fi: Yhdistetty kotiin "{p0}"!
   ///
@@ -11278,12 +13492,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For the bridge to work with the screen off, Android must let Molaplan run in the background without battery restrictions. Choose \"Allow\" in the next window.'**
   String get s8e1fcae1fe;
-
-  /// fi: Jatka
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get sd62c460e3d;
 
   /// fi: Laite "{p0}" yhdistetty!
   ///
@@ -11494,12 +13702,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Heat pump'**
   String get sc7d02fbe84;
-
-  /// fi: Hälytys
-  ///
-  /// In en, this message translates to:
-  /// **'Alarm'**
-  String get s8d06ee5308;
 
   /// fi: Lukko
   ///
@@ -12057,6 +14259,36 @@ abstract class AppLocalizations {
   /// **'ESP32 device'**
   String get sb97a2b7ed6;
 
+  /// fi: Mihin paikkaan lisätään?
+  ///
+  /// In en, this message translates to:
+  /// **'Where should it be added?'**
+  String get s87f0c4a71f;
+
+  /// fi: Kotisilta liitetty
+  ///
+  /// In en, this message translates to:
+  /// **'Home bridge linked'**
+  String get sd28f1ec756;
+
+  /// fi: Luo uusi paikka
+  ///
+  /// In en, this message translates to:
+  /// **'Create a place'**
+  String get s938e71a95c;
+
+  /// fi: Mihin huoneeseen?
+  ///
+  /// In en, this message translates to:
+  /// **'Which room?'**
+  String get s8d735aad28;
+
+  /// fi: Luo uusi huone
+  ///
+  /// In en, this message translates to:
+  /// **'Create a room'**
+  String get s61151fb9b9;
+
   /// fi: ei vielä ohjattavissa
   ///
   /// In en, this message translates to:
@@ -12123,6 +14355,12 @@ abstract class AppLocalizations {
   /// **'Remembered on this device.'**
   String get s1d5ed84aed;
 
+  /// fi: Lisää laite
+  ///
+  /// In en, this message translates to:
+  /// **'Add device'**
+  String get s41c3cebc48;
+
   /// fi: Lisää komentolaitteena
   ///
   /// In en, this message translates to:
@@ -12159,11 +14397,11 @@ abstract class AppLocalizations {
   /// **'Searching your home network…'**
   String get s55b85f29a6;
 
-  /// fi: Molaplan etsii kotiverkosta laitteet, jotka se tunnistaa.
+  /// fi: Home Assistantia ei tarvita. Molaplan etsii suoraan tämän lähiverkon laitteita.
   ///
   /// In en, this message translates to:
-  /// **'Molaplan looks for devices it recognises on your home network.'**
-  String get se9c923ff0b;
+  /// **'Home Assistant is not required. Molaplan searches for devices directly on this local network.'**
+  String get sd9815d4223;
 
   /// fi: Tunnettuja laitteita ei löytynyt. Valitse merkki alta.
   ///
@@ -12171,11 +14409,17 @@ abstract class AppLocalizations {
   /// **'No known devices found. Pick the brand below.'**
   String get s3ff2220816;
 
-  /// fi: Löytyi {p0}. Lisää napauttamalla.
+  /// fi: Löytyi {p0} lisättävää laitetta. Valitse laite, niin Molaplan hakee sen kortit.
   ///
   /// In en, this message translates to:
-  /// **'Found {p0}. Tap to add.'**
-  String s2a9142dc3e(String p0);
+  /// **'Found {p0} devices that can be added. Choose one and Molaplan will find its cards.'**
+  String sc2b086efb0(String p0);
+
+  /// fi: Löytyi {p0} tunnettua laitetta; {p1} voi lisätä. Valitse laite, niin Molaplan hakee sen kortit.
+  ///
+  /// In en, this message translates to:
+  /// **'Found {p0} recognised devices; {p1} can be added. Choose one and Molaplan will find its cards.'**
+  String s5b92930a9d(String p0, String p1);
 
   /// fi: Etsi uudelleen
   ///
@@ -12189,6 +14433,12 @@ abstract class AppLocalizations {
   /// **'Search'**
   String get s0a9acb5af1;
 
+  /// fi: Valitse Lisää laite. Seuraavaksi valitset paikan ja huoneen sekä laitteesta tuotavat ohjaukset ja mittaukset. Jos tarvit
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Add device. Next, choose a place and room, then the controls and readings to add. If credentials, approval, a pairing code or a port are needed, Molaplan will ask and show instructions.'**
+  String get sad9c0f1299;
+
   /// fi: Et ole kotona: kotisilta etsi laitteet kotiverkosta.
   ///
   /// In en, this message translates to:
@@ -12201,11 +14451,11 @@ abstract class AppLocalizations {
   /// **'This network'**
   String get s55d0b95fd2;
 
-  /// fi: Nämä ovat tämän laitteen omassa verkossa, eivät kodissa {p0}. Niitä ei lisätä siihen kotiin.
+  /// fi: Nämä löytyivät tämän laitteen lähiverkosta. Valitse niille oma paikka; niitä ei lisätä etäkotisillan paikkaan.
   ///
   /// In en, this message translates to:
-  /// **'These are on this device\'\'s own network, not at {p0}. They are not added to that home.'**
-  String s955b44aaa4(String p0);
+  /// **'These were found on this device’s local network. Choose their place; they will not be added to the remote bridge’s place.'**
+  String get s9cf1c52e40;
 
   /// fi: Muut laitteet verkossa ({p0})
   ///
@@ -12213,11 +14463,11 @@ abstract class AppLocalizations {
   /// **'Other devices on the network ({p0})'**
   String sf16a25c313(String p0);
 
-  /// fi: Näitä Molaplan ei ohjaa. iPhonet näkyvät nimellä vain hereillä ollessaan.
+  /// fi: Näitä laitteita ei vielä voi lisätä suoraan. Valitse laitteen merkki alta, jos se puuttuu listasta. iPhone näkyy nimellä
   ///
   /// In en, this message translates to:
-  /// **'Molaplan does not control these. iPhones show their name only while awake.'**
-  String get s9e8430c37b;
+  /// **'These devices cannot be added directly yet. Choose the brand below if it is missing from the list. iPhones show their name only while awake.'**
+  String get sbe7c1bd92b;
 
   /// fi: Windows kysyy luvan
   ///
@@ -12657,6 +14907,18 @@ abstract class AppLocalizations {
   /// **'max'**
   String get scaaff6345d;
 
+  /// fi: Laskettu sähkösopimuksesi mukaan: pörssi + ALV + marginaali + siirto + vero
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated from your electricity contract: spot + VAT + margin + transfer + tax'**
+  String get sa7232daace;
+
+  /// fi: Kokonaishinta. Pörssihinta näkyy yläpalkissa erikseen.
+  ///
+  /// In en, this message translates to:
+  /// **'Total price. The spot price is shown separately in the top bar.'**
+  String get sfcd3391298;
+
   /// fi: Kulutus
   ///
   /// In en, this message translates to:
@@ -12680,6 +14942,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Skip guide'**
   String get s3ddd2678bf;
+
+  /// fi: Lisää ensimmäinen laite
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first device'**
+  String get s4229fb4103;
 
   /// fi: Valitse laitteesi alta. Täytät vain sen osoitteen – loput tehdään puolestasi.
   ///
@@ -12944,6 +15212,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Passwords and tokens are stored in the device\'\'s secure storage.'**
   String get s0a972aa85e;
+
+  /// fi: tänään {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'today {p0}'**
+  String s23d13274b5(String p0);
+
+  /// fi: Ei synkronointia: et ole kirjautunut
+  ///
+  /// In en, this message translates to:
+  /// **'Not syncing: you are not signed in'**
+  String get s3b880daff9;
+
+  /// fi: Kirjautumisesi on poistunut tältä laitteelta (selaimen tai kotivalikon sovelluksen tiedot tyhjentyivät tai istunto vanhe
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-in is gone from this device (the browser or home-screen app data was cleared, or the session expired). Sign in again to the same account to get your data back.'**
+  String get sfcc645700b;
+
+  /// fi: Kirjaudu samalle tilille jokaisella laitteella (myös kotivalikon sovellukseen erikseen), niin paikat, huoneet, laitteet
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to the same account on every device (the home-screen app separately too) to get the same places, rooms, devices and cards everywhere.'**
+  String get sf0e75f35a9;
+
+  /// fi: Synkronointi toimii
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is working'**
+  String get sc081a0ba5c;
+
+  /// fi: Ei nettiä
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get s951752ca92;
+
+  /// fi: Synkronointi epäonnistui
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed'**
+  String get sd28111f347;
+
+  /// fi: Tämä laite synkattu viimeksi
+  ///
+  /// In en, this message translates to:
+  /// **'This device last synced'**
+  String get s3630470f41;
+
+  /// fi: Tilin tiedot tallensi viimeksi
+  ///
+  /// In en, this message translates to:
+  /// **'The account was last saved by'**
+  String get sf0cbaba6b2;
+
+  /// fi: Tällä laitteella: {p0} paikkaa · {p1} huonetta · {p2} korttia · {p3} laitetta
+  ///
+  /// In en, this message translates to:
+  /// **'On this device: {p0} places · {p1} rooms · {p2} cards · {p3} devices'**
+  String sb43fb52ec4(String p0, String p1, String p2, String p3);
+
+  /// fi: {p0} laitetta käyttää kotiverkon osoitetta (esim. 192.168.x.x). Laitteen määritys synkataan, mutta osoite toimii vain ko
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} devices use a home-network address (e.g. 192.168.x.x). The device setup syncs, but the address only works on the home network – elsewhere you need a home bridge. Passwords sync encrypted.'**
+  String s5026701d5e(String p0);
+
+  /// fi: Valitse, miten tämän laitteen asetukset yhdistetään
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to combine this device\'\'s setup'**
+  String get s757235e722;
+
+  /// fi: Laitteiden salasanat ovat lukittuina tällä laitteella: avaa ne Tili-sivulla.
+  ///
+  /// In en, this message translates to:
+  /// **'Device passwords are locked on this device: open them on the Account page.'**
+  String get sba367440e6;
+
+  /// fi: Tilin synkronointi ei toimi
+  ///
+  /// In en, this message translates to:
+  /// **'Account sync is not working'**
+  String get sbb1ccd75a0;
 
   /// fi: Makuuhuone
   ///
@@ -13401,6 +15753,12 @@ abstract class AppLocalizations {
   /// **'Name for the share (optional)'**
   String get se7272a5713;
 
+  /// fi: esim. Mökki
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Cottage'**
+  String get s1f9799af4e;
+
   /// fi: Oikeudet laitekohtaisesti
   ///
   /// In en, this message translates to:
@@ -13671,12 +16029,6 @@ abstract class AppLocalizations {
   /// **'At most {p0} pictures. Remove one first.'**
   String s6c487e340b(String p0);
 
-  /// fi: Trendi
-  ///
-  /// In en, this message translates to:
-  /// **'Trend'**
-  String get s6f29aeb685;
-
   /// fi: Mittari + trendi
   ///
   /// In en, this message translates to:
@@ -13755,11 +16107,47 @@ abstract class AppLocalizations {
   /// **'old prices'**
   String get sf9e22ac5e7;
 
+  /// fi: Poistu koko näytöstä
+  ///
+  /// In en, this message translates to:
+  /// **'Leave full screen'**
+  String get s69a5c387d1;
+
   /// fi: Näkymä on lukittu
   ///
   /// In en, this message translates to:
   /// **'The view is locked'**
   String get s58aaa6dade;
+
+  /// fi: Tässä paikassa ei ole huoneita vielä.
+  ///
+  /// In en, this message translates to:
+  /// **'This place has no rooms yet.'**
+  String get s9abb1f164b;
+
+  /// fi: Tässä huoneessa ei ole laitteita vielä.
+  ///
+  /// In en, this message translates to:
+  /// **'This room has no devices yet.'**
+  String get s9846928984;
+
+  /// fi: Tässä paikassa ei ole laitteita vielä.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no devices at this place yet.'**
+  String get s4f19bf0bc6;
+
+  /// fi: Luo huone
+  ///
+  /// In en, this message translates to:
+  /// **'Add a room'**
+  String get s10884579a5;
+
+  /// fi: Uusi huone
+  ///
+  /// In en, this message translates to:
+  /// **'New room'**
+  String get sb33a3320ba;
 
   /// fi: Avaa lukitus
   ///
@@ -13767,17 +16155,11 @@ abstract class AppLocalizations {
   /// **'Unlock'**
   String get sdf1af3409c;
 
-  /// fi: Valikko
+  /// fi: Koko näyttö
   ///
   /// In en, this message translates to:
-  /// **'Menu'**
-  String get s4629a1695c;
-
-  /// fi: Muokkaa näkymää
-  ///
-  /// In en, this message translates to:
-  /// **'Edit the view'**
-  String get scd04aa5d9e;
+  /// **'Full screen'**
+  String get s1ce0decfa6;
 
   /// fi: Huoneen kuva
   ///
@@ -13838,6 +16220,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wrong PIN code'**
   String get sca710b76b5;
+
+  /// fi: Pohjat
+  ///
+  /// In en, this message translates to:
+  /// **'Templates'**
+  String get s2f357ff0e2;
 
   /// fi: Valot
   ///
@@ -13935,6 +16323,114 @@ abstract class AppLocalizations {
   /// **'Humidifiers'**
   String get s28cdff43bf;
 
+  /// fi: Kytkin · päälle ja pois
+  ///
+  /// In en, this message translates to:
+  /// **'Switch · on and off'**
+  String get s88adad8fe0;
+
+  /// fi: Himmennin · kirkkauden liukusäädin
+  ///
+  /// In en, this message translates to:
+  /// **'Dimmer · brightness slider'**
+  String get s6d4279b12b;
+
+  /// fi: Painike · sytytä valo
+  ///
+  /// In en, this message translates to:
+  /// **'Button · turn the light on'**
+  String get s53eb2643d4;
+
+  /// fi: Tilakuvake · oma kuvake päälle ja pois -tiloille
+  ///
+  /// In en, this message translates to:
+  /// **'State icon · different icons for on and off'**
+  String get s1bf09211ee;
+
+  /// fi: Tila tekstinä · päälle tai pois
+  ///
+  /// In en, this message translates to:
+  /// **'State text · on or off'**
+  String get sfada14dd42;
+
+  /// fi: Anturikortti
+  ///
+  /// In en, this message translates to:
+  /// **'Sensor tile'**
+  String get s6d9370f67a;
+
+  /// fi: Tilakuvake · oma kuvake kummallekin tilalle
+  ///
+  /// In en, this message translates to:
+  /// **'State icon · different icon for each state'**
+  String get s4652381971;
+
+  /// fi: Tila tekstinä
+  ///
+  /// In en, this message translates to:
+  /// **'State as text'**
+  String get s722b3bc2f0;
+
+  /// fi: Numero
+  ///
+  /// In en, this message translates to:
+  /// **'Number'**
+  String get s695fe25f79;
+
+  /// fi: Kytkin · ohjaa päälle ja pois
+  ///
+  /// In en, this message translates to:
+  /// **'Switch · control on and off'**
+  String get s4875600579;
+
+  /// fi: Painike · kytke päälle
+  ///
+  /// In en, this message translates to:
+  /// **'Button · turn on'**
+  String get s844504f6ad;
+
+  /// fi: Kytkin · puhallin päälle ja pois
+  ///
+  /// In en, this message translates to:
+  /// **'Switch · fan on and off'**
+  String get s195198ec03;
+
+  /// fi: Nopeus · liukusäädin
+  ///
+  /// In en, this message translates to:
+  /// **'Speed · slider'**
+  String get s70850f7618;
+
+  /// fi: Tilakuvake · oma kuvake päälle ja pois -tiloille
+  ///
+  /// In en, this message translates to:
+  /// **'State icon · different icon for each state'**
+  String get sa93ee87fcc;
+
+  /// fi: Avaa ja sulje
+  ///
+  /// In en, this message translates to:
+  /// **'Open and close'**
+  String get sd6f2c54102;
+
+  /// fi: Asento · liukusäädin
+  ///
+  /// In en, this message translates to:
+  /// **'Position · slider'**
+  String get scf6fc63fba;
+
+  /// fi: Tilakuvake · auki tai kiinni
+  ///
+  /// In en, this message translates to:
+  /// **'State icon · open or closed'**
+  String get s9505c86692;
+
+  /// fi: Liukusäädin
+  ///
+  /// In en, this message translates to:
+  /// **'Slider'**
+  String get s9c7e42cb7b;
+
   /// fi: Tunnus (token) ei kelpaa. Luo uusi Home Assistantissa.
   ///
   /// In en, this message translates to:
@@ -13947,11 +16443,29 @@ abstract class AppLocalizations {
   /// **'Could not reach Home Assistant. Check the address.'**
   String get s0b80dc2642;
 
+  /// fi: Valitse ruudun esitystapa
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how each tile is shown'**
+  String get seaf12c951e;
+
+  /// fi: Valinta määrittää, näytetäänkö tieto tekstinä, kuvakkeena, mittarina vai trendinä.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose whether the information appears as text, an icon, a gauge or a trend.'**
+  String get s7580e09086;
+
   /// fi: kamerat
   ///
   /// In en, this message translates to:
   /// **'cameras'**
   String get sf32b7f15d8;
+
+  /// fi: {p0} ruutua lisätty · {p1} siirretty{p2}
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} tiles added · {p1} moved'**
+  String see4b3b0d04(String p0, String p1, String p2);
 
   /// fi: Valitse Home Assistantin laitteet
   ///
@@ -13965,11 +16479,23 @@ abstract class AppLocalizations {
   /// **'Loading devices…'**
   String get sefdf8e3316;
 
-  /// fi: Huoneittain omiin näkymiin
+  /// fi: Lisää valitut laitteet huoneeseen
   ///
   /// In en, this message translates to:
-  /// **'One view per room'**
-  String get s26583a1933;
+  /// **'Add selected devices to a room'**
+  String get s5dc9e225e6;
+
+  /// fi: Valitse paikka ja huone
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place and room'**
+  String get se40326f720;
+
+  /// fi: HA-alueen mukaan
+  ///
+  /// In en, this message translates to:
+  /// **'Match Home Assistant areas'**
+  String get secf221c815;
 
   /// fi: Hae nimellä tai tunnuksella
   ///
@@ -13977,17 +16503,23 @@ abstract class AppLocalizations {
   /// **'Search by name or id'**
   String get sb3e6b54bce;
 
-  /// fi: Kaikki huoneet
+  /// fi: HA-alue: kaikki
   ///
   /// In en, this message translates to:
-  /// **'All rooms'**
-  String get safedc10c48;
+  /// **'HA area: all'**
+  String get sa0c97ca5b3;
 
   /// fi: Ei huonetta
   ///
   /// In en, this message translates to:
   /// **'No room'**
   String get s407f3f7a0c;
+
+  /// fi: Kaikki
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get sedb7b77645;
 
   /// fi: {p0} valoa on Philips Hue -valoja
   ///
@@ -14055,12 +16587,6 @@ abstract class AppLocalizations {
   /// **'Armed (at home)'**
   String get s8352b34316;
 
-  /// fi: Valvonta pois
-  ///
-  /// In en, this message translates to:
-  /// **'Disarmed'**
-  String get s49e6af4fbd;
-
   /// fi: HÄLYTYS
   ///
   /// In en, this message translates to:
@@ -14072,12 +16598,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exit delay'**
   String get s06273ba893;
-
-  /// fi: Tuloviive
-  ///
-  /// In en, this message translates to:
-  /// **'Entry delay'**
-  String get sfcf7462d8b;
 
   /// fi: Hälytys / auki / liike
   ///
@@ -14156,6 +16676,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can have at most 40 logs.'**
   String get sc0d4464ce2;
+
+  /// fi: Tässä näkymässä ei ole numeerisia mittausruutuja.
+  ///
+  /// In en, this message translates to:
+  /// **'This dashboard has no numeric measurement tiles.'**
+  String get s9e0a533922;
+
+  /// fi: Tässä näkymässä ei ole lokiin sopivia laiteruutuja.
+  ///
+  /// In en, this message translates to:
+  /// **'This dashboard has no device tiles that can be logged.'**
+  String get sa9d8de987c;
+
+  /// fi: Valitse mittaus
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a measurement'**
+  String get sdec4f7ba2a;
+
+  /// fi: Valitse laitteen tila
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a device state'**
+  String get sac8a8d5d30;
 
   /// fi: Ei ruutuja, joista voisi kerätä lokia.
   ///
@@ -14789,17 +17333,11 @@ abstract class AppLocalizations {
   /// **'As you are signed in, the home connection reaches all your devices automatically.'**
   String get s688d1308d7;
 
-  /// fi: Tämä laite jää aina kotiin – tee siitä kotisilta
+  /// fi: Valinnainen: tee tästä laitteesta kotisilta (vain aina päällä olevalle kotilaitteelle)
   ///
   /// In en, this message translates to:
-  /// **'This device always stays home – make it the bridge'**
-  String get s96feb2f60a;
-
-  /// fi: Pidä laite laturissa ja Molaplan auki. Muut laitteet yhdistetään siihen QR-koodilla tai kirjautumalla samalle tilille.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep it charging with Molaplan open. Other devices connect with a QR code or by signing in to the same account.'**
-  String get sb2a33a1ec4;
+  /// **'Optional: make this device the bridge (only for a device that stays on at home)'**
+  String get sfe11a829aa;
 
   /// fi: Kotisilta on jo toisella laitteella – yhdistä siihen
   ///
@@ -14999,6 +17537,18 @@ abstract class AppLocalizations {
   /// **'Pick what goes on the home view and name them.'**
   String get sac4debdb9c;
 
+  /// fi: Lisää paikkaan ja huoneeseen
+  ///
+  /// In en, this message translates to:
+  /// **'Add to place and room'**
+  String get sa4c212af58;
+
+  /// fi: Laitteet lisätään Molaplanin huoneeseen. Home Assistantin alueita ei luoda tänne automaattisesti.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices are added to a Molaplan room. Home Assistant areas are not created here automatically.'**
+  String get s029600085e;
+
   /// fi: Poista valinnat
   ///
   /// In en, this message translates to:
@@ -15041,11 +17591,17 @@ abstract class AppLocalizations {
   /// **'The tiles work at home and away through the home bridge – nothing else to do.'**
   String get se7c68b3bed;
 
-  /// fi: Ruudut toimivat nyt kotiverkossa. Jotta voit ohjata kotia mistä tahansa, ota kotisilta käyttöön.
+  /// fi: Ruudut toimivat nyt tässä verkossa. Etäohjaus onnistuu laitteen omalla pilvipalvelulla tai etäosoitteella. Kotisilta tar
   ///
   /// In en, this message translates to:
-  /// **'The tiles work on your home network. To control from anywhere, set up the home bridge.'**
-  String get sbc8469cce1;
+  /// **'The tiles work on this network. Remote control can use the device’s own cloud service or a reachable remote address. A home bridge is only needed for devices that require local network access; that bridge must stay on at the site.'**
+  String get sdd0d3eb5bf;
+
+  /// fi: Etäkäyttö: pilvi, osoite tai kotisilta
+  ///
+  /// In en, this message translates to:
+  /// **'Remote access: cloud, address or bridge'**
+  String get s85493f09d6;
 
   /// fi: osto
   ///
@@ -15095,17 +17651,47 @@ abstract class AppLocalizations {
   /// **'feeding'**
   String get s0f696df379;
 
+  /// fi: Mittari
+  ///
+  /// In en, this message translates to:
+  /// **'Meter'**
+  String get s8768d7061d;
+
   /// fi: +{p0} muuta
   ///
   /// In en, this message translates to:
   /// **'+{p0} more'**
   String sd8070dcde7(String p0);
 
+  /// fi: Käytä verkon mittauksena
+  ///
+  /// In en, this message translates to:
+  /// **'Use as the grid measurement'**
+  String get sefefead6d2;
+
   /// fi: Vähemmän
   ///
   /// In en, this message translates to:
   /// **'Show less'**
   String get s0e776e1574;
+
+  /// fi: Yksittäisiä kulutuslaitteita ei ole valittu. Muokkaa Energiavirtaa ja valitse laitteet.
+  ///
+  /// In en, this message translates to:
+  /// **'No individual loads are selected. Edit Energy Flow and choose devices.'**
+  String get sa94d3153cf;
+
+  /// fi: Osa valituista laitteista ei ole käytettävissä. Tarkista laitteen valinta.
+  ///
+  /// In en, this message translates to:
+  /// **'Some selected devices are unavailable. Check the device selection.'**
+  String get s23e6b8779a;
+
+  /// fi: Osalta laitteista puuttuu tehomittaus tai nimellisteho. Kytkimen tila näkyy; mittaamaton osuus näkyy Muu kulutus -arvion
+  ///
+  /// In en, this message translates to:
+  /// **'Some devices have no power measurement or nominal wattage. Their switch state is shown; the unmeasured share appears as estimated Other use when total home use is known.'**
+  String get saa8bbebea8;
 
   /// fi: Valitse näytettävät mittaukset ruudun asetuksista.
   ///
@@ -15341,6 +17927,42 @@ abstract class AppLocalizations {
   /// **'worth'**
   String get s1de79b4241;
 
+  /// fi: Kodin kulutus miinus yksittäin näytetyt laitteet; ei oma mittaus.
+  ///
+  /// In en, this message translates to:
+  /// **'Home use minus individually shown devices; not a separate measurement.'**
+  String get seaf799cd05;
+
+  /// fi: Kytkin päällä
+  ///
+  /// In en, this message translates to:
+  /// **'Switch on'**
+  String get s6e3adeddf2;
+
+  /// fi: Kytkin pois
+  ///
+  /// In en, this message translates to:
+  /// **'Switch off'**
+  String get s867b906dc2;
+
+  /// fi: Ei tehomittausta tai asetettua nimellistehoa.
+  ///
+  /// In en, this message translates to:
+  /// **'No power measurement or nominal wattage is available.'**
+  String get sb51f566cf2;
+
+  /// fi: ei tehomittausta
+  ///
+  /// In en, this message translates to:
+  /// **'no power measurement'**
+  String get s2e8c5c3181;
+
+  /// fi: ei tietoja
+  ///
+  /// In en, this message translates to:
+  /// **'no data'**
+  String get s7b0bc8e90f;
+
   /// fi: Vaiheet
   ///
   /// In en, this message translates to:
@@ -15394,6 +18016,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'while on (estimate)'**
   String get sf43fda9dad;
+
+  /// fi: Tilatieto. Tehoa ei mitata eikä arvioida.
+  ///
+  /// In en, this message translates to:
+  /// **'State only. Power is neither measured nor estimated.'**
+  String get s749060957f;
 
   /// fi: Mitattu teho
   ///
@@ -15449,17 +18077,17 @@ abstract class AppLocalizations {
   /// **'3 phases'**
   String get s737f142c48;
 
-  /// fi: Kolme vaihetta löytyi
+  /// fi: Koko kohteen 3-vaihemittaus löytyi
   ///
   /// In en, this message translates to:
-  /// **'Three phases found'**
-  String get sdda3018439;
+  /// **'Whole-site three-phase reading found'**
+  String get sacb83a0bc9;
 
-  /// fi: Täytä L1–L3
+  /// fi: Käytä L1–L3 summana
   ///
   /// In en, this message translates to:
-  /// **'Fill L1–L3'**
-  String get sf3fe5a0c52;
+  /// **'Use L1–L3 total'**
+  String get sd81c68dd53;
 
   /// fi: {p0} – vaiheen teho
   ///
@@ -15479,11 +18107,11 @@ abstract class AppLocalizations {
   /// **'If this phase shows export as positive.'**
   String get s3d36c35e44;
 
-  /// fi: Verkon teho on vaiheiden summa. Jos jokin vaihe puuttuu tai ei päivity, summa näytetään osittaisena (*).
+  /// fi: Koko kohteen verkkoteho lasketaan L1-, L2- ja L3-vaiheen summana. Jos jokin vaihe puuttuu tai ei päivity, summa näytetää
   ///
   /// In en, this message translates to:
-  /// **'The grid power is the sum of the phases. If a phase is missing or does not update, the total is shown as partial (*).'**
-  String get sb3cb340ba1;
+  /// **'Whole-site grid power is the sum of phases L1, L2 and L3. If a phase is missing or does not update, the total is shown as partial (*).'**
+  String get s027853f63d;
 
   /// fi: Verkon teho
   ///
@@ -15623,11 +18251,17 @@ abstract class AppLocalizations {
   /// **'Add a charger'**
   String get scb742074fc;
 
-  /// fi: Näytä yksittäisiä laitteita kodin vieressä. Vakiotehoiselle laitteelle (esim. lämmitin, sauna, pumppu) voit asettaa nime
+  /// fi: Laitteet · valittuja {p0}
   ///
   /// In en, this message translates to:
-  /// **'Show single devices next to the home. For a constant-power device (e.g. a heater, sauna or pump) you can set a nominal power in its switch tile settings (Advanced); its use then shows as an estimate (≈).'**
-  String get sa5564fdf2d;
+  /// **'Devices · {p0} selected'**
+  String s3172caa3c9(String p0);
+
+  /// fi: Valitse alla rastilla laitteet, jotka haluat näyttää omana kuluttajana. Valittu laite näkyy myös silloin, kun se on pääl
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the devices you want to show as individual consumers. A selected device remains visible while it is on. For a constant-power device (e.g. heater, sauna, pump), set nominal power in its switch tile settings (Advanced); use then appears as an estimate (≈).'**
+  String get s5fc06a907c;
 
   /// fi: Ei vielä laitteita, jotka kertovat tehon.
   ///
@@ -15635,11 +18269,11 @@ abstract class AppLocalizations {
   /// **'No devices that report power yet.'**
   String get s16e6172f72;
 
-  /// fi: Käytä verkon mittauksena
+  /// fi: Erillinen W-anturi korvaa kytkimen nimellistehoarvion.
   ///
   /// In en, this message translates to:
-  /// **'Use as the grid measurement'**
-  String get sefefead6d2;
+  /// **'A separate W sensor replaces the switch’s nominal power estimate.'**
+  String get s39fcf3dc95;
 
   /// fi: Liikkuvat virtapisteet
   ///
@@ -15755,12 +18389,6 @@ abstract class AppLocalizations {
   /// **'Coffee maker'**
   String get sec0a5085e5;
 
-  /// fi: Värit
-  ///
-  /// In en, this message translates to:
-  /// **'Colours'**
-  String get sb6c23efd84;
-
   /// fi: Kirkas
   ///
   /// In en, this message translates to:
@@ -15778,18 +18406,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Theme colours'**
   String get sec7195c992;
-
-  /// fi: Tausta
-  ///
-  /// In en, this message translates to:
-  /// **'Background'**
-  String get sb81e7ad734;
-
-  /// fi: Kortti
-  ///
-  /// In en, this message translates to:
-  /// **'Card'**
-  String get sb727b512bb;
 
   /// fi: Läpinäkyvä
   ///
@@ -15958,12 +18574,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cause'**
   String get s9909138be0;
-
-  /// fi: Valvonta päällä
-  ///
-  /// In en, this message translates to:
-  /// **'Armed'**
-  String get s93b4695981;
 
   /// fi: Valvonta päällä (kotona)
   ///
@@ -16637,6 +19247,66 @@ abstract class AppLocalizations {
   /// **'The chosen lights turn on when the sun sets.'**
   String get s02402a38eb;
 
+  /// fi: Liikkeestä valot päälle pimeällä
+  ///
+  /// In en, this message translates to:
+  /// **'Motion turns lights on in the dark'**
+  String get s18d768c11c;
+
+  /// fi: Valitut valot syttyvät liiketunnistimesta hämärässä ja pimeässä. Vaatii kodin sijainnin.
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen lights turn on when the motion sensor detects movement at dusk or in the dark. Requires a home location.'**
+  String get s4cb2376dd6;
+
+  /// fi: Puhallin hiljaiselle illalla
+  ///
+  /// In en, this message translates to:
+  /// **'Lower the fan speed at night'**
+  String get sadbf396c75;
+
+  /// fi: Valitun puhaltimen nopeus asetetaan arvoon 25 % klo 22. Aikaa ja nopeutta voi muuttaa automaation asetuksista.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets the selected fan to 25% at 22:00. Change the time and speed in the automation settings.'**
+  String get s9827d9f568;
+
+  /// fi: Laske lämmitystä yöksi
+  ///
+  /// In en, this message translates to:
+  /// **'Lower the heating setpoint at night'**
+  String get scc2712019f;
+
+  /// fi: Valitun termostaatin asetusarvo lasketaan 18 asteeseen klo 22. Aikaa ja arvoa voi muuttaa automaation asetuksista.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets the selected thermostat to 18° at 22:00. Change the time and temperature in the automation settings.'**
+  String get sb35c8c0de2;
+
+  /// fi: Lämmitys pois yöksi
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the heating off at night'**
+  String get s341fcbe7d3;
+
+  /// fi: Sammuttaa valitun lämmityslaitteen klo 23. Aikaa voi muuttaa automaation asetuksista.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns the selected heating device off at 23:00. Change the time in the automation settings.'**
+  String get s009ac6a65d;
+
+  /// fi: Lämmitys päälle aamulla
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the heating on in the morning'**
+  String get sca658746b0;
+
+  /// fi: Käynnistää valitun lämmityslaitteen klo 6. Aikaa voi muuttaa automaation asetuksista.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns the selected heating device on at 06:00. Change the time in the automation settings.'**
+  String get s17f1d27c34;
+
   /// fi: Kaikki pois klo 23
   ///
   /// In en, this message translates to:
@@ -16768,6 +19438,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Good morning'**
   String get sc797ab9c4c;
+
+  /// fi: Liikevalot pois viiveellä
+  ///
+  /// In en, this message translates to:
+  /// **'Turn motion lights off after a delay'**
+  String get sd22b57977b;
 
   /// fi: Ruutu puuttuu
   ///
@@ -16979,12 +19655,6 @@ abstract class AppLocalizations {
   /// **'channel {p0}'**
   String s991d0c0cdc(String p0);
 
-  /// fi: kirkkaus
-  ///
-  /// In en, this message translates to:
-  /// **'brightness'**
-  String get see129fb410;
-
   /// fi: värilämpötila
   ///
   /// In en, this message translates to:
@@ -17014,12 +19684,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'current'**
   String get s37f61ae645;
-
-  /// fi: lämpötila
-  ///
-  /// In en, this message translates to:
-  /// **'temperature'**
-  String get s68e711123b;
 
   /// fi: kosteus
   ///
@@ -17212,12 +19876,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On/off'**
   String get s8c8b6cb6d4;
-
-  /// fi: Numero
-  ///
-  /// In en, this message translates to:
-  /// **'Number'**
-  String get s695fe25f79;
 
   /// fi: Tuya-laitetta {p0} ei ole tässä yhteydessä
   ///
@@ -19169,6 +21827,12 @@ abstract class AppLocalizations {
   /// **'cleaning=Cleaning;docked=Docked;returning=Returning;idle=Idle;paused=Paused;error=ERROR'**
   String get s2df1d5947c;
 
+  /// fi: tavoitekosteus
+  ///
+  /// In en, this message translates to:
+  /// **'target humidity'**
+  String get s68818a03d7;
+
   /// fi: on=Päällä;off=Pois
   ///
   /// In en, this message translates to:
@@ -19307,11 +21971,35 @@ abstract class AppLocalizations {
   /// **'✓ Prices for {p0} ({p1} slots, {p2} min, source {p3}).'**
   String s6270faf138(String p0, String p1, String p2, String p3);
 
+  /// fi: Oletus: TCP 1883, TLS 8883. WebSocket-yhteydelle anna välittäjän WebSocket-portti.
+  ///
+  /// In en, this message translates to:
+  /// **'Defaults: TCP 1883, TLS 8883. For WebSocket, enter the broker’s WebSocket port.'**
+  String get sf0a8a9a3c7;
+
   /// fi: Löytyy reitittimen laitelistasta tai laitteen sovelluksesta. Voit myös painaa "Etsi verkosta".
   ///
   /// In en, this message translates to:
   /// **'Find it in your router\'\'s device list or the device app. You can also tap \"Search network\".'**
   String get s7e461faf91;
+
+  /// fi: TCP · 1883, salaamaton
+  ///
+  /// In en, this message translates to:
+  /// **'TCP · 1883, unencrypted'**
+  String get s65f3bdd9d0;
+
+  /// fi: TLS · 8883, salattu
+  ///
+  /// In en, this message translates to:
+  /// **'TLS · 8883, encrypted'**
+  String get saba091e323;
+
+  /// fi: WebSocket · oma portti
+  ///
+  /// In en, this message translates to:
+  /// **'WebSocket · custom port'**
+  String get s8a95fc316e;
 
   /// fi: Laitteen IP-osoite
   ///
@@ -19588,6 +22276,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Machine running Mosquitto (often the HA box).'**
   String get s53e472c976;
+
+  /// fi: Yhteystapa
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get sf0c151d02c;
+
+  /// fi: Valitse välittäjän käyttämä yhteystapa.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the transport used by the broker.'**
+  String get s95c9c32bdb;
 
   /// fi: MQTT-tunnus
   ///
@@ -19961,17 +22661,17 @@ abstract class AppLocalizations {
   /// **'On when the home bridge (e.g. an always-on device near the sensor) does the Bluetooth reading.'**
   String get s501a17e478;
 
-  /// fi: IV-kone tai lämpöpumppu (Modbus TCP)
+  /// fi: IV-kone tai lämpöpumppu (Modbus)
   ///
   /// In en, this message translates to:
-  /// **'Ventilation unit or heat pump (Modbus TCP)'**
-  String get s3330126b01;
+  /// **'Ventilation unit or heat pump (Modbus)'**
+  String get s75b72141bd;
 
   /// fi: Lämpötilat, puhallinnopeus ja asetukset. Valmiit rekisterikartat merkeille (Airfi, Vallox, Enervent, Swegon, Flexit, Ilt
   ///
   /// In en, this message translates to:
-  /// **'Temperatures, fan speed and settings. Ready register maps for brands (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia) – verify with your manual.'**
-  String get sc16ab2836c;
+  /// **'Temperatures, fan speed and settings. Register maps for Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia and Zehnder – check your device manual.'**
+  String get s46801b2f12;
 
   /// fi: IV-koneen tai yhdyskäytävän IP-osoite
   ///
@@ -20693,11 +23393,11 @@ abstract class AppLocalizations {
   /// **'IP address of the inverter, SDongle or meter (from the router device list).'**
   String get s6ac1068052;
 
-  /// fi: Tyhjä = oletus (Modbus 502, SolarEdge 1502, Huawein invertterin oma wifi 6607).
+  /// fi: Tyhjä = oletus. SolarEdge: kokeilee portteja 1502 ja 502; Huawei-invertterin oma Wi-Fi: 6607; muut Modbus-laitteet yleen
   ///
   /// In en, this message translates to:
-  /// **'Empty = default (Modbus 502, SolarEdge 1502, Huawei inverter Wi-Fi 6607).'**
-  String get sa163739d18;
+  /// **'Empty = default. SolarEdge tries ports 1502 and 502; Huawei inverter Wi-Fi: 6607; other Modbus devices usually use 502.'**
+  String get sd786c6ba1e;
 
   /// fi: Modbus unit id
   ///
@@ -21347,12 +24047,6 @@ abstract class AppLocalizations {
   /// **'Answering: {p0} °C'**
   String s3ddc69fd91(String p0);
 
-  /// fi: Ei vastaa
-  ///
-  /// In en, this message translates to:
-  /// **'Not responding'**
-  String get sa0c950bdca;
-
   /// fi: Vastaa
   ///
   /// In en, this message translates to:
@@ -21887,11 +24581,11 @@ abstract class AppLocalizations {
   /// **' Gen24: enable the Solar API on the inverter web page (Communication → Solar API).'**
   String s1cb0924dc9(String p0);
 
-  /// fi: SolarEdge-invertteri, mittari ja akku SunSpec Modbusilla kotiverkossa (portti 1502).
+  /// fi: SolarEdge-invertteri, mittari ja akku SunSpec Modbusilla. Oletusportti vaihtelee mallin mukaan; Molaplan kokeilee portte
   ///
   /// In en, this message translates to:
-  /// **'SolarEdge inverter, meter and battery over SunSpec Modbus on your network (port 1502).'**
-  String get s1345214178;
+  /// **'SolarEdge inverter, meter and battery over SunSpec Modbus. The default port varies by model; Molaplan tries ports 1502 and 502.'**
+  String get s4aef5970ce;
 
   /// fi: {p0} Ota Modbus TCP käyttöön SetApp-sovelluksella: Käyttöönotto → Tiedonsiirto → Modbus TCP.
   ///
@@ -25528,6 +28222,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'position (100 = closed)'**
   String get s06444f278d;
+
+  /// fi: Teho nyt
+  ///
+  /// In en, this message translates to:
+  /// **'Power now'**
+  String get sd94da20d5f;
+
+  /// fi: Kulutus tänään
+  ///
+  /// In en, this message translates to:
+  /// **'Usage today'**
+  String get sab5d501c70;
+
+  /// fi: Selkeää · tuuli 3 m/s
+  ///
+  /// In en, this message translates to:
+  /// **'Clear · wind 3 m/s'**
+  String get s774cbd6947;
+
+  /// fi: Ma
+  ///
+  /// In en, this message translates to:
+  /// **'Mon'**
+  String get s0e84384432;
+
+  /// fi: Ti
+  ///
+  /// In en, this message translates to:
+  /// **'Tue'**
+  String get sdcb7d01c0e;
+
+  /// fi: Ke
+  ///
+  /// In en, this message translates to:
+  /// **'Wed'**
+  String get s99e64d0ff1;
+
+  /// fi: To
+  ///
+  /// In en, this message translates to:
+  /// **'Thu'**
+  String get sc5f40c7f79;
+
+  /// fi: Eteinen
+  ///
+  /// In en, this message translates to:
+  /// **'Hall'**
+  String get s9a5c933278;
+
+  /// fi: Lataus
+  ///
+  /// In en, this message translates to:
+  /// **'Charging'**
+  String get s747066ab42;
+
+  /// fi: Lämmitys päällä
+  ///
+  /// In en, this message translates to:
+  /// **'Heating on'**
+  String get safd77a08e9;
+
+  /// fi: Halpa tunti · 3,1 c/kWh
+  ///
+  /// In en, this message translates to:
+  /// **'Cheap hour · 3.1 c/kWh'**
+  String get s41ec272e1e;
+
+  /// fi: Lämpö
+  ///
+  /// In en, this message translates to:
+  /// **'Temp'**
+  String get s69d5e714b8;
+
+  /// fi: Kiinni
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get s30f108c9d1;
+
+  /// fi: Teksti ei ole kelvollista JSONia.
+  ///
+  /// In en, this message translates to:
+  /// **'The text is not valid JSON.'**
+  String get sca62287427;
+
+  /// fi: Odotin JSON-objektia.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected a JSON object.'**
+  String get sdd11e8981a;
+
+  /// fi: Tästä ei löytynyt ulkoasua.
+  ///
+  /// In en, this message translates to:
+  /// **'No look found in this.'**
+  String get s5d09dba00f;
+
+  /// fi: Lasi
+  ///
+  /// In en, this message translates to:
+  /// **'Glass'**
+  String get s5a212ded88;
+
+  /// fi: Korostettu
+  ///
+  /// In en, this message translates to:
+  /// **'Accent'**
+  String get se27aea3679;
+
+  /// fi: Reunaviiva
+  ///
+  /// In en, this message translates to:
+  /// **'Outline'**
+  String get s497121dfc1;
+
+  /// fi: Tasainen
+  ///
+  /// In en, this message translates to:
+  /// **'Flat'**
+  String get sc9d198aa37;
+
+  /// fi: Keskitetty
+  ///
+  /// In en, this message translates to:
+  /// **'Centered'**
+  String get s1c17451189;
+
+  /// fi: Tasaa väleillä
+  ///
+  /// In en, this message translates to:
+  /// **'Spread out'**
+  String get s77332c81f1;
+
+  /// fi: Liukuväri
+  ///
+  /// In en, this message translates to:
+  /// **'Gradient'**
+  String get s7232b807c9;
+
+  /// fi: Ei taustaa
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get s80e6b07e6b;
+
+  /// fi: Paletin tausta
+  ///
+  /// In en, this message translates to:
+  /// **'Palette'**
+  String get s17f2bb6261;
+
+  /// fi: Sää (aseta kodin sijainti)
+  ///
+  /// In en, this message translates to:
+  /// **'Weather (set your home location)'**
+  String get s8f1ef59761;
+
+  /// fi: Painike tai tilanne
+  ///
+  /// In en, this message translates to:
+  /// **'Button or scene'**
+  String get s0b06a99123;
+
+  /// fi: Kosteusanturi
+  ///
+  /// In en, this message translates to:
+  /// **'Humidity sensor'**
+  String get s58ac21aeab;
+
+  /// fi: Ilmanlaatu (CO₂)
+  ///
+  /// In en, this message translates to:
+  /// **'Air quality (CO₂)'**
+  String get scd1800f6a2;
+
+  /// fi: Tehomittari
+  ///
+  /// In en, this message translates to:
+  /// **'Power meter'**
+  String get s5d3135b1ba;
+
+  /// fi: Energiamittari (kWh)
+  ///
+  /// In en, this message translates to:
+  /// **'Energy meter (kWh)'**
+  String get s1ff04a6daf;
+
+  /// fi: Hälytysanturi
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm sensor'**
+  String get se627455680;
+
+  /// fi: Koti – yleisnäkymä
+  ///
+  /// In en, this message translates to:
+  /// **'Home – overview'**
+  String get s4eb65de0c1;
+
+  /// fi: Kello, sää, tärkeimmät lukemat, valot ja kamera yhdellä silmäyksellä.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock, weather, key readings, lights and a camera at a glance.'**
+  String get s56a8ee270c;
+
+  /// fi: Energiavirta, tehomittarit renkaina, sähkön hinta ja kulutus.
+  ///
+  /// In en, this message translates to:
+  /// **'Energy flow, power as rings, electricity price and usage.'**
+  String get s835d674495;
+
+  /// fi: Wallpanel – seinänäyttö
+  ///
+  /// In en, this message translates to:
+  /// **'Wall panel'**
+  String get scccdf6893d;
+
+  /// fi: Iso kello ja selkeät kortit tabletille seinällä. Sopii koko näytön tilaan.
+  ///
+  /// In en, this message translates to:
+  /// **'A big clock and clear cards for a wall-mounted screen. Made for full-screen mode.'**
+  String get s4b5e3e33f8;
+
+  /// fi: Kamerakuvat isoina ruutuina ja pikapainikkeet alla.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera pictures as large tiles with quick buttons below.'**
+  String get s49903bb8d4;
+
+  /// fi: Lämmitys ja ilmanlaatu
+  ///
+  /// In en, this message translates to:
+  /// **'Heating and air quality'**
+  String get sb60264aecd;
+
+  /// fi: Lämmitys, termostaatit, lämpötilat ja ilmanlaatu renkaina.
+  ///
+  /// In en, this message translates to:
+  /// **'Heating, thermostats, temperatures and air quality as rings.'**
+  String get s802a051784;
+
+  /// fi: Lämmitys ja ilma
+  ///
+  /// In en, this message translates to:
+  /// **'Heating and air'**
+  String get s75f2a0ecb3;
+
+  /// fi: Minimalistinen
+  ///
+  /// In en, this message translates to:
+  /// **'Minimal'**
+  String get s9a808b65ee;
+
+  /// fi: Rauhallinen: kello, sää ja muutama tärkeä lukema reunaviivakorteissa.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm: a clock, the weather and a few key readings in outlined cards.'**
+  String get s6f243fdcee;
+
+  /// fi: Tumma yö
+  ///
+  /// In en, this message translates to:
+  /// **'Dark night'**
+  String get s21bc7ba8e2;
+
+  /// fi: Violetti lasikorttinäkymä: valot, kello, sää ja kamera.
+  ///
+  /// In en, this message translates to:
+  /// **'A violet glass-card view: lights, clock, weather and a camera.'**
+  String get sae699c915e;
+
+  /// fi: Raikas vaalea näkymä: lämmitys, valot, mittarit ja sähkön hinta.
+  ///
+  /// In en, this message translates to:
+  /// **'A fresh light view: heating, lights, gauges and the electricity price.'**
+  String get s93cc7b53b6;
 }
 
 class _AppLocalizationsDelegate
@@ -25568,8 +28538,4 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
     'that was used.',
   );
-  String get sa9b5ce3739;
-  String get s9343a762d5;
-  String get sfe46346396;
-  String get sfe11a829aa;
 }

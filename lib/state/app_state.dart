@@ -1718,6 +1718,16 @@ class AppState extends ChangeNotifier implements SyncHost {
     bridgeNames: config.bridgeNames,
   );
 
+  /// R771 (t368u): the places a home bridge is assigned to (a bridge is not a place).
+  List<PlaceConfig> placesOfBridge(String home) => config.places.where((p) => p.bridgeHome == home).toList();
+
+  /// R772 (t368u): the home bridge whose network a "find devices" search for [d] must ask: the bridge
+  /// assigned to the room's place, else the one this device is paired to (null = none).
+  String? bridgeForRoom(Dashboard? d) {
+    final assigned = place(d?.placeId)?.bridgeHome;
+    return assigned ?? remote.paired?.home;
+  }
+
   Future<void> renameBridge(OwnBridge bridge, String name) async {
     final cleaned = name.trim();
     if (cleaned.isEmpty) return;

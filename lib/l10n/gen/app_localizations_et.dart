@@ -637,16 +637,185 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s9eb77670df => 'tundmatu';
 
   @override
-  String get scb28b11e70 => 'Uus vaade';
+  String get s0510ffc7e6 => 'Paigutus ja mallid';
 
   @override
-  String get s1f9799af4e => 'nt Cottage';
+  String get sb5ae2cc1b7 => 'Mallid ja välimus';
 
   @override
-  String get s3a13f9d077 => 'Armatuurlaua ümbernimetamine';
+  String get s3b833041db =>
+      'Mallid reaalajas eelvaate, värvide, kaardistiili ja täisekraaniga.';
 
   @override
-  String get sa5bf37213b => 'Kustuta armatuurlaud?';
+  String get sf43df605ca => 'Valmispaigutused';
+
+  @override
+  String get s45271e0df8 => 'Soovituslik paigutus';
+
+  @override
+  String get sdef003b842 =>
+      'Sobivad kaardi suurused vastavalt sisule. Kaardid ja nende järjekord jäävad samaks.';
+
+  @override
+  String get s8f51e68807 => 'Kompaktne juhtpaneel';
+
+  @override
+  String get s58fe624e8c =>
+      'Väiksemad kontrollid oluliste mõõtmiste ja diagrammidega olid laiad.';
+
+  @override
+  String get s49aafd1d9e => 'Ekraanivaade';
+
+  @override
+  String get s08c22b29f5 => 'Suur ilm, kaamera, energia ja kaardid.';
+
+  @override
+  String get sd0a7799ef7 => 'Kaardikorraldus';
+
+  @override
+  String get sc3b95c4a78 => 'Horisontaalne virna';
+
+  @override
+  String get saa8dbc54b6 => 'Vertikaalne pinu';
+
+  @override
+  String get sb8ef66c33e => 'Võrk';
+
+  @override
+  String get s5aaf012537 => 'Kaardid kõrvuti. Keri rida rõhtsalt.';
+
+  @override
+  String get s3d0c0fd070 =>
+      'Üks kaart reas. Lihtne lugeda telefonides ja tahvelarvutites.';
+
+  @override
+  String get sa8d5abe27a => 'Kaardid voolavad ridadesse, et ekraanile sobida.';
+
+  @override
+  String get sbc425a54b7 =>
+      'Rakendatud paigutus. Selles vaates saab kaarte liigutada ja suurust muuta.';
+
+  @override
+  String get s7c2c0a1399 => 'Lisa tuba';
+
+  @override
+  String get sefe12e13dd => 'nt elutuba või köök';
+
+  @override
+  String get s9343a762d5 => 'Uus asukoht';
+
+  @override
+  String get s670987917b => 'nt kodu, suvila või ladu';
+
+  @override
+  String get s2dedf0194b => 'Nimeta koht ümber';
+
+  @override
+  String sc5f6613141(String p0) {
+    return 'Koha nimi on nüüd: $p0';
+  }
+
+  @override
+  String get sfac47eec9b => 'See kodusild ei ole arvele võetud.';
+
+  @override
+  String get s2dcc20cd68 => 'Kodusild ümber nimetada';
+
+  @override
+  String get s0043037af2 => 'nt Lao sild';
+
+  @override
+  String sfef1f4b6eb(String p0) {
+    return 'See muudab ainult koduilla nime. Koha \"$p0\" nime muudad menüüst: Nimeta koht ümber.';
+  }
+
+  @override
+  String s63bfe449b0(String p0) {
+    return 'Koduilla nimi on nüüd: $p0';
+  }
+
+  @override
+  String get s163234bfd1 => 'Kas eemaldada kodusild?';
+
+  @override
+  String get sdc37e547c8 =>
+      'Koht, ruumid ja seadmed jäävad alles. Kaugjuhtimine läbi selle kodusilla lahutatakse sellest kohast.';
+
+  @override
+  String get s809d0eb368 => 'Tühista';
+
+  @override
+  String get s6bd5ef719c => 'Eemalda link';
+
+  @override
+  String get sa2729727cd => 'Sellel kontol pole veel kodusildu.';
+
+  @override
+  String get se316c06fbe => 'Vali selle koha kodusild';
+
+  @override
+  String get sda57de9408 => 'Praegune koht';
+
+  @override
+  String get s81e03bb306 => 'Vaheta selle koha kodusilla?';
+
+  @override
+  String get s05812cbd24 =>
+      'Siin omistatakse valitud sild. Aktiivne sild lahutatakse, ruumid ja seadmed jäävad alles.';
+
+  @override
+  String get s59a1439922 => 'Muuda';
+
+  @override
+  String get s3d14f5c9af => 'Kas teisaldada kodusild?';
+
+  @override
+  String get s72f6e32de3 =>
+      'Kodusild ühendatakse selle kohaga. Vana koha toad ja seadmed säilivad.';
+
+  @override
+  String get s0f7b2c3387 => 'Liiguta silda';
+
+  @override
+  String get s9559e8d818 =>
+      'Eemaldage või liigutage selle koha seadmeid kõigepealt.';
+
+  @override
+  String get sb4e09777fe => 'Kustuta koht?';
+
+  @override
+  String get sc1845eb440 => 'Kustuta';
+
+  @override
+  String get s625e68a44c =>
+      'Siin on seadmed, liigutage või eemaldage need enne.';
+
+  @override
+  String get s9870674404 => 'Kuhu tuleks seade lisada?';
+
+  @override
+  String get s8d3da60113 => 'Kodusild puudub';
+
+  @override
+  String get s426f2aa2a9 => 'Kodusild on selle kohaga ühendatud';
+
+  @override
+  String get sb38b582dab => 'Kodusild';
+
+  @override
+  String get sdb19665380 => 'Millises ruumis peaks seade olema?';
+
+  @override
+  String get s0b2e9ee675 => 'Nimeta tuba ümber';
+
+  @override
+  String get sc1714a3f0e => 'Lisa kõigepealt siia tuba.';
+
+  @override
+  String get sc7208fd916 => 'Muudatava ruumi valimine';
+
+  @override
+  String get s4a56b76170 => 'Kustuta tuba?';
 
   @override
   String s10671afc00(String p0, String p1) {
@@ -654,31 +823,119 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get sc1845eb440 => 'Kustuta';
-
-  @override
-  String s897761b5f4(String p0) {
-    return 'Armatuurlaud \"$p0\" kustutatud';
+  String sf1ec3373f8(String p0) {
+    return 'Ruum \"$p0\" välja jäetud';
   }
 
   @override
-  String get scc5cf9957d => 'Vali plaaditüüp';
+  String get safedc10c48 => 'Kõik toad';
+
+  @override
+  String get s987911fbe8 => 'Ruumi seaded';
+
+  @override
+  String get s0569a8d840 => 'Kustuta tuba';
+
+  @override
+  String get s0aa0298041 => 'Lisa see vaade';
 
   @override
   String get s7cf6340503 => 'Uus seade valmis kaartidega';
 
   @override
-  String get se6ca707cf3 =>
-      'Kõige lihtsam: Shelly, ESP32-CAM, Home Assistant...';
+  String get s6ccc421a91 => 'Leidke oma võrgus seadmed või lisage ühendus.';
 
   @override
-  String get s0789f5f14f => 'DASHBOARDS';
+  String get sb8939b24f1 => 'Lisa kaart või teenus...';
 
   @override
-  String get sedb7b77645 => 'Kõik';
+  String get s7ab9bb51d7 =>
+      'Pealkiri, tekst, kuupäev, kell, ilm, elektrihind ja muud kaardid.';
+
+  @override
+  String get s050f388323 => 'Seadmekaart';
+
+  @override
+  String get sb58196ac96 => 'kodusilda puudub';
+
+  @override
+  String get s2d48871069 => 'kodusild';
+
+  @override
+  String get s523188ecd8 => 'kodusild';
+
+  @override
+  String get sc52d434ee0 => 'tubades';
+
+  @override
+  String get s23baecde5b => 'seadmeid';
+
+  @override
+  String get s9c1d839470 => 'sillast';
+
+  @override
+  String get s8ba049e95d => 'kohta pole';
+
+  @override
+  String get s93b7a5a590 => 'Külgriba laiendamine';
+
+  @override
+  String get sbb14cf86c8 => 'Ahenda külgmenüü';
+
+  @override
+  String get s996225913a => 'KOHAD';
+
+  @override
+  String get s752fce05a3 => 'Kõik kohad';
+
+  @override
+  String get s4629a1695c => 'Menüü';
+
+  @override
+  String get se6271a13a5 => 'Lisa sellele kohale seadmeid';
+
+  @override
+  String get s4079d62344 => 'Nimeta kodusild ümber (ainult silla nimi)';
+
+  @override
+  String get sd04d0c5e00 => 'Eemalda kodusild';
+
+  @override
+  String get s6201e453a8 => 'Kustuta tühi koht';
+
+  @override
+  String get sa3870937a3 => 'KOKKUVÕTE';
+
+  @override
+  String get s3c7f9134ea => 'Kohad';
+
+  @override
+  String get sc58908eea2 => 'Tube';
+
+  @override
+  String get sdd571b590b => 'Seadmed';
+
+  @override
+  String get sab1c3db144 => 'Kaardid';
+
+  @override
+  String get sf39bff5a77 => 'KODUSILLAD';
+
+  @override
+  String get s2d9a143578 =>
+      'Kodusild on seade, mis juhib teie kodu eemalt – see ei ole koht.';
+
+  @override
+  String get s2acab0eccd => 'Valmis';
+
+  @override
+  String get sd44c35f2c1 => 'Lisa koht';
 
   @override
   String get s78d94155f1 => 'Ühendused';
+
+  @override
+  String get s49de879696 => 'Energia';
 
   @override
   String get se9ca7cb470 => 'Automatiseerimine';
@@ -687,28 +944,22 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s798f7b2876 => 'Nutikas küte';
 
   @override
-  String get s356d822497 => 'väljas';
-
-  @override
   String get s41bb837a83 => 'Teated ja meeldetuletused';
 
   @override
-  String get s49de879696 => 'Energia';
+  String get s2b6f77fa62 => 'Logid ja trendid';
 
   @override
   String get s1da81fd6c3 => 'Seaded';
 
   @override
+  String get s0dd3c31c39 => 'Siin pole veel ruume.';
+
+  @override
   String get s59622d792b => 'Nimeta ümber';
 
   @override
-  String get sfb3e3c456c => 'Kustuta armatuurlaud';
-
-  @override
-  String get s2acab0eccd => 'Valmis';
-
-  @override
-  String get s187d328bb1 => 'Muuda';
+  String get sddb03e2dc9 => 'Muuda tuba';
 
   @override
   String get s71af34b8e9 => 'Tühi vaade';
@@ -718,13 +969,10 @@ class AppLocalizationsEt extends AppLocalizations {
       'Siin on näha seadme plaadid: temperatuurid, lülitid, kaamerad ja kiirklahvid. Alusta seadme lisamisega.';
 
   @override
-  String get s4229fb4103 => 'Lisa oma esimene seade';
+  String get sf806d71a4a => 'Seadme või kaardi lisamine';
 
   @override
-  String get s41c3cebc48 => 'Lisa seade';
-
-  @override
-  String get s147f47be4c => 'Lisa kaart';
+  String get sbe81083b31 => 'Kaardi seaded';
 
   @override
   String get sf67e0d5752 => 'Kustutada kaart?';
@@ -733,6 +981,21 @@ class AppLocalizationsEt extends AppLocalizations {
   String s97f46743e0(String p0) {
     return 'Kivi \"$p0\" kustutatud';
   }
+
+  @override
+  String get sb727b512bb => 'Kaart';
+
+  @override
+  String get scdb37d7c2d => 'Liiguta üles';
+
+  @override
+  String get sf307048730 => 'Liiguta alla';
+
+  @override
+  String get s50d6f0a49a => 'Kaardi välimus';
+
+  @override
+  String get s9eba4fc115 => 'Kustuta kaart';
 
   @override
   String get sbeef9a7f21 => 'Liiguta';
@@ -756,9 +1019,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s750ed8d878 => 'Heledus';
 
   @override
-  String get s809d0eb368 => 'Tühista';
-
-  @override
   String get sa39e78050c => 'Vali';
 
   @override
@@ -779,11 +1039,63 @@ class AppLocalizationsEt extends AppLocalizations {
       'Elektri hind, ilm, kaamera, gabariit, märguanne või käsk – uut seadet pole vaja.';
 
   @override
+  String get sa8998ed3d1 => 'Valmismall';
+
+  @override
+  String get s2666cbb0d7 =>
+      'Kodu, energia, seinapaneel, kaamerad... Otseülekanne, mis täidab end teie seadmetega.';
+
+  @override
   String get s1b359d69e2 => 'Automatiseerimise loomine';
 
   @override
   String get sf00aa23cf6 =>
       'Millal... kui... teha: tuled päikeseloojangul, lekkehoiatus, odavaimad tunnid, skriptid ja stseenid.';
+
+  @override
+  String get s5f834e4528 => 'Kaardi lisamine vaatesse';
+
+  @override
+  String get s1b1b0241ce => 'Suund';
+
+  @override
+  String get s34900f9d58 => 'Tekst';
+
+  @override
+  String get s9b3cf7d503 => 'Pilt';
+
+  @override
+  String get s06778e7866 => 'Kalender';
+
+  @override
+  String get sea20bbd75c => 'Kaart';
+
+  @override
+  String get sff11f5be29 => 'Kuupäev';
+
+  @override
+  String get s802a34b55c => 'Kell';
+
+  @override
+  String get saec341187a => 'Suur kell';
+
+  @override
+  String get safd53f8d13 => 'Olekurida';
+
+  @override
+  String get s176ffe98f2 => 'Kiirnupud';
+
+  @override
+  String get s6f1f6c465e => 'Ülesannete nimekiri';
+
+  @override
+  String get sc29c33cc64 => 'Üksused';
+
+  @override
+  String get s6d7039294f => 'Olemi filter';
+
+  @override
+  String get s9684286457 => 'Tingimuslikud';
 
   @override
   String get s3c98732a8c => 'Näidik';
@@ -1163,6 +1475,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s9773c92c92 => 'Energia ja kulud';
 
   @override
+  String get s16d0370c48 => 'Place';
+
+  @override
   String get s43dead6994 => 'Elektrileping';
 
   @override
@@ -1248,7 +1563,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sb7937e4b91 => 'Võrguteenus';
 
   @override
-  String get s0f89840226 => 'Ühtne tariif';
+  String get s0f89840226 => 'Lame';
 
   @override
   String get sa768f1b352 => 'Võrgutasu';
@@ -1582,7 +1897,7 @@ class AppLocalizationsEt extends AppLocalizations {
       'Kontrollitakse uuesti iga 15 sekundi järel, kuni see töötab; see teade kaob iseenesest.';
 
   @override
-  String get sf4caddf894 => 'Täpsem';
+  String get sf4caddf894 => 'Täpsemalt';
 
   @override
   String get s3e05e0efab => 'Wi-Fi/Etherneti aadressid';
@@ -2071,10 +2386,371 @@ class AppLocalizationsEt extends AppLocalizations {
       'Sild liitub nüüd kodu Wi-Fi-ga (ühendamisel lülitatakse sisse lühike Kuu saabus iga 3 sekundi järel). Lülita telefon tagasi kodu Wi-Fi või mobiilandmete juurde – kaugjuurdepääs näitab silla olekut.';
 
   @override
-  String get s876c7230a2 => 'Lisa seade';
+  String get s87ce497eac => 'Muuda seda kaarti';
+
+  @override
+  String get s0e983683f1 => 'Olek, ikoonid ja muud kaardi seadistused.';
+
+  @override
+  String get s0d83798030 => 'Suurus';
+
+  @override
+  String get s32f2db394b => 'Suurus ja paigutus';
+
+  @override
+  String get sa611d704ae =>
+      'Vali laius ja kõrgus. Kaardi liigutamiseks lohista kaart.';
+
+  @override
+  String get sdf586580b0 => 'Valige, kuidas seda mõõtmist kuvada.';
+
+  @override
+  String get se5a46817ee => 'Number';
+
+  @override
+  String get s6f29aeb685 => 'Trend';
+
+  @override
+  String get scf5b7d1c37 => 'Gabariit ja suundumus';
+
+  @override
+  String get s8a36cc993d => 'Ring';
+
+  @override
+  String get sd9c589148f => 'Suur number';
+
+  @override
+  String get sc36b460058 => 'Lisa seadmele veel üks kaart';
+
+  @override
+  String get s49f6114018 => 'Riigitekst';
+
+  @override
+  String get s1736bf06f6 => 'Näitab seadme olekut teksti ja ikoonina.';
+
+  @override
+  String get sa21aa593b8 => 'osariik';
+
+  @override
+  String get s4bf8791284 => 'Nupp (lülita olekut)';
+
+  @override
+  String get sc98cc5e33b => 'Lisab eraldi nupu, mis juhib seda seadet.';
+
+  @override
+  String get sf29cd3eaa4 => 'nuppu';
+
+  @override
+  String get sc14dfdfaa1 => 'Heleduse liugur';
+
+  @override
+  String get s9ae6f25c47 => 'Lisab eraldi 0–100% kontrolli.';
+
+  @override
+  String get see129fb410 => 'heledus';
+
+  @override
+  String get s0e71fc2b06 => 'Lisa temperatuurikaart';
+
+  @override
+  String get se8d0594cf3 => 'Temperatuur arvuna';
+
+  @override
+  String get s2b3ed70d59 => 'Temperatuurimõõtur';
+
+  @override
+  String get s4cc73af255 => 'Temperatuurisuundumus';
+
+  @override
+  String get s68e711123b => 'temperatuur';
+
+  @override
+  String get sfcf397aed6 => 'Määramispunkti liugur';
+
+  @override
+  String get s6783b93af0 =>
+      'Lisab termostaadi sihttemperatuurile eraldi juhtseadise.';
+
+  @override
+  String get s074c11eb1a => 'seadeväärtus';
+
+  @override
+  String get sbbae3e9119 => 'Muuda aktiivset gruppi';
+
+  @override
+  String get s621155365f => 'Grupi see kaart';
+
+  @override
+  String get s99d0e5d45e => 'Selle vaatega saate grupile lisada muid seadmeid.';
+
+  @override
+  String get sfeab9bd26f => 'Laius';
+
+  @override
+  String get s58be670598 => 'Kõrgus';
+
+  @override
+  String get s3af8f69bec =>
+      'Ehita mõne kraaniga poleeritud vaade. Peenhäälestus on all Muud.';
+
+  @override
+  String get s5d5b7a7865 => 'Alusta mallist';
+
+  @override
+  String get sd91987c7bf =>
+      'Valige otseülekande eelvaatest: täitke end oma seadmetega.';
+
+  @override
+  String get sc605f69b7e => 'Muuda selle ruumi välimust';
+
+  @override
+  String get s98fe61737b =>
+      'Värvid, kaardi stiil, nurgad, teksti suurus, taust ja paigutus.';
+
+  @override
+  String get s83cd41be78 => 'Konto välimus (kõik seadmed)';
+
+  @override
+  String get s0966c6803e =>
+      'Sama värvipalett ja kaardistiil veebis, Windowsis ja Androidis. Seade võib selle valikust Täpsemalt välja lülitada.';
+
+  @override
+  String get s334f15666a => 'Täisekraan (kioskirežiim)';
+
+  @override
+  String get s32b09cc152 =>
+      'Peidab menüüd ja hoiab ekraani sees – seinale paigaldatud ekraani jaoks.';
+
+  @override
+  String get s08b250f013 => 'l lattu';
+
+  @override
+  String get se6ea20d174 =>
+      'Ei ole, ei.. soldiers, ei ole, ei, ei, ei, ei, ei.';
+
+  @override
+  String get s35e8cce8a9 => 'Vaikimisi';
+
+  @override
+  String get s2b8a2754c6 => 'Teema';
+
+  @override
+  String get sa7a94cd533 => 'agentuurid';
+
+  @override
+  String get s4b0709973b =>
+      'Puuduvad sobivad seadmed veel - kell ja pealkirjad ilmuvad nüüd, ülejäänud täidavad seadmete lisamisel.';
+
+  @override
+  String s62ab60cf57(String p0) {
+    return '$p0 kaardid täidavad teie seadmeid.';
+  }
+
+  @override
+  String get sce2a4169f2 => 'Kadunud';
+
+  @override
+  String get s13a592f2c3 =>
+      'Vali mall. See täidab end sinu enda seadmetega ja sinu praegused toad jäävad selliseks, nagu nad on – nende kõrvale luuakse uus tuba. Pärast seda saab kõike muuta.';
+
+  @override
+  String get s0c6042ebc3 => 'Eelvaated näitavad näidisandmeid.';
+
+  @override
+  String s61859b5c6b(String p0, String p1) {
+    return 'Ruum „$p0 on loodud. $p1';
+  }
+
+  @override
+  String get s1e155c9f4a => 'Eelvaade';
 
   @override
   String get s3d00dee1a9 => 'Kasuta';
+
+  @override
+  String s9e3b13b908(String p0) {
+    return 'Vaata \"$p0\". Sinu kaardid jäid alles.';
+  }
+
+  @override
+  String get s4327426482 =>
+      'Näpunäide: lülitage sisse täisekraanirežiim (mallide ja vaatamise menüüst).';
+
+  @override
+  String get s12a7d631af => 'Välimus';
+
+  @override
+  String get s736bfe48bd => 'Lähtesta malli välimus';
+
+  @override
+  String get s960e534e26 => 'Ruumi nimi';
+
+  @override
+  String get s137d2414f1 => 'Loo sellest mallist ruum';
+
+  @override
+  String get s10fa3c75b9 => 'agentuuri municipalities';
+
+  @override
+  String get sf6650a6f49 =>
+      'Seadmed kopeeritakse uude ruumi, praegused toad jäävad nii nagu nad on.';
+
+  @override
+  String s4cc7f200ab(String p0) {
+    return 'Täidab oma seadmeid: $p0 kaardid';
+  }
+
+  @override
+  String get sa29f8fdf1a => 'Täidab, kui lisate seadmeid';
+
+  @override
+  String get s33805ca8c2 => 'Ei ole veel leitud (vasakul korralikult)';
+
+  @override
+  String get sb6c23efd84 => 'Värvid';
+
+  @override
+  String get s5f3f56b6a8 => 'Kaardi stiil';
+
+  @override
+  String get s1925f3d1d5 => 'Nurga raadius';
+
+  @override
+  String get s5a62edb2fb => 'Teksti suurus';
+
+  @override
+  String get sb81e7ad734 => 'Taust';
+
+  @override
+  String get sdde5f9f6ff => 'Teine värv';
+
+  @override
+  String get s31e42be887 => 'Kaartide paigutus';
+
+  @override
+  String get s482886fc26 =>
+      'See välimus salvestatakse sinu kontole ja on sama veebis, Windowsis ja Androidis. Oma välimusega ruum jätab selle alles.';
+
+  @override
+  String get s956bbb8fef =>
+      'See seade ei järgi konto välimust: see välimus kehtib ainult sellel seadmel.';
+
+  @override
+  String get sff68b14a4c =>
+      'Muudatused salvestatakse kohe. Eelvaatluses kasutatakse näidisandmeid ja toa kaardisuurusi.';
+
+  @override
+  String get s62b311acf4 => 'Lähtesta rakenduse enda välimus';
+
+  @override
+  String get s0a39287d95 => 'Konto välimus';
+
+  @override
+  String get s492c38d912 => 'Selle seadme välimus';
+
+  @override
+  String get sbd3047cec9 => 'Ekspordi kogu ruum (JSON)';
+
+  @override
+  String get s1e3313cffd => 'Ekspordi välimus (JSON)';
+
+  @override
+  String get s21a2c0c187 => 'Koopia lõikepuhvrisse.';
+
+  @override
+  String get sef51ab9e52 => 'Impordi JSON';
+
+  @override
+  String get sc5e36d2efb =>
+      'Aseta pilk või terve ruum, mida varem eksportisid. Selle toa välimust asendab pilk, terve tuba muutub uueks ruumiks.';
+
+  @override
+  String get s8c4b5fe9c4 => 'Aseta lõikepuhvrisse';
+
+  @override
+  String get s580678cb10 => 'Impordi';
+
+  @override
+  String s991dd5ff32(String p0) {
+    return 'Ruum „$p0 imporditud.';
+  }
+
+  @override
+  String get s3299f60275 => 'Vaata imporditud.';
+
+  @override
+  String get sa602f7c6dd =>
+      'Täpsed suurused, värvusväärtused, eksport ja import';
+
+  @override
+  String get s81135bbda8 => 'Järgi konto välimust';
+
+  @override
+  String get se6fec53577 =>
+      'Väljas: see seade kasutab oma välimust ega muuda teiste seadmete välimust.';
+
+  @override
+  String get s6c4f4bbf33 => 'Veerud';
+
+  @override
+  String get s38ad0fcd4c => 'automaatne';
+
+  @override
+  String get s56f6fea903 => 'Kaartide vahe';
+
+  @override
+  String get s7f34dfdb35 => 'Laiema sisuga';
+
+  @override
+  String get s0b4233ac5b => 'ekraanile';
+
+  @override
+  String get sc217dce30c => 'Aktsentsvärv';
+
+  @override
+  String get sfa0d6d6033 => 'Tausta värv (ainult värv / astmik)';
+
+  @override
+  String get s2e0b3ab4c7 => 'Teise kalde värvus';
+
+  @override
+  String get s884e3296e0 => 'Selle seadme avaruum';
+
+  @override
+  String get s665b22e6c1 => 'Rakendus avaneb siin ruumis.';
+
+  @override
+  String get sb2d3c306ef => 'Kopeeri see ruum';
+
+  @override
+  String get s03697b3c59 => '(koopia)';
+
+  @override
+  String s589555496e(String p0) {
+    return 'Ruum kopeeritud: $p0.';
+  }
+
+  @override
+  String get sf4f8de13a4 => 'Ekspordi välimus';
+
+  @override
+  String get sb126a6d99e => 'Ekspordi kogu ruum';
+
+  @override
+  String get sba2d45dcd4 => 'Kasuta kõigis ruumides';
+
+  @override
+  String get s6190bcdf81 => 'Kasutad seda ilmet kõikides tubades?';
+
+  @override
+  String get s361adc8b9c =>
+      'Iga toa praegune väljanägemine asendatakse sellega. Kaardid ei muutu.';
+
+  @override
+  String get s9033564447 => 'Eksport ei sisalda kunagi paroole ega mandaate.';
+
+  @override
+  String get s876c7230a2 => 'Lisa seade';
 
   @override
   String get sa252f06bff =>
@@ -2083,6 +2759,9 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get s5b3b5e5a24 =>
       'Otsingu kaubamärk või seade (nt Shelly, Hue, IKEA)';
+
+  @override
+  String get s8dd653c36b => 'Pilveteenused';
 
   @override
   String get sa427be10c9 => 'Otsi ja ühendu automaatselt';
@@ -2169,6 +2848,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String s2967a37e01(String p0, String p1) {
     return 'Leitud: $p0 – $p1';
   }
+
+  @override
+  String get scaaedab161 => 'WebSocketi port (1–65535)';
 
   @override
   String get s43370d968c => 'Täitke esimesena';
@@ -2368,6 +3050,18 @@ class AppLocalizationsEt extends AppLocalizations {
       'Olek, võimsus, maht, vaigistamine, kanalid ja taasesitus kaartidena ja automatiseerimiseks - otse üle koduvõrgu, ilma pilveta ja ilma Home Assistantita. Android TV ja Google TV: Chromecast (seisund ja helitugevus) või puldi (võtmed, kanalid, võimsus).';
 
   @override
+  String get s4719631e05 =>
+      'Sellel kohal ei ole kodusilla: seadme otsing kasutab selle seadme võrku. Pilveteenused (nt Shelly Cloud) töötavad ilma sillata.';
+
+  @override
+  String sf10f0b296e(String p0) {
+    return 'Kodusild: – seadme otsing kasutab ka oma võrku. Pilveteenused (nt Shelly Cloud) töötavad ka ilma sillata.';
+  }
+
+  @override
+  String get se79e1eec0c => 'Lisatakse kohta';
+
+  @override
   String get sca7e088857 => 'Elektri hind';
 
   @override
@@ -2384,6 +3078,45 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sf80835a318 => 'Saabumine (eelsoojendamine)';
+
+  @override
+  String get s49e6af4fbd => 'Valve väljas';
+
+  @override
+  String get sa48db2703f => 'Väljumisviivitus';
+
+  @override
+  String get s93b4695981 => 'Valve sees';
+
+  @override
+  String get sc695541f87 => 'Relvastatud kodus';
+
+  @override
+  String get sfcf7462d8b => 'Sisenemisviivitus';
+
+  @override
+  String get s8d06ee5308 => 'Häire';
+
+  @override
+  String get sa0c950bdca => 'Ei vasta';
+
+  @override
+  String get s9ce4e475fb => 'Valve väljas';
+
+  @override
+  String get sf9c660f557 => 'Relvastatud';
+
+  @override
+  String get scc78a71d8e => 'Relvastatud kodu';
+
+  @override
+  String get s04c29353fd => 'Relvastatud öö';
+
+  @override
+  String get s6e0096dc47 => 'Puhkus';
+
+  @override
+  String get se930850823 => 'Kohandatud ümbersõit';
 
   @override
   String get s9a37dbb58a => 'homme';
@@ -2529,7 +3262,11 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s38ac222392 => 'Väärtus';
 
   @override
-  String get sa8e43f2b0e => 'Võrguühenduseta';
+  String get sdd1132ae66 =>
+      'Teatatakse, kui mõõtmine tõuseb üle piiri või langeb alla selle.';
+
+  @override
+  String get s9f05739709 => 'Teatamine, kui riik on';
 
   @override
   String get s65f512f499 => 'Kui võrguühenduseta';
@@ -2581,7 +3318,17 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s7a09198c53 => '5 (ka vaiksetel tundidel)';
 
   @override
-  String get se8e58d6206 => 'Mitte jälle';
+  String get s8bb220bd89 => 'Korduva teatamise piiramine';
+
+  @override
+  String get s72611e83a1 =>
+      'Vaikimisi välja lülitatud; teatatakse igast uuest oleku muutusest.';
+
+  @override
+  String get s5e7f36017a => 'Oodake enne sama teate kordamist';
+
+  @override
+  String get s5db2bfe470 => 'Riigi muutustest teatatakse koheselt.';
 
   @override
   String get s7d773a4dc9 => 'Mitte varem';
@@ -2807,13 +3554,13 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s16ab688a9b => 'Sünkroniseerimine nurjus - proovitakse uuesti';
 
   @override
-  String get s97d4aa9c1a => 'Pole veel sünkroniseeritud';
+  String get s97d4aa9c1a => 'Pole veel sünkroonitud';
 
   @override
   String get s40ea946050 => 'Sisse logitud';
 
   @override
-  String get s456721b668 => 'Sünkrooni kohe';
+  String get s456721b668 => 'Sünkrooni nüüd';
 
   @override
   String get sa9df24980f =>
@@ -3001,6 +3748,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get se893c16dba => 'Logi / trend';
 
   @override
+  String get s459297a847 => 'Kaardi stiil ja rühmitamine';
+
+  @override
   String get s46d0983ce8 => 'Lisa avaekraanile';
 
   @override
@@ -3025,7 +3775,90 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sfb1a18d11f => 'Värskenda';
 
   @override
+  String get s723b55b036 =>
+      'Lisage sellele kohale kõigepealt teine ruum või ala.';
+
+  @override
+  String get sd829c1a6a6 => 'Liigu ruumi või piirkonda';
+
+  @override
+  String sc4aba195b6(String p0) {
+    return 'Seade liigutati asukohta $p0.';
+  }
+
+  @override
+  String get s4729724405 => 'Muuda seda kaarti ülesannete lisamiseks.';
+
+  @override
+  String get s5f03cc5d83 => 'Kaardi muutmine pildi URL- i lisamiseks.';
+
+  @override
+  String get sfe4dbbafc2 => 'Pildi URL on vigane.';
+
+  @override
+  String get s218225f47e => 'Pildi laadimine nurjus.';
+
+  @override
+  String get sc5e1f66b16 => 'Ava link';
+
+  @override
+  String get sd55fd2eeea => 'Pilt';
+
+  @override
+  String get secbf1ba9ed =>
+      'Muuda seda kaarti ja sisesta korrektne lehekülje aadress.';
+
+  @override
+  String get s7addcb5fae => 'Lehekülg avaneb rakenduses brauseris.';
+
+  @override
+  String get s02eab40b60 => 'Lehe avamine brauseris';
+
+  @override
+  String get s8ca6c020d1 =>
+      'Muuda seda kaarti sündmuste lisamiseks. Koduabi kalendrit ei impordita siia veel automaatselt.';
+
+  @override
+  String get s8eb9398d15 => 'Muuda seda kaarti ja lisa asukoha koordinaadid.';
+
+  @override
+  String get sc44667a870 => 'Kaart avaneb rakenduse brauseris.';
+
+  @override
+  String get s34ba4b8f79 => 'Ava kaart';
+
+  @override
+  String get s9930a72f1e => 'Muuda seda kaarti ja vali näidatavad seadmed.';
+
+  @override
+  String get seb538f6048 => 'Ükski valitud seade ei ole sisse lülitatud.';
+
+  @override
+  String get sd87a333062 => 'Ükski valitud seade ei ole välja lülitatud.';
+
+  @override
+  String get sd298cecc7c => 'Muuda seda kaarti ja vali seadmed.';
+
+  @override
+  String get s33a927ac5a => 'Muuda seda kaarti ja vali nupud.';
+
+  @override
+  String get s285003d742 => 'Muuda seda kaarti grupile kaartide lisamiseks.';
+
+  @override
   String get sbb9e9b1229 => 'Sisesta PIN';
+
+  @override
+  String get s243ba3c098 => 'Seadmete menüü';
+
+  @override
+  String get s240e177b63 => 'Liigu ruumi/piirkonda';
+
+  @override
+  String get s5b1d3bce4d => 'Kodusilla kaudu';
+
+  @override
+  String get s3ad52b09d2 => 'Bridge';
 
   @override
   String get se38a9bb2ed => 'Viimane';
@@ -3480,9 +4313,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sfe54134176 => 'Kõik seadmed';
 
   @override
-  String get s23baecde5b => 'seadmeid';
-
-  @override
   String get s776f46ed8d => 'juhtimine + seaded';
 
   @override
@@ -3758,6 +4588,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sfee2ce49ea => 'staatus eemaldatud';
 
   @override
+  String get s187d328bb1 => 'Muuda';
+
+  @override
   String get s3ecd52ffc6 => 'Taotlused';
 
   @override
@@ -3791,12 +4624,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sceafe9ce2a => 'Fail ei ole pilt';
-
-  @override
-  String get s12a7d631af => 'Välimus';
-
-  @override
-  String get s0d83798030 => 'Suurus';
 
   @override
   String get s64c916e299 => 'Väike';
@@ -3900,6 +4727,10 @@ class AppLocalizationsEt extends AppLocalizations {
       'Kaamera ei tea seda videoaadressi (RTSP 404). Lisa kaamera uuesti või kirjuta RTSP aadress käsitsi.';
 
   @override
+  String get s86a169b9cb =>
+      'Kaamera vastas, kuid lükkas selle RTSP ressursi tagasi (454). Kontrolli, et peavoolu URL vastaks kaamera kaubamärgile ja mudelile ning et RTSP sisselogimine pärineks kaamera seadistustest.';
+
+  @override
   String s4c88b1dfe4(String p0) {
     return 'Kaamera vastas, kuid videot ei saa esitada $p0. Proovi uuesti; kui see pidevalt ebaõnnestub, vaata tehnilisi üksikasju.';
   }
@@ -3952,6 +4783,49 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s7172c54c2c => 'Hoiab temperatuuri seatud väärtusel.';
+
+  @override
+  String get s533b403dfb =>
+      'Ühtegi uut seadmekaarti sellest ruumist ei leitud.';
+
+  @override
+  String s0e1e53f9f2(String p0) {
+    return '$p0 grupile lisatud seadmekaardid.';
+  }
+
+  @override
+  String get s6ec426599a => 'Grupi lisamine selle kaardi sisse';
+
+  @override
+  String get s87d4cb2147 => 'Järgmisena valige selle grupi seadmed.';
+
+  @override
+  String get s95be4c3881 => 'Üksuste nimekiri';
+
+  @override
+  String get s71dfc6f503 => 'Grupimuudatused jäeti kõrvale.';
+
+  @override
+  String get sfa7ae0350a => 'Kontrollige pilti ja linkige veebiaadressid.';
+
+  @override
+  String get s575f2d0dfc =>
+      'Sisesta iFrame\'i kaardi kehtiv http- või https- aadress.';
+
+  @override
+  String get s8c5a5c9cc5 =>
+      'Sisestage kehtiv laius- ja pikkuskraad (laiuskraad −90...90, pikkuskraad −180...180).';
+
+  @override
+  String get sde31f041ab =>
+      'Sisesta iga sündmus YYY-MM-DD  ⁇  sündmuse nimena.';
+
+  @override
+  String get sb7bb85bc5e =>
+      'Valige selle kaardi jaoks vähemalt üks seade või kaart.';
+
+  @override
+  String get s1937c23af5 => 'Valige seade ja seisund seisundile.';
 
   @override
   String get s4b9bb0710d => 'Paranda enne salvestamist värvivahemike piirid.';
@@ -4018,13 +4892,10 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s0483226428 => 'Temperatuurianduri valimine';
 
   @override
-  String get sfeab9bd26f => 'Laius';
+  String get sf78aafd0ec => 'Olekute nimed';
 
   @override
-  String get s58be670598 => 'Kõrgus';
-
-  @override
-  String get sd7314e8237 => 'Kuvamine';
+  String get s4aae179c52 => '0=Off;1=Home;2=Away';
 
   @override
   String get s1c72b8c56a => 'Trendi pikkus';
@@ -4081,9 +4952,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s4f7007db78 => 'Väärtusnimed';
 
   @override
-  String get s4aae179c52 => '0=Off;1=Home;2=Away';
-
-  @override
   String get s0c12fda7ca => 'Käskude lülitamine';
 
   @override
@@ -4117,6 +4985,240 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sdaef43c622 => 'Kinnitamise küsimine';
+
+  @override
+  String get s3342dd4e1e => 'Uus kaart';
+
+  @override
+  String get s1414be92a7 => 'Muuda kaarti';
+
+  @override
+  String get sa42850b689 => 'Suunakaart';
+
+  @override
+  String get s2f8764bd53 => 'Tekstikaart';
+
+  @override
+  String get sa5f6aa94e9 => 'Piltkaart';
+
+  @override
+  String get s81d473206e => 'Kalendrikaart';
+
+  @override
+  String get s785c5b03d1 => 'Kaardikaart';
+
+  @override
+  String get sa126afb25b => 'Kuupäevakaart';
+
+  @override
+  String get s607e2035f3 => 'Kellakaart';
+
+  @override
+  String get sd98ddbc81f => 'Ülesannete nimekirja kaart';
+
+  @override
+  String get s91fdb9d7aa =>
+      'Näitab pealkirja ruumi seadmete ja kaartide vahel.';
+
+  @override
+  String get s6b59142ac0 =>
+      'Kirjuta sellesse ruumi märkus või juhised. Kasutada võib **bold** teksti ja - kirjete nimekirja.';
+
+  @override
+  String get se25e1a6068 =>
+      'Pildi näitamine veebiaadressilt. Viit ei ole kohustuslik; ligipääsetav nimi kirjeldab pilti ekraanilugejatele.';
+
+  @override
+  String get s366ff7c3a2 =>
+      'Lehekülg põimitakse veebiversiooni. PC ja Androidi rakendused avavad selle brauseris. Mõned saidid blokeerivad põimimise.';
+
+  @override
+  String get s63e9ae10d5 =>
+      'Lisa kuupäevastatud sündmused. See on Molaplani sündmuste nimekiri. Koduabiliste kalendreid ei impordita veel automaatselt.';
+
+  @override
+  String get s37c0788d90 =>
+      'OpenStreetMapi näitamine koordinaatide põhjal. Koputamine avab kaardi brauseris.';
+
+  @override
+  String get s5d58bb825d => 'Kuupäev uueneb automaatselt.';
+
+  @override
+  String get sbe8755e935 => 'Aja uuendamine toimub automaatselt.';
+
+  @override
+  String get se0221dcc14 =>
+      'Suur aeg, kuupäev ja tervitus, mis täidavad kaardi. Valmistatud seinaekraani jaoks.';
+
+  @override
+  String get s7411c25e10 =>
+      'Valige seadmed, mille olekut näidatakse kõrvuti ühes reas.';
+
+  @override
+  String get sd20542d7d0 =>
+      'Valige lülitid, tuled ja nupud, mida näidatakse suurte kiirnuppudena.';
+
+  @override
+  String get s2f2c7b394d =>
+      'Siin saab muuta ülesande nimesid. Lõpetatud ülesanded salvestatakse ja sünkroonitakse teiste seadmetega.';
+
+  @override
+  String get sfb9c06052c =>
+      'Vali selle grupi seadmed. Sellele reale liiguvad ainult valitud seadmed, ülejäänud vaade jääb endiseks.';
+
+  @override
+  String get s13996c0f8d =>
+      'Vali selle grupi seadmed. Sellesse veergu liiguvad ainult valitud seadmed, ülejäänud vaade jääb endiseks.';
+
+  @override
+  String get s1a55230944 =>
+      'Vali selle grupi seadmed. Võrgustikku liiguvad ainult valitud seadmed, ülejäänud vaade jääb endiseks.';
+
+  @override
+  String get s8487203578 =>
+      'Valitud seadmete ja nende olekute näitamine kompaktses nimekirjas. Kaardil on ainult valitud seadmed.';
+
+  @override
+  String get sc2f02e074c =>
+      'Valige seadmed ja näidake ainult neid, mis on sisse lülitatud, välja lülitatud või kõik. Filter värskendab reaalajas.';
+
+  @override
+  String get sc61c1e8420 =>
+      'Valige seade, mille olek kontrollib nähtavust, seejärel kuvatakse kaardid ainult siis, kui seisund vastab.';
+
+  @override
+  String get s8a71ba16ad => 'Kuupäeva näitamine';
+
+  @override
+  String get s9a903f3931 => 'Näita tervitust (tere hommikust...)';
+
+  @override
+  String get s9471ee2f20 => 'Näita sekundeid';
+
+  @override
+  String get s068aaad7a3 => 'Seadmete näitamine, mille olek';
+
+  @override
+  String get s0872515cb6 =>
+      'Seadmed, millel pole olekut, ilmuvad ainult siis, kui kõik on valitud.';
+
+  @override
+  String get se755440f73 => 'Konditsioneerimisseade';
+
+  @override
+  String get s0990eb3da4 => 'Vali sellest vaatest seade';
+
+  @override
+  String get sd435a92e94 => 'Millist seadme olekut tuleks kontrollida?';
+
+  @override
+  String get s32c0e8f31f => 'Sisse / aktiivne';
+
+  @override
+  String get s7497a33f14 => 'Väljas / puhas /';
+
+  @override
+  String get s36f099fbcd => 'Võrdsed';
+
+  @override
+  String get s884c36960c => 'Täpne seadme olek';
+
+  @override
+  String get sb6ee8e8ad3 =>
+      'Sisesta toorseadme olek, nt relvastatud_away või 23.5.';
+
+  @override
+  String get s1d8e549e3b => 'Selle grupi kaardid';
+
+  @override
+  String get s50fae78dc2 => 'Vali kaardid või lisa uus.';
+
+  @override
+  String get sc1950a9c6d => 'Selle grupi kaartide valimine';
+
+  @override
+  String s50966c9ea0(String p0) {
+    return '$p0 kaardid · grupi sisu muutmine';
+  }
+
+  @override
+  String get s91497b0d2a => 'Otsi ja lisa seade';
+
+  @override
+  String get s090711d932 => 'Kaardi lisamine sellesse gruppi';
+
+  @override
+  String get s47561abf6a => 'Võrgustiku või pinu lisamine';
+
+  @override
+  String get s5afe0c19a3 => 'Pildi URL';
+
+  @override
+  String get sfec9f6c969 =>
+      'Pilt peab olema selle seadme kaudu võrgu kaudu kättesaadav.';
+
+  @override
+  String get s2fa67dc86b => 'Puudutuslink (valikuline)';
+
+  @override
+  String get sddfc724cfd => 'Pildi puudutamine avab selle aadressi.';
+
+  @override
+  String get sb61d806368 => 'Ligipääsetava pildi nimi';
+
+  @override
+  String get s83d03aa9f1 =>
+      'Pildi kirjeldamine lühidalt. Kaardi pealkirja kasutatakse, kui see on tühi.';
+
+  @override
+  String get s09a3a9aab6 => 'Eelvaade';
+
+  @override
+  String get s020f3107b4 => 'Lehekülg';
+
+  @override
+  String get s221e2d1e6b => 'Lubatud on ainult HTTP ja HTTP aadressid.';
+
+  @override
+  String get s3509346d34 => 'Asukoha koordinaadid';
+
+  @override
+  String get s268d0aa174 => 'laiuskraad';
+
+  @override
+  String get sb52bd4b04a => 'Pikkuskraad';
+
+  @override
+  String get s8136103ea0 =>
+      'Koordinaadid saab hankida kaarditeenusest. Asukohta ei tuletata seadmest.';
+
+  @override
+  String get sf38dea1121 => 'Sündmused';
+
+  @override
+  String get sfc8151ffc9 =>
+      'Üks sündmus rea kohta vormingus AAAA-KK-PP  ⁇  nimi.';
+
+  @override
+  String get se3f47dac5d => 'Kirjuta siia...';
+
+  @override
+  String get s65bddc5f96 =>
+      'Siin saab lisada ülesandeid. Neid saab hiljem vaates tähistada.';
+
+  @override
+  String s8a313cdd8b(String p0) {
+    return 'Ülesanne $p0';
+  }
+
+  @override
+  String get s8ff25496d5 => 'Eemalda ülesanne';
+
+  @override
+  String get s8a4fed9a1e => 'Lisage ülesanne';
+
+  @override
+  String get s98a57ce525 => 'Sisesta pildi URL selle eelvaatluseks.';
 
   @override
   String get s8daad6220b => 'Energiakasutus';
@@ -4165,6 +5267,9 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s77d2309fd5 => 'Hilinemine enne (ms)';
+
+  @override
+  String get sd7314e8237 => 'Kuvamine';
 
   @override
   String get sc18ac46162 => 'Tulbad';
@@ -4276,9 +5381,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sd6c2de0256 => 'Horisontaalne';
 
   @override
-  String get sb8ef66c33e => 'Võrk';
-
-  @override
   String get s0bee1b8ed3 => 'Väärtusskaala';
 
   @override
@@ -4313,6 +5415,13 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s25d9db075e => 'Oma piirid ja värvid: Seaded → Advanced.';
+
+  @override
+  String get sdfaa19b672 => 'Iga oleku ikoonid';
+
+  @override
+  String get s3a5cf8303d =>
+      'Vali igale nimetatud olekule ikoon. Tühi valik kasutab kaardi põhiikooni.';
 
   @override
   String get s90b5b7e33f => 'Värvivahemikud';
@@ -4385,6 +5494,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s3d29895a40 => 'Küsitluse käivitamine';
 
   @override
+  String get sa3a093e55e => 'Kütab';
+
+  @override
   String get sb0d738492d => 'Kaminarežiim';
 
   @override
@@ -4402,8 +5514,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s035459d8bb => 'Kütmine järgib hinda ja ilma';
 
   @override
-  String get sbde5e80158 =>
-      'Vajab kodusilda: võta kaugjuurdepääs kasutusele kodus oleval seadmel (Seaded → Kaugjuurdepääs).';
+  String get se5c221a74e =>
+      'Ajakavad vajavad kodusilda või muud alati sisselülitatud kontrollerit. Kütteseade võib olla mujal, kui see on kättesaadav pilveteenuse või kaugaadressi kaudu.';
 
   @override
   String get s830cace8fe => 'Uuenda kodusilla (vajab Molaplan 0.10.0).';
@@ -4728,9 +5840,6 @@ class AppLocalizationsEt extends AppLocalizations {
       'Meetodit ja numbreid saate hiljem muuta seadme lehel Advanced.';
 
   @override
-  String get sa3a093e55e => 'Kütab';
-
-  @override
   String get s1706667040 => 'Maja';
 
   @override
@@ -4789,6 +5898,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s456d234874 => '(seade puudub)';
 
   @override
+  String get s356d822497 => 'väljas';
+
+  @override
   String get sf3779b50c6 => 'sees';
 
   @override
@@ -4824,6 +5936,15 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
+  String get sf313d41761 => 'päevavalgust';
+
+  @override
+  String get s21ab4b1ff6 => 'hämaras või pimedas';
+
+  @override
+  String get se2b3e45118 => 'tume';
+
+  @override
   String get s835865fd04 => 'Mallid';
 
   @override
@@ -4835,16 +5956,54 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s8039add5ed => 'Pealkirjata';
 
   @override
+  String get s2b5f912dd7 => 'Ainult siis kui';
+
+  @override
   String get sf2d3a43ee8 => 'Jooksu veel pole.';
 
   @override
+  String get s239b53b6c1 => 'Millal tuled välja lülituvad?';
+
+  @override
+  String get sea73c312ec =>
+      'Pärast seda, kui liikumist ei ole nii kaua avastatud.';
+
+  @override
+  String get s1153df3d03 => 'Viivitus';
+
+  @override
+  String get saf195fb69e => 'sekundit';
+
+  @override
+  String get sffb2774a57 => 'minuteid';
+
+  @override
+  String get sd62c460e3d => 'Jätka';
+
+  @override
   String get s5c7338ab38 => 'Valmis automatiseerimine';
+
+  @override
+  String get s9571e8c86a => 'Lisage kõigepealt ruumi liikumisandur.';
+
+  @override
+  String get s5882f735d9 => 'Liikumisanduri valimine';
+
+  @override
+  String get saf8ba8d406 => 'Lisage kõigepealt reguleeritav valgus.';
+
+  @override
+  String get sdd5067e1a0 => 'Sisselülitatavate tulede valimine';
 
   @override
   String get sa50094ffdb => 'Võrgu võimsuse valimine (+import / −eksport)';
 
   @override
   String get s3cc31bcfdc => 'Laadija valimine (laadimine sisse/ välja)';
+
+  @override
+  String get s5b70766557 =>
+      'Kütte sisse- ja väljalülitamise juhtseadist ei leitud. Esmalt lisa või nimeta ümber kütte juhtkaart.';
 
   @override
   String get s73a65d7dff => 'Seadmete valimine';
@@ -4891,9 +6050,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s0b70275d6c => 'Teavita, kui see automatiseerimine käivitub';
-
-  @override
-  String get s35e8cce8a9 => 'Vaikimisi';
 
   @override
   String get s4c4ab28899 => 'Testi nüüd';
@@ -4953,6 +6109,9 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sbfd08915bd => 'maha / rahulik';
+
+  @override
+  String get s1e8e1304db => 'Hoidke seda olekut kaua enne käivitamist.';
 
   @override
   String get s0aaa16b331 => 'Aeg (TT:MM)';
@@ -5036,9 +6195,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sd7232b8464 => 'Odavamad tunnid päevas';
 
   @override
-  String get se2b3e45118 => 'tume';
-
-  @override
   String get s709da04ca2 => 'valgus';
 
   @override
@@ -5079,9 +6235,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s4f330bfcfb => '(Skripte pole)';
-
-  @override
-  String get s34900f9d58 => 'Tekst';
 
   @override
   String get s3c2ee8fe0d => '{Kokkuvõte} = ilm, hind ja koduriik';
@@ -5136,7 +6289,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s0557e03436 => 'Nupu lisamine esilehele';
 
   @override
-  String get sfd2d047cb2 => 'Täpsem';
+  String get sfd2d047cb2 => 'Täpsemalt';
 
   @override
   String s766b50721b(String p0) {
@@ -5484,9 +6637,6 @@ class AppLocalizationsEt extends AppLocalizations {
       'Kõik aktiivsed ühendused ja armatuurlauad asendatakse faili sisuga.';
 
   @override
-  String get s580678cb10 => 'Impordi';
-
-  @override
   String get s5f2ec17730 => 'Imporditud seadistused';
 
   @override
@@ -5514,9 +6664,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s08d62fd281 => 'Välimus';
-
-  @override
-  String get s2b8a2754c6 => 'Teema';
 
   @override
   String get s79f67deb42 => 'Valgusti';
@@ -5593,9 +6740,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sc84689a549 => 'Seadmed ja integratsioonid';
-
-  @override
-  String get s2b6f77fa62 => 'Logid ja trendid';
 
   @override
   String get sca4c8b88b7 => 'Koduabiline: lisa seadmeid';
@@ -5923,16 +7067,16 @@ class AppLocalizationsEt extends AppLocalizations {
       'Kodus räägib Molaplan otse sinu seadmetega, mujal sinu kodusilla kaudu krüptitud. Ruuterile pole midagi seadistada.';
 
   @override
-  String sdde4ff19ce(String p0) {
-    return '$p0 seadmete näitamine siin';
+  String seb5ecdebac(String p0) {
+    return 'Seadmed $p0';
   }
 
   @override
-  String get sc5328cbb8f =>
-      'Kopeeri kodusilla vaated sellesse seadmesse. Lugemid ja juhtelemendid lähevad seejärel läbi kodusilla.';
+  String get sfdd590fbda =>
+      'Impordi siia silla ruumid ja seadmed. Puuduvad vaated ja seadmed taastatakse, olemasolevad muudatused säilitatakse.';
 
   @override
-  String get s86ad95fa48 => 'Kopeeri kodu armatuurlauad';
+  String get s265cba95ad => 'Impordi/ taasta seadmed';
 
   @override
   String get s9b8f1f4a7e => 'Lisa kodusild';
@@ -5956,7 +7100,7 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s19cec9667e => 'Kaugjuurdepääsu testimine';
 
   @override
-  String get s3563cb1635 => 'Eemalda kaugjuurdepääs';
+  String get s80e248b795 => 'Lahutage seade';
 
   @override
   String get s528c4f3a4c => 'See seade on kodusild';
@@ -5999,9 +7143,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String s2db971daf4(String p0) {
     return 'Uuendamine nurjus: $p0';
   }
-
-  @override
-  String get sb38b582dab => 'Kodusild';
 
   @override
   String get s51fb400921 => ' · uuendused vaikselt';
@@ -6075,6 +7216,25 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
+  String get s21d5ba95a6 => 'Eemalda vana kodusild?';
+
+  @override
+  String se4ab618d07(String p0) {
+    return '$p0 eemaldatakse selle konto sildade nimekirjast. Paigaldada jäävad ruumid, seadmed ja ühendused. Aktiivseid sildu ei muudeta.';
+  }
+
+  @override
+  String get s3d7132d2fe => 'Eemalda nimekirjast';
+
+  @override
+  String get s5c4445bcb5 =>
+      'Vana sild eemaldati nimekirjast. Kohaseadmed ja ühendused jäid alles.';
+
+  @override
+  String get s78b78475c2 =>
+      'Silla eemaldamine kontolt nurjus. Värskenda nimekirja ja proovi uuesti.';
+
+  @override
   String get sc4abf59272 => 'kontrollin...';
 
   @override
@@ -6108,14 +7268,37 @@ class AppLocalizationsEt extends AppLocalizations {
       'See kodusild jookseb vana Molaplani, mis ei suuda end veel kaugjuhtimisega värskendada.\n\nÜhekordne värskendus: ava Molaplan sillaseadmes → Seadistused → Kontrolli värskendusi → Uuenda ja kinnita install. Või paigalda uusim APK USB kaudu.\n\nPärast seda töötab värskendus sellest loendist kaugjuhtimisega.';
 
   @override
+  String get sa21950b5c9 => 'Puudub koht – määra sild menüüst mingisse kohta';
+
+  @override
+  String get s98512d16b5 =>
+      'See muudab ainult kodusilla nime. Nimeta koht pealehekülje külgmenüüst ümber.';
+
+  @override
+  String s96ee64d738(String p0) {
+    return 'Millisesse kohta on määratud $p0?';
+  }
+
+  @override
+  String get sabdc2f9997 => 'See sild on juba määratud siia';
+
+  @override
+  String get s4afedde8a6 => 'Veel üks sild on määratud - see vahetatakse välja';
+
+  @override
+  String sbd413d9347(String p0, String p1) {
+    return '$p0 on nüüd määratud $p1-le.';
+  }
+
+  @override
   String get s356b6d4d13 => 'Kodusillad';
 
   @override
   String get s57117babe8 => 'Värskenda';
 
   @override
-  String get s5160bf55ae =>
-      'Ava = kasuta seda kodu selles seadmes. Uuenda = paigalda sillale uusim Molaplan.';
+  String get sa268f778fe =>
+      'Kodusild on seade, mis juhib sinu kodu eemalt – see ei ole koht. Iga sild on määratud ühte kohta. Ava = kasuta seda kodu selles seadmes. Uuenda = paigalda sillale uusim Molaplan.';
 
   @override
   String get s9b2c8181e4 => 'seadeldist';
@@ -6125,6 +7308,12 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sfbf490ec3f => 'Uuenda';
+
+  @override
+  String get s2fc974f36b => 'Seo kohaga…';
+
+  @override
+  String get s639f3870f4 => 'Eemalda vana sild kontolt';
 
   @override
   String get s72da730a42 => 'Kaugteenus: ühendatud';
@@ -6137,11 +7326,35 @@ class AppLocalizationsEt extends AppLocalizations {
       'Puudub ühendus kaugteenusega – proovitakse automaatselt uuesti. Kontrolli internetiühendust.';
 
   @override
+  String get sd6031f34eb => 'Ühendage kõigepealt kodusillaga.';
+
+  @override
   String get sa1d085d92c => 'Kodusillal ei ole armatuurlaudu kopeerida.';
 
   @override
-  String sa13ef6f8d9(String p0) {
-    return 'Koopia: $p0 armatuurlauad';
+  String get s18f859a1ee => 'Millisesse kohta need ruumid kuuluvad?';
+
+  @override
+  String get s0f6a2383d9 => 'Silda pole määratud';
+
+  @override
+  String get sfc14c6da43 => 'Selle silla koht';
+
+  @override
+  String get s011ca3f90f => 'Määratud on veel üks sild';
+
+  @override
+  String get s026cade82a => 'Uue koha loomine';
+
+  @override
+  String get se0bcf37595 => 'Nimeta uus koht';
+
+  @override
+  String get s642aacea0f => 'nt kodu, suvila või ladu';
+
+  @override
+  String s31f8be8a4c(String p0) {
+    return 'Taastatud valitud kohta: $p0 toad';
   }
 
   @override
@@ -6207,9 +7420,6 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get s8e1fcae1fe =>
       'Selleks, et sild töötaks väljalülitatud ekraaniga, peab Android laskma Molaplanil töötada taustal ilma akupiiranguteta. Järgmises aknas tuleb valida \"Luba\".';
-
-  @override
-  String get sd62c460e3d => 'Jätka';
 
   @override
   String s7132345f20(String p0) {
@@ -6330,9 +7540,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sc7d02fbe84 => 'Soojuspump';
-
-  @override
-  String get s8d06ee5308 => 'Häire';
 
   @override
   String get sfb63e3c23f => 'Lukustage';
@@ -6638,6 +7845,21 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sb97a2b7ed6 => 'ESP32 seade';
 
   @override
+  String get s87f0c4a71f => 'Kuhu tuleks see lisada?';
+
+  @override
+  String get sd28f1ec756 => 'Kodusild ühendatud';
+
+  @override
+  String get s938e71a95c => 'Loo koht';
+
+  @override
+  String get s8d735aad28 => 'Millises toas?';
+
+  @override
+  String get s61151fb9b9 => 'Luua ruum';
+
+  @override
   String get s23f4820db7 => 'ei ole veel kontrollitav';
 
   @override
@@ -6672,6 +7894,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s1d5ed84aed => 'Jäetakse selles seadmes meelde.';
 
   @override
+  String get s41c3cebc48 => 'Lisa seade';
+
+  @override
   String get s3e6dd6ff2d => 'Lisa käsuseadmena';
 
   @override
@@ -6691,16 +7916,21 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s55b85f29a6 => 'Koduvõrgu otsimine...';
 
   @override
-  String get se9c923ff0b =>
-      'Molaplan otsib seadmeid, mida ta tunneb teie koduvõrgus.';
+  String get sd9815d4223 =>
+      'Home Assistant pole vajalik. Molaplan otsib seadmeid otse sellest kohtvõrgust.';
 
   @override
   String get s3ff2220816 =>
       'Teadaolevaid seadmeid ei leitud. Vali allpool kaubamärk.';
 
   @override
-  String s2a9142dc3e(String p0) {
-    return 'Leiti $p0. Lisatav kaart.';
+  String sc2b086efb0(String p0) {
+    return 'Leiti $p0 seadmed, mida saab lisada. Vali üks ja Molaplan leiab oma kaardid.';
+  }
+
+  @override
+  String s5b92930a9d(String p0, String p1) {
+    return 'Leiti $p0 tuntud seadet; $p1 saab lisada. Vali seade ja Molaplan otsib selle kaardid.';
   }
 
   @override
@@ -6710,15 +7940,18 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s0a9acb5af1 => 'Otsi';
 
   @override
+  String get sad9c0f1299 =>
+      'Vali Lisa seade. Seejärel vali koht ja ruum, seejärel lisatavad juhtelemendid ja näitud. Kui vaja on volikirja, heakskiitu, paariskoodi või porti, küsib Molaplan juhiseid ja näitab neid.';
+
+  @override
   String get s9a018b8166 => 'Sa oled ära: kodusild otsis läbi sinu koduvõrgu.';
 
   @override
   String get s55d0b95fd2 => 'Võrgustik';
 
   @override
-  String s955b44aaa4(String p0) {
-    return 'Need asuvad seadme enda võrgus, mitte $p0 juures. Neid ei lisata sellesse kodusse.';
-  }
+  String get s9cf1c52e40 =>
+      'Need leiti selle seadme kohtvõrgust. Vali nende koht, neid ei lisata kaugsilla kohale.';
 
   @override
   String sf16a25c313(String p0) {
@@ -6726,7 +7959,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get s9e8430c37b => 'See tähendab, et see ei ole Mistahes ammunition.';
+  String get sbe7c1bd92b =>
+      'Neid seadmeid ei saa veel otse lisada. Vali allpool olev kaubamärk, kui see nimekirjast puudub. iPhone\'id näitavad oma nime alles ärkvel olles.';
 
   @override
   String get s22237546b7 => 'Windows küsib luba';
@@ -6976,6 +8210,14 @@ class AppLocalizationsEt extends AppLocalizations {
   String get scaaff6345d => 'max';
 
   @override
+  String get sa7232daace =>
+      'Arvutatud teie elektrilepingust: hetkehind + käibemaks + marginaal + ülekanne + maks';
+
+  @override
+  String get sfcd3391298 =>
+      'Koguhind Hetkehind on näidatud eraldi ülemisel ribal.';
+
+  @override
   String get s5f131c3ec4 => 'Tarbimine';
 
   @override
@@ -6986,6 +8228,9 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s3ddd2678bf => 'Jäta juhend vahele';
+
+  @override
+  String get s4229fb4103 => 'Lisa oma esimene seade';
 
   @override
   String get s171ac59e67 =>
@@ -7135,6 +8380,57 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get s0a972aa85e =>
       'Paroolid ja märgid salvestatakse seadme turvalises hoiuruumis.';
+
+  @override
+  String s23d13274b5(String p0) {
+    return 'täna $p0';
+  }
+
+  @override
+  String get s3b880daff9 => 'Sünkroonimist ei toimu: sa ei ole sisse logitud';
+
+  @override
+  String get sfcc645700b =>
+      'Sinu sisselogimine on sellelt seadmelt kadunud (brauseri või avaekraani rakenduse andmed tühjendati või seanss aegus). Logi uuesti samale kontole, et andmed tagasi saada.';
+
+  @override
+  String get sf0e75f35a9 =>
+      'Logi igas seadmes sisse samale kontole (ka avaekraani rakendusse eraldi), siis on kohad, ruumid, seadmed ja kaardid kõikjal samad.';
+
+  @override
+  String get sc081a0ba5c => 'Sünkroonimine toimib';
+
+  @override
+  String get s951752ca92 => 'Võrguühenduseta';
+
+  @override
+  String get sd28111f347 => 'Sünkroonimine ebaõnnestus';
+
+  @override
+  String get s3630470f41 => 'See seade sünkroonis viimati';
+
+  @override
+  String get sf0cbaba6b2 => 'Konto andmed salvestas viimati';
+
+  @override
+  String sb43fb52ec4(String p0, String p1, String p2, String p3) {
+    return 'Sellel seadmel: $p0 kohta · $p1 ruumi · $p2 kaarti · $p3 seadet';
+  }
+
+  @override
+  String s5026701d5e(String p0) {
+    return '$p0 seadet kasutab kodivõrgu aadressi (nt 192.168.x.x). Seadme seadistus sünkroonitakse, kuid aadress töötab ainult kodivõrgus – mujal on vaja kodusilda. Paroolid sünkroonitakse krüptituna.';
+  }
+
+  @override
+  String get s757235e722 => 'Vali, kuidas selle seadme seadistus ühendatakse';
+
+  @override
+  String get sba367440e6 =>
+      'Seadmete paroolid on sellel seadmel lukus: ava need konto lehel.';
+
+  @override
+  String get sbb1ccd75a0 => 'Konto sünkroonimine ei toimi';
 
   @override
   String get s7ba50ea69e => 'Magamistuba';
@@ -7383,6 +8679,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get se7272a5713 => 'Aktsia nimi (valikuline)';
 
   @override
+  String get s1f9799af4e => 'nt Cottage';
+
+  @override
   String get s03f60936b0 => 'Õigused seadme kohta';
 
   @override
@@ -7530,9 +8829,6 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get s6f29aeb685 => 'Trend';
-
-  @override
   String get s3298699c1a => 'Näidik + trend';
 
   @override
@@ -7572,16 +8868,31 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sf9e22ac5e7 => 'vanad hinnad';
 
   @override
+  String get s69a5c387d1 => 'Välju täisekraanilt';
+
+  @override
   String get s58aaa6dade => 'Vaade on lukus';
+
+  @override
+  String get s9abb1f164b => 'Selles kohas pole veel tube.';
+
+  @override
+  String get s9846928984 => 'Sellel ruumil pole veel seadmeid.';
+
+  @override
+  String get s4f19bf0bc6 => 'Selles kohas ei ole veel seadmeid.';
+
+  @override
+  String get s10884579a5 => 'Lisage tuba';
+
+  @override
+  String get sb33a3320ba => 'Uus tuba';
 
   @override
   String get sdf1af3409c => 'Vabastage';
 
   @override
-  String get s4629a1695c => 'Menüü';
-
-  @override
-  String get scd04aa5d9e => 'Muuda vaadet';
+  String get s1ce0decfa6 => 'Täisekraan';
 
   @override
   String get sf98121cd3d => 'Toafoto';
@@ -7614,6 +8925,9 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sca710b76b5 => 'Vale PIN-kood';
+
+  @override
+  String get s2f357ff0e2 => 'Mallid';
 
   @override
   String get s72a2328ddd => 'Valgustid';
@@ -7664,6 +8978,60 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s28cdff43bf => 'Niiskusniite';
 
   @override
+  String get s88adad8fe0 => 'Lülitumine · sisse ja välja';
+
+  @override
+  String get s6d4279b12b => 'Tumedam · heleduse liugur';
+
+  @override
+  String get s53eb2643d4 => 'Nupp · lülitage tuli sisse';
+
+  @override
+  String get s1bf09211ee => 'Olek ikoon · erinevad ikoonid sisse ja välja';
+
+  @override
+  String get sfada14dd42 => 'Olekutekst · sees või väljas';
+
+  @override
+  String get s6d9370f67a => 'Sensorikaart';
+
+  @override
+  String get s4652381971 => 'Olek ikoon · iga osariigi erinev ikoon';
+
+  @override
+  String get s722b3bc2f0 => 'Väljumine tekstina';
+
+  @override
+  String get s695fe25f79 => 'Number';
+
+  @override
+  String get s4875600579 => 'Lülitumine · juhtimine ja väljalülitamine';
+
+  @override
+  String get s844504f6ad => 'Nupp · lülita sisse';
+
+  @override
+  String get s195198ec03 => 'Lülitumine · ventilaatori sisse ja välja';
+
+  @override
+  String get s70850f7618 => 'Kiirus · liugur';
+
+  @override
+  String get sa93ee87fcc => 'Olek ikoon · iga osariigi erinev ikoon';
+
+  @override
+  String get sd6f2c54102 => 'Ava ja sulge';
+
+  @override
+  String get scf6fc63fba => 'Asend · liugur';
+
+  @override
+  String get s9505c86692 => 'Olek ikoon · avatud või suletud';
+
+  @override
+  String get s9c7e42cb7b => 'Liugur';
+
+  @override
   String get sbcb95e1e78 => 'Märki ei aktsepteerita. Loo uus koduabilises.';
 
   @override
@@ -7671,7 +9039,19 @@ class AppLocalizationsEt extends AppLocalizations {
       'Koduabilise kättesaamine nurjus. Kontrolli aadressi.';
 
   @override
+  String get seaf12c951e => 'Vali, kuidas iga kaarti näidatakse';
+
+  @override
+  String get s7580e09086 =>
+      'Valige, kas teave ilmub tekstina, ikoonina, gabariidina või trendina.';
+
+  @override
   String get sf32b7f15d8 => 'kaamerad';
+
+  @override
+  String see4b3b0d04(String p0, String p1, String p2) {
+    return '$p0 kaardid lisatud · $p1 liigutatud';
+  }
 
   @override
   String get sa7a829cefb => 'Vali Home Assistanti seadmed';
@@ -7680,16 +9060,25 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sefdf8e3316 => 'Laadin seadmeid…';
 
   @override
-  String get s26583a1933 => 'Üks vaade toa kohta';
+  String get s5dc9e225e6 => 'Lisa valitud seadmed ruumi';
+
+  @override
+  String get se40326f720 => 'Valige koht ja ruum';
+
+  @override
+  String get secf221c815 => 'Sobivate koduabiliste alad';
 
   @override
   String get sb3e6b54bce => 'Otsing nime või ID järgi';
 
   @override
-  String get safedc10c48 => 'Kõik toad';
+  String get sa0c97ca5b3 => 'HA-piirkond: kõik';
 
   @override
   String get s407f3f7a0c => 'Ruumi ei ole';
+
+  @override
+  String get sedb7b77645 => 'Kõik';
 
   @override
   String s140aba8cd7(String p0) {
@@ -7731,16 +9120,10 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s8352b34316 => 'Valve sees (kodus)';
 
   @override
-  String get s49e6af4fbd => 'Valve väljas';
-
-  @override
   String get s3dfa789b85 => 'HÄIRE';
 
   @override
   String get s06273ba893 => 'Väljumisviivitus';
-
-  @override
-  String get sfcf7462d8b => 'Sisenemisviivitus';
 
   @override
   String get s55142f0816 => 'Häire / avatud / liikumine';
@@ -7780,6 +9163,19 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sc0d4464ce2 => 'Logisid võib olla kuni 40.';
+
+  @override
+  String get s9e0a533922 => 'Sellel vaatel ei ole numbrilisi mõõtekaarte.';
+
+  @override
+  String get sa9d8de987c =>
+      'Sellel vaatel ei ole seadmekaarte, mida saaks sisse logida.';
+
+  @override
+  String get sdec4f7ba2a => 'Vali mõõdik';
+
+  @override
+  String get sac8a8d5d30 => 'Seadme oleku valimine';
 
   @override
   String get s7001f80c75 => 'Pole veel kaarte, mida logida.';
@@ -8149,11 +9545,8 @@ class AppLocalizationsEt extends AppLocalizations {
       'Kui olete sisse logitud, jõuab koduühendus automaatselt kõigisse teie seadmetesse.';
 
   @override
-  String get s96feb2f60a => 'See seade jääb alati koju - tee sellest sild';
-
-  @override
-  String get sb2a33a1ec4 =>
-      'Hoidke selle laadimine Molaplaniga lahti. Teised seadmed ühenduvad QR-koodiga või logivad sisse samale kontole.';
+  String get sfe11a829aa =>
+      'Valikuline: määra see seade sillaks (ainult kodus alati sisse lülitatud seadmele)';
 
   @override
   String get s1b9f4ae6d5 => 'Sild on teisel seadmel - ühendage see sellega';
@@ -8267,6 +9660,13 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sac4debdb9c => 'Valige, mis toimub koduvaates ja nimetage need.';
 
   @override
+  String get sa4c212af58 => 'Lisage koht ja ruum';
+
+  @override
+  String get s029600085e =>
+      'Seadmed lisatakse Molaplani ruumi. Koduabiliste alasid ei looda siin automaatselt.';
+
+  @override
   String get sfe5661e401 => 'Tühista valikud';
 
   @override
@@ -8294,8 +9694,11 @@ class AppLocalizationsEt extends AppLocalizations {
       'Plaadid töötavad kodus ja eemal läbi kodusilla - midagi muud ei ole teha.';
 
   @override
-  String get sbc8469cce1 =>
-      'Plaadid töötavad sinu koduvõrgus, et juhtida ükskõik kust, pane kodusild valmis.';
+  String get sdd0d3eb5bf =>
+      'Kaardid töötavad selles võrgus. Kaugjuhtimispult võib kasutada seadme enda pilveteenust või ligipääsetavat kaugaadressi. Kodusilla on vaja ainult seadmetele, mis vajavad ligipääsu kohalikule võrgule; see sild peab jääma kohapeale.';
+
+  @override
+  String get s85493f09d6 => 'Kaugjuurdepääs: pilv, aadress või sild';
 
   @override
   String get s4de5ee4441 => 'impordi';
@@ -8322,12 +9725,30 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s0f696df379 => 'toitmine';
 
   @override
+  String get s8768d7061d => 'Meeter';
+
+  @override
   String sd8070dcde7(String p0) {
     return '+$p0 rohkem';
   }
 
   @override
+  String get sefefead6d2 => 'Kasuta võrgu mõõtmisena';
+
+  @override
   String get s0e776e1574 => 'Näita vähem';
+
+  @override
+  String get sa94d3153cf =>
+      'Üksikuid koormusi ei valita. Muuda energiavoogu ja vali seadmed.';
+
+  @override
+  String get s23e6b8779a =>
+      'Mõned valitud seadmed pole saadaval. Kontrolli seadme valikut.';
+
+  @override
+  String get saa8bbebea8 =>
+      'Mõnel seadmel ei ole võimsust ega nimivõimsust. Näidatakse nende lülitusolekut; mõõtmata osa kuvatakse hinnangulisena Muu kasutus, kui kogu kodukasutus on teada.';
 
   @override
   String get s2aaf585b6f => 'Vali kaardi seadistustes näidatavad näidud.';
@@ -8459,6 +9880,26 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s1de79b4241 => 'väärtus';
 
   @override
+  String get seaf799cd05 =>
+      'Kodune kasutamine miinus individuaalselt näidatud seadmed; mitte eraldi mõõtmine.';
+
+  @override
+  String get s6e3adeddf2 => 'Lülitu';
+
+  @override
+  String get s867b906dc2 => 'Lülita välja';
+
+  @override
+  String get sb51f566cf2 =>
+      'Võimsuse mõõtmine või nimivõimsus ei ole saadaval.';
+
+  @override
+  String get s2e8c5c3181 => 'võimsust ei mõõdeta';
+
+  @override
+  String get s7b0bc8e90f => 'andmeid pole';
+
+  @override
   String get scec6bf6cd3 => 'Faasid';
 
   @override
@@ -8493,6 +9934,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sf43fda9dad => 'ajal (hinnanguline)';
 
   @override
+  String get s749060957f => 'Võimsust ei mõõdeta ega hinnata.';
+
+  @override
   String get s036ab2e742 => 'Mõõdetud võimsus';
 
   @override
@@ -8520,10 +9964,10 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s737f142c48 => '3 faasi';
 
   @override
-  String get sdda3018439 => 'Leiti kolm faasi';
+  String get sacb83a0bc9 => 'Leiti terve saidi kolmefaasiline lugemine';
 
   @override
-  String get sf3fe5a0c52 => 'Täida L1–L3';
+  String get sd81c68dd53 => 'L1–L3 kokku kasutamine';
 
   @override
   String s083754ccd4(String p0) {
@@ -8539,8 +9983,8 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s3d36c35e44 => 'Kui see faas näitab müüki positiivsena.';
 
   @override
-  String get sb3cb340ba1 =>
-      'Võrgu võimsus on faaside summa. Kui faas puudub või ei uuene, näidatakse summat osalisena (*).';
+  String get s027853f63d =>
+      'Kogu tegevuskoha võrguvõimsus on faaside L1, L2 ja L3 summa. Kui faas puudub või ei uuene, näidatakse koguvõimsus osalisena (*).';
 
   @override
   String get sef19b9c914 => 'Võrguvõimsus';
@@ -8617,15 +10061,21 @@ class AppLocalizationsEt extends AppLocalizations {
   String get scb742074fc => 'Lisa laadija';
 
   @override
-  String get sa5564fdf2d =>
-      'Üksikute seadmete näitamine kodu kõrval. Püsitoiteallikaga seadme (nt kütteseade, saun või pump) puhul saab määrata lülitikaardi seadistustes nimivõimsuse (täiustatud); selle kasutamine näitab siis hinnangulist väärtust (≈).';
+  String s3172caa3c9(String p0) {
+    return 'Seadmed · $p0 valitud';
+  }
+
+  @override
+  String get s5fc06a907c =>
+      'Märkige seadmed, mida soovite näidata üksiktarbijatena. Valitud seade jääb sisselülitamise ajal nähtavaks. Püsitoitega seadme (nt kütteseade, saun, pump) puhul määrake lülitikaardi seadistustes nimivõimsus (täiustatud); seejärel kuvatakse kasutamine hinnangulisena (≈).';
 
   @override
   String get s16e6172f72 =>
       'Ei ole veel seadmeid, mis annaksid teada võimsusest.';
 
   @override
-  String get sefefead6d2 => 'Kasuta võrgu mõõtmisena';
+  String get s39fcf3dc95 =>
+      'Eraldi W-andur asendab lüliti nimivõimsuse hinnangut.';
 
   @override
   String get s5b72e0dd48 => 'Liikuvad voolupunktid';
@@ -8686,9 +10136,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sec0a5085e5 => 'Kohvimasin';
 
   @override
-  String get sb6c23efd84 => 'Värvid';
-
-  @override
   String get s0a1d4b60b7 => 'Erksad';
 
   @override
@@ -8696,12 +10143,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sec7195c992 => 'Teema värvid';
-
-  @override
-  String get sb81e7ad734 => 'Taust';
-
-  @override
-  String get sb727b512bb => 'Kaart';
 
   @override
   String get sc108a932a2 => 'Läbipaistev';
@@ -8787,9 +10228,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s9909138be0 => 'Põhjus';
-
-  @override
-  String get s93b4695981 => 'Valve sees';
 
   @override
   String get s489ed73bfa => 'Valve sees (kodus)';
@@ -9189,6 +10627,41 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s02402a38eb => 'Valitud tuled lülituvad sisse, kui päike loojub.';
 
   @override
+  String get s18d768c11c => 'Liikumine lülitab pimedas tuled sisse';
+
+  @override
+  String get s4cb2376dd6 =>
+      'Valitud tuled lülituvad sisse, kui liikumisandur tuvastab hämaras või pimedas liikumise. Vajab kodu asukohta.';
+
+  @override
+  String get sadbf396c75 => 'Vähenda öösel ventilaatori kiirust';
+
+  @override
+  String get s9827d9f568 =>
+      'Seab valitud ventilaatori kiiruseks kell 22.00 25%. Muuda aega ja kiirust automaatika seadetes.';
+
+  @override
+  String get scc2712019f => 'Alanda öösel kütte sihttemperatuuri';
+
+  @override
+  String get sb35c8c0de2 =>
+      'Seab valitud termostaadi seadearvuks kell 22.00 18°. Muuda aega ja temperatuuri automaatika seadetes.';
+
+  @override
+  String get s341fcbe7d3 => 'Lülita küte ööseks välja';
+
+  @override
+  String get s009ac6a65d =>
+      'Lülitab valitud kütteseadme kell 23.00 välja. Muuda aega automaatika seadetes.';
+
+  @override
+  String get sca658746b0 => 'Lülita küte hommikul sisse';
+
+  @override
+  String get s17f1d27c34 =>
+      'Lülitab valitud kütteseadme kell 06.00 sisse. Muuda aega automaatika seadetes.';
+
+  @override
   String get s386fda8330 => 'Kõik maha kell 23:00';
 
   @override
@@ -9258,6 +10731,9 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sc797ab9c4c => 'Tere hommikust';
+
+  @override
+  String get sd22b57977b => 'Lülitage tuled pärast viivitust välja';
 
   @override
   String get scec02139b6 => 'Kaart kadunud';
@@ -9390,9 +10866,6 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get see129fb410 => 'heledus';
-
-  @override
   String get sc8b1b10046 => 'värvustemperatuur';
 
   @override
@@ -9406,9 +10879,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s37f61ae645 => 'praegune';
-
-  @override
-  String get s68e711123b => 'temperatuur';
 
   @override
   String get s736646b3b0 => 'ja niiskus';
@@ -9510,9 +10980,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s8c8b6cb6d4 => 'On/off';
-
-  @override
-  String get s695fe25f79 => 'Number';
 
   @override
   String s9abc332fb8(String p0) {
@@ -10630,6 +12097,9 @@ class AppLocalizationsEt extends AppLocalizations {
       'cleaning=Cleaning;docked=Docked;returning=Returning;idle=Idle;paused=Paused;error=ERROR';
 
   @override
+  String get s68818a03d7 => 'sihtniiskus';
+
+  @override
   String get s5b1e227dc4 => 'on=Sees;off=Väljas';
 
   @override
@@ -10706,8 +12176,21 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
+  String get sf0a8a9a3c7 =>
+      'Vaikimisi: TCP 1883, TLS 8883. WebSocketi jaoks sisesta maakleri WebSocketi port.';
+
+  @override
   String get s7e461faf91 =>
       'Leia see ruuteri seadmete nimekirjast või seadme rakendusest. Samuti võid puudutada nuppu \"Otsi võrku\".';
+
+  @override
+  String get s65f3bdd9d0 => 'TCP · 1883, krüptimata';
+
+  @override
+  String get saba091e323 => 'TLS · 8883, krüptitud';
+
+  @override
+  String get s8a95fc316e => 'WebSocket · kohandatud port';
 
   @override
   String get saf4b222a68 => 'Seadme IP-aadress';
@@ -10860,6 +12343,12 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s53e472c976 => 'Masin töötab Mosquitto (sageli HA kasti).';
+
+  @override
+  String get sf0c151d02c => 'Ühendusviis';
+
+  @override
+  String get s95c9c32bdb => 'Vali maakleri kasutatav ühendusviis.';
 
   @override
   String get s29aff3d2a0 => 'MQTT kasutajanimi';
@@ -11071,11 +12560,11 @@ class AppLocalizationsEt extends AppLocalizations {
       'Sees, kui Bluetoothi loeb kodusild (nt alati sees olev seade anduri lähedal).';
 
   @override
-  String get s3330126b01 => 'Ventilatsiooniseade või soojuspump (Modbus TCP)';
+  String get s75b72141bd => 'Ventilatsiooniseade või soojuspump (Modbus)';
 
   @override
-  String get sc16ab2836c =>
-      'Temperatuurid, ventilaatori kiirus ja seadistused. Valmis registrikaardid kaubamärkidele (Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia) – kontrolli oma käsiraamatust.';
+  String get s46801b2f12 =>
+      'Temperatuurid, ventilaatori kiirus ja seaded. Airfi, Vallox, Enervent, Swegon, Flexit, Ilto, Nilan, NIBE, Thermia ja Zehnder registrikaardid – kontrolli seadme juhendit.';
 
   @override
   String get sb75966bb58 => 'Ühiku või lüüsi IP';
@@ -11485,8 +12974,8 @@ class AppLocalizationsEt extends AppLocalizations {
       'Inverteri, SDongle\'i või arvesti IP-aadress (ruuteri seadmete loendist).';
 
   @override
-  String get sa163739d18 =>
-      'Tühi = vaikimisi (Modbus 502, SolarEdge 1502, Huawei inverter Wi-Fi 6607).';
+  String get sd786c6ba1e =>
+      'Tühi = vaikimisi. SolarEdge proovib porte 1502 ja 502; Huawei inverter Wi-Fi: 6607; teised Modbusi seadmed kasutavad tavaliselt 502.';
 
   @override
   String get s58f0665e29 => 'Modbus unit id';
@@ -11902,9 +13391,6 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get sa0c950bdca => 'Ei vasta';
-
-  @override
   String get sc3b0eaf426 => 'Vastan';
 
   @override
@@ -12264,8 +13750,8 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get s1345214178 =>
-      'SolarEdge inverter, arvesti ja aku üle SunSpec Modbus teie võrgus (port 1502).';
+  String get s4aef5970ce =>
+      'SolarEdge inverter, arvesti ja aku SunSpec Modbusi kohal. Vaikeport on mudeliti erinev; Molaplan proovib porte 1502 ja 502.';
 
   @override
   String s1f7b006036(String p0) {
@@ -14329,12 +15815,150 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s06444f278d => 'asukoht (100 = suletud)';
+
   @override
-  String get sa9b5ce3739 => 'KOHAD JA TOAD';
+  String get sd94da20d5f => 'Võimsus!';
+
   @override
-  String get s9343a762d5 => 'Uus asukoht';
+  String get sab5d501c70 => 'Kasutamine täna';
+
   @override
-  String get sfe46346396 => 'Ajakavad vajavad kodusilda või muud alati töötavat kontrollerit. Kütteseade võib asuda mujal, kui sellele pääseb ligi pilveteenuse või kaug-aadressi kaudu.';
+  String get s774cbd6947 => 'Puhas · tuul 3 m/s';
+
   @override
-  String get sfe11a829aa => 'Valikuline: määra see seade sillaks (ainult kodus alati sisse lülitatud seadmele)';
+  String get s0e84384432 => 'Mon';
+
+  @override
+  String get sdcb7d01c0e => 'Tue';
+
+  @override
+  String get s99e64d0ff1 => 'Wed';
+
+  @override
+  String get sc5f40c7f79 => 'Thu';
+
+  @override
+  String get s9a5c933278 => 'Hallis';
+
+  @override
+  String get s747066ab42 => 'Laadimine';
+
+  @override
+  String get safd77a08e9 => 'Kuumeneb';
+
+  @override
+  String get s41ec272e1e => 'Odav tund · 3.1 c/kWh';
+
+  @override
+  String get s69d5e714b8 => 'Temp';
+
+  @override
+  String get s30f108c9d1 => 'Suletud';
+
+  @override
+  String get sca62287427 => 'Tekst ei ole kehtiv JSON.';
+
+  @override
+  String get sdd11e8981a => 'Oodati JSON-i objekti.';
+
+  @override
+  String get s5d09dba00f => 'Siin pole mingit pilku.';
+
+  @override
+  String get s5a212ded88 => 'Klaas';
+
+  @override
+  String get se27aea3679 => 'Rõhk';
+
+  @override
+  String get s497121dfc1 => 'Kontuur';
+
+  @override
+  String get sc9d198aa37 => 'Lame';
+
+  @override
+  String get s1c17451189 => 'Keskel';
+
+  @override
+  String get s77332c81f1 => 'Laiali';
+
+  @override
+  String get s7232b807c9 => 'Üleminek';
+
+  @override
+  String get s80e6b07e6b => 'Puudub';
+
+  @override
+  String get s17f2bb6261 => 'Värvipalett';
+
+  @override
+  String get s8f1ef59761 => 'Ilm (määra kodu asukoht)';
+
+  @override
+  String get s0b06a99123 => 'Nupp või stseen';
+
+  @override
+  String get s58ac21aeab => 'Niiskusandur';
+
+  @override
+  String get scd1800f6a2 => 'Õhukvaliteet (CO₂)';
+
+  @override
+  String get s5d3135b1ba => 'Võimsusmõõtur';
+
+  @override
+  String get s1ff04a6daf => 'Energiamõõtur (kWh)';
+
+  @override
+  String get se627455680 => 'Häireandur';
+
+  @override
+  String get s4eb65de0c1 => 'Kodu – ülevaade';
+
+  @override
+  String get s56a8ee270c =>
+      'Kell, ilm, võtmenäidud, tuled ja kaamera lühidalt.';
+
+  @override
+  String get s835d674495 =>
+      'Energiavoog, võimsus ringidena, elektrihind ja tarbimine.';
+
+  @override
+  String get scccdf6893d => 'Seinapaneel';
+
+  @override
+  String get s4b5e3e33f8 =>
+      'Suur kell ja selged kaardid seinale paigaldatud ekraanile. Valmistatud täisekraanirežiimi jaoks.';
+
+  @override
+  String get s49903bb8d4 =>
+      'Kaamera pildid suurte kaartidena, mille all on kiired nupud.';
+
+  @override
+  String get sb60264aecd => 'Küte ja õhukvaliteet';
+
+  @override
+  String get s802a051784 =>
+      'Küte, termostaadid, temperatuur ja õhu kvaliteet rõngastena.';
+
+  @override
+  String get s75f2a0ecb3 => 'Küte ja õhk';
+
+  @override
+  String get s9a808b65ee => 'Minimalistlik';
+
+  @override
+  String get s6f243fdcee =>
+      'Rahulik: kell, ilm ja mõned võtmenäidud visandatud kaartidel.';
+
+  @override
+  String get s21bc7ba8e2 => 'Tume öö';
+
+  @override
+  String get sae699c915e =>
+      'Violetne klaaskaardi vaade: tuled, kell, ilm ja kaamera.';
+
+  @override
+  String get s93cc7b53b6 =>
+      'Värske valgusvaade: küte, tuled, gabariidid ja elektrihind.';
 }

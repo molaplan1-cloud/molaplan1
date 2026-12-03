@@ -850,14 +850,12 @@
  "@s050f388323": {
   "x-mt": true
  },
- "sb907842e14": "Home bridge kopplad",
- "@sb907842e14": {
+ "sb58196ac96": "ingen hembrygga",
+ "s23baecde5b": "Enheter",
+ "@s23baecde5b": {
   "x-mt": true
  },
- "sc58908eea2": "Rum",
- "sdd571b590b": "Enheter",
- "s471dd9b52f": "via bron",
- "s8bce6fe492": "kort",
+ "s8ba049e95d": "ingen plats",
  "s93b7a5a590": "Expandera sidebar",
  "@s93b7a5a590": {
   "x-mt": true
@@ -866,6 +864,7 @@
  "s996225913a": "PLATSER",
  "s752fce05a3": "Alla platser",
  "s4629a1695c": "Meny",
+ "se6271a13a5": "Lägg till enheter på den här platsen",
  "s4079d62344": "Byt namn på hembryggan (bara bryggans namn)",
  "sd04d0c5e00": "Unlink home bridge",
  "@sd04d0c5e00": {
@@ -877,8 +876,10 @@
  },
  "sa3870937a3": "SAMMANFATTNING",
  "s3c7f9134ea": "Platser",
- "sf360abb500": "Via hembron",
+ "sc58908eea2": "Rum",
+ "sdd571b590b": "Enheter",
  "sab1c3db144": "Kort",
+ "sf39bff5a77": "HEMBRYGGOR",
  "s2acab0eccd": "Klar",
  "sd44c35f2c1": "Lägg till en plats",
  "s78d94155f1": "Anslutningar",
@@ -2293,6 +2294,7 @@
  "@s5b3b5e5a24": {
   "x-mt": true
  },
+ "s8dd653c36b": "Molntjänster",
  "sa427be10c9": "Hitta och ansluta automatiskt",
  "@sa427be10c9": {
   "x-mt": true
@@ -2565,6 +2567,7 @@
  "@s512db00a17": {
   "x-mt": true
  },
+ "se79e1eec0c": "Läggs till i",
  "sca7e088857": "Elpris",
  "s83f816fbe3": "Exceptionellt dyr el",
  "@s83f816fbe3": {
@@ -3784,10 +3787,6 @@
  "se24b0e7f60": "Gäller bara den här webbläsaren. På andra enheter stannar rutan på sin plats.",
  "sbfd72f3328": "Dölj automatiskt",
  "sfe54134176": "Alla enheter",
- "s23baecde5b": "Enheter",
- "@s23baecde5b": {
-  "x-mt": true
- },
  "s776f46ed8d": "styrning + inställningar",
  "sa7cfbebc2f": "styrning",
  "seff7e04d91": "Återkalla installatörens åtkomst?",
@@ -6550,10 +6549,6 @@
   "x-mt": true
  },
  "s57117babe8": "Uppdatera",
- "s5160bf55ae": "Öppna = använd det hemmet på den här enheten. Uppdatera = installera den senaste Molaplan på bron.",
- "@s5160bf55ae": {
-  "x-mt": true
- },
  "s9b2c8181e4": "Denna enhet",
  "@s9b2c8181e4": {
   "x-mt": true
@@ -6563,6 +6558,7 @@
   "x-mt": true
  },
  "sfbf490ec3f": "Uppdatera",
+ "s2fc974f36b": "Koppla till en plats…",
  "s639f3870f4": "Ta bort gammal bro från konto",
  "@s639f3870f4": {
   "x-mt": true
@@ -14825,6 +14821,62 @@
  },
  "s93cc7b53b6": "En ny ljusvy: uppvärmning, ljus, mätare och elpriset.",
  "@s93cc7b53b6": {
+  "x-mt": true
+ },
+ "s2d48871069": "Home Bridge länkad",
+ "@s2d48871069": {
+  "x-mt": true
+ },
+ "s523188ecd8": "Home Bridge",
+ "@s523188ecd8": {
+  "x-mt": true
+ },
+ "sc52d434ee0": "rum rum rum",
+ "@sc52d434ee0": {
+  "x-mt": true
+ },
+ "s9c1d839470": "genom bron",
+ "@s9c1d839470": {
+  "x-mt": true
+ },
+ "s2d9a143578": "Inga hembroar. En hembro är en enhet som styr ditt hem på distans - det är inte en plats.",
+ "@s2d9a143578": {
+  "x-mt": true
+ },
+ "s4719631e05": "Denna plats har ingen hembro: enhetsökningen använder den här enhetens nätverk. molntjänster (t.ex. Shelly Cloud) fungerar utan en bro.",
+ "@s4719631e05": {
+  "x-mt": true
+ },
+ "sf10f0b296e": "Hembro: Enhetssökningen använder också sitt nätverk. Cloud-tjänster (t.ex. Shelly Cloud) fungerar utan en bro också.",
+ "@sf10f0b296e": {
+  "x-mt": true
+ },
+ "sa21950b5c9": "Ingen plats – tilldela bron till en plats från menyn",
+ "@sa21950b5c9": {
+  "x-mt": true
+ },
+ "s98512d16b5": "Detta ändrar bara hembroens namn. Namnge en plats från sidan menyn på huvudsidan.",
+ "@s98512d16b5": {
+  "x-mt": true
+ },
+ "s96ee64d738": "Vilken plats är {p0} tilldelad?",
+ "@s96ee64d738": {
+  "x-mt": true
+ },
+ "sabdc2f9997": "Denna bro är redan tilldelad här",
+ "@sabdc2f9997": {
+  "x-mt": true
+ },
+ "s4afedde8a6": "En annan bro är tilldelad - den kommer att ersättas",
+ "@s4afedde8a6": {
+  "x-mt": true
+ },
+ "sbd413d9347": "{p0} är nu tilldelad till {p1}.",
+ "@sbd413d9347": {
+  "x-mt": true
+ },
+ "sa268f778fe": "En hembro är en enhet som styr ditt hem på distans - det är inte en plats. Varje bro tilldelas en plats. Öppna = använd det hemmet på den här enheten. Uppdatera = installera den senaste Molaplan på bron.",
+ "@sa268f778fe": {
   "x-mt": true
  }
 }

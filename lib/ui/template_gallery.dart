@@ -192,6 +192,14 @@ class TemplateGrid extends StatefulWidget {
 
 class _TemplateGridState extends State<TemplateGrid> {
   String q = '';
+  bool _cloudOnly = false;
+  final _brandCtl = TextEditingController();
+
+  @override
+  void dispose() {
+    _brandCtl.dispose();
+    super.dispose();
+  }
 
   bool _match(String text, [List<String> kw = const []]) {
     if (q.isEmpty) return true;
@@ -227,10 +235,10 @@ class _TemplateGridState extends State<TemplateGrid> {
     final lang = st.lang;
     final adv = st.config.advanced;
     final brands = deviceProviders
-        .where((p) => (adv || !p.advanced || q.isNotEmpty) && _match('${p.fi} ${p.en} ${p.descFi}', p.keywords))
+        .where((p) => (adv || !p.advanced || q.isNotEmpty) && (!_cloudOnly || p.kind == ProviderKind.cloud || p.category == 'cloud') && _match('${p.fi} ${p.en} ${p.descFi}', p.keywords))
         .toList();
     final templates = deviceTemplates
-        .where((t) => t.id != 'shelly' && (adv || !t.advanced) && _match('${t.fi} ${t.en} ${t.descFi} ${t.id}'))
+        .where((t) => t.id != 'shelly' && (adv || !t.advanced) && (!_cloudOnly || '${t.en} ${t.descFi}'.toLowerCase().contains(RegExp('cloud|pilv'))) && _match('${t.fi} ${t.en} ${t.descFi} ${t.id}'))
         .toList();
     final roadmap = roadmapBrands.where((b) => q.isNotEmpty && _match('${b.name} ${b.fi}', b.keywords)).toList();
     return LayoutBuilder(
@@ -251,6 +259,7 @@ class _TemplateGridState extends State<TemplateGrid> {
         );
         return CustomScrollView(
           slivers: [
+            if (widget.dashboard != null) SliverToBoxAdapter(child: AddTargetBanner(dashboard: widget.dashboard!)),
             SliverToBoxAdapter(
               child: NetworkScanCard(dashboard: widget.dashboard, onAdded: widget.onAdded, scanner: widget.scanner),
             ),
@@ -274,6 +283,7 @@ class _TemplateGridState extends State<TemplateGrid> {
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
                 child: TextField(
                   key: const ValueKey('brand-search'),
+                  controller: _brandCtl,
                   onChanged: (v) => setState(() => q = v.trim()),
                   decoration: InputDecoration(
                     prefixIcon: const Icon(Icons.search),
@@ -283,6 +293,23 @@ class _TemplateGridState extends State<TemplateGrid> {
                       'Search brand or device (e.g. Shelly, Hue, IKEA)',
                     ),
                   ),
+                ),
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                child: Wrap(
+                  spacing: 8,
+                  children: [
+                    FilterChip(
+                      key: const ValueKey('brand-cloud-chip'),
+                      avatar: const Icon(Icons.cloud_outlined, size: 18),
+                      label: Text(tx(context, 'Pilvipalvelut', 'Cloud services')),
+                      selected: _cloudOnly,
+                      onSelected: (on) => setState(() => _cloudOnly = on),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -1710,3 +1737,41 @@ Future<Object?> pickMediaBrand(BuildContext context) => _pickBrandSheet(
   notYet: mediaNotYet,
   localIcon: Icons.tv_outlined,
 );
+
+
+/// R771–R773 (t368u): says where a new device goes – the place and room, which home bridge that place
+/// uses (a bridge is not a place) and what works without one (cloud services).
+class AddTargetBanner extends StatelessWidget {
+  const AddTargetBanner({super.key, required this.dashboard});
+  final Dashboard dashboard;
+
+  @override
+  Widget build(BuildContext context) {
+    final st = AppScope.of(context);
+    final place = st.place(dashboard.placeId);
+    final home = place?.bridgeHome;
+    final bridge = home == null ? null : st.ownBridges.where((b) => b.home == home).firstOrNull;
+    final text = Theme.of(context).textTheme;
+    final where = place == null ? dashboard.name : '${place.name} › ${dashboard.name}';
+    final bridgeLine = home == null
+        ? tx(
+            context,
+            'Tällä paikalla ei ole kotisiltaa: laitehaku käyttää tämän laitteen verkkoa. Pilvipalvelut (esim. Shelly Cloud) toimivat ilman siltaa.',
+            'This place has no home bridge: the device search uses this device\'s network. Cloud services (e.g. Shelly Cloud) work without a bridge.',
+          )
+        : tx(
+            context,
+            'Kotisilta: ${bridge?.name ?? 'liitetty'} – laitehaku käyttää myös sen verkkoa. Pilvipalvelut (esim. Shelly Cloud) toimivat myös ilman siltaa.',
+            'Home bridge: ${bridge?.name ?? 'linked'} – the device search also uses its network. Cloud services (e.g. Shelly Cloud) work without a bridge too.',
+          );
+    return Card(
+      key: const ValueKey('add-target'),
+      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: ListTile(
+        leading: const Icon(Icons.home_work_outlined),
+        title: Text('${tx(context, 'Lisätään', 'Adding to')}: $where'),
+        subtitle: Text(bridgeLine, style: text.bodySmall),
+      ),
+    );
+  }
+}

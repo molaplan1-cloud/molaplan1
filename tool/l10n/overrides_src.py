@@ -1095,6 +1095,14 @@ T = {
  'The home bridge is now called: {p0}': ('Hembryggan heter nu: {p0}', 'Koduilla nimi on nüüd: {p0}', 'El puente doméstico ahora se llama: {p0}'),
  'Rename home bridge (bridge name only)': ('Byt namn på hembryggan (bara bryggans namn)', 'Nimeta kodusild ümber (ainult silla nimi)', 'Renombrar el puente doméstico (solo el nombre del puente)'),
  'This only changes the home bridge\'s name. To rename the place "{p0}", use the menu: Rename place.': ('Det här ändrar bara hembryggans namn. Platsen "{p0}" byter du namn på via menyn: Byt namn på plats.', 'See muudab ainult koduilla nime. Koha "{p0}" nime muudad menüüst: Nimeta koht ümber.', 'Esto solo cambia el nombre del puente doméstico. Para renombrar el lugar "{p0}", usa el menú: Renombrar lugar.'),
+ # R771–R773 (t368u): bridges vs places
+ 'HOME BRIDGES': ('HEMBRYGGOR', 'KODUSILLAD', 'PUENTES DOMÉSTICOS'),
+ 'Add devices to this place': ('Lägg till enheter på den här platsen', 'Lisa sellele kohale seadmeid', 'Añadir dispositivos a este lugar'),
+ 'no home bridge': ('ingen hembrygga', 'kodusilda puudub', 'sin puente doméstico'),
+ 'no place': ('ingen plats', 'kohta pole', 'sin lugar'),
+ 'Cloud services': ('Molntjänster', 'Pilveteenused', 'Servicios en la nube'),
+ 'Adding to': ('Läggs till i', 'Lisatakse kohta', 'Añadiendo a'),
+ 'Assign to a place…': ('Koppla till en plats…', 'Seo kohaga…', 'Asignar a un lugar…'),
 }
 
 
