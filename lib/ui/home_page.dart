@@ -1038,19 +1038,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       final registryId = tile.read['deviceId'] ?? tile.read['device_id'] ?? tile.read['physicalDeviceId'];
       return '${tile.connectionId}:${registryId is String && registryId.isNotEmpty ? registryId : tile.id}';
     }
-    int bridgeConnectionCount(PlaceConfig p) {
-      final home = p.bridgeHome;
-      if (home == null) return 0;
-      return placeDeviceTiles(p).where((tile) {
-        final settings = st.connection(tile.connectionId)?.settings;
-        if (settings == null) return false;
-        final connectionHome = settings['bridgeHome'];
-        if (connectionHome is String && connectionHome.isNotEmpty) return connectionHome == home;
-        // Older saved connections only stored `viaBridge: true`; their bridge is the one
-        // assigned to this place. Count those too so existing homes do not misleadingly show 0.
-        return settings['viaBridge'] == true;
-      }).map(deviceKey).toSet().length;
-    }
     int placeDeviceCount(PlaceConfig p) => placeDeviceTiles(p).map(deviceKey).toSet().length;
     final totalDevices = st.config.places.fold<int>(
       0,
@@ -1065,11 +1052,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           : bridge == null
               ? tx(context, 'kotisilta liitetty', 'home bridge linked')
               : '${tx(context, 'kotisilta', 'home bridge')} ${bridge.name}';
-      final viaBridge = bridgeConnectionCount(p);
+      // A saved bridgeHome on a device is only the fallback for when the LAN is unreachable.
+      // The place line names the assigned home bridge; it must not say devices are "through
+      // the bridge" just because that fallback is configured.
       return '${st.placeName(p)}: '
           '${placeRooms(p).length} ${tx(context, 'huonetta', 'rooms')} · '
-          '${placeDeviceCount(p)} ${tx(context, 'laitetta', 'devices')}'
-          '${viaBridge > 0 ? ' (${tx(context, 'sillan kautta', 'through the bridge')} $viaBridge)' : ''} · '
+          '${placeDeviceCount(p)} ${tx(context, 'laitetta', 'devices')} · '
           '$bridgeText';
     }
     String bridgeSummary(OwnBridge b) {

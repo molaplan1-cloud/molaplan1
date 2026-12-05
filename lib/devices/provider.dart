@@ -355,6 +355,27 @@ bool isPrivateIPv4(String ip) {
   return p[0] == 10 || (p[0] == 172 && p[1]! >= 16 && p[1]! <= 31) || (p[0] == 192 && p[1] == 168);
 }
 
+/// Private IPv4, mDNS (.local) or a bare hostname – reached on a local network, not the internet.
+bool hostLooksLikeLan(String host) {
+  final h = host.toLowerCase();
+  return isPrivateIPv4(h) || h.endsWith('.local') || (h.isNotEmpty && !h.contains('.'));
+}
+
+/// Host a connection would talk to (http, host, address, RTSP), or ''.
+String settingsTalkHost(Map<String, dynamic> settings) {
+  for (final k in const ['baseUrl', 'url', 'host', 'address', 'rtspUrl']) {
+    final raw = '${settings[k] ?? ''}'.trim();
+    if (raw.isEmpty) continue;
+    final uri = Uri.tryParse(raw.contains('://') ? raw : 'http://$raw');
+    if (uri != null && uri.host.isNotEmpty) return uri.host;
+  }
+  return '';
+}
+
+/// True when this connection has a home-network address of its own and can be tried on the LAN
+/// first; a saved `viaBridge` / `bridgeHome` only means the home bridge is the fallback.
+bool connectionHasLanTarget(ConnectionConfig c) => hostLooksLikeLan(settingsTalkHost(c.settings));
+
 bool isIPv4(String s) => RegExp(r'^\d{1,3}(\.\d{1,3}){3}$').hasMatch(s);
 
 /// "http://192.168.1.5:80/x" -> "192.168.1.5"

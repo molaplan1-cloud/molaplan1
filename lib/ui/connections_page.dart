@@ -10,6 +10,7 @@ import '../devices/ha_routes.dart';
 import '../models/models.dart';
 import 'account_nudge.dart';
 import 'channel_repair.dart';
+import 'tile_route_badge.dart';
 import 'app_scope.dart';
 import 'ha_connection_flow.dart';
 import 'ha_picker.dart';
@@ -118,6 +119,10 @@ class ConnectionsPage extends StatelessWidget {
                 final con = conns[i];
                 final s = con.settings;
                 final addr = s.str('baseUrl', s.str('host', s.str('url')));
+                final route = liveRouteFor(st, con);
+                final routeLabel = route == null
+                    ? null
+                    : liveRouteMessage(c, route, bridgeName: liveRouteBridgeName(st, con));
                 return Card(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -125,11 +130,27 @@ class ConnectionsPage extends StatelessWidget {
                       ListTile(
                         leading: Icon(connectionIcon(con.type)),
                         title: Text(con.name),
-                        subtitle: Text('${descriptorFor(con.type).label(st.lang)} · $addr'),
+                        subtitle: Text(
+                          [
+                            descriptorFor(con.type).label(st.lang),
+                            if (addr.isNotEmpty) addr,
+                            if (routeLabel != null) routeLabel,
+                          ].join(' · '),
+                        ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             if (con.type == 'homeassistant') HaRouteChip(connection: con),
+                            if (route != null)
+                              Padding(
+                                padding: const EdgeInsets.only(right: 4),
+                                child: TileRouteBadge(
+                                  key: ValueKey('connection-route-${con.id}'),
+                                  route: route,
+                                  bridgeName: liveRouteBridgeName(st, con),
+                                  iconOnly: true,
+                                ),
+                              ),
                             const Icon(Icons.chevron_right),
                           ],
                         ),
@@ -349,6 +370,26 @@ class _ConnectionEditorState extends State<ConnectionEditor> {
                   Flexible(child: Text(d.label(st.lang), style: Theme.of(context).textTheme.titleMedium)),
                 ],
               ),
+              if (liveRouteFor(st, c) != null) ...[
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    TileRouteBadge(
+                      key: ValueKey('connection-editor-route-${c.id}'),
+                      route: liveRouteFor(st, c)!,
+                      bridgeName: liveRouteBridgeName(st, c),
+                      iconOnly: true,
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        liveRouteMessage(context, liveRouteFor(st, c)!, bridgeName: liveRouteBridgeName(st, c)),
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
               const SizedBox(height: 16),
               TextField(
                 controller: _name,

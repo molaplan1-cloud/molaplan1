@@ -37,6 +37,7 @@ import 'measure_view.dart';
 import 'motion.dart';
 import 'theme.dart';
 import 'tile_status.dart';
+import 'tile_route_badge.dart';
 import '../core/plat.dart';
 import 'web_info.dart';
 import 'embedded_web_frame.dart';
@@ -766,14 +767,22 @@ class _TileWidgetState extends State<TileWidget> {
   void _details() {
     showDialog<void>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) {
+        final st = AppScope.read(context);
+        final connection = st.connection(t.connectionId);
+        final route = liveRouteFor(st, connection);
+        return AlertDialog(
         title: Text(t.title),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (rt?.value is! Map) Text('${tx(context, 'Arvo', 'Value')}: ${rt?.value ?? '–'}'),
-            if (AppScope.read(context).config.rules.any((r) => r.tileId == t.id))
+            if (route != null)
+              Text(
+                liveRouteMessage(context, route, bridgeName: liveRouteBridgeName(st, connection)),
+              ),
+            if (st.config.rules.any((r) => r.tileId == t.id))
               Text(tx(context, 'Hintaohjaus käytössä', 'Price control on')),
             if (rt?.updated != null)
               Text('${tx(context, 'Päivitetty', 'Updated')}: ${rt!.updated!.toLocal().toString().substring(0, 19)}'),
@@ -886,7 +895,8 @@ class _TileWidgetState extends State<TileWidget> {
           ),
           TextButton(onPressed: () => Navigator.pop(c), child: const Text('OK')),
         ],
-      ),
+      );
+      },
     );
   }
 
@@ -1884,13 +1894,8 @@ class _TileWidgetState extends State<TileWidget> {
     final mv = _measureView(context, r, err, accent);
     final st = AppScope.read(context);
     final connection = st.connection(t.connectionId);
-    final configuredHome = connection?.settings['bridgeHome'];
-    final bridgeLabel = configuredHome is String && configuredHome.isNotEmpty
-        ? st.ownBridges.where((b) => b.home == configuredHome).firstOrNull?.name ??
-              tx(context, 'Kotisilta', 'Home bridge')
-        : connection?.settings['viaBridge'] == true
-        ? st.remote.paired?.name
-        : null;
+    final route = liveRouteFor(st, connection);
+    final routeName = liveRouteBridgeName(st, connection);
     final room = widget.dashboard;
     final canMoveToRoom =
         !widget.editing &&
@@ -1938,30 +1943,12 @@ class _TileWidgetState extends State<TileWidget> {
                           ),
                         ],
                       ),
-                    if (bridgeLabel != null)
-                      Tooltip(
-                        key: ValueKey('tile-bridge-route-${t.id}'),
-                        message: '${tx(context, 'Kotisillan kautta', 'Via home bridge')}: $bridgeLabel',
-                        child: compact
-                            ? Icon(Icons.router_outlined, size: 16, color: cs.primary)
-                            : Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-                                decoration: BoxDecoration(
-                                  color: cs.secondaryContainer,
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(Icons.router_outlined, size: 14, color: cs.onSecondaryContainer),
-                                    const SizedBox(width: 3),
-                                    Text(
-                                      tx(context, 'Kotisilta', 'Bridge'),
-                                      style: TextStyle(fontSize: 11, color: cs.onSecondaryContainer),
-                                    ),
-                                  ],
-                                ),
-                              ),
+                    if (route != null)
+                      TileRouteBadge(
+                        key: ValueKey('tile-route-${t.id}'),
+                        route: route,
+                        bridgeName: routeName,
+                        compact: compact,
                       ),
                     if (r.busy)
                       const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
