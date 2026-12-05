@@ -6,6 +6,7 @@ import '../core/friendly_error.dart';
 import '../devices/climate.dart';
 import '../devices/ha_routes.dart';
 import '../drivers/ha_driver.dart';
+import '../account/tombstones.dart';
 import 'migrations.dart';
 import 'sensor_repair.dart';
 
@@ -999,6 +1000,8 @@ class AppState extends ChangeNotifier implements SyncHost {
     if (config.dashboards.isEmpty) {
       config.dashboards.add(Dashboard(name: tr(lang, 'Koti', 'Home')));
     }
+    // R780 (t371): from here on, what disappears from the setup was deleted by the user.
+    _knownItems = _itemKeys();
     try {
       final ir = await secretStore.read(_irStatesKey);
       if (ir != null) {
@@ -1160,7 +1163,35 @@ class AppState extends ChangeNotifier implements SyncHost {
     notifyListeners();
   }
 
+  // ---- R780 (t371): deletion marks. Whatever disappeared from the setup since the last save was
+  // deleted by the user (every delete path ends in save()), whatever came back was added again.
+  Set<String> _knownItems = {};
+
+  Set<String> _itemKeys() => {
+    for (final c in config.connections) 'c:${c.id}',
+    for (final d in config.dashboards) ...['d:${d.id}', for (final t in d.tiles) 't:${t.id}'],
+  };
+
+  void _trackDeletions() {
+    final now = _itemKeys();
+    if (!_applyingSync) {
+      final t = DateTime.now().millisecondsSinceEpoch;
+      for (final k in _knownItems.difference(now)) {
+        config.deleted[k] = t;
+      }
+      for (final k in now.difference(_knownItems)) {
+        config.deleted.remove(k);
+      }
+      for (final p in config.places) {
+        config.deleted.remove('p:${p.id}');
+      }
+    }
+    config.deleted = pruneTombstones(config.deleted);
+    _knownItems = now;
+  }
+
   Future<void> save() async {
+    _trackDeletions();
     await configStore.save(jsonEncode(config.toJson()));
     if (!_applyingSync) account.localChanged();
     _scheduleRulesPush();
@@ -1415,6 +1446,9 @@ class AppState extends ChangeNotifier implements SyncHost {
     for (final k in _deviceLocal) {
       j.remove(k);
     }
+    // R780 (t371): always present (also empty), so that the account can tell "no deletions" from an
+    // older app that does not know the marks.
+    j[tombstoneField] = {...config.deleted};
     return j;
   }
 
@@ -1572,7 +1606,12 @@ class AppState extends ChangeNotifier implements SyncHost {
     Map<String, dynamic> cfg,
     Map<String, Map<String, String>>? secrets,
   ) async {
-    final incoming = Map<String, dynamic>.from(cfg);
+    // R780 (t371): the account's deletion marks win over any copy of the item (an older app may have
+    // uploaded a deleted device again). An app that does not know the marks omits them: keep ours.
+    final marks = cfg[tombstoneField] is Map
+        ? parseTombstones(cfg[tombstoneField])
+        : Map<String, int>.of(config.deleted);
+    final incoming = Map<String, dynamic>.from(applyTombstones(cfg, marks: marks).config);
     _restoreIncomingTilePower(incoming);
     final other = AppConfig.fromJson({...incoming, 'app': 'molaplan'});
     final oldSecrets = {for (final c in config.connections) c.id: c.secrets};
@@ -1589,6 +1628,7 @@ class AppState extends ChangeNotifier implements SyncHost {
     });
     config.connections = other.connections;
     config.dashboards = other.dashboards;
+    config.deleted = marks;
     config.rules = other.rules;
     config.energy = other.energy;
     // R751 (t360u): the account's look follows to this device (an older app that does not know it
@@ -1641,11 +1681,20 @@ class AppState extends ChangeNotifier implements SyncHost {
     Map<String, dynamic> cfg,
     Map<String, Map<String, String>>? secrets,
   ) async {
-    final other = AppConfig.fromJson({...cfg, 'app': 'molaplan'});
+    // R780 (t371): what this device deleted does not come back through "merge both"; the account's
+    // own deletion marks are taken over, except for what this device holds (the user merges on purpose).
+    final mine = _itemKeys();
+    final remoteMarks = {
+      for (final e in parseTombstones(cfg[tombstoneField]).entries)
+        if (!mine.contains(e.key)) e.key: e.value,
+    };
+    final marks = unionTombstones(config.deleted, remoteMarks);
+    final other = AppConfig.fromJson({...applyTombstones(cfg, marks: marks).config, 'app': 'molaplan'});
     for (final c in other.connections) {
       final s = secrets?[c.id];
       if (s != null) c.secrets.addAll(s);
     }
+    config.deleted = marks;
     await adoptHomeSetup(jsonEncode(other.toJson(includeSecrets: true)));
   }
 
@@ -2016,6 +2065,7 @@ class AppState extends ChangeNotifier implements SyncHost {
     if (views.any((d) => d.tiles.isNotEmpty)) return false;
     config.dashboards.removeWhere((d) => d.placeId == p.id);
     config.places.remove(p);
+    config.deleted['p:${p.id}'] = DateTime.now().millisecondsSinceEpoch;
     await save();
     notifyListeners();
     return true;

@@ -1,4 +1,5 @@
 import '../account/merge3.dart';
+import '../account/tombstones.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -484,14 +485,14 @@ class AccountState extends ChangeNotifier {
           final localChanged = dirty && lastRev != null;
           if (!localChanged) {
             await _adopt(row);
-            if (_pendingWrap == null && !_ownBridgeStale) break;
+            if (_pendingWrap == null && !_ownBridgeStale && !_forcePush) break;
             continue;
           }
           // t246u: never upload this device's whole config over newer account changes – only
           // what changed here since the last sync goes on top of the account's version.
           if (!await _mergeInto(row)) {
-            await _adopt(row); // no base known (first sync after the update): the account wins
-            if (_pendingWrap == null && !_ownBridgeStale) break;
+            await _adopt(row, keepLocalMarks: true); // no base known: the account wins, deletions stay
+            if (_pendingWrap == null && !_ownBridgeStale && !_forcePush) break;
             continue;
           }
           try {
@@ -651,8 +652,21 @@ class AccountState extends ChangeNotifier {
     }
   }
 
-  /// Applies the account's setup on this device.
-  Future<void> _adopt(SyncRow row) async {
+  /// Applies the account's setup on this device. [keepLocalMarks]: there is no merge base, so this
+  /// device's own deletion marks are laid over the account's (what it deleted stays deleted).
+  Future<void> _adopt(SyncRow row, {bool keepLocalMarks = false}) async {
+    var config = row.config;
+    final remoteMarks = parseTombstones(config[tombstoneField]);
+    if (keepLocalMarks) {
+      final marks = unionTombstones(remoteMarks, parseTombstones(host.syncConfig()[tombstoneField]));
+      if (tombstoneFingerprint(marks) != tombstoneFingerprint(remoteMarks)) {
+        config = {...config, tombstoneField: marks};
+        _forcePush = true; // the account learns this device's deletions
+      }
+    }
+    // The account holds an item together with its deletion mark (an app that does not know the marks
+    // uploaded it again): this device drops it and tells the account.
+    if (applyTombstones(config).removed > 0) _forcePush = true;
     final v = await _openVault(row);
     final secrets = v == null
         ? null
@@ -660,7 +674,7 @@ class AccountState extends ChangeNotifier {
             for (final e in ((v['secrets'] as Map?) ?? const {}).entries)
               '${e.key}': {for (final x in (e.value as Map).entries) '${x.key}': '${x.value}'},
           };
-    await host.applySynced(row.config, secrets);
+    await host.applySynced(config, secrets);
     await _useHome(v);
     lastRev = row.rev;
     lastHash = await _localHash();
@@ -684,7 +698,16 @@ class AccountState extends ChangeNotifier {
             for (final e in ((v['secrets'] as Map?) ?? const {}).entries)
               '${e.key}': {for (final x in (e.value as Map).entries) '${x.key}': '${x.value}'},
           };
-    final cfg = merge3(base['c'], host.syncConfig(), row.config);
+    // R780 (t371): an edit made here never keeps a device that was deleted elsewhere (or the other
+    // way round) alive: the merged deletion marks take the item out of the result.
+    final merged = Map<String, dynamic>.from(merge3(base['c'], host.syncConfig(), row.config) as Map);
+    final marks = pruneTombstones(parseTombstones(merged[tombstoneField]));
+    if (marks.isEmpty) {
+      merged.remove(tombstoneField);
+    } else {
+      merged[tombstoneField] = marks;
+    }
+    final cfg = applyTombstones(merged).config;
     final sec = remoteSecrets == null ? null : merge3(base['s'], host.syncSecrets(), remoteSecrets) as Map?;
     await host.applySynced(
       Map<String, dynamic>.from(cfg as Map),

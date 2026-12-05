@@ -894,6 +894,10 @@ class AppConfig {
   /// the account; the collected data stays on each device (lib/log/).
   List<LogDef> logs;
 
+  /// R780 (t371): deletion marks of the synced setup ('c:'/'t:'/'d:'/'p:' + id → ms since epoch), see
+  /// lib/account/tombstones.dart. A deleted item stays deleted on every device and after a restart.
+  Map<String, int> deleted;
+
   AppConfig({
     List<ConnectionConfig>? connections,
     List<Dashboard>? dashboards,
@@ -935,7 +939,9 @@ class AppConfig {
     this.animations = true,
     this.homeStrip = true,
     List<LogDef>? logs,
+    Map<String, int>? deleted,
   }) : logs = logs ?? [],
+       deleted = deleted ?? {},
        accountStyle = accountStyle ?? {},
        deviceStyle = deviceStyle ?? {},
        automation = automation ?? AutomationSettings(),
@@ -997,6 +1003,7 @@ class AppConfig {
     if (rules.isNotEmpty) 'rules': rules.map((r) => r.toJson()).toList(),
     if (!energy.isEmpty) 'energy': energy.toJson(),
     if (logs.isNotEmpty) 'logs': [for (final l in logs) l.toJson()],
+    if (deleted.isNotEmpty) 'deleted': deleted,
   };
 
   factory AppConfig.fromJson(Map<String, dynamic> j) {
@@ -1070,6 +1077,11 @@ class AppConfig {
         for (final l in (j['logs'] is List ? j['logs'] as List : const []))
           ?LogDef.fromJson(l),
       ],
+      deleted: {
+        if (j['deleted'] is Map)
+          for (final e in (j['deleted'] as Map).entries)
+            if (e.value is num) '${e.key}': (e.value as num).toInt(),
+      },
     );
   }
 }
