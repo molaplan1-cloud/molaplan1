@@ -16,7 +16,6 @@ import 'package:molaplan/state/stores.dart';
 import 'package:molaplan/ui/app_scope.dart';
 import 'package:molaplan/ui/connections_page.dart';
 import 'package:molaplan/ui/theme.dart';
-import 'package:molaplan/ui/tile_route_badge.dart';
 import 'package:molaplan/ui/tile_widget.dart';
 
 class _Client extends RemoteClient {

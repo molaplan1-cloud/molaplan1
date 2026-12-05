@@ -134,7 +134,7 @@ class ConnectionsPage extends StatelessWidget {
                           [
                             descriptorFor(con.type).label(st.lang),
                             if (addr.isNotEmpty) addr,
-                            if (routeLabel != null) routeLabel,
+                            ?routeLabel,
                           ].join(' · '),
                         ),
                         trailing: Row(
