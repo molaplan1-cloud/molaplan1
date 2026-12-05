@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import 'app_scope.dart';
 import 'room_presets.dart';
+import 'theme.dart' show readableAccent;
 
 /// Per-type tile visuals (t111u) and the optional background image (t112u).
 
@@ -149,8 +150,37 @@ class _TileBackgroundState extends State<TileBackground> {
   }
 }
 
+/// Remembers the theme a picture tile sat in (see [offImage]).
+class OnImageMarker extends ThemeExtension<OnImageMarker> {
+  const OnImageMarker(this.parent);
+  final ThemeData parent;
+  @override
+  OnImageMarker copyWith({ThemeData? parent}) => OnImageMarker(parent ?? this.parent);
+  @override
+  OnImageMarker lerp(OnImageMarker? other, double t) => this;
+}
+
+/// t374: a sheet opened from inside a picture tile inherits the tile's white-text theme and used to
+/// show white text on the app's (light) sheet surface. Wrap such a sheet with this: it gets back the
+/// theme the tile sat in. Outside a picture tile it changes nothing.
+Widget offImage(BuildContext context, Widget child) {
+  final parent = Theme.of(context).extension<OnImageMarker>()?.parent;
+  if (parent == null) return child;
+  return Theme(
+    data: parent,
+    child: DefaultTextStyle.merge(
+      style: parent.textTheme.bodyMedium,
+      child: IconTheme(
+        data: parent.iconTheme.copyWith(color: parent.colorScheme.onSurface),
+        child: child,
+      ),
+    ),
+  );
+}
+
 /// Theme for tile content drawn on a picture: light text and icons.
 ThemeData onImageTheme(ThemeData base) => base.copyWith(
+  extensions: [...base.extensions.values.where((e) => e is! OnImageMarker), OnImageMarker(base)],
   colorScheme: base.colorScheme.copyWith(
     onSurface: Colors.white,
     onSurfaceVariant: const Color(0xE6FFFFFF),
@@ -198,7 +228,20 @@ class LightBulb extends StatelessWidget {
               on ? Icons.lightbulb : Icons.lightbulb_outline,
               key: ValueKey(on ? 'bulb-on' : 'bulb-off'),
               size: s * 0.7,
-              color: on ? c : Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
+              // t374: a pale yellow bulb on the light theme's pale glow was 1.1:1; darken it (the tile behind may be tinted too).
+              color: on
+                  ? Theme.of(context).brightness == Brightness.dark
+                        ? c
+                        : readableAccent(
+                            context,
+                            c,
+                            ratio: 4,
+                            background: Color.alphaBlend(
+                              c.withValues(alpha: 0.18 + 0.2 * g),
+                              Theme.of(context).colorScheme.surfaceContainer,
+                            ),
+                          )
+                  : Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
             ),
           ),
         );

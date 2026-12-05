@@ -25,6 +25,7 @@ import '../devices/registry.dart';
 import '../templates/device_templates.dart';
 import 'add_device_wizard.dart';
 import 'app_scope.dart';
+import 'theme.dart' show readableOn;
 import 'duplicate_check.dart';
 import 'heatpump_pages.dart';
 import 'connections_page.dart';
@@ -35,7 +36,6 @@ import 'ha_modbus_ui.dart';
 import 'modbus_scan_page.dart';
 import 'spec_form.dart';
 import 'network_scan.dart';
-
 
 /// Shared entry for every "open this device template" call site.
 Future<bool?> openTemplateSetup(
@@ -77,7 +77,9 @@ Future<bool?> openHaAddFlow(
     if (!context.mounted) return false;
     await Navigator.push(
       context,
-      MaterialPageRoute(builder: (_) => HaEntityPickerPage(connection: match, dashboard: dashboard)),
+      MaterialPageRoute(
+        builder: (_) => HaEntityPickerPage(connection: match, dashboard: dashboard),
+      ),
     );
     return true;
   }
@@ -98,11 +100,7 @@ Future<bool?> openHaAddFlow(
   return Navigator.push<bool>(
     context,
     MaterialPageRoute(
-      builder: (_) => TemplateSetupPage(
-        template: tHomeAssistant(),
-        dashboard: dashboard,
-        initialValues: initialValues,
-      ),
+      builder: (_) => TemplateSetupPage(template: tHomeAssistant(), dashboard: dashboard, initialValues: initialValues),
     ),
   );
 }
@@ -235,10 +233,21 @@ class _TemplateGridState extends State<TemplateGrid> {
     final lang = st.lang;
     final adv = st.config.advanced;
     final brands = deviceProviders
-        .where((p) => (adv || !p.advanced || q.isNotEmpty) && (!_cloudOnly || p.kind == ProviderKind.cloud || p.category == 'cloud') && _match('${p.fi} ${p.en} ${p.descFi}', p.keywords))
+        .where(
+          (p) =>
+              (adv || !p.advanced || q.isNotEmpty) &&
+              (!_cloudOnly || p.kind == ProviderKind.cloud || p.category == 'cloud') &&
+              _match('${p.fi} ${p.en} ${p.descFi}', p.keywords),
+        )
         .toList();
     final templates = deviceTemplates
-        .where((t) => t.id != 'shelly' && (adv || !t.advanced) && (!_cloudOnly || '${t.en} ${t.descFi}'.toLowerCase().contains(RegExp('cloud|pilv'))) && _match('${t.fi} ${t.en} ${t.descFi} ${t.id}'))
+        .where(
+          (t) =>
+              t.id != 'shelly' &&
+              (adv || !t.advanced) &&
+              (!_cloudOnly || '${t.en} ${t.descFi}'.toLowerCase().contains(RegExp('cloud|pilv'))) &&
+              _match('${t.fi} ${t.en} ${t.descFi} ${t.id}'),
+        )
         .toList();
     final roadmap = roadmapBrands.where((b) => q.isNotEmpty && _match('${b.name} ${b.fi}', b.keywords)).toList();
     return LayoutBuilder(
@@ -530,7 +539,16 @@ class _TemplateCard extends StatelessWidget {
                 width: 56,
                 height: 56,
                 decoration: BoxDecoration(color: color.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(16)),
-                child: Icon(icon, size: 32, color: color),
+                // t374: brand colours (teal, amber, deep purple …) reach 3:1 on their own tint in both themes.
+                child: Icon(
+                  icon,
+                  size: 32,
+                  color: readableOn(
+                    color,
+                    Color.alphaBlend(color.withValues(alpha: 0.2), cs.surfaceContainer),
+                    ratio: 3,
+                  ),
+                ),
               ),
               const SizedBox(height: 12),
               Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleMedium),
@@ -546,7 +564,7 @@ class _TemplateCard extends StatelessWidget {
               if (example)
                 Text(
                   tx(context, 'Sisältää esimerkkiasetuksia', 'Contains example settings'),
-                  style: TextStyle(fontSize: 12, color: Colors.amber.shade300),
+                  style: TextStyle(fontSize: 12, color: readableOn(Colors.amber.shade300, cs.surfaceContainer)),
                 ),
             ],
           ),
@@ -693,11 +711,7 @@ class _TemplateSetupPageState extends State<TemplateSetupPage> {
     final addr = '${values['address'] ?? ''}'.trim();
     if (addr.isNotEmpty && addr == _haVerified) return true;
     var token = '${values['token'] ?? ''}'.trim();
-    final typedUrls = [
-      addr,
-      '${values['tailscaleUrl'] ?? ''}',
-      '${values['remoteUrl'] ?? ''}',
-    ];
+    final typedUrls = [addr, '${values['tailscaleUrl'] ?? ''}', '${values['remoteUrl'] ?? ''}'];
     if (token.isEmpty) {
       // Already added HA: reuse its token and stored routes.
       final ex = existingHaConnection(AppScope.read(context).config.connections, urls: typedUrls);
@@ -711,12 +725,7 @@ class _TemplateSetupPageState extends State<TemplateSetupPage> {
       final r = await widget.haProbe(
         addr,
         token,
-        more: [
-          ..._haMore,
-          'homeassistant.local',
-          '${values['tailscaleUrl'] ?? ''}',
-          '${values['remoteUrl'] ?? ''}',
-        ],
+        more: [..._haMore, 'homeassistant.local', '${values['tailscaleUrl'] ?? ''}', '${values['remoteUrl'] ?? ''}'],
       );
       if (!mounted) return false;
       setState(() {
@@ -1737,7 +1746,6 @@ Future<Object?> pickMediaBrand(BuildContext context) => _pickBrandSheet(
   notYet: mediaNotYet,
   localIcon: Icons.tv_outlined,
 );
-
 
 /// R771–R773 (t368u): says where a new device goes – the place and room, which home bridge that place
 /// uses (a bridge is not a place) and what works without one (cloud services).

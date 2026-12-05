@@ -18,8 +18,18 @@ ThemeData molaplanTheme({Brightness brightness = Brightness.dark}) {
           surfaceContainerHigh: const Color(0xFFEBF0F7),
           surfaceContainerHighest: const Color(0xFFE2E8F1),
         );
+  return molaplanThemeFromScheme(cs, background: dark ? const Color(0xFF0B0F12) : cs.surface);
+}
+
+/// The whole Molaplan theme (text sizes, buttons, sheets, dialogs, menus, chips, snackbars …) for
+/// [cs]. Every component colour is derived from [cs], so the same function also builds the theme of
+/// a room's own look (dash_style.dart): sheets, dialogs and menus opened from a room inherit that
+/// theme, and with component themes left over from another colour scheme they had the room's text
+/// colour on the app theme's surface (dark text on a dark sheet, t374).
+ThemeData molaplanThemeFromScheme(ColorScheme cs, {required Color background}) {
+  final brightness = cs.brightness;
+  final dark = brightness == Brightness.dark;
   final base = ThemeData(useMaterial3: true, colorScheme: cs, brightness: brightness);
-  final background = dark ? const Color(0xFF0B0F12) : cs.surface;
   // Slightly larger, easy to read text everywhere.
   final text = base.textTheme.copyWith(
     bodyLarge: base.textTheme.bodyLarge?.copyWith(fontSize: 17),
@@ -136,6 +146,30 @@ ThemeData molaplanTheme({Brightness brightness = Brightness.dark}) {
     tooltipTheme: TooltipThemeData(
       decoration: BoxDecoration(color: cs.inverseSurface, borderRadius: BorderRadius.circular(8)),
       textStyle: TextStyle(color: cs.onInverseSurface, fontSize: 13.5),
+    ),
+    // t374: the selected segment is filled with the container colour and its label and icon use the
+    // matching "on" colour; the others use the surface text colour. Explicit, never inherited.
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.disabled)
+              ? cs.onSurface.withValues(alpha: 0.38)
+              : s.contains(WidgetState.selected)
+              ? cs.onSecondaryContainer
+              : cs.onSurface,
+        ),
+        iconColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.disabled)
+              ? cs.onSurface.withValues(alpha: 0.38)
+              : s.contains(WidgetState.selected)
+              ? cs.onSecondaryContainer
+              : cs.onSurfaceVariant,
+        ),
+        backgroundColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? cs.secondaryContainer : Colors.transparent,
+        ),
+        side: WidgetStatePropertyAll(BorderSide(color: cs.outline)),
+      ),
     ),
     materialTapTargetSize: MaterialTapTargetSize.padded,
     visualDensity: VisualDensity.standard,

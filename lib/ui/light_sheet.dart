@@ -11,6 +11,7 @@ import '../devices/light_color.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import 'app_scope.dart';
+import 'tile_visuals.dart' show offImage;
 
 /// Reads the light's state and stores its capabilities (+ glow) on the tile, once.
 Future<LightState?> detectLight(AppState st, TileConfig t) async {
@@ -37,7 +38,7 @@ Future<void> showLightSheet(BuildContext context, TileConfig t) => showModalBott
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
-  builder: (_) => LightSheet(tile: t),
+  builder: (_) => offImage(context, LightSheet(tile: t)),
 );
 
 class LightSheet extends StatefulWidget {

@@ -178,58 +178,70 @@ Future<void> showAwaySheet(
 }) => showModalBottomSheet<void>(
   context: context,
   showDragHandle: true,
-  builder: (sheet) {
-    final text = Theme.of(sheet).textTheme;
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(tile.title, style: text.titleLarge),
-            const SizedBox(height: 8),
-            Text(
-              tx(
-                sheet,
-                '${c.name} toimii vain kotiverkossa. Ruutu palaa normaaliksi itsestään, kun olet taas kotona.',
-                '${c.name} only works on the home network. The tile returns to normal by itself when you are home again.',
-              ),
+  builder: (sheet0) => offImage(
+    context,
+    Builder(
+      builder: (sheet) {
+        final text = Theme.of(sheet).textTheme;
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(tile.title, style: text.titleLarge),
+                const SizedBox(height: 8),
+                Text(
+                  tx(
+                    sheet,
+                    '${c.name} toimii vain kotiverkossa. Ruutu palaa normaaliksi itsestään, kun olet taas kotona.',
+                    '${c.name} only works on the home network. The tile returns to normal by itself when you are home again.',
+                  ),
+                ),
+                if (lastValue != null || at != null) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    [
+                      tx(sheet, 'Viimeisin tila', 'Last state'),
+                      if (lastValue != null) ': $lastValue',
+                      if (at != null) ' (${AwayTile.hm(at)})',
+                    ].join(),
+                    key: const ValueKey('away-last'),
+                    style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ],
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    key: const ValueKey('away-make-remote'),
+                    onPressed: () {
+                      Navigator.pop(sheet);
+                      openRemoteSwitch(context, c);
+                    },
+                    icon: const Icon(Icons.public),
+                    label: Text(tx(sheet, 'Tee etäkäyttöiseksi ›', 'Make it work remotely ›')),
+                  ),
+                ),
+              ],
             ),
-            if (lastValue != null || at != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                [
-                  tx(sheet, 'Viimeisin tila', 'Last state'),
-                  if (lastValue != null) ': $lastValue',
-                  if (at != null) ' (${AwayTile.hm(at)})',
-                ].join(),
-                key: const ValueKey('away-last'),
-                style: text.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-              ),
-            ],
-            const SizedBox(height: 16),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                key: const ValueKey('away-make-remote'),
-                onPressed: () {
-                  Navigator.pop(sheet);
-                  openRemoteSwitch(context, c);
-                },
-                icon: const Icon(Icons.public),
-                label: Text(tx(sheet, 'Tee etäkäyttöiseksi ›', 'Make it work remotely ›')),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  },
+          ),
+        );
+      },
+    ),
+  ),
 );
 
 class TileWidget extends StatefulWidget {
-  const TileWidget({super.key, required this.tile, this.dashboard, this.editing = false, this.control = false, this.nested = false});
+  const TileWidget({
+    super.key,
+    required this.tile,
+    this.dashboard,
+    this.editing = false,
+    this.control = false,
+    this.nested = false,
+  });
   final TileConfig tile;
   final Dashboard? dashboard;
   final bool editing;
@@ -886,7 +898,14 @@ class _TileWidgetState extends State<TileWidget> {
         .where((room) => room.placeId == from.placeId && room.id != from.id)
         .toList();
     if (destinations.isEmpty) {
-      showSnack(context, tx(context, 'Lisää ensin toinen huone tai alue tähän paikkaan.', 'Add another room or area to this place first.'));
+      showSnack(
+        context,
+        tx(
+          context,
+          'Lisää ensin toinen huone tai alue tähän paikkaan.',
+          'Add another room or area to this place first.',
+        ),
+      );
       return;
     }
     final destination = await showDialog<Dashboard>(
@@ -913,7 +932,10 @@ class _TileWidgetState extends State<TileWidget> {
     if (destination == null || !mounted) return;
     final moved = await st.moveTileToRoom(t, from: from, to: destination);
     if (moved && mounted) {
-      showSnack(context, tx(context, 'Laite siirretty huoneeseen ${destination.name}.', 'Device moved to ${destination.name}.'));
+      showSnack(
+        context,
+        tx(context, 'Laite siirretty huoneeseen ${destination.name}.', 'Device moved to ${destination.name}.'),
+      );
     }
   }
 
@@ -977,7 +999,10 @@ class _TileWidgetState extends State<TileWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(title, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: cs.onSurfaceVariant)),
-              Text(DateFormat.yMMMMEEEEd(AppScope.of(context).lang).format(DateTime.now()), style: Theme.of(context).textTheme.titleLarge),
+              Text(
+                DateFormat.yMMMMEEEEd(AppScope.of(context).lang).format(DateTime.now()),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
             ],
           ),
           'clock' => Column(
@@ -985,7 +1010,10 @@ class _TileWidgetState extends State<TileWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(title, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: cs.onSurfaceVariant)),
-              Text(DateFormat.Hm(AppScope.of(context).lang).format(DateTime.now()), style: Theme.of(context).textTheme.displaySmall),
+              Text(
+                DateFormat.Hm(AppScope.of(context).lang).format(DateTime.now()),
+                style: Theme.of(context).textTheme.displaySmall,
+              ),
             ],
           ),
           'bigclock' => BigClockCard(
@@ -1017,11 +1045,7 @@ class _TileWidgetState extends State<TileWidget> {
     final tasks = [
       for (final item in (t.read['tasks'] as List? ?? const []))
         if (item is Map && '${item['text'] ?? ''}'.trim().isNotEmpty)
-          <String, dynamic>{
-            'id': '${item['id'] ?? ''}',
-            'text': '${item['text']}',
-            'done': item['done'] == true,
-          },
+          <String, dynamic>{'id': '${item['id'] ?? ''}', 'text': '${item['text']}', 'done': item['done'] == true},
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1069,11 +1093,13 @@ class _TileWidgetState extends State<TileWidget> {
     if (dashboard == null) return;
     final current = (t.read['tasks'] as List? ?? const [])
         .whereType<Map>()
-        .map((item) => <String, dynamic>{
-          'id': '${item['id'] ?? ''}',
-          'text': '${item['text'] ?? ''}',
-          'done': item['done'] == true,
-        })
+        .map(
+          (item) => <String, dynamic>{
+            'id': '${item['id'] ?? ''}',
+            'text': '${item['text'] ?? ''}',
+            'done': item['done'] == true,
+          },
+        )
         .toList();
     if (index < 0 || index >= current.length) return;
     current[index]['done'] = done;
@@ -1089,11 +1115,13 @@ class _TileWidgetState extends State<TileWidget> {
     final accessibleName = alt.isEmpty ? t.title : alt;
     final imageUri = Uri.tryParse(url);
     final linkUri = Uri.tryParse(link);
-    final validImage = imageUri != null &&
+    final validImage =
+        imageUri != null &&
         imageUri.hasScheme &&
         const {'http', 'https'}.contains(imageUri.scheme.toLowerCase()) &&
         imageUri.host.isNotEmpty;
-    final validLink = linkUri != null &&
+    final validLink =
+        linkUri != null &&
         linkUri.hasScheme &&
         const {'http', 'https'}.contains(linkUri.scheme.toLowerCase()) &&
         linkUri.host.isNotEmpty;
@@ -1124,9 +1152,8 @@ class _TileWidgetState extends State<TileWidget> {
         fit: BoxFit.contain,
         excludeFromSemantics: true,
         errorBuilder: (_, _, _) => state(tx(context, 'Kuvaa ei voitu ladata.', 'The image could not be loaded.')),
-        loadingBuilder: (context, child, frame) => frame != null
-            ? child
-            : const Center(child: CircularProgressIndicator()),
+        loadingBuilder: (context, child, frame) =>
+            frame != null ? child : const Center(child: CircularProgressIndicator()),
       );
     }
 
@@ -1168,14 +1195,28 @@ class _TileWidgetState extends State<TileWidget> {
 
   Uri? _safeWebUri(Object? value) {
     final uri = Uri.tryParse('${value ?? ''}'.trim());
-    if (uri == null || !uri.hasScheme || !const {'http', 'https'}.contains(uri.scheme.toLowerCase()) || uri.host.isEmpty) return null;
+    if (uri == null ||
+        !uri.hasScheme ||
+        !const {'http', 'https'}.contains(uri.scheme.toLowerCase()) ||
+        uri.host.isEmpty) {
+      return null;
+    }
     return uri;
   }
 
   Widget _iframeCardContent(BuildContext context) {
     final uri = _safeWebUri(t.read['url']);
     if (uri == null) {
-      return Center(child: Text(tx(context, 'Muokkaa korttia ja lisää kelvollinen sivun osoite.', 'Edit this card and enter a valid page address.'), textAlign: TextAlign.center));
+      return Center(
+        child: Text(
+          tx(
+            context,
+            'Muokkaa korttia ja lisää kelvollinen sivun osoite.',
+            'Edit this card and enter a valid page address.',
+          ),
+          textAlign: TextAlign.center,
+        ),
+      );
     }
     if (widget.editing || !Plat.isWeb) {
       return Center(
@@ -1183,16 +1224,15 @@ class _TileWidgetState extends State<TileWidget> {
           key: ValueKey('iframe-open-${t.id}'),
           onPressed: widget.editing ? null : () => unawaited(launchUrl(uri, mode: LaunchMode.externalApplication)),
           icon: const Icon(Icons.open_in_new),
-          label: Text(widget.editing
-              ? tx(context, 'Sivu avataan selaimessa sovelluksessa.', 'The page opens in a browser in the app.')
-              : tx(context, 'Avaa sivu selaimessa', 'Open page in browser')),
+          label: Text(
+            widget.editing
+                ? tx(context, 'Sivu avataan selaimessa sovelluksessa.', 'The page opens in a browser in the app.')
+                : tx(context, 'Avaa sivu selaimessa', 'Open page in browser'),
+          ),
         ),
       );
     }
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
-      child: buildEmbeddedWebFrame(uri.toString()),
-    );
+    return ClipRRect(borderRadius: BorderRadius.circular(12), child: buildEmbeddedWebFrame(uri.toString()));
   }
 
   Widget _calendarCardContent(BuildContext context) {
@@ -1206,25 +1246,39 @@ class _TileWidgetState extends State<TileWidget> {
     }
     events.sort((a, b) => a.$1.compareTo(b.$1));
     if (events.isEmpty) {
-      return Center(child: Text(tx(context, 'Lisää tapahtumat muokkaamalla korttia. Home Assistant -kalentereita ei vielä tuoda tähän automaattisesti.', 'Edit this card to add events. Home Assistant calendars are not imported here automatically yet.'), textAlign: TextAlign.center));
+      return Center(
+        child: Text(
+          tx(
+            context,
+            'Lisää tapahtumat muokkaamalla korttia. Home Assistant -kalentereita ei vielä tuoda tähän automaattisesti.',
+            'Edit this card to add events. Home Assistant calendars are not imported here automatically yet.',
+          ),
+          textAlign: TextAlign.center,
+        ),
+      );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (t.title.trim().isNotEmpty) Text(t.title, style: Theme.of(context).textTheme.titleSmall),
-        Expanded(child: ListView(
-          padding: EdgeInsets.zero,
-          children: [for (final event in events.take(20)) ListTile(
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            leading: Text(
-              '${event.$1.year.toString().padLeft(4, '0')}-'
-              '${event.$1.month.toString().padLeft(2, '0')}-'
-              '${event.$1.day.toString().padLeft(2, '0')}',
-            ),
-            title: Text(event.$2, maxLines: 2, overflow: TextOverflow.ellipsis),
-          )],
-        )),
+        Expanded(
+          child: ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              for (final event in events.take(20))
+                ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  leading: Text(
+                    '${event.$1.year.toString().padLeft(4, '0')}-'
+                    '${event.$1.month.toString().padLeft(2, '0')}-'
+                    '${event.$1.day.toString().padLeft(2, '0')}',
+                  ),
+                  title: Text(event.$2, maxLines: 2, overflow: TextOverflow.ellipsis),
+                ),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -1233,19 +1287,32 @@ class _TileWidgetState extends State<TileWidget> {
     final lat = double.tryParse('${t.read['latitude'] ?? ''}');
     final lon = double.tryParse('${t.read['longitude'] ?? ''}');
     if (lat == null || lon == null || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
-      return Center(child: Text(tx(context, 'Muokkaa korttia ja lisää sijainnin koordinaatit.', 'Edit this card and add location coordinates.'), textAlign: TextAlign.center));
+      return Center(
+        child: Text(
+          tx(
+            context,
+            'Muokkaa korttia ja lisää sijainnin koordinaatit.',
+            'Edit this card and add location coordinates.',
+          ),
+          textAlign: TextAlign.center,
+        ),
+      );
     }
     final query = 'mlat=$lat&mlon=$lon';
     final mapUri = Uri.parse('https://www.openstreetmap.org/?$query#map=15/$lat/$lon');
     if (widget.editing || !Plat.isWeb) {
-      return Center(child: FilledButton.icon(
-        key: ValueKey('map-open-${t.id}'),
-        onPressed: widget.editing ? null : () => unawaited(launchUrl(mapUri, mode: LaunchMode.externalApplication)),
-        icon: const Icon(Icons.map_outlined),
-        label: Text(widget.editing
-            ? tx(context, 'Kartta avataan selaimessa sovelluksessa.', 'The map opens in a browser in the app.')
-            : tx(context, 'Avaa kartta', 'Open map')),
-      ));
+      return Center(
+        child: FilledButton.icon(
+          key: ValueKey('map-open-${t.id}'),
+          onPressed: widget.editing ? null : () => unawaited(launchUrl(mapUri, mode: LaunchMode.externalApplication)),
+          icon: const Icon(Icons.map_outlined),
+          label: Text(
+            widget.editing
+                ? tx(context, 'Kartta avataan selaimessa sovelluksessa.', 'The map opens in a browser in the app.')
+                : tx(context, 'Avaa kartta', 'Open map'),
+          ),
+        ),
+      );
     }
     final embed = Uri.https('www.openstreetmap.org', '/export/embed.html', {
       'bbox': '${lon - 0.02},${lat - 0.01},${lon + 0.02},${lat + 0.01}',
@@ -1278,7 +1345,10 @@ class _TileWidgetState extends State<TileWidget> {
     ];
     if (children.isEmpty) {
       return Center(
-        child: Text(tx(context, 'Muokkaa korttia ja valitse tähän laitteita.', 'Edit this card and choose devices to show.'), textAlign: TextAlign.center),
+        child: Text(
+          tx(context, 'Muokkaa korttia ja valitse tähän laitteita.', 'Edit this card and choose devices to show.'),
+          textAlign: TextAlign.center,
+        ),
       );
     }
     final changes = Listenable.merge([for (final item in children) TileRuntime.valueSignal(item.id)]);
@@ -1300,7 +1370,11 @@ class _TileWidgetState extends State<TileWidget> {
                 Text(
                   stateFilter == 'on'
                       ? tx(context, 'Mikään valittu laite ei ole päällä.', 'None of the selected devices are on.')
-                      : tx(context, 'Mikään valittu laite ei ole pois päältä.', 'None of the selected devices are off.'),
+                      : tx(
+                          context,
+                          'Mikään valittu laite ei ole pois päältä.',
+                          'None of the selected devices are off.',
+                        ),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -1318,10 +1392,7 @@ class _TileWidgetState extends State<TileWidget> {
           children: [
             for (final item in visible)
               Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 2),
-                  child: child(item),
-                ),
+                child: Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: child(item)),
               ),
           ],
         );
@@ -1351,7 +1422,10 @@ class _TileWidgetState extends State<TileWidget> {
     final children = _groupChildren();
     if (children.isEmpty) {
       return Center(
-        child: Text(tx(context, 'Muokkaa korttia ja valitse laitteet.', 'Edit this card and choose devices.'), textAlign: TextAlign.center),
+        child: Text(
+          tx(context, 'Muokkaa korttia ja valitse laitteet.', 'Edit this card and choose devices.'),
+          textAlign: TextAlign.center,
+        ),
       );
     }
     return LayoutBuilder(
@@ -1361,7 +1435,10 @@ class _TileWidgetState extends State<TileWidget> {
         final row = Row(
           children: [
             for (final item in children)
-              SizedBox(width: w, child: Padding(padding: const EdgeInsets.all(3), child: _groupChild(item))),
+              SizedBox(
+                width: w,
+                child: Padding(padding: const EdgeInsets.all(3), child: _groupChild(item)),
+              ),
           ],
         );
         return each < 104 ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: row) : row;
@@ -1374,7 +1451,10 @@ class _TileWidgetState extends State<TileWidget> {
     final children = _groupChildren();
     if (children.isEmpty) {
       return Center(
-        child: Text(tx(context, 'Muokkaa korttia ja valitse painikkeet.', 'Edit this card and choose buttons.'), textAlign: TextAlign.center),
+        child: Text(
+          tx(context, 'Muokkaa korttia ja valitse painikkeet.', 'Edit this card and choose buttons.'),
+          textAlign: TextAlign.center,
+        ),
       );
     }
     return LayoutBuilder(
@@ -1418,7 +1498,10 @@ class _TileWidgetState extends State<TileWidget> {
     );
     if (children.isEmpty) {
       return Center(
-        child: Text(tx(context, 'Muokkaa korttia ja lisää tähän kortteja.', 'Edit this card to add cards to the group.'), textAlign: TextAlign.center),
+        child: Text(
+          tx(context, 'Muokkaa korttia ja lisää tähän kortteja.', 'Edit this card to add cards to the group.'),
+          textAlign: TextAlign.center,
+        ),
       );
     }
     return switch (kind) {
@@ -1440,16 +1523,18 @@ class _TileWidgetState extends State<TileWidget> {
         },
       ),
       'vertical_stack' => Column(
-        children: [for (final item in children) Expanded(child: Padding(padding: const EdgeInsets.all(3), child: child(item)))],
+        children: [
+          for (final item in children)
+            Expanded(
+              child: Padding(padding: const EdgeInsets.all(3), child: child(item)),
+            ),
+        ],
       ),
       'entities' => Column(
         children: [
           for (final item in children)
             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
-                child: child(item),
-              ),
+              child: Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: child(item)),
             ),
         ],
       ),
@@ -1485,7 +1570,11 @@ class _TileWidgetState extends State<TileWidget> {
               child: SelectableText.rich(
                 TextSpan(
                   children: _markdownSpans(
-                    line.startsWith('- ') ? '•  ${line.substring(2)}' : line.startsWith('# ') ? line.substring(2) : line,
+                    line.startsWith('- ')
+                        ? '•  ${line.substring(2)}'
+                        : line.startsWith('# ')
+                        ? line.substring(2)
+                        : line,
                     Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontWeight: line.startsWith('# ') ? FontWeight.w600 : FontWeight.normal,
                       fontSize: line.startsWith('# ') ? 18 : null,
@@ -1507,14 +1596,16 @@ class _TileWidgetState extends State<TileWidget> {
       final bold = match.group(1);
       final italic = match.group(2);
       final strike = match.group(3);
-      spans.add(TextSpan(
-        text: bold ?? italic ?? strike ?? '',
-        style: style?.copyWith(
-          fontWeight: bold != null ? FontWeight.bold : null,
-          fontStyle: italic != null ? FontStyle.italic : null,
-          decoration: strike != null ? TextDecoration.lineThrough : null,
+      spans.add(
+        TextSpan(
+          text: bold ?? italic ?? strike ?? '',
+          style: style?.copyWith(
+            fontWeight: bold != null ? FontWeight.bold : null,
+            fontStyle: italic != null ? FontStyle.italic : null,
+            decoration: strike != null ? TextDecoration.lineThrough : null,
+          ),
         ),
-      ));
+      );
       offset = match.end;
     }
     if (offset < text.length) spans.add(TextSpan(text: text.substring(offset), style: style));
@@ -1796,18 +1887,17 @@ class _TileWidgetState extends State<TileWidget> {
     final configuredHome = connection?.settings['bridgeHome'];
     final bridgeLabel = configuredHome is String && configuredHome.isNotEmpty
         ? st.ownBridges.where((b) => b.home == configuredHome).firstOrNull?.name ??
-            tx(context, 'Kotisilta', 'Home bridge')
+              tx(context, 'Kotisilta', 'Home bridge')
         : connection?.settings['viaBridge'] == true
         ? st.remote.paired?.name
         : null;
     final room = widget.dashboard;
-    final canMoveToRoom = !widget.editing &&
+    final canMoveToRoom =
+        !widget.editing &&
         !widget.nested &&
         !(widget.control && st.viewLocked) &&
         room != null &&
-        st.config.dashboards.any(
-          (candidate) => candidate.placeId == room.placeId && candidate.id != room.id,
-        );
+        st.config.dashboards.any((candidate) => candidate.placeId == room.placeId && candidate.id != room.id);
     return Material(
       type: MaterialType.transparency,
       child: InkWell(

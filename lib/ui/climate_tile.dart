@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../devices/climate.dart';
 import '../models/models.dart';
 import 'app_scope.dart';
+import 'tile_visuals.dart' show offImage;
 import 'error_box.dart';
 import 'theme.dart';
 
@@ -138,122 +139,125 @@ class _ClimateTileState extends State<ClimateTile> {
   Future<void> _sheet() => showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
-    builder: (_) => StatefulBuilder(
-      builder: (c, set) {
-        final s = _s;
-        final target = _pending ?? s?.target ?? 21;
-        final text = Theme.of(c).textTheme;
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(t.title, style: text.titleLarge, maxLines: 2, overflow: TextOverflow.ellipsis),
-                const SizedBox(height: 4),
-                Text(
-                  [
-                    '${tx(c, 'Nyt', 'Now')} ${_num(s?.temp)} °C',
-                    if (s?.outdoor != null) '${tx(c, 'Ulkona', 'Outdoor')} ${_num(s!.outdoor)} °C',
-                    if (s?.humidity != null) '${_num(s!.humidity)} %',
-                    if (s != null) climateActivityLabel(c, s.activity),
-                  ].join(' · '),
-                ),
-                const SizedBox(height: 16),
-                Center(
-                  child: Text(
-                    s?.targetKind == 'offset' ? _tgt(target, 'offset') : '${_num(target)} °C',
-                    key: const ValueKey('climate-sheet-target'),
-                    style: text.displaySmall,
-                  ),
-                ),
-                Slider(
-                  key: const ValueKey('climate-slider'),
-                  min: t.min,
-                  max: t.max,
-                  divisions: ((t.max - t.min) / _step).round().clamp(1, 200),
-                  value: target.clamp(t.min, t.max).toDouble(),
-                  label: s?.targetKind == 'offset' ? _tgt(target, 'offset') : '${_num(target)} °C',
-                  onChanged: (v) {
-                    setTarget(v);
-                    set(() {});
-                  },
-                ),
-                if (s != null && s.modes.length > 1) ...[
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      for (final m in s.modes)
-                        ChoiceChip(
-                          key: ValueKey('climate-mode-$m'),
-                          label: Text(climateModeLabel(c, m)),
-                          selected: s.mode == m,
-                          onSelected: (_) async {
-                            final cmd = climateModeCommand(t, m);
-                            if (cmd == null) return;
-                            await AppScope.read(context).runStep(cmd);
-                            s.mode = m;
-                            set(() {});
-                            if (mounted) setState(() {});
-                          },
-                        ),
-                    ],
-                  ),
-                ],
-                if (s != null && s.fans.length > 1) ...[
-                  const SizedBox(height: 12),
-                  Text(tx(c, 'Puhallin', 'Fan'), style: text.labelLarge),
+    builder: (_) => offImage(
+      context,
+      StatefulBuilder(
+        builder: (c, set) {
+          final s = _s;
+          final target = _pending ?? s?.target ?? 21;
+          final text = Theme.of(c).textTheme;
+          return SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(t.title, style: text.titleLarge, maxLines: 2, overflow: TextOverflow.ellipsis),
                   const SizedBox(height: 4),
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      for (final f in s.fans)
-                        ChoiceChip(
-                          key: ValueKey('climate-fan-$f'),
-                          label: Text(climateFanLabel(c, f)),
-                          selected: s.fan == f,
-                          onSelected: (_) async {
-                            final cmd = climateFanCommand(t, f);
-                            if (cmd == null) return;
-                            try {
-                              await AppScope.read(context).runStep(cmd);
-                              s.fan = f;
-                            } catch (e) {
-                              if (mounted) showSnack(context, '${t.title}: ${friendlyText(context, e)}', error: true);
-                            }
-                            set(() {});
-                          },
-                        ),
-                    ],
+                  Text(
+                    [
+                      '${tx(c, 'Nyt', 'Now')} ${_num(s?.temp)} °C',
+                      if (s?.outdoor != null) '${tx(c, 'Ulkona', 'Outdoor')} ${_num(s!.outdoor)} °C',
+                      if (s?.humidity != null) '${_num(s!.humidity)} %',
+                      if (s != null) climateActivityLabel(c, s.activity),
+                    ].join(' · '),
                   ),
-                ],
-                if (s != null && s.power != null && !s.modes.contains('off')) ...[
-                  const SizedBox(height: 8),
-                  SwitchListTile(
-                    key: const ValueKey('climate-power'),
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(tx(c, 'Päällä', 'On')),
-                    value: s.power!,
-                    onChanged: (v) async {
-                      final cmd = climatePowerCommand(t, v);
-                      if (cmd == null) return;
-                      try {
-                        await AppScope.read(context).runStep(cmd);
-                        s.power = v;
-                      } catch (e) {
-                        if (mounted) showSnack(context, '${t.title}: ${friendlyText(context, e)}', error: true);
-                      }
+                  const SizedBox(height: 16),
+                  Center(
+                    child: Text(
+                      s?.targetKind == 'offset' ? _tgt(target, 'offset') : '${_num(target)} °C',
+                      key: const ValueKey('climate-sheet-target'),
+                      style: text.displaySmall,
+                    ),
+                  ),
+                  Slider(
+                    key: const ValueKey('climate-slider'),
+                    min: t.min,
+                    max: t.max,
+                    divisions: ((t.max - t.min) / _step).round().clamp(1, 200),
+                    value: target.clamp(t.min, t.max).toDouble(),
+                    label: s?.targetKind == 'offset' ? _tgt(target, 'offset') : '${_num(target)} °C',
+                    onChanged: (v) {
+                      setTarget(v);
                       set(() {});
                     },
                   ),
+                  if (s != null && s.modes.length > 1) ...[
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final m in s.modes)
+                          ChoiceChip(
+                            key: ValueKey('climate-mode-$m'),
+                            label: Text(climateModeLabel(c, m)),
+                            selected: s.mode == m,
+                            onSelected: (_) async {
+                              final cmd = climateModeCommand(t, m);
+                              if (cmd == null) return;
+                              await AppScope.read(context).runStep(cmd);
+                              s.mode = m;
+                              set(() {});
+                              if (mounted) setState(() {});
+                            },
+                          ),
+                      ],
+                    ),
+                  ],
+                  if (s != null && s.fans.length > 1) ...[
+                    const SizedBox(height: 12),
+                    Text(tx(c, 'Puhallin', 'Fan'), style: text.labelLarge),
+                    const SizedBox(height: 4),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final f in s.fans)
+                          ChoiceChip(
+                            key: ValueKey('climate-fan-$f'),
+                            label: Text(climateFanLabel(c, f)),
+                            selected: s.fan == f,
+                            onSelected: (_) async {
+                              final cmd = climateFanCommand(t, f);
+                              if (cmd == null) return;
+                              try {
+                                await AppScope.read(context).runStep(cmd);
+                                s.fan = f;
+                              } catch (e) {
+                                if (mounted) showSnack(context, '${t.title}: ${friendlyText(context, e)}', error: true);
+                              }
+                              set(() {});
+                            },
+                          ),
+                      ],
+                    ),
+                  ],
+                  if (s != null && s.power != null && !s.modes.contains('off')) ...[
+                    const SizedBox(height: 8),
+                    SwitchListTile(
+                      key: const ValueKey('climate-power'),
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(tx(c, 'Päällä', 'On')),
+                      value: s.power!,
+                      onChanged: (v) async {
+                        final cmd = climatePowerCommand(t, v);
+                        if (cmd == null) return;
+                        try {
+                          await AppScope.read(context).runStep(cmd);
+                          s.power = v;
+                        } catch (e) {
+                          if (mounted) showSnack(context, '${t.title}: ${friendlyText(context, e)}', error: true);
+                        }
+                        set(() {});
+                      },
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     ),
   );
 

@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../ui/tile_grid.dart';
+import '../ui/theme.dart' show contrastRatio, molaplanThemeFromScheme, readableOn;
 
 /// A ready colour palette: one tap changes the whole dashboard's colours.
 class DashPalette {
@@ -31,14 +32,86 @@ class DashPalette {
 }
 
 const dashPalettes = <DashPalette>[
-  DashPalette('night', 'Tumma yö', 'Dark night', true, Color(0xFF7AA2F7), Color(0xFF0B1020), Color(0xFF151C36), Color(0xFF1B2340)),
-  DashPalette('light', 'Vaalea', 'Light', false, Color(0xFF2F6FED), Color(0xFFF4F6FB), Color(0xFFE6ECF8), Color(0xFFFFFFFF)),
-  DashPalette('forest', 'Metsä', 'Forest', true, Color(0xFF5FD38D), Color(0xFF0B1913), Color(0xFF15291F), Color(0xFF1C3328)),
-  DashPalette('sunset', 'Auringonlasku', 'Sunset', true, Color(0xFFFFA14A), Color(0xFF1E1020), Color(0xFF3B1F2C), Color(0xFF3A2431)),
-  DashPalette('ocean', 'Meri', 'Ocean', true, Color(0xFF4FD6E8), Color(0xFF06212C), Color(0xFF0E4A5E), Color(0xFF0F3948)),
-  DashPalette('violet', 'Violetti', 'Violet', true, Color(0xFFB794F6), Color(0xFF150F26), Color(0xFF2A1A4A), Color(0xFF2B2046)),
-  DashPalette('oled', 'Musta (OLED)', 'Black (OLED)', true, Color(0xFFE0E0E0), Color(0xFF000000), Color(0xFF000000), Color(0xFF141414)),
-  DashPalette('paper', 'Paperi', 'Paper', false, Color(0xFFC2571A), Color(0xFFF8F2E8), Color(0xFFF1E7D6), Color(0xFFFFFBF4)),
+  DashPalette(
+    'night',
+    'Tumma yö',
+    'Dark night',
+    true,
+    Color(0xFF7AA2F7),
+    Color(0xFF0B1020),
+    Color(0xFF151C36),
+    Color(0xFF1B2340),
+  ),
+  DashPalette(
+    'light',
+    'Vaalea',
+    'Light',
+    false,
+    Color(0xFF2F6FED),
+    Color(0xFFF4F6FB),
+    Color(0xFFE6ECF8),
+    Color(0xFFFFFFFF),
+  ),
+  DashPalette(
+    'forest',
+    'Metsä',
+    'Forest',
+    true,
+    Color(0xFF5FD38D),
+    Color(0xFF0B1913),
+    Color(0xFF15291F),
+    Color(0xFF1C3328),
+  ),
+  DashPalette(
+    'sunset',
+    'Auringonlasku',
+    'Sunset',
+    true,
+    Color(0xFFFFA14A),
+    Color(0xFF1E1020),
+    Color(0xFF3B1F2C),
+    Color(0xFF3A2431),
+  ),
+  DashPalette(
+    'ocean',
+    'Meri',
+    'Ocean',
+    true,
+    Color(0xFF4FD6E8),
+    Color(0xFF06212C),
+    Color(0xFF0E4A5E),
+    Color(0xFF0F3948),
+  ),
+  DashPalette(
+    'violet',
+    'Violetti',
+    'Violet',
+    true,
+    Color(0xFFB794F6),
+    Color(0xFF150F26),
+    Color(0xFF2A1A4A),
+    Color(0xFF2B2046),
+  ),
+  DashPalette(
+    'oled',
+    'Musta (OLED)',
+    'Black (OLED)',
+    true,
+    Color(0xFFE0E0E0),
+    Color(0xFF000000),
+    Color(0xFF000000),
+    Color(0xFF141414),
+  ),
+  DashPalette(
+    'paper',
+    'Paperi',
+    'Paper',
+    false,
+    Color(0xFFC2571A),
+    Color(0xFFF8F2E8),
+    Color(0xFFF1E7D6),
+    Color(0xFFFFFBF4),
+  ),
 ];
 
 DashPalette? dashPalette(String? id) {
@@ -184,7 +257,12 @@ class DashStyle {
 /// A dashboard's own [DashStyle] (empty = default).
 DashStyle dashStyleOf(Dashboard d) => DashStyle.fromJson(d.style);
 
-Color _onFor(Color c) => c.computeLuminance() > 0.5 ? const Color(0xFF111111) : Colors.white;
+/// Text/icon colour for a fill of [c]: whichever of near-black and white has the better contrast (a
+/// luminance cut-off at 0.5 gave white on mid-tone accents such as #7AA2F7: 2.5:1, t374).
+Color _onFor(Color c) {
+  const ink = Color(0xFF111111);
+  return contrastRatio(ink, c) >= contrastRatio(Colors.white, c) ? ink : Colors.white;
+}
 
 /// The theme the cards of a dashboard are drawn with.
 ThemeData dashTheme(ThemeData base, DashStyle s) {
@@ -204,6 +282,11 @@ ThemeData dashTheme(ThemeData base, DashStyle s) {
   }
   final dark = cs.brightness == Brightness.dark;
   final ink = dark ? Colors.white : Colors.black;
+  // t374: the accent is used as text (text buttons, links) on the dialog/sheet surface and carries the
+  // label of filled buttons: pull it to AA (4.5:1) on that surface, then pick the better label colour.
+  final accentSurface = Color.alphaBlend(ink.withValues(alpha: 0.05), cardBase);
+  final readablePrimary = readableOn(cs.primary, accentSurface);
+  if (readablePrimary != cs.primary) cs = cs.copyWith(primary: readablePrimary, onPrimary: _onFor(readablePrimary));
   late final Color card;
   var side = BorderSide.none;
   switch (s.card) {
@@ -223,16 +306,32 @@ ThemeData dashTheme(ThemeData base, DashStyle s) {
       ? Color.alphaBlend(ink.withValues(alpha: a), card)
       : ink.withValues(alpha: dark ? 0.06 + a : 0.04 + a);
   cs = cs.copyWith(
-    surfaceContainerLowest: s.card == 'flat' || s.card == 'accent' ? Color.alphaBlend(ink.withValues(alpha: 0.0), card) : card,
+    surfaceContainerLowest: s.card == 'flat' || s.card == 'accent'
+        ? Color.alphaBlend(ink.withValues(alpha: 0.0), card)
+        : card,
     surfaceContainerLow: card,
     surfaceContainer: card,
     surfaceContainerHigh: lift(0.05),
     surfaceContainerHighest: lift(0.09),
   );
-  return base.copyWith(
+  // t374: sheets, dialogs, menus, snackbars and chips opened from a room inherit this theme. Their
+  // component themes are rebuilt from the room's colour scheme (with opaque surfaces – the card
+  // surfaces above can be translucent), so the text colour and the surface always belong together.
+  final surfaces = cs.copyWith(
+    surfaceContainerLowest: cardBase,
+    surfaceContainerLow: cardBase,
+    surfaceContainer: cardBase,
+    surfaceContainerHigh: Color.alphaBlend(ink.withValues(alpha: 0.05), cardBase),
+    surfaceContainerHighest: Color.alphaBlend(ink.withValues(alpha: 0.09), cardBase),
+  );
+  final parts = molaplanThemeFromScheme(surfaces, background: p?.bg1 ?? base.scaffoldBackgroundColor);
+  // `parts` carries the legacy colours too (canvasColor, cardColor, dividerColor …): ThemeData.copyWith
+  // keeps those from the old scheme, and a chip's Material is painted with canvasColor.
+  return parts.copyWith(
     colorScheme: cs,
     textTheme: base.textTheme.apply(bodyColor: cs.onSurface, displayColor: cs.onSurface),
     iconTheme: IconThemeData(color: cs.onSurface),
+    extensions: base.extensions.values,
     cardTheme: CardThemeData(
       color: card,
       elevation: 0,
@@ -266,8 +365,7 @@ class DashStyled extends StatelessWidget {
 
 extension on DashStyle {
   /// Any visual change (placement alone needs no theme).
-  bool get hasLook =>
-      palette != null || card != 'flat' || radius != 20 || fontScale != 1 || accent != null;
+  bool get hasLook => palette != null || card != 'flat' || radius != 20 || fontScale != 1 || accent != null;
 }
 
 /// The background of a dashboard: the palette's (gradient) colours or the user's own.
