@@ -190,6 +190,9 @@ abstract class DeviceProvider {
   /// t298u: needs a technical middleman (MQTT broker, Z-Wave JS server): shown in simple mode only
   /// when the user searches (e.g. "aqara"), always in advanced mode.
   bool get advanced => false;
+
+  /// t373u: oldest Molaplan version that can run this device type on a home bridge ('' = any).
+  String get minBridgeVersion => '';
   ProviderKind get kind => ProviderKind.local;
   PairMode get pairMode;
   List<String> get mdnsTypes => const [];
@@ -281,6 +284,11 @@ bool isNetError(Object e) {
 /// Turns a driver error into a problem a beginner can act on.
 AddDeviceError explain(Object e, {bool havePassword = false}) {
   if (e is AddDeviceError) return e;
+  if (e is AddRouteFailure) {
+    if (e.bridgeOutdated) return AddDeviceError(AddProblem.bridgeOld, e.message);
+    final inner = explain(e.local ?? e.bridge ?? e.message, havePassword: havePassword);
+    return AddDeviceError(inner.problem, e.message);
+  }
   final s = e.toString();
   if (e is DeviceNoUsableReply || s.contains('Laitteeseen saatiin yhteys') || s.contains('Connected to the device (port')) {
     return AddDeviceError(AddProblem.badResponse, s); // also when it came back from a home bridge as 'remote: …'

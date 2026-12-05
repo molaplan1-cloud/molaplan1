@@ -6,6 +6,7 @@ import 'package:cryptography/cryptography.dart';
 
 import '../core/net_fallback.dart';
 import '../state/stores.dart';
+import '../version.dart';
 import 'e2e.dart';
 import '../automation/host.dart';
 import '../automation/runner.dart';
@@ -973,7 +974,7 @@ class BridgeCore {
         return {
           'id': id,
           'ok': true,
-          'v': {'v': remoteProtocolVersion},
+          'v': {'v': remoteProtocolVersion, 'app': appVersion},
         };
       case 's_config':
         return {

@@ -18,6 +18,9 @@ import 'midea_lan.dart';
 import '../tuya/tuya_discovery.dart';
 
 class HeatPumpProvider extends DeviceProvider {
+  @override
+  String get minBridgeVersion => brand == 'mhi' ? '0.20.65' : '';
+
   HeatPumpProvider({
     required this.id,
     required this.brand,

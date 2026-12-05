@@ -8,6 +8,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../devices/find.dart';
+import '../drivers/registry.dart' show createDriver;
+import '../remote/protocol.dart' show RemoteDeviceError, RemoteUnavailable;
+import '../remote/route_blame.dart';
 import '../devices/registry.dart';
 import '../devices/rtsp_catalog.dart';
 import '../models/models.dart';
@@ -319,6 +322,25 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
         final home = picked?.bridgeHome ?? st.place(widget.dashboard?.placeId)?.bridgeHome;
         if (home != null) connection.settings['bridgeHome'] = home;
         if (picked?.viaBridge == true) connection.settings['viaBridge'] = true;
+        // t373u: with a bridge in play, probe this device's own LAN first when the address is on it,
+        // and label anything that comes back from the bridge (name + app version).
+        final bridgeHome = home ?? st.remote.paired?.home;
+        final addr = hostOf('${connection.settings['address'] ?? ''}');
+        final ownLan = isIPv4(addr) && locals.isNotEmpty && sameSubnet(addr, locals);
+        final viaOnly = picked?.viaBridge == true;
+        if (!Plat.isWeb &&
+            connection.type != 'camera' &&
+            st.remote.isPaired &&
+            (viaOnly || ownLan)) {
+          return LocalFirstDriver(
+            createDriver(connection),
+            st.remote.router,
+            bridgeHome: bridgeHome,
+            bridgeName: st.ownBridges.where((b) => b.home == bridgeHome).firstOrNull?.name ?? st.remote.paired?.name ?? '',
+            minBridgeVersion: p.minBridgeVersion,
+            skipLocal: viaOnly,
+          );
+        }
         return st.remote.router.wrap(connection);
       },
       lang: st.lang,
@@ -361,8 +383,18 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
       if (canSearchBridge && widget.finder == null)
         findViaBridge(st.remote.router, p, bridgeHome: bridgeHome).then(bridgeRes.addAll).catchError((
           Object e,
-        ) {
-          bridgeErr = explain(e);
+        ) async {
+          bridgeErr = explain(
+            e is RemoteDeviceError || e is RemoteUnavailable
+                ? await blameBridge(
+                    st.remote.router,
+                    bridgeError: e,
+                    bridgeHome: bridgeHome,
+                    bridgeName: st.ownBridges.where((b) => b.home == bridgeHome).firstOrNull?.name ?? '',
+                    minBridgeVersion: p.minBridgeVersion,
+                  )
+                : e,
+          );
         }),
     ]);
     if (!mounted) return;
@@ -532,6 +564,11 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
           widget.locals == null &&
           (await localIPv4s()).isEmpty) {
         throw AddDeviceError(AddProblem.noNetwork);
+      }
+      if (locals.isEmpty && !cloud && st.remote.isPaired) {
+        try {
+          locals = await (widget.locals ?? localIPv4s)();
+        } catch (_) {}
       }
       final ctx = _ctx();
       if (p.pairMode == PairMode.button && !p.isPaired(creds)) {
@@ -1312,6 +1349,10 @@ class _AddDeviceWizardState extends State<AddDeviceWizard> {
       address: cloud ? '' : c.address,
       ports: _triedPorts(e.detail),
     );
+    if (e.problem == AddProblem.bridgeOld &&
+        (e.detail.startsWith('Kotisilta ') || e.detail.startsWith('The home bridge '))) {
+      body = e.detail.split('\n').first; // t373u: names the bridge and its version
+    }
     final st = AppScope.read(context);
     final login =
         e.problem == AddProblem.needsPassword ||

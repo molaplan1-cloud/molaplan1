@@ -15,6 +15,7 @@ import '../drivers/driver.dart';
 import '../devices/rtsp_still.dart';
 import '../drivers/registry.dart';
 import '../models/models.dart';
+import '../version.dart';
 import 'e2e.dart';
 import 'protocol.dart';
 
@@ -148,7 +149,7 @@ class RemoteExecutor {
     final op = r['op'];
     switch (op) {
       case 'ping':
-        return {'v': remoteProtocolVersion};
+        return {'v': remoteProtocolVersion, 'app': appVersion};
       case 'config':
         return configProvider?.call();
       case 'discover':

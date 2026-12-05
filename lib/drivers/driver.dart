@@ -20,6 +20,28 @@ class DeviceNoUsableReply extends DriverException {
   DeviceNoUsableReply(super.message);
 }
 
+/// t373u: the add wizard tried this device's own network and then the home bridge, and both failed
+/// (or only the bridge could be asked). Keeps both errors apart so the bridge's text is never
+/// shown as if it came from this device. [message] = a human line (when the bridge is out of date)
+/// plus both technical errors.
+class AddRouteFailure extends DriverException {
+  AddRouteFailure(
+    super.message, {
+    this.local,
+    this.bridge,
+    this.bridgeName = '',
+    this.bridgeVersion,
+    this.bridgeOutdated = false,
+  });
+  final Object? local;
+  final Object? bridge;
+  final String bridgeName;
+
+  /// null = the bridge could not be asked; '' = it does not report a version (older than v0.20.66).
+  final String? bridgeVersion;
+  final bool bridgeOutdated;
+}
+
 /// t235u: the command was published but no (matching) reply came in time.
 class NtfyNoReply extends DriverException {
   NtfyNoReply(super.message);
