@@ -37,7 +37,7 @@ class AddRouteFailure extends DriverException {
   final Object? bridge;
   final String bridgeName;
 
-  /// null = the bridge could not be asked; '' = it does not report a version (older than v0.20.66).
+  /// null = the bridge could not be asked; '' = it does not report a version (older than v0.20.67).
   final String? bridgeVersion;
   final bool bridgeOutdated;
 }

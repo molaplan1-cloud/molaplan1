@@ -99,7 +99,7 @@ void main() {
     'local unreachable + old bridge returning the old https error: "Kotisilta … vanha versio", both errors kept',
     () async {
       final b = _Bridge((op) {
-        if (op == 'ping') return {'v': 1}; // no 'app' = older than v0.20.66
+        if (op == 'ping') return {'v': 1}; // no 'app' = older than v0.20.67
         throw RemoteDeviceError(oldMhiError);
       });
       final l = _Local(() async => throw const SocketException('Connection timed out'));

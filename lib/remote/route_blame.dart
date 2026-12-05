@@ -25,7 +25,7 @@ int compareVersions(String a, String b) {
   return 0;
 }
 
-/// The app version a bridge reports in `ping` (since v0.20.66): the version, '' when the bridge
+/// The app version a bridge reports in `ping` (since v0.20.67): the version, '' when the bridge
 /// does not report one (older), null when it could not be asked.
 Future<String?> bridgeAppVersion(RemoteRouter router, {String? bridgeHome}) async {
   try {
@@ -62,7 +62,7 @@ Future<AddRouteFailure> blameBridge(
   final verText = ver == null
       ? dtx('versio tuntematon', 'version unknown')
       : ver.isEmpty
-      ? dtx('vanhempi kuin v0.20.66, ei ilmoita versiota', 'older than v0.20.66, reports no version')
+      ? dtx('vanhempi kuin v0.20.67, ei ilmoita versiota', 'older than v0.20.67, reports no version')
       : 'v$ver';
   final outdated =
       bridgeError is RemoteDeviceError &&

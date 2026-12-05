@@ -200,7 +200,7 @@ void main() {
     );
     expect(asked, 'Tabletti');
     final client = RemoteClient(paired);
-    expect(await client.call('ping'), {'v': 1});
+    expect(await client.call('ping'), {'v': 1, 'app': appVersion});
     // The code is single use.
     await expectLater(pairWithHome(relay: relay!, code: w.code, deviceName: 'Y'), throwsA(isA<PairingFailed>()));
     await client.dispose();
