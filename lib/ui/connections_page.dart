@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../templates/device_templates.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -190,6 +192,45 @@ class _ConnectionEditorState extends State<ConnectionEditor> {
       applyHaFieldsToSettings(out.settings, activeUrl: '${out.settings['baseUrl'] ?? ''}');
     }
     return out;
+  }
+
+  bool _releasing = false;
+  String? _releaseNote;
+
+  /// R784: frees the one account slot Molaplan itself holds on a Mitsubishi Heavy module. Never
+  /// touches the Smart M-Air phone accounts (the module cannot list them). testaamatta laitteella.
+  Future<void> _releaseMhiAccount() async {
+    final app = AppScope.read(context);
+    final saved = app.config.connections.firstWhere((e) => e.id == c.id);
+    final ok = await confirmDialog(
+      context,
+      tx(context, 'Poistetaanko Molaplanin käyttäjä laitteesta?', 'Remove Molaplan\'s user from the unit?'),
+      tx(
+        context,
+        'Vain Molaplanin oma käyttäjä poistetaan ja yksi paikka vapautuu. Smart M-Air -sovelluksen puhelimia ei poisteta. '
+            'Poiston jälkeen Molaplan ei voi säätää laitetta (vain lukea), kunnes se rekisteröityy uudelleen ensimmäisellä säädöllä.',
+        'Only Molaplan\'s own user is removed and one slot is freed. Phones in the Smart M-Air app are not touched. '
+            'Afterwards Molaplan can only read the unit until it registers again with the first control.',
+      ),
+      ok: tx(context, 'Poista', 'Remove'),
+    );
+    if (!ok || !mounted) return;
+    setState(() {
+      _releasing = true;
+      _releaseNote = null;
+      _result = null;
+      _error = null;
+    });
+    final d = app.remote.router.wrap(saved);
+    try {
+      final r = await d.send({'hp': 'set', 'field': 'release_account'}).timeout(const Duration(seconds: 20));
+      if (mounted) setState(() => _releaseNote = '$r');
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    } finally {
+      unawaited(d.dispose());
+      if (mounted) setState(() => _releasing = false);
+    }
   }
 
   Future<void> _test() async {
@@ -437,6 +478,23 @@ class _ConnectionEditorState extends State<ConnectionEditor> {
                     icon: const Icon(Icons.upload_file),
                     label: Text(tx(context, 'Tuo pumpun rekisterilista (CSV)', 'Import the pump\'s register list (CSV)')),
                   ),
+                ),
+              if (c.type == 'heatpump' &&
+                  '${values['brand'] ?? ''}' == 'mhi' &&
+                  st.config.connections.any((e) => e.id == c.id))
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: OutlinedButton.icon(
+                    key: const ValueKey('mhi-release-account'),
+                    onPressed: _releasing ? null : _releaseMhiAccount,
+                    icon: const Icon(Icons.person_remove_outlined),
+                    label: Text(tx(context, 'Poista Molaplanin käyttäjä laitteesta', 'Remove Molaplan\'s user from the unit')),
+                  ),
+                ),
+              if (_releaseNote != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: SuccessBox(text: _releaseNote!),
                 ),
               if (_result != null)
                 Padding(

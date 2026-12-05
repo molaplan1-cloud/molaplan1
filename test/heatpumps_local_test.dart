@@ -8,7 +8,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:molaplan/heatpumps/daikin.dart';
 import 'package:molaplan/heatpumps/gshp_modbus.dart';
+import 'package:molaplan/heatpumps/hp_driver.dart';
 import 'package:molaplan/heatpumps/hp_model.dart';
+import 'package:molaplan/heatpumps/hp_providers.dart';
 import 'package:molaplan/devices/provider.dart';
 import 'package:molaplan/drivers/driver.dart';
 import 'package:molaplan/heatpumps/mhi_http.dart';
@@ -70,8 +72,12 @@ class MockDaikin {
 
 /// Mock MHI WF-RAC module on a loopback port.
 class MockMhi {
-  MockMhi({this.malformedInfo = false});
+  MockMhi({this.malformedInfo = false, this.phones = 0});
   final bool malformedInfo;
+
+  /// Slots already taken by Smart M-Air phones (the module has four).
+  final int phones;
+  final ids = <String>{};
   late HttpServer server;
   final stat = MhiStat()
     ..operation = true
@@ -101,12 +107,33 @@ class MockMhi {
           }
           out = {'result': 0, 'contents': {'airconId': 'aa11bb22cc33', 'macAddress': '0011223344', 'firmType': 'WF-RAC'}};
         case 'updateAccountInfo':
-          registered = true;
-          out = {'result': 0};
+          final acc = '${(b['contents'] as Map)['accountId']}';
+          if (!ids.contains(acc) && ids.length + phones >= 4) {
+            out = {'result': 2}; // table full: the new client is refused
+          } else {
+            ids.add(acc);
+            registered = true;
+            out = {'result': 0};
+          }
+        case 'deleteAccountInfo':
+          final acc = '${(b['contents'] as Map)['accountId']}';
+          if (ids.remove(acc)) {
+            registered = ids.isNotEmpty;
+            out = {'result': 0};
+          } else {
+            out = {'result': 2};
+          }
         case 'getAirconStat':
-          out = {'result': 0, 'contents': {'airconId': 'aa11bb22cc33', 'airconStat': mhiFakeModuleFrame(stat, indoorRaw: 140, outdoorRaw: 100)}};
+          out = {
+            'result': 0,
+            'contents': {
+              'airconId': 'aa11bb22cc33',
+              'numOfAccount': ids.length + phones,
+              'airconStat': mhiFakeModuleFrame(stat, indoorRaw: 140, outdoorRaw: 100),
+            },
+          };
         case 'setAirconStat':
-          if (!registered) {
+          if (!ids.contains(b['operatorId'])) {
             out = {'result': 2};
           } else {
             final s = mhiDecode('${(b['contents'] as Map)['airconStat']}');
@@ -318,21 +345,18 @@ void main() {
       expect(d.outdoorTemp, inInclusiveRange(-30, 40));
     });
 
-    test('units, state; first set registers the app (result 2) and retries', () async {
+    test('units, state and add only READ; the first set registers the stable id once (R784)', () async {
       final mock = MockMhi();
       await mock.start();
       addTearDown(mock.stop);
-      final b = MhiWfRacBackend({
-        'address': '127.0.0.1',
-        'port': '${mock.server.port}',
-        'operatorId': mhiNewId(16),
-        'deviceId': mhiNewId(8),
-      }, http.Client());
+      // What the wizard stores now: no operatorId / deviceId at all.
+      final b = MhiWfRacBackend({'address': '127.0.0.1', 'port': '${mock.server.port}'}, http.Client());
       final u = await b.units();
       expect(u.single.id, 'aa11bb22cc33');
-      expect(mock.commands.where((c) => c == 'updateAccountInfo'), hasLength(1),
-          reason: 'register the operator during setup, like Home Assistant wf-rac');
+      expect(mock.commands, isNot(contains('updateAccountInfo')), reason: 'adding / probing / testing never registers');
+      expect(await b.test(), startsWith('OK'));
       final st = await b.state(u.single);
+      expect(mock.commands, isNot(contains('updateAccountInfo')));
       expect(st.power, isTrue);
       expect(st.mode, 'heat');
       expect(st.target, 21);
@@ -346,12 +370,111 @@ void main() {
       expect(mock.stat.mode, 2); // untouched
       final reg = mock.bodies.firstWhere((b) => b['command'] == 'updateAccountInfo');
       expect((reg['contents'] as Map)['airconId'], 'aa11bb22cc33');
+      expect((reg['contents'] as Map)['accountId'], mhiOperatorIdFor('aa11bb22cc33'));
       await b.apply(u.single, st, HpChange(mode: 'cool'));
       expect(mock.stat.mode, 1);
       await b.apply(u.single, st, HpChange(mode: 'off'));
       expect(mock.stat.operation, isFalse);
       expect(mock.commands.where((c) => c == 'updateAccountInfo'), hasLength(1));
     });
+
+    test('the operator id is stable: same on a second backend (PC vs bridge) and across retries', () async {
+      final mock = MockMhi();
+      await mock.start();
+      addTearDown(mock.stop);
+      final cfg = {'address': '127.0.0.1', 'port': '${mock.server.port}'};
+      for (var i = 0; i < 6; i++) {
+        // six fresh add attempts / fresh drivers, each writing
+        final b = MhiWfRacBackend(Map.of(cfg), http.Client());
+        final u = await b.units();
+        await b.apply(u.single, await b.state(u.single), HpChange(target: 20.0 + i));
+      }
+      expect(mock.ids, {mhiOperatorIdFor('aa11bb22cc33')}, reason: 'one slot, however many tries');
+      final setBodies = mock.bodies.where((b) => b['command'] == 'setAirconStat');
+      expect({for (final b in setBodies) b['operatorId']}, {mhiOperatorIdFor('aa11bb22cc33')});
+      expect({for (final b in setBodies) b['deviceId']}, {mhiDeviceIdFor('aa11bb22cc33')});
+      expect(mhiOperatorIdFor('AA11BB22CC33'), mhiOperatorIdFor('aa11bb22cc33'));
+      expect(mhiOperatorIdFor('aa11bb22cc33'), isNot(mhiOperatorIdFor('aa11bb22cc34')));
+      expect(mhiOperatorIdFor('aa11bb22cc33').length, lessThanOrEqualTo(36));
+      expect(mhiDeviceIdFor('aa11bb22cc33').length, lessThanOrEqualTo(36));
+    });
+
+    test('a stored (older, random) operatorId is kept – nothing re-registers under a new id', () async {
+      final mock = MockMhi();
+      await mock.start();
+      addTearDown(mock.stop);
+      final b = MhiWfRacBackend({
+        'address': '127.0.0.1',
+        'port': '${mock.server.port}',
+        'operatorId': 'legacyoperator0123456789abcdef01',
+        'deviceId': 'legacydev01234567',
+      }, http.Client());
+      final u = await b.units();
+      await b.apply(u.single, await b.state(u.single), HpChange(target: 23));
+      expect(mock.ids, {'legacyoperator0123456789abcdef01'});
+    });
+
+    test('full account table: the add still works (read-only); the first set explains how to free a slot', () async {
+      final mock = MockMhi(phones: 4);
+      await mock.start();
+      addTearDown(mock.stop);
+      final b = MhiWfRacBackend({'address': '127.0.0.1', 'port': '${mock.server.port}'}, http.Client());
+      final u = await b.units();
+      final st = await b.state(u.single);
+      expect(st.target, 21, reason: 'reading needs no slot');
+      expect(b.accountsInUse, 4);
+      try {
+        await b.apply(u.single, st, HpChange(target: 24));
+        fail('expected the table-full error');
+      } catch (e) {
+        final m = e.toString();
+        expect(m, contains('4/4'));
+        expect(m, contains('Smart M-Air'));
+        expect(m, contains('nollauspainiketta'));
+        expect(m, contains('vähintään 3 sekuntia'));
+      }
+      expect(mock.stat.presetTemp, 21, reason: 'nothing was changed');
+      expect(mock.ids, isEmpty);
+    });
+
+    test('releaseAccount deletes only Molaplan\'s own id, never a phone', () async {
+      final mock = MockMhi(phones: 3);
+      await mock.start();
+      addTearDown(mock.stop);
+      final b = MhiWfRacBackend({'address': '127.0.0.1', 'port': '${mock.server.port}'}, http.Client());
+      final u = await b.units();
+      await b.apply(u.single, await b.state(u.single), HpChange(target: 22));
+      expect(mock.ids, hasLength(1));
+      await b.state(u.single);
+      expect(b.accountsInUse, 4);
+      await b.releaseAccount();
+      expect(mock.ids, isEmpty);
+      await b.state(u.single);
+      expect(b.accountsInUse, 3, reason: 'the three phones are still there');
+      final del = mock.bodies.where((x) => x['command'] == 'deleteAccountInfo').toList();
+      expect(del, hasLength(1));
+      expect((del.single['contents'] as Map)['accountId'], mhiOperatorIdFor('aa11bb22cc33'));
+      // releasing again: the unit says it does not know the id – surfaced, nothing else touched
+      await expectLater(b.releaseAccount(), throwsA(isA<DriverException>()));
+    });
+
+    test('wizard connect(): several attempts register nothing and store the same derived ids', () async {
+      final mock = MockMhi(phones: 4); // even a full table does not stop adding
+      await mock.start();
+      addTearDown(mock.stop);
+      final p = heatPumpProviders.firstWhere((p) => p.brand == 'mhi');
+      for (var i = 0; i < 6; i++) {
+        final cand = Candidate(provider: p.id, address: '127.0.0.1:${mock.server.port}', id: 'x', name: 'x');
+        final r = await p.connect(AddContext(driver: HeatPumpDriver.new), cand, const {});
+        expect(r.connection.settings['operatorId'], mhiOperatorIdFor('aa11bb22cc33'), reason: 'derived from the unit, never random');
+        expect(r.connection.settings['deviceId'], mhiDeviceIdFor('aa11bb22cc33'));
+        expect(r.items, isNotEmpty);
+      }
+      expect(mock.commands, isNot(contains('updateAccountInfo')));
+      expect(mock.commands, isNot(contains('deleteAccountInfo')));
+      expect(mock.ids, isEmpty);
+    });
+
     test('tolerates the real module\'s malformed getDeviceInfo JSON and a typical getAirconStat', () {
       final info = mhiParseJson(mhiRealGetDeviceInfoBody);
       expect(info['result'], 0);
@@ -406,8 +529,6 @@ void main() {
       final b = MhiWfRacBackend({
         'address': '127.0.0.1',
         'port': '${mock.server.port}',
-        'operatorId': mhiNewId(16),
-        'deviceId': mhiNewId(8),
       }, http.Client());
       final unit = HpUnit(id: 'aa11bb22cc33', name: 'Mitsubishi Heavy');
       final st = await b.state(unit);

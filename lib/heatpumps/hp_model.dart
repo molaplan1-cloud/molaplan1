@@ -161,6 +161,10 @@ abstract class HpBackend {
   /// Applies [c] and returns the new state if the device sent it back (else null → re-read).
   Future<HpState?> apply(HpUnit unit, HpState current, HpChange c);
 
+  /// Removes Molaplan's own registration from the device (only MHI WF-RAC has one).
+  Future<String> releaseAccount() async =>
+      throw DriverException(dtx('Tämä laite ei käytä käyttäjärekisteröintiä.', 'This device does not use a user registration.'));
+
   Future<String> test() async {
     final u = await units();
     if (u.isEmpty) throw DriverException(dtx('Ei laitteita', 'No units found'));

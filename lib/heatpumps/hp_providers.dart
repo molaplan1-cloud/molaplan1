@@ -90,7 +90,6 @@ class HeatPumpProvider extends DeviceProvider {
       // WF-RAC adapters may not announce _beaver._tcp on every router. Probe the
       // documented local API port as a fallback, then verify the MHI response so
       // an unrelated service on 51443 is not shown as a heat pump.
-      final operatorId = mhiNewId(16), deviceId = mhiNewId(8);
       var apiPortResponders = 0;
       final responseErrors = <String>{};
       final found = await scanSubnet<Candidate>(
@@ -114,8 +113,8 @@ class HeatPumpProvider extends DeviceProvider {
               {
                 'apiVer': '1.0',
                 'command': 'getDeviceInfo',
-                'deviceId': deviceId,
-                'operatorId': operatorId,
+                'deviceId': mhiProbeId,
+                'operatorId': mhiProbeId,
                 'timestamp': DateTime.now().millisecondsSinceEpoch ~/ 1000,
               },
               connectTimeout: const Duration(seconds: 3),
@@ -181,8 +180,8 @@ class HeatPumpProvider extends DeviceProvider {
       }
     }
     if (brand == 'mhi') {
-      set['operatorId'] ??= mhiNewId(16);
-      set['deviceId'] ??= mhiNewId(8);
+      // R784: no random operatorId/deviceId. connect() stores one derived from the unit's airconId
+      // (stable across retries, installs and bridges); it is registered only when a write needs it.
       set['timezone'] ??= 'UTC';
     }
     if (brand == 'daikin' && (sec['key'] ?? '').isNotEmpty) {
@@ -223,6 +222,12 @@ class HeatPumpProvider extends DeviceProvider {
       }
       if (units.isEmpty) throw AddDeviceError(AddProblem.nothingToAdd, 'units');
       final us = [for (final u in units) HpUnit.fromJson(u as Map)];
+      if (brand == 'mhi' && us.isNotEmpty) {
+        // R784: store the stable ids (derived from the unit, identical to what the backend would
+        // derive) so every device and every bridge version uses the very same operator.
+        conn.settings['operatorId'] = mhiOperatorIdFor(us.first.id);
+        conn.settings['deviceId'] = mhiDeviceIdFor(us.first.id);
+      }
       final states = <String, HpState>{};
       for (final u in us) {
         try {

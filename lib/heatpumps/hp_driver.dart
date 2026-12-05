@@ -351,13 +351,14 @@ class HeatPumpDriver extends Driver {
         'Mitä asetetaan',
         'What to set',
         kind: FieldKind.choice,
-        options: ['target', 'power', 'mode', 'fan', 'extra'],
+        options: ['target', 'power', 'mode', 'fan', 'extra', 'release_account'],
         optionLabels: {
           'extra': ('Muu asetus (key)', 'Other setting (key)'),
           'target': ('Asetusarvo', 'Setpoint'),
           'power': ('Virta', 'Power'),
           'mode': ('Tila', 'Mode'),
           'fan': ('Puhallin', 'Fan'),
+          'release_account': ('Poista Molaplanin käyttäjä laitteesta (MHI)', 'Remove Molaplan\'s user from the unit (MHI)'),
         },
         defaultValue: 'target',
         helpFi: 'Asetusarvo, virta, tila tai puhallin.',
@@ -443,8 +444,10 @@ class HeatPumpDriver extends Driver {
 
   @override
   Future<Object?> send(Map<String, dynamic> spec, {Object? value}) async {
-    final u = await _unit(spec);
     final field = '${spec['field'] ?? 'target'}';
+    // R784: connection-page action "Poista Molaplanin käyttäjä laitteesta" (MHI WF-RAC only).
+    if (field == 'release_account') return backend.releaseAccount();
+    final u = await _unit(spec);
     final raw = spec['value'] == null || '${spec['value']}' == '{{value}}' ? value : spec['value'];
     final ch = HpChange();
     switch (field) {

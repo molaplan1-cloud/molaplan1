@@ -11,7 +11,7 @@ mock API built to the documentation (`test/heatpumps_*_test.dart`). Please repor
 | Brand | How | Local / cloud | Source | Test |
 |---|---|---|---|---|
 | Daikin (BRP069A/B, BRP072C, Airbase BRP15B61) | HTTP `key=value` API, HTTPS + key for BRP072C, `/skyfi` for Airbase; UDP discovery on 30050 | Local | Community-documented API; pydaikin (GPL) read only | Mock adapter (HTTP server), UDP responder |
-| Mitsubishi Heavy (Smart M-Air, WF-RAC) | Plain HTTP JSON on port 51443 over a raw TCP socket (single-write request with Content-Length, tolerant reply reader, no HTTPS, R781); base64 state frame + CRC-16; app registers itself in the module (updateAccountInfo) at setup; replies may need a stray `"apiVer"` key repaired (R779); mDNS `_beaver._tcp` | Local | pywfrac (MIT) | CRC check value, frame round trip, mock module |
+| Mitsubishi Heavy (Smart M-Air, WF-RAC) | Plain HTTP JSON on port 51443 over a raw TCP socket (single-write request with Content-Length, tolerant reply reader, no HTTPS, R781); base64 state frame + CRC-16; adding / testing / polling only read; the app registers itself in the module (updateAccountInfo) only when the first write needs it, with a stable id derived from the unit (R784); replies may need a stray `"apiVer"` key repaired (R779); mDNS `_beaver._tcp` | Local | pywfrac (MIT) | CRC check value, frame round trip, mock module |
 | Mitsubishi Electric (MELCloud, ATA + Ecodan ATW) | MELCloud REST (ClientLogin, ListDevices, Device/Get, SetAta/SetAtw) | Cloud | pymelcloud (MIT) | Mock API (re-login, flags) |
 | Toshiba (Home AC Control) | REST login/state + Azure IoT Hub MQTT (TLS 8883) for commands | Cloud | Toshiba-AC-control (Apache-2.0) | Mock REST + in-test MQTT broker |
 | Samsung (SmartThings) | Official SmartThings REST, personal access token | Cloud | SmartThings public API docs | Mock API |
@@ -26,6 +26,27 @@ mock API built to the documentation (`test/heatpumps_*_test.dart`). Please repor
 | Inventor Control (Tuya white-label) | Tuya LAN 3.3 / 3.4 / 3.5, local key via own Tuya developer project; classic + "legend" data-point profiles | Local | tuya-local (MIT) | Fake Tuya device |
 | Inventor air-to-water (monoblock, hydro modules) | Modbus via RS-485→TCP converter on the wired controller port; DHW, flow water, setpoints | Local | Inventor wired-controller manual | Modbus simulator |
 | Any brand without Wi-Fi | IR blaster (Tasmota IRhvac / ESPHome, e.g. Athom IR & RF): full state each time; **Opeta uusi komento** learns extra remote buttons (IR and RF433) | Local | Existing (R054, R192) | Existing IR tests |
+
+## Mitsubishi Heavy: the module's four account slots (R784, testaamatta laitteella)
+- The WF-RAC module stores **four** operator ids. It never frees one itself and never replaces an
+  old one: a full table refuses the new client (`updateAccountInfo` result 2). Reading
+  (`getDeviceInfo`, `getAirconStat`) works without a slot; writing needs one. Source: the
+  community Home Assistant integration (jeatheak/Mitsubishi-WF-RAC-Integration, module reference
+  §2.5).
+- Molaplan uses **one** id per unit: `mpl-` + the first 24 hex digits of SHA-256 of the airconId
+  (device id likewise, 12 digits). It is the same on every PC, phone and home bridge and across
+  retries, so it never uses up more than one slot; re-registering it costs nothing. Add, scan,
+  "Testaa yhteys" and polling never register; the first write that the module refuses (result 2)
+  registers once and retries.
+- A full table: remove the unit in the Smart M-Air app on a phone that is no longer needed (each
+  account removes only itself; phones sharing one account use one slot), or reset the module (reset
+  button ≥ 3 s per the manual – clears every slot **and** the Wi-Fi settings) and set it up again
+  with Smart M-Air. `numOfAccount` (slots in use) is shown in the message when known.
+- The connection page has **Poista Molaplanin käyttäjä laitteesta**: `deleteAccountInfo` with
+  Molaplan's own id only. The module cannot list the ids, so phone accounts (and ids left by older
+  Molaplan versions' failed attempts) can't be named and are never touched.
+- Not built: account management V2 (firmware from 30 Nov 2026: apiVer 2.0, the unit's MAC as
+  operator id, write commands refused with result 20 in the old format).
 
 ## Not built yet (and why)
 - **Bosch EasyControl CT200, HomeCom Easy, K30/K40 RF (Bosch heating cloud, SingleKey ID)** (t322u):

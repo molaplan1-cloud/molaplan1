@@ -13,6 +13,8 @@ import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart' as crypto;
+
 import '../drivers/driver.dart';
 import 'hp_model.dart';
 import 'mhi_http.dart';
@@ -289,15 +291,34 @@ class MhiWfRacBackend extends HpBackend {
   bool _registered = false;
   MhiStat? _last;
 
-  String get operatorId => '${s['operatorId'] ?? ''}';
-  String get deviceId => '${s['deviceId'] ?? ''}';
+  /// Stored id (older versions generated a random one per add and kept it in the connection),
+  /// else the stable one derived from the unit (R784): same on the PC, the bridge, every retry and
+  /// every app version, so the module's four account slots are never used up by repeated tries.
+  String? _opId;
+  String? _devId;
+  Future<String> operatorValue() async {
+    final stored = '${s['operatorId'] ?? ''}'.trim();
+    if (stored.isNotEmpty) return stored;
+    return _opId ??= mhiOperatorIdFor(await airconId());
+  }
 
-  Future<Map<String, dynamic>> _post(String command, [Map<String, dynamic>? contents]) {
+  Future<String> deviceIdValue() async {
+    final stored = '${s['deviceId'] ?? ''}'.trim();
+    if (stored.isNotEmpty) return stored;
+    return _devId ??= mhiDeviceIdFor(await airconId());
+  }
+
+  /// Account slots in use on the module ("numOfAccount" of getAirconStat), once a state was read.
+  int? accountsInUse;
+
+  Future<Map<String, dynamic>> _post(String command, [Map<String, dynamic>? contents]) async {
+    // getDeviceInfo is what finds the airconId – it carries a fixed id (the module ignores it).
+    final bootstrap = command == 'getDeviceInfo' && '${s['airconId'] ?? ''}'.isEmpty && _airconId == null;
     final body = {
       'apiVer': '1.0',
       'command': command,
-      'deviceId': deviceId,
-      'operatorId': operatorId,
+      'deviceId': bootstrap ? mhiProbeId : await deviceIdValue(),
+      'operatorId': bootstrap ? mhiProbeId : await operatorValue(),
       'timestamp': DateTime.now().millisecondsSinceEpoch ~/ 1000,
       'contents': ?contents,
     };
@@ -314,27 +335,41 @@ class MhiWfRacBackend extends HpBackend {
     return _airconId = id;
   }
 
-  /// Registers this app (operatorId) in the module's account table – the same thing the
-  /// Smart M-Air app does once. Result 2 = the table is full (remove an old phone there).
+  /// Registers this app (operator id) in the module's account table – only when a write needs it
+  /// (reading works without it, and the module has just four slots that it never frees by itself).
+  /// Re-registering an id the module already holds costs nothing. Result 2 = no slot free.
   Future<void> register() async {
     final id = await airconId();
     final r = await _post('updateAccountInfo', {
-      'accountId': operatorId,
+      'accountId': await operatorValue(),
       'airconId': id,
       'remote': 0,
       'timezone': '${s['timezone'] ?? 'UTC'}',
     });
     final code = r['result'];
-    if (code == 2) {
+    if (code == 2) throw DriverException(mhiTableFullMessage(accountsInUse));
+    if (code is num && code != 0) throw DriverException('MHI updateAccountInfo result $code');
+    _registered = true;
+  }
+
+  /// Removes ONLY Molaplan's own operator id from the module (deleteAccountInfo) – never a Smart
+  /// M-Air phone, which the module cannot list and Molaplan cannot name. Frees one slot.
+  @override
+  Future<String> releaseAccount() async {
+    final id = await airconId();
+    final op = await operatorValue();
+    final r = await _post('deleteAccountInfo', {'accountId': op, 'airconId': id});
+    final code = r['result'];
+    if (code is num && code != 0) {
       throw DriverException(
         dtx(
-          'Ilmastointilaitteen käyttäjätaulukko on täynnä. Poista vanha puhelin Smart M-Air -sovelluksesta ja yritä uudelleen.',
-          'The unit\'s account table is full. Remove an old phone in the Smart M-Air app and try again.',
+          'Laite ei vahvistanut käyttäjän poistoa (tulos $code). Mitään ei muutettu.',
+          'The unit did not confirm the removal (result $code). Nothing was changed.',
         ),
       );
     }
-    if (code is num && code != 0) throw DriverException('MHI updateAccountInfo result $code');
-    _registered = true;
+    _registered = false;
+    return dtx('Molaplanin käyttäjä poistettu laitteesta.', 'Molaplan\'s user was removed from the unit.');
   }
 
   @override
@@ -347,11 +382,8 @@ class MhiWfRacBackend extends HpBackend {
         dtx('Laite vastasi, mutta ei ilmoittanut tunnusta (airconId).', 'The device answered but did not report an airconId.'),
       );
     }
-    // Home Assistant wf-rac registers the operator at setup (updateAccountInfo), before
-    // reading or writing state. Same here so the first set does not surprise the user.
-    if (!_registered && operatorId.isNotEmpty) {
-      await register();
-    }
+    // No updateAccountInfo here (R784): finding / testing / adding a unit only reads. The
+    // operator is registered by the first write that needs it (see apply()).
     return [
       HpUnit(
         id: _airconId!,
@@ -365,7 +397,10 @@ class MhiWfRacBackend extends HpBackend {
   Future<MhiStat> _read() async {
     final id = await airconId();
     final r = await _post('getAirconStat', {'airconId': id});
-    final stat = (r['contents'] as Map?)?['airconStat'];
+    final contents = r['contents'] as Map?;
+    final n = contents?['numOfAccount'];
+    if (n is num) accountsInUse = n.toInt();
+    final stat = contents?['airconStat'];
     if (stat is! String) throw DriverException('MHI: getAirconStat result ${r['result']}');
     return _last = mhiDecode(stat);
   }
@@ -431,7 +466,33 @@ class MhiWfRacBackend extends HpBackend {
   MhiStat? get lastStat => _last;
 }
 
-/// Random ids the module needs (like the phone app's install id + android id).
+/// Fixed id for requests the module does not check (getDeviceInfo ignores its body).
+const mhiProbeId = 'molaplan-probe';
+
+String _mhiHash(String salt, String airconId, int chars) =>
+    crypto.sha256.convert(utf8.encode('$salt|${airconId.trim().toLowerCase()}')).toString().substring(0, chars);
+
+/// Molaplan's operator id on one unit: derived, never random (R784). 28 characters (the module
+/// accepts at most 36); the same on every device and install that talks to that unit.
+String mhiOperatorIdFor(String airconId) => 'mpl-${_mhiHash('molaplan-wfrac-operator-v1', airconId, 24)}';
+String mhiDeviceIdFor(String airconId) => 'mpl-${_mhiHash('molaplan-wfrac-device-v1', airconId, 12)}';
+
+/// What to tell the user when the module has no free account slot (documented sources: the
+/// module has four slots, never frees one by itself, and never replaces an old one).
+String mhiTableFullMessage(int? inUse) => dtx(
+  'Ilmastointilaitteen käyttäjätaulukko on täynnä${inUse == null ? '' : ' ($inUse/4 paikkaa käytössä)'}, joten Molaplan voi vain lukea tilaa, ei säätää. '
+      'Laite ei vapauta paikkoja itse eikä korvaa vanhaa uudella. Vapauta yksi paikka: poista tämä ilmastointilaite Smart M-Air -sovelluksesta puhelimessa, jota et enää tarvitse '
+      '(jokainen Smart M-Air -tili voi poistaa vain itsensä; samaa tiliä käyttävät puhelimet vievät yhteensä yhden paikan), ja yritä sitten uudelleen. '
+      'Jos paikkaa ei saa vapautettua (esim. vanha puhelin on poissa käytöstä), laitteen WLAN-moduuli pitää nollata ja ottaa käyttöön alusta Smart M-Air -sovelluksella: '
+      'valmistajan ohjeen mukaan nollauspainiketta pidetään pohjassa vähintään 3 sekuntia (tämä poistaa kaikki paikat ja Wi-Fi-asetukset). Molaplan käyttää jatkossa vain yhtä paikkaa per laite.',
+  'The unit\'s account table is full${inUse == null ? '' : ' ($inUse/4 slots used)'}, so Molaplan can only read the state, not control it. '
+      'The unit never frees slots itself and never replaces an old one. Free one slot: remove this unit in the Smart M-Air app on a phone you no longer need '
+      '(each Smart M-Air account can only remove itself; phones sharing one account use one slot in total), then try again. '
+      'If no slot can be freed (e.g. an old phone is gone), the Wi-Fi module has to be reset and set up again from scratch with the Smart M-Air app: '
+      'per the manufacturer\'s manual the reset button is held for at least 3 seconds (this clears every slot and the Wi-Fi settings). Molaplan uses only one slot per unit from now on.',
+);
+
+/// Random ids for other brands (Daikin uuid, Toshiba clientId). MHI no longer uses them (R784).
 String mhiNewId(int bytes) {
   final r = Random.secure();
   return Uint8List.fromList(List.generate(bytes, (_) => r.nextInt(256))).map((b) => b.toRadixString(16).padLeft(2, '0')).join();
