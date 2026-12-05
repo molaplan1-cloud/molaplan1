@@ -104,8 +104,8 @@ class HeatPumpProvider extends DeviceProvider {
             socket?.destroy();
           }
           apiPortResponders++;
-          // Keep the same protocol preference as the actual driver. Many WF-RAC
-          // adapters serve plain HTTP first; trying TLS first burns a full timeout.
+          // Plain HTTP first (real WF-RAC / HA wf-rac). HTTPS only if HTTP does not connect.
+          // A body (even a malformed one) is an answer – do not fall through to HTTPS.
           for (final scheme in const ['http', 'https']) {
             try {
               final request = await client
@@ -118,28 +118,31 @@ class HeatPumpProvider extends DeviceProvider {
                 'deviceId': deviceId,
                 'operatorId': operatorId,
                 'timestamp': DateTime.now().millisecondsSinceEpoch ~/ 1000,
-                'contents': null,
               }));
               final response = await request.close().timeout(const Duration(seconds: 2));
               responseCodes.add(response.statusCode);
-              if (response.statusCode != HttpStatus.ok) continue;
+              if (response.statusCode != HttpStatus.ok) {
+                // The port answered; do not hide that behind a later HTTPS timeout.
+                if (scheme == 'http') break;
+                continue;
+              }
               final text = await response.transform(utf8.decoder).join().timeout(const Duration(seconds: 2));
-              Object? decoded;
+              Map<String, dynamic> decoded;
               try {
-                decoded = jsonDecode(text);
+                decoded = mhiParseJson(text);
               } catch (_) {
-                responseErrors.add('HTTP 200 returned invalid JSON');
-                continue;
+                responseErrors.add('HTTP 200: the unit answered but the body could not be read');
+                break;
               }
-              if (decoded is! Map || decoded['result'] != 0 || decoded['contents'] is! Map) {
+              final contents = decoded['contents'];
+              if (decoded['result'] != 0 || contents is! Map) {
                 responseErrors.add('HTTP 200 returned an unexpected getDeviceInfo response');
-                continue;
+                break;
               }
-              final contents = decoded['contents'] as Map;
               final airconId = '${contents['airconId'] ?? ''}';
               if (airconId.isEmpty) {
                 responseErrors.add('HTTP 200 response had no airconId');
-                continue;
+                break;
               }
               return Candidate(
                 provider: id,

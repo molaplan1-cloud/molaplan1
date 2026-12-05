@@ -9,6 +9,8 @@ import 'package:http/http.dart' as http;
 import 'package:molaplan/heatpumps/daikin.dart';
 import 'package:molaplan/heatpumps/gshp_modbus.dart';
 import 'package:molaplan/heatpumps/hp_model.dart';
+import 'package:molaplan/devices/provider.dart';
+import 'package:molaplan/drivers/driver.dart';
 import 'package:molaplan/heatpumps/mhi_wfrac.dart';
 
 import 'support/modbus_sim.dart';
@@ -67,6 +69,8 @@ class MockDaikin {
 
 /// Mock MHI WF-RAC module on a loopback port.
 class MockMhi {
+  MockMhi({this.malformedInfo = false});
+  final bool malformedInfo;
   late HttpServer server;
   final stat = MhiStat()
     ..operation = true
@@ -88,6 +92,12 @@ class MockMhi {
       Map<String, dynamic> out;
       switch (cmd) {
         case 'getDeviceInfo':
+          if (malformedInfo) {
+            req.response.headers.contentType = ContentType.json;
+            req.response.write(mhiRealGetDeviceInfoBody);
+            await req.response.close();
+            return;
+          }
           out = {'result': 0, 'contents': {'airconId': 'aa11bb22cc33', 'macAddress': '0011223344', 'firmType': 'WF-RAC'}};
         case 'updateAccountInfo':
           registered = true;
@@ -116,6 +126,19 @@ class MockMhi {
   }
 
   Future<void> stop() => server.close(force: true);
+}
+
+class _RecordingClient extends http.BaseClient {
+  _RecordingClient(this._inner);
+  final http.Client _inner;
+  final uris = <Uri>[];
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    uris.add(request.url);
+    return _inner.send(request);
+  }
+  @override
+  void close() => _inner.close();
 }
 
 void main() {
@@ -240,6 +263,8 @@ void main() {
       }, http.Client());
       final u = await b.units();
       expect(u.single.id, 'aa11bb22cc33');
+      expect(mock.commands.where((c) => c == 'updateAccountInfo'), hasLength(1),
+          reason: 'register the operator during setup, like Home Assistant wf-rac');
       final st = await b.state(u.single);
       expect(st.power, isTrue);
       expect(st.mode, 'heat');
@@ -259,6 +284,100 @@ void main() {
       await b.apply(u.single, st, HpChange(mode: 'off'));
       expect(mock.stat.operation, isFalse);
       expect(mock.commands.where((c) => c == 'updateAccountInfo'), hasLength(1));
+    });
+    test('tolerates the real module\'s malformed getDeviceInfo JSON and a typical getAirconStat', () {
+      final info = mhiParseJson(mhiRealGetDeviceInfoBody);
+      expect(info['result'], 0);
+      expect(info['command'], 'getDeviceInfo');
+      final contents = info['contents'] as Map;
+      expect(contents['airconId'], 'e81656009c66');
+      expect(contents['macAddress'], 'e81656009c66');
+      expect(contents['apMode'], 0);
+
+      final stat = MhiStat()
+        ..operation = true
+        ..mode = 2
+        ..presetTemp = 21;
+      final frame = mhiFakeModuleFrame(stat, indoorRaw: 140, outdoorRaw: 100);
+      // Same stray "apiVer" key the real getDeviceInfo used, in a getAirconStat body.
+      final raw = '{"command":"getAirconStat","apiVer":"1.0","deviceId":"molaplan","operatorId":"molaplan","timestamp":0,"apiVer","result":0,"contents":{"airconId":"e81656009c66","airconStat":"$frame"}}';
+      expect(() => jsonDecode(raw), throwsA(isA<FormatException>()));
+      final parsed = mhiParseJson(raw);
+      expect(parsed['result'], 0);
+      final dec = mhiDecode('${(parsed['contents'] as Map)['airconStat']}');
+      expect(dec.presetTemp, 21);
+      expect(dec.indoorTemp, mhiIndoorFromRaw(140));
+    });
+
+    test('units/state/set use HTTP and accept the real malformed getDeviceInfo body', () async {
+      final mock = MockMhi(malformedInfo: true);
+      await mock.start();
+      addTearDown(mock.stop);
+      final rec = _RecordingClient(http.Client());
+      addTearDown(rec.close);
+      final b = MhiWfRacBackend({
+        'address': '127.0.0.1',
+        'port': '${mock.server.port}',
+        'operatorId': 'molaplan',
+        'deviceId': 'molaplan',
+      }, rec);
+      final u = await b.units();
+      expect(u.single.id, 'e81656009c66');
+      expect(u.single.meta['mac'], 'e81656009c66');
+      final st = await b.state(u.single);
+      expect(st.mode, 'heat');
+      await b.apply(u.single, st, HpChange(target: 22));
+      expect(mock.stat.presetTemp, 22);
+      expect(rec.uris, isNotEmpty);
+      expect(rec.uris.every((u) => u.scheme == 'http' && u.port == mock.server.port), isTrue,
+          reason: 'must not fall through to HTTPS after HTTP answered');
+    });
+
+    test('set without prior units() still registers when the module returns result 2', () async {
+      final mock = MockMhi();
+      await mock.start();
+      addTearDown(mock.stop);
+      final b = MhiWfRacBackend({
+        'address': '127.0.0.1',
+        'port': '${mock.server.port}',
+        'operatorId': mhiNewId(16),
+        'deviceId': mhiNewId(8),
+      }, http.Client());
+      final unit = HpUnit(id: 'aa11bb22cc33', name: 'Mitsubishi Heavy');
+      final st = await b.state(unit);
+      expect(mock.registered, isFalse);
+      await b.apply(unit, st, HpChange(mode: 'cool'));
+      expect(mock.registered, isTrue);
+      expect(mock.stat.mode, 1);
+      expect(mock.commands.where((c) => c == 'updateAccountInfo'), hasLength(1));
+    });
+
+    test('a body that cannot be read is not reported as "device not reached"', () async {
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+      server.listen((req) async {
+        req.response.headers.contentType = ContentType.json;
+        req.response.write('definitely not a beaver reply');
+        await req.response.close();
+      });
+      final b = MhiWfRacBackend({
+        'address': '127.0.0.1',
+        'port': '${server.port}',
+        'operatorId': 'molaplan',
+        'deviceId': 'molaplan',
+        'scheme': 'http',
+      }, http.Client());
+      try {
+        await b.units();
+        fail('expected a parse error');
+      } catch (e) {
+        expect(e, isA<DriverException>());
+        final msg = e.toString();
+        expect(msg, contains('vastasi'));
+        expect(msg.toLowerCase(), isNot(contains('socketexception')));
+        final err = explain(e);
+        expect(err.problem, AddProblem.badResponse);
+      }
     });
   });
 

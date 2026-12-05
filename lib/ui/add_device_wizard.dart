@@ -189,6 +189,16 @@ Color providerColor(DeviceProvider p) => switch (p.id) {
         'Check that the bridge at home is on, Molaplan is open and it has internet.',
       ),
     ),
+    AddProblem.badResponse => (
+      t(
+        'Laite vastasi, mutta vastausta ei voitu lukea',
+        'The device answered, but the reply could not be read',
+      ),
+      t(
+        'Yhteys $brand-laitteeseen onnistui, mutta vastaus oli odottamaton. Yritä uudelleen. Tarkempi syy näkyy teknisissä tiedoissa.',
+        'The $brand device answered, but the reply was unexpected. Try again. The technical details show the exact reason.',
+      ),
+    ),
     AddProblem.unknown => (
       t('Laitteeseen ei saatu yhteyttä', 'Could not connect to the device'),
       t(

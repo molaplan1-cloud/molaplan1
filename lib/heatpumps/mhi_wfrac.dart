@@ -1,9 +1,12 @@
 /// Mitsubishi Heavy Industries (MHI) Smart M-Air / WF-RAC Wi-Fi module – local API on port 51443
-/// (no cloud). JSON `POST /beaver/command/<command>`; the unit state travels as a base64 frame
-/// ("airconStat") with CRC-16/CCITT. Frame layout and the two thermistor tables follow pywfrac
-/// (MIT, © 2022 jeatheak, © 2026 blues-sechseck – see docs/THIRD-PARTY-NOTICES.md); rewritten in
-/// Dart, basic settings only (power, mode, setpoint, fan, vanes kept as they are).
-/// UNTESTED ON HARDWARE – tested against a mock module with frames built to that layout.
+/// (no cloud). Plain HTTP `POST /beaver/command/<command>` (the same as the Home Assistant wf-rac
+/// integration); HTTPS is only tried if HTTP does not connect at all. The unit state travels as a
+/// base64 frame ("airconStat") with CRC-16/CCITT. Frame layout and the two thermistor tables follow
+/// pywfrac (MIT, © 2022 jeatheak, © 2026 blues-sechseck – see docs/THIRD-PARTY-NOTICES.md); rewritten
+/// in Dart, basic settings only (power, mode, setpoint, fan, vanes kept as they are).
+/// Real modules have been seen to emit invalid JSON (a stray `"apiVer"` key with no value); replies
+/// are repaired before parsing (R779 / t370u). testaamatta laitteella after this fix – the HTTP
+/// reply was captured on a real unit, the driver is tested against that body and a mock module.
 library;
 
 import 'dart:convert';
@@ -162,6 +165,86 @@ String mhiFakeModuleFrame(MhiStat s, {int indoorRaw = 140, int outdoorRaw = 100}
 double mhiIndoorFromRaw(int raw) => _mhiIndoor[raw & 0xFF];
 double mhiOutdoorFromRaw(int raw) => _mhiOutdoor[raw & 0xFF];
 
+
+/// A getDeviceInfo body captured from a real WF-RAC module (t370u). Invalid JSON: a second
+/// `"apiVer"` key with no value after `timestamp`.
+const mhiRealGetDeviceInfoBody =
+    '{"command":"getDeviceInfo","apiVer":"1.0","deviceId":"molaplan","operatorId":"molaplan","timestamp":0,"apiVer","result":0,"contents": {"airconId":"e81656009c66","macAddress":"e81656009c66","apMode":0}}';
+
+/// Removes the known stray-key pattern (`,"apiVer",` / `,"apiVer"}`) seen on real modules.
+String mhiRepairJson(String raw) {
+  var s = raw;
+  s = s.replaceAll(RegExp(r',\s*"apiVer"\s*,'), ',');
+  s = s.replaceAll(RegExp(r',\s*"apiVer"\s*(?=[}\]])'), '');
+  s = s.replaceAll(RegExp(r'(?<=[{\[,])\s*"apiVer"\s*,'), '');
+  return s;
+}
+
+/// Parses a WF-RAC JSON body, repairing the known stray-key pattern and, if that still fails,
+/// extracting the fields we need (result, airconId, macAddress, airconStat, command).
+Map<String, dynamic> mhiParseJson(String raw) {
+  Object? decoded;
+  try {
+    decoded = jsonDecode(raw);
+  } on FormatException {
+    try {
+      decoded = jsonDecode(mhiRepairJson(raw));
+    } on FormatException {
+      decoded = _mhiExtractFields(raw);
+    }
+  }
+  if (decoded is Map) return Map<String, dynamic>.from(decoded);
+  throw FormatException('MHI: reply is not a JSON object');
+}
+
+/// [sendJson] returns a [Map] when the body was valid JSON, or the raw [String] when it was not.
+Map<String, dynamic> mhiParseResponse(Object? r) {
+  if (r is Map) return Map<String, dynamic>.from(r);
+  if (r is String) return mhiParseJson(r);
+  throw FormatException('MHI: empty or odd reply');
+}
+
+Map<String, dynamic> _mhiExtractFields(String raw) {
+  String? quoted(String k) => RegExp('"$k"\\s*:\\s*"([^"]*)"').firstMatch(raw)?.group(1);
+  String? number(String k) => RegExp('"$k"\\s*:\\s*(-?\\d+)').firstMatch(raw)?.group(1);
+  final airconId = quoted('airconId');
+  final mac = quoted('macAddress');
+  final airconStat = quoted('airconStat');
+  final command = quoted('command');
+  final result = number('result');
+  if (airconId == null && airconStat == null && result == null) {
+    throw FormatException('MHI: reply is not valid JSON');
+  }
+  return {
+    'command': ?command,
+    if (result != null) 'result': int.tryParse(result) ?? result,
+    'contents': {
+      'airconId': ?airconId,
+      'macAddress': ?mac,
+      'airconStat': ?airconStat,
+    },
+  };
+}
+
+bool mhiIsTransportError(Object e) {
+  if (e is FormatException) return false;
+  final s = e.toString().toLowerCase();
+  // An application-level DriverException (HTTP 4xx, odd body) is not a transport failure,
+  // even if some wrapper happens to mention a timeout.
+  if (e is DriverException && !s.contains('socketexception') && !s.contains('clientexception') && !s.contains('timeoutexception')) {
+    return false;
+  }
+  return s.contains('timeoutexception') ||
+      s.contains('socketexception') ||
+      s.contains('clientexception') ||
+      s.contains('timeout') ||
+      s.contains('connection refused') ||
+      s.contains('connection reset') ||
+      s.contains('failed host lookup') ||
+      s.contains('no route') ||
+      s.contains('network is unreachable');
+}
+
 class MhiWfRacBackend extends HpBackend {
   MhiWfRacBackend(super.s, super.client);
 
@@ -175,6 +258,16 @@ class MhiWfRacBackend extends HpBackend {
   String get operatorId => '${s['operatorId'] ?? ''}';
   String get deviceId => '${s['deviceId'] ?? ''}';
 
+  List<String> _schemesToTry() {
+    if (_scheme != null) return [_scheme!];
+    final forced = '${s['scheme'] ?? ''}'.trim().toLowerCase();
+    if (forced == 'https' || baseOverride.startsWith('https://')) return ['https'];
+    if (forced == 'http') return ['http'];
+    // Default is plain HTTP on 51443 (Home Assistant wf-rac, and the real module in t370u).
+    // HTTPS is only tried when HTTP does not connect at all – never after the device answered.
+    return ['http', 'https'];
+  }
+
   Future<Map<String, dynamic>> _post(String command, [Map<String, dynamic>? contents]) async {
     final body = {
       'apiVer': '1.0',
@@ -184,18 +277,24 @@ class MhiWfRacBackend extends HpBackend {
       'timestamp': DateTime.now().millisecondsSinceEpoch ~/ 1000,
       'contents': ?contents,
     };
-    Object? last;
-    for (final scheme in _scheme == null ? ['http', 'https'] : [_scheme!]) {
+    Object? lastTransport;
+    for (final scheme in _schemesToTry()) {
       try {
         final r = await sendJson('POST', Uri.parse('$scheme://$_host:$_port/beaver/command/$command'), body);
-        if (r is! Map) throw DriverException('MHI: ${dtx('outo vastaus', 'odd answer')}');
         _scheme = scheme;
-        return Map<String, dynamic>.from(r);
+        try {
+          return mhiParseResponse(r);
+        } on FormatException catch (e) {
+          throw DriverException(
+            '${dtx('Laite vastasi osoitteesta $_host:$_port, mutta vastausta ei voitu lukea.', 'The device at $_host:$_port answered, but the reply could not be read.')} $e',
+          );
+        }
       } catch (e) {
-        last = e;
+        if (!mhiIsTransportError(e)) rethrow;
+        lastTransport = e;
       }
     }
-    throw last is DriverException ? last : DriverException('MHI: $last');
+    throw lastTransport is DriverException ? lastTransport : DriverException('MHI: $lastTransport');
   }
 
   Future<String> airconId() async {
@@ -234,11 +333,21 @@ class MhiWfRacBackend extends HpBackend {
   @override
   Future<List<HpUnit>> units() async {
     final r = await _post('getDeviceInfo');
-    final c = (r['contents'] as Map?) ?? const {};
+    final c = Map<String, dynamic>.from((r['contents'] as Map?) ?? const {});
     _airconId = '${c['airconId'] ?? ''}';
+    if (_airconId!.isEmpty) {
+      throw DriverException(
+        dtx('Laite vastasi, mutta ei ilmoittanut tunnusta (airconId).', 'The device answered but did not report an airconId.'),
+      );
+    }
+    // Home Assistant wf-rac registers the operator at setup (updateAccountInfo), before
+    // reading or writing state. Same here so the first set does not surprise the user.
+    if (!_registered && operatorId.isNotEmpty) {
+      await register();
+    }
     return [
       HpUnit(
-        id: _airconId!.isEmpty ? 'main' : _airconId!,
+        id: _airconId!,
         name: 'Mitsubishi Heavy',
         model: '${c['firmType'] ?? 'WF-RAC'}',
         meta: {'airconId': _airconId, 'mac': '${c['macAddress'] ?? ''}'},

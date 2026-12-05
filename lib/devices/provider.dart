@@ -42,6 +42,9 @@ enum AddProblem {
 
   /// The host answered (connection refused or another port is open) but no ONVIF on the ports tried.
   portClosed,
+
+  /// The device answered, but the reply could not be read (e.g. malformed WF-RAC JSON).
+  badResponse,
   unknown,
 }
 
@@ -286,6 +289,10 @@ AddDeviceError explain(Object e, {bool havePassword = false}) {
   if (isAuthError(e)) return AddDeviceError(havePassword ? AddProblem.wrongPassword : AddProblem.needsPassword, s);
   if (isNetError(e)) return AddDeviceError(AddProblem.unreachable, s);
   if (e is FormatException || s.contains('HTTP 404')) return AddDeviceError(AddProblem.notThisBrand, s);
+  final sl = s.toLowerCase();
+  if (sl.contains('vastasi') || sl.contains('answered, but the reply') || sl.contains('answered but did not report')) {
+    return AddDeviceError(AddProblem.badResponse, s);
+  }
   return AddDeviceError(AddProblem.unknown, s);
 }
 
