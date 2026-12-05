@@ -77,3 +77,8 @@ Admins sign in on `/tilaa/hallinta/` with their Molaplan account (email code or 
 - `bash tool/rls_test.sh` – includes `supabase/tests/shop_rls_test.sql` (anon/customer/admin permissions, secret gate, snapshot + clamping, status log, download unlock by email) and `supabase/tests/admin_users_rls_test.sql` (user list / ban / GDPR delete, admin-only).
 - `cd web-site/shop-worker && npm test` – validation, emails, templates.
 - Live (not CI): `test/e2e-live.cjs` (customer flow incl. Turnstile, run headed) and `test/e2e-admin-live.cjs` (admin flow with a throw-away admin account).
+
+### Site layout since v0.20.62 (R774–R777)
+- `/` = front page (`web-site/esittely/index.html`, the turnkey package; also at `/esittely/`), `/app/` = the Flutter web app (built with `--base-href /app/`), `/tilaa/` = this shop.
+- `web-site/esittely/etusivu.js` forwards installed apps, signed-in browsers and old deep links from `/` to `/app/`. The shop's brand link `/` therefore lands on the front page.
+- The service worker is still `/sw.js` (scope `/`) and still ignores `/tilaa/*` and `/`.

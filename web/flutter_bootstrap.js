@@ -8,9 +8,12 @@ if (location.hostname === 'www.molaplan.com') {
 
 // R252: Molaplan's own service worker (offline app shell, installable PWA). Flutter's built-in
 // one is deprecated, so it is not used.
+// R774 (t369u): the app lives at /app/, but the worker stays at /sw.js with scope "/": it is the same
+// registration the app had before the move, so an installed app updates in place (no second worker).
+// It only answers for the app's own files (see sw.template.js), everything else is left to the network.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('sw', e); });
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function (e) { console.warn('sw', e); });
   });
 }
 

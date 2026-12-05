@@ -111,7 +111,7 @@ Future<void> main() async {
   await DeepLinks.init();
   final link = launch?.appLink;
   if (link != null) DeepLinks.open(link);
-  if (launch != null && launch.consumeOnce) replaceBrowserUrl('/');
+  if (launch != null && launch.consumeOnce) replaceBrowserUrl(Uri.base.path.isEmpty ? '/' : Uri.base.path);
   await initLauncher(state);
   // R471 (t311u): backfill the alarm event logs from the server's history (read-only).
   unawaited(backfillAlarmLogs(state.config));

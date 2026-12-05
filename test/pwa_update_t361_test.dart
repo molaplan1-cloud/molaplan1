@@ -22,7 +22,7 @@ void main() {
 
   test('the service worker is checked fresh: sw.js and the shell files are served with no-cache', () {
     final headers = File('tool/web/_headers').readAsStringSync();
-    for (final p in ['/sw.js', '/main.dart.js', '/flutter_bootstrap.js', '/index.html']) {
+    for (final p in ['/sw.js', '/app/main.dart.js', '/app/flutter_bootstrap.js', '/app/index.html']) {
       expect(RegExp('^${RegExp.escape(p)}\\n(\\s+.*\\n)*?\\s+Cache-Control: no-cache', multiLine: true).hasMatch(headers), isTrue, reason: p);
     }
   });

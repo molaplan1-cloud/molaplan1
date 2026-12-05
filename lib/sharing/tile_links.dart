@@ -1,6 +1,6 @@
 /// R510–R514 (t314u / t315u): every tile as a link, a home-screen web app and an iPhone widget.
 ///
-/// * Web deep links (Android, iPhone, PC browsers): `https://molaplan.com/?tile=<id>` opens the
+/// * Web deep links (Android, iPhone, PC browsers): `https://molaplan.com/app/?tile=<id>` opens the
 ///   tile, `?run=<id>` runs its command (the app always asks for confirmation and, when the
 ///   device needs one, the PIN), `?view=<id>` shows the tile alone, full screen (a home-screen
 ///   web app of its own).
@@ -21,7 +21,7 @@ import '../l10n/l10n.dart';
 import '../models/models.dart';
 import '../prices/prices.dart';
 
-const webAppBase = 'https://molaplan.com/';
+const webAppBase = 'https://molaplan.com/app/';
 const feedServer = 'https://ntfy.molaplan.com';
 
 final _idRe = RegExp(r'^[A-Za-z0-9_-]{1,64}$');

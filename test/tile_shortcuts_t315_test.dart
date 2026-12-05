@@ -83,9 +83,9 @@ bool _secretFree(String s) {
 void main() {
   group('links (R510)', () {
     test('open / run / view links point at molaplan.com and hold only the tile id', () {
-      expect(webOpenLink('ab-12'), 'https://molaplan.com/?tile=ab-12');
-      expect(webRunLink('ab-12'), 'https://molaplan.com/?run=ab-12');
-      expect(webViewLink('ab-12', name: 'Sähkö & hinta'), startsWith('https://molaplan.com/?view=ab-12&name='));
+      expect(webOpenLink('ab-12'), 'https://molaplan.com/app/?tile=ab-12');
+      expect(webRunLink('ab-12'), 'https://molaplan.com/app/?run=ab-12');
+      expect(webViewLink('ab-12', name: 'Sähkö & hinta'), startsWith('https://molaplan.com/app/?view=ab-12&name='));
       for (final l in [webOpenLink('x'), webRunLink('x'), webViewLink('x', name: 'Valvonta')]) {
         expect(_secretFree(l), isTrue, reason: l);
       }
@@ -93,24 +93,24 @@ void main() {
 
     test('WebLaunch.parse: price > view > run > tile; bad ids ignored', () {
       expect(WebLaunch.parse(Uri.parse('https://molaplan.com/')), isNull);
-      expect(WebLaunch.parse(Uri.parse('https://molaplan.com/?tile=a%20b')), isNull);
-      final open = WebLaunch.parse(Uri.parse('https://molaplan.com/?tile=t1'));
+      expect(WebLaunch.parse(Uri.parse('https://molaplan.com/app/?tile=a%20b')), isNull);
+      final open = WebLaunch.parse(Uri.parse('https://molaplan.com/app/?tile=t1'));
       expect(open, isA<TileOpenLaunch>());
       expect(open!.appLink, 'molaplan://tile/t1');
       expect(open.consumeOnce, isTrue);
-      final run = WebLaunch.parse(Uri.parse('https://molaplan.com/?run=t1'))!;
+      final run = WebLaunch.parse(Uri.parse('https://molaplan.com/app/?run=t1'))!;
       expect(run, isA<TileRunLaunch>());
       // A run link always asks first – anyone holding the link could open it.
       expect(run.appLink, 'molaplan://run/t1?confirm=1');
-      final view = WebLaunch.parse(Uri.parse('https://molaplan.com/?view=t1&name=X'))!;
+      final view = WebLaunch.parse(Uri.parse('https://molaplan.com/app/?view=t1&name=X'))!;
       expect(view, isA<TileViewLaunch>());
       expect(view.appLink, isNull);
       expect(view.consumeOnce, isFalse);
-      final price = WebLaunch.parse(Uri.parse('https://molaplan.com/?price=SE3&vat=25&h=0&name=El&lang=sv'));
+      final price = WebLaunch.parse(Uri.parse('https://molaplan.com/app/?price=SE3&vat=25&h=0&name=El&lang=sv'));
       expect(price, isA<PriceViewLaunch>());
       final p = (price as PriceViewLaunch).params;
       expect((p.zone, p.vat, p.hourly, p.name, p.lang), ('SE3', 25.0, false, 'El', 'sv'));
-      expect(WebLaunch.parse(Uri.parse('https://molaplan.com/?price=XX')), isNull);
+      expect(WebLaunch.parse(Uri.parse('https://molaplan.com/app/?price=XX')), isNull);
     });
 
     test('price link round-trips and clamps nonsense', () {
@@ -189,7 +189,7 @@ void main() {
       expect(r.headers['X-Firebase'], 'no');
       final body = jsonDecode(r.body) as Map<String, dynamic>;
       expect(body['title'], 'Valvonta pois');
-      expect(body['open'], 'https://molaplan.com/?tile=alarm-off');
+      expect(body['open'], 'https://molaplan.com/app/?tile=alarm-off');
       expect(body.containsKey('link'), isFalse);
       expect(_secretFree(r.body), isTrue);
       expect(payloadLeaksSecret(body), isFalse);
@@ -233,7 +233,7 @@ void main() {
     test('feed script reads only the feed', () {
       final s = scriptableFeedScript(topic: 'mf-abcdefghijklmnopqrst1234', title: 'Valvonta', tileId: 'kv', lang: 'en');
       expect(s, contains('https://ntfy.molaplan.com/mf-abcdefghijklmnopqrst1234/json?poll=1&since=latest'));
-      expect(s, contains('"open": "https://molaplan.com/?tile=kv"'));
+      expect(s, contains('"open": "https://molaplan.com/app/?tile=kv"'));
       expect(s, contains('No data'));
       expect(_secretFree(s), isTrue);
     });
@@ -259,10 +259,10 @@ void main() {
 
     test('Shortcuts recipes: run asks in the app, read uses the feed', () {
       final run = shortcutRunRecipe(_alarmButton(), 'fi');
-      expect(run, contains('https://molaplan.com/?run=alarm-off'));
+      expect(run, contains('https://molaplan.com/app/?run=alarm-off'));
       expect(run, contains('Hei Siri, Valvonta pois'));
       expect(run, contains('PIN-koodia ei tallenneta'));
-      expect(shortcutOpenRecipe(_alarmButton(), 'en'), contains('https://molaplan.com/?tile=alarm-off'));
+      expect(shortcutOpenRecipe(_alarmButton(), 'en'), contains('https://molaplan.com/app/?tile=alarm-off'));
       expect(shortcutReadRecipe(_alarmButton(), 'mf-abcdefghijklmnopqrst1234', 'en'), contains('since=latest'));
       expect(_secretFree(run), isTrue);
     });
@@ -374,8 +374,8 @@ void main() {
     expect(index, contains('<script src="tile_app.js"></script>'));
     expect(index.indexOf('tile_app.js'), lessThan(index.indexOf('flutter_bootstrap.js"')));
     expect(File('tool/web/_headers').readAsStringSync(), contains("manifest-src 'self' blob:"));
-    expect(File('tool/web/sw.template.js').readAsStringSync(), contains("'/tile_app.js'"));
-    expect(File('tool/web/make_sw.py').readAsStringSync(), contains("'/tile_app.js'"));
+    expect(File('tool/web/sw.template.js').readAsStringSync(), contains("'/app/tile_app.js'"));
+    expect(File('tool/web/make_sw.py').readAsStringSync(), contains("'/app/tile_app.js'"));
     final js = File('web/tile_app.js').readAsStringSync();
     expect(js, contains('apple-mobile-web-app-title'));
     expect(RegExp(r'192\.168\.|kv-[a-z0-9]{8,}|kotselainen').hasMatch(js), isFalse);

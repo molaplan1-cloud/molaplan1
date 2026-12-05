@@ -15,7 +15,7 @@ import 'account_page.dart';
 import 'app_scope.dart';
 import 'language_picker.dart';
 
-const molaplanSite = 'https://molaplan.com';
+const molaplanSite = 'https://molaplan.com/esittely/';
 const molaplanOrder = 'https://molaplan.com/tilaa';
 const molaplanDownloads = 'https://molaplan.com/tilaa/lataa';
 

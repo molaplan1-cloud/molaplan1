@@ -4,117 +4,196 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0E1116">
-  <meta name="description" content="Molaplan on mukautettava älykodin ohjauspaneeli. Se kokoaa kodin laitteiden tilan ja ohjauksen yhteen näkymään Androidilla, Windowsilla ja selaimessa.">
-  <link rel="canonical" href="https://molaplan.com/esittely/">
+  <title>Molaplan – mökin etäohjaus- ja valvontapaketti avaimet käteen</title>
+  <meta name="description" content="Näet mökin lämmöt, kamerat ja ilmalämpöpumpun tilan yhdeltä paneelilta – myös kaukaa. Asennamme ja konfiguroimme kaiken valmiiksi: avaimet käteen -paketti mökille ja kotiin.">
+  <link rel="canonical" href="https://molaplan.com/">
   <link rel="icon" href="/favicon.png" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Molaplan">
   <meta property="og:locale" content="fi_FI">
-  <meta property="og:url" content="https://molaplan.com/esittely/">
-  <meta property="og:title" content="Molaplan – älykodin ohjauspaneeli ja kodin laitteiden etäohjaus">
-  <meta property="og:description" content="Rakenna oma ohjausnäkymä valoille, lämmitykselle, ilmanvaihdolle, kameroille ja muille laitteille.">
+  <meta property="og:url" content="https://molaplan.com/">
+  <meta property="og:title" content="Molaplan – mökin etäohjaus- ja valvontapaketti avaimet käteen">
+  <meta property="og:description" content="Mökin lämmöt, kamerat ja ilmalämpöpumppu yhdellä paneelilla. Me asennamme, sinä katsot.">
   <meta property="og:image" content="https://molaplan.com/icons/Icon-512.png">
   <meta name="twitter:card" content="summary">
-  <title>Molaplan – älykodin ohjauspaneeli ja kodin laitteiden etäohjaus</title>
+  <script src="/etusivu.js"></script>
   <style>
-    :root { color-scheme: dark; --bg:#0E1116; --panel:#1B222C; --line:#2A3440; --ink:#E8EEF0; --muted:#A9B6C0; --teal:#2EC4B6; }
+    :root { color-scheme: dark; --bg:#0E1116; --panel:#1B222C; --panel2:#151B23; --line:#2A3440; --ink:#E8EEF0; --muted:#A9B6C0; --teal:#2EC4B6; --warm:#F2A65A; }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    html.forwarding body { display:none; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
     a { color:var(--teal); }
-    .wrap { width:min(100% - 36px, 920px); margin:auto; }
+    .wrap { width:min(100% - 36px, 1040px); margin:auto; }
     header { border-bottom:1px solid var(--line); }
     header .wrap, footer .wrap { min-height:64px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .brand { color:var(--ink); font-size:20px; font-weight:700; text-decoration:none; }
-    nav { display:flex; flex-wrap:wrap; gap:18px; }
-    nav a { text-decoration:none; }
-    main { padding:56px 0 72px; }
-    .hero { padding:0 0 28px; }
-    .eyebrow { color:var(--teal); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:13px; }
-    h1 { max-width:780px; margin:8px 0 18px; font-size:clamp(34px,6vw,58px); line-height:1.12; letter-spacing:-.035em; }
-    h2 { margin:0 0 12px; font-size:clamp(23px,4vw,30px); line-height:1.2; }
+    .brand { color:var(--ink); font-size:21px; font-weight:800; letter-spacing:-.01em; text-decoration:none; display:flex; align-items:center; gap:10px; }
+    .brand i { width:26px; height:26px; border-radius:7px; background:linear-gradient(135deg,#2EC4B6,#159A8E); display:inline-block; }
+    nav { display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
+    nav a { text-decoration:none; color:var(--muted); font-size:15px; }
+    nav a:hover { color:var(--ink); }
+    nav a.pill { color:#09201E; background:var(--teal); padding:8px 16px; border-radius:999px; font-weight:700; }
+    h1 { margin:10px 0 18px; font-size:clamp(34px,5.4vw,52px); line-height:1.08; letter-spacing:-.035em; }
+    h2 { margin:0 0 14px; font-size:clamp(25px,4vw,34px); line-height:1.15; letter-spacing:-.02em; }
+    h3 { margin:0 0 6px; font-size:19px; }
     p, li { color:var(--muted); }
-    .lead { max-width:760px; font-size:20px; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
-    .button { display:inline-flex; align-items:center; min-height:46px; padding:10px 18px; border:1px solid var(--teal); border-radius:10px; background:var(--teal); color:#09201E; font-weight:700; text-decoration:none; }
+    .eyebrow { color:var(--teal); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:13px; }
+    .hero { display:grid; grid-template-columns:1.25fr .75fr; gap:48px; align-items:center; padding:60px 0 40px; }
+    .lead { font-size:20px; max-width:560px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .button { display:inline-flex; align-items:center; min-height:50px; padding:11px 22px; border:1px solid var(--teal); border-radius:12px; background:var(--teal); color:#09201E; font-weight:700; font-size:17px; text-decoration:none; }
     .button.secondary { color:var(--ink); background:transparent; border-color:var(--line); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:36px 0 48px; }
-    .card { padding:20px; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
-    .card h2 { font-size:20px; }
-    section { margin-top:42px; }
-    section > p, section > ul { max-width:760px; }
-    .faq { padding:18px 0; border-top:1px solid var(--line); }
-    .faq h3 { margin:0 0 6px; font-size:18px; }
-    .faq p { margin:0; }
+    .note { margin-top:14px; font-size:14px; color:var(--muted); }
+    /* example panel (CSS drawing, not a screenshot) */
+    .device { background:#0A0D12; border:1px solid var(--line); border-radius:26px; padding:14px; box-shadow:0 24px 60px rgba(0,0,0,.45); }
+    .panel { background:var(--panel2); border-radius:16px; padding:16px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .panel .top { grid-column:1/-1; display:flex; justify-content:space-between; align-items:baseline; color:var(--ink); font-weight:700; }
+    .panel .top small { color:var(--muted); font-weight:400; font-size:12px; }
+    .tile { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; min-height:84px; }
+    .tile .l { font-size:12px; color:var(--muted); }
+    .tile .v { font-size:28px; font-weight:700; color:var(--ink); letter-spacing:-.02em; line-height:1.2; }
+    .tile .v small { font-size:15px; font-weight:500; color:var(--muted); }
+    .tile.wide { grid-column:1/-1; }
+    .tile.hp .v { color:var(--warm); font-size:22px; }
+    .tile.cam { padding:0; overflow:hidden; min-height:110px; position:relative; background:linear-gradient(180deg,#2c3a47 0%,#1c2630 55%,#26332a 100%); }
+    .tile.cam::after { content:""; position:absolute; left:0; right:0; bottom:0; height:38%; background:linear-gradient(180deg,#2d3b2e,#1e2a20); }
+    .tile.cam span { position:absolute; left:10px; top:8px; font-size:12px; color:#dfe9ee; z-index:1; }
+    .tile.cam b { position:absolute; right:10px; top:8px; z-index:1; width:8px; height:8px; border-radius:50%; background:#5ad07a; }
+    .example { margin:10px 4px 2px; font-size:12px; color:var(--muted); text-align:center; }
+    section { padding:44px 0; }
+    .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+    .card { padding:24px; border:1px solid var(--line); border-radius:16px; background:var(--panel); }
+    .card .ic { width:40px; height:40px; border-radius:11px; background:rgba(46,196,182,.14); display:grid; place-items:center; margin-bottom:14px; }
+    .card .ic svg { width:22px; height:22px; stroke:var(--teal); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .card p { margin:0; }
+    .band { border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--panel2); }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+    ul.check { list-style:none; margin:0; padding:0; }
+    ul.check li { padding:10px 0 10px 34px; position:relative; border-top:1px solid var(--line); color:var(--ink); }
+    ul.check li:first-child { border-top:0; }
+    ul.check li::before { content:""; position:absolute; left:4px; top:17px; width:14px; height:8px; border-left:2.5px solid var(--teal); border-bottom:2.5px solid var(--teal); transform:rotate(-45deg); }
+    ul.check li span { display:block; color:var(--muted); font-size:15px; }
+    ol.steps { list-style:none; counter-reset:s; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+    ol.steps li { counter-increment:s; padding:24px; border:1px solid var(--line); border-radius:16px; background:var(--panel); }
+    ol.steps li::before { content:counter(s); display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--teal); color:#09201E; font-weight:800; margin-bottom:14px; }
+    ol.steps li h3 { color:var(--ink); }
+    ol.steps li p { margin:0; }
+    .cta { text-align:center; padding:64px 0 72px; }
+    .cta p { max-width:620px; margin:0 auto 6px; }
+    .cta .actions { justify-content:center; }
     footer { border-top:1px solid var(--line); }
     footer p { margin:0; font-size:14px; }
-    @media (max-width:600px) { header .wrap { align-items:flex-start; flex-direction:column; padding:14px 0; } main { padding-top:38px; } }
+    footer nav a { font-size:14px; }
+    @media (max-width:820px) {
+      .hero { grid-template-columns:1fr; gap:30px; padding:36px 0 20px; }
+      .two { grid-template-columns:1fr; gap:24px; }
+      header .wrap { flex-wrap:wrap; padding:12px 0; }
+      nav { gap:14px; }
+    }
+    @media (max-width:520px) {
+      body { font-size:16px; }
+      .lead { font-size:18px; }
+      nav a.hide-s { display:none; }
+      footer .wrap { flex-direction:column; align-items:flex-start; padding:16px 0; }
+      .button { width:100%; justify-content:center; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap">
-      <a class="brand" href="/">Molaplan</a>
-      <nav aria-label="Päävalikko"><a href="/">Avaa sovellus</a><a href="/tilaa/">Tilaa</a></nav>
+      <a class="brand" href="/"><i aria-hidden="true"></i>Molaplan</a>
+      <nav aria-label="Päävalikko">
+        <a class="hide-s" href="#paketti">Paketti</a>
+        <a class="hide-s" href="#eteneminen">Näin se etenee</a>
+        <a href="/app/">Kirjaudu sovellukseen</a>
+        <a class="pill" href="/tilaa/">Pyydä tarjous</a>
+      </nav>
     </div>
   </header>
-  <main class="wrap">
-    <article>
-      <div class="hero">
-        <div class="eyebrow">Älykodin ohjaus</div>
-        <h1>Kodin laitteet ja etäohjaus yhdessä näkymässä</h1>
-        <p class="lead">Molaplan on mukautettava ohjauspaneeli kotiin ja mökille. Kokoa valojen, pistorasioiden, lämmityksen, ilmanvaihdon, kameroiden ja muiden laitteiden tila sekä tärkeimmät ohjaimet omiksi näkymiksi.</p>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Mökin etäohjaus- ja valvontapaketti</div>
+        <h1>Mökin lämmöt, kamerat ja lämpöpumppu yhdellä silmäyksellä.</h1>
+        <p class="lead">Avaimet käteen: me asennamme ja konfiguroimme kaiken valmiiksi. Saat seinälle tai puhelimeen paneelin, josta näet heti, miten mökillä menee – vaikka olisit satojen kilometrien päässä.</p>
         <div class="actions">
-          <a class="button" href="/">Avaa Molaplan</a>
-          <a class="button secondary" href="/tilaa/">Katso tilausvaihtoehdot</a>
+          <a class="button" href="/tilaa/">Pyydä tarjous</a>
+          <a class="button secondary" href="#eteneminen">Näin se etenee</a>
+        </div>
+        <p class="note">Tilauspyyntö ei ole sitova. Saat ensin tarjouksen.</p>
+      </div>
+      <div aria-hidden="true">
+        <div class="device">
+          <div class="panel">
+            <div class="top">Mökki <small>päivittyy automaattisesti</small></div>
+            <div class="tile"><div class="l">Sisällä</div><div class="v">19,4<small> °C</small></div></div>
+            <div class="tile"><div class="l">Ulkona</div><div class="v">−3,1<small> °C</small></div></div>
+            <div class="tile hp wide"><div class="l">Ilmalämpöpumppu</div><div class="v">Lämmittää · tavoite 21 °C</div></div>
+            <div class="tile cam wide"><span>Piha</span><b></b></div>
+          </div>
+        </div>
+        <p class="example">Esimerkkinäkymä. Paneeli rakennetaan kohteesi laitteiden mukaan.</p>
+      </div>
+    </div>
+
+    <section class="wrap" aria-labelledby="hyodyt">
+      <h2 id="hyodyt">Tiedät mökin tilan ilman reissua</h2>
+      <div class="grid3">
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0z"/></svg></div>
+          <h3>Lämmöt ja kamerat näkyvillä</h3>
+          <p>Sisä- ja ulkolämpötilat sekä kameran kuva samassa näkymässä. Ei sovelluksia, ei kirjautumisia – avaat paneelin ja näet.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M4.2 7.5l4.3 2.5M15.5 14l4.3 2.5M4.2 16.5L8.5 14M15.5 10l4.3-2.5"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <h3>Lämpöpumppu hallussa</h3>
+          <p>Näet, onko ilmalämpöpumppu päällä ja mihin lämpöön se on asetettu, ja voit säätää sitä kaukaa – esimerkiksi lämmittää mökin valmiiksi ennen saapumista. Toimii tuetuilla lämpöpumpuilla.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Sinun ei tarvitse osata mitään</h3>
+          <p>Me asennamme, yhdistämme laitteet ja opastamme. Reitittimeen ei tarvitse avata portteja, eikä tekniikkaa tarvitse ymmärtää.</p>
         </div>
       </div>
+    </section>
 
-      <div class="grid" aria-label="Molaplanin ominaisuudet">
-        <section class="card">
-          <h2>Rakenna oma ohjauspaneeli</h2>
-          <p>Valitse laitteet ja kokoa niistä selkeät näkymät. Lisää arvoja, kytkimiä, painikkeita, säätimiä ja kameroita omien tarpeidesi mukaan.</p>
-        </section>
-        <section class="card">
-          <h2>Yhdistä eri laitteita</h2>
-          <p>Molaplan tukee muun muassa Home Assistantia, Shellyä, MQTT:tä, HTTP:tä ja Modbus TCP:tä. Voit käyttää valmiita laitepohjia tai määrittää yhteyden itse.</p>
-        </section>
-        <section class="card">
-          <h2>Käytä laitteita myös etänä</h2>
-          <p>Kotisilta välittää yhteyden kodin laitteisiin, kun olet muualla. Etäkäyttö ei vaadi reitittimen porttiohjauksia. Selainversion laiteyhteydet riippuvat valitusta etäyhteystavasta.</p>
-        </section>
+    <div class="band" id="paketti">
+      <section class="wrap two">
+        <div>
+          <h2>Mitä paketti sisältää</h2>
+          <p>Kokonaisuus rakennetaan kohteesi mukaan. Laitteet ja asennuksen laajuus sovitaan tarjouksessa.</p>
+        </div>
+        <ul class="check">
+          <li>Kotisilta mökille<span>Pieni yhdysosa, joka tuo mökin laitteet turvallisesti nähtäväksi kauempaakin.</span></li>
+          <li>Valmiiksi konfiguroitu paneeli<span>Seinälle kiinnitettävä tabletti tai puhelimen näkymä – avaat ja käytät.</span></li>
+          <li>Lämpötilat, kamerat ja lämpöpumppu<span>Liitämme kohteen anturit, kamerat ja ilmalämpöpumpun paneeliin.</span></li>
+          <li>Ilmoitus, jos mökillä on ongelma<span>Esimerkiksi hälytys, jos lämpötila laskee liian alas.</span></li>
+          <li>Asennus ja käyttöönotto<span>Teemme työn paikan päällä ja opastamme käyttöön.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="wrap" id="eteneminen" aria-labelledby="etenee">
+      <h2 id="etenee">Näin se etenee</h2>
+      <ol class="steps">
+        <li><h3>Yhteydenotto</h3><p>Kerro mökistä ja siitä, mitä haluat nähdä. Lähetä tilauspyyntö – saat tarjouksen.</p></li>
+        <li><h3>Asennus</h3><p>Asennamme kotisillan, liitämme anturit, kamerat ja lämpöpumpun ja rakennamme paneelin valmiiksi.</p></li>
+        <li><h3>Valmis paneeli</h3><p>Saat toimivan paneelin ja opastuksen. Avaat sen – mökin tilanne on heti näkyvissä.</p></li>
+      </ol>
+    </section>
+
+    <div class="band">
+      <div class="wrap cta">
+        <h2>Haluatko mökin tilan silmiesi eteen?</h2>
+        <p>Kerro tilauspyynnössä, mitä mökillä on ja mitä haluat nähdä – esimerkiksi lämpöpumpun merkki ja malli. Tarkistamme yhteensopivuuden ennen tarjousta.</p>
+        <div class="actions"><a class="button" href="/tilaa/">Pyydä tarjous</a></div>
+        <p class="note" id="yhteys" hidden>Voit myös kirjoittaa osoitteeseen <a id="yhteys-linkki" href="#"></a>.</p>
       </div>
-
-      <section>
-        <h2>Älykodin hallinta Androidilla, Windowsilla ja selaimessa</h2>
-        <p>Molaplan-sovelluksen voi asentaa Android-laitteelle tai Windows-PC:lle. Selainversio toimii myös PWA-sovelluksena. Käytettävissä olevat ominaisuudet riippuvat laitteesta ja yhteystavasta; lähiverkkoon rajatut yhteydet tarvitsevat kotisillan, pilvipalvelun tai muun etäyhteyden.</p>
-      </section>
-
-      <section>
-        <h2>Usein kysyttyä Molaplanista</h2>
-        <div class="faq">
-          <h3>Mitä Molaplanilla voi ohjata?</h3>
-          <p>Voit lisätä yhteensopivia valoja, pistorasioita, lämpöpumppuja, ilmanvaihtolaitteita, kameroita ja muita HTTP-, MQTT-, Modbus TCP- tai Home Assistant -yhteyden kautta tavoitettavia laitteita.</p>
-        </div>
-        <div class="faq">
-          <h3>Toimiiko Molaplan kodin ulkopuolella?</h3>
-          <p>Kyllä, kun käytössä on etäyhteyden tarjoava kotisilta, laitteen oma pilvipalvelu tai muu tuettu etäyhteystapa. Kotisilta muodostaa yhteyden ulospäin, joten reitittimeen ei tarvitse avata portteja.</p>
-        </div>
-        <div class="faq">
-          <h3>Tarvitaanko Molaplan-tili?</h3>
-          <p>Tili on vapaaehtoinen. Voit käyttää sovellusta ilman tiliä; tilillä kodin asetukset voi synkronoida laitteiden välillä.</p>
-        </div>
-      </section>
-
-      <section>
-        <h2>Aloita Molaplanin käyttö</h2>
-        <p>Tutustu sovellukseen tai katso tilausvaihtoehdot. Tilaussivun pyynnöt eivät ole sitovia, ja tuotteista annetaan tarjous.</p>
-        <div class="actions">
-          <a class="button" href="/">Avaa sovellus</a>
-          <a class="button secondary" href="/tilaa/">Siirry tilaussivulle</a>
-        </div>
-      </section>
-    </article>
+    </div>
   </main>
-  <footer><div class="wrap"><p>Molaplan – mukautettava älykodin ohjauspaneeli.</p><nav aria-label="Alavalikko"><a href="/tilaa/tietosuoja/">Tietosuoja</a><a href="/tilaa/">Tilaa</a></nav></div></footer>
+
+  <footer><div class="wrap"><p>Molaplan – mökin ja kodin etäohjaus ja valvonta.</p><nav aria-label="Alavalikko"><a href="/app/">Kirjaudu sovellukseen</a><a href="/tilaa/">Tilaa</a><a href="/tilaa/tietosuoja/">Tietosuoja</a></nav></div></footer>
+  <script src="/etusivu-yhteys.js" defer></script>
 </body>
 </html>
