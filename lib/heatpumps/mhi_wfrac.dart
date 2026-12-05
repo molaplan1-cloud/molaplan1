@@ -15,6 +15,7 @@ import 'dart:typed_data';
 
 import '../drivers/driver.dart';
 import 'hp_model.dart';
+import 'mhi_http.dart';
 
 /// The fields of one airconStat block that we decode and re-encode.
 class MhiStat {
@@ -226,23 +227,57 @@ Map<String, dynamic> _mhiExtractFields(String raw) {
   };
 }
 
-bool mhiIsTransportError(Object e) {
-  if (e is FormatException) return false;
-  final s = e.toString().toLowerCase();
-  // An application-level DriverException (HTTP 4xx, odd body) is not a transport failure,
-  // even if some wrapper happens to mention a timeout.
-  if (e is DriverException && !s.contains('socketexception') && !s.contains('clientexception') && !s.contains('timeoutexception')) {
-    return false;
+/// One WF-RAC command over plain HTTP (raw socket, see mhi_http.dart). Two request variants are
+/// tried when the module takes the connection but gives no usable answer (full headers, then the
+/// bare minimum PowerShell sends). HTTPS is NOT tried: the module speaks plain HTTP on 51443, and a
+/// TLS timeout used to hide the real HTTP error (t372u). An unreachable host fails at once.
+Future<Map<String, dynamic>> mhiPostCommand(
+  String host,
+  int port,
+  String command,
+  Map<String, dynamic> body, {
+  Duration connectTimeout = const Duration(seconds: 6),
+  Duration replyTimeout = const Duration(seconds: 10),
+}) async {
+  final path = '/beaver/command/$command';
+  final payload = jsonEncode(body);
+  final traces = <String>[];
+  DeviceNoUsableReply? last;
+  for (var variant = 0; variant < 2; variant++) {
+    try {
+      final r = await mhiHttpPost(
+        host,
+        port,
+        path,
+        payload,
+        variant: variant,
+        connectTimeout: connectTimeout,
+        replyTimeout: replyTimeout,
+      );
+      if (r.status == 401 || r.status == 403) throw HpAuthError('HTTP ${r.status}');
+      if (r.status >= 400) {
+        throw DriverException(
+          'HTTP ${r.status}: ${r.body.length > 200 ? r.body.substring(0, 200) : r.body} (${r.trace})',
+        );
+      }
+      try {
+        return mhiParseJson(r.body);
+      } on FormatException catch (e) {
+        traces.add(r.trace);
+        last = DeviceNoUsableReply(
+          '${dtx('Laite vastasi, mutta vastausta ei voitu lukea', 'The device answered, but the reply could not be read')}: $e · ${r.trace} · body: ${r.body.length > 160 ? r.body.substring(0, 160) : r.body}',
+        );
+        break; // it answered: a second request would not change the body
+      }
+    } on DeviceNoUsableReply catch (e) {
+      traces.add(e.message);
+      last = e;
+    }
   }
-  return s.contains('timeoutexception') ||
-      s.contains('socketexception') ||
-      s.contains('clientexception') ||
-      s.contains('timeout') ||
-      s.contains('connection refused') ||
-      s.contains('connection reset') ||
-      s.contains('failed host lookup') ||
-      s.contains('no route') ||
-      s.contains('network is unreachable');
+  if (traces.length > 1) {
+    throw DeviceNoUsableReply('${last!.message.split(' · ').first}: ${traces.join(' || ')}');
+  }
+  throw last!;
 }
 
 class MhiWfRacBackend extends HpBackend {
@@ -250,7 +285,6 @@ class MhiWfRacBackend extends HpBackend {
 
   String get _host => '${s['address'] ?? ''}'.trim().replaceAll(RegExp(r'^https?://'), '').replaceAll(RegExp(r'/+$'), '');
   int get _port => int.tryParse('${s['port'] ?? ''}') ?? 51443;
-  String? _scheme;
   String? _airconId;
   bool _registered = false;
   MhiStat? _last;
@@ -258,17 +292,7 @@ class MhiWfRacBackend extends HpBackend {
   String get operatorId => '${s['operatorId'] ?? ''}';
   String get deviceId => '${s['deviceId'] ?? ''}';
 
-  List<String> _schemesToTry() {
-    if (_scheme != null) return [_scheme!];
-    final forced = '${s['scheme'] ?? ''}'.trim().toLowerCase();
-    if (forced == 'https' || baseOverride.startsWith('https://')) return ['https'];
-    if (forced == 'http') return ['http'];
-    // Default is plain HTTP on 51443 (Home Assistant wf-rac, and the real module in t370u).
-    // HTTPS is only tried when HTTP does not connect at all – never after the device answered.
-    return ['http', 'https'];
-  }
-
-  Future<Map<String, dynamic>> _post(String command, [Map<String, dynamic>? contents]) async {
+  Future<Map<String, dynamic>> _post(String command, [Map<String, dynamic>? contents]) {
     final body = {
       'apiVer': '1.0',
       'command': command,
@@ -277,24 +301,7 @@ class MhiWfRacBackend extends HpBackend {
       'timestamp': DateTime.now().millisecondsSinceEpoch ~/ 1000,
       'contents': ?contents,
     };
-    Object? lastTransport;
-    for (final scheme in _schemesToTry()) {
-      try {
-        final r = await sendJson('POST', Uri.parse('$scheme://$_host:$_port/beaver/command/$command'), body);
-        _scheme = scheme;
-        try {
-          return mhiParseResponse(r);
-        } on FormatException catch (e) {
-          throw DriverException(
-            '${dtx('Laite vastasi osoitteesta $_host:$_port, mutta vastausta ei voitu lukea.', 'The device at $_host:$_port answered, but the reply could not be read.')} $e',
-          );
-        }
-      } catch (e) {
-        if (!mhiIsTransportError(e)) rethrow;
-        lastTransport = e;
-      }
-    }
-    throw lastTransport is DriverException ? lastTransport : DriverException('MHI: $lastTransport');
+    return mhiPostCommand(_host, _port, command, body);
   }
 
   Future<String> airconId() async {

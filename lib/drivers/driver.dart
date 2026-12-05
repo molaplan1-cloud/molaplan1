@@ -13,6 +13,13 @@ class DriverException implements Exception {
   String toString() => message;
 }
 
+/// t372u: the device took the connection (so it IS reached) but sent nothing usable back – a
+/// closed connection, no complete reply in time, or a body that cannot be read. Add flows show it
+/// as "connected, but the reply could not be read", never as "device not reached".
+class DeviceNoUsableReply extends DriverException {
+  DeviceNoUsableReply(super.message);
+}
+
 /// t235u: the command was published but no (matching) reply came in time.
 class NtfyNoReply extends DriverException {
   NtfyNoReply(super.message);

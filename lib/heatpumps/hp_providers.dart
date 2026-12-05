@@ -4,7 +4,6 @@
 /// → one climate tile per unit (extra tiles for automations are offered unticked).
 library;
 
-import 'dart:convert';
 import 'dart:io';
 
 import '../devices/provider.dart';
@@ -90,7 +89,6 @@ class HeatPumpProvider extends DeviceProvider {
       // an unrelated service on 51443 is not shown as a heat pump.
       final operatorId = mhiNewId(16), deviceId = mhiNewId(8);
       var apiPortResponders = 0;
-      final responseCodes = <int>{};
       final responseErrors = <String>{};
       final found = await scanSubnet<Candidate>(
         locals,
@@ -104,73 +102,53 @@ class HeatPumpProvider extends DeviceProvider {
             socket?.destroy();
           }
           apiPortResponders++;
-          // Plain HTTP first (real WF-RAC / HA wf-rac). HTTPS only if HTTP does not connect.
-          // A body (even a malformed one) is an answer – do not fall through to HTTPS.
-          for (final scheme in const ['http', 'https']) {
-            try {
-              final request = await client
-                  .openUrl('POST', Uri.parse('$scheme://$ip:51443/beaver/command/getDeviceInfo'))
-                  .timeout(const Duration(seconds: 2));
-              request.headers.contentType = ContentType.json;
-              request.write(jsonEncode({
+          // Same transport as the driver (raw HTTP on 51443, no HTTPS, errors never masked).
+          try {
+            final decoded = await mhiPostCommand(
+              ip,
+              51443,
+              'getDeviceInfo',
+              {
                 'apiVer': '1.0',
                 'command': 'getDeviceInfo',
                 'deviceId': deviceId,
                 'operatorId': operatorId,
                 'timestamp': DateTime.now().millisecondsSinceEpoch ~/ 1000,
-              }));
-              final response = await request.close().timeout(const Duration(seconds: 2));
-              responseCodes.add(response.statusCode);
-              if (response.statusCode != HttpStatus.ok) {
-                // The port answered; do not hide that behind a later HTTPS timeout.
-                if (scheme == 'http') break;
-                continue;
-              }
-              final text = await response.transform(utf8.decoder).join().timeout(const Duration(seconds: 2));
-              Map<String, dynamic> decoded;
-              try {
-                decoded = mhiParseJson(text);
-              } catch (_) {
-                responseErrors.add('HTTP 200: the unit answered but the body could not be read');
-                break;
-              }
-              final contents = decoded['contents'];
-              if (decoded['result'] != 0 || contents is! Map) {
-                responseErrors.add('HTTP 200 returned an unexpected getDeviceInfo response');
-                break;
-              }
-              final airconId = '${contents['airconId'] ?? ''}';
-              if (airconId.isEmpty) {
-                responseErrors.add('HTTP 200 response had no airconId');
-                break;
-              }
-              return Candidate(
-                provider: id,
-                address: ip,
-                id: airconId,
-                name: 'Mitsubishi Heavy',
-                model: '${contents['firmType'] ?? 'WF-RAC'}',
-              );
-            } catch (error) {
-              if (responseErrors.length < 4) responseErrors.add('$scheme: ${error.runtimeType}');
+              },
+              connectTimeout: const Duration(seconds: 3),
+              replyTimeout: const Duration(seconds: 5),
+            );
+            final contents = decoded['contents'];
+            if (decoded['result'] != 0 || contents is! Map) {
+              responseErrors.add('$ip: unexpected getDeviceInfo response');
+              return null;
             }
+            final airconId = '${contents['airconId'] ?? ''}';
+            if (airconId.isEmpty) {
+              responseErrors.add('$ip: response had no airconId');
+              return null;
+            }
+            return Candidate(
+              provider: id,
+              address: ip,
+              id: airconId,
+              name: 'Mitsubishi Heavy',
+              model: '${contents['firmType'] ?? 'WF-RAC'}',
+            );
+          } catch (error) {
+            if (responseErrors.length < 3) responseErrors.add('$ip: $error');
+            return null;
           }
-          return null;
         },
-        // Allow both HTTP and TLS attempts to finish on slow Wi-Fi modules. Closed ports still
-        // fail at the short TCP probe above, so the longer cap only affects a responding host.
+        // Two request variants of up to 5 s each fit in 2 × this; closed ports fail at the short
+        // TCP probe above, so the long cap only affects a host that answers on 51443.
         timeout: const Duration(seconds: 7),
         parallel: 32,
       );
       if (found.isEmpty && apiPortResponders > 0) {
-        final status = responseErrors.isNotEmpty
-            ? responseErrors.join('; ')
-            : responseCodes.isEmpty
-            ? 'no valid HTTP/TLS response${responseErrors.isEmpty ? '' : ' (${responseErrors.join('; ')})'}'
-            : 'HTTP status ${responseCodes.join(', ')}';
         throw AddDeviceError(
-          AddProblem.unknown,
-          'MHI: port 51443 answered on $apiPortResponders host(s), but getDeviceInfo did not return a valid WF-RAC device ($status). Check that the unit is paired to Wi-Fi and that the phone/PC is on the same LAN.',
+          AddProblem.badResponse,
+          'MHI: port 51443 is open on $apiPortResponders host(s), but getDeviceInfo did not return a valid WF-RAC device: ${responseErrors.join(' | ')}',
         );
       }
       return found;

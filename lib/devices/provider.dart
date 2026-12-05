@@ -282,6 +282,9 @@ bool isNetError(Object e) {
 AddDeviceError explain(Object e, {bool havePassword = false}) {
   if (e is AddDeviceError) return e;
   final s = e.toString();
+  if (e is DeviceNoUsableReply || s.contains('Laitteeseen saatiin yhteys') || s.contains('Connected to the device (port')) {
+    return AddDeviceError(AddProblem.badResponse, s); // also when it came back from a home bridge as 'remote: …'
+  }
   if (s.toLowerCase().contains('remote: ')) {
     return AddDeviceError(s.contains('bridge_offline') ? AddProblem.bridgeOffline : AddProblem.unreachable, s);
   }

@@ -11,6 +11,7 @@ import 'package:molaplan/heatpumps/gshp_modbus.dart';
 import 'package:molaplan/heatpumps/hp_model.dart';
 import 'package:molaplan/devices/provider.dart';
 import 'package:molaplan/drivers/driver.dart';
+import 'package:molaplan/heatpumps/mhi_http.dart';
 import 'package:molaplan/heatpumps/mhi_wfrac.dart';
 
 import 'support/modbus_sim.dart';
@@ -126,6 +127,72 @@ class MockMhi {
   }
 
   Future<void> stop() => server.close(force: true);
+}
+
+/// A picky embedded HTTP server like the WF-RAC module (t372u): the whole request must arrive in
+/// one read with Content-Length, no chunking / Expect / gzip; replies with the real malformed JSON,
+/// no Content-Length and `Connection: close`.
+class PickyMhi {
+  PickyMhi({this.mode = 'normal'});
+
+  /// normal | slow (reply in pieces, connection kept open) | picky2 (drops requests that carry
+  /// User-Agent / Connection headers) | closeNoReply | silent
+  final String mode;
+  late ServerSocket server;
+  final requests = <String>[];
+  final problems = <String>[];
+  int get port => server.port;
+
+  Future<void> start() async {
+    server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+    server.listen((sock) {
+      sock.listen((data) async {
+        final text = latin1.decode(data);
+        requests.add(text);
+        final he = text.indexOf('\r\n\r\n');
+        final head = he < 0 ? text : text.substring(0, he);
+        final lower = head.toLowerCase();
+        final cl = RegExp(r'content-length:\s*(\d+)').firstMatch(lower)?.group(1);
+        if (he < 0 || cl == null) problems.add('no Content-Length / headers split over segments');
+        if (lower.contains('transfer-encoding')) problems.add('chunked');
+        if (lower.contains('expect:')) problems.add('expect');
+        if (lower.contains('accept-encoding')) problems.add('gzip');
+        if (cl != null && he >= 0 && text.length - (he + 4) != int.parse(cl)) problems.add('body split from headers');
+        if (!head.startsWith('POST /beaver/command/') || !head.contains('HTTP/1.1')) problems.add('request line');
+        if (problems.isNotEmpty) {
+          sock.destroy();
+          return;
+        }
+        if (mode == 'silent') return;
+        if (mode == 'closeNoReply' ||
+            (mode == 'picky2' && (lower.contains('user-agent') || lower.contains('connection:')))) {
+          sock.destroy();
+          return;
+        }
+        final cmd = RegExp(r'/beaver/command/(\w+)').firstMatch(head)!.group(1);
+        final json = cmd == 'getDeviceInfo'
+            ? mhiRealGetDeviceInfoBody
+            : '{"command":"$cmd","apiVer":"1.0","timestamp":0,"apiVer","result":0,"contents": {"airconId":"e81656009c66","airconStat":"${mhiFakeModuleFrame(MhiStat()
+                ..operation = true
+                ..mode = 2
+                ..presetTemp = 21, indoorRaw: 140, outdoorRaw: 100)}"}}';
+        final reply = 'HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n$json';
+        if (mode == 'slow') {
+          for (var i = 0; i < reply.length; i += 40) {
+            sock.write(reply.substring(i, i + 40 > reply.length ? reply.length : i + 40));
+            await sock.flush();
+            await Future<void>.delayed(const Duration(milliseconds: 30));
+          }
+          return; // keep the connection open: completeness comes from the JSON itself
+        }
+        sock.write(reply);
+        await sock.flush();
+        await sock.close();
+      }, onError: (_) {});
+    });
+  }
+
+  Future<void> stop() => server.close();
 }
 
 class _RecordingClient extends http.BaseClient {
@@ -328,9 +395,8 @@ void main() {
       expect(st.mode, 'heat');
       await b.apply(u.single, st, HpChange(target: 22));
       expect(mock.stat.presetTemp, 22);
-      expect(rec.uris, isNotEmpty);
-      expect(rec.uris.every((u) => u.scheme == 'http' && u.port == mock.server.port), isTrue,
-          reason: 'must not fall through to HTTPS after HTTP answered');
+      expect(mock.commands, containsAll(['getDeviceInfo', 'getAirconStat', 'setAirconStat']));
+      expect(rec.uris, isEmpty, reason: 'MHI uses its own raw HTTP socket, never the http client / HTTPS');
     });
 
     test('set without prior units() still registers when the module returns result 2', () async {
@@ -350,6 +416,114 @@ void main() {
       expect(mock.registered, isTrue);
       expect(mock.stat.mode, 1);
       expect(mock.commands.where((c) => c == 'updateAccountInfo'), hasLength(1));
+    });
+
+    group('raw HTTP transport against a picky embedded server (t372u)', () {
+      Map<String, String> settings(int port) => {
+        'address': '127.0.0.1',
+        'port': '$port',
+        'operatorId': 'molaplan',
+        'deviceId': 'molaplan',
+      };
+
+      for (final mode in ['normal', 'slow', 'picky2']) {
+        test('units, state and set work against the $mode server', () async {
+          final srv = PickyMhi(mode: mode);
+          await srv.start();
+          addTearDown(srv.stop);
+          final b = MhiWfRacBackend(settings(srv.port), http.Client());
+          final u = await b.units();
+          expect(u.single.id, 'e81656009c66');
+          final st = await b.state(u.single);
+          expect(st.mode, 'heat');
+          expect(st.target, 21);
+          await b.apply(u.single, st, HpChange(target: 22));
+          expect(srv.problems, isEmpty, reason: srv.problems.join(', '));
+          expect(srv.requests, isNotEmpty);
+          // The exact PowerShell-like request: JSON body, explicit Content-Length, plain UTF-8.
+          final first = srv.requests.first;
+          expect(first, startsWith('POST /beaver/command/getDeviceInfo HTTP/1.1\r\nHost: 127.0.0.1:${srv.port}\r\n'));
+          expect(first.toLowerCase(), contains('content-type: application/json\r\n'));
+          expect(first.toLowerCase(), isNot(contains('charset')));
+          final body = first.substring(first.indexOf('\r\n\r\n') + 4);
+          expect(jsonDecode(body), containsPair('command', 'getDeviceInfo'));
+        });
+      }
+
+      test('mhiRequestBytes: one buffer, Content-Length matches the UTF-8 body', () {
+        final bytes = mhiRequestBytes('h', 51443, '/beaver/command/x', '{"a":"ä"}');
+        final t = utf8.decode(bytes);
+        expect(t, contains('Content-Length: 10\r\n'));
+        expect(t.endsWith('\r\n\r\n{"a":"ä"}'), isTrue);
+      });
+
+      test('parser: Content-Length, chunked, no framing, bare JSON', () {
+        List<int> b(String s) => utf8.encode(s);
+        expect(mhiParseHttp(b('HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}'))!.body, '{}');
+        expect(mhiParseHttp(b('HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\n{}'), closed: false), isNull);
+        expect(
+          mhiParseHttp(b('HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n2\r\n{}\r\n0\r\n\r\n'))!.body,
+          '{}',
+        );
+        expect(mhiParseHttp(b('HTTP/1.0 200 OK\n\n{"a":"}"}'))!.body, '{"a":"}"}');
+        expect(mhiParseHttp(b('{"a":1}'))!.status, 200);
+        expect(mhiParseHttp(b('HTTP/1.1 200 OK\r\n\r\n{"a":'), closed: false), isNull);
+      });
+
+      test(
+        'a module that takes the connection but never answers: not "unreachable", both variants in the details',
+        () async {
+          final srv = PickyMhi(mode: 'silent');
+          await srv.start();
+          addTearDown(srv.stop);
+          try {
+            await mhiPostCommand('127.0.0.1', srv.port, 'getDeviceInfo', {
+              'command': 'getDeviceInfo',
+            }, replyTimeout: const Duration(milliseconds: 300));
+            fail('expected an error');
+          } catch (e) {
+            expect(e, isA<DeviceNoUsableReply>());
+            final msg = e.toString();
+            expect(msg, contains('full headers'));
+            expect(msg, contains('minimal headers'));
+            expect(msg, contains('sent '));
+            expect(msg, isNot(contains('https')));
+            expect(explain(e).problem, AddProblem.badResponse);
+            expect(explain(Exception('remote: $msg')).problem, AddProblem.badResponse);
+          }
+          expect(srv.requests, hasLength(2));
+        },
+      );
+
+      test('connection closed without a reply is reported with its trace (real HTTP error, no HTTPS)', () async {
+        final srv = PickyMhi(mode: 'closeNoReply');
+        await srv.start();
+        addTearDown(srv.stop);
+        final b = MhiWfRacBackend(settings(srv.port), http.Client());
+        try {
+          await b.units();
+          fail('expected an error');
+        } catch (e) {
+          expect(e, isA<DeviceNoUsableReply>());
+          expect(e.toString(), contains('peer closed'));
+          expect(e.toString(), isNot(contains('https')));
+          expect(explain(e).problem, AddProblem.badResponse);
+        }
+      });
+
+      test('nothing listening: plain "not reached" error naming the http URL', () async {
+        final tmp = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
+        final port = tmp.port;
+        await tmp.close();
+        final b = MhiWfRacBackend(settings(port), http.Client());
+        try {
+          await b.units();
+          fail('expected an error');
+        } catch (e) {
+          expect(e.toString(), contains('http://127.0.0.1:$port/beaver/command/getDeviceInfo'));
+          expect(explain(e).problem, AddProblem.unreachable);
+        }
+      });
     });
 
     test('a body that cannot be read is not reported as "device not reached"', () async {

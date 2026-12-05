@@ -11,7 +11,7 @@ mock API built to the documentation (`test/heatpumps_*_test.dart`). Please repor
 | Brand | How | Local / cloud | Source | Test |
 |---|---|---|---|---|
 | Daikin (BRP069A/B, BRP072C, Airbase BRP15B61) | HTTP `key=value` API, HTTPS + key for BRP072C, `/skyfi` for Airbase; UDP discovery on 30050 | Local | Community-documented API; pydaikin (GPL) read only | Mock adapter (HTTP server), UDP responder |
-| Mitsubishi Heavy (Smart M-Air, WF-RAC) | Plain HTTP JSON on port 51443 (HTTPS only if HTTP does not connect); base64 state frame + CRC-16; app registers itself in the module (updateAccountInfo) at setup; replies may need a stray `"apiVer"` key repaired (R779); mDNS `_beaver._tcp` | Local | pywfrac (MIT) | CRC check value, frame round trip, mock module |
+| Mitsubishi Heavy (Smart M-Air, WF-RAC) | Plain HTTP JSON on port 51443 over a raw TCP socket (single-write request with Content-Length, tolerant reply reader, no HTTPS, R781); base64 state frame + CRC-16; app registers itself in the module (updateAccountInfo) at setup; replies may need a stray `"apiVer"` key repaired (R779); mDNS `_beaver._tcp` | Local | pywfrac (MIT) | CRC check value, frame round trip, mock module |
 | Mitsubishi Electric (MELCloud, ATA + Ecodan ATW) | MELCloud REST (ClientLogin, ListDevices, Device/Get, SetAta/SetAtw) | Cloud | pymelcloud (MIT) | Mock API (re-login, flags) |
 | Toshiba (Home AC Control) | REST login/state + Azure IoT Hub MQTT (TLS 8883) for commands | Cloud | Toshiba-AC-control (Apache-2.0) | Mock REST + in-test MQTT broker |
 | Samsung (SmartThings) | Official SmartThings REST, personal access token | Cloud | SmartThings public API docs | Mock API |
