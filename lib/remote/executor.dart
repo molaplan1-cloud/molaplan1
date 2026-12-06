@@ -184,7 +184,20 @@ class RemoteExecutor {
           // t331ua0: a camera with no snapshot address: one frame of its RTSP stream.
           final u = d.rtspUrl(sub: true, stream: (spec['stream'] as num?)?.toInt() ?? 0);
           if (u == null) throw DriverException('No RTSP address');
-          bytes = await RtspStill.grab(u);
+          try {
+            bytes = await RtspStill.grabShared(u);
+          } on RtspStillException catch (e) {
+            // MPL-39: the app on the other end must know which bridge (and version) made the attempt
+            // and why it failed – the text carries both, never the login.
+            throw RtspStillException(
+              e.wireText(appVersion),
+              status: e.status,
+              tech: e.tech,
+              passwordMissing: e.passwordMissing,
+              noDecoder: e.noDecoder,
+              cooldownSeconds: e.cooldownSeconds,
+            );
+          }
         } else {
           bytes = mode == 'snapshot'
               ? await d.snapshot(path)

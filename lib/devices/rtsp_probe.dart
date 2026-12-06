@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../drivers/digest_auth.dart';
+import 'rtsp_auth.dart';
 
 /// Returns the RTSP status code (200 = video available, 401 = login refused).
 /// Throws a SocketException/TimeoutException when the camera does not answer.
@@ -14,8 +15,38 @@ Future<int> rtspDescribe(String url, {Duration timeout = const Duration(seconds:
 
 /// One DESCRIBE answer: the status and what the server calls itself (no login inside).
 class RtspReply {
-  const RtspReply(this.status, {this.server = '', this.basicRetried = false, this.sdp = '', this.codec = ''});
+  const RtspReply(
+    this.status, {
+    this.server = '',
+    this.basicRetried = false,
+    this.sdp = '',
+    this.codec = '',
+    this.scheme = '',
+    this.realm = '',
+    this.loginNote = '',
+    this.reconnected = false,
+    this.passwordMissing = false,
+    this.loginGiven = false,
+  });
   final int status;
+
+  /// How the answer was authenticated: 'digest', 'basic' or 'none' (no login was sent).
+  final String scheme;
+
+  /// Realm of a Digest challenge (the camera's own name for the account area, not a secret).
+  final String realm;
+
+  /// Secret-free line about the login that was in the address (see [RtspLogin.note]).
+  final String loginNote;
+
+  /// The camera closed the connection after the 401 and the login went on a new connection.
+  final bool reconnected;
+
+  /// The address had a user name but no password.
+  final bool passwordMissing;
+
+  /// The address carried a login (user name and/or password).
+  final bool loginGiven;
   final String server;
 
   /// The first answer was neither 200 nor 401 although a login was given, so the request was
@@ -172,66 +203,123 @@ List<String> rtspPlayQueue(String main, {String? storedSub}) {
   return q;
 }
 
-/// [rtspDescribe] with the server name; also retries once with the login sent up front when the
-/// server answers neither 200 nor 401.
+/// One RTSP connection that answers DESCRIBE requests (a camera that closes the connection after
+/// a 401 is reconnected by the caller).
+class _RtspLink {
+  _RtspLink(this.sock, this.lines);
+  final Socket sock;
+  final StreamIterator<String> lines;
+
+  static Future<_RtspLink> open(String host, int port, Duration timeout) async {
+    final sock = await Socket.connect(host, port, timeout: timeout);
+    return _RtspLink(sock, StreamIterator(sock.cast<List<int>>().transform(utf8.decoder).transform(const LineSplitter())));
+  }
+
+  /// Sends one DESCRIBE; throws [SocketException] ('RTSP: closed') when the server hung up.
+  Future<(int, Map<String, String>, String)> describe(String uri, int cseq, String? auth, Duration timeout) async {
+    sock.write(
+      'DESCRIBE $uri RTSP/1.0\r\nCSeq: $cseq\r\nAccept: application/sdp\r\nUser-Agent: Molaplan\r\n'
+      '${auth == null ? '' : 'Authorization: $auth\r\n'}\r\n',
+    );
+    await sock.flush();
+    if (!await lines.moveNext().timeout(timeout)) throw const SocketException('RTSP: closed');
+    final status = int.tryParse(lines.current.split(' ').elementAtOrNull(1) ?? '') ?? 0;
+    final headers = <String, String>{};
+    var length = 0;
+    while (await lines.moveNext().timeout(timeout)) {
+      final l = lines.current;
+      if (l.isEmpty) break;
+      final i = l.indexOf(':');
+      if (i > 0) {
+        final k = l.substring(0, i).trim().toLowerCase();
+        final v = l.substring(i + 1).trim();
+        headers[k] = headers.containsKey(k) ? '${headers[k]}, $v' : v;
+        if (k == 'content-length') length = int.tryParse(v) ?? 0;
+      }
+    }
+    final sdp = StringBuffer();
+    var read = 0;
+    while (read < length && await lines.moveNext().timeout(timeout)) {
+      if (sdp.isNotEmpty) sdp.write('\r\n');
+      sdp.write(lines.current);
+      read += lines.current.length + 2;
+    }
+    return (status, headers, sdp.toString());
+  }
+
+  void close() => sock.destroy();
+}
+
+/// [rtspDescribe] with the server name. Answers a login challenge itself (MPL-39):
+///  * `WWW-Authenticate: Digest` (MD5, MD5-sess, SHA-256, with or without `qop`) → a Digest answer
+///    computed for this exact request address; a `stale=true` challenge is answered again with the
+///    fresh nonce (that is not a wrong password);
+///  * `Basic` → `Authorization: Basic`;
+///  * no challenge at all although a login is given (Sonoff: 454) → the login is sent up front (Basic).
+/// The login is read from the address and percent-decoded, so `@ : / % #` in a password work. A
+/// camera that closes the connection after the 401 is reconnected. No login is sent at all when the
+/// address has none, and a wrong password is tried once only (cameras lock the account after a few).
 Future<RtspReply> rtspDescribeDetail(String url, {Duration timeout = const Duration(seconds: 5)}) async {
   final u = Uri.parse(url);
-  final user = Uri.decodeComponent(u.userInfo.split(':').first);
-  final pw = u.userInfo.contains(':') ? Uri.decodeComponent(u.userInfo.substring(u.userInfo.indexOf(':') + 1)) : '';
-  final clean = u.replace(userInfo: '').toString().replaceFirst('rtsp://@', 'rtsp://');
-  final sock = await Socket.connect(u.host, u.hasPort ? u.port : 554, timeout: timeout);
-  try {
-    final lines = StreamIterator(sock.cast<List<int>>().transform(utf8.decoder).transform(const LineSplitter()));
-    var cseq = 0;
-    Future<(int, Map<String, String>, String)> describe(String? auth) async {
-      cseq++;
-      sock.write(
-        'DESCRIBE $clean RTSP/1.0\r\nCSeq: $cseq\r\nAccept: application/sdp\r\nUser-Agent: Molaplan\r\n'
-        '${auth == null ? '' : 'Authorization: $auth\r\n'}\r\n',
-      );
-      await sock.flush();
-      if (!await lines.moveNext().timeout(timeout)) throw const SocketException('RTSP: closed');
-      final status = int.tryParse(lines.current.split(' ').elementAtOrNull(1) ?? '') ?? 0;
-      final headers = <String, String>{};
-      var length = 0;
-      while (await lines.moveNext().timeout(timeout)) {
-        final l = lines.current;
-        if (l.isEmpty) break;
-        final i = l.indexOf(':');
-        if (i > 0) {
-          final k = l.substring(0, i).trim().toLowerCase();
-          final v = l.substring(i + 1).trim();
-          headers[k] = headers.containsKey(k) ? '${headers[k]}, $v' : v;
-          if (k == 'content-length') length = int.tryParse(v) ?? 0;
-        }
-      }
-      final sdp = StringBuffer();
-      var read = 0;
-      while (read < length && await lines.moveNext().timeout(timeout)) {
-        if (sdp.isNotEmpty) sdp.write('\r\n');
-        sdp.write(lines.current);
-        read += lines.current.length + 2;
-      }
-      return (status, headers, sdp.toString());
-    }
+  final login = RtspLogin.of(u);
+  final clean = rtspUrlNoLogin(url);
+  final host = u.host;
+  final port = u.hasPort ? u.port : 554;
+  _RtspLink? link;
+  var cseq = 0;
+  var reconnected = false;
 
+  Future<(int, Map<String, String>, String)> describe(String? auth) async {
+    for (var attempt = 0;; attempt++) {
+      final fresh = link == null;
+      link ??= await _RtspLink.open(host, port, timeout);
+      try {
+        return await link!.describe(clean, ++cseq, auth, timeout);
+      } on SocketException {
+        link?.close();
+        link = null;
+        // A reused connection that the camera closed: once more on a new connection.
+        if (fresh || attempt >= 1 || auth == null) rethrow;
+        reconnected = true;
+      }
+    }
+  }
+
+  try {
     var (status, headers, sdp) = await describe(null);
-    final hasLogin = user.isNotEmpty || pw.isNotEmpty;
-    final basic = 'Basic ${base64Encode(utf8.encode('$user:$pw'))}';
+    final hasLogin = !login.isEmpty && !login.passwordMissing;
     var retried = false;
+    var scheme = 'none';
+    var realm = '';
     if (status == 401 && hasLogin) {
       final wa = headers['www-authenticate'] ?? '';
       final ch = DigestChallenge.parse(wa);
-      final auth = ch != null
-          ? digestAuthorization(ch: ch, username: user, password: pw, method: 'DESCRIBE', uri: clean)
-          : basic;
-      (status, headers, sdp) = await describe(auth);
+      if (ch != null) {
+        scheme = 'digest';
+        realm = ch.realm;
+        var cur = ch;
+        for (var round = 0; round < 2; round++) {
+          (status, headers, sdp) = await describe(
+            digestAuthorization(ch: cur, username: login.user, password: login.password, method: 'DESCRIBE', uri: clean),
+          );
+          final again = DigestChallenge.parse(headers['www-authenticate']);
+          if (status == 401 && again != null && (again.params['stale'] ?? '').toLowerCase() == 'true') {
+            cur = again; // only the nonce had expired
+            continue;
+          }
+          break;
+        }
+      } else {
+        scheme = 'basic';
+        (status, headers, sdp) = await describe(login.basicHeaderValue);
+      }
     } else if (status != 200 && status != 401 && status != 404 && hasLogin) {
       // No challenge at all (e.g. Sonoff answers "454 Session Not Found" to a request without a
       // login): send the login up front.
       retried = true;
+      scheme = 'basic';
       try {
-        final (s2, h2, b2) = await describe(basic);
+        final (s2, h2, b2) = await describe(login.basicHeaderValue);
         if (s2 == 200 || s2 == 401) {
           status = s2;
           headers = h2;
@@ -248,9 +336,15 @@ Future<RtspReply> rtspDescribeDetail(String url, {Duration timeout = const Durat
       basicRetried: retried,
       sdp: body,
       codec: sdpVideoCodec(body),
+      scheme: scheme,
+      realm: realm,
+      loginNote: (!login.isEmpty || status == 401) ? login.note : '',
+      reconnected: reconnected,
+      passwordMissing: login.passwordMissing,
+      loginGiven: !login.isEmpty,
     );
   } finally {
-    sock.destroy();
+    link?.close();
   }
 }
 
@@ -263,7 +357,15 @@ class RtspPreflight {
     this.error = '',
     this.tech = const [],
     this.codec = '',
+    this.passwordMissing = false,
+    this.loginGiven = false,
+    this.scheme = '',
   });
+
+  /// The address had a user name but no password (see [RtspLogin.passwordMissing]).
+  final bool passwordMissing;
+  final bool loginGiven;
+  final String scheme;
 
   /// RTSP status of the DESCRIBE; -1 = the camera did not answer (see [error]).
   final int status;
@@ -296,10 +398,17 @@ Future<RtspPreflight> rtspPreflight(
       server: r.server,
       upFront: r.basicRetried && r.status == 200,
       codec: r.codec,
+      passwordMissing: r.passwordMissing,
+      loginGiven: r.loginGiven,
+      scheme: r.scheme,
       tech: [
         'RTSP DESCRIBE $shown: ${r.status}${r.server.isEmpty ? '' : ' (${r.server})'}'
             '${r.codec.isEmpty ? '' : ', codec ${r.codec}'}'
             '${r.basicRetried ? ', login sent up front' : ''}',
+        if (r.loginNote.isNotEmpty)
+          '${r.loginNote}${r.scheme == 'none' || r.scheme.isEmpty ? '' : ', answered with ${r.scheme == 'digest' ? 'Digest' : 'Basic'}'}'
+              '${r.realm.isEmpty ? '' : ' (realm "${r.realm}")'}'
+              '${r.reconnected ? ', reconnected after the 401' : ''}',
       ],
     );
   } on TimeoutException {

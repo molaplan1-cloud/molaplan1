@@ -15,6 +15,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'rtsp_auth.dart';
 import 'rtsp_probe.dart';
 
 /// Rewrites the RTSP requests a player sends: adds a Basic login to a request that has none and
@@ -186,9 +187,13 @@ Future<RtspPlayTarget> rtspPlayTarget(
   final u = Uri.parse(url);
   if (pre.needsLoginUpFront && u.userInfo.isNotEmpty) {
     try {
-      final user = Uri.decodeComponent(u.userInfo.split(':').first);
-      final pw = u.userInfo.contains(':') ? Uri.decodeComponent(u.userInfo.substring(u.userInfo.indexOf(':') + 1)) : '';
-      final relay = await RtspAuthRelay.start(host: u.host, port: u.hasPort ? u.port : 554, user: user, password: pw);
+      final login = RtspLogin.of(u);
+      final relay = await RtspAuthRelay.start(
+        host: u.host,
+        port: u.hasPort ? u.port : 554,
+        user: login.user,
+        password: login.password,
+      );
       final play = u.replace(host: '127.0.0.1', port: relay.localPort).toString();
       return RtspPlayTarget(
         playUrl: play,

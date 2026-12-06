@@ -8,6 +8,7 @@ import '../drivers/driver.dart';
 import '../devices/provider.dart';
 import '../drivers/registry.dart';
 import '../models/models.dart';
+import '../devices/rtsp_route.dart';
 import '../devices/rtsp_still.dart';
 import 'protocol.dart';
 import 'remote_client.dart';
@@ -609,9 +610,13 @@ class RoutedCameraDriver extends CameraDriver {
       !connectionHasLanTarget(config);
 
   @override
-  Future<Uint8List> snapshot(String path) async {
-    final v = _forceRemote
-        ? await router.viaRemote<Object?>((c) => c.call('snapshot', conn: _c, spec: {'mode': 'snapshot', 'path': path}), key: config.id)
+  Future<Uint8List> snapshot(String path, {bool forceRemote = false}) async {
+    final v = (_forceRemote || (forceRemote && (router.enabled || _hasHomeRoute) && !router.remoteOnly))
+        ? await router.viaRemote<Object?>(
+            (c) => c.call('snapshot', conn: _c, spec: {'mode': 'snapshot', 'path': path}),
+            bridgeHome: _bridgeHome,
+            key: config.id,
+          )
         : await router.run<Object?>(
             () => super.snapshot(path),
             (c) => c.call('snapshot', conn: _c, spec: {'mode': 'snapshot', 'path': path}),
@@ -652,16 +657,20 @@ class RoutedCameraDriver extends CameraDriver {
         );
         if (!out.isClosed) out.add(f as Uint8List);
       } catch (e) {
+        // A refused camera login is reported once, not every few seconds (cameras lock the account).
+        if (mode == 'rtsp' && RtspBridgeFailure.parse(e)?.login == true) t?.cancel();
         if (!out.isClosed) out.addError(e);
       } finally {
         busy = false;
       }
     }
 
+    // A picture from an RTSP stream costs the bridge a whole RTSP session: not faster than every 3 s.
+    final secs = router.remoteCameraSeconds.clamp(mode == 'rtsp' ? 3 : 1, 60);
     out = StreamController<Uint8List>(
       onListen: () {
         grab();
-        t = Timer.periodic(Duration(seconds: router.remoteCameraSeconds.clamp(1, 60)), (_) => grab());
+        t = Timer.periodic(Duration(seconds: secs), (_) => grab());
       },
       onCancel: () => t?.cancel(),
     );
@@ -689,6 +698,9 @@ class RoutedCameraDriver extends CameraDriver {
         if (frame is! Uint8List) throw DriverException('Bridge returned no camera image');
         if (!out.isClosed) out.add(frame);
       } catch (e) {
+        if ((e is RtspStillException && e.status == 401) || RtspBridgeFailure.parse(e)?.login == true) {
+          timer?.cancel();
+        }
         if (!out.isClosed) out.addError(e);
       } finally {
         busy = false;
@@ -706,7 +718,16 @@ class RoutedCameraDriver extends CameraDriver {
   }
 
   @override
-  Stream<Uint8List> rtspStills({int stream = 0, Duration every = const Duration(seconds: 3)}) {
+  Stream<Uint8List> rtspStills({
+    int stream = 0,
+    Duration every = const Duration(seconds: 3),
+    bool viaBridge = false,
+  }) {
+    // MPL-39: this device is known to be away from the camera: no direct attempt at all, the
+    // camera's own home bridge makes the pictures.
+    if (viaBridge && !router.remoteOnly && (router.enabled || _hasHomeRoute)) {
+      return _remoteFrames('', mode: 'rtsp', stream: stream);
+    }
     if (router.remoteOnly) {
       return router.enabled
           ? _remoteFrames('', mode: 'rtsp', stream: stream)
@@ -718,7 +739,7 @@ class RoutedCameraDriver extends CameraDriver {
       return _remoteFrames('', mode: 'rtsp', stream: stream);
     }
     if (_bridgeHome != null) return _routedRtspStills(stream: stream, every: every);
-    return super.rtspStills(stream: stream, every: every);
+    return super.rtspStills(stream: stream, every: every, viaBridge: viaBridge);
   }
 
   @override

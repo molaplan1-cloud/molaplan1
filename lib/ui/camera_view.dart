@@ -5,9 +5,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/fields.dart';
 import '../devices/rtsp_probe.dart';
+import '../devices/rtsp_route.dart';
 import '../devices/rtsp_still.dart';
 import '../drivers/camera_driver.dart';
 import '../models/models.dart';
+import '../remote/protocol.dart' show RemoteDeviceError;
+import '../remote/route_blame.dart' show bridgeAppVersion;
 import '../core/plat.dart';
 import '../state/browser_tile_hide.dart';
 import '../state/net_health.dart';
@@ -91,24 +94,33 @@ class _CameraViewState extends State<CameraView> {
     }
     final spec = widget.tile.read;
     final mode = spec.str('mode', 'mjpeg');
-    final router = AppScope.read(context).remote.router;
+    final st = AppScope.read(context);
+    final router = st.remote.router;
     final url = d.rtspUrl(sub: !widget.live, stream: spec.integer('stream', 0));
     final bridgeHome = d.s['bridgeHome'];
     final cameraHost = url == null ? connectionHost(d.s) : (Uri.tryParse(url)?.host ?? '');
+    // MPL-39: where this device is (the v0.20.72 place locator) decides whether the camera is tried
+    // directly at all. A device that is in another place than the camera, or on another network
+    // than the camera's home bridge, goes straight to the bridge: no direct attempt (a timeout
+    // that only costs time, and – with the same private addresses in two places – can reach an
+    // unrelated device).
+    final conn = st.connection(widget.tile.connectionId);
+    final decision = conn == null
+        ? null
+        : st.cameraRouteFor(conn, unreachableRecently: _skipLocalRtsp(url ?? ''), rtspSupported: rtspSupported);
     final cameraAway = bridgeHome is String && bridgeHome.isNotEmpty
-        ? NetHealth.instance.awayFromLan(cameraHost)
-        : router.preferRemote;
-    // t331ua0: whether this device is "at home" is not decided from the home bridge's state: when
-    // this device can reach the camera's RTSP port, the video plays here. The RtspView checks the
-    // address first; only when the camera does not answer from here, the still pictures come
-    // through the home bridge.
-    if (url != null &&
-        (mode == 'rtsp' || widget.live) &&
-        rtspSupported &&
-        !(cameraAway && _skipLocalRtsp(url))) {
+        ? NetHealth.instance.awayFromLan(cameraHost) || (decision?.viaBridge ?? false)
+        : router.preferRemote || (decision?.viaBridge ?? false);
+    // t331ua0: when this device can reach the camera's RTSP port, the video plays here (RtspView
+    // checks the address first); only when the camera does not answer from here, the still pictures
+    // come through the home bridge.
+    final skipDirect = (decision?.viaBridge ?? false) || (cameraAway && _skipLocalRtsp(url ?? ''));
+    if (url != null && (mode == 'rtsp' || widget.live) && rtspSupported && !skipDirect) {
       setState(() => _rtsp = url);
       return;
     }
+    _bridgeOnly = decision?.viaBridge ?? false;
+    if (decision != null && _bridgeOnly && !_tech.contains(decision.reason)) _tech.add(decision.reason);
     if (mode == 'rtsp') {
       if (url == null) {
         _plainNote = true;
@@ -130,6 +142,9 @@ class _CameraViewState extends State<CameraView> {
     _startStill(d, forceRemote: cameraAway);
   }
 
+  /// This device is away from the camera: pictures only through the camera's home bridge.
+  bool _bridgeOnly = false;
+
   /// Cameras that did not answer from this device lately (while the app thinks it is away): their
   /// RTSP port is not tried again for a minute.
   static final _unreachable = <String, DateTime>{};
@@ -144,7 +159,7 @@ class _CameraViewState extends State<CameraView> {
   void _startRtspStills(CameraDriver d) {
     _sub?.cancel();
     _sub = d
-        .rtspStills(stream: widget.tile.read.integer('stream', 0))
+        .rtspStills(stream: widget.tile.read.integer('stream', 0), viaBridge: _bridgeOnly)
         .listen(
           (f) {
             if (mounted) {
@@ -155,45 +170,89 @@ class _CameraViewState extends State<CameraView> {
               });
             }
           },
-          onError: (Object e) {
-            if (!mounted) return;
-            final host = Uri.tryParse(d.rtspUrl(sub: true) ?? '')?.host ?? '';
-            final text = e.toString();
-            setState(() {
-              if (e is RtspStillException && e.status != 0) {
-                _plainNote = true;
-                _error = _rtspReason(
-                  RtspFailure(
-                    e.status == -1
-                        ? RtspFailKind.unreachable
-                        : e.status == 401
-                        ? RtspFailKind.login
-                        : RtspFailKind.notFound,
-                    e.status,
-                    '',
-                    const [],
-                  ),
-                  host,
-                );
-              } else if (text.contains('RTSP still:')) {
-                _plainNote = true;
-                _error = tx(
-                  context,
-                  'Still-kuvaa ei saatu tehtyä videovirrasta. Kotisillan tietokoneella tarvitaan ffmpeg tai Molaplan-sovellus kotisiltana.',
-                  'A still picture could not be made from the video stream. The home bridge computer needs ffmpeg, or use the Molaplan app as the home bridge.',
-                );
-              } else {
-                _error = text;
-              }
-            });
-            if (_tech.length < 30) {
-              if (e is RtspStillException) {
-                _tech.addAll(e.tech.where((l) => !_tech.contains(l)));
-              }
-              _tech.add('still from RTSP: ${_clean(text)}');
-            }
-          },
+          onError: (Object e) => unawaited(_onStillError(d, e)),
         );
+  }
+
+  /// Why a still picture from the RTSP stream failed, in plain words – and which bridge (and which
+  /// version of it) made the attempt, when a bridge did.
+  Future<void> _onStillError(CameraDriver d, Object e) async {
+    if (!mounted) return;
+    final host = Uri.tryParse(d.rtspUrl(sub: true) ?? '')?.host ?? '';
+    final text = e.toString();
+    final st = AppScope.read(context);
+    final home = d.s['bridgeHome'];
+    final homeId = home is String && home.isNotEmpty ? home : null;
+    final bridgeName = st.bridgeNameOf(homeId);
+    final bridgeFail = e is RtspStillException ? null : RtspBridgeFailure.parse(e); // a local failure is this device's own
+    String? shown;
+    if (bridgeFail != null) {
+      // The version comes with the answer (v0.20.73+); an older bridge is asked with a ping.
+      String? ver = bridgeFail.bridgeVersion.isEmpty ? null : bridgeFail.bridgeVersion;
+      ver ??= await bridgeAppVersion(st.remote.router, bridgeHome: homeId);
+      if (!mounted) return;
+      final (fi, en) = rtspBridgeFailureText(bridgeFail, host: host, bridgeName: bridgeName, version: ver);
+      shown = tx(context, fi, en);
+      for (final l in [
+        bridgeLabel(fi: false, name: bridgeName, version: ver),
+        ...bridgeFail.tech.map((t) => 'bridge: $t'),
+      ]) {
+        if (_tech.length < 30 && !_tech.contains(l)) _tech.add(l);
+      }
+    } else if (e is RemoteDeviceError) {
+      // Something else came back from the bridge: an old bridge cannot make RTSP pictures at all.
+      final ver = await bridgeAppVersion(st.remote.router, bridgeHome: homeId);
+      if (!mounted) return;
+      if (bridgeOlderThan(ver, rtspBridgeMinVersion)) {
+        final (fi, en) = rtspBridgeTooOldText(bridgeName: bridgeName, version: ver);
+        shown = tx(context, fi, en);
+      } else {
+        shown = tx(
+          context,
+          '${bridgeLabel(fi: true, name: bridgeName, version: ver)}: ${_clean(text)}',
+          '${bridgeLabel(fi: false, name: bridgeName, version: ver)}: ${_clean(text)}',
+        );
+      }
+      if (_tech.length < 30) _tech.add('${bridgeLabel(fi: false, name: bridgeName, version: ver)}: ${_clean(text)}');
+    }
+    if (!mounted) return;
+    setState(() {
+      if (shown != null) {
+        _plainNote = true;
+        _error = shown;
+      } else if (e is RtspStillException && e.status != 0) {
+        _plainNote = true;
+        _error = _rtspReason(
+          RtspFailure(
+            e.status == -1
+                ? RtspFailKind.unreachable
+                : e.status == 401
+                ? RtspFailKind.login
+                : RtspFailKind.notFound,
+            e.status,
+            '',
+            const [],
+            passwordMissing: e.passwordMissing,
+          ),
+          host,
+        );
+      } else if (e is RtspStillException && e.noDecoder) {
+        _plainNote = true;
+        _error = tx(
+          context,
+          'Tällä laitteella ei ole videon purkajaa, joten kuvaa ei saatu tehtyä. Asenna ffmpeg tai käytä Molaplan-sovellusta.',
+          'This device has no video decoder, so no picture could be made. Install ffmpeg or use the Molaplan app.',
+        );
+      } else {
+        _error = text;
+      }
+    });
+    if (_tech.length < 30) {
+      if (e is RtspStillException) {
+        _tech.addAll(e.tech.where((l) => !_tech.contains(l)));
+      }
+      if (bridgeFail == null) _tech.add('still from RTSP: ${_clean(text)}');
+    }
   }
 
   static String _clean(String e) => e.replaceAll(RegExp(r'rtsp://[^@\s/]*@'), 'rtsp://');
@@ -208,10 +267,17 @@ class _CameraViewState extends State<CameraView> {
           'The camera ($host) does not answer from this device. Check that this device is on the same network as the camera and that RTSP is on in the camera.',
         );
       case RtspFailKind.login:
+        if (f.passwordMissing) {
+          return tx(
+            context,
+            'Kameran salasana puuttuu. Kirjoita kameratilin käyttäjätunnus ja salasana kameran asetuksiin uudelleen.',
+            'The camera password is missing. Enter the camera account username and password in the camera settings again.',
+          );
+        }
         return tx(
           context,
-          'Kamera hylkäsi tunnuksen tai salasanan (RTSP 401). Tarkista ne kameran ONVIF/RTSP-asetuksista.',
-          'The camera refused the username or password (RTSP 401). Check them in the camera\'s ONVIF/RTSP settings.',
+          'Kamera hylkäsi tunnukset – tarkista käyttäjätunnus ja salasana (kameratili).',
+          'The camera refused the login – check the username and password (the camera account).',
         );
       case RtspFailKind.notFound:
         return tx(
@@ -272,8 +338,11 @@ class _CameraViewState extends State<CameraView> {
   void _startStill(CameraDriver d, {bool forceRemote = false}) {
     final spec = widget.tile.read;
     if (spec.str('mode', 'mjpeg') == 'snapshot') {
-      _snap(d);
-      _timer = Timer.periodic(Duration(seconds: spec.integer('refreshSeconds', 2).clamp(1, 3600)), (_) => _snap(d));
+      _snap(d, forceRemote: forceRemote);
+      _timer = Timer.periodic(
+        Duration(seconds: spec.integer('refreshSeconds', 2).clamp(1, 3600)),
+        (_) => _snap(d, forceRemote: forceRemote),
+      );
     } else {
       _sub = d
           .mjpeg(spec.str('path'), forceRemote: forceRemote)
@@ -303,9 +372,9 @@ class _CameraViewState extends State<CameraView> {
     });
   }
 
-  Future<void> _snap(CameraDriver d) async {
+  Future<void> _snap(CameraDriver d, {bool forceRemote = false}) async {
     try {
-      final f = await d.snapshot(widget.tile.read.str('path'));
+      final f = await d.snapshot(widget.tile.read.str('path'), forceRemote: forceRemote);
       if (mounted) {
         setState(() {
           _frame = f;

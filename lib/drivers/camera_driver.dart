@@ -239,7 +239,7 @@ class CameraDriver extends Driver {
     return r;
   }
 
-  Future<Uint8List> snapshot(String path) async {
+  Future<Uint8List> snapshot(String path, {bool forceRemote = false}) async {
     final r = await _send(client, 'GET', url(path));
     final bytes = await r.stream.toBytes().timeout(const Duration(seconds: 15));
     if (r.statusCode >= 400) throw DriverException('Camera: HTTP ${r.statusCode}');
@@ -248,7 +248,15 @@ class CameraDriver extends Driver {
 
   /// t331ua0: still pictures made from the RTSP stream (a camera with no snapshot address), one
   /// every [every], grabbed on this device. Cancel the subscription to stop.
-  Stream<Uint8List> rtspStills({int stream = 0, Duration every = const Duration(seconds: 3)}) {
+  ///
+  /// [viaBridge]: the picture is made on the camera's home bridge (the routed driver). A camera that
+  /// refuses the login is not asked again every few seconds – cameras lock the account after a few
+  /// wrong tries – the stream reports the refusal once and stops; "Yritä uudelleen" starts it again.
+  Stream<Uint8List> rtspStills({
+    int stream = 0,
+    Duration every = const Duration(seconds: 3),
+    bool viaBridge = false,
+  }) {
     late StreamController<Uint8List> out;
     Timer? t;
     var busy = false;
@@ -261,6 +269,7 @@ class CameraDriver extends Driver {
         final f = await RtspStill.grab(u);
         if (!out.isClosed) out.add(f);
       } catch (e) {
+        if (e is RtspStillException && e.status == 401) t?.cancel();
         if (!out.isClosed) out.addError(e);
       } finally {
         busy = false;
@@ -364,6 +373,7 @@ String? cameraRtspUrl(Map<String, dynamic> s, {bool sub = false, int stream = 0}
   if (u == null || u.userInfo.isNotEmpty) return t;
   final user = s.str('username'), pw = s.str('password');
   if (user.isEmpty && pw.isEmpty) return t;
-  final info = '${Uri.encodeComponent(user)}:${Uri.encodeComponent(pw)}';
+  // No password at all stays `user@` (the login check then says the password is missing).
+  final info = pw.isEmpty ? Uri.encodeComponent(user) : '${Uri.encodeComponent(user)}:${Uri.encodeComponent(pw)}';
   return t.replaceFirst('rtsp://', 'rtsp://$info@');
 }

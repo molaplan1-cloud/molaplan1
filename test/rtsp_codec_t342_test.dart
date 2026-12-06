@@ -84,9 +84,10 @@ void main() {
       final pre = await rtspPreflight('rtsp://127.0.0.1:${cam.port}/av_stream0/sec');
       expect(pre.ok, isTrue);
       expect(pre.codec, 'H.265');
-      expect(pre.tech.single, contains('/av_stream0/sec: 200'));
-      expect(pre.tech.single, contains('codec H.265'));
-      expect(pre.tech.single, isNot(contains('password')));
+      expect(pre.tech.first, contains('/av_stream0/sec: 200'));
+      expect(pre.tech.first, contains('codec H.265'));
+      expect(pre.tech.join('\n'), isNot(contains('password')));
+      expect(pre.tech.length, 1); // a 200 with no login in the address: no login line
     });
   });
 

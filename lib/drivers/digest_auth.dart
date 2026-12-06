@@ -19,7 +19,11 @@ class DigestChallenge {
     if (header == null) return null;
     final i = header.toLowerCase().indexOf('digest ');
     if (i < 0) return null;
-    final rest = header.substring(i + 7);
+    var rest = header.substring(i + 7);
+    // A merged header can offer more than one scheme ("Digest …, Basic realm=…"): only this
+    // scheme's parameters count, the next scheme's realm must not overwrite them.
+    final next = RegExp(r',\s*(?:basic|negotiate|ntlm|bearer)\s', caseSensitive: false).firstMatch(rest);
+    if (next != null) rest = rest.substring(0, next.start);
     final out = <String, String>{};
     for (final m in RegExp(r'(\w+)\s*=\s*(?:"((?:[^"\\]|\\.)*)"|([^\s,]+))').allMatches(rest)) {
       out[m[1]!.toLowerCase()] = m[2] ?? m[3] ?? '';
@@ -28,9 +32,15 @@ class DigestChallenge {
   }
 }
 
+/// True when a (possibly merged) `WWW-Authenticate` value offers the Basic scheme.
+bool offersBasicAuth(String? header) => header != null && RegExp(r'(^|,\s*)basic(\s|$)', caseSensitive: false).hasMatch(header);
+
+/// Escapes a value for a quoted-string in an Authorization header.
+String _q(String v) => v.replaceAll(r'\', r'\\').replaceAll('"', r'\"');
+
 String _h(String algorithm, String s) {
   final bytes = utf8.encode(s);
-  return (algorithm.startsWith('SHA-256') ? c.sha256 : c.md5).convert(bytes).toString();
+  return (algorithm.toUpperCase().startsWith('SHA-256') ? c.sha256 : c.md5).convert(bytes).toString();
 }
 
 /// Builds the Authorization header for [method] + [uri] (path + query).
@@ -46,15 +56,16 @@ String digestAuthorization({
   final alg = ch.algorithm;
   final cn = cnonce ?? List.generate(16, (_) => Random.secure().nextInt(16).toRadixString(16)).join();
   final ncs = nc.toRadixString(16).padLeft(8, '0');
-  final ha1 = _h(alg, '$username:${ch.realm}:$password');
+  var ha1 = _h(alg, '$username:${ch.realm}:$password');
+  if (alg.endsWith('-SESS')) ha1 = _h(alg, '$ha1:${ch.nonce}:$cn');
   final ha2 = _h(alg, '$method:$uri');
   final response = ch.qopAuth ? _h(alg, '$ha1:${ch.nonce}:$ncs:$cn:auth:$ha2') : _h(alg, '$ha1:${ch.nonce}:$ha2');
   final parts = [
-    'username="$username"',
+    'username="${_q(username)}"',
     'realm="${ch.realm}"',
     'nonce="${ch.nonce}"',
     'uri="$uri"',
-    'algorithm=${ch.params['algorithm'] ?? 'MD5'}',
+    if (ch.params['algorithm'] != null || ch.qopAuth) 'algorithm=${ch.params['algorithm'] ?? 'MD5'}',
     'response="$response"',
     if (ch.qopAuth) ...['qop=auth', 'nc=$ncs', 'cnonce="$cn"'],
     if (ch.opaque != null) 'opaque="${ch.opaque}"',

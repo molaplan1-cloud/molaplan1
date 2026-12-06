@@ -74,7 +74,10 @@ Future<Uint8List?> _mediaKitGrab(String url, Duration timeout) async {
 enum RtspFailKind { unreachable, login, notFound, noVideo, codec }
 
 class RtspFailure {
-  const RtspFailure(this.kind, this.status, this.error, this.tech, {this.codec = ''});
+  const RtspFailure(this.kind, this.status, this.error, this.tech, {this.codec = '', this.passwordMissing = false});
+
+  /// The address had a user name but no password.
+  final bool passwordMissing;
   final RtspFailKind kind;
 
   /// RTSP status of the check (-1 = no answer).
@@ -274,7 +277,7 @@ class _RtspViewState extends State<RtspView> {
         if (_tried.length > 1) 'tried paths: ${_tried.join(' then ')}',
         if (e.isNotEmpty) 'player error: ${_mask(e)}',
         ..._playerLog.map((l) => 'player log: $l'),
-      ], codec: codec),
+      ], codec: codec, passwordMissing: (pre?.passwordMissing ?? false) || (pre != null && pre.status == 401 && !pre.loginGiven)),
     );
   }
 

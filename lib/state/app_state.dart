@@ -47,6 +47,7 @@ import 'auto_driver.dart';
 import 'automation_state.dart';
 import '../version.dart';
 import 'bridge_service.dart';
+import '../devices/rtsp_route.dart';
 import 'net_health.dart';
 import 'place_locator.dart';
 import '../core/discovery.dart' show nativeNetInfo;
@@ -2207,15 +2208,59 @@ class AppState extends ChangeNotifier implements SyncHost {
   BridgeWhere bridgeWhere(PlaceConfig p) {
     final home = p.bridgeHome;
     if (home == null || home.isEmpty) return BridgeWhere.none;
+    return _bridgeWhereHome(home, p.id);
+  }
+
+  /// MPL-39: where the video of camera [c] is fetched from – this device straight to the camera, or
+  /// through the camera's home bridge. Uses the "where am I" locator: a device that is in another
+  /// place than the camera (or whose network is not the camera's bridge's) never tries the camera's
+  /// private address itself.
+  CameraRouteDecision cameraRouteFor(ConnectionConfig c, {bool unreachableRecently = false, bool rtspSupported = true}) {
+    final home = c.settings['bridgeHome'];
+    final homeId = home is String && home.isNotEmpty ? home : null;
+    final hasBridge = remote.router.enabled || (homeId != null && remote.router.callHome != null);
+    final places = _placeIdsUsingConnection(c.id);
+    BridgeWhere where;
+    if (homeId != null) {
+      final p = config.places.where((x) => x.bridgeHome == homeId).firstOrNull;
+      where = p != null ? bridgeWhere(p) : _bridgeWhereHome(homeId, null);
+    } else if (remote.router.enabled) {
+      where = _bridgeWhereHome(remote.paired?.home ?? '', null);
+    } else {
+      where = BridgeWhere.none;
+    }
+    final w = whereAmI;
+    return decideCameraRoute(
+      hasBridgeRoute: hasBridge,
+      awayByNetwork: NetHealth.instance.awayFromLan(connectionHost(c.settings)),
+      bridgeWhere: where,
+      locatedPlaceId: w.place?.id,
+      cameraPlaceIds: places,
+      unreachableRecently: unreachableRecently,
+      rtspSupported: rtspSupported,
+    );
+  }
+
+  BridgeWhere _bridgeWhereHome(String home, String? placeId) {
+    if (home.isEmpty) return BridgeWhere.unknown;
     if (remote.bridge?.home == home) return BridgeWhere.here;
     final same = remote.router.sameNetwork;
     if (remote.paired?.home == home && same != null && !Plat.isWeb) {
       return same ? BridgeWhere.here : BridgeWhere.elsewhere;
     }
     final w = whereAmI;
-    if (w.place?.id == p.id) return BridgeWhere.here;
+    if (placeId != null && w.place?.id == placeId) return BridgeWhere.here;
     if (w.place != null || w.reason == LocateReason.none) return BridgeWhere.elsewhere;
     return BridgeWhere.unknown;
+  }
+
+  /// The name of the home bridge with id [home] (for messages), or ''.
+  String bridgeNameOf(String? home) {
+    if (home == null || home.isEmpty) return remote.paired?.name ?? '';
+    return ownBridges.where((b) => b.home == home).firstOrNull?.name ??
+        (remote.paired?.home == home ? remote.paired?.name : null) ??
+        config.bridgeNames[home] ??
+        '';
   }
 
   /// The bridge name of [p], when it has one.
