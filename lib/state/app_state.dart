@@ -31,6 +31,9 @@ import '../energy/contract.dart';
 import '../energy/meters.dart';
 import '../energy/energy_flow.dart' show estimatedPowerW;
 import '../energy/smart_heating.dart';
+import '../energy/heat_runner.dart';
+import '../energy/heating_explain.dart' show classifyHeatError;
+import '../remote/executor.dart' show RemoteExecutor;
 import '../energy/thermostat.dart';
 import '../prices/prices.dart';
 import 'flow_recorder.dart';
@@ -645,6 +648,7 @@ class AppState extends ChangeNotifier implements SyncHost {
   final Map<String, Map<String, dynamic>> _heatOtherLast = {};
   final Map<String, Map<String, dynamic>> _heatOtherStatus = {};
   Map<String, dynamic>? heatingStatusFor(String? home) {
+    if (isAppRunner(home)) return home == appRunnerHome ? _appRunnerStatus() : null;
     if (home == null || home == remote.myHome) return heatingStatus;
     return _heatOtherStatus[home];
   }
@@ -654,12 +658,304 @@ class AppState extends ChangeNotifier implements SyncHost {
 
   /// The bridge that runs [l]: its own home, or this device's bridge for an unbound program.
   OwnBridge? heatingBridgeOf(HeatLoad l) {
-    final h = l.home ?? remote.myHome;
-    if (h == null) return null;
+    final h = heatingHomeOf(l);
+    if (h == null || isAppRunner(h)) return null;
     return ownBridges.where((b) => b.home == h).firstOrNull;
   }
 
-  String? heatingHomeOf(HeatLoad l) => l.home ?? remote.myHome;
+  /// MPL-40: the runner of [l] – the bridge of its device's place (see [heatRunnerOf]); null = nobody.
+  String? heatingHomeOf(HeatLoad l) => heatRunnerOf(l).home;
+
+  // ---- MPL-40: who runs a heating program
+
+  /// Every device of [l] can be reached from anywhere (an internet address / manufacturer cloud).
+  bool heatLoadCloud(HeatLoad l) {
+    final ids = heatDeviceConnections(config, l);
+    if (ids.isEmpty) return false;
+    for (final id in ids) {
+      final c = connection(id);
+      if (c == null || _usesPlaceLan(c)) return false;
+    }
+    return true;
+  }
+
+  /// The place of [l]'s device.
+  String? heatDevicePlaceOf(HeatLoad l) => heatDevicePlace(config, l);
+
+  /// The runner's last status for [l] said it cannot reach the device (time-out, no route…).
+  bool heatRunnerCantReach(HeatLoad l) {
+    final v = (heatingStatus?['loads'] as Map?)?[l.id];
+    final e = v is Map ? (v['error'] ?? (v['explain'] is Map ? (v['explain'] as Map)['error'] : null)) : null;
+    if (e == null || (v is Map && v['offline'] == true)) return false;
+    return classifyHeatError('$e').isNetwork;
+  }
+
+  /// Who runs [l]: the bridge of its device's place; never a bridge of another place for a device on
+  /// its own LAN only. [live]: include the runner's last status (reachability).
+  HeatRunnerChoice heatRunnerOf(HeatLoad l, {bool live = false}) => chooseHeatRunner(
+    load: l,
+    devicePlaceId: heatDevicePlaceOf(l),
+    places: config.places,
+    cloud: heatLoadCloud(l),
+    myHome: remote.myHome,
+    runnerCantReach: live && heatRunnerCantReach(l),
+  );
+
+  /// The runner's name without its place ('' = unknown): a bridge's name, or the device name of an
+  /// app runner.
+  String heatRunnerName(HeatRunnerChoice r) {
+    final h = r.home;
+    if (h == null) return '';
+    if (isAppRunner(h)) return config.bridgeNames[h] ?? '';
+    return ownBridges.where((b) => b.home == h).firstOrNull?.name ?? config.bridgeNames[h] ?? '';
+  }
+
+  // ---- MPL-40: a program run by this app while it is open (no home bridge in the place)
+
+  String? _deviceId;
+  static const _deviceIdKey = 'molaplan.device.id';
+
+  /// [HeatLoad.home] of programs run by this app on this device.
+  String? get appRunnerHome => _deviceId == null ? null : '$appRunnerPrefix$_deviceId';
+
+  /// Reads this device's id (made the first time the app runs a program, [_ensureDeviceId]).
+  Future<void> _loadDeviceId() async {
+    try {
+      final id = await secretStore.read(_deviceIdKey);
+      if (id != null && id.isNotEmpty) _deviceId = id;
+    } catch (_) {}
+  }
+
+  Future<void> _ensureDeviceId() async {
+    if (_deviceId != null) return;
+    final id = newId();
+    _deviceId = id;
+    try {
+      await secretStore.write(_deviceIdKey, id);
+    } catch (_) {}
+  }
+
+  @visibleForTesting
+  set debugDeviceId(String id) => _deviceId = id;
+
+  SmartHeatingRunner? _appRunner;
+  RemoteExecutor? _appExecutor;
+
+  /// The app runner (tests read its state).
+  @visibleForTesting
+  SmartHeatingRunner? get appHeatRunner => _appRunner;
+
+  /// Test hook: no timer, no network for the app runner.
+  static bool appRunnerAutoStart = true;
+
+  Map<String, dynamic>? _appRunnerStatus() {
+    final r = _appRunner;
+    if (r == null || r.job == null) return null;
+    final st = r.statusJson();
+    final loads = st['loads'];
+    if (loads is Map) {
+      for (final v in loads.values) {
+        if (v is Map) {
+          v['home'] = appRunnerHome;
+          v['bridge'] = config.bridgeNames[appRunnerHome] ?? '';
+        }
+      }
+    }
+    return st;
+  }
+
+  /// Starts, updates or stops the in-app runner for the programs bound to this device's app.
+  void _updateAppRunner() {
+    final me = appRunnerHome;
+    final sh = smartHeating;
+    final mine = me != null && sh != null && sh.loads.any((l) => l.home == me);
+    if (!mine) {
+      _appRunner?.dispose();
+      _appRunner = null;
+      return;
+    }
+    final job = SmartHeatingJob.fromConfig(config, home: me, defaultHome: null, homeOf: (l) => l.home);
+    if (_appRunner == null) {
+      final ex = _appExecutor ??= RemoteExecutor();
+      Future<Map<String, dynamic>> run(Map<String, dynamic> r) => ex.run(r);
+      _appRunner = SmartHeatingRunner(
+        read: (conn, spec) async {
+          final r = await run({'id': 0, 'op': 'read', 'conn': conn, 'spec': spec});
+          if (r['ok'] != true) throw Exception(r['e']);
+          return r['v'];
+        },
+        send: (conn, spec, value) async {
+          final r = await run({'id': 0, 'op': 'send', 'conn': conn, 'spec': spec, 'value': value});
+          if (r['ok'] != true) throw Exception(r['e']);
+        },
+        log: (m) => debugPrint('[app heating] $m'),
+      );
+      _appRunner!.job = job;
+      if (appRunnerAutoStart) _appRunner!.start();
+    } else {
+      if (appRunnerAutoStart) {
+        _appRunner!.update(job);
+      } else {
+        _appRunner!.job = job;
+      }
+    }
+  }
+
+  /// "Aja tässä sovelluksessa": [l] runs here while the app is open (it stops when the app closes).
+  Future<void> runHeatingInApp(HeatLoad l) async {
+    await _ensureDeviceId();
+    final me = appRunnerHome;
+    if (me == null) throw StateError('no_device_id');
+    l.home = me;
+    config.bridgeNames[me] = defaultDeviceName();
+    await saveSmartHeating(smartHeating);
+    await pushRules(force: true).catchError((Object _) => false);
+  }
+
+  /// Binds [l] to the bridge [home] (null = automatic: the device place's bridge).
+  Future<void> setHeatRunner(HeatLoad l, String? home) async {
+    l.home = home;
+    await saveSmartHeating(smartHeating);
+    await pushRules(force: true).catchError((Object _) => false);
+  }
+
+  /// "Käytä tätä laitetta kotisiltana tälle paikalle": this device becomes [p]'s home bridge. The
+  /// account's other devices reach it through the account (no new pairing); the programs of [p]
+  /// move to it by themselves.
+  Future<void> makeThisDeviceBridgeFor(PlaceConfig p) async {
+    if (remote.bridge == null) await setBridgeMode(true, name: placeName(p));
+    final home = remote.bridge?.home;
+    if (home == null) throw StateError('no_bridge');
+    await linkPlaceBridge(p, home);
+    final sh = smartHeating;
+    if (sh != null) {
+      var moved = false;
+      for (final l in sh.loads) {
+        // App-run and other-place programs of this place now have their own bridge.
+        if (heatDevicePlaceOf(l) == p.id && l.home != null && l.home != home && !heatLoadCloud(l)) {
+          l.home = null;
+          moved = true;
+        }
+      }
+      if (moved) await save();
+    }
+    await pushRules(force: true).catchError((Object _) => false);
+    notifyListeners();
+  }
+
+  /// "Tarkista yhteys": the runner of [l] reads the device once (a read, never a command).
+  /// Returns null when it answered, else the error text.
+  Future<String?> checkHeatRunnerReach(HeatLoad l) async {
+    final r = heatRunnerOf(l);
+    final tile = [for (final d in config.dashboards) ...d.tiles].where((t) => t.id == l.tileId).firstOrNull;
+    final conn = connection(tile?.connectionId ?? tile?.onCommand?.connectionId);
+    if (tile == null || conn == null) return 'no_device';
+    final wire = conn.toJson(includeSecrets: true);
+    final spec = tile.read;
+    try {
+      if (r.kind == HeatRunnerKind.app) {
+        final ex = _appExecutor ??= RemoteExecutor();
+        final v = await ex.run({'id': 0, 'op': 'read', 'conn': wire, 'spec': spec});
+        return v['ok'] == true ? null : '${v['e']}';
+      }
+      final h = r.home;
+      if (h == null) return 'no_runner';
+      final b = ownBridges.where((x) => x.home == h).firstOrNull;
+      if (b == null) return 'bridge_unknown';
+      if (b.self) {
+        final ex = _appExecutor ??= RemoteExecutor();
+        final v = await ex.run({'id': 0, 'op': 'read', 'conn': wire, 'spec': spec});
+        return v['ok'] == true ? null : '${v['e']}';
+      }
+      await remote.callHome(b, (c) => c.call('read', conn: wire, spec: spec, timeout: const Duration(seconds: 20)));
+      return null;
+    } catch (e) {
+      return '$e';
+    }
+  }
+
+  /// MPL-40 item 4: bridge-bound programs of a LAN-only device whose place has its own bridge move to it.
+  bool _migrateHeatRunners() {
+    final sh = smartHeating;
+    if (sh == null) return false;
+    final moved = migrateHeatRunners(
+      sh,
+      places: config.places,
+      devicePlaceOf: heatDevicePlaceOf,
+      cloudOf: heatLoadCloud,
+    );
+    return moved.isNotEmpty;
+  }
+
+  /// MPL-40 item 6: the heating notices worth showing (deduplicated, at most a week old, cleared
+  /// ones and recovered devices left out). [placeId]: only that place's programs.
+  List<HeatingNotice> visibleHeatingNotices({String? home, String? placeId, DateTime? now}) {
+    final sh = smartHeating;
+    final all = <HeatingNotice>[];
+    void addFrom(Map<String, dynamic>? st) {
+      for (final n in (st?['notices'] as List? ?? const [])) {
+        if (n is Map) {
+          try {
+            all.add(HeatingNotice.fromJson(Map<String, dynamic>.from(n)));
+          } catch (_) {}
+        }
+      }
+    }
+
+    if (home != null) {
+      addFrom(heatingStatusFor(home));
+    } else {
+      addFrom(heatingStatus);
+      for (final st in _heatOtherStatus.values) {
+        addFrom(st);
+      }
+      addFrom(_appRunnerStatus());
+    }
+    final loads = heatingStatus?['loads'];
+    final recovered = <String>{
+      if (loads is Map)
+        for (final e in loads.entries)
+          if (e.value is Map && (e.value as Map)['error'] == null && (e.value as Map)['offline'] != true) '${e.key}',
+    };
+    return visibleHeatNotices(
+      all,
+      now: now ?? DateTime.now(),
+      clearedAt: sh?.noticesClearedAt,
+      recovered: recovered,
+      loadIds: sh == null ? null : {for (final l in sh.loads) l.id},
+      onlyLoads: placeId == null || sh == null
+          ? null
+          : {
+              for (final l in sh.loads)
+                if (l.placeId == placeId || heatDevicePlaceOf(l) == placeId) l.id,
+            },
+    );
+  }
+
+  /// "Tyhjennä ilmoitukset": hides the current notices on every device and asks the runners to
+  /// forget them (bridges from this version on; older ones are filtered by the saved time).
+  Future<void> clearHeatingNotices() async {
+    final sh = smartHeating;
+    if (sh == null) return;
+    sh.noticesClearedAt = DateTime.now();
+    await save();
+    notifyListeners();
+    _appRunner?.clearNotices();
+    final homes = {for (final l in sh.loads) ?heatingHomeOf(l)}.where((h) => !isAppRunner(h)).toSet();
+    for (final h in homes) {
+      try {
+        if (h == remote.bridge?.home) {
+          remote.bridge?.smart.clearNotices();
+          continue;
+        }
+        final b = ownBridges.where((x) => x.home == h).firstOrNull;
+        if (b == null) continue;
+        await remote
+            .callHome(b, (c) => c.call('rules', spec: {'clearNotices': true}))
+            .timeout(const Duration(seconds: 15));
+      } catch (_) {}
+    }
+  }
 
   Future<void> refreshHeatingStatus() async {
     final c = smartHeating;
@@ -717,7 +1013,7 @@ class AppState extends ChangeNotifier implements SyncHost {
     if (c != null) {
       final others = {
         for (final l in c.loads)
-          if (l.home != null && l.home != mine) l.home!,
+          if (heatingHomeOf(l) case final h? when h != mine && !isAppRunner(h)) h,
       };
       for (final home in others) {
         final b = ownBridges.where((x) => x.home == home).firstOrNull;
@@ -779,7 +1075,7 @@ class AppState extends ChangeNotifier implements SyncHost {
         for (final e in loads.entries) {
           merged.putIfAbsent(e.key, () => e.value);
         }
-        for (final l in c.loads.where((x) => x.home == home)) {
+        for (final l in c.loads.where((x) => heatingHomeOf(x) == home)) {
           if (!merged.containsKey(l.id) && got == null) {
             merged[l.id] = {
               'error': 'bridge_offline:${nameOf(home)}',
@@ -790,6 +1086,25 @@ class AppState extends ChangeNotifier implements SyncHost {
           }
         }
         heatingStatus = {...heatingStatus!, 'loads': merged};
+      }
+      // MPL-40: programs run by this app (while it is open).
+      final app = _appRunnerStatus();
+      final appLoads = app?['loads'];
+      if (appLoads is Map && appLoads.isNotEmpty) {
+        heatingStatus ??= {
+          'enabled': c.enabled,
+          'mode': c.enabled ? 'normal' : 'off',
+          'loads': <String, dynamic>{},
+          'v': 2,
+        };
+        heatingStatus = {
+          ...heatingStatus!,
+          'loads': {
+            if (heatingStatus!['loads'] is Map)
+              for (final e in (heatingStatus!['loads'] as Map).entries) '${e.key}': e.value,
+            for (final e in appLoads.entries) '${e.key}': e.value,
+          },
+        };
       }
       if (heatingPushIssues.isNotEmpty) {
         unawaited(pushRules().catchError((Object _) => false));
@@ -1032,6 +1347,7 @@ class AppState extends ChangeNotifier implements SyncHost {
     } catch (e) {
       debugPrint('remote load failed: $e');
     }
+    await _loadDeviceId();
     if (normalizePlaces()) unawaited(configStore.save(jsonEncode(config.toJson())));
     // MPL-34: "Missä olen" follows this device's network.
     NetHealth.instance.addListener(_netChanged);
@@ -1101,13 +1417,13 @@ class AppState extends ChangeNotifier implements SyncHost {
     );
   }
 
-  Future<void> setBridgeMode(bool on) async {
+  Future<void> setBridgeMode(bool on, {String? name}) async {
     if (on && Plat.isWeb) {
       return; // R250: a browser tab is never the home bridge
     }
     final oldHome = on ? null : remote.bridge?.home;
     on
-        ? await remote.enableBridge(name: tr(lang, 'Koti', 'Home'))
+        ? await remote.enableBridge(name: name ?? tr(lang, 'Koti', 'Home'))
         : await remote.disableBridge();
     config.bridgeMode = on;
     await bridgeService.setEnabled(on);
@@ -1304,15 +1620,24 @@ class AppState extends ChangeNotifier implements SyncHost {
       return;
     }
     if (ownBridges.length < 2) return;
-    for (final l in sh.loads) {
-      l.home ??= mine;
+    var changed = false;
+    for (final l in sh.loads.where((l) => l.home == null)) {
+      // MPL-40: only a fallback runner is stamped – a place's own bridge is found again from the
+      // place, and a program with no runner in its place is never bound to another place's bridge.
+      final r = heatRunnerOf(l);
+      if (r.kind == HeatRunnerKind.bridge && r.fallback && r.home != null) {
+        l.home = r.home;
+        changed = true;
+      }
     }
-    await save();
+    if (changed) await save();
   }
 
   /// Sends the rule set to the bridge. Returns false when nothing changed.
   Future<bool> pushRules({bool force = false}) async {
+    if (_migrateHeatRunners()) await save();
     await _stampHeatingHomes();
+    _updateAppRunner();
     final mine = remote.myHome;
     final jobs = RuleJob.fromConfig(config);
     final thermo = ThermostatJob.fromConfig(config);
@@ -1320,6 +1645,7 @@ class AppState extends ChangeNotifier implements SyncHost {
       config,
       home: mine,
       defaultHome: mine,
+      homeOf: mine == null ? null : heatingHomeOf,
     );
     final spec = {
       'jobs': [for (final x in jobs) x.toJson()],
@@ -1336,7 +1662,11 @@ class AppState extends ChangeNotifier implements SyncHost {
         await b.setSmartHeating(heating);
       } else {
         final c = remote.router.client;
-        if (c == null) throw StateError('no_bridge');
+        if (c == null) {
+          // MPL-40: no bridge of its own – the other bridges (and the app runner) still get theirs.
+          if (await _pushOtherHomes(force: force)) return true;
+          throw StateError('no_bridge');
+        }
         final v = await c.call('rules', spec: spec);
         // R194: a bridge older than 0.10.0 ignores 'heating' and does not report it.
         heatingBridgeOld =
@@ -1357,8 +1687,8 @@ class AppState extends ChangeNotifier implements SyncHost {
     if (sh == null) return false;
     final targets = {
       for (final l in sh.loads)
-        if (l.home != null && l.home != mine) l.home!,
-      ...sh.pushedHomes.where((h) => h != mine),
+        if (heatingHomeOf(l) case final h? when h != mine && !isAppRunner(h)) h,
+      ...sh.pushedHomes.where((h) => h != mine && !isAppRunner(h)),
     };
     var changed = false;
     var pushed = false;
@@ -1368,6 +1698,7 @@ class AppState extends ChangeNotifier implements SyncHost {
         config,
         home: home,
         defaultHome: mine,
+        homeOf: heatingHomeOf,
       );
       final body = jsonEncode({'heating': job?.toJson()});
       if (!force &&
@@ -3478,6 +3809,8 @@ class AppState extends ChangeNotifier implements SyncHost {
   @override
   void dispose() {
     NetHealth.instance.removeListener(_netChanged);
+    _appRunner?.dispose();
+    _appRunner = null;
     automations.dispose();
     _sharePush?.cancel();
     sharing.removeListener(notifyListeners);

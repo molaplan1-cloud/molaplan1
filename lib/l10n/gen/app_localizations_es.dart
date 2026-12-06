@@ -2039,6 +2039,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get s5c33c7b488 => 'Skip expensive';
 
   @override
+  String get s13aef3753d => 'Precio y tiempo';
+
+  @override
   String get seaa748138e => 'Por el clima';
 
   @override
@@ -4122,6 +4125,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String s41faf09ce0(String p0) {
+    return 'precio y tiempo, salta hasta $p0 horas más caras';
+  }
+
+  @override
   String s865988de99(String p0) {
     return 'saltos $p0 horas más caras';
   }
@@ -4173,6 +4181,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get s093677b5f1 => 'Modo de control';
 
   @override
+  String get s10b7adeff4 =>
+      'La bomba de calor tiene su propia temperatura ambiente. Pulse para utilizarla como sensor de temperatura del programa.';
+
+  @override
   String get sf0446baa5c =>
       'Sin un sensor, la calefacción sigue el calendario de precios. Pulse para elegir un sensor.';
 
@@ -4182,11 +4194,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String sad8b69fca2(String p0) {
     return ' está fuera de línea - el programa sigue funcionando allí por sí mismo';
-  }
-
-  @override
-  String s7211f94f91(String p0) {
-    return 'Sigue: ';
   }
 
   @override
@@ -4925,8 +4932,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se almacena ninguna dirección de vídeo para esta cámara. Retire y agréguela de nuevo, o escriba la dirección RTSP a mano.';
 
   @override
-  String get sda6d2b0dbe =>
-      'Una imagen todavía no se puede hacer desde la secuencia de vídeo. La computadora del puente casero necesita ffmpeg, o utilizar la aplicación Molaplan como el puente casero.';
+  String s5e3a60e6ea(String p0, String p1) {
+    return ': $p1';
+  }
+
+  @override
+  String get s8faad726ae =>
+      'Este dispositivo no tiene decodificador de vídeo, por lo que no se puede hacer ninguna foto. Instalar ffmpeg o utilizar la aplicación Molaplan.';
 
   @override
   String sb8cbbd3d99(String p0) {
@@ -4934,8 +4946,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get s4a6a89a47e =>
-      'La cámara rechazó el nombre de usuario o contraseña (RTSP 401). Compruébalos en la configuración ONVIF/RTSP de la cámara.';
+  String get s2171bc4310 =>
+      'Falta la contraseña de la cámara. Ingrese el nombre de usuario y contraseña de la cuenta de la cámara de nuevo.';
+
+  @override
+  String see8614b256(String p0) {
+    return 'La cámara rechazó el login – comprobar el nombre de usuario y la contraseña (la cuenta de la cámara).';
+  }
 
   @override
   String get s5f36d79393 =>
@@ -5661,6 +5678,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Calentar normalmente pero salta las horas más caras en pausas cortas.';
 
   @override
+  String get sba6bbd41e2 =>
+      'Pasa las horas más caras del día, pero menos y en pausas más cortas en la helada, y precalentamientos antes de un hechizo costoso o frío. La protección de la helada y la temperatura mínima siempre vienen primero.';
+
+  @override
   String get s5cab118d44 =>
       'Precalentamientos antes de hechizos caros o fríos y ahorra en horas costosas. Las horas siguen el pronóstico.';
 
@@ -5766,6 +5787,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sc6976fa352 => 'Notificaciones de calefacción';
+
+  @override
+  String get s61c9dba0a4 => 'Notificaciones claras';
 
   @override
   String get s1abda8b8f3 =>
@@ -8633,6 +8657,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get s57a2b4c869 => 'Añadir entidades';
 
   @override
+  String get s3841848d29 => 'Pruebe el login de la cámara';
+
+  @override
   String get s837e0fc5e6 =>
       'IR es unidireccional: la bomba de calor no confirma los comandos. Los azulejos muestran el último estado enviado.';
 
@@ -8641,6 +8668,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get s48ab7baef8 => 'Eliminar el usuario de Molaplan de la unidad';
+
+  @override
+  String get s1144a1c094 =>
+      'La prueba hace que un intento de inicio de sesión a la cámara. No la presione muchas veces seguidamente: con un inicio de sesión incorrecto la cámara puede bloquear la cuenta por un tiempo.';
 
   @override
   String get s09737988fd => '¡La conexión funciona!';
@@ -10520,6 +10551,110 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get s9909138be0 => 'Causa';
+
+  @override
+  String sc00f10f36e(String p0) {
+    return 'Corre hacia adelante: $p0';
+  }
+
+  @override
+  String scb7ddb233e(String p0, String p1) {
+    return 'Corre hacia: $p0 ($p1)';
+  }
+
+  @override
+  String get sce115a77cb =>
+      'Se ejecuta: esta aplicación (sólo mientras está abierta)';
+
+  @override
+  String s75ba077058(String p0) {
+    return 'Se ejecuta: la aplicación en $p0 (sólo mientras está abierta)';
+  }
+
+  @override
+  String get s1fa8ccc873 => 'Sin corredor – el programa no está funcionando';
+
+  @override
+  String s2adddcfbf4(String p0) {
+    return 'Sin corredor: $p0 no tiene puente de casa – el programa no está funcionando';
+  }
+
+  @override
+  String s3fd2851276(String p0, String p1) {
+    return 'El corredor está en otro lugar ($p0) que el dispositivo ($p1), por lo que no puede llegar al dispositivo en su red local.';
+  }
+
+  @override
+  String s9500aeb2b2(String p0) {
+    return '$p0 no tiene puente de inicio. Elija a continuación quién dirige el programa.';
+  }
+
+  @override
+  String get s0d2e8cc54f =>
+      'El corredor no puede llegar al dispositivo. El corredor debe estar en la misma red que el dispositivo.';
+
+  @override
+  String get s041bb1d1fd => 'Quién dirige el programa';
+
+  @override
+  String get sda83720ac5 =>
+      'El control sólo funciona mientras la aplicación está abierta en ese dispositivo. Cuando la aplicación está cerrada, el control se detiene. Un puente de inicio ejecuta el programa incluso con la aplicación cerrada.';
+
+  @override
+  String get s3e515c48e1 => 'Use el propio puente casero del lugar';
+
+  @override
+  String get s93be16e101 => 'Runner cambió';
+
+  @override
+  String get s3fd7f059a7 =>
+      'Utilice este dispositivo como el puente casero para este lugar';
+
+  @override
+  String s5a31965407(String p0) {
+    return 'Este dispositivo es ahora el puente casero de $p0';
+  }
+
+  @override
+  String sfdb7fdc11b(String p0) {
+    return 'Este dispositivo está en $p0 ahora. Mantenlo en marcha con Molaplan. Otros dispositivos no necesitan ser emparejados de nuevo cuando usan la misma cuenta de Molaplan.';
+  }
+
+  @override
+  String sc1bce1dd52(String p0) {
+    return 'Presione esto en un dispositivo que siempre está en $p0, en la misma red que el dispositivo. Otros dispositivos no necesitan ser emparejados de nuevo cuando usan la misma cuenta de Molaplan.';
+  }
+
+  @override
+  String s791944a84c(String p0) {
+    return 'Abra Molaplan en un dispositivo siempre en $p0 y presione \"Use este dispositivo como el puente casero para este lugar\" en el programa allí.';
+  }
+
+  @override
+  String get sb43eb0a034 => 'Corre en esta app';
+
+  @override
+  String get s608fbe9729 => 'El programa se ejecuta en esta aplicación';
+
+  @override
+  String get sfae6d5fed1 =>
+      'Sólo funciona mientras la aplicación está abierta en este dispositivo y el dispositivo está en la misma red que el dispositivo controlado.';
+
+  @override
+  String s6046f41acd(String p0) {
+    return 'Nube: agregue el dispositivo a través de la nube del fabricante ($p0) y elijalo como el dispositivo del programa. A través de la nube cualquier puente del hogar puede ejecutarlo.';
+  }
+
+  @override
+  String get sa280916b07 => 'Conexión de verificación';
+
+  @override
+  String get s584d9a42f1 => 'El corredor alcanza el dispositivo.';
+
+  @override
+  String sf88d7cbe85(String p0) {
+    return 'El corredor no puede llegar al dispositivo: $p0';
+  }
 
   @override
   String get s489ed73bfa => 'Armada (en casa)';
@@ -13504,8 +13639,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get sb32685da2f =>
-      'Ponga el puente de inicio en la misma red que el dispositivo: abra Molaplan en un dispositivo siempre conectado en la red del dispositivo (por ejemplo, un PC o una tableta en casa) y seleccione Ajustes → Acceso remoto → Utilice este dispositivo como el puente de inicio. A continuación, emparejar su teléfono y PC con él de nuevo.';
+  String get s232f3ebc2c =>
+      'Dar el lugar del dispositivo su propio puente casero: abrir el programa y pulsar \"Use este dispositivo como el puente casero para este lugar\" en un dispositivo siempre en la misma red que el dispositivo (por ejemplo, un PC o tableta allí). El programa se mueve a él por sí mismo. Otros dispositivos en la misma cuenta de Molaplan no necesitan ser emparejados de nuevo.';
 
   @override
   String get s22dde7740f =>
@@ -13688,6 +13823,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String s78f79b2b93(String p0, String p1, String p2, String p3) {
+    return '$p0: now $p1 $p2 limit $p3 c';
+  }
+
+  @override
   String get s6200d2086c => 'No hay pronóstico';
 
   @override
@@ -13765,6 +13905,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String get s509c668d7e => 'OFF';
 
   @override
+  String get s8e07e53c53 => 'el dispositivo no lo ha confirmado';
+
+  @override
+  String s14155a1ebb(String p0) {
+    return 'el corredor no puede llegar al dispositivo $p0';
+  }
+
+  @override
+  String s65aa3a13e8(String p0) {
+    return 'el corredor está fuera de línea$p0';
+  }
+
+  @override
+  String s3dbc5735bc(String p0) {
+    return 'el dispositivo no lo confirmó: $p0';
+  }
+
+  @override
   String get sfd2975e5c4 => 'ahora';
 
   @override
@@ -13777,8 +13935,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'El dispositivo no ha respondido, su estado no es conocido';
 
   @override
-  String s69b9359f3f(String p0) {
-    return 'Decisión: $p0 – el dispositivo no lo ha confirmado';
+  String s374480bb07(String p0, String p1) {
+    return 'Decisión: $p0 – $p1';
   }
 
   @override
@@ -14055,6 +14213,32 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sdba1212edb =>
       'Los límites de seguridad (protección de residuos, temperatura mínima) están apagados, y la calefacción sigue el calendario de precios.';
+
+  @override
+  String sac38392407(String p0) {
+    return 'saltar el $p0 más caro h (sin pronóstico)';
+  }
+
+  @override
+  String get s4339bd1a84 => 'helada';
+
+  @override
+  String get s5a7bfb2e2a => 'clima frío';
+
+  @override
+  String s6b4ceb4240(String p0, String p1, String p2) {
+    return 'nada saltó hoy ($p0 h set, $p1 $p2 previene)';
+  }
+
+  @override
+  String sc089cfcea6(String p0, String p1, String p2, String p3) {
+    return 'saltando $p0 h ($p1 h set, $p2 $p3 reduce it)';
+  }
+
+  @override
+  String s12dfeaf1a0(String p0, String p1) {
+    return 'saltar el $p0 más caro h (ya sea $p1 no lo reduce)';
+  }
 
   @override
   String get s0a81072a1f =>
@@ -15066,6 +15250,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get s13a91fe322 => 'Falta el dispositivo para controlar';
 
   @override
+  String get s2341eba718 => 'Esto no es una cámara.';
+
+  @override
+  String get s917253e69f =>
+      'La cámara no tiene dirección de vídeo (RTSP), por lo que el login no puede ser probado de esta manera.';
+
+  @override
+  String get scad019c358 =>
+      'Este dispositivo no puede ver la cámara directamente y ningún puente de inicio está conectado. Conecte el puente de inicio (Acceso remoto) e inténtelo de nuevo.';
+
+  @override
+  String get s4187ab91fe =>
+      'El puente casero no respondió a la prueba. Compruebe que el puente casero está encendido e inténtelo de nuevo.';
+
+  @override
+  String s5bca22e2a8(String p0) {
+    return 'La cámara ($p0) no respondió desde este dispositivo. Compruebe la dirección y que este dispositivo está en la misma red que la cámara.';
+  }
+
+  @override
   String sb9964cfb3b(String p0) {
     return 'Potencia $p0';
   }
@@ -15988,6 +16192,41 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get s625166a5a9 =>
       'Sólo si su página de aplicación muestra un Secreto del Cliente.';
+
+  @override
+  String sec1a9b4a22(String p0, String p1) {
+    return 'Falta la contraseña de la cámara. Ingrese el nombre de usuario de la cuenta de la cámara y contraseña en la configuración de la cámara de nuevo. ( probado.)';
+  }
+
+  @override
+  String s34e45394e3(String p0, String p3) {
+    return 'La cámara rechazó el login – comprobar el nombre de usuario y la contraseña (la cuenta de la cámara). (probada.)';
+  }
+
+  @override
+  String s021ac0fa29(String p0, String p1, String p2, String p3) {
+    return ' no puede llegar a la cámara ($p1). Compruebe que la cámara está encendido y en la misma red que .';
+  }
+
+  @override
+  String s1d9748f823(String p0, String p1) {
+    return 'La cámara no conoce esta dirección de vídeo (RTSP 404). Agregue la cámara de nuevo o escriba la dirección RTSP a mano. ( probado.)';
+  }
+
+  @override
+  String sa43f26651e(String p0, String p1) {
+    return ' Instalar ffmpeg en el equipo de puentes de casa, o utilizar la aplicación Molaplan como puente de inicio.';
+  }
+
+  @override
+  String sa1fc757f3d(String p0, String p1) {
+    return 'Una imagen no se puede hacer desde la secuencia de vídeo. ( probado.) Vea los detalles técnicos.';
+  }
+
+  @override
+  String s0dca5d1716(String p0, String p1) {
+    return ' es demasiado viejo para el video de la cámara – actualizar el puente de inicio (v$p1 o más reciente).';
+  }
 
   @override
   String get s0185672be7 =>

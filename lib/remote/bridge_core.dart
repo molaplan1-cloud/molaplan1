@@ -546,6 +546,7 @@ class BridgeCore {
       }
       if (spec['fireplace'] is Map) fireplaceOp(Map<String, dynamic>.from(spec['fireplace'] as Map));
       if (spec['manual'] is Map) manualOp(Map<String, dynamic>.from(spec['manual'] as Map));
+      if (spec['clearNotices'] == true) smart.clearNotices(); // MPL-40
       return {
         'id': id,
         'ok': true,

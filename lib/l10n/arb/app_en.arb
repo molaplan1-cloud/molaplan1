@@ -3128,37 +3128,37 @@
  "s6f985060ba": "What you can do",
  "@s6f985060ba": {
   "description": "fi: Mitä voit tehdä",
-  "x-where": "ui/heating_view.dart:213"
+  "x-where": "ui/heating_view.dart:219"
  },
  "sf77125583f": "Technical details",
  "@sf77125583f": {
   "description": "fi: Tekniset tiedot",
-  "x-where": "ui/heating_view.dart:223"
+  "x-where": "ui/heating_view.dart:229"
  },
  "s97c9304643": "Time",
  "@s97c9304643": {
   "description": "fi: Aika",
-  "x-where": "ui/heating_view.dart:229"
+  "x-where": "ui/heating_view.dart:235"
  },
  "s1e593aeca2": "Close",
  "@s1e593aeca2": {
   "description": "fi: Sulje",
-  "x-where": "ui/heating_view.dart:241"
+  "x-where": "ui/heating_view.dart:247"
  },
  "sf5768a876d": "Disabled",
  "@sf5768a876d": {
   "description": "fi: Pois käytöstä",
-  "x-where": "ui/heating_view.dart:260"
+  "x-where": "ui/heating_view.dart:266"
  },
  "s8724f302ef": "Manual",
  "@s8724f302ef": {
   "description": "fi: Käsiohjaus",
-  "x-where": "ui/heating_view.dart:264"
+  "x-where": "ui/heating_view.dart:270"
  },
  "s76bce4b6c2": "Manual {p0}",
  "@s76bce4b6c2": {
   "description": "fi: Käsiohjaus {p0}",
-  "x-where": "ui/heating_view.dart:265",
+  "x-where": "ui/heating_view.dart:271",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3168,62 +3168,67 @@
  "s221a4ab646": "Fireplace mode",
  "@s221a4ab646": {
   "description": "fi: Takka-tila",
-  "x-where": "ui/heating_view.dart:267"
+  "x-where": "ui/heating_view.dart:273"
  },
  "s5da1e65941": "Holiday mode",
  "@s5da1e65941": {
   "description": "fi: Lomatila",
-  "x-where": "ui/heating_view.dart:269"
+  "x-where": "ui/heating_view.dart:275"
  },
  "se50792831f": "Temperature control",
  "@se50792831f": {
   "description": "fi: Lämpötilaohjaus",
-  "x-where": "ui/heating_view.dart:271"
+  "x-where": "ui/heating_view.dart:277"
  },
  "s52ef5e0b45": "Price limit",
  "@s52ef5e0b45": {
   "description": "fi: Hintaraja",
-  "x-where": "ui/heating_view.dart:272"
+  "x-where": "ui/heating_view.dart:278"
  },
  "sd408a5dbe9": "Cheapest hours",
  "@sd408a5dbe9": {
   "description": "fi: Halvimmat tunnit",
-  "x-where": "ui/heating_view.dart:274"
+  "x-where": "ui/heating_view.dart:280"
  },
  "s5c33c7b488": "Skip expensive",
  "@s5c33c7b488": {
   "description": "fi: Kalleimpien ohitus",
-  "x-where": "ui/heating_view.dart:275"
+  "x-where": "ui/heating_view.dart:281"
+ },
+ "s13aef3753d": "Price and weather",
+ "@s13aef3753d": {
+  "description": "fi: Hinta ja sää",
+  "x-where": "ui/heating_view.dart:282"
  },
  "seaa748138e": "By the weather",
  "@seaa748138e": {
   "description": "fi: Sään mukaan",
-  "x-where": "ui/heating_view.dart:276"
+  "x-where": "ui/heating_view.dart:283"
  },
  "saf3ce7f717": "Smart heating: set it up",
  "@saf3ce7f717": {
   "description": "fi: Älykäs lämmitys: ota käyttöön",
-  "x-where": "ui/heating_view.dart:347"
+  "x-where": "ui/heating_view.dart:354"
  },
  "scde8147260": "Smart heating: add a device",
  "@scde8147260": {
   "description": "fi: Älykäs lämmitys: lisää laite",
-  "x-where": "ui/heating_view.dart:348"
+  "x-where": "ui/heating_view.dart:355"
  },
  "sea2ac9b443": "Heating device removed",
  "@sea2ac9b443": {
   "description": "fi: Lämmityslaite poistettu",
-  "x-where": "ui/heating_view.dart:361"
+  "x-where": "ui/heating_view.dart:368"
  },
  "s27e0af845d": "No home bridge: heating is not controlled yet. Set up remote access on a device at home.",
  "@s27e0af845d": {
   "description": "fi: Ei kotisiltaa: lämmitys ei ohjaudu vielä. Ota etäyhteys käyttöön kotona olevalla laitteella.",
-  "x-where": "ui/heating_view.dart:453"
+  "x-where": "ui/heating_view.dart:460"
  },
  "s04fcb24bc5": "Now {p0} · setpoint {p1}",
  "@s04fcb24bc5": {
   "description": "fi: Nyt {p0} · tavoite {p1}",
-  "x-where": "ui/heating_view.dart:496",
+  "x-where": "ui/heating_view.dart:503",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3236,7 +3241,7 @@
  "s3c3d6b5485": "Temperature {p0}",
  "@s3c3d6b5485": {
   "description": "fi: Lämpötila {p0}",
-  "x-where": "ui/heating_view.dart:500",
+  "x-where": "ui/heating_view.dart:507",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3246,7 +3251,7 @@
  "s670a6ed937": "{p0} c/kWh",
  "@s670a6ed937": {
   "description": "fi: {p0} c/kWh",
-  "x-where": "ui/heating_view.dart:507",
+  "x-where": "ui/heating_view.dart:514",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3256,7 +3261,7 @@
  "s8272e84b1c": "{p0} c/kWh · limit {p1} c",
  "@s8272e84b1c": {
   "description": "fi: {p0} c/kWh · raja {p1} c",
-  "x-where": "ui/heating_view.dart:508",
+  "x-where": "ui/heating_view.dart:515",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3269,7 +3274,7 @@
  "s8235ae91c4": "Sensor not answering – {p0}",
  "@s8235ae91c4": {
   "description": "fi: Anturi ei vastaa – {p0}",
-  "x-where": "ui/heating_view.dart:570",
+  "x-where": "ui/heating_view.dart:577",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3279,92 +3284,92 @@
  "s0be7b030a0": "Estimate from prices – no home bridge",
  "@s0be7b030a0": {
   "description": "fi: Arvio hinnoista – ei kotisiltaa",
-  "x-where": "ui/heating_view.dart:610"
+  "x-where": "ui/heating_view.dart:617"
  },
  "s9c543b2106": "Estimate – the home bridge has not answered yet",
  "@s9c543b2106": {
   "description": "fi: Arvio – kotisilta ei vastaa vielä",
-  "x-where": "ui/heating_view.dart:611"
+  "x-where": "ui/heating_view.dart:618"
  },
  "s4678cef2a1": "Total price: spot + VAT + margin + transfer + tax",
  "@s4678cef2a1": {
   "description": "fi: Kokonaishinta: pörssi + alv + marginaali + siirto + vero",
-  "x-where": "ui/heating_view.dart:622"
+  "x-where": "ui/heating_view.dart:629"
  },
  "s80a6e15c66": "spot",
  "@s80a6e15c66": {
   "description": "fi: pörssi",
-  "x-where": "ui/heating_view.dart:626"
+  "x-where": "ui/heating_view.dart:633"
  },
  "see998ca830": "kept on",
  "@see998ca830": {
   "description": "fi: pidetään päällä",
-  "x-where": "ui/heating_view.dart:731"
+  "x-where": "ui/heating_view.dart:738"
  },
  "s9eb36d05e1": "kept off",
  "@s9eb36d05e1": {
   "description": "fi: pidetään pois",
-  "x-where": "ui/heating_view.dart:732"
+  "x-where": "ui/heating_view.dart:739"
  },
  "s871e341710": "price schedule",
  "@s871e341710": {
   "description": "fi: hintaohjaus",
-  "x-where": "ui/heating_view.dart:733"
+  "x-where": "ui/heating_view.dart:740"
  },
  "s579f396ae5": "Situation",
  "@s579f396ae5": {
   "description": "fi: Tilannekuva",
-  "x-where": "ui/heating_view.dart:774"
+  "x-where": "ui/heating_view.dart:781"
  },
  "sdffada0297": "Hot water now",
  "@sdffada0297": {
   "description": "fi: Käyttövesi nyt",
-  "x-where": "ui/heating_view.dart:809"
+  "x-where": "ui/heating_view.dart:816"
  },
  "s24335ec1b2": "Next heating hours",
  "@s24335ec1b2": {
   "description": "fi: Seuraavat lämmitykset",
-  "x-where": "ui/heating_view.dart:814"
+  "x-where": "ui/heating_view.dart:821"
  },
  "s5fc5085143": "Cost",
  "@s5fc5085143": {
   "description": "fi: Kustannus",
-  "x-where": "ui/heating_view.dart:818"
+  "x-where": "ui/heating_view.dart:825"
  },
  "s5555a716bb": "This is an estimate from prices and settings: the home bridge has not answered yet, so the real state of the device is unknown.",
  "@s5555a716bb": {
   "description": "fi: Tämä on arvio hinnoista ja asetuksista: kotisilta ei ole vielä vastannut, joten laitteen todellista tilaa ei tiedetä.",
-  "x-where": "ui/heating_view.dart:844"
+  "x-where": "ui/heating_view.dart:851"
  },
  "sbe50b10e9e": "End manual override",
  "@sbe50b10e9e": {
   "description": "fi: Lopeta käsiohjaus",
-  "x-where": "ui/heating_view.dart:860"
+  "x-where": "ui/heating_view.dart:867"
  },
  "s728ddd7778": "Manual override…",
  "@s728ddd7778": {
   "description": "fi: Käsiohjaus…",
-  "x-where": "ui/heating_view.dart:867"
+  "x-where": "ui/heating_view.dart:874"
  },
  "s29ae62461a": "+1 h heating now",
  "@s29ae62461a": {
   "description": "fi: +1 h lämmitys nyt",
-  "x-where": "ui/heating_view.dart:874"
+  "x-where": "ui/heating_view.dart:881"
  },
  "sd661031615": "no sensor",
  "@sd661031615": {
   "description": "fi: ei anturia",
-  "x-where": "ui/heating_view.dart:888"
+  "x-where": "ui/heating_view.dart:895"
  },
  "scfb407cd2d": "sensor not answering",
  "@scfb407cd2d": {
   "description": "fi: anturi ei vastaa",
-  "x-where": "ui/heating_view.dart:889"
+  "x-where": "ui/heating_view.dart:896"
  },
  "s1284293e15": "setpoint {p0} ± {p1}",
  "@s1284293e15": {
   "description": "fi: tavoite {p0} ± {p1}",
-  "x-where": "ui/heating_view.dart:892",
+  "x-where": "ui/heating_view.dart:899",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3377,7 +3382,7 @@
  "s07a15cf1d3": "upper limit {p0}",
  "@s07a15cf1d3": {
   "description": "fi: yläraja {p0}",
-  "x-where": "ui/heating_view.dart:897",
+  "x-where": "ui/heating_view.dart:904",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3387,7 +3392,7 @@
  "s4e43228e07": "min {p0}",
  "@s4e43228e07": {
   "description": "fi: min {p0}",
-  "x-where": "ui/heating_view.dart:898",
+  "x-where": "ui/heating_view.dart:905",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3397,7 +3402,7 @@
  "sd4db0fbbb5": "frost {p0}",
  "@sd4db0fbbb5": {
   "description": "fi: jäätymissuoja {p0}",
-  "x-where": "ui/heating_view.dart:899",
+  "x-where": "ui/heating_view.dart:906",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3407,12 +3412,12 @@
  "s63c3e9c766": "no price data",
  "@s63c3e9c766": {
   "description": "fi: ei hintatietoa",
-  "x-where": "ui/heating_view.dart:905"
+  "x-where": "ui/heating_view.dart:912"
  },
  "s50b49fb20d": " (spot with VAT {p0} c)",
  "@s50b49fb20d": {
   "description": "fi:  (pörssi alv:llä {p0} c)",
-  "x-where": "ui/heating_view.dart:907",
+  "x-where": "ui/heating_view.dart:914",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3422,7 +3427,7 @@
  "s8c60756474": "{p0} (skipped at ≥ {p1} c)",
  "@s8c60756474": {
   "description": "fi: {p0} (ohitetaan, kun ≥ {p1} c)",
-  "x-where": "ui/heating_view.dart:910",
+  "x-where": "ui/heating_view.dart:917",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3435,7 +3440,7 @@
  "sff29b84ddc": "{p0} (on at ≤ {p1} c)",
  "@sff29b84ddc": {
   "description": "fi: {p0} (päällä, kun ≤ {p1} c)",
-  "x-where": "ui/heating_view.dart:911",
+  "x-where": "ui/heating_view.dart:918",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3448,32 +3453,32 @@
  "s750dcb984f": "Why? The rules and their state",
  "@s750dcb984f": {
   "description": "fi: Miksi näin? Säännöt ja niiden tila",
-  "x-where": "ui/heating_view.dart:1012"
+  "x-where": "ui/heating_view.dart:1019"
  },
  "s39d300e3ea": "decides now",
  "@s39d300e3ea": {
   "description": "fi: ratkaisee nyt",
-  "x-where": "ui/heating_view.dart:1042"
+  "x-where": "ui/heating_view.dart:1049"
  },
  "sdb0bb1e577": "Today and tomorrow: price and planned heating hours",
  "@sdb0bb1e577": {
   "description": "fi: Tänään ja huomenna: hinta ja suunnitellut lämmitystunnit",
-  "x-where": "ui/heating_view.dart:1099"
+  "x-where": "ui/heating_view.dart:1106"
  },
  "se94c8fdb93": "Today: price and planned heating hours",
  "@se94c8fdb93": {
   "description": "fi: Tänään: hinta ja suunnitellut lämmitystunnit",
-  "x-where": "ui/heating_view.dart:1103"
+  "x-where": "ui/heating_view.dart:1110"
  },
  "sfb5a3f7da0": "No price data yet.",
  "@sfb5a3f7da0": {
   "description": "fi: Hintatietoa ei ole vielä.",
-  "x-where": "ui/heating_view.dart:1174"
+  "x-where": "ui/heating_view.dart:1181"
  },
  "s867307e8a6": "Orange = heating planned on. A taller bar = a more expensive  ({p1}–{p2} c/kWh). The line is now.",
  "@s867307e8a6": {
   "description": "fi: Oranssi = lämmitys suunnitellusti päällä. Korkeampi pylväs = kalliimpi {p0} ({p1}–{p2} c/kWh). Viiva = nyt.",
-  "x-where": "ui/heating_view.dart:1176",
+  "x-where": "ui/heating_view.dart:1183",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3489,7 +3494,7 @@
  "s688a9cae66": "A taller bar = a more expensive  ({p1}–{p2} c/kWh). The plan shows when the home bridge has answered. The line is now.",
  "@s688a9cae66": {
   "description": "fi: Korkeampi pylväs = kalliimpi {p0} ({p1}–{p2} c/kWh). Suunnitelma näkyy, kun kotisilta on vastannut. Viiva = nyt.",
-  "x-where": "ui/heating_view.dart:1180",
+  "x-where": "ui/heating_view.dart:1187",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3505,62 +3510,62 @@
  "s3d99bc591b": "Manual override",
  "@s3d99bc591b": {
   "description": "fi: Käsiohjaus",
-  "x-where": "ui/heating_view.dart:1216"
+  "x-where": "ui/heating_view.dart:1223"
  },
  "sb65a9ab4a9": "The target temperature is raised or lowered for the chosen time, then automatic control continues.",
  "@sb65a9ab4a9": {
   "description": "fi: Tavoitelämpötilaa nostetaan tai lasketaan valituksi ajaksi, sitten automaattinen ohjaus jatkuu.",
-  "x-where": "ui/heating_view.dart:1223"
+  "x-where": "ui/heating_view.dart:1230"
  },
  "sb1c3627dc7": "Heating is forced on or off for the chosen time, then automatic control continues.",
  "@sb1c3627dc7": {
   "description": "fi: Lämmitys pakotetaan päälle tai pois valituksi ajaksi, sitten automaattinen ohjaus jatkuu.",
-  "x-where": "ui/heating_view.dart:1227"
+  "x-where": "ui/heating_view.dart:1234"
  },
  "seeaa40c11e": "Boost",
  "@seeaa40c11e": {
   "description": "fi: Tehostus",
-  "x-where": "ui/heating_view.dart:1238"
+  "x-where": "ui/heating_view.dart:1245"
  },
  "s4cd3d92d4c": "On",
  "@s4cd3d92d4c": {
   "description": "fi: Päälle",
-  "x-where": "ui/heating_view.dart:1238"
+  "x-where": "ui/heating_view.dart:1245"
  },
  "sdb7d34e8e1": "Saving",
  "@sdb7d34e8e1": {
   "description": "fi: Säästö",
-  "x-where": "ui/heating_view.dart:1242"
+  "x-where": "ui/heating_view.dart:1249"
  },
  "s33831dd49f": "Off",
  "@s33831dd49f": {
   "description": "fi: Pois",
-  "x-where": "ui/heating_view.dart:1242"
+  "x-where": "ui/heating_view.dart:1249"
  },
  "s3ef843cf90": "The safety limits (frost protection and minimum temperature) still apply.",
  "@s3ef843cf90": {
   "description": "fi: Turvarajat (jäätymissuoja ja vähimmäislämpötila) ovat silti voimassa.",
-  "x-where": "ui/heating_view.dart:1259"
+  "x-where": "ui/heating_view.dart:1266"
  },
  "s3077b295d1": "Apply",
  "@s3077b295d1": {
   "description": "fi: Ota käyttöön",
-  "x-where": "ui/heating_view.dart:1272"
+  "x-where": "ui/heating_view.dart:1279"
  },
  "s7926a59e29": "No reading",
  "@s7926a59e29": {
   "description": "fi: Ei lämpötilaa",
-  "x-where": "ui/heating_view.dart:1321"
+  "x-where": "ui/heating_view.dart:1328"
  },
  "s29fd8d5b5e": "Now",
  "@s29fd8d5b5e": {
   "description": "fi: Nyt",
-  "x-where": "ui/heating_view.dart:1322"
+  "x-where": "ui/heating_view.dart:1329"
  },
  "s961397a99b": "Setpoint {p0} °C",
  "@s961397a99b": {
   "description": "fi: Tavoite {p0} °C",
-  "x-where": "ui/heating_view.dart:1336",
+  "x-where": "ui/heating_view.dart:1343",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -3570,7 +3575,7 @@
  "sc47170dbe0": "Setpoint {p0} °C (price: {p1} °C this hour)",
  "@sc47170dbe0": {
   "description": "fi: Tavoite {p0} °C (hinta: {p1} °C tällä tunnilla)",
-  "x-where": "ui/heating_view.dart:1337",
+  "x-where": "ui/heating_view.dart:1344",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -6547,27 +6552,37 @@
  "s9d6a4787c0": "By temperature",
  "@s9d6a4787c0": {
   "description": "fi: Lämpötilan mukaan",
-  "x-where": "ui/heat_program_pages.dart:21"
+  "x-where": "ui/heat_program_pages.dart:23"
  },
  "s765dda7e1f": "On while the hour''s price is at or under the limit you set.",
  "@s765dda7e1f": {
   "description": "fi: Päällä, kun tunnin hinta on enintään asettamasi raja.",
-  "x-where": "ui/heat_program_pages.dart:26"
+  "x-where": "ui/heat_program_pages.dart:28"
  },
  "s63c7563ffe": "Like a thermostat: on while the room is colder than the target. Needs a temperature sensor.",
  "@s63c7563ffe": {
   "description": "fi: Kuin termostaatti: päällä, kun huone on tavoitelämpötilaa kylmempi. Tarvitsee lämpötila-anturin.",
-  "x-where": "ui/heat_program_pages.dart:31"
+  "x-where": "ui/heat_program_pages.dart:33"
  },
  "s066b775d18": "Heats in the cheapest hours of the day. You choose the number of hours.",
  "@s066b775d18": {
   "description": "fi: Lämmittää päivän halvimpina tunteina. Valitset tuntimäärän.",
-  "x-where": "ui/heat_program_pages.dart:36"
+  "x-where": "ui/heat_program_pages.dart:38"
  },
  "s7d9757a025": "up to {p0} c/kWh",
  "@s7d9757a025": {
   "description": "fi: enintään {p0} c/kWh",
-  "x-where": "ui/heat_program_pages.dart:74",
+  "x-where": "ui/heat_program_pages.dart:76",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s41faf09ce0": "price and weather, skips up to {p0} most expensive hours",
+ "@s41faf09ce0": {
+  "description": "fi: hinta ja sää, ohittaa enintään {p0} kalleinta tuntia",
+  "x-where": "ui/heat_program_pages.dart:81",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -6577,7 +6592,7 @@
  "s865988de99": "skips {p0} most expensive hours",
  "@s865988de99": {
   "description": "fi: ohittaa {p0} kalleinta tuntia",
-  "x-where": "ui/heat_program_pages.dart:79",
+  "x-where": "ui/heat_program_pages.dart:88",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -6587,7 +6602,7 @@
  "sd235c9cafb": "{p0} h a day",
  "@sd235c9cafb": {
   "description": "fi: {p0} h päivässä",
-  "x-where": "ui/heat_program_pages.dart:84",
+  "x-where": "ui/heat_program_pages.dart:93",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -6597,12 +6612,12 @@
  "s1cc4e52472": "On while the hour''s price is at or under the limit.",
  "@s1cc4e52472": {
   "description": "fi: Päällä, kun tunnin hinta on enintään raja.",
-  "x-where": "ui/heat_program_pages.dart:133"
+  "x-where": "ui/heat_program_pages.dart:142"
  },
  "s5fab7a2144": "On while the hour''s price is at or under the limit. Today {p0}–{p1} c/kWh, {p2} h under the limit.",
  "@s5fab7a2144": {
   "description": "fi: Päällä, kun tunnin hinta on enintään raja. Tänään {p0}–{p1} c/kWh, {p2} h alle rajan.",
-  "x-where": "ui/heat_program_pages.dart:138",
+  "x-where": "ui/heat_program_pages.dart:147",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -6618,77 +6633,72 @@
  "sd2758727f5": "Temperature sensor",
  "@sd2758727f5": {
   "description": "fi: Lämpötila-anturi",
-  "x-where": "ui/heat_program_pages.dart:170"
+  "x-where": "ui/heat_program_pages.dart:179"
  },
  "s58adf1e5fb": "Choose a sensor – the control needs it",
  "@s58adf1e5fb": {
   "description": "fi: Valitse anturi – ohjaus tarvitsee sen",
-  "x-where": "ui/heat_program_pages.dart:173"
+  "x-where": "ui/heat_program_pages.dart:182"
  },
  "sbd3dbfd7e9": "Most expensive hours skipped",
  "@sbd3dbfd7e9": {
   "description": "fi: Ohitettavia kalleimpia tunteja",
-  "x-where": "ui/heat_program_pages.dart:188"
+  "x-where": "ui/heat_program_pages.dart:197"
  },
  "s86c45674db": "Heating hours a day",
  "@s86c45674db": {
   "description": "fi: Lämmitystunteja päivässä",
-  "x-where": "ui/heat_program_pages.dart:202"
+  "x-where": "ui/heat_program_pages.dart:211"
  },
  "s94f86b3b6a": "Home bridge that runs the program",
  "@s94f86b3b6a": {
   "description": "fi: Kotisilta, joka ajaa ohjelman",
-  "x-where": "ui/heat_program_pages.dart:272"
+  "x-where": "ui/heat_program_pages.dart:281"
  },
  "s10a23b4691": "not paired",
  "@s10a23b4691": {
   "description": "fi: ei pariutettu",
-  "x-where": "ui/heat_program_pages.dart:281"
+  "x-where": "ui/heat_program_pages.dart:290"
  },
  "s407cb3a732": "The program runs on the chosen bridge by itself, even with the app closed. The bridge must reach the device. One device is only ever controlled by one bridge.",
  "@s407cb3a732": {
   "description": "fi: Ohjelma ajetaan valitulla kotisillalla itsenäisesti, vaikka sovellus olisi suljettu. Sen pitää tavoittaa laite. Yhtä lai",
-  "x-where": "ui/heat_program_pages.dart:292"
+  "x-where": "ui/heat_program_pages.dart:301"
  },
  "s7de515a7c1": "Program",
  "@s7de515a7c1": {
   "description": "fi: Ohjelma",
-  "x-where": "ui/heat_program_pages.dart:328"
+  "x-where": "ui/heat_program_pages.dart:337"
  },
  "s7fcdd166f3": "This device already has a program on another bridge, so this one is not run. Remove the other program or pick the same bridge.",
  "@s7fcdd166f3": {
   "description": "fi: Tämän laitteen ohjelma on jo toisella kotisillalla, joten tätä ohjelmaa ei ajeta. Poista toinen ohjelma tai valitse täll",
-  "x-where": "ui/heat_program_pages.dart:348"
+  "x-where": "ui/heat_program_pages.dart:357"
  },
  "s093677b5f1": "Control mode",
  "@s093677b5f1": {
   "description": "fi: Ohjaustapa",
-  "x-where": "ui/heat_program_pages.dart:366"
+  "x-where": "ui/heat_program_pages.dart:369"
+ },
+ "s10b7adeff4": "The heat pump has its own room temperature. Tap to use it as the program''s temperature sensor.",
+ "@s10b7adeff4": {
+  "description": "fi: Lämpöpumpulla on oma sisälämpötila. Napauta käyttääksesi sitä ohjelman lämpöanturina.",
+  "x-where": "ui/heat_program_pages.dart:394"
  },
  "sf0446baa5c": "Without a sensor, heating follows the price schedule. Tap to choose a sensor.",
  "@sf0446baa5c": {
   "description": "fi: Ilman anturia lämmitys noudattaa hintaohjausta. Valitse anturi napauttamalla.",
-  "x-where": "ui/heat_program_pages.dart:391"
+  "x-where": "ui/heat_program_pages.dart:413"
  },
  "s0cb0877799": "Not running",
  "@s0cb0877799": {
   "description": "fi: Ei käytössä",
-  "x-where": "ui/heat_program_pages.dart:456"
+  "x-where": "ui/heat_program_pages.dart:477"
  },
  "sad8b69fca2": " is offline – the program keeps running there by itself",
  "@sad8b69fca2": {
   "description": "fi: {p0} ei ole yhteydessä – ohjelma jatkaa siellä itsenäisesti",
-  "x-where": "ui/heat_program_pages.dart:471",
-  "placeholders": {
-   "p0": {
-    "type": "String"
-   }
-  }
- },
- "s7211f94f91": "Runs on: ",
- "@s7211f94f91": {
-  "description": "fi: Ajaa: {p0}",
-  "x-where": "ui/heat_program_pages.dart:476",
+  "x-where": "ui/heat_program_pages.dart:488",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -6698,52 +6708,52 @@
  "s7b25bc0874": "The device already has a program on another bridge.",
  "@s7b25bc0874": {
   "description": "fi: Laitteella on jo ohjelma toisella kotisillalla.",
-  "x-where": "ui/heat_program_pages.dart:490"
+  "x-where": "ui/heat_program_pages.dart:496"
  },
  "sccf63d5729": "Changes are waiting for the bridge – they are sent when it answers.",
  "@sccf63d5729": {
   "description": "fi: Muutokset odottavat kotisiltaa – ne lähetetään, kun se vastaa.",
-  "x-where": "ui/heat_program_pages.dart:500"
+  "x-where": "ui/heat_program_pages.dart:506"
  },
  "sdb217dcf7f": "Add a tile to the home screen",
  "@sdb217dcf7f": {
   "description": "fi: Lisää ruutu kotinäytölle",
-  "x-where": "ui/heat_program_pages.dart:513"
+  "x-where": "ui/heat_program_pages.dart:519"
  },
  "s6398607bb8": "The tile is already on the home screen",
  "@s6398607bb8": {
   "description": "fi: Ruutu on jo kotinäytöllä",
-  "x-where": "ui/heat_program_pages.dart:522"
+  "x-where": "ui/heat_program_pages.dart:528"
  },
  "s52d3e04a46": "Tile added to the home screen",
  "@s52d3e04a46": {
   "description": "fi: Ruutu lisätty kotinäytölle",
-  "x-where": "ui/heat_program_pages.dart:523"
+  "x-where": "ui/heat_program_pages.dart:529"
  },
  "s354eb362d8": "Choose the device",
  "@s354eb362d8": {
   "description": "fi: Valitse laite",
-  "x-where": "ui/heat_program_pages.dart:645"
+  "x-where": "ui/heat_program_pages.dart:655"
  },
  "s1571e8b853": "Choose the control mode",
  "@s1571e8b853": {
   "description": "fi: Valitse ohjaustapa",
-  "x-where": "ui/heat_program_pages.dart:646"
+  "x-where": "ui/heat_program_pages.dart:656"
  },
  "s190914de3c": "Set the limit",
  "@s190914de3c": {
   "description": "fi: Aseta rajat",
-  "x-where": "ui/heat_program_pages.dart:647"
+  "x-where": "ui/heat_program_pages.dart:657"
  },
  "s4eaf5975db": "Add a program",
  "@s4eaf5975db": {
   "description": "fi: Lisää ohjelma",
-  "x-where": "ui/heat_program_pages.dart:650"
+  "x-where": "ui/heat_program_pages.dart:660"
  },
  "scb39988da3": "Already has a program: {p0}",
  "@scb39988da3": {
   "description": "fi: Ohjelma on jo: {p0}",
-  "x-where": "ui/heat_program_pages.dart:670",
+  "x-where": "ui/heat_program_pages.dart:680",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -6753,32 +6763,32 @@
  "s8e2e55aae8": "Hot-water setpoint",
  "@s8e2e55aae8": {
   "description": "fi: Käyttöveden asetusarvo",
-  "x-where": "ui/heat_program_pages.dart:674"
+  "x-where": "ui/heat_program_pages.dart:684"
  },
  "s8ea88baef9": "Relay or plug",
  "@s8ea88baef9": {
   "description": "fi: Rele tai pistorasia",
-  "x-where": "ui/heat_program_pages.dart:675"
+  "x-where": "ui/heat_program_pages.dart:685"
  },
  "s70d49e7f6a": "No devices. Add a relay, a plug or a thermostat first.",
  "@s70d49e7f6a": {
   "description": "fi: Ei laitteita. Lisää ensin rele, pistorasia tai termostaatti.",
-  "x-where": "ui/heat_program_pages.dart:695"
+  "x-where": "ui/heat_program_pages.dart:705"
  },
  "sec41a5c19b": "Heating type",
  "@sec41a5c19b": {
   "description": "fi: Lämmitystapa",
-  "x-where": "ui/heat_program_pages.dart:707"
+  "x-where": "ui/heat_program_pages.dart:717"
  },
  "s0feac99b10": "Other settings (delays, hysteresis, temperature limits, frost protection, fallback, boost, minimum times) are under Advanced on the program page. The defaults suit most homes.",
  "@s0feac99b10": {
   "description": "fi: Muut asetukset (viiveet, hystereesi, lämpörajat, jäätymissuoja, varalämpötila, boost, vähimmäisajat) löytyvät ohjelman E",
-  "x-where": "ui/heat_program_pages.dart:741"
+  "x-where": "ui/heat_program_pages.dart:751"
  },
  "s54a7a968e9": "Create program",
  "@s54a7a968e9": {
   "description": "fi: Luo ohjelma",
-  "x-where": "ui/heat_program_pages.dart:780"
+  "x-where": "ui/heat_program_pages.dart:790"
  },
  "s429f9e257a": "Data is only in this browser. ",
  "@s429f9e257a": {
@@ -7863,52 +7873,75 @@
  "sa0bd9ad5b1": "Example camera – add your own with Add device",
  "@sa0bd9ad5b1": {
   "description": "fi: Esimerkkikamera – lisää oma kamerasi Lisää laite -painikkeella",
-  "x-where": "ui/camera_view.dart:79"
+  "x-where": "ui/camera_view.dart:82"
  },
  "s4529c1010a": "Choose a camera connection",
  "@s4529c1010a": {
   "description": "fi: Valitse kamerayhteys",
-  "x-where": "ui/camera_view.dart:89"
+  "x-where": "ui/camera_view.dart:92"
  },
  "s0ab7f9db7c": "No video address is stored for this camera. Remove it and add it again, or type the RTSP address by hand.",
  "@s0ab7f9db7c": {
   "description": "fi: Kameralle ei ole tallennettu videon osoitetta. Poista kamera ja lisää se uudelleen, tai kirjoita RTSP-osoite käsin.",
-  "x-where": "ui/camera_view.dart:116"
+  "x-where": "ui/camera_view.dart:128"
  },
- "sda6d2b0dbe": "A still picture could not be made from the video stream. The home bridge computer needs ffmpeg, or use the Molaplan app as the home bridge.",
- "@sda6d2b0dbe": {
-  "description": "fi: Still-kuvaa ei saatu tehtyä videovirrasta. Kotisillan tietokoneella tarvitaan ffmpeg tai Molaplan-sovellus kotisiltana.",
-  "x-where": "ui/camera_view.dart:180"
+ "s5e3a60e6ea": ": {p1}",
+ "@s5e3a60e6ea": {
+  "description": "fi: {p0}: {p1}",
+  "x-where": "ui/camera_view.dart:210",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   }
+  }
+ },
+ "s8faad726ae": "This device has no video decoder, so no picture could be made. Install ffmpeg or use the Molaplan app.",
+ "@s8faad726ae": {
+  "description": "fi: Tällä laitteella ei ole videon purkajaa, joten kuvaa ei saatu tehtyä. Asenna ffmpeg tai käytä Molaplan-sovellusta.",
+  "x-where": "ui/camera_view.dart:243"
  },
  "sb8cbbd3d99": "The camera ({p0}) does not answer from this device. Check that this device is on the same network as the camera and that RTSP is on in the camera.",
  "@sb8cbbd3d99": {
   "description": "fi: Kamera ({p0}) ei vastaa tältä laitteelta. Tarkista, että laite on samassa verkossa kuin kamera ja että kameran RTSP on p",
-  "x-where": "ui/camera_view.dart:205",
+  "x-where": "ui/camera_view.dart:266",
   "placeholders": {
    "p0": {
     "type": "String"
    }
   }
  },
- "s4a6a89a47e": "The camera refused the username or password (RTSP 401). Check them in the camera''s ONVIF/RTSP settings.",
- "@s4a6a89a47e": {
-  "description": "fi: Kamera hylkäsi tunnuksen tai salasanan (RTSP 401). Tarkista ne kameran ONVIF/RTSP-asetuksista.",
-  "x-where": "ui/camera_view.dart:211"
+ "s2171bc4310": "The camera password is missing. Enter the camera account username and password in the camera settings again.",
+ "@s2171bc4310": {
+  "description": "fi: Kameran salasana puuttuu. Kirjoita kameratilin käyttäjätunnus ja salasana kameran asetuksiin uudelleen.",
+  "x-where": "ui/camera_view.dart:273"
+ },
+ "see8614b256": "The camera refused the login – check the username and password (the camera account).",
+ "@see8614b256": {
+  "description": "fi: Kamera hylkäsi tunnukset – tarkista käyttäjätunnus ja salasana (kameratili).{p0}",
+  "x-where": "ui/camera_view.dart:283",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
  },
  "s5f36d79393": "The camera does not know this video address (RTSP 404). Add the camera again or type the RTSP address by hand.",
  "@s5f36d79393": {
   "description": "fi: Kamera ei tunne videon osoitetta (RTSP 404). Lisää kamera uudelleen tai kirjoita RTSP-osoite käsin.",
-  "x-where": "ui/camera_view.dart:217"
+  "x-where": "ui/camera_view.dart:289"
  },
  "s86a169b9cb": "The camera answered but rejected this RTSP resource (454). Check that the main-stream URL matches the camera brand and model, and that the RTSP login comes from the camera settings.",
  "@s86a169b9cb": {
   "description": "fi: Kamera vastasi, mutta hylkäsi RTSP-osoitteen (454). Tarkista, että kameran merkille ja mallille oikea päävirran osoite o",
-  "x-where": "ui/camera_view.dart:227"
+  "x-where": "ui/camera_view.dart:299"
  },
  "s4c88b1dfe4": "The camera answered, but the video could not be played{p0}. Try again; if it keeps failing, see the technical details.",
  "@s4c88b1dfe4": {
   "description": "fi: Kamera vastasi, mutta kuvaa ei saatu toistettua{p0}. Yritä uudelleen; jos vika jatkuu, katso tekniset tiedot.",
-  "x-where": "ui/camera_view.dart:234",
+  "x-where": "ui/camera_view.dart:306",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -7918,7 +7951,7 @@
  "sedafd495a6": "The camera answered RTSP {p0} and no picture came. Check the username and password and that RTSP is on.",
  "@sedafd495a6": {
   "description": "fi: Kamera vastasi RTSP {p0}, eikä kuvaa saatu. Tarkista tunnus ja salasana ja että RTSP on päällä.",
-  "x-where": "ui/camera_view.dart:239",
+  "x-where": "ui/camera_view.dart:311",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -7928,17 +7961,17 @@
  "sc95fb5440b": "Stream ended",
  "@sc95fb5440b": {
   "description": "fi: Virta päättyi",
-  "x-where": "ui/camera_view.dart:290"
+  "x-where": "ui/camera_view.dart:365"
  },
  "s200542b930": "Try again",
  "@s200542b930": {
   "description": "fi: Yritä uudelleen",
-  "x-where": "ui/camera_view.dart:422"
+  "x-where": "ui/camera_view.dart:497"
  },
  "s359970020b": "PTZ command failed ({p0}). Check that you are on the home network.",
  "@s359970020b": {
   "description": "fi: PTZ-ohjaus ei onnistunut ({p0}). Tarkista, että olet kotiverkossa.",
-  "x-where": "ui/camera_view.dart:472",
+  "x-where": "ui/camera_view.dart:547",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -9008,122 +9041,127 @@
  "sa26ae27039": "Skip the most expensive hours",
  "@sa26ae27039": {
   "description": "fi: Ohita kalleimmat tunnit",
-  "x-where": "ui/smart_heating_pages.dart:26"
+  "x-where": "ui/smart_heating_pages.dart:28"
  },
  "scfd1a72ed5": "Weather-based pre-heating",
  "@scfd1a72ed5": {
   "description": "fi: Sään mukaan ennakoiva",
-  "x-where": "ui/smart_heating_pages.dart:27"
+  "x-where": "ui/smart_heating_pages.dart:30"
  },
  "s2bd403874c": "Heats in the cheapest hours of the day. For storage heating and water heaters.",
  "@s2bd403874c": {
   "description": "fi: Lämmittää päivän halvimpina tunteina. Sopii varaavaan lämmitykseen ja lämminvesivaraajaan.",
-  "x-where": "ui/smart_heating_pages.dart:31"
+  "x-where": "ui/smart_heating_pages.dart:34"
  },
  "se759c14061": "Heats normally but skips the most expensive hours in short breaks.",
  "@se759c14061": {
   "description": "fi: Lämmittää normaalisti, mutta ohittaa päivän kalleimmat tunnit lyhyinä katkoina.",
-  "x-where": "ui/smart_heating_pages.dart:36"
+  "x-where": "ui/smart_heating_pages.dart:39"
+ },
+ "sba6bbd41e2": "Skips the most expensive hours of the day, but fewer and in shorter breaks in frost, and pre-heats before an expensive or cold spell. Frost protection and the minimum temperature always come first.",
+ "@sba6bbd41e2": {
+  "description": "fi: Ohittaa päivän kalleimmat tunnit, mutta pakkasella vähemmän ja lyhyempinä katkoina, ja esilämmittää ennen kallista tai k",
+  "x-where": "ui/smart_heating_pages.dart:44"
  },
  "s5cab118d44": "Pre-heats before expensive or cold spells and saves in expensive hours. The hours follow the forecast.",
  "@s5cab118d44": {
   "description": "fi: Esilämmittää ennen kallista tai kylmää jaksoa ja säästää kalliina tunteina. Tuntimäärä seuraa sääennustetta.",
-  "x-where": "ui/smart_heating_pages.dart:41"
+  "x-where": "ui/smart_heating_pages.dart:49"
  },
  "sa7480a9930": "cheap hour",
  "@sa7480a9930": {
   "description": "fi: halpa tunti",
-  "x-where": "ui/smart_heating_pages.dart:49"
+  "x-where": "ui/smart_heating_pages.dart:57"
  },
  "s50812672e5": "waiting for a cheap hour",
  "@s50812672e5": {
   "description": "fi: odottaa halpaa tuntia",
-  "x-where": "ui/smart_heating_pages.dart:50"
+  "x-where": "ui/smart_heating_pages.dart:58"
  },
  "seb1c64d9f8": "skipping an expensive hour",
  "@seb1c64d9f8": {
   "description": "fi: kallis tunti ohitetaan",
-  "x-where": "ui/smart_heating_pages.dart:51"
+  "x-where": "ui/smart_heating_pages.dart:59"
  },
  "s2e52a3d40e": "normal",
  "@s2e52a3d40e": {
   "description": "fi: normaali",
-  "x-where": "ui/smart_heating_pages.dart:52"
+  "x-where": "ui/smart_heating_pages.dart:60"
  },
  "sf6d34efdd6": "no prices – normal heating",
  "@sf6d34efdd6": {
   "description": "fi: ei hintoja – normaali lämmitys",
-  "x-where": "ui/smart_heating_pages.dart:53"
+  "x-where": "ui/smart_heating_pages.dart:61"
  },
  "s8c42ad8541": "holiday mode",
  "@s8c42ad8541": {
   "description": "fi: lomatila",
-  "x-where": "ui/smart_heating_pages.dart:54"
+  "x-where": "ui/smart_heating_pages.dart:62"
  },
  "sc3d8828060": "heating for your return",
  "@sc3d8828060": {
   "description": "fi: lämmitetään paluuta varten",
-  "x-where": "ui/smart_heating_pages.dart:55"
+  "x-where": "ui/smart_heating_pages.dart:63"
  },
  "s577b8c3cf1": "the fireplace heats",
  "@s577b8c3cf1": {
   "description": "fi: takka lämmittää",
-  "x-where": "ui/smart_heating_pages.dart:56"
+  "x-where": "ui/smart_heating_pages.dart:64"
  },
  "sbcd02dce0a": "warm enough",
  "@sbcd02dce0a": {
   "description": "fi: tarpeeksi lämmin",
-  "x-where": "ui/smart_heating_pages.dart:57"
+  "x-where": "ui/smart_heating_pages.dart:65"
  },
  "s22678639dc": "safety limit: too cold",
  "@s22678639dc": {
   "description": "fi: turvaraja: liian kylmä",
-  "x-where": "ui/smart_heating_pages.dart:58"
+  "x-where": "ui/smart_heating_pages.dart:66"
  },
  "s1e3f154a0a": "frost protection",
  "@s1e3f154a0a": {
   "description": "fi: jäätymissuoja",
-  "x-where": "ui/smart_heating_pages.dart:59"
+  "x-where": "ui/smart_heating_pages.dart:67"
  },
  "s1f2938edec": "safety limit: off too long",
  "@s1f2938edec": {
   "description": "fi: turvaraja: liian pitkä tauko",
-  "x-where": "ui/smart_heating_pages.dart:60"
+  "x-where": "ui/smart_heating_pages.dart:68"
  },
  "s54fce2a7e8": "pre-heating",
  "@s54fce2a7e8": {
   "description": "fi: esilämmitys",
-  "x-where": "ui/smart_heating_pages.dart:61"
+  "x-where": "ui/smart_heating_pages.dart:69"
  },
  "s6b35f75e80": "saving while expensive",
  "@s6b35f75e80": {
   "description": "fi: säästö kalliina aikana",
-  "x-where": "ui/smart_heating_pages.dart:62"
+  "x-where": "ui/smart_heating_pages.dart:70"
  },
  "sdde7adcb29": "Smart heating controls heating by electricity price and weather, in a way that suits your heating type. Answer a few questions to get recommended settings.",
  "@sdde7adcb29": {
   "description": "fi: Älykäs lämmitys ohjaa lämmitystä sähkön hinnan ja sään mukaan talosi lämmitystavalle sopivalla tavalla. Vastaa muutamaan",
-  "x-where": "ui/smart_heating_pages.dart:192"
+  "x-where": "ui/smart_heating_pages.dart:205"
  },
  "s3d29895a40": "Start the survey",
  "@s3d29895a40": {
   "description": "fi: Aloita kartoitus",
-  "x-where": "ui/smart_heating_pages.dart:203"
+  "x-where": "ui/smart_heating_pages.dart:216"
  },
  "sa3a093e55e": "Heating",
  "@sa3a093e55e": {
   "description": "fi: Lämmitys",
-  "x-where": "ui/smart_heating_pages.dart:215"
+  "x-where": "ui/smart_heating_pages.dart:228"
  },
  "sb0d738492d": "Fireplace mode on",
  "@sb0d738492d": {
   "description": "fi: Takka-tila päällä",
-  "x-where": "ui/smart_heating_pages.dart:254"
+  "x-where": "ui/smart_heating_pages.dart:265"
  },
  "sd1af5ba10d": "Fireplace mode on until {p0}",
  "@sd1af5ba10d": {
   "description": "fi: Takka-tila päällä klo {p0} asti",
-  "x-where": "ui/smart_heating_pages.dart:255",
+  "x-where": "ui/smart_heating_pages.dart:266",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -9133,117 +9171,122 @@
  "s48a7ba4933": "Holiday mode on",
  "@s48a7ba4933": {
   "description": "fi: Lomatila päällä",
-  "x-where": "ui/smart_heating_pages.dart:260"
+  "x-where": "ui/smart_heating_pages.dart:271"
  },
  "s10a95132ce": "Smart heating is off",
  "@s10a95132ce": {
   "description": "fi: Älykäs lämmitys on pois päältä",
-  "x-where": "ui/smart_heating_pages.dart:261"
+  "x-where": "ui/smart_heating_pages.dart:272"
  },
  "s035459d8bb": "Heating follows price and weather",
  "@s035459d8bb": {
   "description": "fi: Lämmitys toimii hinnan ja sään mukaan",
-  "x-where": "ui/smart_heating_pages.dart:262"
+  "x-where": "ui/smart_heating_pages.dart:273"
  },
  "se5c221a74e": "Schedules need a home bridge or another always-on controller. The heating device can be elsewhere if it is reachable through its cloud service or a remote address.",
  "@se5c221a74e": {
   "description": "fi: Tarvitsee kotisillan tai muun aina päällä olevan ohjaimen ajastuksiin. Lämmityslaite voi olla eri paikassa, jos siihen s",
-  "x-where": "ui/smart_heating_pages.dart:266"
+  "x-where": "ui/smart_heating_pages.dart:277"
  },
  "s830cace8fe": "Update the home bridge (needs Molaplan 0.10.0).",
  "@s830cace8fe": {
   "description": "fi: Päivitä kotisilta (vaatii Molaplan 0.10.0).",
-  "x-where": "ui/smart_heating_pages.dart:272"
+  "x-where": "ui/smart_heating_pages.dart:283"
  },
  "s495c887d23": "Runs on the home bridge, also with the app closed.",
  "@s495c887d23": {
   "description": "fi: Toimii kotisillalla myös sovellus suljettuna.",
-  "x-where": "ui/smart_heating_pages.dart:277"
+  "x-where": "ui/smart_heating_pages.dart:288"
  },
  "s7954d5fca9": "Stop fireplace mode",
  "@s7954d5fca9": {
   "description": "fi: Lopeta takka-tila",
-  "x-where": "ui/smart_heating_pages.dart:295"
+  "x-where": "ui/smart_heating_pages.dart:306"
  },
  "sf44db20422": "Fireplace lit",
  "@sf44db20422": {
   "description": "fi: Takka lämmitetty",
-  "x-where": "ui/smart_heating_pages.dart:296"
+  "x-where": "ui/smart_heating_pages.dart:307"
  },
  "sd172900c2d": "Holiday: edit",
  "@sd172900c2d": {
   "description": "fi: Lomatila: muokkaa",
-  "x-where": "ui/smart_heating_pages.dart:308"
+  "x-where": "ui/smart_heating_pages.dart:319"
  },
  "s5275c2c21e": "Programs",
  "@s5275c2c21e": {
   "description": "fi: Ohjelmat",
-  "x-where": "ui/smart_heating_pages.dart:345"
+  "x-where": "ui/smart_heating_pages.dart:356"
  },
  "s99a5e80b5c": "Each heating device has its own program. A program runs on a home bridge by itself.",
  "@s99a5e80b5c": {
   "description": "fi: Jokaisella lämmityslaitteella on oma ohjelmansa. Ohjelma ajetaan kotisillalla itsenäisesti.",
-  "x-where": "ui/smart_heating_pages.dart:349"
+  "x-where": "ui/smart_heating_pages.dart:360"
  },
  "s0fd18deddd": "No programs yet.",
  "@s0fd18deddd": {
   "description": "fi: Ei ohjelmia vielä.",
-  "x-where": "ui/smart_heating_pages.dart:361"
+  "x-where": "ui/smart_heating_pages.dart:372"
  },
  "sc6976fa352": "Heating notifications",
  "@sc6976fa352": {
   "description": "fi: Lämmityksen ilmoitukset",
-  "x-where": "ui/smart_heating_pages.dart:374"
+  "x-where": "ui/smart_heating_pages.dart:389"
+ },
+ "s61c9dba0a4": "Clear notifications",
+ "@s61c9dba0a4": {
+  "description": "fi: Tyhjennä ilmoitukset",
+  "x-where": "ui/smart_heating_pages.dart:396"
  },
  "s1abda8b8f3": "The home bridge is too old: update it (Molaplan 0.10.0).",
  "@s1abda8b8f3": {
   "description": "fi: Kotisilta on liian vanha: päivitä se (Molaplan 0.10.0).",
-  "x-where": "ui/smart_heating_pages.dart:402"
+  "x-where": "ui/smart_heating_pages.dart:427"
  },
  "s8c3353e896": "No home bridge is paired.",
  "@s8c3353e896": {
   "description": "fi: Kotisiltaa ei ole yhdistetty.",
-  "x-where": "ui/smart_heating_pages.dart:409"
+  "x-where": "ui/smart_heating_pages.dart:434"
  },
  "sfa229e528f": "Hot water is heated for one hour now, then automatic control resumes.",
  "@sfa229e528f": {
   "description": "fi: Käyttövettä lämmitetään yksi tunti nyt, sen jälkeen palataan automaattiseen ohjaukseen.",
-  "x-where": "ui/smart_heating_pages.dart:449"
+  "x-where": "ui/smart_heating_pages.dart:474"
  },
  "s66ce56ca38": "Start",
  "@s66ce56ca38": {
   "description": "fi: Käynnistä",
-  "x-where": "ui/smart_heating_pages.dart:459"
+  "x-where": "ui/smart_heating_pages.dart:484"
  },
  "s13a8a207ec": "Rules and settings",
  "@s13a8a207ec": {
   "description": "fi: Säännöt ja asetukset",
-  "x-where": "ui/smart_heating_pages.dart:509"
+  "x-where": "ui/smart_heating_pages.dart:534"
  },
  "s697b47220e": "Smart heating on",
  "@s697b47220e": {
   "description": "fi: Älykäs lämmitys käytössä",
-  "x-where": "ui/smart_heating_pages.dart:546"
+  "x-where": "ui/smart_heating_pages.dart:571"
  },
  "s45cf6423f8": "Edit the survey",
  "@s45cf6423f8": {
   "description": "fi: Muokkaa kartoitusta",
-  "x-where": "ui/smart_heating_pages.dart:556"
+  "x-where": "ui/smart_heating_pages.dart:581"
  },
  "sf5dbb363af": "Safety limits",
  "@sf5dbb363af": {
   "description": "fi: Turvarajat",
-  "x-where": "ui/smart_heating_pages.dart:563"
+  "x-where": "ui/smart_heating_pages.dart:588"
  },
  "sfb0553315b": "Frost protection",
  "@sfb0553315b": {
   "description": "fi: Jäätymissuoja",
-  "x-where": "ui/smart_heating_pages.dart:579"
+  "x-where": "ui/smart_heating_pages.dart:604"
  },
  "s9097fb518a": "Heating always on below {p0} °C.",
  "@s9097fb518a": {
   "description": "fi: Lämmitys aina päälle alle {p0} °C:ssa.",
-  "x-where": "ui/smart_heating_pages.dart:581",
+  "x-where": "ui/smart_heating_pages.dart:606",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -9253,152 +9296,152 @@
  "s5d37a7088b": "Longest allowed break (all)",
  "@s5d37a7088b": {
   "description": "fi: Pisin sallittu tauko (kaikki)",
-  "x-where": "ui/smart_heating_pages.dart:594"
+  "x-where": "ui/smart_heating_pages.dart:619"
  },
  "sb0bb55d6e5": "per device",
  "@sb0bb55d6e5": {
   "description": "fi: laitteen mukaan",
-  "x-where": "ui/smart_heating_pages.dart:600"
+  "x-where": "ui/smart_heating_pages.dart:625"
  },
  "s17bf76025c": "Safety limits override price, holiday and fireplace mode. The minimum temperature and frost protection need a temperature sensor.",
  "@s17bf76025c": {
   "description": "fi: Turvarajat ohittavat hinnan, lomatilan ja takka-tilan. Vähimmäislämpötila ja jäätymissuoja tarvitsevat lämpöanturin.",
-  "x-where": "ui/smart_heating_pages.dart:607"
+  "x-where": "ui/smart_heating_pages.dart:632"
  },
  "s109c7fb7a2": "Fireplace",
  "@s109c7fb7a2": {
   "description": "fi: Takka",
-  "x-where": "ui/smart_heating_pages.dart:616"
+  "x-where": "ui/smart_heating_pages.dart:641"
  },
  "s1c15091948": "Fireplace mode length",
  "@s1c15091948": {
   "description": "fi: Takka-tilan kesto",
-  "x-where": "ui/smart_heating_pages.dart:618"
+  "x-where": "ui/smart_heating_pages.dart:643"
  },
  "se150ae5acd": "Thermostats lowered in fireplace mode",
  "@se150ae5acd": {
   "description": "fi: Termostaattien lasku takka-tilassa",
-  "x-where": "ui/smart_heating_pages.dart:630"
+  "x-where": "ui/smart_heating_pages.dart:655"
  },
  "s161f61412e": "Temperature sensor near the fireplace",
  "@s161f61412e": {
   "description": "fi: Takan lähellä oleva lämpöanturi",
-  "x-where": "ui/smart_heating_pages.dart:644"
+  "x-where": "ui/smart_heating_pages.dart:669"
  },
  "s81b30d570b": "The device sensor",
  "@s81b30d570b": {
   "description": "fi: Laitteen anturi",
-  "x-where": "ui/smart_heating_pages.dart:647"
+  "x-where": "ui/smart_heating_pages.dart:672"
  },
  "s71e80a04a2": "Heating notifications (ntfy)",
  "@s71e80a04a2": {
   "description": "fi: Lämmityksen ilmoitukset (ntfy)",
-  "x-where": "ui/smart_heating_pages.dart:660"
+  "x-where": "ui/smart_heating_pages.dart:685"
  },
  "s5ab83c2574": "The same notification channel and quiet hours as automations.",
  "@s5ab83c2574": {
   "description": "fi: Sama ilmoituskanava ja hiljaiset ajat kuin automaatioissa.",
-  "x-where": "ui/smart_heating_pages.dart:662"
+  "x-where": "ui/smart_heating_pages.dart:687"
  },
  "s32d9d66ffd": "Remove smart heating",
  "@s32d9d66ffd": {
   "description": "fi: Poista älykäs lämmitys",
-  "x-where": "ui/smart_heating_pages.dart:677"
+  "x-where": "ui/smart_heating_pages.dart:702"
  },
  "s0f995f3d5d": "Remove smart heating?",
  "@s0f995f3d5d": {
   "description": "fi: Poistetaanko älykäs lämmitys?",
-  "x-where": "ui/smart_heating_pages.dart:682"
+  "x-where": "ui/smart_heating_pages.dart:707"
  },
  "scc27c1739f": "The devices stay in their current state.",
  "@scc27c1739f": {
   "description": "fi: Laitteet jäävät siihen tilaan, jossa ne ovat nyt.",
-  "x-where": "ui/smart_heating_pages.dart:684"
+  "x-where": "ui/smart_heating_pages.dart:709"
  },
  "s3bf2d3643c": "Electric heating is reduced while the fireplace heats. Safety limits still apply.",
  "@s3bf2d3643c": {
   "description": "fi: Sähkölämmitystä vähennetään, koska takka lämmittää. Turvarajat ovat silti voimassa.",
-  "x-where": "ui/smart_heating_pages.dart:769"
+  "x-where": "ui/smart_heating_pages.dart:794"
  },
  "s58b2cdb4e2": "End earlier when the room starts to cool",
  "@s58b2cdb4e2": {
   "description": "fi: Lopeta aiemmin, kun huone alkaa jäähtyä",
-  "x-where": "ui/smart_heating_pages.dart:789"
+  "x-where": "ui/smart_heating_pages.dart:814"
  },
  "s632723d95f": "While you are away rooms are kept cooler, and the water heater is heated only the night before you return. Safety limits and frost protection apply.",
  "@s632723d95f": {
   "description": "fi: Poissa ollessa huoneet pidetään viileämpinä, ja lämminvesivaraaja lämmitetään vasta paluuta edeltävänä yönä. Turvarajat ",
-  "x-where": "ui/smart_heating_pages.dart:857"
+  "x-where": "ui/smart_heating_pages.dart:882"
  },
  "s2ebf172fad": "Starts",
  "@s2ebf172fad": {
   "description": "fi: Alkaa",
-  "x-where": "ui/smart_heating_pages.dart:873"
+  "x-where": "ui/smart_heating_pages.dart:898"
  },
  "s0ba54fbd61": "Return day",
  "@s0ba54fbd61": {
   "description": "fi: Paluupäivä",
-  "x-where": "ui/smart_heating_pages.dart:880"
+  "x-where": "ui/smart_heating_pages.dart:905"
  },
  "s025d1c3db1": "Temperature while away",
  "@s025d1c3db1": {
   "description": "fi: Lämpötila poissa ollessa",
-  "x-where": "ui/smart_heating_pages.dart:885"
+  "x-where": "ui/smart_heating_pages.dart:910"
  },
  "se34a337d6d": "Choose the temperature sensor",
  "@se34a337d6d": {
   "description": "fi: Valitse lämpötila-anturi",
-  "x-where": "ui/smart_heating_pages.dart:922"
+  "x-where": "ui/smart_heating_pages.dart:947"
  },
  "scfa5e7964d": "You can use any tile that shows a temperature: a Shelly add-on sensor, Zigbee or Home Assistant, Airthings, Bosch, Tuya…",
  "@scfa5e7964d": {
   "description": "fi: Voit käyttää mitä tahansa lämpötilaa näyttävää ruutua: Shellyn lisäanturi, Zigbee tai Home Assistant, Airthings, Bosch, ",
-  "x-where": "ui/smart_heating_pages.dart:927"
+  "x-where": "ui/smart_heating_pages.dart:952"
  },
  "s20ec3fcfd8": "There is no temperature tile yet. Add a device with a temperature sensor first.",
  "@s20ec3fcfd8": {
   "description": "fi: Lämpötilaruutua ei ole vielä. Lisää ensin laite, jolla on lämpötila-anturi.",
-  "x-where": "ui/smart_heating_pages.dart:949"
+  "x-where": "ui/smart_heating_pages.dart:974"
  },
  "sf37075044e": "Add a new device",
  "@sf37075044e": {
   "description": "fi: Lisää uusi laite",
-  "x-where": "ui/smart_heating_pages.dart:962"
+  "x-where": "ui/smart_heating_pages.dart:987"
  },
  "se68cc54085": "No sensor",
  "@se68cc54085": {
   "description": "fi: Ei anturia",
-  "x-where": "ui/smart_heating_pages.dart:970"
+  "x-where": "ui/smart_heating_pages.dart:995"
  },
  "s3fbca4acdd": "Price and limits",
  "@s3fbca4acdd": {
   "description": "fi: Hinta ja rajat",
-  "x-where": "ui/smart_heating_pages.dart:1074"
+  "x-where": "ui/smart_heating_pages.dart:1101"
  },
  "s3c6fedc117": "Price now (total)",
  "@s3c6fedc117": {
   "description": "fi: Hinta nyt (kokonaishinta)",
-  "x-where": "ui/smart_heating_pages.dart:1086"
+  "x-where": "ui/smart_heating_pages.dart:1113"
  },
  "s7dfe0e7977": "Next change",
  "@s7dfe0e7977": {
   "description": "fi: Seuraava muutos",
-  "x-where": "ui/smart_heating_pages.dart:1093"
+  "x-where": "ui/smart_heating_pages.dart:1120"
  },
  "sf9cbe76823": "Price rules",
  "@sf9cbe76823": {
   "description": "fi: Hintasäännöt",
-  "x-where": "ui/smart_heating_pages.dart:1117"
+  "x-where": "ui/smart_heating_pages.dart:1145"
  },
  "s8e6c8ffabb": " (recommended)",
  "@s8e6c8ffabb": {
   "description": "fi:  (suositus)",
-  "x-where": "ui/smart_heating_pages.dart:1124"
+  "x-where": "ui/smart_heating_pages.dart:1152"
  },
  "s1f32a43166": "Today''s price limit: skipped when the price is {p0} c/kWh or more.",
  "@s1f32a43166": {
   "description": "fi: Tämän päivän hintaraja: ohitetaan, kun hinta on vähintään {p0} c/kWh.",
-  "x-where": "ui/smart_heating_pages.dart:1166",
+  "x-where": "ui/smart_heating_pages.dart:1203",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -9408,7 +9451,7 @@
  "s3c010a59e8": "Today''s price limit: on when the price is {p0} c/kWh or less.",
  "@s3c010a59e8": {
   "description": "fi: Tämän päivän hintaraja: päällä, kun hinta on enintään {p0} c/kWh.",
-  "x-where": "ui/smart_heating_pages.dart:1171",
+  "x-where": "ui/smart_heating_pages.dart:1208",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -9418,62 +9461,62 @@
  "s68b3688217": "Setpoint down in expensive hours",
  "@s68b3688217": {
   "description": "fi: Tavoite alas kalliilla tunneilla",
-  "x-where": "ui/smart_heating_pages.dart:1183"
+  "x-where": "ui/smart_heating_pages.dart:1220"
  },
  "sb35d5f8afd": "Setpoint up in cheap hours",
  "@sb35d5f8afd": {
   "description": "fi: Tavoite ylös halvoilla tunneilla",
-  "x-where": "ui/smart_heating_pages.dart:1197"
+  "x-where": "ui/smart_heating_pages.dart:1234"
  },
  "sd82fb84485": "Temperature limits",
  "@sd82fb84485": {
   "description": "fi: Lämpötilarajat",
-  "x-where": "ui/smart_heating_pages.dart:1212"
+  "x-where": "ui/smart_heating_pages.dart:1249"
  },
  "s510de048b8": "Setpoint",
  "@s510de048b8": {
   "description": "fi: Tavoitelämpötila",
-  "x-where": "ui/smart_heating_pages.dart:1217"
+  "x-where": "ui/smart_heating_pages.dart:1254"
  },
  "s017c87df20": "Comfort temperature",
  "@s017c87df20": {
   "description": "fi: Mukavuuslämpötila",
-  "x-where": "ui/smart_heating_pages.dart:1218"
+  "x-where": "ui/smart_heating_pages.dart:1255"
  },
  "sdb145487c3": "Minimum temperature (safety limit)",
  "@sdb145487c3": {
   "description": "fi: Vähimmäislämpötila (turvaraja)",
-  "x-where": "ui/smart_heating_pages.dart:1230"
+  "x-where": "ui/smart_heating_pages.dart:1267"
  },
  "s0c40392b6a": "No sensor – the safety limits are not active",
  "@s0c40392b6a": {
   "description": "fi: Ei anturia – turvarajat eivät ole käytössä",
-  "x-where": "ui/smart_heating_pages.dart:1265"
+  "x-where": "ui/smart_heating_pages.dart:1302"
  },
  "scf2e61da2c": "not answering",
  "@scf2e61da2c": {
   "description": "fi: ei vastaa",
-  "x-where": "ui/smart_heating_pages.dart:1270"
+  "x-where": "ui/smart_heating_pages.dart:1307"
  },
  "s6a37cdb806": "Delays",
  "@s6a37cdb806": {
   "description": "fi: Viiveet",
-  "x-where": "ui/smart_heating_pages.dart:1276"
+  "x-where": "ui/smart_heating_pages.dart:1313"
  },
  "s1f3d8e19f4": "Longest break at a time",
  "@s1f3d8e19f4": {
   "description": "fi: Pisin tauko kerrallaan",
-  "x-where": "ui/smart_heating_pages.dart:1280"
+  "x-where": "ui/smart_heating_pages.dart:1317"
  },
  "s061c02e7ea": "Minimum times: no limit (Advanced).",
  "@s061c02e7ea": {
   "description": "fi: Vähimmäisajat: ei rajoitusta (Edistyneet).",
-  "x-where": "ui/smart_heating_pages.dart:1293"
+  "x-where": "ui/smart_heating_pages.dart:1330"
  },
  "se7bc20343e": "Minimum on time {p0} min, off {p1} min.",
  "@se7bc20343e": {
   "description": "fi: Vähimmäisaika päällä {p0} min, pois {p1} min.",
-  "x-where": "ui/smart_heating_pages.dart:1298",
+  "x-where": "ui/smart_heating_pages.dart:1335",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -9486,17 +9529,17 @@
  "sa35e3e99f4": "Control on",
  "@sa35e3e99f4": {
   "description": "fi: Ohjaus käytössä",
-  "x-where": "ui/smart_heating_pages.dart:1309"
+  "x-where": "ui/smart_heating_pages.dart:1346"
  },
  "sd8084282ca": "Hysteresis (deadband)",
  "@sd8084282ca": {
   "description": "fi: Hystereesi (kuollut alue)",
-  "x-where": "ui/smart_heating_pages.dart:1319"
+  "x-where": "ui/smart_heating_pages.dart:1356"
  },
  "s3bded44765": "On below {p0} °C, off above {p1} °C (before any price shift).",
  "@s3bded44765": {
   "description": "fi: Päälle alle {p0} °C, pois yli {p1} °C (hinnan siirtämättä).",
-  "x-where": "ui/smart_heating_pages.dart:1333",
+  "x-where": "ui/smart_heating_pages.dart:1370",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -9509,52 +9552,52 @@
  "s3df29f3fca": "When the sensor is not answering",
  "@s3df29f3fca": {
   "description": "fi: Kun anturi ei vastaa",
-  "x-where": "ui/smart_heating_pages.dart:1345"
+  "x-where": "ui/smart_heating_pages.dart:1382"
  },
  "s5f9a56b766": "Follow the price schedule",
  "@s5f9a56b766": {
   "description": "fi: Noudata hintaohjausta",
-  "x-where": "ui/smart_heating_pages.dart:1350"
+  "x-where": "ui/smart_heating_pages.dart:1387"
  },
  "scc764046c2": "Keep on",
  "@scc764046c2": {
   "description": "fi: Pidä päällä",
-  "x-where": "ui/smart_heating_pages.dart:1352"
+  "x-where": "ui/smart_heating_pages.dart:1389"
  },
  "sd50c0e6c4d": "Keep off",
  "@sd50c0e6c4d": {
   "description": "fi: Pidä pois",
-  "x-where": "ui/smart_heating_pages.dart:1353"
+  "x-where": "ui/smart_heating_pages.dart:1390"
  },
  "s64540136ff": "Minimum on time",
  "@s64540136ff": {
   "description": "fi: Vähimmäisaika päällä",
-  "x-where": "ui/smart_heating_pages.dart:1364"
+  "x-where": "ui/smart_heating_pages.dart:1401"
  },
  "s5e55e17318": "no limit",
  "@s5e55e17318": {
   "description": "fi: ei rajaa",
-  "x-where": "ui/smart_heating_pages.dart:1370"
+  "x-where": "ui/smart_heating_pages.dart:1407"
  },
  "s21713a2177": "Minimum off time",
  "@s21713a2177": {
   "description": "fi: Vähimmäisaika pois",
-  "x-where": "ui/smart_heating_pages.dart:1378"
+  "x-where": "ui/smart_heating_pages.dart:1415"
  },
  "s347ce4c3d2": "Reduce in fireplace mode",
  "@s347ce4c3d2": {
   "description": "fi: Vähennä takka-tilassa",
-  "x-where": "ui/smart_heating_pages.dart:1394"
+  "x-where": "ui/smart_heating_pages.dart:1431"
  },
  "s6f88da6bab": "The thermostat target is set by this; the thermostat''s own temperature is the comfort temperature.",
  "@s6f88da6bab": {
   "description": "fi: Termostaatin tavoitelämpö asetetaan tämän mukaan; termostaatin oma lämpötila on mukavuuslämpötila.",
-  "x-where": "ui/smart_heating_pages.dart:1403"
+  "x-where": "ui/smart_heating_pages.dart:1440"
  },
  "s87cdb30352": "Estimate: about {p0} kWh a day at 0 °C (whole house).",
  "@s87cdb30352": {
   "description": "fi: Arvio: noin {p0} kWh vuorokaudessa 0 °C:n pakkasella (koko talo).",
-  "x-where": "ui/smart_heating_pages.dart:1414",
+  "x-where": "ui/smart_heating_pages.dart:1451",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -9564,72 +9607,72 @@
  "sc161d1f9d9": "How is the house heated? Choose all.",
  "@sc161d1f9d9": {
   "description": "fi: Millä talo lämpiää? Valitse kaikki.",
-  "x-where": "ui/smart_heating_pages.dart:1496"
+  "x-where": "ui/smart_heating_pages.dart:1533"
  },
  "saac00e587b": "Insulation",
  "@saac00e587b": {
   "description": "fi: Eristys",
-  "x-where": "ui/smart_heating_pages.dart:1517"
+  "x-where": "ui/smart_heating_pages.dart:1554"
  },
  "s9f103f81c0": "Poor",
  "@s9f103f81c0": {
   "description": "fi: Heikko",
-  "x-where": "ui/smart_heating_pages.dart:1522"
+  "x-where": "ui/smart_heating_pages.dart:1559"
  },
  "sd51256a0f5": "Average",
  "@sd51256a0f5": {
   "description": "fi: Tavallinen",
-  "x-where": "ui/smart_heating_pages.dart:1523"
+  "x-where": "ui/smart_heating_pages.dart:1560"
  },
  "sd5ebaf8a4c": "Good",
  "@sd5ebaf8a4c": {
   "description": "fi: Hyvä",
-  "x-where": "ui/smart_heating_pages.dart:1524"
+  "x-where": "ui/smart_heating_pages.dart:1561"
  },
  "sf584870588": "Heated area",
  "@sf584870588": {
   "description": "fi: Lämmitetty pinta-ala",
-  "x-where": "ui/smart_heating_pages.dart:1534"
+  "x-where": "ui/smart_heating_pages.dart:1571"
  },
  "s97235bfadb": "Allowed temperature swing",
  "@s97235bfadb": {
   "description": "fi: Sallittu lämpötilan vaihtelu",
-  "x-where": "ui/smart_heating_pages.dart:1540"
+  "x-where": "ui/smart_heating_pages.dart:1577"
  },
  "s6df5f06d38": "The more the temperature may vary, the more heating can move to cheap hours.",
  "@s6df5f06d38": {
   "description": "fi: Mitä enemmän lämpö saa vaihdella, sitä enemmän lämmitystä voidaan siirtää halvoille tunneille.",
-  "x-where": "ui/smart_heating_pages.dart:1549"
+  "x-where": "ui/smart_heating_pages.dart:1586"
  },
  "s07077e2778": "The house has a fireplace or storing stove",
  "@s07077e2778": {
   "description": "fi: Talossa on takka tai varaava uuni",
-  "x-where": "ui/smart_heating_pages.dart:1559"
+  "x-where": "ui/smart_heating_pages.dart:1596"
  },
  "sab28f61fad": "Choose what controls each heating: a relay or plug (on/off) or a Molaplan thermostat (target temperature).",
  "@sab28f61fad": {
   "description": "fi: Valitse, mikä laite ohjaa kutakin lämmitystä: rele tai pistorasia (päälle/pois) tai Molaplanin termostaatti (tavoitelämp",
-  "x-where": "ui/smart_heating_pages.dart:1580"
+  "x-where": "ui/smart_heating_pages.dart:1617"
  },
  "s90ae2f4451": "No controllable devices yet. Add a relay or a thermostat first; you can come back to the survey later.",
  "@s90ae2f4451": {
   "description": "fi: Ei vielä ohjattavia laitteita. Lisää ensin rele tai termostaatti; voit palata kartoitukseen myöhemmin.",
-  "x-where": "ui/smart_heating_pages.dart:1590"
+  "x-where": "ui/smart_heating_pages.dart:1627"
  },
  "sf7b3494ee1": "Controlling device",
  "@sf7b3494ee1": {
   "description": "fi: Ohjaava laite",
-  "x-where": "ui/smart_heating_pages.dart:1608"
+  "x-where": "ui/smart_heating_pages.dart:1645"
  },
  "se7ffc07763": "Not controlled",
  "@se7ffc07763": {
   "description": "fi: Ei ohjata",
-  "x-where": "ui/smart_heating_pages.dart:1610"
+  "x-where": "ui/smart_heating_pages.dart:1647"
  },
  "s5835dc3308": "Thermostat: {p0}",
  "@s5835dc3308": {
   "description": "fi: Termostaatti: {p0}",
-  "x-where": "ui/smart_heating_pages.dart:1615",
+  "x-where": "ui/smart_heating_pages.dart:1652",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -9639,17 +9682,17 @@
  "s075ddc6f0d": "Room temperature sensor (recommended)",
  "@s075ddc6f0d": {
   "description": "fi: Huoneen lämpöanturi (suositus)",
-  "x-where": "ui/smart_heating_pages.dart:1643"
+  "x-where": "ui/smart_heating_pages.dart:1680"
  },
  "s016c02be08": "Recommended settings",
  "@s016c02be08": {
   "description": "fi: Suositellut asetukset",
-  "x-where": "ui/smart_heating_pages.dart:1662"
+  "x-where": "ui/smart_heating_pages.dart:1699"
  },
  "s013bbafbec": "Skips the {p0} most expensive hours a day, at most {p1} h at a time.",
  "@s013bbafbec": {
   "description": "fi: Ohitetaan {p0} kalleinta tuntia päivässä, enintään {p1} h kerrallaan.",
-  "x-where": "ui/smart_heating_pages.dart:1678",
+  "x-where": "ui/smart_heating_pages.dart:1715",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -9662,7 +9705,7 @@
  "se67c73d855": "About {p0} heating hours a day at 0 °C.",
  "@se67c73d855": {
   "description": "fi: Noin {p0} lämmitystuntia päivässä 0 °C:ssa.",
-  "x-where": "ui/smart_heating_pages.dart:1684",
+  "x-where": "ui/smart_heating_pages.dart:1721",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -9672,37 +9715,37 @@
  "sb7524487f9": "No controlling device – not controlled.",
  "@sb7524487f9": {
   "description": "fi: Ei ohjaavaa laitetta – ei ohjata.",
-  "x-where": "ui/smart_heating_pages.dart:1690"
+  "x-where": "ui/smart_heating_pages.dart:1727"
  },
  "sad1fbf7d03": "Tap \"Fireplace lit\" after lighting it: electric heating is reduced for 12–24 h or until the sensor shows cooling.",
  "@sad1fbf7d03": {
   "description": "fi: Paina \"Takka lämmitetty\", kun takka on lämmitetty: sähkölämmitystä vähennetään 12–24 tunniksi tai kunnes anturi näyttää ",
-  "x-where": "ui/smart_heating_pages.dart:1703"
+  "x-where": "ui/smart_heating_pages.dart:1740"
  },
  "sfb41f90571": "You can change the method and numbers later on the device page under Advanced.",
  "@sfb41f90571": {
   "description": "fi: Voit muuttaa ohjaustapaa ja lukuja myöhemmin laitteen sivulla kohdassa Edistyneet.",
-  "x-where": "ui/smart_heating_pages.dart:1712"
+  "x-where": "ui/smart_heating_pages.dart:1749"
  },
  "s1706667040": "House",
  "@s1706667040": {
   "description": "fi: Talo",
-  "x-where": "ui/smart_heating_pages.dart:1728"
+  "x-where": "ui/smart_heating_pages.dart:1765"
  },
  "s84005ad77c": "Devices",
  "@s84005ad77c": {
   "description": "fi: Laitteet",
-  "x-where": "ui/smart_heating_pages.dart:1729"
+  "x-where": "ui/smart_heating_pages.dart:1766"
  },
  "s023d14fd87": "Recommendation",
  "@s023d14fd87": {
   "description": "fi: Suositus",
-  "x-where": "ui/smart_heating_pages.dart:1730"
+  "x-where": "ui/smart_heating_pages.dart:1767"
  },
  "sfde6663859": "Survey {p0}/4: {p1}",
  "@sfde6663859": {
   "description": "fi: Kartoitus {p0}/4: {p1}",
-  "x-where": "ui/smart_heating_pages.dart:1735",
+  "x-where": "ui/smart_heating_pages.dart:1772",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -9715,7 +9758,7 @@
  "sda588a203b": "Use these",
  "@sda588a203b": {
   "description": "fi: Ota käyttöön",
-  "x-where": "ui/smart_heating_pages.dart:1753"
+  "x-where": "ui/smart_heating_pages.dart:1790"
  },
  "sba1684ff6c": "not yet",
  "@sba1684ff6c": {
@@ -13802,22 +13845,22 @@
  "s2adc3a77ed": "Choose connection type",
  "@s2adc3a77ed": {
   "description": "fi: Valitse yhteystyyppi",
-  "x-where": "ui/connections_page.dart:70"
+  "x-where": "ui/connections_page.dart:71"
  },
  "s8c292ab8fd": "you are here",
  "@s8c292ab8fd": {
   "description": "fi: olet täällä",
-  "x-where": "ui/connections_page.dart:131"
+  "x-where": "ui/connections_page.dart:132"
  },
  "sdcac116f68": "No place",
  "@sdcac116f68": {
   "description": "fi: Ei paikkaa",
-  "x-where": "ui/connections_page.dart:140"
+  "x-where": "ui/connections_page.dart:141"
  },
  "s1326842771": "{p0} selected",
  "@s1326842771": {
   "description": "fi: Valittu {p0}",
-  "x-where": "ui/connections_page.dart:156",
+  "x-where": "ui/connections_page.dart:157",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -13827,52 +13870,52 @@
  "s3076c8175a": "Select",
  "@s3076c8175a": {
   "description": "fi: Valitse",
-  "x-where": "ui/connections_page.dart:167"
+  "x-where": "ui/connections_page.dart:168"
  },
  "sc6d89693a5": "No connections yet. Add a device or service, e.g. ventilation unit (Modbus), Home Assistant or a camera.",
  "@sc6d89693a5": {
   "description": "fi: Ei yhteyksiä vielä. Lisää laite tai palvelu, esim. IV-kone (Modbus), Home Assistant tai kamera.",
-  "x-where": "ui/connections_page.dart:206"
+  "x-where": "ui/connections_page.dart:207"
  },
  "sade8753e68": "Remove Molaplan''s user from the unit?",
  "@sade8753e68": {
   "description": "fi: Poistetaanko Molaplanin käyttäjä laitteesta?",
-  "x-where": "ui/connections_page.dart:363"
+  "x-where": "ui/connections_page.dart:382"
  },
  "sf130a5695a": "Only Molaplan''s own user is removed and one slot is freed. Phones in the Smart M-Air app are not touched. Afterwards Molaplan can only read the unit until it registers again with the first control.",
  "@sf130a5695a": {
   "description": "fi: Vain Molaplanin oma käyttäjä poistetaan ja yksi paikka vapautuu. Smart M-Air -sovelluksen puhelimia ei poisteta. Poiston",
-  "x-where": "ui/connections_page.dart:364"
+  "x-where": "ui/connections_page.dart:383"
  },
  "s07c82cb0af": "Required field",
  "@s07c82cb0af": {
   "description": "fi: Pakollinen kenttä",
-  "x-where": "ui/connections_page.dart:418"
+  "x-where": "ui/connections_page.dart:437"
  },
  "see3fd4862d": "The same topic twice?",
  "@see3fd4862d": {
   "description": "fi: Sama kanava kahdesti?",
-  "x-where": "ui/connections_page.dart:430"
+  "x-where": "ui/connections_page.dart:449"
  },
  "sb80a9b6813": "The command topic and the reply topic are the same. Most devices (e.g. the camera surveillance panel) listen on their own command topic and answer on your notification topic – then commands never arrive. Save anyway?",
  "@sb80a9b6813": {
   "description": "fi: Komentokanava ja Vastauskanava ovat samat. Useimmat laitteet (esim. kameravalvonnan paneeli) kuuntelevat komentoja omall",
-  "x-where": "ui/connections_page.dart:431"
+  "x-where": "ui/connections_page.dart:450"
  },
  "s70f720de6d": "Save anyway",
  "@s70f720de6d": {
   "description": "fi: Tallenna silti",
-  "x-where": "ui/connections_page.dart:436"
+  "x-where": "ui/connections_page.dart:455"
  },
  "sf702cf0ac6": "Delete connection?",
  "@sf702cf0ac6": {
   "description": "fi: Poistetaanko yhteys?",
-  "x-where": "ui/connections_page.dart:460"
+  "x-where": "ui/connections_page.dart:479"
  },
  "s6b83de0ab9": "{p0} tiles use this connection and will stop working.",
  "@s6b83de0ab9": {
   "description": "fi: {p0} ruutua käyttää tätä yhteyttä, ne lakkaavat toimimasta.",
-  "x-where": "ui/connections_page.dart:462",
+  "x-where": "ui/connections_page.dart:481",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -13882,42 +13925,52 @@
  "sccd1325381": "The connection will be removed from this device.",
  "@sccd1325381": {
   "description": "fi: Yhteys poistetaan tältä laitteelta.",
-  "x-where": "ui/connections_page.dart:467"
+  "x-where": "ui/connections_page.dart:486"
  },
  "sd2a6c2f91d": "Tailscale, Nabu Casa and other remote addresses. The token is stored on this connection.",
  "@sd2a6c2f91d": {
   "description": "fi: Tailscale, Nabu Casa ja muut etäosoitteet. Tunnus on tallennettu tähän yhteyteen.",
-  "x-where": "ui/connections_page.dart:576"
+  "x-where": "ui/connections_page.dart:595"
  },
  "s57a2b4c869": "Add entities",
  "@s57a2b4c869": {
   "description": "fi: Lisää entiteettejä",
-  "x-where": "ui/connections_page.dart:603"
+  "x-where": "ui/connections_page.dart:622"
+ },
+ "s3841848d29": "Test the camera login",
+ "@s3841848d29": {
+  "description": "fi: Testaa kameran tunnukset",
+  "x-where": "ui/connections_page.dart:652"
  },
  "s837e0fc5e6": "IR is one-way: the heat pump does not confirm commands. Tiles show the last sent state.",
  "@s837e0fc5e6": {
   "description": "fi: IR on yksisuuntainen: lämpöpumppu ei kerro takaisin, menikö komento perille. Ruuduissa näkyy viimeksi lähetetty tila.",
-  "x-where": "ui/connections_page.dart:643"
+  "x-where": "ui/connections_page.dart:681"
  },
  "sf1ffb49d9c": "Import the pump''s register list (CSV)",
  "@sf1ffb49d9c": {
   "description": "fi: Tuo pumpun rekisterilista (CSV)",
-  "x-where": "ui/connections_page.dart:683"
+  "x-where": "ui/connections_page.dart:721"
  },
  "s48ab7baef8": "Remove Molaplan''s user from the unit",
  "@s48ab7baef8": {
   "description": "fi: Poista Molaplanin käyttäjä laitteesta",
-  "x-where": "ui/connections_page.dart:695"
+  "x-where": "ui/connections_page.dart:733"
+ },
+ "s1144a1c094": "The test makes one login attempt to the camera. Do not press it many times in a row: with a wrong login the camera may lock the account for a while.",
+ "@s1144a1c094": {
+  "description": "fi: Testi tekee yhden kirjautumisyrityksen kameraan. Älä paina sitä monta kertaa peräkkäin: väärillä tunnuksilla kamera voi ",
+  "x-where": "ui/connections_page.dart:745"
  },
  "s09737988fd": "Connection works!",
  "@s09737988fd": {
   "description": "fi: Yhteys toimii!",
-  "x-where": "ui/connections_page.dart:706"
+  "x-where": "ui/connections_page.dart:823"
  },
  "s0a972aa85e": "Passwords and tokens are stored in the device''s secure storage.",
  "@s0a972aa85e": {
   "description": "fi: Salasanat ja tokenit tallennetaan laitteen suojattuun tallennustilaan.",
-  "x-where": "ui/connections_page.dart:715"
+  "x-where": "ui/connections_page.dart:832"
  },
  "s23d13274b5": "today {p0}",
  "@s23d13274b5": {
@@ -14081,7 +14134,7 @@
  "sea00017814": "low-latency",
  "@sea00017814": {
   "description": "fi: profile",
-  "x-where": "ui/rtsp_view.dart:135"
+  "x-where": "ui/rtsp_view.dart:141"
  },
  "s53a9fe5e42": "There is no Molaplan account with that e-mail.",
  "@s53a9fe5e42": {
@@ -16956,6 +17009,197 @@
  "@s9909138be0": {
   "description": "fi: Syy",
   "x-where": "ui/alarm_log_page.dart:139"
+ },
+ "sc00f10f36e": "Runs on: {p0}",
+ "@sc00f10f36e": {
+  "description": "fi: Ajaa: {p0}",
+  "x-where": "ui/heat_runner_card.dart:25",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "scb7ddb233e": "Runs on: {p0} ({p1})",
+ "@scb7ddb233e": {
+  "description": "fi: Ajaa: {p0} ({p1})",
+  "x-where": "ui/heat_runner_card.dart:26",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   }
+  }
+ },
+ "sce115a77cb": "Runs on: this app (only while it is open)",
+ "@sce115a77cb": {
+  "description": "fi: Ajaa: tämä sovellus (vain kun se on auki)",
+  "x-where": "ui/heat_runner_card.dart:29"
+ },
+ "s75ba077058": "Runs on: the app on {p0} (only while it is open)",
+ "@s75ba077058": {
+  "description": "fi: Ajaa: sovellus laitteella {p0} (vain kun se on auki)",
+  "x-where": "ui/heat_runner_card.dart:31",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s1fa8ccc873": "No runner – the program is not running",
+ "@s1fa8ccc873": {
+  "description": "fi: Ei ajajaa – ohjelma ei ole käynnissä",
+  "x-where": "ui/heat_runner_card.dart:38"
+ },
+ "s2adddcfbf4": "No runner: {p0} has no home bridge – the program is not running",
+ "@s2adddcfbf4": {
+  "description": "fi: Ei ajajaa: paikalla {p0} ei ole kotisiltaa – ohjelma ei ole käynnissä",
+  "x-where": "ui/heat_runner_card.dart:39",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s3fd2851276": "The runner is in another place ({p0}) than the device ({p1}), so it cannot reach the device on its local network.",
+ "@s3fd2851276": {
+  "description": "fi: Ajaja on eri paikassa ({p0}) kuin laite ({p1}), joten se ei tavoita laitetta lähiverkossa.",
+  "x-where": "ui/heat_runner_card.dart:55",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   }
+  }
+ },
+ "s9500aeb2b2": "{p0} has no home bridge. Choose below who runs the program.",
+ "@s9500aeb2b2": {
+  "description": "fi: Paikalla {p0} ei ole kotisiltaa. Valitse alta, kuka ajaa ohjelman.",
+  "x-where": "ui/heat_runner_card.dart:61",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s0d2e8cc54f": "The runner cannot reach the device. The runner must be on the same network as the device.",
+ "@s0d2e8cc54f": {
+  "description": "fi: Ajaja ei tavoita laitetta. Ajajan pitää olla samassa verkossa kuin laite.",
+  "x-where": "ui/heat_runner_card.dart:67"
+ },
+ "s041bb1d1fd": "Who runs the program",
+ "@s041bb1d1fd": {
+  "description": "fi: Kuka ajaa ohjelman",
+  "x-where": "ui/heat_runner_card.dart:185"
+ },
+ "sda83720ac5": "Control only works while the app is open on that device. When the app is closed, control stops. A home bridge runs the program even with the app closed.",
+ "@sda83720ac5": {
+  "description": "fi: Ohjaus toimii vain, kun sovellus on auki tällä laitteella. Kun sovellus suljetaan, ohjaus pysähtyy. Kotisilta ajaa ohjel",
+  "x-where": "ui/heat_runner_card.dart:205"
+ },
+ "s3e515c48e1": "Use the place''s own home bridge",
+ "@s3e515c48e1": {
+  "description": "fi: Käytä paikan omaa kotisiltaa",
+  "x-where": "ui/heat_runner_card.dart:219"
+ },
+ "s93be16e101": "Runner changed",
+ "@s93be16e101": {
+  "description": "fi: Ajaja vaihdettu",
+  "x-where": "ui/heat_runner_card.dart:222"
+ },
+ "s3fd7f059a7": "Use this device as the home bridge for this place",
+ "@s3fd7f059a7": {
+  "description": "fi: Käytä tätä laitetta kotisiltana tälle paikalle",
+  "x-where": "ui/heat_runner_card.dart:229"
+ },
+ "s5a31965407": "This device is now the home bridge of {p0}",
+ "@s5a31965407": {
+  "description": "fi: Tämä laite on nyt paikan {p0} kotisilta",
+  "x-where": "ui/heat_runner_card.dart:239",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "sfdb7fdc11b": "This device is at {p0} now. Keep it on with Molaplan running. Other devices do not need to be paired again when they use the same Molaplan account.",
+ "@sfdb7fdc11b": {
+  "description": "fi: Tämä laite on nyt paikassa {p0}. Pidä se päällä ja Molaplan käynnissä. Muita laitteita ei tarvitse pariuttaa uudelleen, ",
+  "x-where": "ui/heat_runner_card.dart:249",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "sc1bce1dd52": "Press this on a device that is always on at {p0}, on the same network as the device. Other devices do not need to be paired again when they use the same Molaplan account.",
+ "@sc1bce1dd52": {
+  "description": "fi: Paina tätä laitteella, joka on aina päällä paikassa {p0} ja samassa verkossa kuin laite. Muita laitteita ei tarvitse par",
+  "x-where": "ui/heat_runner_card.dart:254",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s791944a84c": "Open Molaplan on an always-on device at {p0} and press \"Use this device as the home bridge for this place\" on the program there.",
+ "@s791944a84c": {
+  "description": "fi: Avaa Molaplan aina päällä olevalla laitteella paikassa {p0} ja paina siellä ohjelman kohdalla \"Käytä tätä laitetta kotis",
+  "x-where": "ui/heat_runner_card.dart:264",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "sb43eb0a034": "Run in this app",
+ "@sb43eb0a034": {
+  "description": "fi: Aja tässä sovelluksessa",
+  "x-where": "ui/heat_runner_card.dart:276"
+ },
+ "s608fbe9729": "The program runs in this app",
+ "@s608fbe9729": {
+  "description": "fi: Ohjelma ajetaan tässä sovelluksessa",
+  "x-where": "ui/heat_runner_card.dart:281"
+ },
+ "sfae6d5fed1": "Only works while the app is open on this device and the device is on the same network as the controlled device.",
+ "@sfae6d5fed1": {
+  "description": "fi: Toimii vain, kun sovellus on auki tällä laitteella ja laite on samassa verkossa kuin ohjattava laite.",
+  "x-where": "ui/heat_runner_card.dart:285"
+ },
+ "s6046f41acd": "Cloud: add the device through the manufacturer cloud ({p0}) and choose it as the program device. Through the cloud any home bridge can run it.",
+ "@s6046f41acd": {
+  "description": "fi: Pilvi: lisää laite valmistajan pilven ({p0}) kautta ja valitse se ohjelman laitteeksi. Pilven kautta laitetta voi ajaa m",
+  "x-where": "ui/heat_runner_card.dart:296",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "sa280916b07": "Check connection",
+ "@sa280916b07": {
+  "description": "fi: Tarkista yhteys",
+  "x-where": "ui/heat_runner_card.dart:313"
+ },
+ "s584d9a42f1": "The runner reaches the device.",
+ "@s584d9a42f1": {
+  "description": "fi: Ajaja tavoittaa laitteen.",
+  "x-where": "ui/heat_runner_card.dart:336"
+ },
+ "sf88d7cbe85": "The runner cannot reach the device: {p0}",
+ "@sf88d7cbe85": {
+  "description": "fi: Ajaja ei tavoita laitetta: {p0}",
+  "x-where": "ui/heat_runner_card.dart:337",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
  },
  "s489ed73bfa": "Armed (at home)",
  "@s489ed73bfa": {
@@ -21166,72 +21410,72 @@
  "s2a3f705876": "Storage floor heating (concrete)",
  "@s2a3f705876": {
   "description": "fi: Varaava lattialämmitys (betoni)",
-  "x-where": "energy/smart_heating.dart:63"
+  "x-where": "energy/smart_heating.dart:64"
  },
  "se02b21f2e5": "A concrete slab stores heat for a long time: heating is moved to the cheapest hours, and the number of hours follows the forecast.",
  "@se02b21f2e5": {
   "description": "fi: Betonilaatta varaa lämpöä pitkään: lämmitys keskitetään päivän halvimpiin tunteihin, ja tuntimäärä seuraa sääennustetta.",
-  "x-where": "energy/smart_heating.dart:63"
+  "x-where": "energy/smart_heating.dart:64"
  },
  "sed77dcfc1a": "Light floor heating",
  "@sed77dcfc1a": {
   "description": "fi: Kevyt lattialämmitys",
-  "x-where": "energy/smart_heating.dart:77"
+  "x-where": "energy/smart_heating.dart:78"
  },
  "s4699e792b9": "A light floor stores little heat: the most expensive hours are skipped, with short breaks only.",
  "@s4699e792b9": {
   "description": "fi: Kevyt lattia varaa vähän: ohitetaan päivän kalleimmat tunnit, mutta katko on lyhyt.",
-  "x-where": "energy/smart_heating.dart:77"
+  "x-where": "energy/smart_heating.dart:78"
  },
  "s5d46662c4e": "Direct electric radiators",
  "@s5d46662c4e": {
   "description": "fi: Suorat sähköpatterit",
-  "x-where": "energy/smart_heating.dart:91"
+  "x-where": "energy/smart_heating.dart:92"
  },
  "s12e9bbf847": "Radiators do not store heat: only the most expensive hours are skipped, one hour at a time.",
  "@s12e9bbf847": {
   "description": "fi: Patterit eivät varaa lämpöä: vain kalleimmat tunnit ohitetaan, yksi tunti kerrallaan.",
-  "x-where": "energy/smart_heating.dart:91"
+  "x-where": "energy/smart_heating.dart:92"
  },
  "s1c0bf9b38b": "Air-source heat pump",
  "@s1c0bf9b38b": {
   "description": "fi: Ilmalämpöpumppu",
-  "x-where": "energy/smart_heating.dart:105"
+  "x-where": "energy/smart_heating.dart:106"
  },
  "s6896be80e0": "A heat pump works best at an even temperature: the target rises a little before expensive or cold spells and drops in expensive hours.",
  "@s6896be80e0": {
   "description": "fi: Ilmalämpöpumppu toimii parhaiten tasaisella lämmöllä: tavoitelämpö nousee hieman ennen kallista tai kylmää jaksoa ja las",
-  "x-where": "energy/smart_heating.dart:105"
+  "x-where": "energy/smart_heating.dart:106"
  },
  "s765f87536c": "Ground-source heat pump",
  "@s765f87536c": {
   "description": "fi: Maalämpöpumppu",
-  "x-where": "energy/smart_heating.dart:119"
+  "x-where": "energy/smart_heating.dart:120"
  },
  "s33536024e7": "Ground-source heat with water circulation stores some heat: the most expensive hours are skipped in breaks of a few hours at most.",
  "@s33536024e7": {
   "description": "fi: Maalämpö ja vesikiertoinen lämmitys varaavat jonkin verran: kalleimmat tunnit ohitetaan enintään muutaman tunnin katkoin",
-  "x-where": "energy/smart_heating.dart:119"
+  "x-where": "energy/smart_heating.dart:120"
  },
  "s7794246dd8": "Domestic hot water is heated in the cheapest hours of the day, optionally in a time window or ready by a clock time. A sensor is optional: without one the control is time-based only.",
  "@s7794246dd8": {
   "description": "fi: Käyttövesi lämmitetään päivän halvimpina tunteina, halutessa tietyllä aikavälillä tai valmiiksi kelloon mennessä. Anturi",
-  "x-where": "energy/smart_heating.dart:133"
+  "x-where": "energy/smart_heating.dart:134"
  },
  "sa2dc343545": "Fireplace mode ended: the room is cooling. Heating is back to normal.",
  "@sa2dc343545": {
   "description": "fi: Takka-tila päättyi: huone on alkanut jäähtyä. Lämmitys palaa normaaliksi.",
-  "x-where": "energy/smart_heating.dart:1829"
+  "x-where": "energy/smart_heating.dart:1934"
  },
  "s78afbd052c": "Fireplace mode ended (time is up). Heating is back to normal.",
  "@s78afbd052c": {
   "description": "fi: Takka-tila päättyi (aika täynnä). Lämmitys palaa normaaliksi.",
-  "x-where": "energy/smart_heating.dart:1833"
+  "x-where": "energy/smart_heating.dart:1938"
  },
  "s1f08341033": "Fireplace mode stopped. Heating is back to normal.",
  "@s1f08341033": {
   "description": "fi: Takka-tila lopetettiin. Lämmitys palaa normaaliksi.",
-  "x-where": "energy/smart_heating.dart:1837"
+  "x-where": "energy/smart_heating.dart:1942"
  },
  "sdd5e97b1e2": "Clear",
  "@sdd5e97b1e2": {
@@ -21653,12 +21897,12 @@
  "s340968669a": "the device",
  "@s340968669a": {
   "description": "fi: laite",
-  "x-where": "energy/heating_explain.dart:104"
+  "x-where": "energy/heating_explain.dart:111"
  },
  "s151c5be078": "The home bridge cannot reach the address of {p0}: it is most likely on another network than {p0}. This device can reach it, which is why the other tiles work.",
  "@s151c5be078": {
   "description": "fi: Kotisilta ei pääse osoitteeseen, jossa {p0} on: se on todennäköisesti toisessa verkossa kuin {p1}. Tämä laite pääsee sii",
-  "x-where": "energy/heating_explain.dart:111",
+  "x-where": "energy/heating_explain.dart:118",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -21671,167 +21915,167 @@
  "saca21d4cb4": "This program runs on a home bridge the app cannot reach right now. It keeps running there on its last settings, but its state cannot be refreshed and setting changes cannot be sent.",
  "@saca21d4cb4": {
   "description": "fi: Tämä ohjelma ajetaan kotisillalla, johon sovellus ei nyt saa yhteyttä. Ohjelma jatkaa siellä itsenäisesti viimeisten ase",
-  "x-where": "energy/heating_explain.dart:117"
+  "x-where": "energy/heating_explain.dart:124"
  },
  "s99ea566004": "The home bridge could not connect to {p0}. It is switched off, off the network, or the bridge is on another network.",
  "@s99ea566004": {
   "description": "fi: Kotisilta ei saanut yhteyttä laitteeseen {p0}. Se on pois päältä, poissa verkosta tai kotisilta on eri verkossa.",
-  "x-where": "energy/heating_explain.dart:121",
+  "x-where": "energy/heating_explain.dart:128",
   "placeholders": {
    "p0": {
     "type": "String"
    }
   }
  },
- "sb32685da2f": "Put the home bridge on the same network as the device: open Molaplan on an always-on device in the device''s network (e.g. a PC or tablet at home) and choose Settings → Remote access → Use this device as the home bridge. Then pair your phone and PC with it again.",
- "@sb32685da2f": {
-  "description": "fi: Aseta kotisilta samaan verkkoon laitteen kanssa: avaa Molaplan aina päällä olevalla laitteella, joka on laitteen verkoss",
-  "x-where": "energy/heating_explain.dart:138"
+ "s232f3ebc2c": "Give the device''s place its own home bridge: open the program and tap \"Use this device as the home bridge for this place\" on an always-on device on the same network as the device (e.g. a PC or tablet there). The program moves to it by itself. Other devices on the same Molaplan account do not need to be paired again.",
+ "@s232f3ebc2c": {
+  "description": "fi: Anna laitteen paikalle oma kotisilta: avaa ohjelma ja paina \"Käytä tätä laitetta kotisiltana tälle paikalle\" aina päällä",
+  "x-where": "energy/heating_explain.dart:145"
  },
  "s22dde7740f": "Or control the device through a connection the bridge can reach from anywhere (for example the maker''s cloud, like Shelly Cloud).",
  "@s22dde7740f": {
   "description": "fi: Tai ohjaa laitetta sellaisella yhteydellä, jonka kotisilta tavoittaa mistä tahansa (esim. valmistajan pilvi, kuten Shell",
-  "x-where": "energy/heating_explain.dart:142"
+  "x-where": "energy/heating_explain.dart:149"
  },
  "sd4f0e6f8e1": "Check that the device is switched on and its power and Wi-Fi light is on.",
  "@sd4f0e6f8e1": {
   "description": "fi: Tarkista, että laite on päällä ja sen virta- ja Wi-Fi-valo palaa.",
-  "x-where": "energy/heating_explain.dart:147"
+  "x-where": "energy/heating_explain.dart:154"
  },
  "s8277eb958e": "Check that the device and the home bridge are on the same network (the first three numbers of their addresses are the same).",
  "@s8277eb958e": {
   "description": "fi: Tarkista, että laite ja kotisilta ovat samassa verkossa (osoitteiden kolme ensimmäistä numeroa ovat samat).",
-  "x-where": "energy/heating_explain.dart:151"
+  "x-where": "energy/heating_explain.dart:158"
  },
  "sab9dae06af": "If the device''s address has changed, update it in the connection settings.",
  "@sab9dae06af": {
   "description": "fi: Jos laitteen osoite on vaihtunut, päivitä se yhteyden asetuksista.",
-  "x-where": "energy/heating_explain.dart:155"
+  "x-where": "energy/heating_explain.dart:162"
  },
  "sdafab85176": "Smart heating retries every minute. Until then the relay stays in its last state and the heating is not controlled.",
  "@sdafab85176": {
   "description": "fi: Älykäs lämmitys yrittää uudelleen minuutin välein. Siihen asti rele pysyy viimeisessä tilassaan eikä lämmitys ohjaudu.",
-  "x-where": "energy/heating_explain.dart:160"
+  "x-where": "energy/heating_explain.dart:167"
  },
  "s3eb269a14c": "Check that the device acting as the home bridge is on, Molaplan is running on it, and it is online.",
  "@s3eb269a14c": {
   "description": "fi: Tarkista, että kotisiltana toimiva laite on päällä, siinä on Molaplan käynnissä ja se on verkossa.",
-  "x-where": "energy/heating_explain.dart:167"
+  "x-where": "energy/heating_explain.dart:174"
  },
  "se3dee57a24": "The program does not stop: the bridge follows the last settings it received until the connection is back.",
  "@se3dee57a24": {
   "description": "fi: Ohjelma ei lopeta: kotisilta noudattaa viimeksi saamiaan asetuksia, kunnes yhteys palaa.",
-  "x-where": "energy/heating_explain.dart:171"
+  "x-where": "energy/heating_explain.dart:178"
  },
  "s0ddffa32c3": "When the connection is back, this device sends any waiting changes automatically. If you moved the program to another bridge, the old one stops it as soon as it is online again.",
  "@s0ddffa32c3": {
   "description": "fi: Kun yhteys palaa, tämä laite lähettää odottavat muutokset automaattisesti. Jos siirsit ohjelman toiselle kotisillalle, v",
-  "x-where": "energy/heating_explain.dart:175"
+  "x-where": "energy/heating_explain.dart:182"
  },
  "s5a3b74d726": "Open the device connection and check the username and password.",
  "@s5a3b74d726": {
   "description": "fi: Avaa laitteen yhteys ja tarkista käyttäjätunnus ja salasana.",
-  "x-where": "energy/heating_explain.dart:182"
+  "x-where": "energy/heating_explain.dart:189"
  },
  "s7157b2a937": "Open the relay tile and check its address and on/off commands.",
  "@s7157b2a937": {
   "description": "fi: Avaa releen ruutu ja tarkista osoite sekä päälle/pois-komennot.",
-  "x-where": "energy/heating_explain.dart:190"
+  "x-where": "energy/heating_explain.dart:197"
  },
  "s419117d6ca": "Restart the device (power off and on).",
  "@s419117d6ca": {
   "description": "fi: Käynnistä laite uudelleen (virta pois ja päälle).",
-  "x-where": "energy/heating_explain.dart:197"
+  "x-where": "energy/heating_explain.dart:204"
  },
  "sc28a06ee09": "If the error continues, check the device settings and firmware.",
  "@sc28a06ee09": {
   "description": "fi: Jos virhe jatkuu, tarkista laitteen asetukset ja ohjelmisto.",
-  "x-where": "energy/heating_explain.dart:198"
+  "x-where": "energy/heating_explain.dart:205"
  },
  "s8e9e56f68f": "See the exact reason under Technical details.",
  "@s8e9e56f68f": {
   "description": "fi: Katso tarkempi syy kohdasta Tekniset tiedot.",
-  "x-where": "energy/heating_explain.dart:204"
+  "x-where": "energy/heating_explain.dart:211"
  },
  "sc056006180": "Check that the device is on and on the same network as the home bridge. Smart heating retries every minute; until it works the device stays in its current state.",
  "@sc056006180": {
   "description": "fi: Tarkista, että laite on päällä ja samassa verkossa kotisillan kanssa. Älykäs lämmitys yrittää uudelleen minuutin välein;",
-  "x-where": "energy/heating_explain.dart:210"
+  "x-where": "energy/heating_explain.dart:217"
  },
  "seca484252c": "The program keeps running on the bridge by itself. Check that the bridge is on and online.",
  "@seca484252c": {
   "description": "fi: Ohjelma jatkaa kotisillalla itsenäisesti. Tarkista, että kotisilta on päällä ja verkossa.",
-  "x-where": "energy/heating_explain.dart:214"
+  "x-where": "energy/heating_explain.dart:221"
  },
  "s7a1cda0d24": "Check the device password in the connection settings.",
  "@s7a1cda0d24": {
   "description": "fi: Tarkista laitteen salasana yhteyden asetuksista.",
-  "x-where": "energy/heating_explain.dart:218"
+  "x-where": "energy/heating_explain.dart:225"
  },
  "s4dc27a3272": "Check the device address and command in the tile settings.",
  "@s4dc27a3272": {
   "description": "fi: Tarkista laitteen osoite ja komento ruudun asetuksista.",
-  "x-where": "energy/heating_explain.dart:222"
+  "x-where": "energy/heating_explain.dart:229"
  },
  "s54dbdeb56b": "The device answered but did not accept the command. Try restarting the device.",
  "@s54dbdeb56b": {
   "description": "fi: Laite vastasi mutta ei hyväksynyt komentoa. Kokeile käynnistää laite uudelleen.",
-  "x-where": "energy/heating_explain.dart:226"
+  "x-where": "energy/heating_explain.dart:233"
  },
  "s7279e2bdb1": "Manual override",
  "@s7279e2bdb1": {
   "description": "fi: Manuaalinen ohitus",
-  "x-where": "energy/heating_explain.dart:300"
+  "x-where": "energy/heating_explain.dart:307"
  },
  "s8accab3bb7": "Price shifts the setpoint",
  "@s8accab3bb7": {
   "description": "fi: Hinta siirtää tavoitetta",
-  "x-where": "energy/heating_explain.dart:304"
+  "x-where": "energy/heating_explain.dart:311"
  },
  "s78188d956e": "Room warm enough",
  "@s78188d956e": {
   "description": "fi: Huone riittävän lämmin",
-  "x-where": "energy/heating_explain.dart:305"
+  "x-where": "energy/heating_explain.dart:312"
  },
  "se873f8e023": "Legionella protection",
  "@se873f8e023": {
   "description": "fi: Legionellasuoja",
-  "x-where": "energy/heating_explain.dart:307"
+  "x-where": "energy/heating_explain.dart:314"
  },
  "saa76f06f20": "Skipping expensive hours",
  "@saa76f06f20": {
   "description": "fi: Kalleimpien tuntien ohitus",
-  "x-where": "energy/heating_explain.dart:309"
+  "x-where": "energy/heating_explain.dart:316"
  },
  "s846c49053e": "Longest break",
  "@s846c49053e": {
   "description": "fi: Pisin tauko",
-  "x-where": "energy/heating_explain.dart:311"
+  "x-where": "energy/heating_explain.dart:319"
  },
  "se79c5ead71": "Price data",
  "@se79c5ead71": {
   "description": "fi: Hintatiedot",
-  "x-where": "energy/heating_explain.dart:314"
+  "x-where": "energy/heating_explain.dart:322"
  },
  "sa30e1a2c14": "Temperature sensor",
  "@sa30e1a2c14": {
   "description": "fi: Lämpöanturi",
-  "x-where": "energy/heating_explain.dart:315"
+  "x-where": "energy/heating_explain.dart:323"
  },
  "s39147d043d": "Not in use",
  "@s39147d043d": {
   "description": "fi: Ei käytössä",
-  "x-where": "energy/heating_explain.dart:326"
+  "x-where": "energy/heating_explain.dart:334"
  },
  "s7d4144c0a0": "No temperature – cannot be checked",
  "@s7d4144c0a0": {
   "description": "fi: Ei lämpötilaa – ei voi tarkistaa",
-  "x-where": "energy/heating_explain.dart:327"
+  "x-where": "energy/heating_explain.dart:335"
  },
  "s70d66e5f81": "{p0} °C is below {p1} °C – heating on",
  "@s70d66e5f81": {
   "description": "fi: {p0} °C on alle {p1} °C – lämmitys päällä",
-  "x-where": "energy/heating_explain.dart:329",
+  "x-where": "energy/heating_explain.dart:337",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -21844,7 +22088,7 @@
  "sd93442ff7c": "{p0} °C, limit {p1} °C",
  "@sd93442ff7c": {
   "description": "fi: {p0} °C, raja {p1} °C",
-  "x-where": "energy/heating_explain.dart:333",
+  "x-where": "energy/heating_explain.dart:341",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -21857,7 +22101,7 @@
  "s9bf02da8ca": "On for {p0} (until {p1})",
  "@s9bf02da8ca": {
   "description": "fi: Päällä {p0} (asti {p1})",
-  "x-where": "energy/heating_explain.dart:346",
+  "x-where": "energy/heating_explain.dart:354",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -21870,7 +22114,7 @@
  "sb8c4753e09": "Off for {p0} (until {p1})",
  "@sb8c4753e09": {
   "description": "fi: Pois {p0} (asti {p1})",
-  "x-where": "energy/heating_explain.dart:347",
+  "x-where": "energy/heating_explain.dart:355",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -21883,12 +22127,12 @@
  "sc9f92f4156": "The fireplace heats: electric heating is reduced",
  "@sc9f92f4156": {
   "description": "fi: Takka lämmittää: sähkölämmitystä vähennetään",
-  "x-where": "energy/heating_explain.dart:350"
+  "x-where": "energy/heating_explain.dart:358"
  },
  "sf78c1a349f": "Away: keeping {p0} °C",
  "@sf78c1a349f": {
   "description": "fi: Poissa: pidetään {p0} °C",
-  "x-where": "energy/heating_explain.dart:354",
+  "x-where": "energy/heating_explain.dart:362",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -21898,12 +22142,12 @@
  "s5faeeab2c8": "Not in force now",
  "@s5faeeab2c8": {
   "description": "fi: Ei voimassa nyt",
-  "x-where": "energy/heating_explain.dart:356"
+  "x-where": "energy/heating_explain.dart:364"
  },
  "s2226c324ef": "The sensor is not answering – {p0}",
  "@s2226c324ef": {
   "description": "fi: Anturi ei vastaa – {p0}",
-  "x-where": "energy/heating_explain.dart:359",
+  "x-where": "energy/heating_explain.dart:367",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -21913,7 +22157,7 @@
  "se363372312": "{p0} °C, setpoint {p1} °C ± {p2} °C (on below {p3}, off above {p4} °C)",
  "@se363372312": {
   "description": "fi: {p0} °C, tavoite {p1} °C ± {p2} °C (päällä alle {p3}, pois yli {p4} °C)",
-  "x-where": "energy/heating_explain.dart:364",
+  "x-where": "energy/heating_explain.dart:372",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -21935,12 +22179,12 @@
  "s0f95c71a7a": "No change in this hour",
  "@s0f95c71a7a": {
   "description": "fi: Ei muutosta tällä tunnilla",
-  "x-where": "energy/heating_explain.dart:371"
+  "x-where": "energy/heating_explain.dart:379"
  },
  "sc634878941": "Cheap hour: setpoint +{p0} °C",
  "@sc634878941": {
   "description": "fi: Halpa tunti: tavoite +{p0} °C",
-  "x-where": "energy/heating_explain.dart:373",
+  "x-where": "energy/heating_explain.dart:381",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -21950,7 +22194,7 @@
  "sedcfc0a927": "Expensive hour: setpoint {p0} °C",
  "@sedcfc0a927": {
   "description": "fi: Kallis tunti: tavoite {p0} °C",
-  "x-where": "energy/heating_explain.dart:374",
+  "x-where": "energy/heating_explain.dart:382",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -21960,7 +22204,7 @@
  "s642427fe2b": "{p0} °C ≥ {p1} °C – not heating",
  "@s642427fe2b": {
   "description": "fi: {p0} °C ≥ {p1} °C – ei lämmitetä",
-  "x-where": "energy/heating_explain.dart:377",
+  "x-where": "energy/heating_explain.dart:385",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -21973,7 +22217,7 @@
  "sda0b91c359": "{p0} °C, upper limit {p1} °C",
  "@sda0b91c359": {
   "description": "fi: {p0} °C, yläraja {p1} °C",
-  "x-where": "energy/heating_explain.dart:380",
+  "x-where": "energy/heating_explain.dart:388",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -21986,7 +22230,7 @@
  "sf3a33e9bc5": "{p0} cheapest hours a day: now {p1} c/kWh {p2} limit {p3} c",
  "@sf3a33e9bc5": {
   "description": "fi: {p0} halvinta tuntia päivässä: nyt {p1} c/kWh {p2} raja {p3} c",
-  "x-where": "energy/heating_explain.dart:386",
+  "x-where": "energy/heating_explain.dart:394",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22005,7 +22249,7 @@
  "s5ee0d291a9": "Now {p0} c/kWh {p1} limit {p2} c · {p3} h under the limit today",
  "@s5ee0d291a9": {
   "description": "fi: Nyt {p0} c/kWh {p1} raja {p2} c · {p3} h alle rajan tänään",
-  "x-where": "energy/heating_explain.dart:395",
+  "x-where": "energy/heating_explain.dart:403",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22024,7 +22268,26 @@
  "s428ce35d71": "{p0} most expensive hours skipped: now {p1} c/kWh {p2} limit {p3} c",
  "@s428ce35d71": {
   "description": "fi: {p0} kalleinta tuntia ohitetaan: nyt {p1} c/kWh {p2} raja {p3} c",
-  "x-where": "energy/heating_explain.dart:404",
+  "x-where": "energy/heating_explain.dart:412",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   },
+   "p2": {
+    "type": "String"
+   },
+   "p3": {
+    "type": "String"
+   }
+  }
+ },
+ "s78f79b2b93": "{p0}: now {p1} c/kWh {p2} limit {p3} c",
+ "@s78f79b2b93": {
+  "description": "fi: {p0}: nyt {p1} c/kWh {p2} raja {p3} c",
+  "x-where": "energy/heating_explain.dart:423",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22043,12 +22306,12 @@
  "s6200d2086c": "No forecast",
  "@s6200d2086c": {
   "description": "fi: Ei ennustetta",
-  "x-where": "energy/heating_explain.dart:409"
+  "x-where": "energy/heating_explain.dart:428"
  },
  "s29d9986638": "Forecast {p0} °C on average → {p1} heating hours a day",
  "@s29d9986638": {
   "description": "fi: Ennuste keskimäärin {p0} °C → {p1} lämmitystuntia päivässä",
-  "x-where": "energy/heating_explain.dart:410",
+  "x-where": "energy/heating_explain.dart:429",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22061,12 +22324,12 @@
  "sdcf4412899": "Off for too long – heating for an hour",
  "@sdcf4412899": {
   "description": "fi: Pois ollut liian pitkään – lämmitetään tunti",
-  "x-where": "energy/heating_explain.dart:416"
+  "x-where": "energy/heating_explain.dart:435"
  },
  "s8a9723fbbb": "Off for at most {p0} h at a time",
  "@s8a9723fbbb": {
   "description": "fi: Enintään {p0} h kerrallaan pois",
-  "x-where": "energy/heating_explain.dart:417",
+  "x-where": "energy/heating_explain.dart:436",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22076,12 +22339,12 @@
  "s9fe316f0b6": "No limit",
  "@s9fe316f0b6": {
   "description": "fi: Ei rajoitusta",
-  "x-where": "energy/heating_explain.dart:420"
+  "x-where": "energy/heating_explain.dart:439"
  },
  "s70094ce99b": "Waiting: at least {p0} min",
  "@s70094ce99b": {
   "description": "fi: Odottaa: vähintään {p0} min",
-  "x-where": "energy/heating_explain.dart:422",
+  "x-where": "energy/heating_explain.dart:441",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22091,7 +22354,7 @@
  "s71d72597eb": "At least {p0} min",
  "@s71d72597eb": {
   "description": "fi: Vähintään {p0} min",
-  "x-where": "energy/heating_explain.dart:423",
+  "x-where": "energy/heating_explain.dart:442",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22101,27 +22364,27 @@
  "s84cf358040": "No prices – heating runs normally",
  "@s84cf358040": {
   "description": "fi: Hintoja ei ole – lämmitys toimii tavallisesti",
-  "x-where": "energy/heating_explain.dart:426"
+  "x-where": "energy/heating_explain.dart:445"
  },
  "s0e19d6ac09": "Prices available",
  "@s0e19d6ac09": {
   "description": "fi: Hinnat saatu",
-  "x-where": "energy/heating_explain.dart:427"
+  "x-where": "energy/heating_explain.dart:446"
  },
  "s9583d61085": "No sensor chosen",
  "@s9583d61085": {
   "description": "fi: Ei anturia valittu",
-  "x-where": "energy/heating_explain.dart:430"
+  "x-where": "energy/heating_explain.dart:449"
  },
  "s756b49f274": "Not answering",
  "@s756b49f274": {
   "description": "fi: Ei vastaa",
-  "x-where": "energy/heating_explain.dart:431"
+  "x-where": "energy/heating_explain.dart:450"
  },
  "s3ddc69fd91": "Answering: {p0} °C",
  "@s3ddc69fd91": {
   "description": "fi: Vastaa: {p0} °C",
-  "x-where": "energy/heating_explain.dart:432",
+  "x-where": "energy/heating_explain.dart:451",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22131,32 +22394,32 @@
  "sc3b0eaf426": "Responding",
  "@sc3b0eaf426": {
   "description": "fi: Vastaa",
-  "x-where": "energy/heating_explain.dart:435"
+  "x-where": "energy/heating_explain.dart:454"
  },
  "sa3f65879ff": "heating is kept on",
  "@sa3f65879ff": {
   "description": "fi: lämmitys pidetään päällä",
-  "x-where": "energy/heating_explain.dart:442"
+  "x-where": "energy/heating_explain.dart:461"
  },
  "s5906232c68": "heating is kept off",
  "@s5906232c68": {
   "description": "fi: lämmitys pidetään pois",
-  "x-where": "energy/heating_explain.dart:443"
+  "x-where": "energy/heating_explain.dart:462"
  },
  "sc084b8cbdf": "following the price schedule",
  "@sc084b8cbdf": {
   "description": "fi: noudatetaan hintaohjausta",
-  "x-where": "energy/heating_explain.dart:444"
+  "x-where": "energy/heating_explain.dart:463"
  },
  "s136e7941a4": "DISABLED",
  "@s136e7941a4": {
   "description": "fi: POIS KÄYTÖSTÄ",
-  "x-where": "energy/heating_explain.dart:738"
+  "x-where": "energy/heating_explain.dart:768"
  },
  "s8847ee78e0": "Target {p0} °C",
  "@s8847ee78e0": {
   "description": "fi: Tavoite {p0} °C",
-  "x-where": "energy/heating_explain.dart:740",
+  "x-where": "energy/heating_explain.dart:770",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22166,27 +22429,62 @@
  "s5811eb3006": "State unknown",
  "@s5811eb3006": {
   "description": "fi: Tila tuntematon",
-  "x-where": "energy/heating_explain.dart:743"
+  "x-where": "energy/heating_explain.dart:773"
  },
  "s6ab8f97950": "ON",
  "@s6ab8f97950": {
   "description": "fi: PÄÄLLÄ",
-  "x-where": "energy/heating_explain.dart:744"
+  "x-where": "energy/heating_explain.dart:774"
  },
  "s509c668d7e": "OFF",
  "@s509c668d7e": {
   "description": "fi: POIS",
-  "x-where": "energy/heating_explain.dart:744"
+  "x-where": "energy/heating_explain.dart:774"
+ },
+ "s8e07e53c53": "the device has not confirmed it",
+ "@s8e07e53c53": {
+  "description": "fi: laite ei ole vahvistanut sitä",
+  "x-where": "energy/heating_explain.dart:787"
+ },
+ "s14155a1ebb": "the runner cannot reach the device{p0}",
+ "@s14155a1ebb": {
+  "description": "fi: ajaja ei tavoita laitetta{p0}",
+  "x-where": "energy/heating_explain.dart:789",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s65aa3a13e8": "the runner is offline{p0}",
+ "@s65aa3a13e8": {
+  "description": "fi: ajaja ei ole yhteydessä{p0}",
+  "x-where": "energy/heating_explain.dart:791",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s3dbc5735bc": "the device did not confirm it: {p0}",
+ "@s3dbc5735bc": {
+  "description": "fi: laite ei vahvistanut sitä: {p0}",
+  "x-where": "energy/heating_explain.dart:792",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
  },
  "sfd2975e5c4": "just now",
  "@sfd2975e5c4": {
   "description": "fi: juuri äsken",
-  "x-where": "energy/heating_explain.dart:755"
+  "x-where": "energy/heating_explain.dart:800"
  },
  "s1cb1af7851": "{p0} ago",
  "@s1cb1af7851": {
   "description": "fi: {p0} sitten",
-  "x-where": "energy/heating_explain.dart:756",
+  "x-where": "energy/heating_explain.dart:801",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22196,14 +22494,17 @@
  "s04780b98b7": "The device has not answered, its state is not known",
  "@s04780b98b7": {
   "description": "fi: Laite ei ole vastannut, tilaa ei tiedetä",
-  "x-where": "energy/heating_explain.dart:762"
+  "x-where": "energy/heating_explain.dart:807"
  },
- "s69b9359f3f": "Decision: {p0} – the device has not confirmed it",
- "@s69b9359f3f": {
-  "description": "fi: Päätös: {p0} – laite ei ole vahvistanut sitä",
-  "x-where": "energy/heating_explain.dart:763",
+ "s374480bb07": "Decision: {p0} – {p1}",
+ "@s374480bb07": {
+  "description": "fi: Päätös: {p0} – {p1}",
+  "x-where": "energy/heating_explain.dart:808",
   "placeholders": {
    "p0": {
+    "type": "String"
+   },
+   "p1": {
     "type": "String"
    }
   }
@@ -22211,7 +22512,7 @@
  "s5989e2e782": " (at {p0}, {p1})",
  "@s5989e2e782": {
   "description": "fi:  (klo {p0}, {p1})",
-  "x-where": "energy/heating_explain.dart:771",
+  "x-where": "energy/heating_explain.dart:813",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22224,7 +22525,7 @@
  "s9cb6ebafaa": "Last set: {p0}{p1} – the decision {p2} did not get through",
  "@s9cb6ebafaa": {
   "description": "fi: Viimeksi ohjattu: {p0}{p1} – päätös {p2} ei mennyt perille",
-  "x-where": "energy/heating_explain.dart:773",
+  "x-where": "energy/heating_explain.dart:815",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22240,7 +22541,7 @@
  "s9151a2843d": "Last set: {p0}{p1}",
  "@s9151a2843d": {
   "description": "fi: Viimeksi ohjattu: {p0}{p1}",
-  "x-where": "energy/heating_explain.dart:778",
+  "x-where": "energy/heating_explain.dart:820",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22253,17 +22554,17 @@
  "s70d43f1209": "Control is switched off",
  "@s70d43f1209": {
   "description": "fi: Ohjaus on pois käytöstä",
-  "x-where": "energy/heating_explain.dart:784"
+  "x-where": "energy/heating_explain.dart:826"
  },
  "s4f7ef5d46a": "Sensor not answering – following the price schedule: ",
  "@s4f7ef5d46a": {
   "description": "fi: Anturi ei vastaa – noudatetaan hintaohjausta: ",
-  "x-where": "energy/heating_explain.dart:787"
+  "x-where": "energy/heating_explain.dart:829"
  },
  "s9e31ebc1e8": "Frost protection: {p0} °C is below {p1} °C",
  "@s9e31ebc1e8": {
   "description": "fi: Jäätymissuoja: {p0} °C on alle {p1} °C",
-  "x-where": "energy/heating_explain.dart:792",
+  "x-where": "energy/heating_explain.dart:834",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22276,7 +22577,7 @@
  "s6d7231b90b": "Hot water {p0} °C is below the minimum {p1} °C – heating regardless of the price",
  "@s6d7231b90b": {
   "description": "fi: Käyttövesi {p0} °C alle minimin {p1} °C – lämmitetään hinnasta riippumatta",
-  "x-where": "energy/heating_explain.dart:798",
+  "x-where": "energy/heating_explain.dart:840",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22289,7 +22590,7 @@
  "s7cdb2a0cb6": "Temperature {p0} °C below the minimum {p1} °C",
  "@s7cdb2a0cb6": {
   "description": "fi: Lämpötila {p0} °C alle minimin {p1} °C",
-  "x-where": "energy/heating_explain.dart:802",
+  "x-where": "energy/heating_explain.dart:844",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22302,7 +22603,7 @@
  "sf3b0d012da": "Manual override: on{p0}",
  "@sf3b0d012da": {
   "description": "fi: Manuaalinen ohitus: päällä{p0}",
-  "x-where": "energy/heating_explain.dart:811",
+  "x-where": "energy/heating_explain.dart:853",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22312,7 +22613,7 @@
  "s14be0441f7": "Manual override: off{p0}",
  "@s14be0441f7": {
   "description": "fi: Manuaalinen ohitus: pois{p0}",
-  "x-where": "energy/heating_explain.dart:812",
+  "x-where": "energy/heating_explain.dart:854",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22322,22 +22623,22 @@
  "sd735da4378": "Fireplace mode: electric heating is reduced",
  "@sd735da4378": {
   "description": "fi: Takka-tila: sähkölämmitystä vähennetään",
-  "x-where": "energy/heating_explain.dart:814"
+  "x-where": "energy/heating_explain.dart:856"
  },
  "s482b48b34c": "Holiday mode: the room is kept cooler",
  "@s482b48b34c": {
   "description": "fi: Lomatila: huone pidetään viileämpänä",
-  "x-where": "energy/heating_explain.dart:817"
+  "x-where": "energy/heating_explain.dart:859"
  },
  "s6a24d44a71": "Holiday mode: heating for your return",
  "@s6a24d44a71": {
   "description": "fi: Lomatila: lämmitetään paluuta varten",
-  "x-where": "energy/heating_explain.dart:820"
+  "x-where": "energy/heating_explain.dart:862"
  },
  "s247db88d99": "Warm enough ({p0} °C ≥ {p1} °C)",
  "@s247db88d99": {
   "description": "fi: Tarpeeksi lämmin ({p0} °C ≥ {p1} °C)",
-  "x-where": "energy/heating_explain.dart:822",
+  "x-where": "energy/heating_explain.dart:864",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22350,12 +22651,12 @@
  "s83b24d9798": "Legionella protection: the water is heated to at least 60 °C",
  "@s83b24d9798": {
   "description": "fi: Legionellasuoja: vesi lämmitetään vähintään 60 °C:een",
-  "x-where": "energy/heating_explain.dart:827"
+  "x-where": "energy/heating_explain.dart:869"
  },
  "s0d09da9167": "Cheap hour ({p0} c/kWh ≤ limit {p1} c)",
  "@s0d09da9167": {
   "description": "fi: Halpa tunti ({p0} c/kWh ≤ raja {p1} c)",
-  "x-where": "energy/heating_explain.dart:833",
+  "x-where": "energy/heating_explain.dart:875",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22368,7 +22669,7 @@
  "sbbcaad0790": "Heating so that the break does not get too long ({p0} c/kWh)",
  "@sbbcaad0790": {
   "description": "fi: Lämmitetään, ettei tauko veny liian pitkäksi ({p0} c/kWh)",
-  "x-where": "energy/heating_explain.dart:833",
+  "x-where": "energy/heating_explain.dart:875",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22378,7 +22679,7 @@
  "sf56f514430": "{p0} c/kWh > limit {p1} c",
  "@sf56f514430": {
   "description": "fi: {p0} c/kWh > raja {p1} c",
-  "x-where": "energy/heating_explain.dart:837",
+  "x-where": "energy/heating_explain.dart:879",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22391,7 +22692,7 @@
  "scfd2c6b3c6": "Expensive hour – the tank is enough ({p0})",
  "@scfd2c6b3c6": {
   "description": "fi: Kallis tunti – varaaja riittää ({p0})",
-  "x-where": "energy/heating_explain.dart:840",
+  "x-where": "energy/heating_explain.dart:882",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22401,7 +22702,7 @@
  "s9cdd4b289a": "Expensive hour – the storing floor is enough ({p0})",
  "@s9cdd4b289a": {
   "description": "fi: Kallis tunti – varaava lattia riittää ({p0})",
-  "x-where": "energy/heating_explain.dart:842",
+  "x-where": "energy/heating_explain.dart:884",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22411,7 +22712,7 @@
  "sbf758df617": "Not a cheap hour – waiting ({p0})",
  "@sbf758df617": {
   "description": "fi: Ei halpa tunti – odottaa ({p0})",
-  "x-where": "energy/heating_explain.dart:846",
+  "x-where": "energy/heating_explain.dart:888",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22421,7 +22722,7 @@
  "s03e2decc6e": "{p0} c/kWh ≥ limit {p1} c",
  "@s03e2decc6e": {
   "description": "fi: {p0} c/kWh ≥ raja {p1} c",
-  "x-where": "energy/heating_explain.dart:849",
+  "x-where": "energy/heating_explain.dart:891",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22434,7 +22735,7 @@
  "s8285023fb8": "Expensive hour skipped ({p0})",
  "@s8285023fb8": {
   "description": "fi: Kallis tunti ohitetaan ({p0})",
-  "x-where": "energy/heating_explain.dart:857",
+  "x-where": "energy/heating_explain.dart:899",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22444,17 +22745,17 @@
  "s8851083ec4": "Normal heating",
  "@s8851083ec4": {
   "description": "fi: Normaali lämmitys",
-  "x-where": "energy/heating_explain.dart:860"
+  "x-where": "energy/heating_explain.dart:904"
  },
  "s452449f24c": "No price data – heating runs normally",
  "@s452449f24c": {
   "description": "fi: Ei hintatietoa – lämmitys toimii tavallisesti",
-  "x-where": "energy/heating_explain.dart:862"
+  "x-where": "energy/heating_explain.dart:906"
  },
  "sadbee991d6": "Temperature {p0} °C is below the setpoint {p1} °C – heating",
  "@sadbee991d6": {
   "description": "fi: Lämpötila {p0} °C alle tavoitteen {p1} °C – lämmitetään",
-  "x-where": "energy/heating_explain.dart:864",
+  "x-where": "energy/heating_explain.dart:908",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22467,7 +22768,7 @@
  "s6fced7323b": "Hot water {p0} °C has reached the target ({p1} °C) – pausing",
  "@s6fced7323b": {
   "description": "fi: Käyttövesi {p0} °C on tavoitteessa ({p1} °C) – tauko",
-  "x-where": "energy/heating_explain.dart:870",
+  "x-where": "energy/heating_explain.dart:914",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22480,7 +22781,7 @@
  "s0e20e8780d": "Setpoint {p0} °C reached ({p1} °C)",
  "@s0e20e8780d": {
   "description": "fi: Tavoite {p0} °C saavutettu ({p1} °C)",
-  "x-where": "energy/heating_explain.dart:874",
+  "x-where": "energy/heating_explain.dart:918",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22493,7 +22794,7 @@
  "s3f74d751fe": "Heating until {p0} °C",
  "@s3f74d751fe": {
   "description": "fi: Lämmitetään, kunnes {p0} °C",
-  "x-where": "energy/heating_explain.dart:879",
+  "x-where": "energy/heating_explain.dart:923",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22503,7 +22804,7 @@
  "s91276ece64": "Off until the temperature drops below {p0} °C",
  "@s91276ece64": {
   "description": "fi: Pois, kunnes lämpötila laskee alle {p0} °C",
-  "x-where": "energy/heating_explain.dart:884",
+  "x-where": "energy/heating_explain.dart:928",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22513,52 +22814,52 @@
  "s4437d2666a": "Sensor not answering – heating is kept on",
  "@s4437d2666a": {
   "description": "fi: Anturi ei vastaa – lämmitys pidetään päällä",
-  "x-where": "energy/heating_explain.dart:889"
+  "x-where": "energy/heating_explain.dart:933"
  },
  "s127c973eb9": "Sensor not answering – heating is kept off",
  "@s127c973eb9": {
   "description": "fi: Anturi ei vastaa – lämmitys pidetään pois",
-  "x-where": "energy/heating_explain.dart:891"
+  "x-where": "energy/heating_explain.dart:935"
  },
  "s7e2afd388e": "Safety limit: off for too long – heating for an hour",
  "@s7e2afd388e": {
   "description": "fi: Turvaraja: pois liian pitkään – lämmitetään tunti",
-  "x-where": "energy/heating_explain.dart:893"
+  "x-where": "energy/heating_explain.dart:937"
  },
  "s630919f15c": "Kept on: the minimum on time is not over",
  "@s630919f15c": {
   "description": "fi: Pidetään päällä: vähimmäisaika ei ole täynnä",
-  "x-where": "energy/heating_explain.dart:898"
+  "x-where": "energy/heating_explain.dart:942"
  },
  "sf5f33530ca": "Kept off: the minimum off time is not over",
  "@sf5f33530ca": {
   "description": "fi: Pidetään pois: vähimmäisaika ei ole täynnä",
-  "x-where": "energy/heating_explain.dart:900"
+  "x-where": "energy/heating_explain.dart:944"
  },
  "sd36f9bf75a": "Pre-heating before an expensive or cold spell",
  "@sd36f9bf75a": {
   "description": "fi: Esilämmitys ennen kallista tai kylmää jaksoa",
-  "x-where": "energy/heating_explain.dart:902"
+  "x-where": "energy/heating_explain.dart:947"
  },
  "s8ea3994a9b": "Saving while expensive",
  "@s8ea3994a9b": {
   "description": "fi: Säästö kalliina aikana",
-  "x-where": "energy/heating_explain.dart:904"
+  "x-where": "energy/heating_explain.dart:949"
  },
  "s8ec3c3bdb9": "No information yet",
  "@s8ec3c3bdb9": {
   "description": "fi: Ei tietoa vielä",
-  "x-where": "energy/heating_explain.dart:906"
+  "x-where": "energy/heating_explain.dart:951"
  },
  "sd80668c71a": "The next change depends on the temperature",
  "@sd80668c71a": {
   "description": "fi: Seuraava muutos riippuu lämpötilasta",
-  "x-where": "energy/heating_explain.dart:912"
+  "x-where": "energy/heating_explain.dart:957"
  },
  "s723147d2b2": "Automatic control resumes at {p0}",
  "@s723147d2b2": {
   "description": "fi: Automaattinen ohjaus jatkuu klo {p0}",
-  "x-where": "energy/heating_explain.dart:916",
+  "x-where": "energy/heating_explain.dart:961",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22568,7 +22869,7 @@
  "sc2c736c508": "Next on at {p0}",
  "@sc2c736c508": {
   "description": "fi: Seuraavaksi päälle klo {p0}",
-  "x-where": "energy/heating_explain.dart:918",
+  "x-where": "energy/heating_explain.dart:963",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22578,7 +22879,7 @@
  "s2c7a2c7c84": "Next off at {p0}",
  "@s2c7a2c7c84": {
   "description": "fi: Seuraavaksi pois klo {p0}",
-  "x-where": "energy/heating_explain.dart:919",
+  "x-where": "energy/heating_explain.dart:964",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22588,7 +22889,7 @@
  "s7efd6e02bf": "the price rises {p0} c",
  "@s7efd6e02bf": {
   "description": "fi: hinta nousee {p0} c",
-  "x-where": "energy/heating_explain.dart:926",
+  "x-where": "energy/heating_explain.dart:971",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22598,7 +22899,7 @@
  "s0ebd550167": "the price falls {p0} c",
  "@s0ebd550167": {
   "description": "fi: hinta laskee {p0} c",
-  "x-where": "energy/heating_explain.dart:927",
+  "x-where": "energy/heating_explain.dart:972",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22608,47 +22909,47 @@
  "s897fd4ff6f": "the weather warms",
  "@s897fd4ff6f": {
   "description": "fi: sää lämpenee",
-  "x-where": "energy/heating_explain.dart:928"
+  "x-where": "energy/heating_explain.dart:973"
  },
  "s63e831118b": "the weather cools",
  "@s63e831118b": {
   "description": "fi: sää kylmenee",
-  "x-where": "energy/heating_explain.dart:929"
+  "x-where": "energy/heating_explain.dart:974"
  },
  "s323434468b": "a cheap hour",
  "@s323434468b": {
   "description": "fi: halvin tunti",
-  "x-where": "energy/heating_explain.dart:930"
+  "x-where": "energy/heating_explain.dart:975"
  },
  "s7ead54b4cd": "an expensive hour",
  "@s7ead54b4cd": {
   "description": "fi: kallis tunti",
-  "x-where": "energy/heating_explain.dart:931"
+  "x-where": "energy/heating_explain.dart:976"
  },
  "s6eb11a0979": "legionella protection",
  "@s6eb11a0979": {
   "description": "fi: legionellasuoja",
-  "x-where": "energy/heating_explain.dart:932"
+  "x-where": "energy/heating_explain.dart:977"
  },
  "s3e1542b6fd": "ready by this time",
  "@s3e1542b6fd": {
   "description": "fi: valmis tähän kelloon",
-  "x-where": "energy/heating_explain.dart:933"
+  "x-where": "energy/heating_explain.dart:978"
  },
  "sc9ee0a28fe": "the target is reached",
  "@sc9ee0a28fe": {
   "description": "fi: tavoite saavutettu",
-  "x-where": "energy/heating_explain.dart:934"
+  "x-where": "energy/heating_explain.dart:979"
  },
  "saa18ab9c50": "below the minimum",
  "@saa18ab9c50": {
   "description": "fi: alle minimin",
-  "x-where": "energy/heating_explain.dart:935"
+  "x-where": "energy/heating_explain.dart:980"
  },
  "s183739696a": "Setpoint now {p0} °C → {p1} °C at {p2} ({p3})",
  "@s183739696a": {
   "description": "fi: Asetusarvo nyt {p0} °C → {p1} °C klo {p2} ({p3})",
-  "x-where": "energy/heating_explain.dart:948",
+  "x-where": "energy/heating_explain.dart:993",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22667,7 +22968,7 @@
  "sddf1e59c0e": "Now {p0} → {p1} at {p2} ({p3})",
  "@sddf1e59c0e": {
   "description": "fi: Nyt {p0} → {p1} klo {p2} ({p3})",
-  "x-where": "energy/heating_explain.dart:956",
+  "x-where": "energy/heating_explain.dart:1001",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22686,7 +22987,7 @@
  "s4c7b4375ee": "Weather: outside now {p0} °C → {p1} °C at {p2} (warming, the heat demand falls)",
  "@s4c7b4375ee": {
   "description": "fi: Sää: ulkona nyt {p0} °C → {p1} °C klo {p2} (lämpenee, lämmitystarve laskee)",
-  "x-where": "energy/heating_explain.dart:968",
+  "x-where": "energy/heating_explain.dart:1013",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22702,7 +23003,7 @@
  "s89f83771d1": "Weather: outside now {p0} °C → {p1} °C at {p2} (cooling, the heat demand rises)",
  "@s89f83771d1": {
   "description": "fi: Sää: ulkona nyt {p0} °C → {p1} °C klo {p2} (kylmenee, lämmitystarve nousee)",
-  "x-where": "energy/heating_explain.dart:972",
+  "x-where": "energy/heating_explain.dart:1017",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22718,7 +23019,7 @@
  "s4ec19937a8": "Weather: outside now {p0} °C",
  "@s4ec19937a8": {
   "description": "fi: Sää: ulkona nyt {p0} °C",
-  "x-where": "energy/heating_explain.dart:977",
+  "x-where": "energy/heating_explain.dart:1022",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22728,7 +23029,7 @@
  "s7e0277d646": "{p0} h today",
  "@s7e0277d646": {
   "description": "fi: {p0} h tänään",
-  "x-where": "energy/heating_explain.dart:1003",
+  "x-where": "energy/heating_explain.dart:1048",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22738,7 +23039,7 @@
  "s379b002672": "Today about {p0} € ({p1} h)",
  "@s379b002672": {
   "description": "fi: Tänään n. {p0} € ({p1} h)",
-  "x-where": "energy/heating_explain.dart:1005",
+  "x-where": "energy/heating_explain.dart:1050",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22751,22 +23052,22 @@
  "sbf916076f9": "The temperature sensor is not answering.",
  "@sbf916076f9": {
   "description": "fi: Lämpöanturi ei vastaa.",
-  "x-where": "energy/heating_explain.dart:1015"
+  "x-where": "energy/heating_explain.dart:1060"
  },
  "sd7ded67308": "Hot water follows the clock until the sensor answers. It cannot be force-heated below the minimum.",
  "@sd7ded67308": {
   "description": "fi: Käyttövesi noudattaa kellonaikaa, kunnes anturi vastaa. Alle minimin ei voida lämmittää hinnasta riippumatta.",
-  "x-where": "energy/heating_explain.dart:1016"
+  "x-where": "energy/heating_explain.dart:1061"
  },
  "s9fad63ec58": "Check the sensor battery and network, or choose another sensor.",
  "@s9fad63ec58": {
   "description": "fi: Tarkista anturin paristo ja verkkoyhteys tai valitse toinen anturi.",
-  "x-where": "energy/heating_explain.dart:1017"
+  "x-where": "energy/heating_explain.dart:1062"
  },
  "s6ebbbbc4a0": "Temperature control and the safety limits (frost protection, minimum temperature) are off, and {p0}.",
  "@s6ebbbbc4a0": {
   "description": "fi: Lämpötilaohjaus ja turvarajat (jäätymissuoja, vähimmäislämpötila) eivät ole käytössä, ja {p0}.",
-  "x-where": "energy/heating_explain.dart:1020",
+  "x-where": "energy/heating_explain.dart:1065",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -22776,7 +23077,75 @@
  "sdba1212edb": "The safety limits (frost protection, minimum temperature) are off, and heating follows the price schedule.",
  "@sdba1212edb": {
   "description": "fi: Turvarajat (jäätymissuoja, vähimmäislämpötila) eivät ole käytössä, ja lämmitys noudattaa hintaohjausta.",
-  "x-where": "energy/heating_explain.dart:1024"
+  "x-where": "energy/heating_explain.dart:1069"
+ },
+ "sac38392407": "skipping the {p0} most expensive h (no forecast)",
+ "@sac38392407": {
+  "description": "fi: ohitetaan {p0} h kalleinta (ei sääennustetta)",
+  "x-where": "energy/heating_explain.dart:1083",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s4339bd1a84": "frost",
+ "@s4339bd1a84": {
+  "description": "fi: pakkanen",
+  "x-where": "energy/heating_explain.dart:1086"
+ },
+ "s5a7bfb2e2a": "cold weather",
+ "@s5a7bfb2e2a": {
+  "description": "fi: kylmä sää",
+  "x-where": "energy/heating_explain.dart:1086"
+ },
+ "s6b4ceb4240": "nothing skipped today ({p0} h set, {p1} {p2} prevents it)",
+ "@s6b4ceb4240": {
+  "description": "fi: ei ohiteta tänään ({p0} h asetettu, {p1} {p2} estää)",
+  "x-where": "energy/heating_explain.dart:1088",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   },
+   "p2": {
+    "type": "String"
+   }
+  }
+ },
+ "sc089cfcea6": "skipping {p0} h ({p1} h set, {p2} {p3} reduces it)",
+ "@sc089cfcea6": {
+  "description": "fi: ohitetaan {p0} h ({p1} h asetettu, {p2} {p3} vähentää)",
+  "x-where": "energy/heating_explain.dart:1093",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   },
+   "p2": {
+    "type": "String"
+   },
+   "p3": {
+    "type": "String"
+   }
+  }
+ },
+ "s12dfeaf1a0": "skipping the {p0} most expensive h (weather {p1} does not reduce it)",
+ "@s12dfeaf1a0": {
+  "description": "fi: ohitetaan {p0} h kalleinta (sää {p1} ei vähennä)",
+  "x-where": "energy/heating_explain.dart:1098",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   }
+  }
  },
  "s0a81072a1f": "Find it in your router''s device list or the maker''s app (device info). Reserve a fixed IP for it.",
  "@s0a81072a1f": {
@@ -24279,10 +24648,40 @@
   "description": "fi: Ohjattavaa laitetta ei löydy",
   "x-where": "state/auto_driver.dart:94"
  },
+ "s2341eba718": "This is not a camera.",
+ "@s2341eba718": {
+  "description": "fi: Tämä ei ole kamera.",
+  "x-where": "state/app_state.dart:2585"
+ },
+ "s917253e69f": "The camera has no video (RTSP) address, so the login cannot be tested this way.",
+ "@s917253e69f": {
+  "description": "fi: Kameralle ei ole videon (RTSP) osoitetta, joten tunnuksia ei voi testata tällä tavalla.",
+  "x-where": "state/app_state.dart:2593"
+ },
+ "scad019c358": "This device cannot see the camera directly and no home bridge is connected. Connect the home bridge (Remote access) and try again.",
+ "@scad019c358": {
+  "description": "fi: Tältä laitteelta ei näe kameraa suoraan eikä kotisiltaa ole yhdistetty. Yhdistä kotisilta (Etäkäyttö) ja yritä uudelleen",
+  "x-where": "state/app_state.dart:2608"
+ },
+ "s4187ab91fe": "The home bridge did not answer the test. Check that the home bridge is on and try again.",
+ "@s4187ab91fe": {
+  "description": "fi: Kotisilta ei vastannut testiin. Tarkista, että kotisilta on päällä, ja yritä uudelleen.",
+  "x-where": "state/app_state.dart:2685"
+ },
+ "s5bca22e2a8": "The camera ({p0}) did not answer from this device. Check the address and that this device is on the same network as the camera.",
+ "@s5bca22e2a8": {
+  "description": "fi: Kamera ({p0}) ei vastannut tältä laitteelta. Tarkista osoite ja että laite on samassa verkossa kuin kamera.",
+  "x-where": "state/app_state.dart:2695",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
  "sb9964cfb3b": "Power {p0}",
  "@sb9964cfb3b": {
   "description": "fi: Teho {p0}",
-  "x-where": "state/app_state.dart:2679",
+  "x-where": "state/app_state.dart:3188",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -24292,7 +24691,7 @@
  "s08d04d58a9": "Channel {p0}",
  "@s08d04d58a9": {
   "description": "fi: Kanava {p0}",
-  "x-where": "state/app_state.dart:2680",
+  "x-where": "state/app_state.dart:3189",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -24362,22 +24761,22 @@
  "s7e5f6a29e3": "Good night",
  "@s7e5f6a29e3": {
   "description": "fi: Hyvää yötä",
-  "x-where": "state/automation_state.dart:1168"
+  "x-where": "state/automation_state.dart:1165"
  },
  "s253122823a": "Good morning",
  "@s253122823a": {
   "description": "fi: Hyvää huomenta",
-  "x-where": "state/automation_state.dart:1170"
+  "x-where": "state/automation_state.dart:1167"
  },
  "s640293f08f": "Good afternoon",
  "@s640293f08f": {
   "description": "fi: Hyvää päivää",
-  "x-where": "state/automation_state.dart:1172"
+  "x-where": "state/automation_state.dart:1169"
  },
  "sd8c5bed7de": "Good evening",
  "@sd8c5bed7de": {
   "description": "fi: Hyvää iltaa",
-  "x-where": "state/automation_state.dart:1174"
+  "x-where": "state/automation_state.dart:1171"
  },
  "s834e3e8c5d": "Apple",
  "@s834e3e8c5d": {
@@ -24982,12 +25381,12 @@
  "s77a618c932": "This device cannot play the camera''s video format (H.265) – try the sub-stream, or switch the camera to H.264 in its settings",
  "@s77a618c932": {
   "description": "fi: Kameran videomuotoa (H.265) ei voi toistaa tällä laitteella – kokeile alivirtaa tai vaihda kameran asetuksista H.264",
-  "x-where": "devices/rtsp_probe.dart:89"
+  "x-where": "devices/rtsp_probe.dart:128"
  },
  "sc32dfb8942": "This device cannot play the camera''s video format ({p0})",
  "@sc32dfb8942": {
   "description": "fi: Kameran videomuotoa ({p0}) ei voi toistaa tällä laitteella",
-  "x-where": "devices/rtsp_probe.dart:95",
+  "x-where": "devices/rtsp_probe.dart:134",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -24997,7 +25396,7 @@
  "s4f556c0322": "This device cannot play the camera video (the decoder did not open)",
  "@s4f556c0322": {
   "description": "fi: Kameran videota ei voi toistaa tällä laitteella (dekooderi ei avautunut)",
-  "x-where": "devices/rtsp_probe.dart:100"
+  "x-where": "devices/rtsp_probe.dart:139"
  },
  "sd86b823895": "Sonoff",
  "@sd86b823895": {
@@ -25743,6 +26142,103 @@
  "@s625166a5a9": {
   "description": "fi: Vain jos sovelluksesi sivulla on Client Secret.",
   "x-where": "devices/home_connect.dart:1026"
+ },
+ "sec1a9b4a22": "The camera password is missing. Enter the camera account username and password in the camera settings again. ( tried.)",
+ "@sec1a9b4a22": {
+  "description": "fi: Kameran salasana puuttuu. Kirjoita kameratilin käyttäjätunnus ja salasana kameran asetuksiin uudelleen. ({p0} yritti.){p",
+  "x-where": "devices/rtsp_route.dart:251",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   }
+  }
+ },
+ "s34e45394e3": "The camera refused the login – check the username and password (the camera account). ( tried.)",
+ "@s34e45394e3": {
+  "description": "fi: Kamera hylkäsi tunnukset – tarkista käyttäjätunnus ja salasana (kameratili). ({p0} yritti.){p3}{p3}{p3}",
+  "x-where": "devices/rtsp_route.dart:257",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p3": {
+    "type": "String"
+   }
+  }
+ },
+ "s021ac0fa29": " cannot reach the camera ({p1}). Check that the camera is on and on the same network as .",
+ "@s021ac0fa29": {
+  "description": "fi: {p0} ei saa yhteyttä kameraan ({p1}). Tarkista, että kamera on päällä ja samassa verkossa kuin {p2}.{p3}",
+  "x-where": "devices/rtsp_route.dart:265",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   },
+   "p2": {
+    "type": "String"
+   },
+   "p3": {
+    "type": "String"
+   }
+  }
+ },
+ "s1d9748f823": "The camera does not know this video address (RTSP 404). Add the camera again or type the RTSP address by hand. ( tried.)",
+ "@s1d9748f823": {
+  "description": "fi: Kamera ei tunne videon osoitetta (RTSP 404). Lisää kamera uudelleen tai kirjoita RTSP-osoite käsin. ({p0} yritti.){p1}",
+  "x-where": "devices/rtsp_route.dart:271",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   }
+  }
+ },
+ "sa43f26651e": " cannot decode video. Install ffmpeg on the home bridge computer, or use the Molaplan app as the home bridge.",
+ "@sa43f26651e": {
+  "description": "fi: {p0} ei osaa purkaa videota. Asenna ffmpeg kotisillan tietokoneelle tai käytä Molaplan-sovellusta kotisiltana.{p1}",
+  "x-where": "devices/rtsp_route.dart:277",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   }
+  }
+ },
+ "sa1fc757f3d": "A picture could not be made from the video stream. ( tried.) See the technical details.",
+ "@sa1fc757f3d": {
+  "description": "fi: Kuvaa ei saatu tehtyä videovirrasta. ({p0} yritti.) Katso tekniset tiedot.{p1}",
+  "x-where": "devices/rtsp_route.dart:282",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   }
+  }
+ },
+ "s0dca5d1716": " is too old for camera video – update the home bridge (v{p1} or newer).",
+ "@s0dca5d1716": {
+  "description": "fi: {p0} on liian vanha kameran videolle – päivitä kotisilta (v{p1} tai uudempi).",
+  "x-where": "devices/rtsp_route.dart:290",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   }
+  }
  },
  "s0185672be7": "The camera user (usually admin) and the password you set when activating it.",
  "@s0185672be7": {

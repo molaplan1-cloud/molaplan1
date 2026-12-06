@@ -2022,6 +2022,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s5c33c7b488 => 'Skip dyrt';
 
   @override
+  String get s13aef3753d => 'Pris och väder';
+
+  @override
   String get seaa748138e => 'Vid vädret';
 
   @override
@@ -4083,6 +4086,11 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String s41faf09ce0(String p0) {
+    return 'Pris och väder, hoppar upp till $p0 dyraste timmar';
+  }
+
+  @override
   String s865988de99(String p0) {
     return 'hoppar över $p0 dyraste timmar';
   }
@@ -4133,6 +4141,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s093677b5f1 => 'Kontroll läge';
 
   @override
+  String get s10b7adeff4 =>
+      'Värmepumpen har sin egen rumstemperatur. Tryck för att använda den som programmets temperatursensor.';
+
+  @override
   String get sf0446baa5c =>
       'Utan en sensor följer uppvärmning prisschemat. Tryck för att välja en sensor.';
 
@@ -4142,11 +4154,6 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String sad8b69fca2(String p0) {
     return ' är offline - programmet fortsätter att springa där själv';
-  }
-
-  @override
-  String s7211f94f91(String p0) {
-    return 'Runs on: ';
   }
 
   @override
@@ -4878,8 +4885,13 @@ class AppLocalizationsSv extends AppLocalizations {
       'Ingen videoadress lagras för den här kameran. Ta bort den och lägg till den igen, eller skriv RTSP-adressen för hand.';
 
   @override
-  String get sda6d2b0dbe =>
-      'En stillbild kunde inte göras från videoströmmen. Hembrodatorn behöver ffmpeg, eller använd Molaplan-appen som hemmabron.';
+  String s5e3a60e6ea(String p0, String p1) {
+    return ': $p1';
+  }
+
+  @override
+  String get s8faad726ae =>
+      'Den här enheten har ingen video dekoder, så ingen bild kan göras. Installera ffmpeg eller använd Molaplan-appen.';
 
   @override
   String sb8cbbd3d99(String p0) {
@@ -4887,8 +4899,13 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get s4a6a89a47e =>
-      'Kameran vägrade användarnamnet eller lösenordet (RTSP 401). Kontrollera dem i kamerans ONVIF/RTSP-inställningar.';
+  String get s2171bc4310 =>
+      'Kameralösenordet saknas. Ange kamerakontoanvändarnamnet och lösenordet i kamerainställningarna igen.';
+
+  @override
+  String see8614b256(String p0) {
+    return 'Kameran vägrade inloggningen – kontrollera användarnamn och lösenord (kamerakontot).';
+  }
 
   @override
   String get s5f36d79393 =>
@@ -5606,6 +5623,10 @@ class AppLocalizationsSv extends AppLocalizations {
       'Värme normalt men hoppar över de dyraste timmarna i korta pauser.';
 
   @override
+  String get sba6bbd41e2 =>
+      'Hoppa över de dyraste timmarna på dagen, men färre och kortare pauser i frost och pre-värm innan en dyr eller kall stavning. Frostskydd och minsta temperatur kommer alltid först.';
+
+  @override
   String get s5cab118d44 =>
       'Pre-heats före dyra eller kalla trollformler och sparar i dyra timmar. Timmarna följer prognosen.';
 
@@ -5709,6 +5730,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sc6976fa352 => 'Uppvärmningsmeddelanden';
+
+  @override
+  String get s61c9dba0a4 => 'Tydliga meddelanden';
 
   @override
   String get s1abda8b8f3 =>
@@ -8555,6 +8579,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s57a2b4c869 => 'Lägg till entiteter';
 
   @override
+  String get s3841848d29 => 'Testa kamerainloggningen';
+
+  @override
   String get s837e0fc5e6 =>
       'IR är envägs: värmepumpen bekräftar inte kommandon. Tiles visar det sista skickade tillståndet.';
 
@@ -8563,6 +8590,10 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s48ab7baef8 => 'Ta bort Molaplans användare från enheten';
+
+  @override
+  String get s1144a1c094 =>
+      'Testet gör ett inloggningsförsök till kameran. Tryck inte på det många gånger i rad: med fel inloggning kan kameran låsa kontot ett tag.';
 
   @override
   String get s09737988fd => 'Anslutningen fungerar!';
@@ -10427,6 +10458,109 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s9909138be0 => 'Orsak';
+
+  @override
+  String sc00f10f36e(String p0) {
+    return 'Runs on: $p0';
+  }
+
+  @override
+  String scb7ddb233e(String p0, String p1) {
+    return 'Runs on: $p0 ($p1)';
+  }
+
+  @override
+  String get sce115a77cb => 'Kör på: den här appen (endast när den är öppen)';
+
+  @override
+  String s75ba077058(String p0) {
+    return 'Kör på: appen på $p0 (endast när den är öppen)';
+  }
+
+  @override
+  String get s1fa8ccc873 => 'Ingen löpare – programmet körs inte';
+
+  @override
+  String s2adddcfbf4(String p0) {
+    return 'Ingen löpare: $p0 har ingen hembro - programmet körs inte';
+  }
+
+  @override
+  String s3fd2851276(String p0, String p1) {
+    return 'Löparen är på en annan plats ($p0) än enheten ($p1), så den kan inte nå enheten på sitt lokala nätverk.';
+  }
+
+  @override
+  String s9500aeb2b2(String p0) {
+    return '$p0 har ingen hembro. Välj nedan som kör programmet.';
+  }
+
+  @override
+  String get s0d2e8cc54f =>
+      'Löparen kan inte nå enheten. Löparen måste vara på samma nätverk som enheten.';
+
+  @override
+  String get s041bb1d1fd => 'Vem driver programmet';
+
+  @override
+  String get sda83720ac5 =>
+      'Kontroll fungerar bara medan appen är öppen på den enheten. När appen är stängd stannar kontrollen. En hemmabro kör programmet även med appen stängd.';
+
+  @override
+  String get s3e515c48e1 => 'Använd platsens egen hembro';
+
+  @override
+  String get s93be16e101 => 'Runner ändras';
+
+  @override
+  String get s3fd7f059a7 =>
+      'Använd den här enheten som hemmabron för denna plats';
+
+  @override
+  String s5a31965407(String p0) {
+    return 'Denna enhet är nu hembron av $p0';
+  }
+
+  @override
+  String sfdb7fdc11b(String p0) {
+    return 'Den här enheten är på $p0 nu. Håll den på med Molaplan körning. Andra enheter behöver inte paras igen när de använder samma Molaplan-konto.';
+  }
+
+  @override
+  String sc1bce1dd52(String p0) {
+    return 'Tryck på detta på en enhet som alltid finns på $p0, på samma nätverk som enheten. Andra enheter behöver inte paras igen när de använder samma Molaplan-konto.';
+  }
+
+  @override
+  String s791944a84c(String p0) {
+    return 'Öppna Molaplan på en alltid-på-enhet på $p0 och tryck på \"Använd den här enheten som hemmabron för denna plats\" på programmet där.';
+  }
+
+  @override
+  String get sb43eb0a034 => 'Kör i denna app';
+
+  @override
+  String get s608fbe9729 => 'Programmet körs i denna app';
+
+  @override
+  String get sfae6d5fed1 =>
+      'Endast fungerar medan appen är öppen på den här enheten och enheten är på samma nätverk som den kontrollerade enheten.';
+
+  @override
+  String s6046f41acd(String p0) {
+    return 'Moln: lägg till enheten genom tillverkarens moln ($p0) och välj den som programenheten. Genom molnet kan alla hembroar köra den.';
+  }
+
+  @override
+  String get sa280916b07 => 'Kontrollera anslutning';
+
+  @override
+  String get s584d9a42f1 => 'Löparen når enheten.';
+
+  @override
+  String sf88d7cbe85(String p0) {
+    return 'Löparen kan inte nå enheten: $p0';
+  }
 
   @override
   String get s489ed73bfa => 'Larmat (hemma)';
@@ -13380,8 +13514,8 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get sb32685da2f =>
-      'Sätt hembron på samma nätverk som enheten: öppna Molaplan på en alltid-på-enhet i enhetens nätverk (t.ex. en dator eller surfplatta hemma) och välj Inställningar → Fjärråtkomst → Använd den här enheten som hemmabron. Sedan para din telefon och PC med den igen.';
+  String get s232f3ebc2c =>
+      'Ge enhetens plats sin egen hembro: öppna programmet och tryck på \"Använd den här enheten som hemmabron för den här platsen\" på en alltid-på-enhet på samma nätverk som enheten (t.ex. en dator eller surfplatta där). Programmet flyttar till det själv. Andra enheter på samma Molaplan-konto behöver inte paras igen.';
 
   @override
   String get s22dde7740f =>
@@ -13563,6 +13697,11 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String s78f79b2b93(String p0, String p1, String p2, String p3) {
+    return '$p0: nu $p1 c/kWh $p2 gräns $p3 c';
+  }
+
+  @override
   String get s6200d2086c => 'Ingen prognos';
 
   @override
@@ -13638,6 +13777,24 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s509c668d7e => 'OFF';
 
   @override
+  String get s8e07e53c53 => 'Enheten har inte bekräftat den';
+
+  @override
+  String s14155a1ebb(String p0) {
+    return 'Löparen kan inte nå enheten $p0';
+  }
+
+  @override
+  String s65aa3a13e8(String p0) {
+    return 'Löparen är offline$p0';
+  }
+
+  @override
+  String s3dbc5735bc(String p0) {
+    return 'Enheten bekräftade inte det: $p0';
+  }
+
+  @override
   String get sfd2975e5c4 => 'Just nu';
 
   @override
@@ -13650,8 +13807,8 @@ class AppLocalizationsSv extends AppLocalizations {
       'Enheten har inte svarat, dess tillstånd är inte känt';
 
   @override
-  String s69b9359f3f(String p0) {
-    return 'Beslut: $p0 – enheten har inte bekräftat det';
+  String s374480bb07(String p0, String p1) {
+    return 'Beslut: $p0 - $p1';
   }
 
   @override
@@ -13919,6 +14076,32 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get sdba1212edb =>
       'Säkerhetsgränserna (frostskydd, lägsta temperatur) är avstängda och uppvärmning följer prisschemat.';
+
+  @override
+  String sac38392407(String p0) {
+    return 'hoppa över $p0 dyraste h (ingen prognos)';
+  }
+
+  @override
+  String get s4339bd1a84 => 'frost';
+
+  @override
+  String get s5a7bfb2e2a => 'kallt väder';
+
+  @override
+  String s6b4ceb4240(String p0, String p1, String p2) {
+    return 'Ingenting hoppade över idag ($p0 h set, $p1 $p2 förhindrar det)';
+  }
+
+  @override
+  String sc089cfcea6(String p0, String p1, String p2, String p3) {
+    return 'skipping $p0 h ($p1 h set, $p2 $p3 minskar det)';
+  }
+
+  @override
+  String s12dfeaf1a0(String p0, String p1) {
+    return 'hoppa över $p0 dyraste h (väder $p1 inte minska det)';
+  }
 
   @override
   String get s0a81072a1f =>
@@ -14912,6 +15095,26 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s13a91fe322 => 'Enheten att styra saknas';
 
   @override
+  String get s2341eba718 => 'Detta är inte en kamera.';
+
+  @override
+  String get s917253e69f =>
+      'Kameran har ingen video (RTSP) adress, så inloggningen kan inte testas på detta sätt.';
+
+  @override
+  String get scad019c358 =>
+      'Den här enheten kan inte se kameran direkt och ingen hembro är ansluten. Anslut hembron (Fjärråtkomst) och försök igen.';
+
+  @override
+  String get s4187ab91fe =>
+      'Hembron svarade inte på testet. Kontrollera att hembron är på och försök igen.';
+
+  @override
+  String s5bca22e2a8(String p0) {
+    return 'Kameran ($p0) svarade inte på den här enheten. Kontrollera adressen och att den här enheten är på samma nätverk som kameran.';
+  }
+
+  @override
   String sb9964cfb3b(String p0) {
     return 'Effekt $p0';
   }
@@ -15831,6 +16034,41 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get s625166a5a9 =>
       'Endast om din ansökningssida visar en kundhemlighet.';
+
+  @override
+  String sec1a9b4a22(String p0, String p1) {
+    return 'Kameralösenordet saknas. Ange kamerakontoanvändarnamnet och lösenordet i kamerainställningarna igen. (test.)';
+  }
+
+  @override
+  String s34e45394e3(String p0, String p3) {
+    return 'Kameran vägrade inloggningen – kontrollera användarnamnet och lösenordet (kamerakontot)';
+  }
+
+  @override
+  String s021ac0fa29(String p0, String p1, String p2, String p3) {
+    return ' kan inte nå kameran ($p1). Kontrollera att kameran är på och på samma nätverk som .';
+  }
+
+  @override
+  String s1d9748f823(String p0, String p1) {
+    return 'Kameran känner inte till den här videoadressen (RTSP 404). Lägg till kameran igen eller skriv RTSP-adressen för hand';
+  }
+
+  @override
+  String sa43f26651e(String p0, String p1) {
+    return ' kan inte avkoda video. Installera ffmpeg på hembrodatorn, eller använd Molaplan-appen som hemmabron.';
+  }
+
+  @override
+  String sa1fc757f3d(String p0, String p1) {
+    return 'En bild kunde inte göras från videoströmmen. (test.) Se de tekniska detaljerna.';
+  }
+
+  @override
+  String s0dca5d1716(String p0, String p1) {
+    return ' är för gammal för kameravideo – uppdatera hembron (v$p1 eller nyare).';
+  }
 
   @override
   String get s0185672be7 =>

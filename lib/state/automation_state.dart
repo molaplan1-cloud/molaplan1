@@ -711,21 +711,18 @@ class AutomationState extends ChangeNotifier with WidgetsBindingObserver {
       final ids = {for (final n in out) '${n.at.millisecondsSinceEpoch}|${n.id}'};
       out.addAll(local.engine.notices.where((n) => !ids.contains('${n.at.millisecondsSinceEpoch}|${n.id}')));
     }
-    final heat = app.heatingStatus?['notices'];
-    if (heat is List) {
-      for (final e in heat) {
-        final m = Map<String, dynamic>.from(e as Map);
-        out.add(
-          Notice(
-            at: DateTime.fromMillisecondsSinceEpoch((m['at'] as num?)?.toInt() ?? 0),
-            source: 'heating',
-            id: '${m['kind'] ?? ''}',
-            title: tr(app.lang, 'Älykäs lämmitys', 'Smart heating'),
-            body: '${app.lang == 'fi' ? m['fi'] : (m['en'] ?? m['fi'])}',
-            priority: (m['priority'] as num?)?.toInt() ?? 3,
-          ),
-        );
-      }
+    // MPL-40: the same deduplicated, week-limited list as the heating page ("Tyhjennä ilmoitukset").
+    for (final m in app.visibleHeatingNotices()) {
+      out.add(
+        Notice(
+          at: m.at,
+          source: 'heating',
+          id: m.kind,
+          title: tr(app.lang, 'Älykäs lämmitys', 'Smart heating'),
+          body: app.lang == 'fi' ? m.fi : m.en,
+          priority: m.priority,
+        ),
+      );
     }
     // Notifications received by this device (including native Android background delivery) are
     // part of the same visible recent list as reminders and heating notices.

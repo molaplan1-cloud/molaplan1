@@ -1618,6 +1618,10 @@
  "@s5c33c7b488": {
   "x-mt": true
  },
+ "s13aef3753d": "Hind ja ilm",
+ "@s13aef3753d": {
+  "x-mt": true
+ },
  "seaa748138e": "Ilma järgi",
  "@seaa748138e": {
   "x-mt": true
@@ -3478,6 +3482,10 @@
  "@s7d9757a025": {
   "x-mt": true
  },
+ "s41faf09ce0": "Hind ja ilm, vahele kuni {p0} kõige kallimad tunnid",
+ "@s41faf09ce0": {
+  "x-mt": true
+ },
  "s865988de99": "vahele {p0} kõige kallimad tunnid",
  "@s865988de99": {
   "x-mt": true
@@ -3534,6 +3542,10 @@
  "@s093677b5f1": {
   "x-mt": true
  },
+ "s10b7adeff4": "Soojuspumbal on oma toatemperatuur. Klõpsa selle kasutamiseks programmi temperatuuriandurina.",
+ "@s10b7adeff4": {
+  "x-mt": true
+ },
  "sf0446baa5c": "Ilma sensorita järgib küte hinnagraafikut. Koputage anduri valimiseks.",
  "@sf0446baa5c": {
   "x-mt": true
@@ -3544,10 +3556,6 @@
  },
  "sad8b69fca2": " on offline - programm töötab seal ise",
  "@sad8b69fca2": {
-  "x-mt": true
- },
- "s7211f94f91": "Käib edasi: ",
- "@s7211f94f91": {
   "x-mt": true
  },
  "s7b25bc0874": "Seadmel on juba programm teisel sillal.",
@@ -4015,16 +4023,17 @@
  "@s0ab7f9db7c": {
   "x-mt": true
  },
- "sda6d2b0dbe": "Videovoost ei olnud võimalik pilti teha. Kodusillaarvuti vajab ffmpeg'' i või kasutab kodusillana Molaplani rakendust.",
- "@sda6d2b0dbe": {
+ "s5e3a60e6ea": ": {p1}",
+ "s8faad726ae": "Sellel seadmel ei ole videodekoodrit, seega ei saa pilti teha. Paigalda ffmpeg või kasuta Molaplani rakendust.",
+ "@s8faad726ae": {
   "x-mt": true
  },
  "sb8cbbd3d99": "Kaamera ({p0}) ei vasta sellele seadmele. Kontrolli, kas seade on kaameraga samas võrgus ja kas RTSP on kaameras sees.",
  "@sb8cbbd3d99": {
   "x-mt": true
  },
- "s4a6a89a47e": "Kaamera keeldus kasutajanimest või paroolist (RTSP 401). Kontrolli neid kaamera ONVIF/ RTSP seadistustes.",
- "@s4a6a89a47e": {
+ "s2171bc4310": "Kaamera parool puudub. Sisesta kaamera seadistustesse uuesti kaamera konto kasutajanimi ja parool.",
+ "@s2171bc4310": {
   "x-mt": true
  },
  "s5f36d79393": "Kaamera ei tea seda videoaadressi (RTSP 404). Lisa kaamera uuesti või kirjuta RTSP aadress käsitsi.",
@@ -4735,6 +4744,10 @@
  "@se759c14061": {
   "x-mt": true
  },
+ "sba6bbd41e2": "Jätab vahele kõige kallimad tunnid päevas, kuid vähem ja lühemate pausidega külmas ja eelsoojenduses enne kallist või külma loitsu. Külmakaitse ja minimaalne temperatuur on alati esikohal.",
+ "@sba6bbd41e2": {
+  "x-mt": true
+ },
  "s5cab118d44": "Eelsoojendamine enne kulukaid või külmaaegu ja kokkuhoid kulukatel tundidel. tunnid järgivad prognoosi.",
  "@s5cab118d44": {
   "x-mt": true
@@ -4862,6 +4875,10 @@
  },
  "sc6976fa352": "Kütteteatised",
  "@sc6976fa352": {
+  "x-mt": true
+ },
+ "s61c9dba0a4": "Selged teated",
+ "@s61c9dba0a4": {
   "x-mt": true
  },
  "s1abda8b8f3": "Kodusild on liiga vana: uuenda seda (Molaplan 0.10.0).",
@@ -9246,6 +9263,106 @@
  "s6b2ed1dd31": "Lõppes",
  "sa7e8a5c23b": "Kestab või lõpuaeg teadmata",
  "s9909138be0": "Põhjus",
+ "sc00f10f36e": "Käivitab: {p0}",
+ "@sc00f10f36e": {
+  "x-mt": true
+ },
+ "scb7ddb233e": "Käivitab: {p0} ({p1})",
+ "@scb7ddb233e": {
+  "x-mt": true
+ },
+ "sce115a77cb": "Käivitab: see rakendus (ainult siis, kui see on avatud)",
+ "@sce115a77cb": {
+  "x-mt": true
+ },
+ "s75ba077058": "Käivitab: rakendus {p0} (ainult siis, kui see on avatud)",
+ "@s75ba077058": {
+  "x-mt": true
+ },
+ "s1fa8ccc873": "Puudub jooksja – programm ei tööta",
+ "@s1fa8ccc873": {
+  "x-mt": true
+ },
+ "s2adddcfbf4": "Puudub jooksja: {p0} ei ole kodusilla - programm ei tööta",
+ "@s2adddcfbf4": {
+  "x-mt": true
+ },
+ "s3fd2851276": "Jooksja on teises kohas ({p0}) kui seade ({p1}), nii et see ei jõua seadmeni oma kohtvõrgus.",
+ "@s3fd2851276": {
+  "x-mt": true
+ },
+ "s9500aeb2b2": "{p0} ei ole kodusilla. Allpool vali, kes käivitab programmi.",
+ "@s9500aeb2b2": {
+  "x-mt": true
+ },
+ "s0d2e8cc54f": "Jooksja ei jõua seadmeni. Jooksja peab olema seadmega samas võrgus.",
+ "@s0d2e8cc54f": {
+  "x-mt": true
+ },
+ "s041bb1d1fd": "Kes juhib programmi",
+ "@s041bb1d1fd": {
+  "x-mt": true
+ },
+ "sda83720ac5": "Juhtimine toimib ainult siis, kui rakendus on selles seadmes avatud. Kui rakendus on suletud, peatub juhtimine. Kodusild käivitab programmi isegi siis, kui rakendus on suletud.",
+ "@sda83720ac5": {
+  "x-mt": true
+ },
+ "s3e515c48e1": "Kasuta koha enda kodusillat",
+ "@s3e515c48e1": {
+  "x-mt": true
+ },
+ "s93be16e101": "Jooksja muutus",
+ "@s93be16e101": {
+  "x-mt": true
+ },
+ "s3fd7f059a7": "Kasutage seda seadet selle koha kodusillana",
+ "@s3fd7f059a7": {
+  "x-mt": true
+ },
+ "s5a31965407": "See seade on nüüd kodusild {p0}",
+ "@s5a31965407": {
+  "x-mt": true
+ },
+ "sfdb7fdc11b": "See seade on nüüd {p0}. Hoia see töös, kui Molaplan töötab. Muid seadmeid ei ole vaja uuesti paari panna, kui nad kasutavad sama Molaplani kontot.",
+ "@sfdb7fdc11b": {
+  "x-mt": true
+ },
+ "sc1bce1dd52": "Vajuta seda seadmele, mis on alati sisse lülitatud asukohas {p0} seadmega samas võrgus. Muid seadmeid ei ole vaja uuesti paari panna, kui nad kasutavad sama Molaplani kontot.",
+ "@sc1bce1dd52": {
+  "x-mt": true
+ },
+ "s791944a84c": "Avage Molaplan alati sisselülitatud seadmel aadressil {p0} ja vajutage seal programmis \"Kasutage seda seadet selle koha kodusillana\".",
+ "@s791944a84c": {
+  "x-mt": true
+ },
+ "sb43eb0a034": "Käivita see äpp",
+ "@sb43eb0a034": {
+  "x-mt": true
+ },
+ "s608fbe9729": "Programm töötab selles rakenduses",
+ "@s608fbe9729": {
+  "x-mt": true
+ },
+ "sfae6d5fed1": "Töötab ainult siis, kui rakendus on selles seadmes avatud ja seade on juhitava seadmega samas võrgus.",
+ "@sfae6d5fed1": {
+  "x-mt": true
+ },
+ "s6046f41acd": "Pilv: lisada seade läbi tootja pilve ({p0}) ja valida see programmi seadmeks. Pilve kaudu võib seda käivitada iga kodusild.",
+ "@s6046f41acd": {
+  "x-mt": true
+ },
+ "sa280916b07": "Kontrolli ühendust",
+ "@sa280916b07": {
+  "x-mt": true
+ },
+ "s584d9a42f1": "Jooksja jõuab seadmeni.",
+ "@s584d9a42f1": {
+  "x-mt": true
+ },
+ "sf88d7cbe85": "Jooksja ei jõua seadmeni: {p0}",
+ "@sf88d7cbe85": {
+  "x-mt": true
+ },
  "s489ed73bfa": "Valve sees (kodus)",
  "s1ba2cffb00": "Väljumisviivitus – valve lülitub sisse",
  "s2b765e2c1f": "Sisenemisviivitus – sisesta PIN",
@@ -12152,8 +12269,8 @@
  "@s99ea566004": {
   "x-mt": true
  },
- "sb32685da2f": "Paigaldatakse samasse seadmesse, kui see on nii, nagu see on, kui see on nii, et see on nii, et see on nii, et see on nii, nagu see on, kui see on olemas, ja kui see on nii, siis avage see nii, et see on nii, nagu see on, ja valige Seadistused → Kaugjuurdepääs → Kasuta seda seadet kodusillana. Seejärel ühendage telefon ja arvuti uuesti.",
- "@sb32685da2f": {
+ "s232f3ebc2c": "Anna seadmele oma kodusild: ava programm ja koputa \"Kasuta seda seadet selle koha kodusillana\" alati sisselülitatud seadmele seadmega samas võrgus (nt arvuti või tahvelarvuti). Programm liigub selle juurde ise. Muid sama Molaplani konto seadmeid ei ole vaja uuesti paari panna.",
+ "@s232f3ebc2c": {
   "x-mt": true
  },
  "s22dde7740f": "Või juhtida seadet ühenduse kaudu, mille sild võib ulatuda kõikjalt (näiteks valmistaja pilv, nagu Shelly Cloud).",
@@ -12336,6 +12453,10 @@
  "@s428ce35d71": {
   "x-mt": true
  },
+ "s78f79b2b93": "{p0}: nüüd {p1} c/kWh {p2} limit {p3} c",
+ "@s78f79b2b93": {
+  "x-mt": true
+ },
  "s6200d2086c": "Prognoosi pole",
  "@s6200d2086c": {
   "x-mt": true
@@ -12411,6 +12532,22 @@
  },
  "s6ab8f97950": "ON",
  "s509c668d7e": "OFF",
+ "s8e07e53c53": "seade ei ole seda kinnitanud",
+ "@s8e07e53c53": {
+  "x-mt": true
+ },
+ "s14155a1ebb": "jooksja ei jõua seadmeni {p0}",
+ "@s14155a1ebb": {
+  "x-mt": true
+ },
+ "s65aa3a13e8": "jooksja on offline{p0}",
+ "@s65aa3a13e8": {
+  "x-mt": true
+ },
+ "s3dbc5735bc": "Seade ei kinnitanud seda: {p0}",
+ "@s3dbc5735bc": {
+  "x-mt": true
+ },
  "sfd2975e5c4": "praegu",
  "@sfd2975e5c4": {
   "x-mt": true
@@ -12423,8 +12560,8 @@
  "@s04780b98b7": {
   "x-mt": true
  },
- "s69b9359f3f": "Otsus: {p0} – seade ei ole seda kinnitanud",
- "@s69b9359f3f": {
+ "s374480bb07": "Otsus: {p0} – {p1}",
+ "@s374480bb07": {
   "x-mt": true
  },
  "s5989e2e782": " (at {p0}, {p1})",
@@ -12681,6 +12818,30 @@
  },
  "sdba1212edb": "Ohutuspiirid (külmakaitse, minimaalne temperatuur) on välja lülitatud ja kütmine järgib hinnagraafikut.",
  "@sdba1212edb": {
+  "x-mt": true
+ },
+ "sac38392407": "{p0} kõige kallima h vahelejätmine (ilma prognoosita)",
+ "@sac38392407": {
+  "x-mt": true
+ },
+ "s4339bd1a84": "härmatis",
+ "@s4339bd1a84": {
+  "x-mt": true
+ },
+ "s5a7bfb2e2a": "külm ilm",
+ "@s5a7bfb2e2a": {
+  "x-mt": true
+ },
+ "s6b4ceb4240": "Täna pole midagi vahele jäetud ({p0} h set, {p1} {p2} takistab seda)",
+ "@s6b4ceb4240": {
+  "x-mt": true
+ },
+ "sc089cfcea6": "vahelejätmine {p0} h ({p1} h set, {p2} {p3} vähendab seda)",
+ "@sc089cfcea6": {
+  "x-mt": true
+ },
+ "s12dfeaf1a0": "{p0} kõige kallima h vahelejätmine (ilm {p1} ei vähenda seda)",
+ "@s12dfeaf1a0": {
   "x-mt": true
  },
  "s0a81072a1f": "Leia see ruuteri seadmete nimekirjast või valmistaja rakendusest (seadme info). Reserveeri sellele kindel IP.",
@@ -14657,6 +14818,26 @@
  "@s625166a5a9": {
   "x-mt": true
  },
+ "sec1a9b4a22": "Kaamera parool puudub. Sisesta kaamera seadistustesse uuesti kaamera konto kasutajanimi ja parool. (proovitud.)",
+ "@sec1a9b4a22": {
+  "x-mt": true
+ },
+ "s1d9748f823": "Kaamera ei tea seda videoaadressi (RTSP 404). Lisa kaamera uuesti või kirjuta RTSP aadress käsitsi. (proovitud)",
+ "@s1d9748f823": {
+  "x-mt": true
+ },
+ "sa43f26651e": " Video dekodeerimine nurjus. Paigalda ffmpeg kodusilla arvutisse või kasuta Molaplani rakendust kodusillana.",
+ "@sa43f26651e": {
+  "x-mt": true
+ },
+ "sa1fc757f3d": "Videovoost pilti teha ei õnnestunud. (proovitud.) Vaata tehnilisi üksikasju.",
+ "@sa1fc757f3d": {
+  "x-mt": true
+ },
+ "s0dca5d1716": " on kaameravideo jaoks liiga vana – uuenda kodusilla (v{p1} või uuem).",
+ "@s0dca5d1716": {
+  "x-mt": true
+ },
  "s0185672be7": "Kaamera kasutaja (tavaliselt admin) ja selle aktiveerimisel määratud parool.",
  "@s0185672be7": {
   "x-mt": true
@@ -15019,6 +15200,46 @@
  },
  "s93cc7b53b6": "Värske valgusvaade: küte, tuled, gabariidid ja elektrihind.",
  "@s93cc7b53b6": {
+  "x-mt": true
+ },
+ "see8614b256": "Kaamera keeldus sisselogimisest – kontrolli kasutajanime ja parooli (kaamera kontot).",
+ "@see8614b256": {
+  "x-mt": true
+ },
+ "s3841848d29": "Kaamera sisselogimise testimine",
+ "@s3841848d29": {
+  "x-mt": true
+ },
+ "s1144a1c094": "Test teeb ühe sisselogimiskatse kaamerasse. Ära vajuta seda mitu korda järjest: vale sisselogimise korral võib kaamera konto mõneks ajaks lukustada.",
+ "@s1144a1c094": {
+  "x-mt": true
+ },
+ "s2341eba718": "See pole kaamera.",
+ "@s2341eba718": {
+  "x-mt": true
+ },
+ "s917253e69f": "Kaameral ei ole video (RTSP) aadressi, seega ei saa sisselogimist sel viisil testida.",
+ "@s917253e69f": {
+  "x-mt": true
+ },
+ "scad019c358": "See seade ei näe kaamerat otse ja ükski kodusild ei ole ühendatud. Ühenda kodusild (kaugjuurdepääs) ja proovi uuesti.",
+ "@scad019c358": {
+  "x-mt": true
+ },
+ "s4187ab91fe": "Kodusild ei vastanud testile. Kontrolli, kas kodusild on sees ja proovi uuesti.",
+ "@s4187ab91fe": {
+  "x-mt": true
+ },
+ "s5bca22e2a8": "Kaamera ({p0}) ei vastanud sellelt seadmelt. Kontrolli aadressi ja seda, kas seade on kaameraga samas võrgus.",
+ "@s5bca22e2a8": {
+  "x-mt": true
+ },
+ "s34e45394e3": "Kaamera keeldus sisselogimisest - kontrollige kasutajanime ja parooli (kaamera konto). (proovis.)",
+ "@s34e45394e3": {
+  "x-mt": true
+ },
+ "s021ac0fa29": " ei jõua kaamerani ({p1}). Kontrollige, kas kaamera on sisse lülitatud ja samas võrgus.",
+ "@s021ac0fa29": {
   "x-mt": true
  }
 }

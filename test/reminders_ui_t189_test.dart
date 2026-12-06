@@ -80,7 +80,8 @@ void main() {
     st.heatingStatus = {
       'notices': [
         {
-          'at': DateTime(2026, 11, 25, 15).millisecondsSinceEpoch,
+          // MPL-40: heating notices older than a week are no longer listed.
+          'at': DateTime.now().subtract(const Duration(hours: 1)).millisecondsSinceEpoch,
           'kind': 'fireplace_on',
           'source': 'heating',
           'fi': 'Takkatila alkoi',

@@ -209,8 +209,8 @@ void main() {
       expect(d.stateWord(fi), 'POIS');
       expect(d.shownOn, isFalse);
       expect(d.confirmed, isFalse);
-      expect(d.stateNote(fi, now: t), 'Päätös: pois – laite ei ole vahvistanut sitä');
-      expect(d.stateNote(const HeatText('en'), now: t), 'Decision: off – the device has not confirmed it');
+      expect(d.stateNote(fi, now: t), 'Päätös: pois – ajaja ei tavoita laitetta');
+      expect(d.stateNote(const HeatText('en'), now: t), 'Decision: off – the runner cannot reach the device');
       // Last known state with its age, and the decision that did not get through.
       final last = HeatExplanation(
         loadId: 'x',

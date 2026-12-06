@@ -224,7 +224,7 @@ void main() {
     expect(find.text('PÄÄLLÄ'), findsOneWidget);
     expect(find.textContaining('Halpa tunti'), findsOneWidget);
     expect(find.byKey(const ValueKey('heat-state-note')), findsOneWidget);
-    expect(find.text('Päätös: päällä – laite ei ole vahvistanut sitä'), findsOneWidget);
+    expect(find.text('Päätös: päällä – ajaja ei tavoita laitetta'), findsOneWidget);
     // The warning names the relay's tile and is plain; the raw text is nowhere on the tile.
     expect(find.text('Lattian rele ei vastaa (aikakatkaisu 10 s)'), findsOneWidget);
     expect(find.textContaining('TimeoutException'), findsNothing);

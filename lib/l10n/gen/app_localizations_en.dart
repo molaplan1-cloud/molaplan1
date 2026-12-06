@@ -2022,6 +2022,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s5c33c7b488 => 'Skip expensive';
 
   @override
+  String get s13aef3753d => 'Price and weather';
+
+  @override
   String get seaa748138e => 'By the weather';
 
   @override
@@ -4075,6 +4078,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String s41faf09ce0(String p0) {
+    return 'price and weather, skips up to $p0 most expensive hours';
+  }
+
+  @override
   String s865988de99(String p0) {
     return 'skips $p0 most expensive hours';
   }
@@ -4126,6 +4134,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s093677b5f1 => 'Control mode';
 
   @override
+  String get s10b7adeff4 =>
+      'The heat pump has its own room temperature. Tap to use it as the program\'s temperature sensor.';
+
+  @override
   String get sf0446baa5c =>
       'Without a sensor, heating follows the price schedule. Tap to choose a sensor.';
 
@@ -4135,11 +4147,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String sad8b69fca2(String p0) {
     return ' is offline – the program keeps running there by itself';
-  }
-
-  @override
-  String s7211f94f91(String p0) {
-    return 'Runs on: ';
   }
 
   @override
@@ -4868,8 +4875,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'No video address is stored for this camera. Remove it and add it again, or type the RTSP address by hand.';
 
   @override
-  String get sda6d2b0dbe =>
-      'A still picture could not be made from the video stream. The home bridge computer needs ffmpeg, or use the Molaplan app as the home bridge.';
+  String s5e3a60e6ea(String p0, String p1) {
+    return ': $p1';
+  }
+
+  @override
+  String get s8faad726ae =>
+      'This device has no video decoder, so no picture could be made. Install ffmpeg or use the Molaplan app.';
 
   @override
   String sb8cbbd3d99(String p0) {
@@ -4877,8 +4889,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get s4a6a89a47e =>
-      'The camera refused the username or password (RTSP 401). Check them in the camera\'s ONVIF/RTSP settings.';
+  String get s2171bc4310 =>
+      'The camera password is missing. Enter the camera account username and password in the camera settings again.';
+
+  @override
+  String see8614b256(String p0) {
+    return 'The camera refused the login – check the username and password (the camera account).';
+  }
 
   @override
   String get s5f36d79393 =>
@@ -5595,6 +5612,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Heats normally but skips the most expensive hours in short breaks.';
 
   @override
+  String get sba6bbd41e2 =>
+      'Skips the most expensive hours of the day, but fewer and in shorter breaks in frost, and pre-heats before an expensive or cold spell. Frost protection and the minimum temperature always come first.';
+
+  @override
   String get s5cab118d44 =>
       'Pre-heats before expensive or cold spells and saves in expensive hours. The hours follow the forecast.';
 
@@ -5699,6 +5720,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sc6976fa352 => 'Heating notifications';
+
+  @override
+  String get s61c9dba0a4 => 'Clear notifications';
 
   @override
   String get s1abda8b8f3 =>
@@ -8539,6 +8563,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s57a2b4c869 => 'Add entities';
 
   @override
+  String get s3841848d29 => 'Test the camera login';
+
+  @override
   String get s837e0fc5e6 =>
       'IR is one-way: the heat pump does not confirm commands. Tiles show the last sent state.';
 
@@ -8547,6 +8574,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s48ab7baef8 => 'Remove Molaplan\'s user from the unit';
+
+  @override
+  String get s1144a1c094 =>
+      'The test makes one login attempt to the camera. Do not press it many times in a row: with a wrong login the camera may lock the account for a while.';
 
   @override
   String get s09737988fd => 'Connection works!';
@@ -10410,6 +10441,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s9909138be0 => 'Cause';
+
+  @override
+  String sc00f10f36e(String p0) {
+    return 'Runs on: $p0';
+  }
+
+  @override
+  String scb7ddb233e(String p0, String p1) {
+    return 'Runs on: $p0 ($p1)';
+  }
+
+  @override
+  String get sce115a77cb => 'Runs on: this app (only while it is open)';
+
+  @override
+  String s75ba077058(String p0) {
+    return 'Runs on: the app on $p0 (only while it is open)';
+  }
+
+  @override
+  String get s1fa8ccc873 => 'No runner – the program is not running';
+
+  @override
+  String s2adddcfbf4(String p0) {
+    return 'No runner: $p0 has no home bridge – the program is not running';
+  }
+
+  @override
+  String s3fd2851276(String p0, String p1) {
+    return 'The runner is in another place ($p0) than the device ($p1), so it cannot reach the device on its local network.';
+  }
+
+  @override
+  String s9500aeb2b2(String p0) {
+    return '$p0 has no home bridge. Choose below who runs the program.';
+  }
+
+  @override
+  String get s0d2e8cc54f =>
+      'The runner cannot reach the device. The runner must be on the same network as the device.';
+
+  @override
+  String get s041bb1d1fd => 'Who runs the program';
+
+  @override
+  String get sda83720ac5 =>
+      'Control only works while the app is open on that device. When the app is closed, control stops. A home bridge runs the program even with the app closed.';
+
+  @override
+  String get s3e515c48e1 => 'Use the place\'s own home bridge';
+
+  @override
+  String get s93be16e101 => 'Runner changed';
+
+  @override
+  String get s3fd7f059a7 => 'Use this device as the home bridge for this place';
+
+  @override
+  String s5a31965407(String p0) {
+    return 'This device is now the home bridge of $p0';
+  }
+
+  @override
+  String sfdb7fdc11b(String p0) {
+    return 'This device is at $p0 now. Keep it on with Molaplan running. Other devices do not need to be paired again when they use the same Molaplan account.';
+  }
+
+  @override
+  String sc1bce1dd52(String p0) {
+    return 'Press this on a device that is always on at $p0, on the same network as the device. Other devices do not need to be paired again when they use the same Molaplan account.';
+  }
+
+  @override
+  String s791944a84c(String p0) {
+    return 'Open Molaplan on an always-on device at $p0 and press \"Use this device as the home bridge for this place\" on the program there.';
+  }
+
+  @override
+  String get sb43eb0a034 => 'Run in this app';
+
+  @override
+  String get s608fbe9729 => 'The program runs in this app';
+
+  @override
+  String get sfae6d5fed1 =>
+      'Only works while the app is open on this device and the device is on the same network as the controlled device.';
+
+  @override
+  String s6046f41acd(String p0) {
+    return 'Cloud: add the device through the manufacturer cloud ($p0) and choose it as the program device. Through the cloud any home bridge can run it.';
+  }
+
+  @override
+  String get sa280916b07 => 'Check connection';
+
+  @override
+  String get s584d9a42f1 => 'The runner reaches the device.';
+
+  @override
+  String sf88d7cbe85(String p0) {
+    return 'The runner cannot reach the device: $p0';
+  }
 
   @override
   String get s489ed73bfa => 'Armed (at home)';
@@ -13366,8 +13499,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sb32685da2f =>
-      'Put the home bridge on the same network as the device: open Molaplan on an always-on device in the device\'s network (e.g. a PC or tablet at home) and choose Settings → Remote access → Use this device as the home bridge. Then pair your phone and PC with it again.';
+  String get s232f3ebc2c =>
+      'Give the device\'s place its own home bridge: open the program and tap \"Use this device as the home bridge for this place\" on an always-on device on the same network as the device (e.g. a PC or tablet there). The program moves to it by itself. Other devices on the same Molaplan account do not need to be paired again.';
 
   @override
   String get s22dde7740f =>
@@ -13549,6 +13682,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String s78f79b2b93(String p0, String p1, String p2, String p3) {
+    return '$p0: now $p1 c/kWh $p2 limit $p3 c';
+  }
+
+  @override
   String get s6200d2086c => 'No forecast';
 
   @override
@@ -13624,6 +13762,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s509c668d7e => 'OFF';
 
   @override
+  String get s8e07e53c53 => 'the device has not confirmed it';
+
+  @override
+  String s14155a1ebb(String p0) {
+    return 'the runner cannot reach the device$p0';
+  }
+
+  @override
+  String s65aa3a13e8(String p0) {
+    return 'the runner is offline$p0';
+  }
+
+  @override
+  String s3dbc5735bc(String p0) {
+    return 'the device did not confirm it: $p0';
+  }
+
+  @override
   String get sfd2975e5c4 => 'just now';
 
   @override
@@ -13636,8 +13792,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'The device has not answered, its state is not known';
 
   @override
-  String s69b9359f3f(String p0) {
-    return 'Decision: $p0 – the device has not confirmed it';
+  String s374480bb07(String p0, String p1) {
+    return 'Decision: $p0 – $p1';
   }
 
   @override
@@ -13907,6 +14063,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sdba1212edb =>
       'The safety limits (frost protection, minimum temperature) are off, and heating follows the price schedule.';
+
+  @override
+  String sac38392407(String p0) {
+    return 'skipping the $p0 most expensive h (no forecast)';
+  }
+
+  @override
+  String get s4339bd1a84 => 'frost';
+
+  @override
+  String get s5a7bfb2e2a => 'cold weather';
+
+  @override
+  String s6b4ceb4240(String p0, String p1, String p2) {
+    return 'nothing skipped today ($p0 h set, $p1 $p2 prevents it)';
+  }
+
+  @override
+  String sc089cfcea6(String p0, String p1, String p2, String p3) {
+    return 'skipping $p0 h ($p1 h set, $p2 $p3 reduces it)';
+  }
+
+  @override
+  String s12dfeaf1a0(String p0, String p1) {
+    return 'skipping the $p0 most expensive h (weather $p1 does not reduce it)';
+  }
 
   @override
   String get s0a81072a1f =>
@@ -14893,6 +15075,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s13a91fe322 => 'The device to control is missing';
 
   @override
+  String get s2341eba718 => 'This is not a camera.';
+
+  @override
+  String get s917253e69f =>
+      'The camera has no video (RTSP) address, so the login cannot be tested this way.';
+
+  @override
+  String get scad019c358 =>
+      'This device cannot see the camera directly and no home bridge is connected. Connect the home bridge (Remote access) and try again.';
+
+  @override
+  String get s4187ab91fe =>
+      'The home bridge did not answer the test. Check that the home bridge is on and try again.';
+
+  @override
+  String s5bca22e2a8(String p0) {
+    return 'The camera ($p0) did not answer from this device. Check the address and that this device is on the same network as the camera.';
+  }
+
+  @override
   String sb9964cfb3b(String p0) {
     return 'Power $p0';
   }
@@ -15810,6 +16012,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get s625166a5a9 =>
       'Only if your application page shows a Client Secret.';
+
+  @override
+  String sec1a9b4a22(String p0, String p1) {
+    return 'The camera password is missing. Enter the camera account username and password in the camera settings again. ( tried.)';
+  }
+
+  @override
+  String s34e45394e3(String p0, String p3) {
+    return 'The camera refused the login – check the username and password (the camera account). ( tried.)';
+  }
+
+  @override
+  String s021ac0fa29(String p0, String p1, String p2, String p3) {
+    return ' cannot reach the camera ($p1). Check that the camera is on and on the same network as .';
+  }
+
+  @override
+  String s1d9748f823(String p0, String p1) {
+    return 'The camera does not know this video address (RTSP 404). Add the camera again or type the RTSP address by hand. ( tried.)';
+  }
+
+  @override
+  String sa43f26651e(String p0, String p1) {
+    return ' cannot decode video. Install ffmpeg on the home bridge computer, or use the Molaplan app as the home bridge.';
+  }
+
+  @override
+  String sa1fc757f3d(String p0, String p1) {
+    return 'A picture could not be made from the video stream. ( tried.) See the technical details.';
+  }
+
+  @override
+  String s0dca5d1716(String p0, String p1) {
+    return ' is too old for camera video – update the home bridge (v$p1 or newer).';
+  }
 
   @override
   String get s0185672be7 =>

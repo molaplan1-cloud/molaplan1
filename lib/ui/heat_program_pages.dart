@@ -5,12 +5,14 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../energy/heat_runner.dart';
 import '../energy/heating_explain.dart';
 import '../energy/smart_heating.dart';
 import '../state/app_state.dart';
 import '../state/remote_state.dart';
 import 'app_scope.dart';
 import 'heat_dhw_fields.dart';
+import 'heat_runner_card.dart';
 import 'heating_view.dart';
 import 'smart_heating_pages.dart';
 
@@ -75,6 +77,13 @@ String heatModeSummary(BuildContext context, HeatLoad l, SmartHeatingConfig c) {
     case 'temp':
       return '${x.n(l.comfort)} °C';
     default:
+      if (template == 'price_weather') {
+        return tx(
+          context,
+          'hinta ja sää, ohittaa enintään ${l.skipHours ?? rec.skipHours} kalleinta tuntia',
+          'price and weather, skips up to ${l.skipHours ?? rec.skipHours} most expensive hours',
+        );
+      }
       return template == 'skip_expensive'
           ? tx(
               context,
@@ -182,7 +191,7 @@ class HeatMainSetting extends StatelessWidget {
           ],
         );
       default:
-        if (template == 'skip_expensive') {
+        if (template == 'skip_expensive' || template == 'price_weather') {
           return HeatNumRow(
             key: const ValueKey('load-main'),
             label: tx(context, 'Ohitettavia kalleimpia tunteja', 'Most expensive hours skipped'),
@@ -355,13 +364,7 @@ class HeatProgramBasics extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 10),
-            HeatBridgePicker(
-              value: st.heatingHomeOf(l),
-              onChanged: (h) async {
-                l.home = h;
-                await save();
-              },
-            ),
+            HeatBridgePicker(value: st.heatingHomeOf(l), onChanged: (h) => st.setHeatRunner(l, h)),
             const SizedBox(height: 10),
             Text(tx(context, 'Ohjaustapa', 'Control mode'), style: text.labelLarge),
             const SizedBox(height: 6),
@@ -378,6 +381,25 @@ class HeatProgramBasics extends StatelessWidget {
             const SizedBox(height: 8),
             HeatMainSetting(load: l, onChanged: save),
             if (l.isDhw) HeatDhwBasics(load: l, onChanged: save),
+            if (l.sensorTileId == null && heatPumpRoomSensor(st.config, l) != null)
+              InkWell(
+                key: const ValueKey('sensor-hp-suggest'),
+                onTap: () async {
+                  l.sensorTileId = heatPumpRoomSensor(st.config, l);
+                  await save();
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Text(
+                    tx(
+                      context,
+                      'Lämpöpumpulla on oma sisälämpötila. Napauta käyttääksesi sitä ohjelman lämpöanturina.',
+                      'The heat pump has its own room temperature. Tap to use it as the program\'s temperature sensor.',
+                    ),
+                    style: text.bodySmall?.copyWith(color: cs.primary),
+                  ),
+                ),
+              ),
             if (l.mode == 'temp' && l.sensorTileId == null)
               InkWell(
                 key: const ValueKey('sensor-needed'),
@@ -420,13 +442,12 @@ class HeatProgramCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     final name = loadNameIn(st.config, load);
-    final multi = st.ownBridges.length >= 2;
     final home = st.heatingHomeOf(load);
     final offline = home != null && st.heatingOfflineHomes.contains(home);
     final bad = c.conflictIds.contains(load.id);
     final issue = home != null && st.heatingPushIssues.containsKey(home);
     final bridge = heatBridgeName(st, load);
-    final note = e.stateNote(x);
+    final note = e.stateNote(x, runner: heatRunnerNameOf(st, load));
     return Card(
       key: ValueKey('program-${load.id}'),
       child: InkWell(
@@ -458,31 +479,16 @@ class HeatProgramCard extends StatelessWidget {
                       key: ValueKey('program-state-${load.id}'),
                     ),
                     if (note != null && !bad) Text(note, style: text.bodySmall),
-                    if (multi || load.home != null)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: Row(
-                          children: [
-                            Icon(Icons.router_outlined, size: 14, color: offline ? cs.error : cs.onSurfaceVariant),
-                            const SizedBox(width: 4),
-                            Expanded(
-                              child: Text(
-                                offline
-                                    ? tx(
-                                        context,
-                                        '${bridge.isEmpty ? 'Kotisilta' : bridge} ei ole yhteydessä – ohjelma jatkaa siellä itsenäisesti',
-                                        '${bridge.isEmpty ? 'The bridge' : bridge} is offline – the program keeps running there by itself',
-                                      )
-                                    : tx(
-                                        context,
-                                        'Ajaa: ${bridge.isEmpty ? 'tämä kotisilta' : bridge}',
-                                        'Runs on: ${bridge.isEmpty ? 'this bridge' : bridge}',
-                                      ),
-                                key: ValueKey('program-bridge-${load.id}'),
-                                style: text.bodySmall?.copyWith(color: offline ? cs.error : cs.onSurfaceVariant),
-                              ),
-                            ),
-                          ],
+                    // MPL-40: the runner is always named when the account has several bridges or places,
+                    // the program is bound, or something is wrong with a bridge in the picture.
+                    if (heatShowRunnerLine(st, load))
+                      HeatRunnerLine(
+                        load: load,
+                        offline: offline,
+                        offlineText: tx(
+                          context,
+                          '${bridge.isEmpty ? 'Kotisilta' : bridge} ei ole yhteydessä – ohjelma jatkaa siellä itsenäisesti',
+                          '${bridge.isEmpty ? 'The bridge' : bridge} is offline – the program keeps running there by itself',
                         ),
                       ),
                     if (bad)
@@ -560,7 +566,7 @@ class _HeatProgramWizardState extends State<HeatProgramWizard> {
   @override
   void initState() {
     super.initState();
-    home = widget.home;
+    home = widget.placeId == null ? widget.home : null;
   }
 
   HeatLoad _make(AppState st) {
@@ -572,11 +578,15 @@ class _HeatProgramWizardState extends State<HeatProgramWizard> {
       control: thermo ? 'thermostat' : (isSet ? 'setpoint' : 'switch'),
       tileId: thermo ? null : tileId,
       thermostatId: thermo ? thermostatId : null,
-      home: home ?? widget.home,
+      // MPL-40: no automatic binding – the device place's own bridge runs it unless one was picked.
+      home: home,
       placeId: widget.placeId,
     );
     final rec = recommend(l.type, c.siteFor(l.placeId), control: l.control);
-    l.template = 'cheapest';
+    // MPL-40: "Hinta ja sää" for a switched room heater, else the cheapest hours.
+    l.template = suggestedHeatTemplate(l, rec) == 'price_weather' ? 'price_weather' : 'cheapest';
+    // MPL-40 item 5: a heat pump with its own room temperature is the default sensor.
+    l.sensorTileId ??= heatPumpRoomSensor(st.config, l);
     l.hours = rec.hours;
     l.comfort = 21;
     if (type == 'water_heater') {
@@ -716,7 +726,7 @@ class _HeatProgramWizardState extends State<HeatProgramWizard> {
                   ),
                   if (multi) ...[
                     const SizedBox(height: 12),
-                    HeatBridgePicker(value: home ?? st.remote.myHome, onChanged: (h) => setState(() => home = h)),
+                    HeatBridgePicker(value: home, onChanged: (h) => setState(() => home = h)),
                   ],
                 ],
                 if (step == 1 && l != null) ...[

@@ -3800,6 +3800,12 @@ abstract class AppLocalizations {
   /// **'Skip expensive'**
   String get s5c33c7b488;
 
+  /// fi: Hinta ja sää
+  ///
+  /// In en, this message translates to:
+  /// **'Price and weather'**
+  String get s13aef3753d;
+
   /// fi: Sään mukaan
   ///
   /// In en, this message translates to:
@@ -7454,6 +7460,12 @@ abstract class AppLocalizations {
   /// **'up to {p0} c/kWh'**
   String s7d9757a025(String p0);
 
+  /// fi: hinta ja sää, ohittaa enintään {p0} kalleinta tuntia
+  ///
+  /// In en, this message translates to:
+  /// **'price and weather, skips up to {p0} most expensive hours'**
+  String s41faf09ce0(String p0);
+
   /// fi: ohittaa {p0} kalleinta tuntia
   ///
   /// In en, this message translates to:
@@ -7538,6 +7550,12 @@ abstract class AppLocalizations {
   /// **'Control mode'**
   String get s093677b5f1;
 
+  /// fi: Lämpöpumpulla on oma sisälämpötila. Napauta käyttääksesi sitä ohjelman lämpöanturina.
+  ///
+  /// In en, this message translates to:
+  /// **'The heat pump has its own room temperature. Tap to use it as the program\'\'s temperature sensor.'**
+  String get s10b7adeff4;
+
   /// fi: Ilman anturia lämmitys noudattaa hintaohjausta. Valitse anturi napauttamalla.
   ///
   /// In en, this message translates to:
@@ -7555,12 +7573,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **' is offline – the program keeps running there by itself'**
   String sad8b69fca2(String p0);
-
-  /// fi: Ajaa: {p0}
-  ///
-  /// In en, this message translates to:
-  /// **'Runs on: '**
-  String s7211f94f91(String p0);
 
   /// fi: Laitteella on jo ohjelma toisella kotisillalla.
   ///
@@ -8876,11 +8888,17 @@ abstract class AppLocalizations {
   /// **'No video address is stored for this camera. Remove it and add it again, or type the RTSP address by hand.'**
   String get s0ab7f9db7c;
 
-  /// fi: Still-kuvaa ei saatu tehtyä videovirrasta. Kotisillan tietokoneella tarvitaan ffmpeg tai Molaplan-sovellus kotisiltana.
+  /// fi: {p0}: {p1}
   ///
   /// In en, this message translates to:
-  /// **'A still picture could not be made from the video stream. The home bridge computer needs ffmpeg, or use the Molaplan app as the home bridge.'**
-  String get sda6d2b0dbe;
+  /// **': {p1}'**
+  String s5e3a60e6ea(String p0, String p1);
+
+  /// fi: Tällä laitteella ei ole videon purkajaa, joten kuvaa ei saatu tehtyä. Asenna ffmpeg tai käytä Molaplan-sovellusta.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no video decoder, so no picture could be made. Install ffmpeg or use the Molaplan app.'**
+  String get s8faad726ae;
 
   /// fi: Kamera ({p0}) ei vastaa tältä laitteelta. Tarkista, että laite on samassa verkossa kuin kamera ja että kameran RTSP on p
   ///
@@ -8888,11 +8906,17 @@ abstract class AppLocalizations {
   /// **'The camera ({p0}) does not answer from this device. Check that this device is on the same network as the camera and that RTSP is on in the camera.'**
   String sb8cbbd3d99(String p0);
 
-  /// fi: Kamera hylkäsi tunnuksen tai salasanan (RTSP 401). Tarkista ne kameran ONVIF/RTSP-asetuksista.
+  /// fi: Kameran salasana puuttuu. Kirjoita kameratilin käyttäjätunnus ja salasana kameran asetuksiin uudelleen.
   ///
   /// In en, this message translates to:
-  /// **'The camera refused the username or password (RTSP 401). Check them in the camera\'\'s ONVIF/RTSP settings.'**
-  String get s4a6a89a47e;
+  /// **'The camera password is missing. Enter the camera account username and password in the camera settings again.'**
+  String get s2171bc4310;
+
+  /// fi: Kamera hylkäsi tunnukset – tarkista käyttäjätunnus ja salasana (kameratili).{p0}
+  ///
+  /// In en, this message translates to:
+  /// **'The camera refused the login – check the username and password (the camera account).'**
+  String see8614b256(String p0);
 
   /// fi: Kamera ei tunne videon osoitetta (RTSP 404). Lisää kamera uudelleen tai kirjoita RTSP-osoite käsin.
   ///
@@ -10208,6 +10232,12 @@ abstract class AppLocalizations {
   /// **'Heats normally but skips the most expensive hours in short breaks.'**
   String get se759c14061;
 
+  /// fi: Ohittaa päivän kalleimmat tunnit, mutta pakkasella vähemmän ja lyhyempinä katkoina, ja esilämmittää ennen kallista tai k
+  ///
+  /// In en, this message translates to:
+  /// **'Skips the most expensive hours of the day, but fewer and in shorter breaks in frost, and pre-heats before an expensive or cold spell. Frost protection and the minimum temperature always come first.'**
+  String get sba6bbd41e2;
+
   /// fi: Esilämmittää ennen kallista tai kylmää jaksoa ja säästää kalliina tunteina. Tuntimäärä seuraa sääennustetta.
   ///
   /// In en, this message translates to:
@@ -10405,6 +10435,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Heating notifications'**
   String get sc6976fa352;
+
+  /// fi: Tyhjennä ilmoitukset
+  ///
+  /// In en, this message translates to:
+  /// **'Clear notifications'**
+  String get s61c9dba0a4;
 
   /// fi: Kotisilta on liian vanha: päivitä se (Molaplan 0.10.0).
   ///
@@ -15495,6 +15531,12 @@ abstract class AppLocalizations {
   /// **'Add entities'**
   String get s57a2b4c869;
 
+  /// fi: Testaa kameran tunnukset
+  ///
+  /// In en, this message translates to:
+  /// **'Test the camera login'**
+  String get s3841848d29;
+
   /// fi: IR on yksisuuntainen: lämpöpumppu ei kerro takaisin, menikö komento perille. Ruuduissa näkyy viimeksi lähetetty tila.
   ///
   /// In en, this message translates to:
@@ -15512,6 +15554,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove Molaplan\'\'s user from the unit'**
   String get s48ab7baef8;
+
+  /// fi: Testi tekee yhden kirjautumisyrityksen kameraan. Älä paina sitä monta kertaa peräkkäin: väärillä tunnuksilla kamera voi
+  ///
+  /// In en, this message translates to:
+  /// **'The test makes one login attempt to the camera. Do not press it many times in a row: with a wrong login the camera may lock the account for a while.'**
+  String get s1144a1c094;
 
   /// fi: Yhteys toimii!
   ///
@@ -18892,6 +18940,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cause'**
   String get s9909138be0;
+
+  /// fi: Ajaa: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on: {p0}'**
+  String sc00f10f36e(String p0);
+
+  /// fi: Ajaa: {p0} ({p1})
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on: {p0} ({p1})'**
+  String scb7ddb233e(String p0, String p1);
+
+  /// fi: Ajaa: tämä sovellus (vain kun se on auki)
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on: this app (only while it is open)'**
+  String get sce115a77cb;
+
+  /// fi: Ajaa: sovellus laitteella {p0} (vain kun se on auki)
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on: the app on {p0} (only while it is open)'**
+  String s75ba077058(String p0);
+
+  /// fi: Ei ajajaa – ohjelma ei ole käynnissä
+  ///
+  /// In en, this message translates to:
+  /// **'No runner – the program is not running'**
+  String get s1fa8ccc873;
+
+  /// fi: Ei ajajaa: paikalla {p0} ei ole kotisiltaa – ohjelma ei ole käynnissä
+  ///
+  /// In en, this message translates to:
+  /// **'No runner: {p0} has no home bridge – the program is not running'**
+  String s2adddcfbf4(String p0);
+
+  /// fi: Ajaja on eri paikassa ({p0}) kuin laite ({p1}), joten se ei tavoita laitetta lähiverkossa.
+  ///
+  /// In en, this message translates to:
+  /// **'The runner is in another place ({p0}) than the device ({p1}), so it cannot reach the device on its local network.'**
+  String s3fd2851276(String p0, String p1);
+
+  /// fi: Paikalla {p0} ei ole kotisiltaa. Valitse alta, kuka ajaa ohjelman.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} has no home bridge. Choose below who runs the program.'**
+  String s9500aeb2b2(String p0);
+
+  /// fi: Ajaja ei tavoita laitetta. Ajajan pitää olla samassa verkossa kuin laite.
+  ///
+  /// In en, this message translates to:
+  /// **'The runner cannot reach the device. The runner must be on the same network as the device.'**
+  String get s0d2e8cc54f;
+
+  /// fi: Kuka ajaa ohjelman
+  ///
+  /// In en, this message translates to:
+  /// **'Who runs the program'**
+  String get s041bb1d1fd;
+
+  /// fi: Ohjaus toimii vain, kun sovellus on auki tällä laitteella. Kun sovellus suljetaan, ohjaus pysähtyy. Kotisilta ajaa ohjel
+  ///
+  /// In en, this message translates to:
+  /// **'Control only works while the app is open on that device. When the app is closed, control stops. A home bridge runs the program even with the app closed.'**
+  String get sda83720ac5;
+
+  /// fi: Käytä paikan omaa kotisiltaa
+  ///
+  /// In en, this message translates to:
+  /// **'Use the place\'\'s own home bridge'**
+  String get s3e515c48e1;
+
+  /// fi: Ajaja vaihdettu
+  ///
+  /// In en, this message translates to:
+  /// **'Runner changed'**
+  String get s93be16e101;
+
+  /// fi: Käytä tätä laitetta kotisiltana tälle paikalle
+  ///
+  /// In en, this message translates to:
+  /// **'Use this device as the home bridge for this place'**
+  String get s3fd7f059a7;
+
+  /// fi: Tämä laite on nyt paikan {p0} kotisilta
+  ///
+  /// In en, this message translates to:
+  /// **'This device is now the home bridge of {p0}'**
+  String s5a31965407(String p0);
+
+  /// fi: Tämä laite on nyt paikassa {p0}. Pidä se päällä ja Molaplan käynnissä. Muita laitteita ei tarvitse pariuttaa uudelleen,
+  ///
+  /// In en, this message translates to:
+  /// **'This device is at {p0} now. Keep it on with Molaplan running. Other devices do not need to be paired again when they use the same Molaplan account.'**
+  String sfdb7fdc11b(String p0);
+
+  /// fi: Paina tätä laitteella, joka on aina päällä paikassa {p0} ja samassa verkossa kuin laite. Muita laitteita ei tarvitse par
+  ///
+  /// In en, this message translates to:
+  /// **'Press this on a device that is always on at {p0}, on the same network as the device. Other devices do not need to be paired again when they use the same Molaplan account.'**
+  String sc1bce1dd52(String p0);
+
+  /// fi: Avaa Molaplan aina päällä olevalla laitteella paikassa {p0} ja paina siellä ohjelman kohdalla "Käytä tätä laitetta kotis
+  ///
+  /// In en, this message translates to:
+  /// **'Open Molaplan on an always-on device at {p0} and press \"Use this device as the home bridge for this place\" on the program there.'**
+  String s791944a84c(String p0);
+
+  /// fi: Aja tässä sovelluksessa
+  ///
+  /// In en, this message translates to:
+  /// **'Run in this app'**
+  String get sb43eb0a034;
+
+  /// fi: Ohjelma ajetaan tässä sovelluksessa
+  ///
+  /// In en, this message translates to:
+  /// **'The program runs in this app'**
+  String get s608fbe9729;
+
+  /// fi: Toimii vain, kun sovellus on auki tällä laitteella ja laite on samassa verkossa kuin ohjattava laite.
+  ///
+  /// In en, this message translates to:
+  /// **'Only works while the app is open on this device and the device is on the same network as the controlled device.'**
+  String get sfae6d5fed1;
+
+  /// fi: Pilvi: lisää laite valmistajan pilven ({p0}) kautta ja valitse se ohjelman laitteeksi. Pilven kautta laitetta voi ajaa m
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud: add the device through the manufacturer cloud ({p0}) and choose it as the program device. Through the cloud any home bridge can run it.'**
+  String s6046f41acd(String p0);
+
+  /// fi: Tarkista yhteys
+  ///
+  /// In en, this message translates to:
+  /// **'Check connection'**
+  String get sa280916b07;
+
+  /// fi: Ajaja tavoittaa laitteen.
+  ///
+  /// In en, this message translates to:
+  /// **'The runner reaches the device.'**
+  String get s584d9a42f1;
+
+  /// fi: Ajaja ei tavoita laitetta: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'The runner cannot reach the device: {p0}'**
+  String sf88d7cbe85(String p0);
 
   /// fi: Valvonta päällä (kotona)
   ///
@@ -24035,11 +24233,11 @@ abstract class AppLocalizations {
   /// **'The home bridge could not connect to {p0}. It is switched off, off the network, or the bridge is on another network.'**
   String s99ea566004(String p0);
 
-  /// fi: Aseta kotisilta samaan verkkoon laitteen kanssa: avaa Molaplan aina päällä olevalla laitteella, joka on laitteen verkoss
+  /// fi: Anna laitteen paikalle oma kotisilta: avaa ohjelma ja paina "Käytä tätä laitetta kotisiltana tälle paikalle" aina päällä
   ///
   /// In en, this message translates to:
-  /// **'Put the home bridge on the same network as the device: open Molaplan on an always-on device in the device\'\'s network (e.g. a PC or tablet at home) and choose Settings → Remote access → Use this device as the home bridge. Then pair your phone and PC with it again.'**
-  String get sb32685da2f;
+  /// **'Give the device\'\'s place its own home bridge: open the program and tap \"Use this device as the home bridge for this place\" on an always-on device on the same network as the device (e.g. a PC or tablet there). The program moves to it by itself. Other devices on the same Molaplan account do not need to be paired again.'**
+  String get s232f3ebc2c;
 
   /// fi: Tai ohjaa laitetta sellaisella yhteydellä, jonka kotisilta tavoittaa mistä tahansa (esim. valmistajan pilvi, kuten Shell
   ///
@@ -24311,6 +24509,12 @@ abstract class AppLocalizations {
   /// **'{p0} most expensive hours skipped: now {p1} c/kWh {p2} limit {p3} c'**
   String s428ce35d71(String p0, String p1, String p2, String p3);
 
+  /// fi: {p0}: nyt {p1} c/kWh {p2} raja {p3} c
+  ///
+  /// In en, this message translates to:
+  /// **'{p0}: now {p1} c/kWh {p2} limit {p3} c'**
+  String s78f79b2b93(String p0, String p1, String p2, String p3);
+
   /// fi: Ei ennustetta
   ///
   /// In en, this message translates to:
@@ -24437,6 +24641,30 @@ abstract class AppLocalizations {
   /// **'OFF'**
   String get s509c668d7e;
 
+  /// fi: laite ei ole vahvistanut sitä
+  ///
+  /// In en, this message translates to:
+  /// **'the device has not confirmed it'**
+  String get s8e07e53c53;
+
+  /// fi: ajaja ei tavoita laitetta{p0}
+  ///
+  /// In en, this message translates to:
+  /// **'the runner cannot reach the device{p0}'**
+  String s14155a1ebb(String p0);
+
+  /// fi: ajaja ei ole yhteydessä{p0}
+  ///
+  /// In en, this message translates to:
+  /// **'the runner is offline{p0}'**
+  String s65aa3a13e8(String p0);
+
+  /// fi: laite ei vahvistanut sitä: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'the device did not confirm it: {p0}'**
+  String s3dbc5735bc(String p0);
+
   /// fi: juuri äsken
   ///
   /// In en, this message translates to:
@@ -24455,11 +24683,11 @@ abstract class AppLocalizations {
   /// **'The device has not answered, its state is not known'**
   String get s04780b98b7;
 
-  /// fi: Päätös: {p0} – laite ei ole vahvistanut sitä
+  /// fi: Päätös: {p0} – {p1}
   ///
   /// In en, this message translates to:
-  /// **'Decision: {p0} – the device has not confirmed it'**
-  String s69b9359f3f(String p0);
+  /// **'Decision: {p0} – {p1}'**
+  String s374480bb07(String p0, String p1);
 
   /// fi:  (klo {p0}, {p1})
   ///
@@ -24844,6 +25072,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The safety limits (frost protection, minimum temperature) are off, and heating follows the price schedule.'**
   String get sdba1212edb;
+
+  /// fi: ohitetaan {p0} h kalleinta (ei sääennustetta)
+  ///
+  /// In en, this message translates to:
+  /// **'skipping the {p0} most expensive h (no forecast)'**
+  String sac38392407(String p0);
+
+  /// fi: pakkanen
+  ///
+  /// In en, this message translates to:
+  /// **'frost'**
+  String get s4339bd1a84;
+
+  /// fi: kylmä sää
+  ///
+  /// In en, this message translates to:
+  /// **'cold weather'**
+  String get s5a7bfb2e2a;
+
+  /// fi: ei ohiteta tänään ({p0} h asetettu, {p1} {p2} estää)
+  ///
+  /// In en, this message translates to:
+  /// **'nothing skipped today ({p0} h set, {p1} {p2} prevents it)'**
+  String s6b4ceb4240(String p0, String p1, String p2);
+
+  /// fi: ohitetaan {p0} h ({p1} h asetettu, {p2} {p3} vähentää)
+  ///
+  /// In en, this message translates to:
+  /// **'skipping {p0} h ({p1} h set, {p2} {p3} reduces it)'**
+  String sc089cfcea6(String p0, String p1, String p2, String p3);
+
+  /// fi: ohitetaan {p0} h kalleinta (sää {p1} ei vähennä)
+  ///
+  /// In en, this message translates to:
+  /// **'skipping the {p0} most expensive h (weather {p1} does not reduce it)'**
+  String s12dfeaf1a0(String p0, String p1);
 
   /// fi: Löytyy reitittimen laitelistasta tai valmistajan sovelluksesta (laitteen tiedot). Varaa laitteelle kiinteä IP.
   ///
@@ -26549,6 +26813,36 @@ abstract class AppLocalizations {
   /// **'The device to control is missing'**
   String get s13a91fe322;
 
+  /// fi: Tämä ei ole kamera.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a camera.'**
+  String get s2341eba718;
+
+  /// fi: Kameralle ei ole videon (RTSP) osoitetta, joten tunnuksia ei voi testata tällä tavalla.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera has no video (RTSP) address, so the login cannot be tested this way.'**
+  String get s917253e69f;
+
+  /// fi: Tältä laitteelta ei näe kameraa suoraan eikä kotisiltaa ole yhdistetty. Yhdistä kotisilta (Etäkäyttö) ja yritä uudelleen
+  ///
+  /// In en, this message translates to:
+  /// **'This device cannot see the camera directly and no home bridge is connected. Connect the home bridge (Remote access) and try again.'**
+  String get scad019c358;
+
+  /// fi: Kotisilta ei vastannut testiin. Tarkista, että kotisilta on päällä, ja yritä uudelleen.
+  ///
+  /// In en, this message translates to:
+  /// **'The home bridge did not answer the test. Check that the home bridge is on and try again.'**
+  String get s4187ab91fe;
+
+  /// fi: Kamera ({p0}) ei vastannut tältä laitteelta. Tarkista osoite ja että laite on samassa verkossa kuin kamera.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera ({p0}) did not answer from this device. Check the address and that this device is on the same network as the camera.'**
+  String s5bca22e2a8(String p0);
+
   /// fi: Teho {p0}
   ///
   /// In en, this message translates to:
@@ -28210,6 +28504,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only if your application page shows a Client Secret.'**
   String get s625166a5a9;
+
+  /// fi: Kameran salasana puuttuu. Kirjoita kameratilin käyttäjätunnus ja salasana kameran asetuksiin uudelleen. ({p0} yritti.){p
+  ///
+  /// In en, this message translates to:
+  /// **'The camera password is missing. Enter the camera account username and password in the camera settings again. ( tried.)'**
+  String sec1a9b4a22(String p0, String p1);
+
+  /// fi: Kamera hylkäsi tunnukset – tarkista käyttäjätunnus ja salasana (kameratili). ({p0} yritti.){p3}{p3}{p3}
+  ///
+  /// In en, this message translates to:
+  /// **'The camera refused the login – check the username and password (the camera account). ( tried.)'**
+  String s34e45394e3(String p0, String p3);
+
+  /// fi: {p0} ei saa yhteyttä kameraan ({p1}). Tarkista, että kamera on päällä ja samassa verkossa kuin {p2}.{p3}
+  ///
+  /// In en, this message translates to:
+  /// **' cannot reach the camera ({p1}). Check that the camera is on and on the same network as .'**
+  String s021ac0fa29(String p0, String p1, String p2, String p3);
+
+  /// fi: Kamera ei tunne videon osoitetta (RTSP 404). Lisää kamera uudelleen tai kirjoita RTSP-osoite käsin. ({p0} yritti.){p1}
+  ///
+  /// In en, this message translates to:
+  /// **'The camera does not know this video address (RTSP 404). Add the camera again or type the RTSP address by hand. ( tried.)'**
+  String s1d9748f823(String p0, String p1);
+
+  /// fi: {p0} ei osaa purkaa videota. Asenna ffmpeg kotisillan tietokoneelle tai käytä Molaplan-sovellusta kotisiltana.{p1}
+  ///
+  /// In en, this message translates to:
+  /// **' cannot decode video. Install ffmpeg on the home bridge computer, or use the Molaplan app as the home bridge.'**
+  String sa43f26651e(String p0, String p1);
+
+  /// fi: Kuvaa ei saatu tehtyä videovirrasta. ({p0} yritti.) Katso tekniset tiedot.{p1}
+  ///
+  /// In en, this message translates to:
+  /// **'A picture could not be made from the video stream. ( tried.) See the technical details.'**
+  String sa1fc757f3d(String p0, String p1);
+
+  /// fi: {p0} on liian vanha kameran videolle – päivitä kotisilta (v{p1} tai uudempi).
+  ///
+  /// In en, this message translates to:
+  /// **' is too old for camera video – update the home bridge (v{p1} or newer).'**
+  String s0dca5d1716(String p0, String p1);
 
   /// fi: Kameran käyttäjä (yleensä admin) ja salasana, jonka asetit kameran aktivoinnissa.
   ///

@@ -11,6 +11,7 @@ import 'dart:math' as math;
 import '../models/models.dart';
 import '../prices/prices.dart';
 import 'contract.dart';
+import 'heat_runner.dart';
 import 'heating_explain.dart';
 import 'heating_plan.dart';
 import 'thermostat.dart';
@@ -148,7 +149,10 @@ const heatingTypes = [
 
 HeatingTypeInfo heatingType(String? id) => heatingTypes.firstWhere((t) => t.id == id, orElse: () => heatingTypes[2]);
 
-const heatingTemplates = ['cheapest', 'skip_expensive', 'weather'];
+/// 'price_weather' (MPL-40, "Hinta ja sää"): the most expensive hours are skipped like
+/// 'skip_expensive', but fewer and in shorter breaks when the forecast is cold, and the slots before
+/// a skipped block or a cold spell pre-heat. Old bridges do not know it and use the recommendation.
+const heatingTemplates = ['cheapest', 'skip_expensive', 'weather', 'price_weather'];
 
 // ------------------------------------------------------------------ survey + config
 
@@ -590,6 +594,10 @@ class SmartHeatingConfig {
   /// old one as soon as that bridge answers.
   Set<String> pushedHomes = {};
 
+  /// MPL-40 "Tyhjennä ilmoitukset": notices at or before this moment are not shown (synced, so every
+  /// device hides the same ones; also works with bridges that cannot clear their own list).
+  DateTime? noticesClearedAt;
+
   /// Program ids whose device already has an earlier program on another bridge: they are not sent
   /// to any bridge, so two bridges never switch the same device. (Two programs on one bridge are
   /// left as they were.)
@@ -610,11 +618,15 @@ class SmartHeatingConfig {
 
   /// The programs a bridge runs: bound to [home], or unbound (null) and [home] is the default
   /// bridge [defaultHome] of this device. Programs without a free device are left out.
-  List<HeatLoad> loadsFor(String home, {String? defaultHome}) {
+  /// MPL-40: [homeOf] resolves the runner of every program (the device place's bridge); when given it
+  /// replaces the plain "unbound = [defaultHome]" rule. A program resolved to nobody is not run.
+  List<HeatLoad> loadsFor(String home, {String? defaultHome, String? Function(HeatLoad l)? homeOf}) {
     final bad = conflictIds;
     return [
       for (final l in loads)
-        if (!bad.contains(l.id) && (l.home == home || (l.home == null && home == defaultHome))) l,
+        if (!bad.contains(l.id) &&
+            (homeOf != null ? homeOf(l) == home : (l.home == home || (l.home == null && home == defaultHome))))
+          l,
     ];
   }
 
@@ -641,42 +653,47 @@ class SmartHeatingConfig {
     'fireplaceSensorTileId': ?fireplaceSensorTileId,
     'notify': notify,
     if (homeTileDone) 'homeTileDone': true,
+    if (noticesClearedAt != null) 'noticesClearedAt': noticesClearedAt!.millisecondsSinceEpoch,
   };
 
   factory SmartHeatingConfig.fromJson(Object? j) {
     if (j is! Map) return SmartHeatingConfig();
     return SmartHeatingConfig(
-      enabled: j['enabled'] != false,
-      site: SiteSurvey.fromJson(j['site']),
-      siteProfiles: {
-        for (final e in (j['siteProfiles'] as Map? ?? const {}).entries)
-          if (e.value is Map) '${e.key}': SiteSurvey.fromJson(e.value),
-      },
-      safetyProfiles: {
-        for (final e in (j['safetyProfiles'] as Map? ?? const {}).entries)
-          if (e.value is Map) '${e.key}': HeatingSafety.fromJson(e.value),
-      },
-      holidayProfiles: {
-        for (final e in (j['holidayProfiles'] as Map? ?? const {}).entries)
-          if (e.value is Map) '${e.key}': HolidayMode.fromJson(e.value),
-      },
-      enabledProfiles: {
-        for (final e in (j['enabledProfiles'] as Map? ?? const {}).entries)
-          if (e.value is bool) '${e.key}': e.value as bool,
-      },
-      loads: [
-        for (final l in (j['loads'] as List? ?? const []))
-          if (l is Map) HeatLoad.fromJson(Map<String, dynamic>.from(l)),
-      ],
-      safety: HeatingSafety.fromJson(j['safety']),
-      holiday: HolidayMode.fromJson(j['holiday']),
-      fireplaceHours: ((j['fireplaceHours'] as num?)?.toInt() ?? 18).clamp(12, 24),
-      fireplaceUntilCool: j['fireplaceUntilCool'] != false,
-      fireplaceDrop: (j['fireplaceDrop'] as num?)?.toDouble() ?? 2,
-      fireplaceSensorTileId: j['fireplaceSensorTileId'] as String?,
-      notify: j['notify'] != false,
-      homeTileDone: j['homeTileDone'] == true,
-    )..pushedHomes = {for (final h in (j['pushedHomes'] as List? ?? const [])) '$h'};
+        enabled: j['enabled'] != false,
+        site: SiteSurvey.fromJson(j['site']),
+        siteProfiles: {
+          for (final e in (j['siteProfiles'] as Map? ?? const {}).entries)
+            if (e.value is Map) '${e.key}': SiteSurvey.fromJson(e.value),
+        },
+        safetyProfiles: {
+          for (final e in (j['safetyProfiles'] as Map? ?? const {}).entries)
+            if (e.value is Map) '${e.key}': HeatingSafety.fromJson(e.value),
+        },
+        holidayProfiles: {
+          for (final e in (j['holidayProfiles'] as Map? ?? const {}).entries)
+            if (e.value is Map) '${e.key}': HolidayMode.fromJson(e.value),
+        },
+        enabledProfiles: {
+          for (final e in (j['enabledProfiles'] as Map? ?? const {}).entries)
+            if (e.value is bool) '${e.key}': e.value as bool,
+        },
+        loads: [
+          for (final l in (j['loads'] as List? ?? const []))
+            if (l is Map) HeatLoad.fromJson(Map<String, dynamic>.from(l)),
+        ],
+        safety: HeatingSafety.fromJson(j['safety']),
+        holiday: HolidayMode.fromJson(j['holiday']),
+        fireplaceHours: ((j['fireplaceHours'] as num?)?.toInt() ?? 18).clamp(12, 24),
+        fireplaceUntilCool: j['fireplaceUntilCool'] != false,
+        fireplaceDrop: (j['fireplaceDrop'] as num?)?.toDouble() ?? 2,
+        fireplaceSensorTileId: j['fireplaceSensorTileId'] as String?,
+        notify: j['notify'] != false,
+        homeTileDone: j['homeTileDone'] == true,
+      )
+      ..pushedHomes = {for (final h in (j['pushedHomes'] as List? ?? const [])) '$h'}
+      ..noticesClearedAt = j['noticesClearedAt'] is num
+          ? DateTime.fromMillisecondsSinceEpoch((j['noticesClearedAt'] as num).toInt())
+          : null;
   }
 }
 
@@ -715,6 +732,13 @@ int hoursFor(HeatingTypeInfo t, SiteSurvey s, double outdoor) {
 }
 
 /// Recommended settings for one heating type on this site.
+/// MPL-40: the price rule offered as "(suositus)" – 'price_weather' for a switched direct space
+/// heater (where skipping the expensive hours is recommended), else [Recommendation.template]: heavy
+/// floors keep the forecast-based pre-heating and water heaters the cheapest hours. Existing programs
+/// without a template keep [recommend]'s choice.
+String suggestedHeatTemplate(HeatLoad l, Recommendation rec) =>
+    l.control == 'switch' && l.info.space && rec.template == 'skip_expensive' ? 'price_weather' : rec.template;
+
 Recommendation recommend(String type, SiteSurvey s, {String control = 'switch'}) {
   final t = heatingType(type);
   final swingK = (s.swing / 1.5).clamp(0.5, 2.0);
@@ -905,7 +929,7 @@ class HeatDecision {
 /// Hours a day for a switch load now ('weather': from the day's average forecast).
 int loadHours(HeatLoad l, SiteSurvey s, String template, HeatInputs x) {
   final rec = recommend(l.type, s, control: l.control);
-  if (template == 'weather' && l.info.space) {
+  if ((template == 'weather' || template == 'price_weather') && l.info.space) {
     final temps = [for (var h = 0; h < 24; h++) x.outdoor(DateTime(x.now.year, x.now.month, x.now.day, h))]
         .whereType<double>()
         .toList();
@@ -918,6 +942,51 @@ int loadHours(HeatLoad l, SiteSurvey s, String template, HeatInputs x) {
   }
   return l.hours ?? rec.hours;
 }
+
+/// MPL-40 "Hinta ja sää": how much the cold shortens the price breaks. 1 at 0 °C or warmer, ⅔ at
+/// −15 °C, never under ⅓ (−30 °C and colder).
+double coldFactor(double? avgOutdoor) =>
+    avgOutdoor == null || avgOutdoor >= 0 ? 1.0 : (1 + avgOutdoor / 45).clamp(1 / 3, 1.0);
+
+/// MPL-40: the skipped hours of a 'price_weather' program today. [set] = the hours set (or the
+/// recommendation), [eff] = after the weather, [avg] = the day's average forecast (null = none),
+/// [maxRun] = the longest break in hours after the weather.
+class WeatherSkip {
+  const WeatherSkip({required this.set, required this.eff, required this.avg, required this.maxRun});
+  final int set;
+  final int eff;
+  final double? avg;
+  final double maxRun;
+  bool get reduced => eff < set;
+}
+
+double? dayAvgOutdoor(HeatInputs x) {
+  final temps = [for (var h = 0; h < 24; h++) x.outdoor(DateTime(x.now.year, x.now.month, x.now.day, h))]
+      .whereType<double>()
+      .toList();
+  return temps.isEmpty ? null : temps.reduce((a, b) => a + b) / temps.length;
+}
+
+WeatherSkip weatherSkip(HeatInputs x, {required int setHours, required double maxOff}) {
+  final avg = dayAvgOutdoor(x);
+  final f = coldFactor(avg);
+  final eff = (setHours * f).round().clamp(0, setHours);
+  final maxRun = f < 1 ? math.max(1.0, (maxOff * f * 2).round() / 2) : maxOff;
+  return WeatherSkip(set: setHours, eff: eff, avg: avg, maxRun: maxRun);
+}
+
+/// A cold spell is coming: within the next 6 h the forecast is at least 4 °C colder than now.
+bool coldSpellAhead(HeatInputs x, DateTime h) {
+  final now = x.outdoor(h);
+  if (now == null) return false;
+  final ahead = [for (var i = 1; i <= 6; i++) x.outdoor(h.add(Duration(hours: i)))].whereType<double>();
+  return ahead.isNotEmpty && now - ahead.reduce(math.min) >= 4;
+}
+
+/// The slots a 'price_weather' program skips today (empty when the cold leaves nothing to skip).
+Set<DateTime> priceWeatherSkips(List<(DateTime, double)> day, WeatherSkip ws, int slotMinutes) => ws.eff <= 0
+    ? <DateTime>{}
+    : expensiveHours(day, slotsFromHours(ws.eff, slotMinutes), maxRun: ws.maxRun * (60 / slotMinutes));
 
 /// R720: domestic hot water helpers.
 
@@ -1145,8 +1214,10 @@ HeatDecision _decideSwitch(SmartHeatingConfig c, HeatLoad l, HeatInputs x) {
   final safety = c.safetyFor(l.placeId);
   final holiday = c.holidayFor(l.placeId);
   final rec = recommend(l.type, s, control: l.control);
-  final template = l.template ?? rec.template;
   final space = l.info.space;
+  var template = l.template ?? rec.template;
+  // MPL-40: a hot-water program has no weather demand – "Hinta ja sää" skips like 'skip_expensive'.
+  if (template == 'price_weather' && !space) template = 'skip_expensive';
   final t = x.temp;
   // Safety first (space heating with a sensor).
   if (space && t != null) {
@@ -1187,6 +1258,18 @@ HeatDecision _decideSwitch(SmartHeatingConfig c, HeatLoad l, HeatInputs x) {
     final price = x.cost(h);
     final on = price == null || price <= l.priceLimit!;
     return HeatDecision(on: on, reason: on ? 'cheap' : 'not_cheap');
+  }
+  if (template == 'price_weather') {
+    // MPL-40 "Hinta ja sää": the price picks the hours, the weather how many and how long.
+    final k = l.skipHours ?? rec.skipHours;
+    final ws = weatherSkip(x, setHours: x.holiday ? k * 2 : k, maxOff: maxOff);
+    final skip = priceWeatherSkips(day, ws, x.slotMinutes);
+    if (skip.contains(h)) {
+      if (coldSpellAhead(x, h)) return HeatDecision(on: true, reason: 'preheat');
+      return HeatDecision(on: false, reason: 'expensive');
+    }
+    if (skip.contains(h.add(Duration(minutes: x.slotMinutes)))) return HeatDecision(on: true, reason: 'preheat');
+    return HeatDecision(on: true, reason: x.holiday ? 'holiday' : 'normal');
   }
   if (template == 'skip_expensive') {
     final k = l.skipHours ?? rec.skipHours;
@@ -1230,7 +1313,9 @@ HeatDecision decideThermostat(
   final safety = c.safetyFor(l.placeId);
   final holiday = c.holidayFor(l.placeId);
   final rec = recommend(l.type, s, control: l.control);
-  final template = l.template ?? rec.template;
+  final rawTemplate = l.template ?? rec.template;
+  // MPL-40: a thermostat's weather plan already weighs price and weather together.
+  final template = rawTemplate == 'price_weather' ? 'weather' : rawTemplate;
   final floor = math.max(safety.minTemp, safety.frost ? safety.frostTemp : -50);
   HeatDecision done(double v, String r) {
     final safe = v < floor;
@@ -1374,7 +1459,8 @@ class SmartHeatingJob {
 
   Map<String, dynamic> toJson() => {
     'config': config.toJson()
-      ..remove('pushedHomes'),
+      ..remove('pushedHomes')
+      ..remove('noticesClearedAt'),
     'on': {for (final e in on.entries) e.key: e.value.toJson()},
     'off': {for (final e in off.entries) e.key: e.value.toJson()},
     if (set.isNotEmpty) 'set': {for (final e in set.entries) e.key: e.value.toJson()},
@@ -1414,14 +1500,22 @@ class SmartHeatingJob {
   /// R635: with [home] only the programs bound to that bridge (and the unbound ones when [home] is
   /// [defaultHome]) are included; without it, all of them (a single bridge, as before) except those
   /// whose device is already used by an earlier program on another bridge.
-  static SmartHeatingJob? fromConfig(AppConfig c, {String? home, String? defaultHome}) {
+  static SmartHeatingJob? fromConfig(
+    AppConfig c, {
+    String? home,
+    String? defaultHome,
+    String? Function(HeatLoad l)? homeOf,
+  }) {
     var sh = c.energy.smartHeating;
     if (sh == null) return null;
     final bad = sh.conflictIds;
     if (home != null || bad.isNotEmpty) {
       sh = SmartHeatingConfig.fromJson(sh.toJson());
       sh.loads = home != null
-          ? c.energy.smartHeating!.loadsFor(home, defaultHome: defaultHome).map((l) => l.copy()).toList()
+          ? c.energy.smartHeating!
+                .loadsFor(home, defaultHome: defaultHome, homeOf: homeOf)
+                .map((l) => l.copy())
+                .toList()
           : sh.loads.where((l) => !bad.contains(l.id)).toList();
     }
     final tiles = {
@@ -1437,7 +1531,8 @@ class SmartHeatingJob {
     ThermoCommand? read(String? tileId) {
       final t = tiles[tileId];
       final conn = t == null ? null : conns[t.connectionId];
-      return conn == null ? null : ThermoCommand(conn.toJson(includeSecrets: true), t!.read);
+      // MPL-40: a heat pump's climate tile is read as its own indoor temperature.
+      return conn == null ? null : ThermoCommand(conn.toJson(includeSecrets: true), heatSensorReadSpec(t!));
     }
 
     final names = <String, String>{};
@@ -1705,6 +1800,13 @@ class SmartHeatingRunner {
     }
   }
 
+  /// MPL-40 "Tyhjennä ilmoitukset".
+  void clearNotices() {
+    notices.clear();
+    _lastNotice.clear();
+    saveState?.call(stateJson());
+  }
+
   Map<String, dynamic> stateJson() => {
     'fireplace': fireplace.toJson(),
     'notices': [for (final n in notices.take(100)) n.toJson()],
@@ -1793,6 +1895,9 @@ class SmartHeatingRunner {
     if (last != null && now.difference(last) < every) return;
     _lastNotice[key] = now;
     final n = HeatingNotice(at: now, kind: kind, loadId: loadId, fi: fi, en: en, priority: priority);
+    // MPL-40: one notice per kind + device + text (the newest), none older than a week.
+    notices.removeWhere((o) => o.kind == kind && o.loadId == loadId && o.fi == fi);
+    notices.removeWhere((o) => now.difference(o.at) > heatNoticeMaxAge);
     notices.insert(0, n);
     if (notices.length > 100) notices.removeRange(100, notices.length);
     log?.call('smart heating: $kind ${loadId ?? ''}');

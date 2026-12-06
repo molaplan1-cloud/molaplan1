@@ -2031,6 +2031,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s5c33c7b488 => 'Kalleimpien ohitus';
 
   @override
+  String get s13aef3753d => 'Hinta ja sää';
+
+  @override
   String get seaa748138e => 'Sään mukaan';
 
   @override
@@ -4090,6 +4093,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String s41faf09ce0(String p0) {
+    return 'hinta ja sää, ohittaa enintään $p0 kalleinta tuntia';
+  }
+
+  @override
   String s865988de99(String p0) {
     return 'ohittaa $p0 kalleinta tuntia';
   }
@@ -4140,6 +4148,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s093677b5f1 => 'Ohjaustapa';
 
   @override
+  String get s10b7adeff4 =>
+      'Lämpöpumpulla on oma sisälämpötila. Napauta käyttääksesi sitä ohjelman lämpöanturina.';
+
+  @override
   String get sf0446baa5c =>
       'Ilman anturia lämmitys noudattaa hintaohjausta. Valitse anturi napauttamalla.';
 
@@ -4149,11 +4161,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String sad8b69fca2(String p0) {
     return '$p0 ei ole yhteydessä – ohjelma jatkaa siellä itsenäisesti';
-  }
-
-  @override
-  String s7211f94f91(String p0) {
-    return 'Ajaa: $p0';
   }
 
   @override
@@ -4886,8 +4893,13 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kameralle ei ole tallennettu videon osoitetta. Poista kamera ja lisää se uudelleen, tai kirjoita RTSP-osoite käsin.';
 
   @override
-  String get sda6d2b0dbe =>
-      'Still-kuvaa ei saatu tehtyä videovirrasta. Kotisillan tietokoneella tarvitaan ffmpeg tai Molaplan-sovellus kotisiltana.';
+  String s5e3a60e6ea(String p0, String p1) {
+    return '$p0: $p1';
+  }
+
+  @override
+  String get s8faad726ae =>
+      'Tällä laitteella ei ole videon purkajaa, joten kuvaa ei saatu tehtyä. Asenna ffmpeg tai käytä Molaplan-sovellusta.';
 
   @override
   String sb8cbbd3d99(String p0) {
@@ -4895,8 +4907,13 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get s4a6a89a47e =>
-      'Kamera hylkäsi tunnuksen tai salasanan (RTSP 401). Tarkista ne kameran ONVIF/RTSP-asetuksista.';
+  String get s2171bc4310 =>
+      'Kameran salasana puuttuu. Kirjoita kameratilin käyttäjätunnus ja salasana kameran asetuksiin uudelleen.';
+
+  @override
+  String see8614b256(String p0) {
+    return 'Kamera hylkäsi tunnukset – tarkista käyttäjätunnus ja salasana (kameratili).$p0';
+  }
 
   @override
   String get s5f36d79393 =>
@@ -5617,6 +5634,10 @@ class AppLocalizationsFi extends AppLocalizations {
       'Lämmittää normaalisti, mutta ohittaa päivän kalleimmat tunnit lyhyinä katkoina.';
 
   @override
+  String get sba6bbd41e2 =>
+      'Ohittaa päivän kalleimmat tunnit, mutta pakkasella vähemmän ja lyhyempinä katkoina, ja esilämmittää ennen kallista tai kylmää jaksoa. Jäätymissuoja ja vähimmäislämpötila menevät aina edelle.';
+
+  @override
   String get s5cab118d44 =>
       'Esilämmittää ennen kallista tai kylmää jaksoa ja säästää kalliina tunteina. Tuntimäärä seuraa sääennustetta.';
 
@@ -5720,6 +5741,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sc6976fa352 => 'Lämmityksen ilmoitukset';
+
+  @override
+  String get s61c9dba0a4 => 'Tyhjennä ilmoitukset';
 
   @override
   String get s1abda8b8f3 =>
@@ -8565,6 +8589,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s57a2b4c869 => 'Lisää entiteettejä';
 
   @override
+  String get s3841848d29 => 'Testaa kameran tunnukset';
+
+  @override
   String get s837e0fc5e6 =>
       'IR on yksisuuntainen: lämpöpumppu ei kerro takaisin, menikö komento perille. Ruuduissa näkyy viimeksi lähetetty tila.';
 
@@ -8573,6 +8600,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s48ab7baef8 => 'Poista Molaplanin käyttäjä laitteesta';
+
+  @override
+  String get s1144a1c094 =>
+      'Testi tekee yhden kirjautumisyrityksen kameraan. Älä paina sitä monta kertaa peräkkäin: väärillä tunnuksilla kamera voi lukita tilin hetkeksi.';
 
   @override
   String get s09737988fd => 'Yhteys toimii!';
@@ -10439,6 +10470,108 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s9909138be0 => 'Syy';
+
+  @override
+  String sc00f10f36e(String p0) {
+    return 'Ajaa: $p0';
+  }
+
+  @override
+  String scb7ddb233e(String p0, String p1) {
+    return 'Ajaa: $p0 ($p1)';
+  }
+
+  @override
+  String get sce115a77cb => 'Ajaa: tämä sovellus (vain kun se on auki)';
+
+  @override
+  String s75ba077058(String p0) {
+    return 'Ajaa: sovellus laitteella $p0 (vain kun se on auki)';
+  }
+
+  @override
+  String get s1fa8ccc873 => 'Ei ajajaa – ohjelma ei ole käynnissä';
+
+  @override
+  String s2adddcfbf4(String p0) {
+    return 'Ei ajajaa: paikalla $p0 ei ole kotisiltaa – ohjelma ei ole käynnissä';
+  }
+
+  @override
+  String s3fd2851276(String p0, String p1) {
+    return 'Ajaja on eri paikassa ($p0) kuin laite ($p1), joten se ei tavoita laitetta lähiverkossa.';
+  }
+
+  @override
+  String s9500aeb2b2(String p0) {
+    return 'Paikalla $p0 ei ole kotisiltaa. Valitse alta, kuka ajaa ohjelman.';
+  }
+
+  @override
+  String get s0d2e8cc54f =>
+      'Ajaja ei tavoita laitetta. Ajajan pitää olla samassa verkossa kuin laite.';
+
+  @override
+  String get s041bb1d1fd => 'Kuka ajaa ohjelman';
+
+  @override
+  String get sda83720ac5 =>
+      'Ohjaus toimii vain, kun sovellus on auki tällä laitteella. Kun sovellus suljetaan, ohjaus pysähtyy. Kotisilta ajaa ohjelmaa myös sovelluksen ollessa kiinni.';
+
+  @override
+  String get s3e515c48e1 => 'Käytä paikan omaa kotisiltaa';
+
+  @override
+  String get s93be16e101 => 'Ajaja vaihdettu';
+
+  @override
+  String get s3fd7f059a7 => 'Käytä tätä laitetta kotisiltana tälle paikalle';
+
+  @override
+  String s5a31965407(String p0) {
+    return 'Tämä laite on nyt paikan $p0 kotisilta';
+  }
+
+  @override
+  String sfdb7fdc11b(String p0) {
+    return 'Tämä laite on nyt paikassa $p0. Pidä se päällä ja Molaplan käynnissä. Muita laitteita ei tarvitse pariuttaa uudelleen, kun ne ovat samalla Molaplan-tilillä.';
+  }
+
+  @override
+  String sc1bce1dd52(String p0) {
+    return 'Paina tätä laitteella, joka on aina päällä paikassa $p0 ja samassa verkossa kuin laite. Muita laitteita ei tarvitse pariuttaa uudelleen, kun ne ovat samalla Molaplan-tilillä.';
+  }
+
+  @override
+  String s791944a84c(String p0) {
+    return 'Avaa Molaplan aina päällä olevalla laitteella paikassa $p0 ja paina siellä ohjelman kohdalla \"Käytä tätä laitetta kotisiltana tälle paikalle\".';
+  }
+
+  @override
+  String get sb43eb0a034 => 'Aja tässä sovelluksessa';
+
+  @override
+  String get s608fbe9729 => 'Ohjelma ajetaan tässä sovelluksessa';
+
+  @override
+  String get sfae6d5fed1 =>
+      'Toimii vain, kun sovellus on auki tällä laitteella ja laite on samassa verkossa kuin ohjattava laite.';
+
+  @override
+  String s6046f41acd(String p0) {
+    return 'Pilvi: lisää laite valmistajan pilven ($p0) kautta ja valitse se ohjelman laitteeksi. Pilven kautta laitetta voi ajaa mikä tahansa kotisilta.';
+  }
+
+  @override
+  String get sa280916b07 => 'Tarkista yhteys';
+
+  @override
+  String get s584d9a42f1 => 'Ajaja tavoittaa laitteen.';
+
+  @override
+  String sf88d7cbe85(String p0) {
+    return 'Ajaja ei tavoita laitetta: $p0';
+  }
 
   @override
   String get s489ed73bfa => 'Valvonta päällä (kotona)';
@@ -13426,8 +13559,8 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get sb32685da2f =>
-      'Aseta kotisilta samaan verkkoon laitteen kanssa: avaa Molaplan aina päällä olevalla laitteella, joka on laitteen verkossa (esim. kotona oleva PC tai tabletti), ja valitse Asetukset → Etäkäyttö → Käytä tätä laitetta kotisiltana. Pariuta puhelin ja PC sen jälkeen uudelleen.';
+  String get s232f3ebc2c =>
+      'Anna laitteen paikalle oma kotisilta: avaa ohjelma ja paina \"Käytä tätä laitetta kotisiltana tälle paikalle\" aina päällä olevalla laitteella, joka on samassa verkossa kuin laite (esim. siellä oleva PC tai tabletti). Ohjelma siirtyy sille itse. Muita laitteita ei tarvitse pariuttaa uudelleen, kun ne ovat samalla Molaplan-tilillä.';
 
   @override
   String get s22dde7740f =>
@@ -13608,6 +13741,11 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String s78f79b2b93(String p0, String p1, String p2, String p3) {
+    return '$p0: nyt $p1 c/kWh $p2 raja $p3 c';
+  }
+
+  @override
   String get s6200d2086c => 'Ei ennustetta';
 
   @override
@@ -13683,6 +13821,24 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s509c668d7e => 'POIS';
 
   @override
+  String get s8e07e53c53 => 'laite ei ole vahvistanut sitä';
+
+  @override
+  String s14155a1ebb(String p0) {
+    return 'ajaja ei tavoita laitetta$p0';
+  }
+
+  @override
+  String s65aa3a13e8(String p0) {
+    return 'ajaja ei ole yhteydessä$p0';
+  }
+
+  @override
+  String s3dbc5735bc(String p0) {
+    return 'laite ei vahvistanut sitä: $p0';
+  }
+
+  @override
   String get sfd2975e5c4 => 'juuri äsken';
 
   @override
@@ -13694,8 +13850,8 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s04780b98b7 => 'Laite ei ole vastannut, tilaa ei tiedetä';
 
   @override
-  String s69b9359f3f(String p0) {
-    return 'Päätös: $p0 – laite ei ole vahvistanut sitä';
+  String s374480bb07(String p0, String p1) {
+    return 'Päätös: $p0 – $p1';
   }
 
   @override
@@ -13963,6 +14119,32 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get sdba1212edb =>
       'Turvarajat (jäätymissuoja, vähimmäislämpötila) eivät ole käytössä, ja lämmitys noudattaa hintaohjausta.';
+
+  @override
+  String sac38392407(String p0) {
+    return 'ohitetaan $p0 h kalleinta (ei sääennustetta)';
+  }
+
+  @override
+  String get s4339bd1a84 => 'pakkanen';
+
+  @override
+  String get s5a7bfb2e2a => 'kylmä sää';
+
+  @override
+  String s6b4ceb4240(String p0, String p1, String p2) {
+    return 'ei ohiteta tänään ($p0 h asetettu, $p1 $p2 estää)';
+  }
+
+  @override
+  String sc089cfcea6(String p0, String p1, String p2, String p3) {
+    return 'ohitetaan $p0 h ($p1 h asetettu, $p2 $p3 vähentää)';
+  }
+
+  @override
+  String s12dfeaf1a0(String p0, String p1) {
+    return 'ohitetaan $p0 h kalleinta (sää $p1 ei vähennä)';
+  }
 
   @override
   String get s0a81072a1f =>
@@ -14956,6 +15138,26 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s13a91fe322 => 'Ohjattavaa laitetta ei löydy';
 
   @override
+  String get s2341eba718 => 'Tämä ei ole kamera.';
+
+  @override
+  String get s917253e69f =>
+      'Kameralle ei ole videon (RTSP) osoitetta, joten tunnuksia ei voi testata tällä tavalla.';
+
+  @override
+  String get scad019c358 =>
+      'Tältä laitteelta ei näe kameraa suoraan eikä kotisiltaa ole yhdistetty. Yhdistä kotisilta (Etäkäyttö) ja yritä uudelleen.';
+
+  @override
+  String get s4187ab91fe =>
+      'Kotisilta ei vastannut testiin. Tarkista, että kotisilta on päällä, ja yritä uudelleen.';
+
+  @override
+  String s5bca22e2a8(String p0) {
+    return 'Kamera ($p0) ei vastannut tältä laitteelta. Tarkista osoite ja että laite on samassa verkossa kuin kamera.';
+  }
+
+  @override
   String sb9964cfb3b(String p0) {
     return 'Teho $p0';
   }
@@ -15874,6 +16076,41 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s625166a5a9 => 'Vain jos sovelluksesi sivulla on Client Secret.';
+
+  @override
+  String sec1a9b4a22(String p0, String p1) {
+    return 'Kameran salasana puuttuu. Kirjoita kameratilin käyttäjätunnus ja salasana kameran asetuksiin uudelleen. ($p0 yritti.)$p1';
+  }
+
+  @override
+  String s34e45394e3(String p0, String p3) {
+    return 'Kamera hylkäsi tunnukset – tarkista käyttäjätunnus ja salasana (kameratili). ($p0 yritti.)$p3$p3$p3';
+  }
+
+  @override
+  String s021ac0fa29(String p0, String p1, String p2, String p3) {
+    return '$p0 ei saa yhteyttä kameraan ($p1). Tarkista, että kamera on päällä ja samassa verkossa kuin $p2.$p3';
+  }
+
+  @override
+  String s1d9748f823(String p0, String p1) {
+    return 'Kamera ei tunne videon osoitetta (RTSP 404). Lisää kamera uudelleen tai kirjoita RTSP-osoite käsin. ($p0 yritti.)$p1';
+  }
+
+  @override
+  String sa43f26651e(String p0, String p1) {
+    return '$p0 ei osaa purkaa videota. Asenna ffmpeg kotisillan tietokoneelle tai käytä Molaplan-sovellusta kotisiltana.$p1';
+  }
+
+  @override
+  String sa1fc757f3d(String p0, String p1) {
+    return 'Kuvaa ei saatu tehtyä videovirrasta. ($p0 yritti.) Katso tekniset tiedot.$p1';
+  }
+
+  @override
+  String s0dca5d1716(String p0, String p1) {
+    return '$p0 on liian vanha kameran videolle – päivitä kotisilta (v$p1 tai uudempi).';
+  }
 
   @override
   String get s0185672be7 =>

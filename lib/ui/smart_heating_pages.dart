@@ -7,12 +7,14 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 
 import '../energy/heating_explain.dart';
+import '../energy/heat_runner.dart';
 import '../energy/smart_heating.dart';
 import '../models/models.dart';
 import '../state/app_state.dart';
 import 'app_scope.dart';
 import 'connections_page.dart';
 import 'heat_program_pages.dart';
+import 'heat_runner_card.dart';
 import 'heat_dhw_fields.dart';
 import 'heating_view.dart';
 
@@ -24,6 +26,7 @@ String heatingTypeLabel(BuildContext context, String id) {
 String templateLabel(BuildContext context, String t) => switch (t) {
   'cheapest' => tx(context, 'Halvimmat tunnit', 'Cheapest hours'),
   'skip_expensive' => tx(context, 'Ohita kalleimmat tunnit', 'Skip the most expensive hours'),
+  'price_weather' => tx(context, 'Hinta ja sää', 'Price and weather'),
   _ => tx(context, 'Sään mukaan ennakoiva', 'Weather-based pre-heating'),
 };
 
@@ -37,6 +40,11 @@ String templateDesc(BuildContext context, String t) => switch (t) {
     context,
     'Lämmittää normaalisti, mutta ohittaa päivän kalleimmat tunnit lyhyinä katkoina.',
     'Heats normally but skips the most expensive hours in short breaks.',
+  ),
+  'price_weather' => tx(
+    context,
+    'Ohittaa päivän kalleimmat tunnit, mutta pakkasella vähemmän ja lyhyempinä katkoina, ja esilämmittää ennen kallista tai kylmää jaksoa. Jäätymissuoja ja vähimmäislämpötila menevät aina edelle.',
+    'Skips the most expensive hours of the day, but fewer and in shorter breaks in frost, and pre-heats before an expensive or cold spell. Frost protection and the minimum temperature always come first.',
   ),
   _ => tx(
     context,
@@ -126,7 +134,12 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
   String? _targetHome(AppState st) {
     if (widget.home != null) return widget.home;
     final loads = st.smartHeating?.loads.where((l) => widget.placeId == null || l.placeId == widget.placeId) ?? const <HeatLoad>[];
-    return loads.map((l) => l.home).whereType<String>().firstOrNull ?? st.remote.myHome;
+    // MPL-40: a place page talks to the place's own bridge (or its programs' runner), never to
+    // this device's bridge of another place.
+    final own = st.place(widget.placeId)?.bridgeHome;
+    if (own != null) return own;
+    final run = loads.map(st.heatingHomeOf).whereType<String>().where((h) => !isAppRunner(h)).firstOrNull;
+    return run ?? st.remote.myHome;
   }
 
   @override
@@ -222,10 +235,8 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
                     ? 'holiday'
                     : (s?['mode'] == 'fireplace' ? 'fireplace' : 'normal')));
     final fire = FireplaceState.fromJson(s?['fireplace']);
-    final notices = [
-      for (final n in (s?['notices'] as List? ?? const []))
-        if (n is Map) HeatingNotice.fromJson(Map<String, dynamic>.from(n)),
-    ];
+    // MPL-40: deduplicated, a week at most, recovered devices and cleared ones left out.
+    final notices = st.visibleHeatingNotices(placeId: widget.placeId);
     final where = home == null
         ? st.rulesRunWhere
         : (st.ownBridges.any((b) => b.home == home && (b.self || b.grant?['token'] != null)) ? 'bridge' : null);
@@ -315,7 +326,7 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
             ),
             const SizedBox(height: 12),
             Text(tx(context, 'Tilannekuva', 'Situation'), style: text.titleMedium, key: const ValueKey('sh-situation')),
-            for (final l in c.loads.where((l) => widget.placeId != null ? l.placeId == widget.placeId : (widget.home == null || l.home == widget.home)))
+            for (final l in c.loads.where((l) => widget.placeId != null ? l.placeId == widget.placeId : (widget.home == null || st.heatingHomeOf(l) == widget.home)))
               _SnapshotFor(
                 key: ValueKey('sh-snap-${l.id}'),
                 load: l,
@@ -354,8 +365,8 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
                 style: text.bodySmall,
               ),
             ),
-            for (final l in c.loads.where((l) => widget.placeId != null ? l.placeId == widget.placeId : (widget.home == null || l.home == widget.home))) HeatProgramCard(load: l),
-            if (c.loads.where((l) => widget.placeId != null ? l.placeId == widget.placeId : (widget.home == null || l.home == widget.home)).isEmpty)
+            for (final l in c.loads.where((l) => widget.placeId != null ? l.placeId == widget.placeId : (widget.home == null || st.heatingHomeOf(l) == widget.home))) HeatProgramCard(load: l),
+            if (c.loads.where((l) => widget.placeId != null ? l.placeId == widget.placeId : (widget.home == null || st.heatingHomeOf(l) == widget.home)).isEmpty)
               Padding(
                 padding: const EdgeInsets.all(8),
                 child: Text(tx(context, 'Ei ohjelmia vielä.', 'No programs yet.')),
@@ -371,7 +382,21 @@ class _SmartHeatingPageState extends State<SmartHeatingPage> {
             ),
             if (notices.isNotEmpty) ...[
               const SizedBox(height: 12),
-              Text(tx(context, 'Lämmityksen ilmoitukset', 'Heating notifications'), style: text.titleMedium),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      tx(context, 'Lämmityksen ilmoitukset', 'Heating notifications'),
+                      style: text.titleMedium,
+                    ),
+                  ),
+                  TextButton(
+                    key: const ValueKey('sh-notices-clear'),
+                    onPressed: () => st.clearHeatingNotices(),
+                    child: Text(tx(context, 'Tyhjennä ilmoitukset', 'Clear notifications')),
+                  ),
+                ],
+              ),
               Card(
                 key: const ValueKey('sh-notices'),
                 child: Column(
@@ -1001,7 +1026,8 @@ class _HeatLoadPageState extends State<HeatLoadPage> {
   void _refresh() {
     if (!mounted) return;
     final st = AppScope.read(context);
-    final loadHome = st.smartHeating?.loads.where((x) => x.id == widget.loadId).firstOrNull?.home;
+    final ld = st.smartHeating?.loads.where((x) => x.id == widget.loadId).firstOrNull;
+    final loadHome = ld == null ? null : st.heatingHomeOf(ld);
     final reachable = loadHome == null
         ? st.rulesRunWhere != null
         : st.ownBridges.any((b) => b.home == loadHome && (b.self || b.grant?['token'] != null));
@@ -1028,6 +1054,7 @@ class _HeatLoadPageState extends State<HeatLoadPage> {
         : c.safetyProfiles.putIfAbsent(l.placeId!, () => HeatingSafety.fromJson(c.safety.toJson()));
     final rec = recommend(l.type, site, control: l.control);
     final template = l.template ?? rec.template;
+    final suggested = suggestedHeatTemplate(l, rec);
     final temps = tempTiles(st.config).where((t) => l.placeId == null || st.config.dashboards.any(
       (d) => d.placeId == l.placeId && d.tiles.any((x) => x.id == t.id),
     )).toList();
@@ -1097,6 +1124,7 @@ class _HeatLoadPageState extends State<HeatLoadPage> {
             ),
           ),
           HeatProgramBasics(key: const ValueKey('load-basics'), loadId: l.id),
+          HeatRunnerCard(key: const ValueKey('load-runner'), loadId: l.id),
           Card(
             child: ExpansionTile(
               key: const ValueKey('load-advanced'),
@@ -1121,7 +1149,7 @@ class _HeatLoadPageState extends State<HeatLoadPage> {
                         contentPadding: EdgeInsets.zero,
                         leading: Icon(t == template ? Icons.radio_button_checked : Icons.radio_button_unchecked),
                         title: Text(
-                          '${templateLabel(context, t)}${t == rec.template ? tx(context, ' (suositus)', ' (recommended)') : ''}',
+                          '${templateLabel(context, t)}${t == suggested ? tx(context, ' (suositus)', ' (recommended)') : ''}',
                         ),
                         subtitle: Text(templateDesc(context, t)),
                         onTap: () {
@@ -1130,7 +1158,7 @@ class _HeatLoadPageState extends State<HeatLoadPage> {
                         },
                       ),
                     Text(tx(context, l.info.whyFi, l.info.whyEn), style: text.bodySmall),
-                    if (l.control == 'switch' && template != 'skip_expensive')
+                    if (l.control == 'switch' && template != 'skip_expensive' && template != 'price_weather')
                       HeatNumRow(
                         key: const ValueKey('load-hours'),
                         label: tx(context, 'Lämmitystunteja päivässä', 'Heating hours a day'),
@@ -1144,7 +1172,7 @@ class _HeatLoadPageState extends State<HeatLoadPage> {
                           save();
                         },
                       ),
-                    if (template == 'skip_expensive')
+                    if (template == 'skip_expensive' || template == 'price_weather')
                       HeatNumRow(
                         key: const ValueKey('load-skip'),
                         label: tx(context, 'Ohitettavia kalleimpia tunteja', 'Most expensive hours skipped'),
@@ -1157,6 +1185,15 @@ class _HeatLoadPageState extends State<HeatLoadPage> {
                           l.skipHours = v.round() == rec.skipHours ? null : v.round();
                           save();
                         },
+                      ),
+                    if (template == 'price_weather' && e.skipSet != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          '${tx(context, 'Tänään', 'Today')}: ${weatherSkipText(x, e.limitHours ?? e.skipSet!, e.skipSet!, e.skipAvg)}',
+                          key: const ValueKey('load-pw-today'),
+                          style: text.bodySmall,
+                        ),
                       ),
                     if (e.limit != null)
                       Padding(

@@ -94,6 +94,13 @@ class HeatError {
     };
   }
 
+  /// MPL-40: the runner could not open a connection to the device (not a device-side error).
+  bool get isNetwork =>
+      kind == HeatErrorKind.timeout ||
+      kind == HeatErrorKind.unreachable ||
+      kind == HeatErrorKind.refused ||
+      kind == HeatErrorKind.dns;
+
   /// R636: the bridge that does not answer ('bridge_offline:' and the name).
   String get bridgeName =>
       kind == HeatErrorKind.bridgeOffline && raw.contains(':') ? raw.substring(raw.indexOf(':') + 1) : '';
@@ -136,8 +143,8 @@ class HeatError {
         return [
           if (elsewhere) ...[
             x.t(
-              'Aseta kotisilta samaan verkkoon laitteen kanssa: avaa Molaplan aina päällä olevalla laitteella, joka on laitteen verkossa (esim. kotona oleva PC tai tabletti), ja valitse Asetukset → Etäkäyttö → Käytä tätä laitetta kotisiltana. Pariuta puhelin ja PC sen jälkeen uudelleen.',
-              'Put the home bridge on the same network as the device: open Molaplan on an always-on device in the device\'s network (e.g. a PC or tablet at home) and choose Settings → Remote access → Use this device as the home bridge. Then pair your phone and PC with it again.',
+              'Anna laitteen paikalle oma kotisilta: avaa ohjelma ja paina "Käytä tätä laitetta kotisiltana tälle paikalle" aina päällä olevalla laitteella, joka on samassa verkossa kuin laite (esim. siellä oleva PC tai tabletti). Ohjelma siirtyy sille itse. Muita laitteita ei tarvitse pariuttaa uudelleen, kun ne ovat samalla Molaplan-tilillä.',
+              'Give the device\'s place its own home bridge: open the program and tap "Use this device as the home bridge for this place" on an always-on device on the same network as the device (e.g. a PC or tablet there). The program moves to it by itself. Other devices on the same Molaplan account do not need to be paired again.',
             ),
             x.t(
               'Tai ohjaa laitetta sellaisella yhteydellä, jonka kotisilta tavoittaa mistä tahansa (esim. valmistajan pilvi, kuten Shelly Cloud).',
@@ -307,6 +314,7 @@ class HeatCheck {
     'legionella' => x.t('Legionellasuoja', 'Legionella protection'),
     'pricelimit' => x.t('Hintaraja', 'Price limit'),
     'skip' => x.t('Kalleimpien tuntien ohitus', 'Skipping expensive hours'),
+    'pwskip' => x.t('Hinta ja sää', 'Price and weather'),
     'weather' => x.t('Sääennuste', 'Weather forecast'),
     'max_off' => x.t('Pisin tauko', 'Longest break'),
     'min_on' => x.t('Vähimmäisaika päällä', 'Minimum on time'),
@@ -405,6 +413,17 @@ class HeatCheck {
           '${p['n']} kalleinta tuntia ohitetaan: nyt ${n('price')} c/kWh $sym raja ${n('limit')} c',
           '${p['n']} most expensive hours skipped: now ${n('price')} c/kWh $sym limit ${n('limit')} c',
         );
+      case 'pwskip':
+        if (st == 'unknown') return x.t('Ei hintoja', 'No prices');
+        final pwText = weatherSkipText(x, (p['n'] as num?)?.toInt() ?? 0, (p['set'] as num?)?.toInt() ?? 0, _d('avg'));
+        if ((p['n'] as num?)?.toInt() == 0) return pwText;
+        final hitW = p['hit'] == true;
+        final fitsW = _d('price') != null && _d('limit') != null && ((_d('price')! >= _d('limit')!) == hitW);
+        final symW = fitsW ? (hitW ? '≥' : '<') : ',';
+        return x.t(
+          '$pwText: nyt ${n('price')} c/kWh $symW raja ${n('limit')} c',
+          '$pwText: now ${n('price')} c/kWh $symW limit ${n('limit')} c',
+        );
       case 'weather':
         if (st == 'unknown') return x.t('Ei ennustetta', 'No forecast');
         return x.t(
@@ -475,6 +494,8 @@ class HeatExplanation {
     this.limit,
     this.limitKind,
     this.limitHours,
+    this.skipSet,
+    this.skipAvg,
     this.nextAt,
     this.nextOn,
     this.nextAuto = false,
@@ -544,6 +565,11 @@ class HeatExplanation {
   /// 'cheap' (on at or below the limit) | 'skip' (off at or above it)
   final String? limitKind;
   final int? limitHours;
+
+  /// MPL-40 'price_weather': the skipped hours set (the effective count is [limitHours]) and the
+  /// day's average forecast that reduced them (null = not this template / no forecast).
+  final int? skipSet;
+  final double? skipAvg;
   final DateTime? nextAt;
 
   /// State after [nextAt] (null = back to the automatic rules).
@@ -625,6 +651,8 @@ class HeatExplanation {
     'limit': ?limit,
     'limitKind': ?limitKind,
     'limitHours': ?limitHours,
+    'skipSet': ?skipSet,
+    'skipAvg': ?skipAvg,
     if (nextAt != null) 'nextAt': nextAt!.millisecondsSinceEpoch,
     'nextOn': ?nextOn,
     if (nextAuto) 'nextAuto': true,
@@ -686,6 +714,8 @@ class HeatExplanation {
       limit: d('limit'),
       limitKind: j['limitKind'] as String?,
       limitHours: (j['limitHours'] as num?)?.toInt(),
+      skipSet: (j['skipSet'] as num?)?.toInt(),
+      skipAvg: d('skipAvg'),
       nextAt: t(j['nextAt']),
       nextOn: j['nextOn'] as bool?,
       nextAuto: j['nextAuto'] == true,
@@ -746,8 +776,23 @@ class HeatExplanation {
 
   /// Small line under the big word when the device did not confirm it (null = nothing to add):
   /// the state is a decision or the last known one, with its age.
-  String? stateNote(HeatText x, {DateTime? now}) {
+  /// MPL-40: [runner] names who runs the program (e.g. a bridge and its place), so the note says why
+  /// the device did not confirm: the runner cannot reach it, the runner is offline, or the device
+  /// answered with an error.
+  String? stateNote(HeatText x, {DateTime? now, String runner = ''}) {
     if (control == 'thermostat' || !enabled || mode == 'off' || !hasError) return null;
+    final err = error == null ? null : classifyHeatError(error!);
+    final who = runner.isEmpty ? '' : ' ($runner)';
+    final notConfirmed = err == null
+        ? x.t('laite ei ole vahvistanut sitä', 'the device has not confirmed it')
+        : (err.isNetwork
+              ? x.t('ajaja ei tavoita laitetta$who', 'the runner cannot reach the device$who')
+              : (err.kind == HeatErrorKind.bridgeOffline
+                    ? x.t('ajaja ei ole yhteydessä$who', 'the runner is offline$who')
+                    : x.t(
+                        'laite ei vahvistanut sitä: ${err.text(x).toLowerCase()}',
+                        'the device did not confirm it: ${err.text(x).toLowerCase()}',
+                      )));
     final t = now ?? DateTime.now();
     String age(DateTime d) {
       final m = t.difference(d).inMinutes;
@@ -760,10 +805,7 @@ class HeatExplanation {
     if (on == null) {
       return want == null
           ? x.t('Laite ei ole vastannut, tilaa ei tiedetä', 'The device has not answered, its state is not known')
-          : x.t(
-              'Päätös: ${word(want!)} – laite ei ole vahvistanut sitä',
-              'Decision: ${word(want!)} – the device has not confirmed it',
-            );
+          : x.t('Päätös: ${word(want!)} – $notConfirmed', 'Decision: ${word(want!)} – $notConfirmed');
     }
     final since = changedAt;
     final last = since == null
@@ -855,9 +897,11 @@ class HeatExplanation {
                       'Expensive hour – the storing floor is enough ($cmp)',
                     )
                   : x.t('Kallis tunti ohitetaan ($cmp)', 'Expensive hour skipped ($cmp)'));
-        return '$fb$store';
+        final pw = skipSet == null ? '' : ' – ${weatherSkipText(x, limitHours ?? skipSet!, skipSet!, skipAvg)}';
+        return '$fb$store$pw';
       case 'normal':
-        return '$fb${x.t('Normaali lämmitys', 'Normal heating')}${price == null ? '' : ' (${n(price)} c/kWh)'}';
+        final pwn = skipSet == null ? '' : ' – ${weatherSkipText(x, limitHours ?? skipSet!, skipSet!, skipAvg)}';
+        return '$fb${x.t('Normaali lämmitys', 'Normal heating')}${price == null ? '' : ' (${n(price)} c/kWh)'}$pwn';
       case 'noprice':
         return x.t('Ei hintatietoa – lämmitys toimii tavallisesti', 'No price data – heating runs normally');
       case 'temp_heat':
@@ -899,7 +943,8 @@ class HeatExplanation {
       case 'min_off':
         return x.t('Pidetään pois: vähimmäisaika ei ole täynnä', 'Kept off: the minimum off time is not over');
       case 'preheat':
-        return x.t('Esilämmitys ennen kallista tai kylmää jaksoa', 'Pre-heating before an expensive or cold spell');
+        final pwp = skipSet == null ? '' : ' – ${weatherSkipText(x, limitHours ?? skipSet!, skipSet!, skipAvg)}';
+        return '${x.t('Esilämmitys ennen kallista tai kylmää jaksoa', 'Pre-heating before an expensive or cold spell')}$pwp';
       case 'coast':
         return x.t('Säästö kalliina aikana', 'Saving while expensive');
     }
@@ -1030,6 +1075,32 @@ class HeatExplanation {
   }
 }
 
+/// MPL-40: both factors of "Hinta ja sää" in one phrase, e.g. 'ohitetaan 4 h (6 h asetettu,
+/// pakkanen −15 °C vähentää)'.
+String weatherSkipText(HeatText x, int eff, int set, double? avg) {
+  String deg(double v) => '${v < 0 ? '−' : ''}${x.n(v.abs(), 0)} °C';
+  if (avg == null) {
+    return x.t('ohitetaan $eff h kalleinta (ei sääennustetta)', 'skipping the $eff most expensive h (no forecast)');
+  }
+  if (eff < set) {
+    final cold = avg <= -5 ? x.t('pakkanen', 'frost') : x.t('kylmä sää', 'cold weather');
+    if (eff == 0) {
+      return x.t(
+        'ei ohiteta tänään ($set h asetettu, $cold ${deg(avg)} estää)',
+        'nothing skipped today ($set h set, $cold ${deg(avg)} prevents it)',
+      );
+    }
+    return x.t(
+      'ohitetaan $eff h ($set h asetettu, $cold ${deg(avg)} vähentää)',
+      'skipping $eff h ($set h set, $cold ${deg(avg)} reduces it)',
+    );
+  }
+  return x.t(
+    'ohitetaan $eff h kalleinta (sää ${deg(avg)} ei vähennä)',
+    'skipping the $eff most expensive h (weather ${deg(avg)} does not reduce it)',
+  );
+}
+
 // ------------------------------------------------------------------ builder
 
 /// Builds the explanation of [l]. [st] is the live state (null = no bridge answered: a preview from
@@ -1133,10 +1204,27 @@ HeatExplanation explainLoad(
   double? limit;
   String? limitKind;
   int? limitHours;
+  int? skipSet;
+  double? skipAvg;
+  final pwTemplate = template == 'price_weather' && space && !thermo && !l.tempControl && l.priceLimit == null;
   if (day != null) {
     final skip = template == 'skip_expensive' && !l.tempControl && l.priceLimit == null;
     final maxOff = l.maxOffHours ?? c.safety.maxOffHours ?? rec.maxOff;
-    if (skip) {
+    if (pwTemplate) {
+      // MPL-40: the price picks the hours, the forecast how many of them.
+      final k0 = l.skipHours ?? rec.skipHours;
+      final ws = weatherSkip(x, setHours: x.holiday ? k0 * 2 : k0, maxOff: maxOff);
+      final chosen = priceWeatherSkips(day, ws, x.slotMinutes);
+      final costs = [
+        for (final e in day)
+          if (chosen.contains(e.$1)) e.$2,
+      ];
+      limit = costs.isEmpty ? null : costs.reduce(math.min);
+      limitKind = 'skip';
+      limitHours = ws.eff;
+      skipSet = ws.set;
+      skipAvg = ws.avg;
+    } else if (skip) {
       final kHours = ((l.skipHours ?? rec.skipHours) * (x.holiday ? 2 : 1)).clamp(1, 24);
       final k = slotsFromHours(kHours, x.slotMinutes).clamp(1, day.length);
       final chosen = expensiveHours(day, k, maxRun: maxOff * (60 / x.slotMinutes));
@@ -1317,7 +1405,26 @@ HeatExplanation explainLoad(
   }
   if (!(l.tempControl && space && sensorState == 'ok' && !thermo)) {
     final hasDay = day != null;
-    if (template == 'skip_expensive' && l.priceLimit == null) {
+    if (pwTemplate) {
+      checks.add(
+        HeatCheck(
+          'pwskip',
+          !hasDay
+              ? 'unknown'
+              : const {'expensive', 'normal', 'preheat'}.contains(reason)
+              ? 'active'
+              : 'pass',
+          {
+            'price': price,
+            'limit': limit,
+            'n': limitHours,
+            'set': skipSet,
+            'avg': skipAvg,
+            'hit': reason == 'expensive',
+          },
+        ),
+      );
+    } else if (template == 'skip_expensive' && l.priceLimit == null) {
       checks.add(
         HeatCheck('skip', !hasDay ? 'unknown' : ((reason == 'expensive' || reason == 'normal') ? 'active' : 'pass'), {
           'price': price,
@@ -1406,6 +1513,8 @@ HeatExplanation explainLoad(
     limit: limit,
     limitKind: limitKind,
     limitHours: limitHours,
+    skipSet: skipSet,
+    skipAvg: skipAvg,
     nextAt: nextAt,
     nextOn: nextOn,
     nextAuto: nextAuto,

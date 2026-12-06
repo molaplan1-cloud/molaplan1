@@ -1618,6 +1618,10 @@
  "@s5c33c7b488": {
   "x-mt": true
  },
+ "s13aef3753d": "Precio y tiempo",
+ "@s13aef3753d": {
+  "x-mt": true
+ },
  "seaa748138e": "Por el clima",
  "@seaa748138e": {
   "x-mt": true
@@ -3475,6 +3479,10 @@
  "@s7d9757a025": {
   "x-mt": true
  },
+ "s41faf09ce0": "precio y tiempo, salta hasta {p0} horas más caras",
+ "@s41faf09ce0": {
+  "x-mt": true
+ },
  "s865988de99": "saltos {p0} horas más caras",
  "@s865988de99": {
   "x-mt": true
@@ -3531,6 +3539,10 @@
  "@s093677b5f1": {
   "x-mt": true
  },
+ "s10b7adeff4": "La bomba de calor tiene su propia temperatura ambiente. Pulse para utilizarla como sensor de temperatura del programa.",
+ "@s10b7adeff4": {
+  "x-mt": true
+ },
  "sf0446baa5c": "Sin un sensor, la calefacción sigue el calendario de precios. Pulse para elegir un sensor.",
  "@sf0446baa5c": {
   "x-mt": true
@@ -3541,10 +3553,6 @@
  },
  "sad8b69fca2": " está fuera de línea - el programa sigue funcionando allí por sí mismo",
  "@sad8b69fca2": {
-  "x-mt": true
- },
- "s7211f94f91": "Sigue: ",
- "@s7211f94f91": {
   "x-mt": true
  },
  "s7b25bc0874": "El dispositivo ya tiene un programa en otro puente.",
@@ -4012,16 +4020,17 @@
  "@s0ab7f9db7c": {
   "x-mt": true
  },
- "sda6d2b0dbe": "Una imagen todavía no se puede hacer desde la secuencia de vídeo. La computadora del puente casero necesita ffmpeg, o utilizar la aplicación Molaplan como el puente casero.",
- "@sda6d2b0dbe": {
+ "s5e3a60e6ea": ": {p1}",
+ "s8faad726ae": "Este dispositivo no tiene decodificador de vídeo, por lo que no se puede hacer ninguna foto. Instalar ffmpeg o utilizar la aplicación Molaplan.",
+ "@s8faad726ae": {
   "x-mt": true
  },
  "sb8cbbd3d99": "La cámara ({p0}) no responde de este dispositivo. Compruebe que este dispositivo está en la misma red que la cámara y que RTSP está en la cámara.",
  "@sb8cbbd3d99": {
   "x-mt": true
  },
- "s4a6a89a47e": "La cámara rechazó el nombre de usuario o contraseña (RTSP 401). Compruébalos en la configuración ONVIF/RTSP de la cámara.",
- "@s4a6a89a47e": {
+ "s2171bc4310": "Falta la contraseña de la cámara. Ingrese el nombre de usuario y contraseña de la cuenta de la cámara de nuevo.",
+ "@s2171bc4310": {
   "x-mt": true
  },
  "s5f36d79393": "La cámara no conoce esta dirección de vídeo (RTSP 404). Agregue la cámara de nuevo o escriba la dirección RTSP a mano.",
@@ -4729,6 +4738,10 @@
  "@se759c14061": {
   "x-mt": true
  },
+ "sba6bbd41e2": "Pasa las horas más caras del día, pero menos y en pausas más cortas en la helada, y precalentamientos antes de un hechizo costoso o frío. La protección de la helada y la temperatura mínima siempre vienen primero.",
+ "@sba6bbd41e2": {
+  "x-mt": true
+ },
  "s5cab118d44": "Precalentamientos antes de hechizos caros o fríos y ahorra en horas costosas. Las horas siguen el pronóstico.",
  "@s5cab118d44": {
   "x-mt": true
@@ -4856,6 +4869,10 @@
  },
  "sc6976fa352": "Notificaciones de calefacción",
  "@sc6976fa352": {
+  "x-mt": true
+ },
+ "s61c9dba0a4": "Notificaciones claras",
+ "@s61c9dba0a4": {
   "x-mt": true
  },
  "s1abda8b8f3": "El puente casero es demasiado viejo: actualizarlo (Molaplan 0.10.0).",
@@ -9219,6 +9236,106 @@
  "s6b2ed1dd31": "Terminó",
  "sa7e8a5c23b": "En curso o hora de fin desconocida",
  "s9909138be0": "Causa",
+ "sc00f10f36e": "Corre hacia adelante: {p0}",
+ "@sc00f10f36e": {
+  "x-mt": true
+ },
+ "scb7ddb233e": "Corre hacia: {p0} ({p1})",
+ "@scb7ddb233e": {
+  "x-mt": true
+ },
+ "sce115a77cb": "Se ejecuta: esta aplicación (sólo mientras está abierta)",
+ "@sce115a77cb": {
+  "x-mt": true
+ },
+ "s75ba077058": "Se ejecuta: la aplicación en {p0} (sólo mientras está abierta)",
+ "@s75ba077058": {
+  "x-mt": true
+ },
+ "s1fa8ccc873": "Sin corredor – el programa no está funcionando",
+ "@s1fa8ccc873": {
+  "x-mt": true
+ },
+ "s2adddcfbf4": "Sin corredor: {p0} no tiene puente de casa – el programa no está funcionando",
+ "@s2adddcfbf4": {
+  "x-mt": true
+ },
+ "s3fd2851276": "El corredor está en otro lugar ({p0}) que el dispositivo ({p1}), por lo que no puede llegar al dispositivo en su red local.",
+ "@s3fd2851276": {
+  "x-mt": true
+ },
+ "s9500aeb2b2": "{p0} no tiene puente de inicio. Elija a continuación quién dirige el programa.",
+ "@s9500aeb2b2": {
+  "x-mt": true
+ },
+ "s0d2e8cc54f": "El corredor no puede llegar al dispositivo. El corredor debe estar en la misma red que el dispositivo.",
+ "@s0d2e8cc54f": {
+  "x-mt": true
+ },
+ "s041bb1d1fd": "Quién dirige el programa",
+ "@s041bb1d1fd": {
+  "x-mt": true
+ },
+ "sda83720ac5": "El control sólo funciona mientras la aplicación está abierta en ese dispositivo. Cuando la aplicación está cerrada, el control se detiene. Un puente de inicio ejecuta el programa incluso con la aplicación cerrada.",
+ "@sda83720ac5": {
+  "x-mt": true
+ },
+ "s3e515c48e1": "Use el propio puente casero del lugar",
+ "@s3e515c48e1": {
+  "x-mt": true
+ },
+ "s93be16e101": "Runner cambió",
+ "@s93be16e101": {
+  "x-mt": true
+ },
+ "s3fd7f059a7": "Utilice este dispositivo como el puente casero para este lugar",
+ "@s3fd7f059a7": {
+  "x-mt": true
+ },
+ "s5a31965407": "Este dispositivo es ahora el puente casero de {p0}",
+ "@s5a31965407": {
+  "x-mt": true
+ },
+ "sfdb7fdc11b": "Este dispositivo está en {p0} ahora. Mantenlo en marcha con Molaplan. Otros dispositivos no necesitan ser emparejados de nuevo cuando usan la misma cuenta de Molaplan.",
+ "@sfdb7fdc11b": {
+  "x-mt": true
+ },
+ "sc1bce1dd52": "Presione esto en un dispositivo que siempre está en {p0}, en la misma red que el dispositivo. Otros dispositivos no necesitan ser emparejados de nuevo cuando usan la misma cuenta de Molaplan.",
+ "@sc1bce1dd52": {
+  "x-mt": true
+ },
+ "s791944a84c": "Abra Molaplan en un dispositivo siempre en {p0} y presione \"Use este dispositivo como el puente casero para este lugar\" en el programa allí.",
+ "@s791944a84c": {
+  "x-mt": true
+ },
+ "sb43eb0a034": "Corre en esta app",
+ "@sb43eb0a034": {
+  "x-mt": true
+ },
+ "s608fbe9729": "El programa se ejecuta en esta aplicación",
+ "@s608fbe9729": {
+  "x-mt": true
+ },
+ "sfae6d5fed1": "Sólo funciona mientras la aplicación está abierta en este dispositivo y el dispositivo está en la misma red que el dispositivo controlado.",
+ "@sfae6d5fed1": {
+  "x-mt": true
+ },
+ "s6046f41acd": "Nube: agregue el dispositivo a través de la nube del fabricante ({p0}) y elijalo como el dispositivo del programa. A través de la nube cualquier puente del hogar puede ejecutarlo.",
+ "@s6046f41acd": {
+  "x-mt": true
+ },
+ "sa280916b07": "Conexión de verificación",
+ "@sa280916b07": {
+  "x-mt": true
+ },
+ "s584d9a42f1": "El corredor alcanza el dispositivo.",
+ "@s584d9a42f1": {
+  "x-mt": true
+ },
+ "sf88d7cbe85": "El corredor no puede llegar al dispositivo: {p0}",
+ "@sf88d7cbe85": {
+  "x-mt": true
+ },
  "s489ed73bfa": "Armada (en casa)",
  "s1ba2cffb00": "Retardo de salida: armando",
  "s2b765e2c1f": "Retardo de entrada: introduce el PIN",
@@ -12098,8 +12215,8 @@
  "@s99ea566004": {
   "x-mt": true
  },
- "sb32685da2f": "Ponga el puente de inicio en la misma red que el dispositivo: abra Molaplan en un dispositivo siempre conectado en la red del dispositivo (por ejemplo, un PC o una tableta en casa) y seleccione Ajustes → Acceso remoto → Utilice este dispositivo como el puente de inicio. A continuación, emparejar su teléfono y PC con él de nuevo.",
- "@sb32685da2f": {
+ "s232f3ebc2c": "Dar el lugar del dispositivo su propio puente casero: abrir el programa y pulsar \"Use este dispositivo como el puente casero para este lugar\" en un dispositivo siempre en la misma red que el dispositivo (por ejemplo, un PC o tableta allí). El programa se mueve a él por sí mismo. Otros dispositivos en la misma cuenta de Molaplan no necesitan ser emparejados de nuevo.",
+ "@s232f3ebc2c": {
   "x-mt": true
  },
  "s22dde7740f": "O controlar el dispositivo a través de una conexión el puente puede llegar desde cualquier lugar (por ejemplo, la nube del fabricante, como Shelly Cloud).",
@@ -12282,6 +12399,10 @@
  "@s428ce35d71": {
   "x-mt": true
  },
+ "s78f79b2b93": "{p0}: now {p1} {p2} limit {p3} c",
+ "@s78f79b2b93": {
+  "x-mt": true
+ },
  "s6200d2086c": "No hay pronóstico",
  "@s6200d2086c": {
   "x-mt": true
@@ -12357,6 +12478,22 @@
  },
  "s6ab8f97950": "ON",
  "s509c668d7e": "OFF",
+ "s8e07e53c53": "el dispositivo no lo ha confirmado",
+ "@s8e07e53c53": {
+  "x-mt": true
+ },
+ "s14155a1ebb": "el corredor no puede llegar al dispositivo {p0}",
+ "@s14155a1ebb": {
+  "x-mt": true
+ },
+ "s65aa3a13e8": "el corredor está fuera de línea{p0}",
+ "@s65aa3a13e8": {
+  "x-mt": true
+ },
+ "s3dbc5735bc": "el dispositivo no lo confirmó: {p0}",
+ "@s3dbc5735bc": {
+  "x-mt": true
+ },
  "sfd2975e5c4": "ahora",
  "@sfd2975e5c4": {
   "x-mt": true
@@ -12369,8 +12506,8 @@
  "@s04780b98b7": {
   "x-mt": true
  },
- "s69b9359f3f": "Decisión: {p0} – el dispositivo no lo ha confirmado",
- "@s69b9359f3f": {
+ "s374480bb07": "Decisión: {p0} – {p1}",
+ "@s374480bb07": {
   "x-mt": true
  },
  "s5989e2e782": " (a {p0}, {p1})",
@@ -12627,6 +12764,30 @@
  },
  "sdba1212edb": "Los límites de seguridad (protección de residuos, temperatura mínima) están apagados, y la calefacción sigue el calendario de precios.",
  "@sdba1212edb": {
+  "x-mt": true
+ },
+ "sac38392407": "saltar el {p0} más caro h (sin pronóstico)",
+ "@sac38392407": {
+  "x-mt": true
+ },
+ "s4339bd1a84": "helada",
+ "@s4339bd1a84": {
+  "x-mt": true
+ },
+ "s5a7bfb2e2a": "clima frío",
+ "@s5a7bfb2e2a": {
+  "x-mt": true
+ },
+ "s6b4ceb4240": "nada saltó hoy ({p0} h set, {p1} {p2} previene)",
+ "@s6b4ceb4240": {
+  "x-mt": true
+ },
+ "sc089cfcea6": "saltando {p0} h ({p1} h set, {p2} {p3} reduce it)",
+ "@sc089cfcea6": {
+  "x-mt": true
+ },
+ "s12dfeaf1a0": "saltar el {p0} más caro h (ya sea {p1} no lo reduce)",
+ "@s12dfeaf1a0": {
   "x-mt": true
  },
  "s0a81072a1f": "Encuéntrelo en la lista de dispositivos de su router o en la aplicación del fabricante (información del dispositivo).",
@@ -14600,6 +14761,26 @@
  "@s625166a5a9": {
   "x-mt": true
  },
+ "sec1a9b4a22": "Falta la contraseña de la cámara. Ingrese el nombre de usuario de la cuenta de la cámara y contraseña en la configuración de la cámara de nuevo. ( probado.)",
+ "@sec1a9b4a22": {
+  "x-mt": true
+ },
+ "s1d9748f823": "La cámara no conoce esta dirección de vídeo (RTSP 404). Agregue la cámara de nuevo o escriba la dirección RTSP a mano. ( probado.)",
+ "@s1d9748f823": {
+  "x-mt": true
+ },
+ "sa43f26651e": " Instalar ffmpeg en el equipo de puentes de casa, o utilizar la aplicación Molaplan como puente de inicio.",
+ "@sa43f26651e": {
+  "x-mt": true
+ },
+ "sa1fc757f3d": "Una imagen no se puede hacer desde la secuencia de vídeo. ( probado.) Vea los detalles técnicos.",
+ "@sa1fc757f3d": {
+  "x-mt": true
+ },
+ "s0dca5d1716": " es demasiado viejo para el video de la cámara – actualizar el puente de inicio (v{p1} o más reciente).",
+ "@s0dca5d1716": {
+  "x-mt": true
+ },
  "s0185672be7": "El usuario de la cámara (generalmente admin) y la contraseña que se establece al activarla.",
  "@s0185672be7": {
   "x-mt": true
@@ -14962,6 +15143,46 @@
  },
  "s93cc7b53b6": "Una vista de luz fresca: calefacción, luces, calibres y el precio de la electricidad.",
  "@s93cc7b53b6": {
+  "x-mt": true
+ },
+ "see8614b256": "La cámara rechazó el login – comprobar el nombre de usuario y la contraseña (la cuenta de la cámara).",
+ "@see8614b256": {
+  "x-mt": true
+ },
+ "s3841848d29": "Pruebe el login de la cámara",
+ "@s3841848d29": {
+  "x-mt": true
+ },
+ "s1144a1c094": "La prueba hace que un intento de inicio de sesión a la cámara. No la presione muchas veces seguidamente: con un inicio de sesión incorrecto la cámara puede bloquear la cuenta por un tiempo.",
+ "@s1144a1c094": {
+  "x-mt": true
+ },
+ "s2341eba718": "Esto no es una cámara.",
+ "@s2341eba718": {
+  "x-mt": true
+ },
+ "s917253e69f": "La cámara no tiene dirección de vídeo (RTSP), por lo que el login no puede ser probado de esta manera.",
+ "@s917253e69f": {
+  "x-mt": true
+ },
+ "scad019c358": "Este dispositivo no puede ver la cámara directamente y ningún puente de inicio está conectado. Conecte el puente de inicio (Acceso remoto) e inténtelo de nuevo.",
+ "@scad019c358": {
+  "x-mt": true
+ },
+ "s4187ab91fe": "El puente casero no respondió a la prueba. Compruebe que el puente casero está encendido e inténtelo de nuevo.",
+ "@s4187ab91fe": {
+  "x-mt": true
+ },
+ "s5bca22e2a8": "La cámara ({p0}) no respondió desde este dispositivo. Compruebe la dirección y que este dispositivo está en la misma red que la cámara.",
+ "@s5bca22e2a8": {
+  "x-mt": true
+ },
+ "s34e45394e3": "La cámara rechazó el login – comprobar el nombre de usuario y la contraseña (la cuenta de la cámara). (probada.)",
+ "@s34e45394e3": {
+  "x-mt": true
+ },
+ "s021ac0fa29": " no puede llegar a la cámara ({p1}). Compruebe que la cámara está encendido y en la misma red que .",
+ "@s021ac0fa29": {
   "x-mt": true
  }
 }

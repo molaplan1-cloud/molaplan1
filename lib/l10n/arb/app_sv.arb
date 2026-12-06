@@ -1618,6 +1618,10 @@
  "@s5c33c7b488": {
   "x-mt": true
  },
+ "s13aef3753d": "Pris och väder",
+ "@s13aef3753d": {
+  "x-mt": true
+ },
  "seaa748138e": "Vid vädret",
  "@seaa748138e": {
   "x-mt": true
@@ -3478,6 +3482,10 @@
  "@s7d9757a025": {
   "x-mt": true
  },
+ "s41faf09ce0": "Pris och väder, hoppar upp till {p0} dyraste timmar",
+ "@s41faf09ce0": {
+  "x-mt": true
+ },
  "s865988de99": "hoppar över {p0} dyraste timmar",
  "@s865988de99": {
   "x-mt": true
@@ -3534,6 +3542,10 @@
  "@s093677b5f1": {
   "x-mt": true
  },
+ "s10b7adeff4": "Värmepumpen har sin egen rumstemperatur. Tryck för att använda den som programmets temperatursensor.",
+ "@s10b7adeff4": {
+  "x-mt": true
+ },
  "sf0446baa5c": "Utan en sensor följer uppvärmning prisschemat. Tryck för att välja en sensor.",
  "@sf0446baa5c": {
   "x-mt": true
@@ -3544,10 +3556,6 @@
  },
  "sad8b69fca2": " är offline - programmet fortsätter att springa där själv",
  "@sad8b69fca2": {
-  "x-mt": true
- },
- "s7211f94f91": "Runs on: ",
- "@s7211f94f91": {
   "x-mt": true
  },
  "s7b25bc0874": "Enheten har redan ett program på en annan bro.",
@@ -4012,16 +4020,17 @@
  "@s0ab7f9db7c": {
   "x-mt": true
  },
- "sda6d2b0dbe": "En stillbild kunde inte göras från videoströmmen. Hembrodatorn behöver ffmpeg, eller använd Molaplan-appen som hemmabron.",
- "@sda6d2b0dbe": {
+ "s5e3a60e6ea": ": {p1}",
+ "s8faad726ae": "Den här enheten har ingen video dekoder, så ingen bild kan göras. Installera ffmpeg eller använd Molaplan-appen.",
+ "@s8faad726ae": {
   "x-mt": true
  },
  "sb8cbbd3d99": "Kameran ({p0}) svarar inte från den här enheten. Kontrollera att den här enheten är på samma nätverk som kameran och att RTSP är på i kameran.",
  "@sb8cbbd3d99": {
   "x-mt": true
  },
- "s4a6a89a47e": "Kameran vägrade användarnamnet eller lösenordet (RTSP 401). Kontrollera dem i kamerans ONVIF/RTSP-inställningar.",
- "@s4a6a89a47e": {
+ "s2171bc4310": "Kameralösenordet saknas. Ange kamerakontoanvändarnamnet och lösenordet i kamerainställningarna igen.",
+ "@s2171bc4310": {
   "x-mt": true
  },
  "s5f36d79393": "Kameran känner inte till den här videoadressen (RTSP 404). Lägg till kameran igen eller skriv RTSP-adressen för hand.",
@@ -4723,6 +4732,10 @@
  "@se759c14061": {
   "x-mt": true
  },
+ "sba6bbd41e2": "Hoppa över de dyraste timmarna på dagen, men färre och kortare pauser i frost och pre-värm innan en dyr eller kall stavning. Frostskydd och minsta temperatur kommer alltid först.",
+ "@sba6bbd41e2": {
+  "x-mt": true
+ },
  "s5cab118d44": "Pre-heats före dyra eller kalla trollformler och sparar i dyra timmar. Timmarna följer prognosen.",
  "@s5cab118d44": {
   "x-mt": true
@@ -4850,6 +4863,10 @@
  },
  "sc6976fa352": "Uppvärmningsmeddelanden",
  "@sc6976fa352": {
+  "x-mt": true
+ },
+ "s61c9dba0a4": "Tydliga meddelanden",
+ "@s61c9dba0a4": {
   "x-mt": true
  },
  "s1abda8b8f3": "Hembron är för gammal: uppdatera den (Molaplan 0.10.0).",
@@ -9222,6 +9239,106 @@
  "s6b2ed1dd31": "Slutade",
  "sa7e8a5c23b": "Pågår eller sluttid okänd",
  "s9909138be0": "Orsak",
+ "sc00f10f36e": "Runs on: {p0}",
+ "@sc00f10f36e": {
+  "x-mt": true
+ },
+ "scb7ddb233e": "Runs on: {p0} ({p1})",
+ "@scb7ddb233e": {
+  "x-mt": true
+ },
+ "sce115a77cb": "Kör på: den här appen (endast när den är öppen)",
+ "@sce115a77cb": {
+  "x-mt": true
+ },
+ "s75ba077058": "Kör på: appen på {p0} (endast när den är öppen)",
+ "@s75ba077058": {
+  "x-mt": true
+ },
+ "s1fa8ccc873": "Ingen löpare – programmet körs inte",
+ "@s1fa8ccc873": {
+  "x-mt": true
+ },
+ "s2adddcfbf4": "Ingen löpare: {p0} har ingen hembro - programmet körs inte",
+ "@s2adddcfbf4": {
+  "x-mt": true
+ },
+ "s3fd2851276": "Löparen är på en annan plats ({p0}) än enheten ({p1}), så den kan inte nå enheten på sitt lokala nätverk.",
+ "@s3fd2851276": {
+  "x-mt": true
+ },
+ "s9500aeb2b2": "{p0} har ingen hembro. Välj nedan som kör programmet.",
+ "@s9500aeb2b2": {
+  "x-mt": true
+ },
+ "s0d2e8cc54f": "Löparen kan inte nå enheten. Löparen måste vara på samma nätverk som enheten.",
+ "@s0d2e8cc54f": {
+  "x-mt": true
+ },
+ "s041bb1d1fd": "Vem driver programmet",
+ "@s041bb1d1fd": {
+  "x-mt": true
+ },
+ "sda83720ac5": "Kontroll fungerar bara medan appen är öppen på den enheten. När appen är stängd stannar kontrollen. En hemmabro kör programmet även med appen stängd.",
+ "@sda83720ac5": {
+  "x-mt": true
+ },
+ "s3e515c48e1": "Använd platsens egen hembro",
+ "@s3e515c48e1": {
+  "x-mt": true
+ },
+ "s93be16e101": "Runner ändras",
+ "@s93be16e101": {
+  "x-mt": true
+ },
+ "s3fd7f059a7": "Använd den här enheten som hemmabron för denna plats",
+ "@s3fd7f059a7": {
+  "x-mt": true
+ },
+ "s5a31965407": "Denna enhet är nu hembron av {p0}",
+ "@s5a31965407": {
+  "x-mt": true
+ },
+ "sfdb7fdc11b": "Den här enheten är på {p0} nu. Håll den på med Molaplan körning. Andra enheter behöver inte paras igen när de använder samma Molaplan-konto.",
+ "@sfdb7fdc11b": {
+  "x-mt": true
+ },
+ "sc1bce1dd52": "Tryck på detta på en enhet som alltid finns på {p0}, på samma nätverk som enheten. Andra enheter behöver inte paras igen när de använder samma Molaplan-konto.",
+ "@sc1bce1dd52": {
+  "x-mt": true
+ },
+ "s791944a84c": "Öppna Molaplan på en alltid-på-enhet på {p0} och tryck på \"Använd den här enheten som hemmabron för denna plats\" på programmet där.",
+ "@s791944a84c": {
+  "x-mt": true
+ },
+ "sb43eb0a034": "Kör i denna app",
+ "@sb43eb0a034": {
+  "x-mt": true
+ },
+ "s608fbe9729": "Programmet körs i denna app",
+ "@s608fbe9729": {
+  "x-mt": true
+ },
+ "sfae6d5fed1": "Endast fungerar medan appen är öppen på den här enheten och enheten är på samma nätverk som den kontrollerade enheten.",
+ "@sfae6d5fed1": {
+  "x-mt": true
+ },
+ "s6046f41acd": "Moln: lägg till enheten genom tillverkarens moln ({p0}) och välj den som programenheten. Genom molnet kan alla hembroar köra den.",
+ "@s6046f41acd": {
+  "x-mt": true
+ },
+ "sa280916b07": "Kontrollera anslutning",
+ "@sa280916b07": {
+  "x-mt": true
+ },
+ "s584d9a42f1": "Löparen når enheten.",
+ "@s584d9a42f1": {
+  "x-mt": true
+ },
+ "sf88d7cbe85": "Löparen kan inte nå enheten: {p0}",
+ "@sf88d7cbe85": {
+  "x-mt": true
+ },
  "s489ed73bfa": "Larmat (hemma)",
  "s1ba2cffb00": "Utpasseringstid – larmet kopplas på",
  "s2b765e2c1f": "Inpasseringstid – ange PIN",
@@ -12110,8 +12227,8 @@
  "@s99ea566004": {
   "x-mt": true
  },
- "sb32685da2f": "Sätt hembron på samma nätverk som enheten: öppna Molaplan på en alltid-på-enhet i enhetens nätverk (t.ex. en dator eller surfplatta hemma) och välj Inställningar → Fjärråtkomst → Använd den här enheten som hemmabron. Sedan para din telefon och PC med den igen.",
- "@sb32685da2f": {
+ "s232f3ebc2c": "Ge enhetens plats sin egen hembro: öppna programmet och tryck på \"Använd den här enheten som hemmabron för den här platsen\" på en alltid-på-enhet på samma nätverk som enheten (t.ex. en dator eller surfplatta där). Programmet flyttar till det själv. Andra enheter på samma Molaplan-konto behöver inte paras igen.",
+ "@s232f3ebc2c": {
   "x-mt": true
  },
  "s22dde7740f": "Eller styra enheten genom en anslutning kan bron nå från var som helst (till exempel tillverkarens moln, som Shelly Cloud).",
@@ -12294,6 +12411,10 @@
  "@s428ce35d71": {
   "x-mt": true
  },
+ "s78f79b2b93": "{p0}: nu {p1} c/kWh {p2} gräns {p3} c",
+ "@s78f79b2b93": {
+  "x-mt": true
+ },
  "s6200d2086c": "Ingen prognos",
  "@s6200d2086c": {
   "x-mt": true
@@ -12369,6 +12490,22 @@
  },
  "s6ab8f97950": "ON",
  "s509c668d7e": "OFF",
+ "s8e07e53c53": "Enheten har inte bekräftat den",
+ "@s8e07e53c53": {
+  "x-mt": true
+ },
+ "s14155a1ebb": "Löparen kan inte nå enheten {p0}",
+ "@s14155a1ebb": {
+  "x-mt": true
+ },
+ "s65aa3a13e8": "Löparen är offline{p0}",
+ "@s65aa3a13e8": {
+  "x-mt": true
+ },
+ "s3dbc5735bc": "Enheten bekräftade inte det: {p0}",
+ "@s3dbc5735bc": {
+  "x-mt": true
+ },
  "sfd2975e5c4": "Just nu",
  "@sfd2975e5c4": {
   "x-mt": true
@@ -12381,8 +12518,8 @@
  "@s04780b98b7": {
   "x-mt": true
  },
- "s69b9359f3f": "Beslut: {p0} – enheten har inte bekräftat det",
- "@s69b9359f3f": {
+ "s374480bb07": "Beslut: {p0} - {p1}",
+ "@s374480bb07": {
   "x-mt": true
  },
  "s5989e2e782": " (vid {p0}, {p1})",
@@ -12639,6 +12776,30 @@
  },
  "sdba1212edb": "Säkerhetsgränserna (frostskydd, lägsta temperatur) är avstängda och uppvärmning följer prisschemat.",
  "@sdba1212edb": {
+  "x-mt": true
+ },
+ "sac38392407": "hoppa över {p0} dyraste h (ingen prognos)",
+ "@sac38392407": {
+  "x-mt": true
+ },
+ "s4339bd1a84": "frost",
+ "@s4339bd1a84": {
+  "x-mt": true
+ },
+ "s5a7bfb2e2a": "kallt väder",
+ "@s5a7bfb2e2a": {
+  "x-mt": true
+ },
+ "s6b4ceb4240": "Ingenting hoppade över idag ({p0} h set, {p1} {p2} förhindrar det)",
+ "@s6b4ceb4240": {
+  "x-mt": true
+ },
+ "sc089cfcea6": "skipping {p0} h ({p1} h set, {p2} {p3} minskar det)",
+ "@sc089cfcea6": {
+  "x-mt": true
+ },
+ "s12dfeaf1a0": "hoppa över {p0} dyraste h (väder {p1} inte minska det)",
+ "@s12dfeaf1a0": {
   "x-mt": true
  },
  "s0a81072a1f": "Hitta den i routerns enhetslista eller tillverkarens app (enhetsinformation). Reservera en fast IP för den.",
@@ -14612,6 +14773,26 @@
  "@s625166a5a9": {
   "x-mt": true
  },
+ "sec1a9b4a22": "Kameralösenordet saknas. Ange kamerakontoanvändarnamnet och lösenordet i kamerainställningarna igen. (test.)",
+ "@sec1a9b4a22": {
+  "x-mt": true
+ },
+ "s1d9748f823": "Kameran känner inte till den här videoadressen (RTSP 404). Lägg till kameran igen eller skriv RTSP-adressen för hand",
+ "@s1d9748f823": {
+  "x-mt": true
+ },
+ "sa43f26651e": " kan inte avkoda video. Installera ffmpeg på hembrodatorn, eller använd Molaplan-appen som hemmabron.",
+ "@sa43f26651e": {
+  "x-mt": true
+ },
+ "sa1fc757f3d": "En bild kunde inte göras från videoströmmen. (test.) Se de tekniska detaljerna.",
+ "@sa1fc757f3d": {
+  "x-mt": true
+ },
+ "s0dca5d1716": " är för gammal för kameravideo – uppdatera hembron (v{p1} eller nyare).",
+ "@s0dca5d1716": {
+  "x-mt": true
+ },
  "s0185672be7": "Kameraanvändaren (vanligtvis admin) och lösenordet du ställer in när du aktiverar det.",
  "@s0185672be7": {
   "x-mt": true
@@ -14974,6 +15155,46 @@
  },
  "s93cc7b53b6": "En ny ljusvy: uppvärmning, ljus, mätare och elpriset.",
  "@s93cc7b53b6": {
+  "x-mt": true
+ },
+ "see8614b256": "Kameran vägrade inloggningen – kontrollera användarnamn och lösenord (kamerakontot).",
+ "@see8614b256": {
+  "x-mt": true
+ },
+ "s3841848d29": "Testa kamerainloggningen",
+ "@s3841848d29": {
+  "x-mt": true
+ },
+ "s1144a1c094": "Testet gör ett inloggningsförsök till kameran. Tryck inte på det många gånger i rad: med fel inloggning kan kameran låsa kontot ett tag.",
+ "@s1144a1c094": {
+  "x-mt": true
+ },
+ "s2341eba718": "Detta är inte en kamera.",
+ "@s2341eba718": {
+  "x-mt": true
+ },
+ "s917253e69f": "Kameran har ingen video (RTSP) adress, så inloggningen kan inte testas på detta sätt.",
+ "@s917253e69f": {
+  "x-mt": true
+ },
+ "scad019c358": "Den här enheten kan inte se kameran direkt och ingen hembro är ansluten. Anslut hembron (Fjärråtkomst) och försök igen.",
+ "@scad019c358": {
+  "x-mt": true
+ },
+ "s4187ab91fe": "Hembron svarade inte på testet. Kontrollera att hembron är på och försök igen.",
+ "@s4187ab91fe": {
+  "x-mt": true
+ },
+ "s5bca22e2a8": "Kameran ({p0}) svarade inte på den här enheten. Kontrollera adressen och att den här enheten är på samma nätverk som kameran.",
+ "@s5bca22e2a8": {
+  "x-mt": true
+ },
+ "s34e45394e3": "Kameran vägrade inloggningen – kontrollera användarnamnet och lösenordet (kamerakontot)",
+ "@s34e45394e3": {
+  "x-mt": true
+ },
+ "s021ac0fa29": " kan inte nå kameran ({p1}). Kontrollera att kameran är på och på samma nätverk som .",
+ "@s021ac0fa29": {
   "x-mt": true
  }
 }

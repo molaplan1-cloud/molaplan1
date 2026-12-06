@@ -155,6 +155,9 @@ String heatDeviceName(AppState st, HeatLoad l) {
   return loadNameIn(st.config, l);
 }
 
+/// MPL-40: the runner's name for the decision text ("ajaja ei tavoita laitetta (name)").
+String heatRunnerNameOf(AppState st, HeatLoad l) => st.heatRunnerName(st.heatRunnerOf(l));
+
 /// t335u: does this device reach the relay while the home bridge cannot? True when the app knows it is
 /// on another network than the bridge, or has just reached the relay's connection itself.
 bool heatBridgeElsewhere(AppState st, HeatLoad l) {
@@ -208,7 +211,10 @@ Future<void> showHeatProblem(BuildContext context, AppState st, HeatLoad l, Heat
               err.why(x, elsewhere: elsewhere, subject: name),
               key: const ValueKey('heat-problem-why'),
             ),
-            if (e.stateNote(x) != null) ...[const SizedBox(height: 8), Text(e.stateNote(x)!)],
+            if (e.stateNote(x, runner: heatRunnerNameOf(st, l)) != null) ...[
+              const SizedBox(height: 8),
+              Text(e.stateNote(x, runner: heatRunnerNameOf(st, l))!),
+            ],
             const SizedBox(height: 12),
             Text(x.t('Mitä voit tehdä', 'What you can do'), style: Theme.of(d).textTheme.titleSmall),
             for (var i = 0; i < steps.length; i++)
@@ -273,6 +279,7 @@ String heatModeLabel(HeatText x, HeatExplanation e) {
   return switch (e.template) {
     'cheapest' => x.t('Halvimmat tunnit', 'Cheapest hours'),
     'skip_expensive' => x.t('Kalleimpien ohitus', 'Skip expensive'),
+    'price_weather' => x.t('Hinta ja sää', 'Price and weather'),
     _ => x.t('Sään mukaan', 'By the weather'),
   };
 }
@@ -474,9 +481,9 @@ class _HeatingTileState extends State<HeatingTile> {
             Flexible(child: _chip(context, heatModeIcon(e), heatModeLabel(x, e), color: color)),
           ],
         ),
-        if (e.stateNote(x) != null)
+        if (e.stateNote(x, runner: heatRunnerNameOf(st, l)) != null)
           Text(
-            e.stateNote(x)!,
+            e.stateNote(x, runner: heatRunnerNameOf(st, l))!,
             key: const ValueKey('heat-state-note'),
             style: text.labelSmall?.copyWith(color: cs.onSurfaceVariant),
             maxLines: 2,
@@ -785,9 +792,9 @@ class HeatSnapshot extends StatelessWidget {
               key: const ValueKey('heat-snapshot-state'),
               style: text.displaySmall?.copyWith(color: color, fontWeight: FontWeight.w800),
             ),
-            if (e.stateNote(x) != null)
+            if (e.stateNote(x, runner: heatRunnerNameOf(st, load)) != null)
               Text(
-                e.stateNote(x)!,
+                e.stateNote(x, runner: heatRunnerNameOf(st, load))!,
                 key: const ValueKey('heat-snapshot-note'),
                 style: text.bodySmall?.copyWith(color: cs.onSurfaceVariant),
               ),
