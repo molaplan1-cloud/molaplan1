@@ -13,6 +13,7 @@ import '../core/plat.dart';
 import '../drivers/driver.dart';
 import 'rtsp_auth.dart';
 import 'rtsp_play.dart';
+import 'rtsp_probe.dart' show rtspPreflight;
 
 /// Grabs one JPEG from [playUrl]; returns null when this grabber cannot (try the next one).
 typedef RtspStillGrabber = Future<Uint8List?> Function(String playUrl, Duration timeout);
@@ -26,6 +27,8 @@ class RtspStillException extends DriverException {
     this.passwordMissing = false,
     this.noDecoder = false,
     this.cooldownSeconds = 0,
+    this.emailUser = false,
+    this.lockSuspect = false,
   });
   final int status;
 
@@ -42,17 +45,70 @@ class RtspStillException extends DriverException {
   /// account after a few wrong tries); the seconds left of that pause.
   final int cooldownSeconds;
 
+  /// The user name looks like an e-mail address (a cloud login, not a camera account).
+  final bool emailUser;
+
+  /// The camera has refused this login more than once: it may have locked the account for a while
+  /// (Tapo-style cameras lock for roughly 30 minutes after repeated wrong logins).
+  final bool lockSuspect;
+
   /// The error text that crosses the relay (the bridge sends `toString()`): the plain message first
   /// (older apps read just that), then one machine-readable line and the technical lines. Contains
   /// no login.
   String wireText(String bridgeVersion) => [
     message,
     '$wireMarker status=$status; bridge=$bridgeVersion${passwordMissing ? '; nopw=1' : ''}${noDecoder ? '; nodecoder=1' : ''}'
-        '${cooldownSeconds > 0 ? '; cooldown=$cooldownSeconds' : ''}',
+        '${cooldownSeconds > 0 ? '; cooldown=$cooldownSeconds' : ''}${emailUser ? '; email=1' : ''}${lockSuspect ? '; lock=1' : ''}',
     for (final t in tech) 'tech: $t',
   ].join('\n');
 
   static const wireMarker = 'molaplan-rtsp:';
+}
+
+/// The result of one login check ([RtspStill.check]); no secrets inside.
+class RtspCheck {
+  const RtspCheck({
+    required this.status,
+    this.codec = '',
+    this.passwordMissing = false,
+    this.emailUser = false,
+    this.lockSuspect = false,
+    this.error = '',
+    this.tech = const [],
+    this.bridge = '',
+  });
+
+  /// Version of the bridge that made the check ('' = this device / not reported).
+  final String bridge;
+
+  /// RTSP status; 200 = the login works, 401 = refused, -1 = the camera did not answer.
+  final int status;
+  final String codec;
+  final bool passwordMissing, emailUser, lockSuspect;
+  final String error;
+  final List<String> tech;
+
+  Map<String, dynamic> toJson(String bridgeVersion) => {
+    'status': status,
+    'codec': codec,
+    'nopw': passwordMissing,
+    'email': emailUser,
+    'lock': lockSuspect,
+    'error': error,
+    'bridge': bridgeVersion,
+    'tech': tech,
+  };
+
+  static RtspCheck fromJson(Map<dynamic, dynamic> j) => RtspCheck(
+    status: (j['status'] as num?)?.toInt() ?? 0,
+    codec: '${j['codec'] ?? ''}',
+    passwordMissing: j['nopw'] == true,
+    emailUser: j['email'] == true,
+    lockSuspect: j['lock'] == true,
+    error: '${j['error'] ?? ''}',
+    bridge: '${j['bridge'] ?? ''}',
+    tech: [for (final t in (j['tech'] as List? ?? const [])) '$t'],
+  );
 }
 
 class RtspStill {
@@ -65,8 +121,14 @@ class RtspStill {
   /// Test hook: the clock of the pause after a refused login.
   static DateTime Function() clock = DateTime.now;
 
-  /// How long a camera is left alone after it refused the login of an address.
-  static Duration authPause = const Duration(minutes: 2);
+  /// How long a camera is left alone after it refused the login of an address: the first refusal
+  /// 2 minutes, the second 10, every later one 30 (about as long as a camera that locked the account
+  /// stays locked – asking sooner only prolongs it).
+  static List<Duration> authPauses = const [
+    Duration(minutes: 2),
+    Duration(minutes: 10),
+    Duration(minutes: 30),
+  ];
 
   /// How long a picture is shared by several requests for the same address (the home bridge serves
   /// every phone and PC that looks at the camera).
@@ -74,12 +136,21 @@ class RtspStill {
 
   // Keyed by a hash of the address (it holds the login; the map never leaves this process).
   static final _refused = <int, DateTime>{};
+  /// Refusals in a row per camera account (host, port, user name – not the password): the lock a
+  /// camera sets is on the account, whatever wrong password was tried.
+  static final _refusals = <String, int>{};
+  static String _acct(String url) {
+    final u = Uri.tryParse(url);
+    return '${u?.host}:${u != null && u.hasPort ? u.port : 554}|${RtspLogin.of(url).user}';
+  }
+
   static final _inflight = <int, Future<Uint8List>>{};
   static final _recent = <int, (DateTime, Uint8List)>{};
 
   /// Forgets the pause and the shared pictures (tests; a changed login is a new address anyway).
   static void reset() {
     _refused.clear();
+    _refusals.clear();
     _inflight.clear();
     _recent.clear();
   }
@@ -108,9 +179,13 @@ class RtspStill {
   static Future<Uint8List> grab(String url, {Duration timeout = const Duration(seconds: 20)}) async {
     if (Plat.isWeb) throw DriverException('RTSP still: a browser cannot reach the camera');
     final key = url.hashCode;
+    final acct = _acct(url);
     final since = _refused[key];
     if (since != null) {
-      final left = authPause - clock().difference(since);
+      final n = _refusals[acct] ?? 1;
+      final left =
+          authPauses[(n - 1).clamp(0, authPauses.length - 1)] -
+          clock().difference(since);
       if (left > Duration.zero) {
         final login = RtspLogin.of(url);
         throw RtspStillException(
@@ -118,6 +193,8 @@ class RtspStill {
           status: 401,
           passwordMissing: login.passwordMissing,
           cooldownSeconds: left.inSeconds + 1,
+          emailUser: login.userLooksLikeEmail,
+          lockSuspect: n >= 2,
           tech: [
             'RTSP DESCRIBE ${_shown(url)}: not asked again for ${left.inSeconds + 1} s – the camera refused this login a moment ago, and cameras lock an account after a few wrong tries',
             login.note,
@@ -133,13 +210,19 @@ class RtspStill {
         throw RtspStillException('RTSP still: the camera does not answer (${p.error})', status: -1, tech: t.tech);
       }
       if (p.status == 401) {
-        if (p.loginGiven && !p.passwordMissing) _refused[key] = clock();
+        var n = 0;
+        if (p.loginGiven && !p.passwordMissing) {
+          _refused[key] = clock();
+          n = _refusals[acct] = (_refusals[acct] ?? 0) + 1;
+        }
         throw RtspStillException(
           p.passwordMissing || !p.loginGiven
               ? 'RTSP still: no camera password is stored for this camera (RTSP 401)'
               : 'RTSP still: the camera refused the login (RTSP 401)',
           status: 401,
           passwordMissing: p.passwordMissing || !p.loginGiven,
+          emailUser: p.emailUser,
+          lockSuspect: n >= 2,
           tech: t.tech,
         );
       }
@@ -150,6 +233,7 @@ class RtspStill {
           tech: t.tech,
         );
       }
+      _refusals.remove(acct);
       final why = <String>[];
       for (final g in [...grabbers, ffmpegOverride ?? ffmpegGrabber]) {
         try {
@@ -168,6 +252,37 @@ class RtspStill {
     } finally {
       await t.close();
     }
+  }
+
+  /// One DESCRIBE for "Testaa kameran tunnukset": never throws, ignores the pause (the user asked
+  /// for exactly this one try) but counts a refusal like any other.
+  static Future<RtspCheck> check(
+    String url, {
+    Duration timeout = const Duration(seconds: 6),
+  }) async {
+    final key = url.hashCode;
+    final acct = _acct(url);
+    final login = RtspLogin.of(url);
+    final pre = await rtspPreflight(url, timeout: timeout);
+    var refusals = _refusals[acct] ?? 0;
+    if (pre.status == 401 && pre.loginGiven && !pre.passwordMissing) {
+      _refused[key] = clock();
+      refusals = _refusals[acct] = refusals + 1;
+    } else if (pre.status == 200) {
+      _refusals.remove(acct);
+      _refused.remove(key);
+      refusals = 0;
+    }
+    return RtspCheck(
+      status: pre.status,
+      codec: pre.codec,
+      passwordMissing:
+          pre.passwordMissing || (pre.status == 401 && !pre.loginGiven),
+      emailUser: login.userLooksLikeEmail,
+      lockSuspect: pre.status == 401 && refusals >= 2,
+      error: pre.error,
+      tech: pre.tech,
+    );
   }
 
   static String _shown(String url) {

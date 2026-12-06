@@ -12,6 +12,7 @@ import 'account_nudge.dart';
 import 'channel_repair.dart';
 import 'tile_route_badge.dart';
 import 'place_status.dart';
+import '../devices/rtsp_route.dart' show CameraLoginResult;
 import '../state/app_state.dart';
 import '../state/place_locator.dart';
 import 'app_scope.dart';
@@ -333,6 +334,24 @@ class _ConnectionEditorState extends State<ConnectionEditor> {
     if (c.type == 'homeassistant') syncHaFieldsFromSettings(values);
   }
 
+  bool _credTesting = false;
+  CameraLoginResult? _credResult;
+
+  /// One RTSP login check of the camera as typed in the form (this device or the home bridge).
+  Future<void> _testCameraLogin() async {
+    final st = AppScope.read(context);
+    setState(() {
+      _credTesting = true;
+      _credResult = null;
+    });
+    final r = await st.testCameraLogin(_build());
+    if (!mounted) return;
+    setState(() {
+      _credTesting = false;
+      _credResult = r;
+    });
+  }
+
   ConnectionConfig _build() {
     final d = descriptorFor(c.type);
     final secretKeys = d.secretKeys;
@@ -618,6 +637,25 @@ class _ConnectionEditorState extends State<ConnectionEditor> {
                         : const Icon(Icons.network_check),
                     label: Text(tx(context, 'Testaa yhteys', 'Test connection')),
                   ),
+                  if (c.type == 'camera')
+                    OutlinedButton.icon(
+                      key: const ValueKey('camera-login-test'),
+                      onPressed: _credTesting ? null : _testCameraLogin,
+                      icon: _credTesting
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.key_outlined),
+                      label: Text(
+                        tx(
+                          context,
+                          'Testaa kameran tunnukset',
+                          'Test the camera login',
+                        ),
+                      ),
+                    ),
                   if (c.type == 'modbus')
                     OutlinedButton.icon(
                       key: const ValueKey('modbus-scan'),
@@ -699,6 +737,85 @@ class _ConnectionEditorState extends State<ConnectionEditor> {
                 Padding(
                   padding: const EdgeInsets.only(top: 12),
                   child: SuccessBox(text: _releaseNote!),
+                ),
+              if (c.type == 'camera')
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    tx(
+                      context,
+                      'Testi tekee yhden kirjautumisyrityksen kameraan. Älä paina sitä monta kertaa peräkkäin: väärillä tunnuksilla kamera voi lukita tilin hetkeksi.',
+                      'The test makes one login attempt to the camera. Do not press it many times in a row: with a wrong login the camera may lock the account for a while.',
+                    ),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
+              if (_credResult != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Column(
+                    key: const ValueKey('camera-login-result'),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (_credResult!.ok)
+                        SuccessBox(
+                          text: tx(context, _credResult!.fi, _credResult!.en),
+                        )
+                      else
+                        Material(
+                          color: Theme.of(context).colorScheme.errorContainer,
+                          borderRadius: BorderRadius.circular(14),
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Icon(
+                                  Icons.error_outline,
+                                  color: Theme.of(context).colorScheme.onErrorContainer,
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Text(
+                                    tx(context, _credResult!.fi, _credResult!.en),
+                                    style: TextStyle(
+                                      color: Theme.of(context).colorScheme.onErrorContainer,
+                                      fontSize: 15.5,
+                                      height: 1.35,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      if (_credResult!.tech.isNotEmpty)
+                        Theme(
+                          data: Theme.of(context)
+                              .copyWith(dividerColor: Colors.transparent),
+                          child: ExpansionTile(
+                            tilePadding: EdgeInsets.zero,
+                            title: Text(
+                              tx(
+                                context,
+                                'Tekniset tiedot',
+                                'Technical details',
+                              ),
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                            children: [
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: SelectableText(
+                                  _credResult!.tech.join('\n'),
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               if (_result != null)
                 Padding(

@@ -184,6 +184,10 @@ class RemoteExecutor {
           // t331ua0: a camera with no snapshot address: one frame of its RTSP stream.
           final u = d.rtspUrl(sub: true, stream: (spec['stream'] as num?)?.toInt() ?? 0);
           if (u == null) throw DriverException('No RTSP address');
+          if (spec['check'] == true) {
+            // "Testaa kameran tunnukset": exactly one DESCRIBE, answered with a small summary (no picture).
+            return (await RtspStill.check(u)).toJson(appVersion);
+          }
           try {
             bytes = await RtspStill.grabShared(u);
           } on RtspStillException catch (e) {
@@ -196,6 +200,8 @@ class RemoteExecutor {
               passwordMissing: e.passwordMissing,
               noDecoder: e.noDecoder,
               cooldownSeconds: e.cooldownSeconds,
+              emailUser: e.emailUser,
+              lockSuspect: e.lockSuspect,
             );
           }
         } else {

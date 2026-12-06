@@ -74,7 +74,10 @@ Future<Uint8List?> _mediaKitGrab(String url, Duration timeout) async {
 enum RtspFailKind { unreachable, login, notFound, noVideo, codec }
 
 class RtspFailure {
-  const RtspFailure(this.kind, this.status, this.error, this.tech, {this.codec = '', this.passwordMissing = false});
+  const RtspFailure(this.kind, this.status, this.error, this.tech, {this.codec = '', this.passwordMissing = false, this.emailUser = false, this.lockSuspect = false});
+
+  /// The user name looks like an e-mail address; the camera may have locked the account.
+  final bool emailUser, lockSuspect;
 
   /// The address had a user name but no password.
   final bool passwordMissing;
@@ -277,7 +280,7 @@ class _RtspViewState extends State<RtspView> {
         if (_tried.length > 1) 'tried paths: ${_tried.join(' then ')}',
         if (e.isNotEmpty) 'player error: ${_mask(e)}',
         ..._playerLog.map((l) => 'player log: $l'),
-      ], codec: codec, passwordMissing: (pre?.passwordMissing ?? false) || (pre != null && pre.status == 401 && !pre.loginGiven)),
+      ], codec: codec, passwordMissing: (pre?.passwordMissing ?? false) || (pre != null && pre.status == 401 && !pre.loginGiven), emailUser: pre?.emailUser ?? false),
     );
   }
 

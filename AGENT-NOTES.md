@@ -341,3 +341,8 @@ v0.20.24 (t335u–t337u, R599, R660–R664, R670–R677, R680–R687): energy fl
 ## v0.20.73 (MPL-39, R787) – camera video through a home bridge
 - `lib/devices/rtsp_auth.dart` (RtspLogin, rtspUrlWithLogin: percent-encoded login, `user@host` = password missing), `rtsp_probe.dart` rtspDescribeDetail (Digest/Basic/stale/reconnect, wrong password tried once), `rtsp_still.dart` (refused-login pause `authPause`, `grabShared`, `RtspStillException.wireText`), `rtsp_route.dart` (decideCameraRoute, RtspBridgeFailure.parse, plain texts, bridge label/version rules). Bridge answer format: `RTSP still: …\nmolaplan-rtsp: status=401; bridge=0.20.73; …\ntech: …` (never a login).
 - `AppState.cameraRouteFor` uses the place locator; `CameraView` skips the direct attempt when away and calls `rtspStills(viaBridge: true)`. Tests: test/rtsp_bridge_mpl39_test.dart, test/camera_away_mpl39_test.dart.
+
+## v0.20.74 (MPL-39 follow-up, R788) – camera login test and diagnostics
+- Digest audit found no bug (RFC 2617 + Python-computed Tapo vector + recorded Tapo 401 replay in test/rtsp_digest_audit_mpl39_test.dart). `RtspStill.authPauses` 2/10/30 min, refusal count per account (host, port, user), `lock=1` / `email=1` in the bridge marker line, `rtspOfferedNote`, `RtspLogin.note` (lengths only), `rtspLoginHints`.
+- "Testaa kameran tunnukset": `ConnectionEditor` → `AppState.testCameraLogin` → `RoutedCameraDriver.checkLogin` (this device: `RtspStill.check`; bridge: `snapshot` op with `spec.check = true`, answered with `RtspCheck.toJson`). A bridge older than v0.20.74 answers with a picture / its old failure text. Bridge updates are manual (Etäkäyttö › Omat kotisillat › Päivitä) unless "Päivitä automaattisesti" is on (checked every 6 h).
+

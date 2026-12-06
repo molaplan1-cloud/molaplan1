@@ -47,13 +47,15 @@ import 'auto_driver.dart';
 import 'automation_state.dart';
 import '../version.dart';
 import 'bridge_service.dart';
+import '../devices/rtsp_auth.dart' show RtspLogin;
 import '../devices/rtsp_route.dart';
 import 'net_health.dart';
 import 'place_locator.dart';
 import '../core/discovery.dart' show nativeNetInfo;
 import '../devices/identify.dart' show desktopGateway;
 import '../devices/provider.dart' show settingsTalkHost;
-import '../remote/router.dart' show LiveRoute;
+import '../remote/route_blame.dart' show bridgeAppVersion;
+import '../remote/router.dart' show LiveRoute, RoutedCameraDriver;
 import 'remote_state.dart';
 import '../sharing/share_api.dart';
 import '../sharing/share_state.dart';
@@ -2239,6 +2241,136 @@ class AppState extends ChangeNotifier implements SyncHost {
       unreachableRecently: unreachableRecently,
       rtspSupported: rtspSupported,
     );
+  }
+
+  /// MPL-39 follow-up: "Testaa kameran tunnukset". One RTSP DESCRIBE with the login of [c] (as typed
+  /// in the form), made by this device or – when the camera is in another place – by the camera's
+  /// home bridge. Never throws; the answer is plain text. One try only: cameras lock the account
+  /// after repeated wrong logins.
+  Future<CameraLoginResult> testCameraLogin(ConnectionConfig c) async {
+    final d = remote.router.wrap(c);
+    try {
+      if (d is! RoutedCameraDriver) {
+        return const CameraLoginResult(
+          ok: false,
+          fi: 'Tämä ei ole kamera.',
+          en: 'This is not a camera.',
+        );
+      }
+      final url = d.rtspUrl(sub: true);
+      if (url == null) {
+        return const CameraLoginResult(
+          ok: false,
+          fi: 'Kameralle ei ole videon (RTSP) osoitetta, joten tunnuksia ei voi testata tällä tavalla.',
+          en: 'The camera has no video (RTSP) address, so the login cannot be tested this way.',
+        );
+      }
+      final host = Uri.tryParse(url)?.host ?? '';
+      final decision = cameraRouteFor(c);
+      final viaBridge = decision.viaBridge || Plat.isWeb;
+      final home = c.settings['bridgeHome'];
+      final homeId = home is String && home.isNotEmpty ? home : null;
+      final tech = <String>[decision.reason, RtspLogin.of(url).note];
+      if (viaBridge &&
+          !(remote.router.enabled ||
+              (homeId != null && remote.router.callHome != null))) {
+        return CameraLoginResult(
+          ok: false,
+          fi: 'Tältä laitteelta ei näe kameraa suoraan eikä kotisiltaa ole yhdistetty. Yhdistä kotisilta (Etäkäyttö) ja yritä uudelleen.',
+          en: "This device cannot see the camera directly and no home bridge is connected. Connect the home bridge (Remote access) and try again.",
+          tech: tech,
+        );
+      }
+      final bridgeName = bridgeNameOf(homeId);
+      try {
+        final r = await d
+            .checkLogin(viaBridge: viaBridge)
+            .timeout(Duration(seconds: viaBridge ? 25 : 10));
+        String? ver = r.bridge.isEmpty ? null : r.bridge;
+        if (viaBridge && ver == null && r.status != 0) {
+          ver = await bridgeAppVersion(remote.router, bridgeHome: homeId);
+        }
+        final f = RtspBridgeFailure(
+          status: r.status,
+          bridgeVersion: r.bridge,
+          passwordMissing: r.passwordMissing,
+          emailUser: r.emailUser,
+          lockSuspect: r.lockSuspect,
+        );
+        final t = cameraLoginTestText(
+          f,
+          host: host,
+          codec: r.codec,
+          local: !viaBridge,
+          bridgeName: bridgeName,
+          version: ver,
+        );
+        return CameraLoginResult(
+          ok: t.ok,
+          fi: t.fi,
+          en: t.en,
+          tech: [
+            ...tech,
+            if (viaBridge)
+              bridgeLabel(fi: false, name: bridgeName, version: ver),
+            ...r.tech,
+          ],
+        );
+      } catch (e) {
+        if (viaBridge) {
+          final fail = RtspBridgeFailure.parse(e);
+          if (fail != null) {
+            // A bridge older than v0.20.74 answered with its own failure text.
+            String? ver = fail.bridgeVersion.isEmpty
+                ? null
+                : fail.bridgeVersion;
+            ver ??= await bridgeAppVersion(remote.router, bridgeHome: homeId);
+            final (fi, en) = rtspBridgeFailureText(
+              fail,
+              host: host,
+              bridgeName: bridgeName,
+              version: ver,
+            );
+            return CameraLoginResult(
+              ok: false,
+              fi: fi,
+              en: en,
+              tech: [...tech, ...fail.tech],
+            );
+          }
+          if (e is RemoteDeviceError) {
+            final ver = await bridgeAppVersion(
+              remote.router,
+              bridgeHome: homeId,
+            );
+            if (bridgeOlderThan(ver, rtspBridgeMinVersion)) {
+              final (fi, en) = rtspBridgeTooOldText(
+                bridgeName: bridgeName,
+                version: ver,
+              );
+              return CameraLoginResult(ok: false, fi: fi, en: en, tech: tech);
+            }
+          }
+          return CameraLoginResult(
+            ok: false,
+            fi: 'Kotisilta ei vastannut testiin. Tarkista, että kotisilta on päällä, ja yritä uudelleen.',
+            en: 'The home bridge did not answer the test. Check that the home bridge is on and try again.',
+            tech: [
+              ...tech,
+              'bridge: ${e.toString().replaceAll(RegExp(r'rtsp://[^@\s/]*@'), 'rtsp://')}',
+            ],
+          );
+        }
+        return CameraLoginResult(
+          ok: false,
+          fi: 'Kamera ($host) ei vastannut tältä laitteelta. Tarkista osoite ja että laite on samassa verkossa kuin kamera.',
+          en: 'The camera ($host) did not answer from this device. Check the address and that this device is on the same network as the camera.',
+          tech: [...tech, 'check: ${e.runtimeType}'],
+        );
+      }
+    } finally {
+      unawaited(d.dispose());
+    }
   }
 
   BridgeWhere _bridgeWhereHome(String home, String? placeId) {

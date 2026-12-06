@@ -4,6 +4,8 @@ library;
 
 import 'dart:convert';
 
+import '../drivers/digest_auth.dart';
+
 /// The login inside an RTSP address (percent-decoded). Both parts are empty when there is none.
 /// Never throws: a malformed percent sequence in the password is kept as typed.
 class RtspLogin {
@@ -26,12 +28,17 @@ class RtspLogin {
   /// `Basic base64(user:pass)`.
   String get basicHeaderValue => 'Basic ${_b64(user, password)}';
 
-  /// Secret-free description for "Tekniset tiedot": never the user name or the password.
+  /// The user name looks like an e-mail address (a cloud-account login, not a camera account).
+  bool get userLooksLikeEmail => RegExp(r'^[^@\s]+@[^@\s]+$').hasMatch(user);
+
+  /// Secret-free description for "Tekniset tiedot": the lengths only, never the user name or the
+  /// password themselves.
   String get note => isEmpty
       ? 'login: none in the address'
       : passwordMissing
-      ? 'login: user name only, no password stored on the device that made the request'
-      : 'login: user name and password present';
+      ? 'login: user name ${user.runes.length} characters, no password stored on the device that made the request'
+      : 'login: user name ${user.runes.length} characters${userLooksLikeEmail ? ' (looks like an e-mail address)' : ''}, '
+            'password ${password.runes.length} characters';
 
   static String _b64(String u, String p) => base64Encode(utf8.encode('$u:$p'));
 
@@ -73,4 +80,40 @@ String rtspUrlNoLogin(String url) {
   final u = Uri.tryParse(url);
   if (u == null) return url.replaceAll(RegExp(r'rtsp://[^@\s/]*@'), 'rtsp://');
   return u.replace(userInfo: '').toString().replaceFirst('rtsp://@', 'rtsp://');
+}
+
+/// What a camera's `WWW-Authenticate` header(s) offer, without anything secret:
+/// `Basic (realm "X"), Digest (realm "X", algorithm MD5 (default), qop none)`. Empty when nothing
+/// is offered.
+String rtspOfferedNote(String? header) {
+  if (header == null || header.trim().isEmpty) return '';
+  final parts = <String>[];
+  final starts = RegExp(
+    r'(?:^|,\s*)(Basic|Digest|Negotiate|Bearer|NTLM)\s',
+    caseSensitive: false,
+  ).allMatches(header).toList();
+  for (var i = 0; i < starts.length; i++) {
+    final scheme = starts[i].group(1)!;
+    final from = starts[i].end;
+    final to = i + 1 < starts.length ? starts[i + 1].start : header.length;
+    final seg = header.substring(from, to);
+    final realm = RegExp(
+      r'realm\s*=\s*"([^"]*)"',
+      caseSensitive: false,
+    ).firstMatch(seg)?.group(1);
+    final realmText = realm == null ? '' : 'realm "$realm"';
+    if (scheme.toLowerCase() == 'digest') {
+      final ch = DigestChallenge.parse('Digest $seg');
+      final alg = ch?.params['algorithm'];
+      final qop = ch?.params['qop'];
+      parts.add(
+        'Digest (${[realmText, 'algorithm ${alg ?? 'MD5 (default)'}', 'qop ${qop == null || qop.isEmpty ? 'none' : qop}', if ((ch?.params['stale'] ?? '').toLowerCase() == 'true') 'stale'].where((x) => x.isNotEmpty).join(', ')})',
+      );
+    } else {
+      parts.add(
+        '${scheme[0].toUpperCase()}${scheme.substring(1).toLowerCase()}${realmText.isEmpty ? '' : ' ($realmText)'}',
+      );
+    }
+  }
+  return parts.join(', ');
 }

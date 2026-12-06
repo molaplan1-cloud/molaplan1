@@ -3,6 +3,7 @@
 // tried directly, and a refused login is explained in plain Finnish with the bridge and its version.
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,6 +17,7 @@ import 'package:molaplan/state/net_health.dart';
 import 'package:molaplan/state/stores.dart';
 import 'package:molaplan/ui/app_scope.dart';
 import 'package:molaplan/ui/camera_view.dart';
+import 'package:molaplan/ui/connections_page.dart';
 import 'package:molaplan/ui/rtsp_view.dart' as rv;
 import 'package:molaplan/ui/theme.dart';
 
@@ -34,6 +36,7 @@ class _Client extends RemoteClient {
       );
   final FutureOr<Object?> Function(String op) handler;
   final calls = <String>[];
+  final specs = <Map<String, dynamic>?>[];
   @override
   Future<Object?> call(
     String op, {
@@ -43,6 +46,7 @@ class _Client extends RemoteClient {
     Duration? timeout,
   }) async {
     calls.add(op);
+    specs.add(spec);
     return handler(op);
   }
 }
@@ -159,6 +163,83 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('route: through the home bridge'), findsOneWidget);
     expect(find.textContaining('rtsp://'), findsNothing);
+    st.dispose();
+  });
+
+  Future<void> openEditor(WidgetTester tester, AppState st, ConnectionConfig conn) async {
+    tester.view.physicalSize = const Size(1000, 2600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      AppScope(
+        state: st,
+        child: MaterialApp(
+          theme: molaplanTheme(),
+          home: Scaffold(body: ConnectionEditor(initial: conn, isNew: false)),
+        ),
+      ),
+    );
+    await tester.pump();
+  }
+
+  Future<void> pressTest(WidgetTester tester) async {
+    final b = find.byKey(const ValueKey('camera-login-test'));
+    await tester.ensureVisible(b);
+    await tester.tap(b);
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+    await tester.pump();
+  }
+
+  testWidgets('Testaa kameran tunnukset: away, the bridge makes one check; ok → plain "Tunnukset kelpaavat"', (tester) async {
+    final (st, conn, _, client, cam) = await _setup(
+      bridge: (op) {
+        if (op == 'ping') return {'v': 1, 'app': '0.20.74'};
+        return {'status': 200, 'codec': 'H264', 'bridge': '0.20.74', 'tech': ['bridge: RTSP DESCRIBE 192.168.1.35:554/stream2: 200']};
+      },
+    );
+    addTearDown(cam.close);
+    var direct = 0;
+    cam.listen((_) => direct++);
+    await openEditor(tester, st, conn);
+    expect(find.text('Testaa kameran tunnukset'), findsOneWidget);
+    await pressTest(tester);
+    expect(find.textContaining('Tunnukset kelpaavat'), findsOneWidget);
+    expect(find.textContaining('Kotisilta "Kaukainen" (v0.20.74)'), findsOneWidget);
+    expect(client.calls.where((c) => c == 'snapshot').length, 1); // exactly one try
+    expect(client.specs.firstWhere((s) => s?['check'] == true)!['mode'], 'rtsp');
+    expect(direct, 0);
+    st.dispose();
+  });
+
+  testWidgets('Testaa kameran tunnukset: refused login via the bridge, with lock and e-mail hints', (tester) async {
+    final (st, conn, _, _, cam) = await _setup(
+      bridge: (op) {
+        if (op == 'ping') return {'v': 1, 'app': '0.20.74'};
+        return {'status': 401, 'email': true, 'lock': true, 'bridge': '0.20.74', 'tech': ['bridge: camera offered: Digest (realm "x")']};
+      },
+    );
+    addTearDown(cam.close);
+    conn.settings['username'] = 'someone@example.com';
+    await openEditor(tester, st, conn);
+    await pressTest(tester);
+    expect(find.textContaining('Kamera hylkäsi tunnukset'), findsOneWidget);
+    expect(find.textContaining('Käyttäjätunnus näyttää sähköpostilta'), findsOneWidget);
+    expect(find.textContaining('odota noin 30 min'), findsOneWidget);
+    await tester.tap(find.text('Tekniset tiedot'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('camera offered: Digest (realm "x")'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'rtsp://[^/ ]*@')), findsNothing);
+    st.dispose();
+  });
+
+  testWidgets('Testaa kameran tunnukset: a bridge older than v0.20.74 answers with a picture → works', (tester) async {
+    final (st, conn, _, _, cam) = await _setup(
+      bridge: (op) => op == 'ping' ? {'v': 1, 'app': '0.20.73'} : Uint8List.fromList([0xff, 0xd8, 0xff, 0xd9]),
+    );
+    addTearDown(cam.close);
+    await openEditor(tester, st, conn);
+    await pressTest(tester);
+    expect(find.textContaining('Tunnukset kelpaavat'), findsOneWidget);
     st.dispose();
   });
 }

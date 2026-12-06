@@ -601,6 +601,33 @@ class RoutedCameraDriver extends CameraDriver {
 
   bool get _hasHomeRoute => _bridgeHome != null && router.callHome != null;
 
+  /// "Testaa kameran tunnukset": exactly one RTSP DESCRIBE with the stored login – made by this
+  /// device, or by the camera's home bridge when [viaBridge]. Throws when the bridge cannot be reached.
+  /// A bridge older than v0.20.74 does not know the check and answers with a picture (or a failure):
+  /// a picture counts as "login works".
+  Future<RtspCheck> checkLogin({bool viaBridge = false, int stream = 0}) async {
+    final u = rtspUrl(sub: true, stream: stream);
+    if (u == null) throw DriverException('No RTSP address');
+    if (!viaBridge) return RtspStill.check(u);
+    final v = await router.viaRemote<Object?>(
+      (c) => c.call(
+        'snapshot',
+        conn: _c,
+        spec: {'mode': 'rtsp', 'stream': stream, 'check': true},
+        timeout: const Duration(seconds: 20),
+      ),
+      bridgeHome: _bridgeHome,
+      key: config.id,
+    );
+    if (v is Map) return RtspCheck.fromJson(v);
+    return const RtspCheck(
+      status: 200,
+      tech: [
+        'bridge: a picture came back (bridge older than v0.20.74, no detailed check)',
+      ],
+    );
+  }
+
   /// The camera lives on the home bridge's network (found or typed there): never probe it
   /// from this device, even if the app's "away" state is still unknown.
   bool get _forceRemote =>

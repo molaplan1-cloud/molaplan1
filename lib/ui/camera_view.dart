@@ -233,6 +233,8 @@ class _CameraViewState extends State<CameraView> {
             '',
             const [],
             passwordMissing: e.passwordMissing,
+            emailUser: e.emailUser,
+            lockSuspect: e.lockSuspect,
           ),
           host,
         );
@@ -274,10 +276,14 @@ class _CameraViewState extends State<CameraView> {
             'The camera password is missing. Enter the camera account username and password in the camera settings again.',
           );
         }
+        final hints = rtspLoginHints(
+          emailUser: f.emailUser,
+          lockSuspect: f.lockSuspect,
+        );
         return tx(
           context,
-          'Kamera hylkäsi tunnukset – tarkista käyttäjätunnus ja salasana (kameratili).',
-          'The camera refused the login – check the username and password (the camera account).',
+          'Kamera hylkäsi tunnukset – tarkista käyttäjätunnus ja salasana (kameratili).${hints.$1}',
+          'The camera refused the login – check the username and password (the camera account).${hints.$2}',
         );
       case RtspFailKind.notFound:
         return tx(

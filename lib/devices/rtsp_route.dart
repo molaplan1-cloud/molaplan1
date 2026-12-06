@@ -11,7 +11,7 @@ const rtspBridgeMinVersion = '0.20.16';
 
 /// First bridge version that sends back its own version with an RTSP failure, answers a login
 /// challenge as described in [rtspDescribeDetail] and leaves a camera alone after a refused login.
-const rtspBridgeCurrentVersion = '0.20.73';
+const rtspBridgeCurrentVersion = '0.20.74';
 
 enum CameraRtspRoute { direct, bridge }
 
@@ -85,8 +85,16 @@ class RtspBridgeFailure {
     this.passwordMissing = false,
     this.noDecoder = false,
     this.cooldownSeconds = 0,
+    this.emailUser = false,
+    this.lockSuspect = false,
     this.tech = const [],
   });
+
+  /// The user name looks like an e-mail address (a cloud login, not a camera account).
+  final bool emailUser;
+
+  /// The camera refused this login more than once: it may have locked the account for a while.
+  final bool lockSuspect;
 
   /// RTSP status of the bridge's check: 401 login refused, 404 no such address, -1 camera did not
   /// answer the bridge, 0 anything else.
@@ -118,6 +126,7 @@ class RtspBridgeFailure {
     var version = '';
     var nopw = false, nodec = false;
     var cooldown = 0;
+    var email = false, lock = false;
     var marked = false;
     final tech = <String>[];
     for (final l in lines) {
@@ -138,6 +147,10 @@ class RtspBridgeFailure {
               nodec = v == '1';
             case 'cooldown':
               cooldown = int.tryParse(v) ?? 0;
+            case 'email':
+              email = v == '1';
+            case 'lock':
+              lock = v == '1';
           }
         }
       } else if (l.startsWith('tech: ')) {
@@ -157,9 +170,39 @@ class RtspBridgeFailure {
       passwordMissing: nopw,
       noDecoder: nodec,
       cooldownSeconds: cooldown,
+      emailUser: email,
+      lockSuspect: lock,
       tech: tech,
     );
   }
+}
+
+/// Extra plain sentences after a refused login: an e-mail-like user name (a cloud-account login is
+/// not a camera account), and a camera that may have locked the account after repeated wrong logins.
+/// Generic – the Tapo menu path (checked against TP-Link's own help pages) is only an example.
+(String fi, String en) rtspLoginHints({
+  bool emailUser = false,
+  bool lockSuspect = false,
+}) {
+  final fi = StringBuffer();
+  final en = StringBuffer();
+  if (emailUser) {
+    fi.write(
+      ' Käyttäjätunnus näyttää sähköpostilta – Tapo-kameroiden kuvavirta vaatii erillisen kameratilin (Tapo-sovellus: kameran asetukset › Lisäasetukset / Advanced Settings › Kameratili / Camera Account), ei TP-Link-tilin tunnuksia.',
+    );
+    en.write(
+      ' The user name looks like an e-mail address – the video stream of Tapo cameras needs a separate camera account (Tapo app › camera › Advanced Settings › Camera Account), not the TP-Link account login.',
+    );
+  }
+  if (lockSuspect) {
+    fi.write(
+      ' Kamera voi olla lukinnut tilin hetkeksi – odota noin 30 min (tai katkaise kameran virta hetkeksi) ennen uutta yritystä.',
+    );
+    en.write(
+      ' The camera may have locked the account for a while – wait about 30 min (or power the camera off and on) before trying again.',
+    );
+  }
+  return (fi.toString(), en.toString());
 }
 
 /// "Kotisilta "Nimi" (v0.20.73)" – which bridge made the attempt. [version] null = could not be
@@ -189,12 +232,20 @@ bool bridgeOlderThan(String? version, String min) {
   required String host,
   String bridgeName = '',
   String? version,
+  bool local = false,
 }) {
-  final fiB = bridgeLabel(fi: true, name: bridgeName, version: version);
-  final enB = bridgeLabel(fi: false, name: bridgeName, version: version);
+  final fiB = local
+      ? 'Tämä laite'
+      : bridgeLabel(fi: true, name: bridgeName, version: version);
+  final enB = local
+      ? 'This device'
+      : bridgeLabel(fi: false, name: bridgeName, version: version);
+  final fiNet = local ? 'tämä laite' : 'kotisilta';
+  final enNet = local ? 'this device' : 'the home bridge';
   final old = bridgeOlderThan(version, rtspBridgeCurrentVersion);
   final fiOld = old ? ' Päivitä kotisilta (v$rtspBridgeCurrentVersion tai uudempi).' : '';
   final enOld = old ? ' Update the home bridge (v$rtspBridgeCurrentVersion or newer).' : '';
+  final hints = f.status == 401 ? rtspLoginHints(emailUser: f.emailUser, lockSuspect: f.lockSuspect) : ('', '');
   if (f.status == 401) {
     if (f.passwordMissing) {
       return (
@@ -205,15 +256,15 @@ bool bridgeOlderThan(String? version, String min) {
     final pause = f.cooldownSeconds > 0;
     return (
       'Kamera hylkäsi tunnukset – tarkista käyttäjätunnus ja salasana (kameratili). ($fiB yritti.)'
-          '${pause ? ' Kameraa ei kysytä uudelleen ${f.cooldownSeconds} sekuntiin, ettei kameratili lukitu.' : ''}$fiOld',
+          '${pause ? ' Kameraa ei kysytä uudelleen ${f.cooldownSeconds} sekuntiin, ettei kameratili lukitu.' : ''}${hints.$1}$fiOld',
       'The camera refused the login – check the username and password (the camera account). ($enB tried.)'
-          '${pause ? ' The camera is not asked again for ${f.cooldownSeconds} seconds so the camera account does not lock.' : ''}$enOld',
+          '${pause ? ' The camera is not asked again for ${f.cooldownSeconds} seconds so the camera account does not lock.' : ''}${hints.$2}$enOld',
     );
   }
   if (f.status == -1) {
     return (
-      '$fiB ei saa yhteyttä kameraan ($host). Tarkista, että kamera on päällä ja samassa verkossa kuin kotisilta.$fiOld',
-      '$enB cannot reach the camera ($host). Check that the camera is on and on the same network as the home bridge.$enOld',
+      '$fiB ei saa yhteyttä kameraan ($host). Tarkista, että kamera on päällä ja samassa verkossa kuin $fiNet.$fiOld',
+      '$enB cannot reach the camera ($host). Check that the camera is on and on the same network as $enNet.$enOld',
     );
   }
   if (f.status == 404) {
@@ -240,3 +291,51 @@ bool bridgeOlderThan(String? version, String min) {
   '${bridgeLabel(fi: true, name: bridgeName, version: version)} on liian vanha kameran videolle – päivitä kotisilta (v$rtspBridgeCurrentVersion tai uudempi).',
   '${bridgeLabel(fi: false, name: bridgeName, version: version)} is too old for camera video – update the home bridge (v$rtspBridgeCurrentVersion or newer).',
 );
+
+/// The answer of "Testaa kameran tunnukset", in plain words. [check] is one DESCRIBE made by this
+/// device ([local]) or by a home bridge.
+({bool ok, String fi, String en}) cameraLoginTestText(
+  RtspBridgeFailure check, {
+  required String host,
+  String codec = '',
+  bool local = true,
+  String bridgeName = '',
+  String? version,
+}) {
+  final fiWho = local
+      ? 'Tämä laite'
+      : bridgeLabel(fi: true, name: bridgeName, version: version);
+  final enWho = local
+      ? 'This device'
+      : bridgeLabel(fi: false, name: bridgeName, version: version);
+  if (check.status == 200) {
+    final c = codec.isEmpty ? '' : ', $codec';
+    return (
+      ok: true,
+      fi: 'Tunnukset kelpaavat: kamera ($host) hyväksyi kirjautumisen (RTSP 200$c). $fiWho kysyi.',
+      en: 'The login works: the camera ($host) accepted it (RTSP 200$c). $enWho asked.',
+    );
+  }
+  final (fi, en) = rtspBridgeFailureText(
+    check,
+    host: host,
+    bridgeName: bridgeName,
+    version: version,
+    local: local,
+  );
+  return (ok: false, fi: fi, en: en);
+}
+
+/// The outcome of "Testaa kameran tunnukset": plain text in both languages, and secret-free lines
+/// for "Tekniset tiedot".
+class CameraLoginResult {
+  const CameraLoginResult({
+    required this.ok,
+    required this.fi,
+    required this.en,
+    this.tech = const [],
+  });
+  final bool ok;
+  final String fi, en;
+  final List<String> tech;
+}

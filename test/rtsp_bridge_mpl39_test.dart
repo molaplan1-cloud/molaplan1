@@ -538,13 +538,13 @@ void main() {
   group('R787 plain texts', () {
     test('401: the exact Finnish sentence, the bridge and its version, no ffmpeg hint', () {
       final (fi, en) = rtspBridgeFailureText(
-        const RtspBridgeFailure(status: 401, bridgeVersion: '0.20.73'),
+        const RtspBridgeFailure(status: 401, bridgeVersion: '0.20.74'),
         host: '192.168.1.35',
         bridgeName: 'Kaukainen',
-        version: '0.20.73',
+        version: '0.20.74',
       );
       expect(fi, contains('Kamera hylkäsi tunnukset – tarkista käyttäjätunnus ja salasana (kameratili)'));
-      expect(fi, contains('Kotisilta "Kaukainen" (v0.20.73)'));
+      expect(fi, contains('Kotisilta "Kaukainen" (v0.20.74)'));
       expect(fi, isNot(contains('ffmpeg')));
       expect(fi, isNot(contains('Päivitä kotisilta')));
       expect(en, isNot(contains('ffmpeg')));
@@ -570,14 +570,14 @@ void main() {
     });
 
     test('ffmpeg is mentioned only when the bridge really has no decoder', () {
-      const other = RtspBridgeFailure(status: 0, bridgeVersion: '0.20.73');
-      expect(rtspBridgeFailureText(other, host: 'h', version: '0.20.73').$1, isNot(contains('ffmpeg')));
-      const dec = RtspBridgeFailure(status: 0, noDecoder: true, bridgeVersion: '0.20.73');
-      expect(rtspBridgeFailureText(dec, host: 'h', version: '0.20.73').$1, contains('ffmpeg'));
+      const other = RtspBridgeFailure(status: 0, bridgeVersion: '0.20.74');
+      expect(rtspBridgeFailureText(other, host: 'h', version: '0.20.74').$1, isNot(contains('ffmpeg')));
+      const dec = RtspBridgeFailure(status: 0, noDecoder: true, bridgeVersion: '0.20.74');
+      expect(rtspBridgeFailureText(dec, host: 'h', version: '0.20.74').$1, contains('ffmpeg'));
     });
 
     test('password missing, cooldown, unreachable and 404 each have their own sentence', () {
-      String t(RtspBridgeFailure f) => rtspBridgeFailureText(f, host: '192.168.1.35', version: '0.20.73').$1;
+      String t(RtspBridgeFailure f) => rtspBridgeFailureText(f, host: '192.168.1.35', version: '0.20.74').$1;
       expect(t(const RtspBridgeFailure(status: 401, passwordMissing: true)), contains('salasana puuttuu'));
       expect(t(const RtspBridgeFailure(status: 401, cooldownSeconds: 90)), contains('90 sekuntiin'));
       expect(t(const RtspBridgeFailure(status: -1)), contains('ei saa yhteyttä kameraan (192.168.1.35)'));

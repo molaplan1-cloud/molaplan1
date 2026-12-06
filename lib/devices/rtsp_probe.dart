@@ -27,8 +27,16 @@ class RtspReply {
     this.reconnected = false,
     this.passwordMissing = false,
     this.loginGiven = false,
+    this.offered = '',
+    this.emailUser = false,
   });
   final int status;
+
+  /// What the camera's 401 offered, e.g. `Basic (realm "x"), Digest (realm "x", algorithm MD5 (default), qop none)`.
+  final String offered;
+
+  /// The user name in the address looks like an e-mail address.
+  final bool emailUser;
 
   /// How the answer was authenticated: 'digest', 'basic' or 'none' (no login was sent).
   final String scheme;
@@ -291,6 +299,7 @@ Future<RtspReply> rtspDescribeDetail(String url, {Duration timeout = const Durat
     var retried = false;
     var scheme = 'none';
     var realm = '';
+    final offered = rtspOfferedNote(headers['www-authenticate']);
     if (status == 401 && hasLogin) {
       final wa = headers['www-authenticate'] ?? '';
       final ch = DigestChallenge.parse(wa);
@@ -342,6 +351,8 @@ Future<RtspReply> rtspDescribeDetail(String url, {Duration timeout = const Durat
       reconnected: reconnected,
       passwordMissing: login.passwordMissing,
       loginGiven: !login.isEmpty,
+      offered: offered,
+      emailUser: login.userLooksLikeEmail,
     );
   } finally {
     link?.close();
@@ -360,7 +371,15 @@ class RtspPreflight {
     this.passwordMissing = false,
     this.loginGiven = false,
     this.scheme = '',
+    this.emailUser = false,
+    this.offered = '',
   });
+
+  /// The user name looks like an e-mail address (see [RtspLogin.userLooksLikeEmail]).
+  final bool emailUser;
+
+  /// What the camera's 401 offered (secret-free).
+  final String offered;
 
   /// The address had a user name but no password (see [RtspLogin.passwordMissing]).
   final bool passwordMissing;
@@ -401,10 +420,18 @@ Future<RtspPreflight> rtspPreflight(
       passwordMissing: r.passwordMissing,
       loginGiven: r.loginGiven,
       scheme: r.scheme,
+      emailUser: r.emailUser,
+      offered: r.offered,
       tech: [
         'RTSP DESCRIBE $shown: ${r.status}${r.server.isEmpty ? '' : ' (${r.server})'}'
             '${r.codec.isEmpty ? '' : ', codec ${r.codec}'}'
             '${r.basicRetried ? ', login sent up front' : ''}',
+        if (r.offered.isNotEmpty)
+          'camera offered: ${r.offered}; used: ${r.scheme == 'none' || r.scheme.isEmpty
+              ? 'none (no login sent)'
+              : r.scheme == 'digest'
+              ? 'Digest'
+              : 'Basic'}',
         if (r.loginNote.isNotEmpty)
           '${r.loginNote}${r.scheme == 'none' || r.scheme.isEmpty ? '' : ', answered with ${r.scheme == 'digest' ? 'Digest' : 'Basic'}'}'
               '${r.realm.isEmpty ? '' : ' (realm "${r.realm}")'}'
