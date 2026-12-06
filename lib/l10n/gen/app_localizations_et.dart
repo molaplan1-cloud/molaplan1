@@ -856,22 +856,10 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s050f388323 => 'Seadmekaart';
 
   @override
-  String get sb58196ac96 => 'kodusilda puudub';
-
-  @override
-  String get s2d48871069 => 'kodusild';
-
-  @override
-  String get s523188ecd8 => 'kodusild';
-
-  @override
-  String get sc52d434ee0 => 'tubades';
+  String get sc52d434ee0 => 'tuba';
 
   @override
   String get s23baecde5b => 'seadmeid';
-
-  @override
-  String get s9c1d839470 => 'sillast';
 
   @override
   String get s8ba049e95d => 'kohta pole';
@@ -889,7 +877,13 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s752fce05a3 => 'Kõik kohad';
 
   @override
+  String get s6c6f7f82d9 => 'Oled siin';
+
+  @override
   String get s4629a1695c => 'Menüü';
+
+  @override
+  String get s0cafc42d3f => 'Koha olek ja seadmed…';
 
   @override
   String get se6271a13a5 => 'Lisa sellele kohale seadmeid';
@@ -1651,6 +1645,37 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s6659f500d5 => 'Ava kogu Molaplan';
+
+  @override
+  String get sb541f903b8 => 'Kohtvõrgus';
+
+  @override
+  String get s4fca2cec44 => 'Kodusilla kaudu (kaugelt)';
+
+  @override
+  String s692dc52a33(String p0) {
+    return 'Kodusilla $p0 kaudu (kaugelt)';
+  }
+
+  @override
+  String get s6cbec9e8f6 => 'Pilv';
+
+  @override
+  String get s1f8cf57b2c => 'Ühendus puudub';
+
+  @override
+  String get sfe043d712c => 'Otseühendus (kohalik võrk)';
+
+  @override
+  String get s0a0c1cf4ed => 'Kodusilla kaudu';
+
+  @override
+  String s1aa85b575d(String p0) {
+    return 'Läbi $p0 kodusilla';
+  }
+
+  @override
+  String get s3ad52b09d2 => 'Sild';
 
   @override
   String get s3ac2079668 => 'Kõik';
@@ -3337,6 +3362,146 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sb86dc1b7bf => 'Testi';
 
   @override
+  String s1426d504f5(String p0) {
+    return 'Oled praegu: $p0 (kohtvõrk)';
+  }
+
+  @override
+  String get s637d7a6159 => 'Brauser juhib kõiki kohti kaugelt';
+
+  @override
+  String get s0aecaea00a =>
+      'Asukoht pole kindel – mitu kohta näivad sama võrguna';
+
+  @override
+  String get sc8ad5d544b => 'Kontrollitakse, millises võrgus oled…';
+
+  @override
+  String get se9ccd71dd8 => 'Sa ei ole ühegi koha kohtvõrgus';
+
+  @override
+  String get s523188ecd8 => 'kodusild';
+
+  @override
+  String s08ed2bae0d(String p0) {
+    return 'kodusild $p0';
+  }
+
+  @override
+  String sa4603df092(String p0) {
+    return 'Kodusild $p0';
+  }
+
+  @override
+  String get sb58196ac96 => 'kodusilda puudub';
+
+  @override
+  String get s4019a442d9 => 'selles võrgus';
+
+  @override
+  String get s8198756966 => 'teises kohas';
+
+  @override
+  String get s40d85b5c13 => 'asukoht teadmata';
+
+  @override
+  String get sc0037abc06 => 'kohtvõrgus';
+
+  @override
+  String get s01ce0d25bf => 'silla kaudu';
+
+  @override
+  String get s3166c0583a => 'pilves';
+
+  @override
+  String get sf71af783e6 => 'ühendus puudub';
+
+  @override
+  String get s294ed6ade0 => 'Lisa kõigepealt teine koht.';
+
+  @override
+  String get s0c44fa7453 => 'Teisalda teise kohta';
+
+  @override
+  String get s9426ee079a =>
+      'Seade ja selle kaardid teisaldatakse. Kaugjuurdepääs kasutab seejärel uue koha kodusilda (kui see on olemas).';
+
+  @override
+  String get s8d735aad28 => 'Millisesse ruumi?';
+
+  @override
+  String sc8053e4f06(String p0, String p1) {
+    return 'Teisaldatud kohta $p0 ($p1 kaarti)';
+  }
+
+  @override
+  String get s4d7804dc1d => 'koha seadmed vastavad otse';
+
+  @override
+  String get sd876c5e1a3 => 'salvestatud võrk (ruuter) ühtib';
+
+  @override
+  String get sa2d62756c9 => 'aadressivahemik ühtib';
+
+  @override
+  String get s8f7bbfd1c3 => 'see seade on koha kodusild';
+
+  @override
+  String get se70fbd7f41 => 'mitu kohta ühtib';
+
+  @override
+  String get sb0a345d81e => 'brauser ei näe kohtvõrku';
+
+  @override
+  String get s5a9ab9984a => 'ükski salvestatud võrk ei ühti';
+
+  @override
+  String get sa122f7609e => 'võrku kontrollitakse';
+
+  @override
+  String get s241d1940da => 'Selles kohas pole veel seadmeid.';
+
+  @override
+  String get s7529a27e1d => 'Teisalda teise kohta…';
+
+  @override
+  String get sa88977641d => 'Tuvastus';
+
+  @override
+  String get s323dd45ea2 => 'Koha salvestatud võrk';
+
+  @override
+  String get sfff1104dc0 => 'ruuter';
+
+  @override
+  String get s9669a07c88 => 'Selle seadme võrk';
+
+  @override
+  String get sfbc99bfe41 =>
+      'Koht õpib oma võrgu ära, kui mõni selle seade vastab otse. Võid praeguse võrgu ka sellele kohale märkida.';
+
+  @override
+  String get s89588f83d2 => 'Olen praegu selles kohas – jäta võrk meelde';
+
+  @override
+  String get s696ddb08f6 => 'Unusta salvestatud võrk';
+
+  @override
+  String get s132b0b8c61 =>
+      'Seadmeid juhitakse koha kohtvõrgus (või pilve kaudu).';
+
+  @override
+  String get scd98e43229 =>
+      'Oled samas võrgus: seadmeid juhitakse otse, sild on ainult varuks.';
+
+  @override
+  String get sb14a8a63fa =>
+      'Selle koha seadmeid juhitakse kaugelt kodusilla kaudu.';
+
+  @override
+  String get s28b96c0e67 => 'Selgub, kui mõni seade vastab.';
+
+  @override
   String get s2ad22696ca => 'Keel';
 
   @override
@@ -3855,12 +4020,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s240e177b63 => 'Liigu ruumi/piirkonda';
 
   @override
-  String get s5b1d3bce4d => 'Kodusilla kaudu';
-
-  @override
-  String get s3ad52b09d2 => 'Bridge';
-
-  @override
   String get se38a9bb2ed => 'Viimane';
 
   @override
@@ -4218,9 +4377,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String s9cf8aec76a(String p0) {
     return 'Olek on $p0 vana';
   }
-
-  @override
-  String get s1f8cf57b2c => 'Ühendus puudub';
 
   @override
   String s84819cca05(String p0) {
@@ -7854,9 +8010,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s938e71a95c => 'Loo koht';
 
   @override
-  String get s8d735aad28 => 'Millises toas?';
-
-  @override
   String get s61151fb9b9 => 'Luua ruum';
 
   @override
@@ -8333,8 +8486,29 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s2adc3a77ed => 'Vali ühenduse tüüp';
 
   @override
+  String get s8c292ab8fd => 'oled siin';
+
+  @override
+  String get sdcac116f68 => 'Koht puudub';
+
+  @override
+  String s1326842771(String p0) {
+    return '$p0 valitud';
+  }
+
+  @override
+  String get s3076c8175a => 'Vali';
+
+  @override
   String get sc6d89693a5 =>
       'Puuduvad ühendused. Lisage seade või teenus, nt ventilatsiooniseade (Modbus), koduabiline või kaamera.';
+
+  @override
+  String get sade8753e68 => 'Kas eemaldada Molaplani kasutaja seadmest?';
+
+  @override
+  String get sf130a5695a =>
+      'Eemaldatakse ainult Molaplani enda kasutaja ja vabastatakse üks pesa. Nutika M- õhu rakenduses olevaid telefone ei puudutata. Seejärel saab Molaplan seadet lugeda ainult seni, kuni see esimese kontrolliga uuesti registreerub.';
 
   @override
   String get s07c82cb0af => 'Nõutav väli';
@@ -8373,6 +8547,9 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sf1ffb49d9c => 'Pumba registriloendi (CSV) import';
+
+  @override
+  String get s48ab7baef8 => 'Eemalda Molaplani kasutaja seadmest';
 
   @override
   String get s09737988fd => 'Ühendus töötab!';
@@ -9459,6 +9636,15 @@ class AppLocalizationsEt extends AppLocalizations {
       'Kontrollige, kas sild kodus on sisse lülitatud, Molaplan on avatud ja sellel on internet.';
 
   @override
+  String get s196dc905cd =>
+      'Ühendatud seadmega, kuid vastust ei õnnestunud lugeda';
+
+  @override
+  String s58e1cd95ac(String p0) {
+    return 'Ühendus seadmega $p0 avanes, kuid vastus puudus või oli ootamatu. Proovi uuesti. Tehnilised üksikasjad näitavad täpset põhjust.';
+  }
+
+  @override
   String get se11f9b5084 => 'Seadmega ei õnnestunud ühendust luua';
 
   @override
@@ -9596,9 +9782,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sa8cf19feed => 'selle võrgu ja kodusilla kaudu';
-
-  @override
-  String get s4019a442d9 => 'võrgus';
 
   @override
   String get sa616ab181e => 'Kirjuta aadress';
@@ -10535,6 +10718,17 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s1e02f457b4 => 'Töötab rakenduses või kodusilla kaudu';
+
+  @override
+  String get sce2939b924 => 'tundmatu versioon';
+
+  @override
+  String get sd4823d1d1b => 'vanem kui v0.20.67, ei esitata versiooni';
+
+  @override
+  String sd42e5dc462(String p0, String p1, String p2) {
+    return 'Kodusild $p0($p1) on aegunud - uuenda seda (v$p2 või uuem) ja proovige uuesti.';
+  }
 
   @override
   String get s8f2ee89c28 => 'Andmed puuduvad';
@@ -14046,6 +14240,14 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s01f1dab4e3 => 'Midea: seade ei saatnud olekut';
 
   @override
+  String s6e52ec32fd(String p0) {
+    return 'Ühendatud seadmega (port $p0 on avatud), kuid see ei saatnud loetavat vastust';
+  }
+
+  @override
+  String get s3931034349 => 'Ühendatud, kuid saatmine nurjus';
+
+  @override
   String get s6d21845355 =>
       'Leidke see ruuteri seadmete loendist või valmistaja rakendusest (seadme info).';
 
@@ -14265,6 +14467,9 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get s6b99f7c0e5 =>
       'Daikin, Mitsubishi, Toshiba, Samsung, Hitachi, NIBE, Thermia, leiutaja – või mõni muu IR-puldiga.';
+
+  @override
+  String get s70498fb840 => 'See seade ei kasuta kasutaja registreerimist.';
 
   @override
   String get s9622976fd3 => 'Ühtegi ühikut ei leitud';
@@ -14519,6 +14724,9 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sba2eb6d9b9 => 'Setpoint';
 
   @override
+  String get s0168d5fa0c => 'Eemaldage Molaplani kasutaja seadmest (MHI)';
+
+  @override
   String get sc8c47b547a => 'Klahvi määramine (ainult \"Muu seadistus\")';
 
   @override
@@ -14607,12 +14815,27 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s4159d585e2 => 'kütteahel(id)';
 
   @override
-  String get s31ec8d716e =>
-      'Seadme kontotabel on täis. Eemalda vana telefon rakenduses Smart M- Air ja proovi uuesti.';
+  String get seb68d6c90c => 'Seade vastas, kuid vastust ei õnnestunud lugeda';
+
+  @override
+  String scb0809994d(String p0) {
+    return 'Üksus ei kinnitanud eemaldamist ( tulemus $p0 ) Midagi ei muudetud.';
+  }
+
+  @override
+  String get scffd7f145d => 'Molaplani kasutaja eemaldati üksusest.';
+
+  @override
+  String get s24a5209532 => 'Seade vastas, kuid ei teatanud õhukonindist.';
 
   @override
   String get sbaecc9fbed =>
       'Seade on hõivatud (teine rakendus) - proovige minuti jooksul.';
+
+  @override
+  String sa140ef139e(String p0) {
+    return 'Seadme kontotabel on täis, nii et Molaplan saab ainult olekut lugeda, mitte seda kontrollida. Seade ei vabasta kunagi pesasid ise ega asenda kunagi vana. Vaba üks pesa: eemalda see seade rakenduses Smart M-Air telefonil, mida sa enam ei vaja (iga Smart M- Airi konto saab ainult ise eemaldada; ühte kontot jagavad telefonid kasutavad kokku ühte pesa), seejärel proovi uuesti. Kui ühtegi pesa ei saa vabastada (nt vana telefon on kadunud), tuleb Wi-Fi moodul Nutika M- Air rakendusega nullist lähtestada ja seadistada uuesti nullist: tootja käsiraamatu kohaselt on nullimisnupp vähemalt 3 sekundit (see on kasutusel ainult ühe Wila seadme kohta).';
+  }
 
   @override
   String get s8a182c3f94 => '1 ruutu peidetud – pole brauseris saadaval';

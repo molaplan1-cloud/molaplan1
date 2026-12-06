@@ -850,7 +850,7 @@
  "@s050f388323": {
   "x-mt": true
  },
- "sb58196ac96": "ingen hembrygga",
+ "sc52d434ee0": "rum",
  "s23baecde5b": "Enheter",
  "@s23baecde5b": {
   "x-mt": true
@@ -863,7 +863,9 @@
  "sbb14cf86c8": "Minimera sidomenyn",
  "s996225913a": "PLATSER",
  "s752fce05a3": "Alla platser",
+ "s6c6f7f82d9": "Du är här",
  "s4629a1695c": "Meny",
+ "s0cafc42d3f": "Platsens status och enheter…",
  "se6271a13a5": "Lägg till enheter på den här platsen",
  "s4079d62344": "Byt namn på hembryggan (bara bryggans namn)",
  "sd04d0c5e00": "Unlink home bridge",
@@ -880,6 +882,10 @@
  "sdd571b590b": "Enheter",
  "sab1c3db144": "Kort",
  "sf39bff5a77": "HEMBRYGGOR",
+ "s2d9a143578": "Inga hembroar. En hembro är en enhet som styr ditt hem på distans - det är inte en plats.",
+ "@s2d9a143578": {
+  "x-mt": true
+ },
  "s2acab0eccd": "Klar",
  "sd44c35f2c1": "Lägg till en plats",
  "s78d94155f1": "Anslutningar",
@@ -1348,6 +1354,24 @@
  "s1af2f8cc38": "Rutan finns inte i den här webbläsaren. Logga in med kontot som rutan skapades med.",
  "sb9b069da26": "Öppna Molaplan",
  "s6659f500d5": "Öppna hela Molaplan",
+ "sb541f903b8": "I det lokala nätverket",
+ "s4fca2cec44": "Via hembron (på distans)",
+ "s692dc52a33": "Via hembron {p0} (på distans)",
+ "s6cbec9e8f6": "Moln",
+ "s1f8cf57b2c": "Ingen anslutning",
+ "sfe043d712c": "Direktanslutning (lokalt nätverk)",
+ "@sfe043d712c": {
+  "x-mt": true
+ },
+ "s0a0c1cf4ed": "Via hembron",
+ "@s0a0c1cf4ed": {
+  "x-mt": true
+ },
+ "s1aa85b575d": "Via hembron {p0}",
+ "@s1aa85b575d": {
+  "x-mt": true
+ },
+ "s3ad52b09d2": "Bro",
  "s3ac2079668": "Allt",
  "sc45a6d2e30": "Inget",
  "s08541d02f1": "Endast till-/frånkoppling och larm",
@@ -2567,6 +2591,14 @@
  "@s512db00a17": {
   "x-mt": true
  },
+ "s4719631e05": "Denna plats har ingen hembro: enhetsökningen använder den här enhetens nätverk. molntjänster (t.ex. Shelly Cloud) fungerar utan en bro.",
+ "@s4719631e05": {
+  "x-mt": true
+ },
+ "sf10f0b296e": "Hembro: Enhetssökningen använder också sitt nätverk. Cloud-tjänster (t.ex. Shelly Cloud) fungerar utan en bro också.",
+ "@sf10f0b296e": {
+  "x-mt": true
+ },
  "se79e1eec0c": "Läggs till i",
  "sca7e088857": "Elpris",
  "s83f816fbe3": "Exceptionellt dyr el",
@@ -2857,6 +2889,48 @@
  "@sb86dc1b7bf": {
   "x-mt": true
  },
+ "s1426d504f5": "Du är på: {p0} (lokalt nätverk)",
+ "s637d7a6159": "Webbläsaren styr alla platser på distans",
+ "s0aecaea00a": "Platsen är osäker – flera platser ser ut som samma nätverk",
+ "sc8ad5d544b": "Kontrollerar vilket nätverk du är i…",
+ "se9ccd71dd8": "Du är inte i någon plats lokala nätverk",
+ "s523188ecd8": "hembro",
+ "s08ed2bae0d": "hembro {p0}",
+ "sa4603df092": "Hembro {p0}",
+ "sb58196ac96": "ingen hembrygga",
+ "s4019a442d9": "i det här nätverket",
+ "s8198756966": "på en annan plats",
+ "s40d85b5c13": "plats okänd",
+ "sc0037abc06": "lokalt",
+ "s01ce0d25bf": "via bron",
+ "s3166c0583a": "moln",
+ "sf71af783e6": "ingen anslutning",
+ "s294ed6ade0": "Lägg först till en annan plats.",
+ "s0c44fa7453": "Flytta till en annan plats",
+ "s9426ee079a": "Enheten och dess kort flyttas. Fjärråtkomst använder sedan den nya platsens hembro (om den har en).",
+ "s8d735aad28": "Vilket rum?",
+ "sc8053e4f06": "Flyttad till {p0} ({p1} kort)",
+ "s4d7804dc1d": "platsens enheter svarar direkt",
+ "sd876c5e1a3": "det sparade nätverket (routern) stämmer",
+ "sa2d62756c9": "adressintervallet stämmer",
+ "s8f7bbfd1c3": "den här enheten är platsens hembro",
+ "se70fbd7f41": "flera platser stämmer",
+ "sb0a345d81e": "webbläsaren ser inte det lokala nätverket",
+ "s5a9ab9984a": "inget sparat nätverk stämmer",
+ "sa122f7609e": "nätverket kontrolleras",
+ "s241d1940da": "Inga enheter på den här platsen ännu.",
+ "s7529a27e1d": "Flytta till en annan plats…",
+ "sa88977641d": "Identifiering",
+ "s323dd45ea2": "Platsens sparade nätverk",
+ "sfff1104dc0": "router",
+ "s9669a07c88": "Den här enhetens nätverk",
+ "sfbc99bfe41": "En plats lär sig sitt nätverk när en av dess enheter svarar direkt. Du kan också markera det aktuella nätverket för den här platsen.",
+ "s89588f83d2": "Jag är på den här platsen nu – kom ihåg nätverket",
+ "s696ddb08f6": "Glöm det sparade nätverket",
+ "s132b0b8c61": "Enheterna styrs i platsens lokala nätverk (eller via molnet).",
+ "scd98e43229": "Du är i samma nätverk: enheterna styrs direkt, bron är bara en reserv.",
+ "sb14a8a63fa": "Den här platsens enheter styrs på distans via hembron.",
+ "s28b96c0e67": "Blir känt när en enhet svarar.",
  "s2ad22696ca": "Språk",
  "s7efc5653d2": "Enhetens språk",
  "sf1b5d0ffa6": "Lösenordet matchar inte. Skriv ditt kontolösenord.",
@@ -3353,14 +3427,6 @@
  "@s240e177b63": {
   "x-mt": true
  },
- "s5b1d3bce4d": "Via Home Bridge",
- "@s5b1d3bce4d": {
-  "x-mt": true
- },
- "s3ad52b09d2": "Bridge",
- "@s3ad52b09d2": {
-  "x-mt": true
- },
  "se38a9bb2ed": "Senaste",
  "@se38a9bb2ed": {
   "x-mt": true
@@ -3731,7 +3797,6 @@
   "x-mt": true
  },
  "s9cf8aec76a": "Tillståndet är {p0} gammalt",
- "s1f8cf57b2c": "Ingen anslutning",
  "s84819cca05": "Sista larmet {p0}",
  "@s84819cca05": {
   "x-mt": true
@@ -6544,11 +6609,39 @@
  "@secbc1cfea3": {
   "x-mt": true
  },
+ "sa21950b5c9": "Ingen plats – tilldela bron till en plats från menyn",
+ "@sa21950b5c9": {
+  "x-mt": true
+ },
+ "s98512d16b5": "Detta ändrar bara hembroens namn. Namnge en plats från sidan menyn på huvudsidan.",
+ "@s98512d16b5": {
+  "x-mt": true
+ },
+ "s96ee64d738": "Vilken plats är {p0} tilldelad?",
+ "@s96ee64d738": {
+  "x-mt": true
+ },
+ "sabdc2f9997": "Denna bro är redan tilldelad här",
+ "@sabdc2f9997": {
+  "x-mt": true
+ },
+ "s4afedde8a6": "En annan bro är tilldelad - den kommer att ersättas",
+ "@s4afedde8a6": {
+  "x-mt": true
+ },
+ "sbd413d9347": "{p0} är nu tilldelad till {p1}.",
+ "@sbd413d9347": {
+  "x-mt": true
+ },
  "s356b6d4d13": "Hem broar",
  "@s356b6d4d13": {
   "x-mt": true
  },
  "s57117babe8": "Uppdatera",
+ "sa268f778fe": "En hembro är en enhet som styr ditt hem på distans - det är inte en plats. Varje bro tilldelas en plats. Öppna = använd det hemmet på den här enheten. Uppdatera = installera den senaste Molaplan på bron.",
+ "@sa268f778fe": {
+  "x-mt": true
+ },
  "s9b2c8181e4": "Denna enhet",
  "@s9b2c8181e4": {
   "x-mt": true
@@ -7077,10 +7170,6 @@
  "@s938e71a95c": {
   "x-mt": true
  },
- "s8d735aad28": "Vilket rum?",
- "@s8d735aad28": {
-  "x-mt": true
- },
  "s61151fb9b9": "Skapa ett rum",
  "@s61151fb9b9": {
   "x-mt": true
@@ -7495,8 +7584,20 @@
  "@s2adc3a77ed": {
   "x-mt": true
  },
+ "s8c292ab8fd": "du är här",
+ "sdcac116f68": "Ingen plats",
+ "s1326842771": "{p0} valda",
+ "s3076c8175a": "Välj",
  "sc6d89693a5": "Inga anslutningar ännu. Lägg till en enhet eller tjänst, t.ex. ventilationsenhet (Modbus), Home Assistant eller en kamera.",
  "@sc6d89693a5": {
+  "x-mt": true
+ },
+ "sade8753e68": "Ta bort Molaplans användare från enheten?",
+ "@sade8753e68": {
+  "x-mt": true
+ },
+ "sf130a5695a": "Endast Molaplans egen användare tas bort och en slot befrias. Telefoner i Smart M-Air-appen berörs inte. Efteråt kan Molaplan bara läsa enheten tills den registreras igen med den första kontrollen.",
+ "@sf130a5695a": {
   "x-mt": true
  },
  "s07c82cb0af": "Krävt fält",
@@ -7535,6 +7636,10 @@
  },
  "sf1ffb49d9c": "Importera pumpens registerlista (CSV)",
  "@sf1ffb49d9c": {
+  "x-mt": true
+ },
+ "s48ab7baef8": "Ta bort Molaplans användare från enheten",
+ "@s48ab7baef8": {
   "x-mt": true
  },
  "s09737988fd": "Anslutningen fungerar!",
@@ -8490,6 +8595,14 @@
  "@scc1918f2dc": {
   "x-mt": true
  },
+ "s196dc905cd": "Ansluten till enheten, men svaret kunde inte läsas",
+ "@s196dc905cd": {
+  "x-mt": true
+ },
+ "s58e1cd95ac": "Anslutningen till {p0}-enheten öppnades, men svaret saknades eller oväntade. Försök igen. De tekniska detaljerna visar exakt anledning.",
+ "@s58e1cd95ac": {
+  "x-mt": true
+ },
  "se11f9b5084": "Kunde inte ansluta till enheten",
  "s979376dca6": "Kontrollera adressen och att enheten är på, försök sedan igen. De tekniska detaljerna visar exakt anledning.",
  "@s979376dca6": {
@@ -8625,10 +8738,6 @@
  },
  "sa8cf19feed": "på detta nätverk och via hembron",
  "@sa8cf19feed": {
-  "x-mt": true
- },
- "s4019a442d9": "på detta nätverk",
- "@s4019a442d9": {
   "x-mt": true
  },
  "sa616ab181e": "Skriv adressen",
@@ -9405,6 +9514,18 @@
  "s53a891e670": "Kontrollera adressen och inställningarna och försök igen. De tekniska detaljerna visar den exakta orsaken.",
  "s1e02f457b4": "Fungerar i appen eller genom en hembro",
  "@s1e02f457b4": {
+  "x-mt": true
+ },
+ "sce2939b924": "version okänd",
+ "@sce2939b924": {
+  "x-mt": true
+ },
+ "sd4823d1d1b": "äldre än v0.20.67, rapporterar ingen version",
+ "@sd4823d1d1b": {
+  "x-mt": true
+ },
+ "sd42e5dc462": "Hembron {p0}({p1}) är föråldrad - uppdatera den (v{p2} eller nyare) och försök igen.",
+ "@sd42e5dc462": {
   "x-mt": true
  },
  "s8f2ee89c28": "Inga data",
@@ -12899,6 +13020,14 @@
  "@s01f1dab4e3": {
   "x-mt": true
  },
+ "s6e52ec32fd": "Ansluten till enheten (port {p0} är öppen), men det skickade inte ett läsbart svar",
+ "@s6e52ec32fd": {
+  "x-mt": true
+ },
+ "s3931034349": "Ansluten, men att skicka misslyckades",
+ "@s3931034349": {
+  "x-mt": true
+ },
  "s6d21845355": "Hitta det i routerns enhetslista eller tillverkarens app (enhetsinformation).",
  "@s6d21845355": {
   "x-mt": true
@@ -13129,6 +13258,10 @@
  },
  "s6b99f7c0e5": "Daikin, Mitsubishi, Toshiba, Samsung, Hitachi, NIBE, Thermia, Inventor - eller någon med en IR-fjärrkontroll.",
  "@s6b99f7c0e5": {
+  "x-mt": true
+ },
+ "s70498fb840": "Den här enheten använder inte en användarregistrering.",
+ "@s70498fb840": {
   "x-mt": true
  },
  "s9622976fd3": "Inga enheter hittades",
@@ -13422,6 +13555,10 @@
  "@sba2eb6d9b9": {
   "x-mt": true
  },
+ "s0168d5fa0c": "Ta bort Molaplans användare från enheten (MHI)",
+ "@s0168d5fa0c": {
+  "x-mt": true
+ },
  "sc8c47b547a": "Ange nyckel (endast \"Övrig inställning\")",
  "@sc8c47b547a": {
   "x-mt": true
@@ -13522,12 +13659,28 @@
  "@s4159d585e2": {
   "x-mt": true
  },
- "s31ec8d716e": "Enhetens kontotabell är full. Ta bort en gammal telefon i Smart M-Air-appen och försök igen.",
- "@s31ec8d716e": {
+ "seb68d6c90c": "Enheten svarade, men svaret kunde inte läsas",
+ "@seb68d6c90c": {
+  "x-mt": true
+ },
+ "scb0809994d": "Enheten bekräftade inte borttagningen (resultatet {p0}). Ingenting ändrades.",
+ "@scb0809994d": {
+  "x-mt": true
+ },
+ "scffd7f145d": "Molaplans användare togs bort från enheten.",
+ "@scffd7f145d": {
+  "x-mt": true
+ },
+ "s24a5209532": "Enheten svarade men rapporterade inte ett airconId.",
+ "@s24a5209532": {
   "x-mt": true
  },
  "sbaecc9fbed": "Enheten är upptagen (en annan app) - försök på en minut.",
  "@sbaecc9fbed": {
+  "x-mt": true
+ },
+ "sa140ef139e": "Enhetens kontotabell är full, så Molaplan kan bara läsa staten, inte styra den. Enheten frigör aldrig slots själv och ersätter aldrig en gammal. Fri en slot: ta bort denna enhet i Smart M-Air-appen på en telefon som du inte längre behöver (varje Smart M-Air-konto kan bara ta bort sig själv; telefoner som delar ett konto använder en slot totalt), försök igen. Om ingen slot kan frigöras (t.ex. en gammal telefon är borta), Wi-Fi-modulen måste återställas och ställas in igen från början med Smart M-Air-appen: per tillverkarens minsta manual.",
+ "@sa140ef139e": {
   "x-mt": true
  },
  "s8a182c3f94": "1 ruta dold – inte tillgänglig i webbläsaren",
@@ -14821,62 +14974,6 @@
  },
  "s93cc7b53b6": "En ny ljusvy: uppvärmning, ljus, mätare och elpriset.",
  "@s93cc7b53b6": {
-  "x-mt": true
- },
- "s2d48871069": "Home Bridge länkad",
- "@s2d48871069": {
-  "x-mt": true
- },
- "s523188ecd8": "Home Bridge",
- "@s523188ecd8": {
-  "x-mt": true
- },
- "sc52d434ee0": "rum rum rum",
- "@sc52d434ee0": {
-  "x-mt": true
- },
- "s9c1d839470": "genom bron",
- "@s9c1d839470": {
-  "x-mt": true
- },
- "s2d9a143578": "Inga hembroar. En hembro är en enhet som styr ditt hem på distans - det är inte en plats.",
- "@s2d9a143578": {
-  "x-mt": true
- },
- "s4719631e05": "Denna plats har ingen hembro: enhetsökningen använder den här enhetens nätverk. molntjänster (t.ex. Shelly Cloud) fungerar utan en bro.",
- "@s4719631e05": {
-  "x-mt": true
- },
- "sf10f0b296e": "Hembro: Enhetssökningen använder också sitt nätverk. Cloud-tjänster (t.ex. Shelly Cloud) fungerar utan en bro också.",
- "@sf10f0b296e": {
-  "x-mt": true
- },
- "sa21950b5c9": "Ingen plats – tilldela bron till en plats från menyn",
- "@sa21950b5c9": {
-  "x-mt": true
- },
- "s98512d16b5": "Detta ändrar bara hembroens namn. Namnge en plats från sidan menyn på huvudsidan.",
- "@s98512d16b5": {
-  "x-mt": true
- },
- "s96ee64d738": "Vilken plats är {p0} tilldelad?",
- "@s96ee64d738": {
-  "x-mt": true
- },
- "sabdc2f9997": "Denna bro är redan tilldelad här",
- "@sabdc2f9997": {
-  "x-mt": true
- },
- "s4afedde8a6": "En annan bro är tilldelad - den kommer att ersättas",
- "@s4afedde8a6": {
-  "x-mt": true
- },
- "sbd413d9347": "{p0} är nu tilldelad till {p1}.",
- "@sbd413d9347": {
-  "x-mt": true
- },
- "sa268f778fe": "En hembro är en enhet som styr ditt hem på distans - det är inte en plats. Varje bro tilldelas en plats. Öppna = använd det hemmet på den här enheten. Uppdatera = installera den senaste Molaplan på bron.",
- "@sa268f778fe": {
   "x-mt": true
  }
 }

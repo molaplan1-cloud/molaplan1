@@ -850,7 +850,7 @@
  "@s050f388323": {
   "x-mt": true
  },
- "sb58196ac96": "kodusilda puudub",
+ "sc52d434ee0": "tuba",
  "s23baecde5b": "seadmeid",
  "@s23baecde5b": {
   "x-mt": true
@@ -863,7 +863,9 @@
  "sbb14cf86c8": "Ahenda külgmenüü",
  "s996225913a": "KOHAD",
  "s752fce05a3": "Kõik kohad",
+ "s6c6f7f82d9": "Oled siin",
  "s4629a1695c": "Menüü",
+ "s0cafc42d3f": "Koha olek ja seadmed…",
  "se6271a13a5": "Lisa sellele kohale seadmeid",
  "s4079d62344": "Nimeta kodusild ümber (ainult silla nimi)",
  "sd04d0c5e00": "Eemalda kodusild",
@@ -880,6 +882,10 @@
  "sdd571b590b": "Seadmed",
  "sab1c3db144": "Kaardid",
  "sf39bff5a77": "KODUSILLAD",
+ "s2d9a143578": "Kodusild on seade, mis juhib teie kodu eemalt – see ei ole koht.",
+ "@s2d9a143578": {
+  "x-mt": true
+ },
  "s2acab0eccd": "Valmis",
  "sd44c35f2c1": "Lisa koht",
  "s78d94155f1": "Ühendused",
@@ -1348,6 +1354,24 @@
  "s1af2f8cc38": "Paani selles brauseris ei leitud. Logi sisse kontoga, millega paan loodi.",
  "sb9b069da26": "Ava Molaplan",
  "s6659f500d5": "Ava kogu Molaplan",
+ "sb541f903b8": "Kohtvõrgus",
+ "s4fca2cec44": "Kodusilla kaudu (kaugelt)",
+ "s692dc52a33": "Kodusilla {p0} kaudu (kaugelt)",
+ "s6cbec9e8f6": "Pilv",
+ "s1f8cf57b2c": "Ühendus puudub",
+ "sfe043d712c": "Otseühendus (kohalik võrk)",
+ "@sfe043d712c": {
+  "x-mt": true
+ },
+ "s0a0c1cf4ed": "Kodusilla kaudu",
+ "@s0a0c1cf4ed": {
+  "x-mt": true
+ },
+ "s1aa85b575d": "Läbi {p0} kodusilla",
+ "@s1aa85b575d": {
+  "x-mt": true
+ },
+ "s3ad52b09d2": "Sild",
  "s3ac2079668": "Kõik",
  "sc45a6d2e30": "Mitte midagi",
  "s08541d02f1": "Ainult valve sisse/välja ja häired",
@@ -2567,6 +2591,14 @@
  "@s512db00a17": {
   "x-mt": true
  },
+ "s4719631e05": "Sellel kohal ei ole kodusilla: seadme otsing kasutab selle seadme võrku. Pilveteenused (nt Shelly Cloud) töötavad ilma sillata.",
+ "@s4719631e05": {
+  "x-mt": true
+ },
+ "sf10f0b296e": "Kodusild: – seadme otsing kasutab ka oma võrku. Pilveteenused (nt Shelly Cloud) töötavad ka ilma sillata.",
+ "@sf10f0b296e": {
+  "x-mt": true
+ },
  "se79e1eec0c": "Lisatakse kohta",
  "sca7e088857": "Elektri hind",
  "s83f816fbe3": "Erakordselt kallis elekter",
@@ -2857,6 +2889,48 @@
  "@sb86dc1b7bf": {
   "x-mt": true
  },
+ "s1426d504f5": "Oled praegu: {p0} (kohtvõrk)",
+ "s637d7a6159": "Brauser juhib kõiki kohti kaugelt",
+ "s0aecaea00a": "Asukoht pole kindel – mitu kohta näivad sama võrguna",
+ "sc8ad5d544b": "Kontrollitakse, millises võrgus oled…",
+ "se9ccd71dd8": "Sa ei ole ühegi koha kohtvõrgus",
+ "s523188ecd8": "kodusild",
+ "s08ed2bae0d": "kodusild {p0}",
+ "sa4603df092": "Kodusild {p0}",
+ "sb58196ac96": "kodusilda puudub",
+ "s4019a442d9": "selles võrgus",
+ "s8198756966": "teises kohas",
+ "s40d85b5c13": "asukoht teadmata",
+ "sc0037abc06": "kohtvõrgus",
+ "s01ce0d25bf": "silla kaudu",
+ "s3166c0583a": "pilves",
+ "sf71af783e6": "ühendus puudub",
+ "s294ed6ade0": "Lisa kõigepealt teine koht.",
+ "s0c44fa7453": "Teisalda teise kohta",
+ "s9426ee079a": "Seade ja selle kaardid teisaldatakse. Kaugjuurdepääs kasutab seejärel uue koha kodusilda (kui see on olemas).",
+ "s8d735aad28": "Millisesse ruumi?",
+ "sc8053e4f06": "Teisaldatud kohta {p0} ({p1} kaarti)",
+ "s4d7804dc1d": "koha seadmed vastavad otse",
+ "sd876c5e1a3": "salvestatud võrk (ruuter) ühtib",
+ "sa2d62756c9": "aadressivahemik ühtib",
+ "s8f7bbfd1c3": "see seade on koha kodusild",
+ "se70fbd7f41": "mitu kohta ühtib",
+ "sb0a345d81e": "brauser ei näe kohtvõrku",
+ "s5a9ab9984a": "ükski salvestatud võrk ei ühti",
+ "sa122f7609e": "võrku kontrollitakse",
+ "s241d1940da": "Selles kohas pole veel seadmeid.",
+ "s7529a27e1d": "Teisalda teise kohta…",
+ "sa88977641d": "Tuvastus",
+ "s323dd45ea2": "Koha salvestatud võrk",
+ "sfff1104dc0": "ruuter",
+ "s9669a07c88": "Selle seadme võrk",
+ "sfbc99bfe41": "Koht õpib oma võrgu ära, kui mõni selle seade vastab otse. Võid praeguse võrgu ka sellele kohale märkida.",
+ "s89588f83d2": "Olen praegu selles kohas – jäta võrk meelde",
+ "s696ddb08f6": "Unusta salvestatud võrk",
+ "s132b0b8c61": "Seadmeid juhitakse koha kohtvõrgus (või pilve kaudu).",
+ "scd98e43229": "Oled samas võrgus: seadmeid juhitakse otse, sild on ainult varuks.",
+ "sb14a8a63fa": "Selle koha seadmeid juhitakse kaugelt kodusilla kaudu.",
+ "s28b96c0e67": "Selgub, kui mõni seade vastab.",
  "s2ad22696ca": "Keel",
  "s7efc5653d2": "Seadme keel",
  "sf1b5d0ffa6": "Parool ei sobi. Kirjuta oma konto parool.",
@@ -3353,14 +3427,6 @@
  "@s240e177b63": {
   "x-mt": true
  },
- "s5b1d3bce4d": "Kodusilla kaudu",
- "@s5b1d3bce4d": {
-  "x-mt": true
- },
- "s3ad52b09d2": "Bridge",
- "@s3ad52b09d2": {
-  "x-mt": true
- },
  "se38a9bb2ed": "Viimane",
  "@se38a9bb2ed": {
   "x-mt": true
@@ -3734,7 +3800,6 @@
   "x-mt": true
  },
  "s9cf8aec76a": "Olek on {p0} vana",
- "s1f8cf57b2c": "Ühendus puudub",
  "s84819cca05": "Viimane häire {p0}",
  "@s84819cca05": {
   "x-mt": true
@@ -6559,11 +6624,39 @@
  "@secbc1cfea3": {
   "x-mt": true
  },
+ "sa21950b5c9": "Puudub koht – määra sild menüüst mingisse kohta",
+ "@sa21950b5c9": {
+  "x-mt": true
+ },
+ "s98512d16b5": "See muudab ainult kodusilla nime. Nimeta koht pealehekülje külgmenüüst ümber.",
+ "@s98512d16b5": {
+  "x-mt": true
+ },
+ "s96ee64d738": "Millisesse kohta on määratud {p0}?",
+ "@s96ee64d738": {
+  "x-mt": true
+ },
+ "sabdc2f9997": "See sild on juba määratud siia",
+ "@sabdc2f9997": {
+  "x-mt": true
+ },
+ "s4afedde8a6": "Veel üks sild on määratud - see vahetatakse välja",
+ "@s4afedde8a6": {
+  "x-mt": true
+ },
+ "sbd413d9347": "{p0} on nüüd määratud {p1}-le.",
+ "@sbd413d9347": {
+  "x-mt": true
+ },
  "s356b6d4d13": "Kodusillad",
  "@s356b6d4d13": {
   "x-mt": true
  },
  "s57117babe8": "Värskenda",
+ "sa268f778fe": "Kodusild on seade, mis juhib sinu kodu eemalt – see ei ole koht. Iga sild on määratud ühte kohta. Ava = kasuta seda kodu selles seadmes. Uuenda = paigalda sillale uusim Molaplan.",
+ "@sa268f778fe": {
+  "x-mt": true
+ },
  "s9b2c8181e4": "seadeldist",
  "@s9b2c8181e4": {
   "x-mt": true
@@ -7092,10 +7185,6 @@
  "@s938e71a95c": {
   "x-mt": true
  },
- "s8d735aad28": "Millises toas?",
- "@s8d735aad28": {
-  "x-mt": true
- },
  "s61151fb9b9": "Luua ruum",
  "@s61151fb9b9": {
   "x-mt": true
@@ -7513,8 +7602,20 @@
  "@s2adc3a77ed": {
   "x-mt": true
  },
+ "s8c292ab8fd": "oled siin",
+ "sdcac116f68": "Koht puudub",
+ "s1326842771": "{p0} valitud",
+ "s3076c8175a": "Vali",
  "sc6d89693a5": "Puuduvad ühendused. Lisage seade või teenus, nt ventilatsiooniseade (Modbus), koduabiline või kaamera.",
  "@sc6d89693a5": {
+  "x-mt": true
+ },
+ "sade8753e68": "Kas eemaldada Molaplani kasutaja seadmest?",
+ "@sade8753e68": {
+  "x-mt": true
+ },
+ "sf130a5695a": "Eemaldatakse ainult Molaplani enda kasutaja ja vabastatakse üks pesa. Nutika M- õhu rakenduses olevaid telefone ei puudutata. Seejärel saab Molaplan seadet lugeda ainult seni, kuni see esimese kontrolliga uuesti registreerub.",
+ "@sf130a5695a": {
   "x-mt": true
  },
  "s07c82cb0af": "Nõutav väli",
@@ -7553,6 +7654,10 @@
  },
  "sf1ffb49d9c": "Pumba registriloendi (CSV) import",
  "@sf1ffb49d9c": {
+  "x-mt": true
+ },
+ "s48ab7baef8": "Eemalda Molaplani kasutaja seadmest",
+ "@s48ab7baef8": {
   "x-mt": true
  },
  "s09737988fd": "Ühendus töötab!",
@@ -8508,6 +8613,14 @@
  "@scc1918f2dc": {
   "x-mt": true
  },
+ "s196dc905cd": "Ühendatud seadmega, kuid vastust ei õnnestunud lugeda",
+ "@s196dc905cd": {
+  "x-mt": true
+ },
+ "s58e1cd95ac": "Ühendus seadmega {p0} avanes, kuid vastus puudus või oli ootamatu. Proovi uuesti. Tehnilised üksikasjad näitavad täpset põhjust.",
+ "@s58e1cd95ac": {
+  "x-mt": true
+ },
  "se11f9b5084": "Seadmega ei õnnestunud ühendust luua",
  "s979376dca6": "Kontrolli aadressi ja seda, kas seade on sisse lülitatud, ning proovi uuesti. Tehnilised üksikasjad näitavad täpset põhjust.",
  "@s979376dca6": {
@@ -8646,10 +8759,6 @@
  },
  "sa8cf19feed": "selle võrgu ja kodusilla kaudu",
  "@sa8cf19feed": {
-  "x-mt": true
- },
- "s4019a442d9": "võrgus",
- "@s4019a442d9": {
   "x-mt": true
  },
  "sa616ab181e": "Kirjuta aadress",
@@ -9429,6 +9538,18 @@
  "s53a891e670": "Kontrolli aadressi ja seadeid ning proovi uuesti. Tehnilised üksikasjad näitavad täpset põhjust.",
  "s1e02f457b4": "Töötab rakenduses või kodusilla kaudu",
  "@s1e02f457b4": {
+  "x-mt": true
+ },
+ "sce2939b924": "tundmatu versioon",
+ "@sce2939b924": {
+  "x-mt": true
+ },
+ "sd4823d1d1b": "vanem kui v0.20.67, ei esitata versiooni",
+ "@sd4823d1d1b": {
+  "x-mt": true
+ },
+ "sd42e5dc462": "Kodusild {p0}({p1}) on aegunud - uuenda seda (v{p2} või uuem) ja proovige uuesti.",
+ "@sd42e5dc462": {
   "x-mt": true
  },
  "s8f2ee89c28": "Andmed puuduvad",
@@ -12941,6 +13062,14 @@
  "@s01f1dab4e3": {
   "x-mt": true
  },
+ "s6e52ec32fd": "Ühendatud seadmega (port {p0} on avatud), kuid see ei saatnud loetavat vastust",
+ "@s6e52ec32fd": {
+  "x-mt": true
+ },
+ "s3931034349": "Ühendatud, kuid saatmine nurjus",
+ "@s3931034349": {
+  "x-mt": true
+ },
  "s6d21845355": "Leidke see ruuteri seadmete loendist või valmistaja rakendusest (seadme info).",
  "@s6d21845355": {
   "x-mt": true
@@ -13171,6 +13300,10 @@
  },
  "s6b99f7c0e5": "Daikin, Mitsubishi, Toshiba, Samsung, Hitachi, NIBE, Thermia, leiutaja – või mõni muu IR-puldiga.",
  "@s6b99f7c0e5": {
+  "x-mt": true
+ },
+ "s70498fb840": "See seade ei kasuta kasutaja registreerimist.",
+ "@s70498fb840": {
   "x-mt": true
  },
  "s9622976fd3": "Ühtegi ühikut ei leitud",
@@ -13464,6 +13597,10 @@
  "@sba2eb6d9b9": {
   "x-mt": true
  },
+ "s0168d5fa0c": "Eemaldage Molaplani kasutaja seadmest (MHI)",
+ "@s0168d5fa0c": {
+  "x-mt": true
+ },
  "sc8c47b547a": "Klahvi määramine (ainult \"Muu seadistus\")",
  "@sc8c47b547a": {
   "x-mt": true
@@ -13564,12 +13701,28 @@
  "@s4159d585e2": {
   "x-mt": true
  },
- "s31ec8d716e": "Seadme kontotabel on täis. Eemalda vana telefon rakenduses Smart M- Air ja proovi uuesti.",
- "@s31ec8d716e": {
+ "seb68d6c90c": "Seade vastas, kuid vastust ei õnnestunud lugeda",
+ "@seb68d6c90c": {
+  "x-mt": true
+ },
+ "scb0809994d": "Üksus ei kinnitanud eemaldamist ( tulemus {p0} ) Midagi ei muudetud.",
+ "@scb0809994d": {
+  "x-mt": true
+ },
+ "scffd7f145d": "Molaplani kasutaja eemaldati üksusest.",
+ "@scffd7f145d": {
+  "x-mt": true
+ },
+ "s24a5209532": "Seade vastas, kuid ei teatanud õhukonindist.",
+ "@s24a5209532": {
   "x-mt": true
  },
  "sbaecc9fbed": "Seade on hõivatud (teine rakendus) - proovige minuti jooksul.",
  "@sbaecc9fbed": {
+  "x-mt": true
+ },
+ "sa140ef139e": "Seadme kontotabel on täis, nii et Molaplan saab ainult olekut lugeda, mitte seda kontrollida. Seade ei vabasta kunagi pesasid ise ega asenda kunagi vana. Vaba üks pesa: eemalda see seade rakenduses Smart M-Air telefonil, mida sa enam ei vaja (iga Smart M- Airi konto saab ainult ise eemaldada; ühte kontot jagavad telefonid kasutavad kokku ühte pesa), seejärel proovi uuesti. Kui ühtegi pesa ei saa vabastada (nt vana telefon on kadunud), tuleb Wi-Fi moodul Nutika M- Air rakendusega nullist lähtestada ja seadistada uuesti nullist: tootja käsiraamatu kohaselt on nullimisnupp vähemalt 3 sekundit (see on kasutusel ainult ühe Wila seadme kohta).",
+ "@sa140ef139e": {
   "x-mt": true
  },
  "s8a182c3f94": "1 ruutu peidetud – pole brauseris saadaval",
@@ -14866,62 +15019,6 @@
  },
  "s93cc7b53b6": "Värske valgusvaade: küte, tuled, gabariidid ja elektrihind.",
  "@s93cc7b53b6": {
-  "x-mt": true
- },
- "s2d48871069": "kodusild",
- "@s2d48871069": {
-  "x-mt": true
- },
- "s523188ecd8": "kodusild",
- "@s523188ecd8": {
-  "x-mt": true
- },
- "sc52d434ee0": "tubades",
- "@sc52d434ee0": {
-  "x-mt": true
- },
- "s9c1d839470": "sillast",
- "@s9c1d839470": {
-  "x-mt": true
- },
- "s2d9a143578": "Kodusild on seade, mis juhib teie kodu eemalt – see ei ole koht.",
- "@s2d9a143578": {
-  "x-mt": true
- },
- "s4719631e05": "Sellel kohal ei ole kodusilla: seadme otsing kasutab selle seadme võrku. Pilveteenused (nt Shelly Cloud) töötavad ilma sillata.",
- "@s4719631e05": {
-  "x-mt": true
- },
- "sf10f0b296e": "Kodusild: – seadme otsing kasutab ka oma võrku. Pilveteenused (nt Shelly Cloud) töötavad ka ilma sillata.",
- "@sf10f0b296e": {
-  "x-mt": true
- },
- "sa21950b5c9": "Puudub koht – määra sild menüüst mingisse kohta",
- "@sa21950b5c9": {
-  "x-mt": true
- },
- "s98512d16b5": "See muudab ainult kodusilla nime. Nimeta koht pealehekülje külgmenüüst ümber.",
- "@s98512d16b5": {
-  "x-mt": true
- },
- "s96ee64d738": "Millisesse kohta on määratud {p0}?",
- "@s96ee64d738": {
-  "x-mt": true
- },
- "sabdc2f9997": "See sild on juba määratud siia",
- "@sabdc2f9997": {
-  "x-mt": true
- },
- "s4afedde8a6": "Veel üks sild on määratud - see vahetatakse välja",
- "@s4afedde8a6": {
-  "x-mt": true
- },
- "sbd413d9347": "{p0} on nüüd määratud {p1}-le.",
- "@sbd413d9347": {
-  "x-mt": true
- },
- "sa268f778fe": "Kodusild on seade, mis juhib sinu kodu eemalt – see ei ole koht. Iga sild on määratud ühte kohta. Ava = kasuta seda kodu selles seadmes. Uuenda = paigalda sillale uusim Molaplan.",
- "@sa268f778fe": {
   "x-mt": true
  }
 }

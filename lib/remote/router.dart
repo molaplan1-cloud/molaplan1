@@ -17,8 +17,9 @@ import 'remote_client.dart';
 enum LinkStatus { home, remote, offline }
 
 /// How the last successful call for a connection actually went – not how it is
-/// configured to fall back. The tile badge and connection list use this.
-enum LiveRoute { lan, bridge, cloud }
+/// configured to fall back. The tile badge and connection list use this. [none] = the last
+/// attempt reached the device by no route (MPL-34 "Ei yhteyttä").
+enum LiveRoute { lan, bridge, cloud, none }
 
 /// Sends an operation through a specific account home rather than the one this device paired to.
 typedef RouterHomeCall = Future<T> Function<T>(
@@ -110,6 +111,22 @@ class RemoteRouter {
   /// device's LAN. Do not call [markHome]: the paired bridge may belong to a different place.
   void markLocalHere(String key) => _localHere[key] = DateTime.now().add(const Duration(minutes: 10));
 
+  /// MPL-34: true when [key]'s device is on this device's own LAN right now (its private
+  /// address is in one of this device's subnets). Such a device is tried directly first even when
+  /// the paired home bridge is elsewhere – the bridge is only its fallback. Set by AppState.
+  bool Function(String key)? preferLocal;
+
+  /// MPL-34: called when the shown route of a connection changes (place network learning).
+  void Function(String key, LiveRoute route)? onRoute;
+
+  bool _hereFirst(String? key) => key != null && (localHere(key) || (preferLocal?.call(key) ?? false));
+
+  /// Forgets the live route (the device was moved or re-configured).
+  void forgetRoute(String key) {
+    _localHere.remove(key);
+    if (_lastRoute.remove(key) != null) onChange?.call();
+  }
+
   /// The path the last successful call for [key] actually took, or null if none yet.
   LiveRoute? lastRoute(String? key) => key == null ? null : _lastRoute[key]?.$1;
 
@@ -126,7 +143,15 @@ class RemoteRouter {
     final next = (route, route == LiveRoute.bridge ? bridgeHome : null);
     if (_lastRoute[key] == next) return;
     _lastRoute[key] = next;
+    onRoute?.call(key, route);
     onChange?.call();
+  }
+
+  /// A failure that no route could fix: the device is unreachable right now.
+  void _markFailed(String? key, Object e) {
+    if (isNetworkError(e) || e is RemoteUnavailable || e is RemoteDeviceError || e is AppOnlyError) {
+      markRoute(key, LiveRoute.none);
+    }
   }
 
   void _status(LinkStatus s) {
@@ -145,6 +170,20 @@ class RemoteRouter {
   }
 
   Future<T> run<T>(
+    Future<T> Function() local,
+    Future<T> Function(RemoteClient) remote, {
+    String? key,
+    String? bridgeHome,
+  }) async {
+    try {
+      return await _run(local, remote, key: key, bridgeHome: bridgeHome);
+    } catch (e) {
+      _markFailed(key, e);
+      rethrow;
+    }
+  }
+
+  Future<T> _run<T>(
     Future<T> Function() local,
     Future<T> Function(RemoteClient) remote, {
     String? key,
@@ -197,6 +236,26 @@ class RemoteRouter {
       }
     }
     if (c == null) return throughLan(local);
+    // MPL-34: this device's own LAN device while the paired bridge is in another place (or the
+    // router holds "remote" after a bridge call): directly first, the bridge only as fallback. The
+    // global home/away status describes the paired bridge and is not touched.
+    if (!remoteOnly && (awayFromBridge || preferRemote) && _hereFirst(key)) {
+      Object localError;
+      try {
+        return await throughLan(() => local().timeout(localTimeout));
+      } catch (e) {
+        if (!isNetworkError(e)) {
+          markRoute(key, LiveRoute.lan);
+          rethrow;
+        }
+        localError = e;
+      }
+      try {
+        return await throughBridge(() => _viaRemote(c, remote, localError));
+      } on RemoteDeviceError {
+        throw localError;
+      }
+    }
     if (awayFromBridge) {
       // Not on the bridge's network: the bridge first. A device the bridge cannot reach but this
       // device can (its own LAN) still works, without claiming 'Kotona'.
@@ -233,6 +292,19 @@ class RemoteRouter {
 
   /// Straight through the relay (camera frames while away).
   Future<T> viaRemote<T>(
+    Future<T> Function(RemoteClient) remote, {
+    String? bridgeHome,
+    String? key,
+  }) async {
+    try {
+      return await _viaRemoteRouted(remote, bridgeHome: bridgeHome, key: key);
+    } catch (e) {
+      _markFailed(key, e);
+      rethrow;
+    }
+  }
+
+  Future<T> _viaRemoteRouted<T>(
     Future<T> Function(RemoteClient) remote, {
     String? bridgeHome,
     String? key,

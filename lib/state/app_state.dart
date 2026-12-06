@@ -48,6 +48,11 @@ import 'automation_state.dart';
 import '../version.dart';
 import 'bridge_service.dart';
 import 'net_health.dart';
+import 'place_locator.dart';
+import '../core/discovery.dart' show nativeNetInfo;
+import '../devices/identify.dart' show desktopGateway;
+import '../devices/provider.dart' show settingsTalkHost;
+import '../remote/router.dart' show LiveRoute;
 import 'remote_state.dart';
 import '../sharing/share_api.dart';
 import '../sharing/share_state.dart';
@@ -122,6 +127,9 @@ class AppState extends ChangeNotifier implements SyncHost {
       return remote.callHome<T>(bridge, request);
     };
     remote.flowEnergy = flowEnergyFor;
+    // MPL-34: devices on this device's own LAN go direct first; places learn their network.
+    remote.router.preferLocal = _preferLocal;
+    remote.router.onRoute = _learnPlaceNetwork;
     remote.addListener(notifyListeners);
     this.bridgeService.listen((up) {
       remote.bridge?.networkChanged(up);
@@ -1022,6 +1030,9 @@ class AppState extends ChangeNotifier implements SyncHost {
       debugPrint('remote load failed: $e');
     }
     if (normalizePlaces()) unawaited(configStore.save(jsonEncode(config.toJson())));
+    // MPL-34: "Missä olen" follows this device's network.
+    NetHealth.instance.addListener(_netChanged);
+    unawaited(refreshMyNetwork());
     // Bridge mode on (also after an update from a version without the service) → service on.
     if (config.bridgeMode) unawaited(bridgeService.setEnabled(true));
     _scheduleBridgeUpdates();
@@ -1637,6 +1648,16 @@ class AppState extends ChangeNotifier implements SyncHost {
     // R762 (t363u): the places ("kohteet") the rooms belong to, and the shared lists, follow the
     // account. (An app that does not know them omits the key: keep ours.)
     if (cfg['places'] is List) config.places = other.places;
+    if (cfg['moved'] is Map) {
+      // MPL-34: move marks union (newest wins per tile), so a stale copy is not restored.
+      final marks = Map<String, String>.of(config.moved);
+      other.moved.forEach((k, v) {
+        int ms(String s) => int.tryParse(s.substring(s.lastIndexOf('@') + 1)) ?? 0;
+        final mine = marks[k];
+        if (mine == null || ms(v) >= ms(mine)) marks[k] = v;
+      });
+      config.moved = marks;
+    }
     if (cfg['favoriteColors'] is List) config.favoriteColors = other.favoriteColors;
     if (cfg['scanNames'] is Map) config.scanNames = other.scanNames;
     if (cfg['bridgeNames'] is Map) config.bridgeNames = other.bridgeNames;
@@ -2037,6 +2058,284 @@ class AppState extends ChangeNotifier implements SyncHost {
     }
   }
 
+
+  // ---- MPL-34: "Missä olen" – which place's local network this device is on, where each place's
+  // home bridge is, and how each device is reached right now.
+
+  String? _gateway;
+  List<String>? _gatewayFor;
+
+  List<String> _netsSeen = const [];
+
+  void _netChanged() {
+    final nets = myLanNets;
+    if (listEquals(nets, _netsSeen)) return;
+    _netsSeen = nets;
+    unawaited(refreshMyNetwork());
+    notifyListeners();
+  }
+
+  /// This device's own private /24 networks (empty = mobile data or not checked yet).
+  List<String> get myLanNets => {
+    for (final ip in NetHealth.instance.locals ?? const <String>[]) ?privateNetOf(ip),
+  }.toList();
+
+  /// The default gateway of this device's network (Windows, Linux, Android), when known.
+  String? get myGateway => _gateway;
+
+  /// Reads the default gateway again when this device's addresses changed.
+  Future<void> refreshMyNetwork() async {
+    if (Plat.isWeb || Plat.isFlutterTest) return;
+    final nets = myLanNets;
+    if (_gatewayFor != null && listEquals(_gatewayFor, nets)) return;
+    _gatewayFor = nets;
+    String? gw;
+    try {
+      gw = Plat.isAndroid ? (await nativeNetInfo())['gateway'] as String? : await desktopGateway();
+    } catch (_) {}
+    final net = gw == null ? null : privateNetOf(gw);
+    final next = net != null && nets.contains(net) ? gw : null;
+    if (next == _gateway) return;
+    _gateway = next;
+    notifyListeners();
+  }
+
+  /// Test hook: this device's gateway.
+  @visibleForTesting
+  set debugGateway(String? gw) => _gateway = gw;
+
+  bool _onMyLan(ConnectionConfig c) {
+    final net = privateNetOf(settingsTalkHost(c.settings));
+    return net != null && myLanNets.contains(net);
+  }
+
+  /// MPL-34 item 5: a device whose address is on this device's own network, or a home-network
+  /// device of a place that has no bridge (or another bridge than the paired one), is tried
+  /// directly first – the paired home bridge is not assumed for it.
+  bool _preferLocal(String key) {
+    if (Plat.isWeb) return false;
+    final c = connection(key);
+    if (c == null) return false;
+    if (_onMyLan(c)) return true;
+    final stored = c.settings['bridgeHome'];
+    if (stored is String && stored.isNotEmpty) return false;
+    if (c.settings['viaBridge'] == true) return false;
+    final places = _placeIdsUsingConnection(key);
+    if (places.isEmpty) return false;
+    final paired = remote.paired?.home;
+    final net = privateNetOf(settingsTalkHost(c.settings));
+    return net != null && places.every((id) => place(id)?.bridgeHome == null || place(id)?.bridgeHome != paired);
+  }
+
+  /// Learns a place's network: a device of exactly one place answered directly on this device's
+  /// LAN → that /24 (and the gateway) belongs to the place.
+  void _learnPlaceNetwork(String key, LiveRoute route) {
+    if (route != LiveRoute.lan || _applyingSync) return;
+    final c = connection(key);
+    if (c == null || !_onMyLan(c)) return;
+    final places = _placeIdsUsingConnection(key);
+    if (places.length != 1) return;
+    final p = place(places.single);
+    if (p == null) return;
+    final net = privateNetOf(settingsTalkHost(c.settings))!;
+    var changed = false;
+    if (!p.lanNets.contains(net)) {
+      p.lanNets = [...p.lanNets, net].take(4).toList();
+      changed = true;
+    }
+    final gw = _gateway;
+    if (gw != null && privateNetOf(gw) == net && p.lanGateway != gw) {
+      p.lanGateway = gw;
+      changed = true;
+    }
+    if (changed) unawaited(save());
+  }
+
+  /// "Muista tämä verkko tälle paikalle" (Edistyneet): this device's current network belongs to [p].
+  Future<void> rememberPlaceNetwork(PlaceConfig p) async {
+    final nets = myLanNets;
+    if (nets.isEmpty) return;
+    for (final other in config.places.where((x) => x.id != p.id)) {
+      // The same addresses can exist elsewhere; only a place without a gateway/Wi-Fi mark drops it.
+      if (_gateway != null && other.lanGateway == _gateway && other.lanNets.any(nets.contains)) {
+        other.lanGateway = null;
+      }
+    }
+    p.lanNets = {...nets, ...p.lanNets}.take(4).toList();
+    if (_gateway != null) p.lanGateway = _gateway;
+    await save();
+    notifyListeners();
+  }
+
+  /// Forgets [p]'s saved network (it is learned again from its devices).
+  Future<void> forgetPlaceNetwork(PlaceConfig p) async {
+    p.lanNets = [];
+    p.lanGateway = null;
+    p.lanSsid = null;
+    await save();
+    notifyListeners();
+  }
+
+  /// Which place's local network this device is on now.
+  LocatedPlace get whereAmI {
+    final live = <String, int>{};
+    for (final p in config.places) {
+      var n = 0;
+      for (final id in _connectionIdsInPlace(p.id)) {
+        final c = connection(id);
+        if (c != null && remote.router.lastRoute(id) == LiveRoute.lan && _onMyLan(c)) n++;
+      }
+      if (n > 0) live[p.id] = n;
+    }
+    final self = remote.bridge?.home;
+    if (!Plat.isWeb && self == null && NetHealth.instance.locals == null) {
+      return const LocatedPlace(null, LocateReason.checking);
+    }
+    return locatePlace(
+      places: config.places,
+      nets: myLanNets,
+      gateway: _gateway,
+      lanLive: live,
+      selfBridgeHome: self,
+      web: Plat.isWeb,
+    );
+  }
+
+  PlaceConfig? get currentPlace => whereAmI.place;
+
+  /// Where [p]'s home bridge is, seen from this device.
+  BridgeWhere bridgeWhere(PlaceConfig p) {
+    final home = p.bridgeHome;
+    if (home == null || home.isEmpty) return BridgeWhere.none;
+    if (remote.bridge?.home == home) return BridgeWhere.here;
+    final same = remote.router.sameNetwork;
+    if (remote.paired?.home == home && same != null && !Plat.isWeb) {
+      return same ? BridgeWhere.here : BridgeWhere.elsewhere;
+    }
+    final w = whereAmI;
+    if (w.place?.id == p.id) return BridgeWhere.here;
+    if (w.place != null || w.reason == LocateReason.none) return BridgeWhere.elsewhere;
+    return BridgeWhere.unknown;
+  }
+
+  /// The bridge name of [p], when it has one.
+  String? placeBridgeName(PlaceConfig p) {
+    final home = p.bridgeHome;
+    if (home == null) return null;
+    return ownBridges.where((b) => b.home == home).firstOrNull?.name ??
+        (remote.paired?.home == home ? remote.paired?.name : null) ??
+        config.bridgeNames[home];
+  }
+
+  /// The connections used by [placeId]'s rooms, in list order.
+  List<ConnectionConfig> connectionsInPlace(String placeId) {
+    final ids = _connectionIdsInPlace(placeId);
+    return config.connections.where((c) => ids.contains(c.id)).toList();
+  }
+
+  /// The places whose rooms use connection [id].
+  List<PlaceConfig> placesOfConnection(String id) {
+    final ids = _placeIdsUsingConnection(id);
+    return config.places.where((p) => ids.contains(p.id)).toList();
+  }
+
+  bool _usesConnections(TileConfig t, Set<String> ids) {
+    if (t.connectionId != null) return ids.contains(t.connectionId);
+    final cmds = [
+      if (t.onCommand != null) t.onCommand!,
+      if (t.offCommand != null) t.offCommand!,
+      ...t.commands,
+    ].where((c) => c.connectionId.isNotEmpty).toList();
+    return cmds.isNotEmpty && cmds.every((c) => ids.contains(c.connectionId));
+  }
+
+  /// MPL-34 "Siirrä toiseen paikkaan…": moves the connections [ids] and their tiles to [target]
+  /// (into [room], else the place's first room, else a new room). The bridge fallback follows the
+  /// target place (its bridge, or none). No deletion marks: the tiles are moved, not removed, and
+  /// a move mark keeps a stale synced copy from coming back in the old place. Returns moved tiles.
+  Future<int> moveConnectionsToPlace(Set<String> ids, PlaceConfig target, {Dashboard? room}) async {
+    if (ids.isEmpty) return 0;
+    var to = room ?? config.dashboards.where((d) => d.placeId == target.id).firstOrNull;
+    if (to == null) {
+      to = Dashboard(name: tr(lang, 'Laitteet', 'Devices'))..placeId = target.id;
+      config.dashboards.add(to);
+    }
+    final now = DateTime.now().millisecondsSinceEpoch;
+    var moved = 0;
+    for (final d in List<Dashboard>.of(config.dashboards)) {
+      if (d.placeId == target.id) continue;
+      final tiles = d.tiles.where((t) => !isLayoutGroupCard(t) && _usesConnections(t, ids)).toList();
+      for (final tile in tiles) {
+        d.tiles.remove(tile);
+        if (!to.tiles.any((x) => x.id == tile.id)) to.tiles.add(tile);
+        config.moved['t:${tile.id}'] = '${to.id}@$now';
+        moved++;
+        await detachTileFromRoomGroups(d, tile.id);
+      }
+    }
+    for (final id in ids) {
+      final c = connection(id);
+      if (c == null) continue;
+      final home = target.bridgeHome;
+      if (home != null && _usesPlaceLan(c)) {
+        c.settings['bridgeHome'] = home;
+      } else {
+        c.settings.remove('bridgeHome');
+        c.settings.remove('viaBridge');
+      }
+      unawaited(_drivers.remove(id)?.dispose());
+      remote.router.forgetRoute(id);
+    }
+    await save();
+    notifyListeners();
+    return moved;
+  }
+
+  /// Applies move marks after sync/merge: a tile that shows up in several rooms (a stale synced
+  /// copy in its old room) stays only in the room it was moved to. Marks older than 120 days or for
+  /// tiles that no longer exist are dropped.
+  bool _applyMoves() {
+    var changed = false;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final where = <String, List<Dashboard>>{};
+    for (final d in config.dashboards) {
+      for (final t in d.tiles) {
+        (where[t.id] ??= []).add(d);
+      }
+    }
+    for (final e in Map<String, String>.of(config.moved).entries) {
+      final tileId = e.key.startsWith('t:') ? e.key.substring(2) : e.key;
+      final at = e.value.lastIndexOf('@');
+      final roomId = at < 0 ? e.value : e.value.substring(0, at);
+      final ms = at < 0 ? null : int.tryParse(e.value.substring(at + 1));
+      final rooms = where[tileId];
+      if (rooms == null || ms == null || now - ms > const Duration(days: 120).inMilliseconds) {
+        config.moved.remove(e.key);
+        changed = true;
+        continue;
+      }
+      final target = config.dashboards.where((d) => d.id == roomId).firstOrNull;
+      if (target == null) continue;
+      if (rooms.length == 1 && rooms.single.id == roomId) continue;
+      final copies = [
+        for (final d in rooms)
+          for (final t in d.tiles.where((t) => t.id == tileId)) (d, t),
+      ];
+      // Keep the copy already in the target room, else the newest-looking (last synced) one.
+      final keep = copies.where((x) => x.$1.id == roomId).firstOrNull ?? copies.last;
+      for (final (d, t) in copies) {
+        if (identical(t, keep.$2)) continue;
+        d.tiles.remove(t);
+      }
+      if (keep.$1.id != roomId) {
+        keep.$1.tiles.remove(keep.$2);
+        target.tiles.add(keep.$2);
+      }
+      changed = true;
+    }
+    return changed;
+  }
+
   /// Disconnects a bridge from a physical place while preserving the place and its rooms.
   Future<void> unlinkPlaceBridge(PlaceConfig p) async {
     _setPlaceRoute(p, home: null);
@@ -2154,6 +2453,9 @@ class AppState extends ChangeNotifier implements SyncHost {
     if (index < 0 || to.tiles.any((candidate) => candidate.id == tile.id)) return false;
     final moved = from.tiles.removeAt(index);
     to.tiles.add(moved);
+    if (from.placeId != to.placeId) {
+      config.moved['t:${moved.id}'] = '${to.id}@${DateTime.now().millisecondsSinceEpoch}';
+    }
     await save();
     notifyListeners();
     return true;
@@ -2528,7 +2830,7 @@ class AppState extends ChangeNotifier implements SyncHost {
   /// place, to the only place, or to a default "Koti"; two places with the same name and bridge
   /// (made separately on two devices) become one. Returns true when anything changed.
   bool normalizePlaces() {
-    var changed = false;
+    var changed = _applyMoves();
     final seen = <String, PlaceConfig>{};
     for (final p in List<PlaceConfig>.of(config.places)) {
       final key = '${p.name.trim().toLowerCase()}|${p.bridgeHome ?? ''}';
@@ -2918,6 +3220,7 @@ class AppState extends ChangeNotifier implements SyncHost {
       // Account merge: the account's places come along (same id = same place).
       final have = config.places.map((p) => p.id).toSet();
       config.places.addAll(other.places.where((p) => have.add(p.id)));
+      other.moved.forEach((k, v) => config.moved.putIfAbsent(k, () => v));
     }
     final known = {for (final c in config.connections) _addrKey(c)};
     final remap = <String, String>{};
@@ -2997,6 +3300,7 @@ class AppState extends ChangeNotifier implements SyncHost {
 
   @override
   void dispose() {
+    NetHealth.instance.removeListener(_netChanged);
     automations.dispose();
     _sharePush?.cancel();
     sharing.removeListener(notifyListeners);

@@ -11,6 +11,9 @@ import '../models/models.dart';
 import 'account_nudge.dart';
 import 'channel_repair.dart';
 import 'tile_route_badge.dart';
+import 'place_status.dart';
+import '../state/app_state.dart';
+import '../state/place_locator.dart';
 import 'app_scope.dart';
 import 'ha_connection_flow.dart';
 import 'ha_picker.dart';
@@ -38,7 +41,7 @@ IconData connectionIcon(String type) => switch (type) {
   _ => Icons.device_hub,
 };
 
-class ConnectionsPage extends StatelessWidget {
+class ConnectionsPage extends StatefulWidget {
   const ConnectionsPage({super.key});
 
   /// Opens the device template gallery (the easy way).
@@ -87,16 +90,114 @@ class ConnectionsPage extends StatelessWidget {
   }
 
   @override
+  State<ConnectionsPage> createState() => _ConnectionsPageState();
+}
+
+/// One list row: a section header or a connection.
+typedef _Row = ({String? header, String? sub, ConnectionConfig? con, String key});
+
+class _ConnectionsPageState extends State<ConnectionsPage> {
+  bool _selecting = false;
+  final Set<String> _selected = {};
+
+  /// MPL-34: connections grouped per place, then by how they are reached right now.
+  List<_Row> _rows(BuildContext context, AppState st) {
+    final rows = <_Row>[];
+    final shown = <String>{};
+    void group(List<ConnectionConfig> list, String keyPrefix, String? bridgeName) {
+      final groups = <RouteGroup, List<ConnectionConfig>>{};
+      for (final c in list) {
+        (groups[routeGroupFor(st, c)] ??= []).add(c);
+      }
+      for (final g in RouteGroup.values) {
+        final items = groups[g];
+        if (items == null || items.isEmpty) continue;
+        rows.add((header: null, sub: routeGroupLabel(context, g, bridgeName: bridgeName), con: null, key: 'connections-group-$keyPrefix-${g.name}'));
+        for (final c in items) {
+          rows.add((header: null, sub: null, con: c, key: c.id));
+        }
+      }
+    }
+
+    if (st.config.places.isEmpty) {
+      group(st.config.connections, 'all', null);
+      return rows;
+    }
+    for (final p in st.config.places) {
+      final list = st.connectionsInPlace(p.id).where((c) => shown.add(c.id)).toList();
+      if (list.isEmpty) continue;
+      final here = st.currentPlace?.id == p.id;
+      rows.add((
+        header: '${st.placeName(p)}${here ? ' · ${tx(context, 'olet täällä', 'you are here')}' : ''}',
+        sub: bridgeWhereText(context, st, p),
+        con: null,
+        key: 'connections-place-${p.id}',
+      ));
+      group(list, p.id, st.placeBridgeName(p));
+    }
+    final rest = st.config.connections.where((c) => !shown.contains(c.id)).toList();
+    if (rest.isNotEmpty) {
+      rows.add((header: tx(context, 'Ei paikkaa', 'No place'), sub: null, con: null, key: 'connections-place-none'));
+      group(rest, 'none', null);
+    }
+    return rows;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final st = AppScope.of(context);
     final conns = st.config.connections;
+    final rows = _rows(context, st);
+    _selected.removeWhere((id) => st.connection(id) == null);
     return Scaffold(
-      appBar: AppBar(title: Text(tx(context, 'Yhteydet', 'Connections'))),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => addNew(context),
-        icon: const Icon(Icons.add),
-        label: Text(tx(context, 'Uusi yhteys', 'New connection')),
+      appBar: AppBar(
+        title: Text(
+          _selecting
+              ? tx(context, 'Valittu ${_selected.length}', '${_selected.length} selected')
+              : tx(context, 'Yhteydet', 'Connections'),
+        ),
+        actions: [
+          if (conns.isNotEmpty && st.config.places.isNotEmpty)
+            TextButton(
+              key: const ValueKey('connections-select'),
+              onPressed: () => setState(() {
+                _selecting = !_selecting;
+                _selected.clear();
+              }),
+              child: Text(_selecting ? tx(context, 'Valmis', 'Done') : tx(context, 'Valitse', 'Select')),
+            ),
+        ],
       ),
+      bottomNavigationBar: _selecting
+          ? SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: FilledButton.icon(
+                  key: const ValueKey('connections-move-selected'),
+                  onPressed: _selected.isEmpty
+                      ? null
+                      : () async {
+                          final moved = await showMoveToPlaceDialog(context, Set.of(_selected));
+                          if (moved && mounted) {
+                            setState(() {
+                              _selecting = false;
+                              _selected.clear();
+                            });
+                          }
+                        },
+                  icon: const Icon(Icons.home_work_outlined),
+                  label: Text(tx(context, 'Siirrä toiseen paikkaan…', 'Move to another place…')),
+                ),
+              ),
+            )
+          : null,
+      floatingActionButton: _selecting
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => ConnectionsPage.addNew(context),
+              icon: const Icon(Icons.add),
+              label: Text(tx(context, 'Uusi yhteys', 'New connection')),
+            ),
       body: conns.isEmpty
           ? Center(
               child: Padding(
@@ -113,10 +214,29 @@ class ConnectionsPage extends StatelessWidget {
             )
           : ListView.separated(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
-              itemCount: conns.length,
+              itemCount: rows.length,
               separatorBuilder: (_, _) => const SizedBox(height: 8),
               itemBuilder: (c, i) {
-                final con = conns[i];
+                final row = rows[i];
+                final con = row.con;
+                if (con == null) {
+                  final theme = Theme.of(c);
+                  return Padding(
+                    key: ValueKey(row.key),
+                    padding: EdgeInsets.fromLTRB(4, row.header != null ? 12 : 4, 4, 0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (row.header != null) Text(row.header!, style: theme.textTheme.titleMedium),
+                        if (row.sub != null)
+                          Text(
+                            row.sub!,
+                            style: row.header != null ? theme.textTheme.bodySmall : theme.textTheme.labelLarge,
+                          ),
+                      ],
+                    ),
+                  );
+                }
                 final s = con.settings;
                 final addr = s.str('baseUrl', s.str('host', s.str('url')));
                 final route = liveRouteFor(st, con);
@@ -128,7 +248,14 @@ class ConnectionsPage extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       ListTile(
-                        leading: Icon(connectionIcon(con.type)),
+                        key: ValueKey('connection-tile-${con.id}'),
+                        leading: _selecting
+                            ? Checkbox(
+                                key: ValueKey('connection-select-${con.id}'),
+                                value: _selected.contains(con.id),
+                                onChanged: (v) => setState(() => v == true ? _selected.add(con.id) : _selected.remove(con.id)),
+                              )
+                            : Icon(connectionIcon(con.type)),
                         title: Text(con.name),
                         subtitle: Text(
                           [
@@ -154,10 +281,18 @@ class ConnectionsPage extends StatelessWidget {
                             const Icon(Icons.chevron_right),
                           ],
                         ),
-                        onTap: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => ConnectionEditor(initial: con.copy())),
-                        ),
+                        onTap: _selecting
+                            ? () => setState(() => _selected.contains(con.id) ? _selected.remove(con.id) : _selected.add(con.id))
+                            : () => Navigator.push(
+                                context,
+                                MaterialPageRoute(builder: (_) => ConnectionEditor(initial: con.copy())),
+                              ),
+                        onLongPress: st.config.places.isEmpty
+                            ? null
+                            : () => setState(() {
+                                _selecting = true;
+                                _selected.add(con.id);
+                              }),
                       ),
                       ChannelRepairBanner(key: ValueKey('repair-${con.id}'), connection: con),
                     ],
@@ -386,6 +521,34 @@ class _ConnectionEditorState extends State<ConnectionEditor> {
                         liveRouteMessage(context, liveRouteFor(st, c)!, bridgeName: liveRouteBridgeName(st, c)),
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
+                    ),
+                  ],
+                ),
+              ],
+              // MPL-34: the place this device belongs to, and moving it to another place.
+              if (!widget.isNew && st.connection(c.id) != null && st.config.places.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    const Icon(Icons.home_work_outlined, size: 18),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        st.placesOfConnection(c.id).isEmpty
+                            ? tx(context, 'Ei paikkaa', 'No place')
+                            : st.placesOfConnection(c.id).map(st.placeName).join(', '),
+                        key: ValueKey('connection-editor-place-${c.id}'),
+                      ),
+                    ),
+                    TextButton(
+                      key: ValueKey('connection-move-${c.id}'),
+                      onPressed: () async {
+                        final nav = Navigator.of(context);
+                        final moved = await showMoveToPlaceDialog(context, {c.id});
+                        // The saved connection changed (bridge fallback); this form holds an old copy.
+                        if (moved && mounted) nav.pop();
+                      },
+                      child: Text(tx(context, 'Siirrä toiseen paikkaan…', 'Move to another place…')),
                     ),
                   ],
                 ),

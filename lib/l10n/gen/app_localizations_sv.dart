@@ -856,22 +856,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s050f388323 => 'Enhetskort';
 
   @override
-  String get sb58196ac96 => 'ingen hembrygga';
-
-  @override
-  String get s2d48871069 => 'Home Bridge länkad';
-
-  @override
-  String get s523188ecd8 => 'Home Bridge';
-
-  @override
-  String get sc52d434ee0 => 'rum rum rum';
+  String get sc52d434ee0 => 'rum';
 
   @override
   String get s23baecde5b => 'Enheter';
-
-  @override
-  String get s9c1d839470 => 'genom bron';
 
   @override
   String get s8ba049e95d => 'ingen plats';
@@ -889,7 +877,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s752fce05a3 => 'Alla platser';
 
   @override
+  String get s6c6f7f82d9 => 'Du är här';
+
+  @override
   String get s4629a1695c => 'Meny';
+
+  @override
+  String get s0cafc42d3f => 'Platsens status och enheter…';
 
   @override
   String get se6271a13a5 => 'Lägg till enheter på den här platsen';
@@ -1653,6 +1647,37 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s6659f500d5 => 'Öppna hela Molaplan';
+
+  @override
+  String get sb541f903b8 => 'I det lokala nätverket';
+
+  @override
+  String get s4fca2cec44 => 'Via hembron (på distans)';
+
+  @override
+  String s692dc52a33(String p0) {
+    return 'Via hembron $p0 (på distans)';
+  }
+
+  @override
+  String get s6cbec9e8f6 => 'Moln';
+
+  @override
+  String get s1f8cf57b2c => 'Ingen anslutning';
+
+  @override
+  String get sfe043d712c => 'Direktanslutning (lokalt nätverk)';
+
+  @override
+  String get s0a0c1cf4ed => 'Via hembron';
+
+  @override
+  String s1aa85b575d(String p0) {
+    return 'Via hembron $p0';
+  }
+
+  @override
+  String get s3ad52b09d2 => 'Bro';
 
   @override
   String get s3ac2079668 => 'Allt';
@@ -3343,6 +3368,146 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sb86dc1b7bf => 'Testa testtest';
 
   @override
+  String s1426d504f5(String p0) {
+    return 'Du är på: $p0 (lokalt nätverk)';
+  }
+
+  @override
+  String get s637d7a6159 => 'Webbläsaren styr alla platser på distans';
+
+  @override
+  String get s0aecaea00a =>
+      'Platsen är osäker – flera platser ser ut som samma nätverk';
+
+  @override
+  String get sc8ad5d544b => 'Kontrollerar vilket nätverk du är i…';
+
+  @override
+  String get se9ccd71dd8 => 'Du är inte i någon plats lokala nätverk';
+
+  @override
+  String get s523188ecd8 => 'hembro';
+
+  @override
+  String s08ed2bae0d(String p0) {
+    return 'hembro $p0';
+  }
+
+  @override
+  String sa4603df092(String p0) {
+    return 'Hembro $p0';
+  }
+
+  @override
+  String get sb58196ac96 => 'ingen hembrygga';
+
+  @override
+  String get s4019a442d9 => 'i det här nätverket';
+
+  @override
+  String get s8198756966 => 'på en annan plats';
+
+  @override
+  String get s40d85b5c13 => 'plats okänd';
+
+  @override
+  String get sc0037abc06 => 'lokalt';
+
+  @override
+  String get s01ce0d25bf => 'via bron';
+
+  @override
+  String get s3166c0583a => 'moln';
+
+  @override
+  String get sf71af783e6 => 'ingen anslutning';
+
+  @override
+  String get s294ed6ade0 => 'Lägg först till en annan plats.';
+
+  @override
+  String get s0c44fa7453 => 'Flytta till en annan plats';
+
+  @override
+  String get s9426ee079a =>
+      'Enheten och dess kort flyttas. Fjärråtkomst använder sedan den nya platsens hembro (om den har en).';
+
+  @override
+  String get s8d735aad28 => 'Vilket rum?';
+
+  @override
+  String sc8053e4f06(String p0, String p1) {
+    return 'Flyttad till $p0 ($p1 kort)';
+  }
+
+  @override
+  String get s4d7804dc1d => 'platsens enheter svarar direkt';
+
+  @override
+  String get sd876c5e1a3 => 'det sparade nätverket (routern) stämmer';
+
+  @override
+  String get sa2d62756c9 => 'adressintervallet stämmer';
+
+  @override
+  String get s8f7bbfd1c3 => 'den här enheten är platsens hembro';
+
+  @override
+  String get se70fbd7f41 => 'flera platser stämmer';
+
+  @override
+  String get sb0a345d81e => 'webbläsaren ser inte det lokala nätverket';
+
+  @override
+  String get s5a9ab9984a => 'inget sparat nätverk stämmer';
+
+  @override
+  String get sa122f7609e => 'nätverket kontrolleras';
+
+  @override
+  String get s241d1940da => 'Inga enheter på den här platsen ännu.';
+
+  @override
+  String get s7529a27e1d => 'Flytta till en annan plats…';
+
+  @override
+  String get sa88977641d => 'Identifiering';
+
+  @override
+  String get s323dd45ea2 => 'Platsens sparade nätverk';
+
+  @override
+  String get sfff1104dc0 => 'router';
+
+  @override
+  String get s9669a07c88 => 'Den här enhetens nätverk';
+
+  @override
+  String get sfbc99bfe41 =>
+      'En plats lär sig sitt nätverk när en av dess enheter svarar direkt. Du kan också markera det aktuella nätverket för den här platsen.';
+
+  @override
+  String get s89588f83d2 => 'Jag är på den här platsen nu – kom ihåg nätverket';
+
+  @override
+  String get s696ddb08f6 => 'Glöm det sparade nätverket';
+
+  @override
+  String get s132b0b8c61 =>
+      'Enheterna styrs i platsens lokala nätverk (eller via molnet).';
+
+  @override
+  String get scd98e43229 =>
+      'Du är i samma nätverk: enheterna styrs direkt, bron är bara en reserv.';
+
+  @override
+  String get sb14a8a63fa =>
+      'Den här platsens enheter styrs på distans via hembron.';
+
+  @override
+  String get s28b96c0e67 => 'Blir känt när en enhet svarar.';
+
+  @override
   String get s2ad22696ca => 'Språk';
 
   @override
@@ -3864,12 +4029,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s240e177b63 => 'Flytta till rum / område';
 
   @override
-  String get s5b1d3bce4d => 'Via Home Bridge';
-
-  @override
-  String get s3ad52b09d2 => 'Bridge';
-
-  @override
   String get se38a9bb2ed => 'Senaste';
 
   @override
@@ -4227,9 +4386,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String s9cf8aec76a(String p0) {
     return 'Tillståndet är $p0 gammalt';
   }
-
-  @override
-  String get s1f8cf57b2c => 'Ingen anslutning';
 
   @override
   String s84819cca05(String p0) {
@@ -7863,9 +8019,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s938e71a95c => 'Skapa en plats';
 
   @override
-  String get s8d735aad28 => 'Vilket rum?';
-
-  @override
   String get s61151fb9b9 => 'Skapa ett rum';
 
   @override
@@ -8345,8 +8498,29 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s2adc3a77ed => 'Välj anslutningstyp';
 
   @override
+  String get s8c292ab8fd => 'du är här';
+
+  @override
+  String get sdcac116f68 => 'Ingen plats';
+
+  @override
+  String s1326842771(String p0) {
+    return '$p0 valda';
+  }
+
+  @override
+  String get s3076c8175a => 'Välj';
+
+  @override
   String get sc6d89693a5 =>
       'Inga anslutningar ännu. Lägg till en enhet eller tjänst, t.ex. ventilationsenhet (Modbus), Home Assistant eller en kamera.';
+
+  @override
+  String get sade8753e68 => 'Ta bort Molaplans användare från enheten?';
+
+  @override
+  String get sf130a5695a =>
+      'Endast Molaplans egen användare tas bort och en slot befrias. Telefoner i Smart M-Air-appen berörs inte. Efteråt kan Molaplan bara läsa enheten tills den registreras igen med den första kontrollen.';
 
   @override
   String get s07c82cb0af => 'Krävt fält';
@@ -8386,6 +8560,9 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sf1ffb49d9c => 'Importera pumpens registerlista (CSV)';
+
+  @override
+  String get s48ab7baef8 => 'Ta bort Molaplans användare från enheten';
 
   @override
   String get s09737988fd => 'Anslutningen fungerar!';
@@ -9476,6 +9653,15 @@ class AppLocalizationsSv extends AppLocalizations {
       'Kontrollera att bron hemma är på, Molaplan är öppen och det har internet.';
 
   @override
+  String get s196dc905cd =>
+      'Ansluten till enheten, men svaret kunde inte läsas';
+
+  @override
+  String s58e1cd95ac(String p0) {
+    return 'Anslutningen till $p0-enheten öppnades, men svaret saknades eller oväntade. Försök igen. De tekniska detaljerna visar exakt anledning.';
+  }
+
+  @override
   String get se11f9b5084 => 'Kunde inte ansluta till enheten';
 
   @override
@@ -9613,9 +9799,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sa8cf19feed => 'på detta nätverk och via hembron';
-
-  @override
-  String get s4019a442d9 => 'på detta nätverk';
 
   @override
   String get sa616ab181e => 'Skriv adressen';
@@ -10552,6 +10735,17 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s1e02f457b4 => 'Fungerar i appen eller genom en hembro';
+
+  @override
+  String get sce2939b924 => 'version okänd';
+
+  @override
+  String get sd4823d1d1b => 'äldre än v0.20.67, rapporterar ingen version';
+
+  @override
+  String sd42e5dc462(String p0, String p1, String p2) {
+    return 'Hembron $p0($p1) är föråldrad - uppdatera den (v$p2 eller nyare) och försök igen.';
+  }
 
   @override
   String get s8f2ee89c28 => 'Inga data';
@@ -14070,6 +14264,14 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s01f1dab4e3 => 'Midea: enheten skickade inget tillstånd';
 
   @override
+  String s6e52ec32fd(String p0) {
+    return 'Ansluten till enheten (port $p0 är öppen), men det skickade inte ett läsbart svar';
+  }
+
+  @override
+  String get s3931034349 => 'Ansluten, men att skicka misslyckades';
+
+  @override
   String get s6d21845355 =>
       'Hitta det i routerns enhetslista eller tillverkarens app (enhetsinformation).';
 
@@ -14291,6 +14493,10 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get s6b99f7c0e5 =>
       'Daikin, Mitsubishi, Toshiba, Samsung, Hitachi, NIBE, Thermia, Inventor - eller någon med en IR-fjärrkontroll.';
+
+  @override
+  String get s70498fb840 =>
+      'Den här enheten använder inte en användarregistrering.';
 
   @override
   String get s9622976fd3 => 'Inga enheter hittades';
@@ -14544,6 +14750,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sba2eb6d9b9 => 'Setpoint';
 
   @override
+  String get s0168d5fa0c => 'Ta bort Molaplans användare från enheten (MHI)';
+
+  @override
   String get sc8c47b547a => 'Ange nyckel (endast \"Övrig inställning\")';
 
   @override
@@ -14633,12 +14842,28 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s4159d585e2 => 'Värmekrets(s)';
 
   @override
-  String get s31ec8d716e =>
-      'Enhetens kontotabell är full. Ta bort en gammal telefon i Smart M-Air-appen och försök igen.';
+  String get seb68d6c90c => 'Enheten svarade, men svaret kunde inte läsas';
+
+  @override
+  String scb0809994d(String p0) {
+    return 'Enheten bekräftade inte borttagningen (resultatet $p0). Ingenting ändrades.';
+  }
+
+  @override
+  String get scffd7f145d => 'Molaplans användare togs bort från enheten.';
+
+  @override
+  String get s24a5209532 =>
+      'Enheten svarade men rapporterade inte ett airconId.';
 
   @override
   String get sbaecc9fbed =>
       'Enheten är upptagen (en annan app) - försök på en minut.';
+
+  @override
+  String sa140ef139e(String p0) {
+    return 'Enhetens kontotabell är full, så Molaplan kan bara läsa staten, inte styra den. Enheten frigör aldrig slots själv och ersätter aldrig en gammal. Fri en slot: ta bort denna enhet i Smart M-Air-appen på en telefon som du inte längre behöver (varje Smart M-Air-konto kan bara ta bort sig själv; telefoner som delar ett konto använder en slot totalt), försök igen. Om ingen slot kan frigöras (t.ex. en gammal telefon är borta), Wi-Fi-modulen måste återställas och ställas in igen från början med Smart M-Air-appen: per tillverkarens minsta manual.';
+  }
 
   @override
   String get s8a182c3f94 => '1 ruta dold – inte tillgänglig i webbläsaren';

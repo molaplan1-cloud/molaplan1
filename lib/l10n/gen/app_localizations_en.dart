@@ -855,22 +855,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s050f388323 => 'Device card';
 
   @override
-  String get sb58196ac96 => 'no home bridge';
-
-  @override
-  String get s2d48871069 => 'home bridge linked';
-
-  @override
-  String get s523188ecd8 => 'home bridge';
-
-  @override
   String get sc52d434ee0 => 'rooms';
 
   @override
   String get s23baecde5b => 'devices';
-
-  @override
-  String get s9c1d839470 => 'through the bridge';
 
   @override
   String get s8ba049e95d => 'no place';
@@ -888,7 +876,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s752fce05a3 => 'All places';
 
   @override
+  String get s6c6f7f82d9 => 'You are here';
+
+  @override
   String get s4629a1695c => 'Menu';
+
+  @override
+  String get s0cafc42d3f => 'Place status and devices…';
 
   @override
   String get se6271a13a5 => 'Add devices to this place';
@@ -1653,6 +1647,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s6659f500d5 => 'Open full Molaplan';
+
+  @override
+  String get sb541f903b8 => 'On the local network';
+
+  @override
+  String get s4fca2cec44 => 'Via the home bridge (remote)';
+
+  @override
+  String s692dc52a33(String p0) {
+    return 'Via the $p0 home bridge (remote)';
+  }
+
+  @override
+  String get s6cbec9e8f6 => 'Cloud';
+
+  @override
+  String get s1f8cf57b2c => 'No connection';
+
+  @override
+  String get sfe043d712c => 'Direct connection (local network)';
+
+  @override
+  String get s0a0c1cf4ed => 'Via the home bridge';
+
+  @override
+  String s1aa85b575d(String p0) {
+    return 'Via the $p0 home bridge';
+  }
+
+  @override
+  String get s3ad52b09d2 => 'Bridge';
 
   @override
   String get s3ac2079668 => 'Everything';
@@ -3341,6 +3366,146 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sb86dc1b7bf => 'Test';
 
   @override
+  String s1426d504f5(String p0) {
+    return 'You are at: $p0 (local network)';
+  }
+
+  @override
+  String get s637d7a6159 => 'The browser controls every place remotely';
+
+  @override
+  String get s0aecaea00a =>
+      'Location unsure – several places look like the same network';
+
+  @override
+  String get sc8ad5d544b => 'Checking which network you are on…';
+
+  @override
+  String get se9ccd71dd8 => 'You are not on any place’s local network';
+
+  @override
+  String get s523188ecd8 => 'home bridge';
+
+  @override
+  String s08ed2bae0d(String p0) {
+    return 'home bridge $p0';
+  }
+
+  @override
+  String sa4603df092(String p0) {
+    return 'Home bridge $p0';
+  }
+
+  @override
+  String get sb58196ac96 => 'no home bridge';
+
+  @override
+  String get s4019a442d9 => 'on this network';
+
+  @override
+  String get s8198756966 => 'in another place';
+
+  @override
+  String get s40d85b5c13 => 'location unknown';
+
+  @override
+  String get sc0037abc06 => 'local';
+
+  @override
+  String get s01ce0d25bf => 'via bridge';
+
+  @override
+  String get s3166c0583a => 'cloud';
+
+  @override
+  String get sf71af783e6 => 'no connection';
+
+  @override
+  String get s294ed6ade0 => 'Add another place first.';
+
+  @override
+  String get s0c44fa7453 => 'Move to another place';
+
+  @override
+  String get s9426ee079a =>
+      'The device and its cards move. Remote access then uses the new place’s home bridge (if it has one).';
+
+  @override
+  String get s8d735aad28 => 'Which room?';
+
+  @override
+  String sc8053e4f06(String p0, String p1) {
+    return 'Moved to $p0 ($p1 cards)';
+  }
+
+  @override
+  String get s4d7804dc1d => 'the place’s devices answer directly';
+
+  @override
+  String get sd876c5e1a3 => 'saved network (router) matches';
+
+  @override
+  String get sa2d62756c9 => 'address range matches';
+
+  @override
+  String get s8f7bbfd1c3 => 'this device is the place’s home bridge';
+
+  @override
+  String get se70fbd7f41 => 'several places match';
+
+  @override
+  String get sb0a345d81e => 'the browser cannot see the local network';
+
+  @override
+  String get s5a9ab9984a => 'no saved network matches';
+
+  @override
+  String get sa122f7609e => 'checking the network';
+
+  @override
+  String get s241d1940da => 'No devices in this place yet.';
+
+  @override
+  String get s7529a27e1d => 'Move to another place…';
+
+  @override
+  String get sa88977641d => 'Detection';
+
+  @override
+  String get s323dd45ea2 => 'Place’s saved network';
+
+  @override
+  String get sfff1104dc0 => 'router';
+
+  @override
+  String get s9669a07c88 => 'This device’s network';
+
+  @override
+  String get sfbc99bfe41 =>
+      'A place learns its network when one of its devices answers directly. You can also mark the current network for this place.';
+
+  @override
+  String get s89588f83d2 => 'I am at this place now – remember network';
+
+  @override
+  String get s696ddb08f6 => 'Forget saved network';
+
+  @override
+  String get s132b0b8c61 =>
+      'Devices are controlled on the place’s local network (or via the cloud).';
+
+  @override
+  String get scd98e43229 =>
+      'You are on the same network: devices are controlled directly, the bridge is only a fallback.';
+
+  @override
+  String get sb14a8a63fa =>
+      'This place’s devices are controlled remotely via the home bridge.';
+
+  @override
+  String get s28b96c0e67 => 'Known once a device answers.';
+
+  @override
   String get s2ad22696ca => 'Language';
 
   @override
@@ -3856,12 +4021,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s240e177b63 => 'Move to room/area';
 
   @override
-  String get s5b1d3bce4d => 'Via home bridge';
-
-  @override
-  String get s3ad52b09d2 => 'Bridge';
-
-  @override
   String get se38a9bb2ed => 'Last';
 
   @override
@@ -4217,9 +4376,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String s9cf8aec76a(String p0) {
     return 'State is $p0 old';
   }
-
-  @override
-  String get s1f8cf57b2c => 'No connection';
 
   @override
   String s84819cca05(String p0) {
@@ -7850,9 +8006,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s938e71a95c => 'Create a place';
 
   @override
-  String get s8d735aad28 => 'Which room?';
-
-  @override
   String get s61151fb9b9 => 'Create a room';
 
   @override
@@ -8330,8 +8483,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s2adc3a77ed => 'Choose connection type';
 
   @override
+  String get s8c292ab8fd => 'you are here';
+
+  @override
+  String get sdcac116f68 => 'No place';
+
+  @override
+  String s1326842771(String p0) {
+    return '$p0 selected';
+  }
+
+  @override
+  String get s3076c8175a => 'Select';
+
+  @override
   String get sc6d89693a5 =>
       'No connections yet. Add a device or service, e.g. ventilation unit (Modbus), Home Assistant or a camera.';
+
+  @override
+  String get sade8753e68 => 'Remove Molaplan\'s user from the unit?';
+
+  @override
+  String get sf130a5695a =>
+      'Only Molaplan\'s own user is removed and one slot is freed. Phones in the Smart M-Air app are not touched. Afterwards Molaplan can only read the unit until it registers again with the first control.';
 
   @override
   String get s07c82cb0af => 'Required field';
@@ -8370,6 +8544,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sf1ffb49d9c => 'Import the pump\'s register list (CSV)';
+
+  @override
+  String get s48ab7baef8 => 'Remove Molaplan\'s user from the unit';
 
   @override
   String get s09737988fd => 'Connection works!';
@@ -9458,6 +9635,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Check that the bridge at home is on, Molaplan is open and it has internet.';
 
   @override
+  String get s196dc905cd =>
+      'Connected to the device, but the reply could not be read';
+
+  @override
+  String s58e1cd95ac(String p0) {
+    return 'The connection to the $p0 device opened, but the reply was missing or unexpected. Try again. The technical details show the exact reason.';
+  }
+
+  @override
   String get se11f9b5084 => 'Could not connect to the device';
 
   @override
@@ -9594,9 +9780,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sa8cf19feed => 'on this network and via the home bridge';
-
-  @override
-  String get s4019a442d9 => 'on this network';
 
   @override
   String get sa616ab181e => 'Type the address';
@@ -10535,6 +10718,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s1e02f457b4 => 'Works in the app or through a home bridge';
+
+  @override
+  String get sce2939b924 => 'version unknown';
+
+  @override
+  String get sd4823d1d1b => 'older than v0.20.67, reports no version';
+
+  @override
+  String sd42e5dc462(String p0, String p1, String p2) {
+    return 'The home bridge $p0($p1) is out of date – update it (v$p2 or newer) and try again.';
+  }
 
   @override
   String get s8f2ee89c28 => 'No data';
@@ -14058,6 +14252,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s01f1dab4e3 => 'Midea: the device sent no state';
 
   @override
+  String s6e52ec32fd(String p0) {
+    return 'Connected to the device (port $p0 is open), but it did not send a readable reply';
+  }
+
+  @override
+  String get s3931034349 => 'Connected, but sending failed';
+
+  @override
   String get s6d21845355 =>
       'Find it in your router\'s device list or the maker\'s app (device info).';
 
@@ -14278,6 +14480,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get s6b99f7c0e5 =>
       'Daikin, Mitsubishi, Toshiba, Samsung, Hitachi, NIBE, Thermia, Inventor – or any with an IR remote.';
+
+  @override
+  String get s70498fb840 => 'This device does not use a user registration.';
 
   @override
   String get s9622976fd3 => 'No units found';
@@ -14526,6 +14731,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sba2eb6d9b9 => 'Setpoint';
 
   @override
+  String get s0168d5fa0c => 'Remove Molaplan\'s user from the unit (MHI)';
+
+  @override
   String get sc8c47b547a => 'Setting key (only \"Other setting\")';
 
   @override
@@ -14615,11 +14823,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s4159d585e2 => 'heating circuit(s)';
 
   @override
-  String get s31ec8d716e =>
-      'The unit\'s account table is full. Remove an old phone in the Smart M-Air app and try again.';
+  String get seb68d6c90c =>
+      'The device answered, but the reply could not be read';
+
+  @override
+  String scb0809994d(String p0) {
+    return 'The unit did not confirm the removal (result $p0). Nothing was changed.';
+  }
+
+  @override
+  String get scffd7f145d => 'Molaplan\'s user was removed from the unit.';
+
+  @override
+  String get s24a5209532 =>
+      'The device answered but did not report an airconId.';
 
   @override
   String get sbaecc9fbed => 'The unit is busy (another app) – try in a minute.';
+
+  @override
+  String sa140ef139e(String p0) {
+    return 'The unit\'s account table is full, so Molaplan can only read the state, not control it. The unit never frees slots itself and never replaces an old one. Free one slot: remove this unit in the Smart M-Air app on a phone you no longer need (each Smart M-Air account can only remove itself; phones sharing one account use one slot in total), then try again. If no slot can be freed (e.g. an old phone is gone), the Wi-Fi module has to be reset and set up again from scratch with the Smart M-Air app: per the manufacturer\'s manual the reset button is held for at least 3 seconds (this clears every slot and the Wi-Fi settings). Molaplan uses only one slot per unit from now on.';
+  }
 
   @override
   String get s8a182c3f94 => '1 device hidden – not available in the browser';

@@ -1007,122 +1007,122 @@
  "s0510ffc7e6": "Layout and presets",
  "@s0510ffc7e6": {
   "description": "fi: Asettelu ja pohjat",
-  "x-where": "ui/home_page.dart:177"
+  "x-where": "ui/home_page.dart:178"
  },
  "sb5ae2cc1b7": "Templates and look",
  "@sb5ae2cc1b7": {
   "description": "fi: Pohjat ja ulkoasu",
-  "x-where": "ui/home_page.dart:192"
+  "x-where": "ui/home_page.dart:193"
  },
  "s3b833041db": "Templates with live previews, colours, card style and full screen.",
  "@s3b833041db": {
   "description": "fi: Valmiit pohjat esikatselulla, värit, korttien tyyli ja koko näyttö.",
-  "x-where": "ui/home_page.dart:195"
+  "x-where": "ui/home_page.dart:196"
  },
  "sf43df605ca": "Ready-made layouts",
  "@sf43df605ca": {
   "description": "fi: Valmiit pohjat",
-  "x-where": "ui/home_page.dart:211"
+  "x-where": "ui/home_page.dart:212"
  },
  "s45271e0df8": "Recommended layout",
  "@s45271e0df8": {
   "description": "fi: Suositeltu asettelu",
-  "x-where": "ui/home_page.dart:231"
+  "x-where": "ui/home_page.dart:232"
  },
  "sdef003b842": "Fit card sizes to their content. Cards and their order stay the same.",
  "@sdef003b842": {
   "description": "fi: Sovita korttien koot sisältöön. Kortit ja niiden järjestys säilyvät.",
-  "x-where": "ui/home_page.dart:234"
+  "x-where": "ui/home_page.dart:235"
  },
  "s8f51e68807": "Compact control panel",
  "@s8f51e68807": {
   "description": "fi: Tiivis ohjauspaneeli",
-  "x-where": "ui/home_page.dart:265"
+  "x-where": "ui/home_page.dart:266"
  },
  "s58fe624e8c": "Smaller controls with important measurements and charts kept wide.",
  "@s58fe624e8c": {
   "description": "fi: Pienemmät ohjaimet, tärkeät mittaukset ja graafit leveämpinä.",
-  "x-where": "ui/home_page.dart:268"
+  "x-where": "ui/home_page.dart:269"
  },
  "s49aafd1d9e": "Showcase dashboard",
  "@s49aafd1d9e": {
   "description": "fi: Esittelynäkymä",
-  "x-where": "ui/home_page.dart:299"
+  "x-where": "ui/home_page.dart:300"
  },
  "s08c22b29f5": "Large weather, camera, energy and chart cards.",
  "@s08c22b29f5": {
   "description": "fi: Suurikokoiset sää-, kamera-, energia- ja graafikortit.",
-  "x-where": "ui/home_page.dart:302"
+  "x-where": "ui/home_page.dart:303"
  },
  "sd0a7799ef7": "Card arrangement",
  "@sd0a7799ef7": {
   "description": "fi: Korttien asettelu",
-  "x-where": "ui/home_page.dart:321"
+  "x-where": "ui/home_page.dart:322"
  },
  "sc3b95c4a78": "Horizontal stack",
  "@sc3b95c4a78": {
   "description": "fi: Vaakapino",
-  "x-where": "ui/home_page.dart:340"
+  "x-where": "ui/home_page.dart:341"
  },
  "saa8dbc54b6": "Vertical stack",
  "@saa8dbc54b6": {
   "description": "fi: Pystypino",
-  "x-where": "ui/home_page.dart:341"
+  "x-where": "ui/home_page.dart:342"
  },
  "sb8ef66c33e": "Grid",
  "@sb8ef66c33e": {
   "description": "fi: Ruudukko",
-  "x-where": "ui/home_page.dart:342"
+  "x-where": "ui/home_page.dart:343"
  },
  "s5aaf012537": "Cards side by side. Scroll the row horizontally.",
  "@s5aaf012537": {
   "description": "fi: Kortit vierekkäin. Voit selata riviä sivusuunnassa.",
-  "x-where": "ui/home_page.dart:345"
+  "x-where": "ui/home_page.dart:346"
  },
  "s3d0c0fd070": "One card per row. Easy to read on phones and tablets.",
  "@s3d0c0fd070": {
   "description": "fi: Yksi kortti rivillä. Helppo lukea puhelimella ja tabletilla.",
-  "x-where": "ui/home_page.dart:350"
+  "x-where": "ui/home_page.dart:351"
  },
  "sa8d5abe27a": "Cards flow into rows to fit the screen.",
  "@sa8d5abe27a": {
   "description": "fi: Kortit asettuvat näytön leveyden mukaan riveihin.",
-  "x-where": "ui/home_page.dart:355"
+  "x-where": "ui/home_page.dart:356"
  },
  "sbc425a54b7": "Layout applied. You can move and resize cards in this view.",
  "@sbc425a54b7": {
   "description": "fi: Asettelu käytössä. Voit järjestää ja muuttaa kortteja tässä näkymässä.",
-  "x-where": "ui/home_page.dart:390"
+  "x-where": "ui/home_page.dart:391"
  },
  "s7c2c0a1399": "Add room",
  "@s7c2c0a1399": {
   "description": "fi: Lisää huone",
-  "x-where": "ui/home_page.dart:407"
+  "x-where": "ui/home_page.dart:408"
  },
  "sefe12e13dd": "e.g. Living room or kitchen",
  "@sefe12e13dd": {
   "description": "fi: esim. Olohuone tai keittiö",
-  "x-where": "ui/home_page.dart:408"
+  "x-where": "ui/home_page.dart:409"
  },
  "s9343a762d5": "New place",
  "@s9343a762d5": {
   "description": "fi: Uusi paikka",
-  "x-where": "ui/home_page.dart:423"
+  "x-where": "ui/home_page.dart:424"
  },
  "s670987917b": "e.g. Home, Cottage or Warehouse",
  "@s670987917b": {
   "description": "fi: esim. Koti, Mökki tai Varasto",
-  "x-where": "ui/home_page.dart:424"
+  "x-where": "ui/home_page.dart:425"
  },
  "s2dedf0194b": "Rename place",
  "@s2dedf0194b": {
   "description": "fi: Nimeä paikka",
-  "x-where": "ui/home_page.dart:435"
+  "x-where": "ui/home_page.dart:436"
  },
  "sc5f6613141": "The place is now called: {p0}",
  "@sc5f6613141": {
   "description": "fi: Paikan nimi on nyt: {p0}",
-  "x-where": "ui/home_page.dart:442",
+  "x-where": "ui/home_page.dart:443",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1132,22 +1132,22 @@
  "sfac47eec9b": "This home bridge is not on the account.",
  "@sfac47eec9b": {
   "description": "fi: Kotisiltaa ei löydy tililtä.",
-  "x-where": "ui/home_page.dart:451"
+  "x-where": "ui/home_page.dart:452"
  },
  "s2dcc20cd68": "Rename home bridge",
  "@s2dcc20cd68": {
   "description": "fi: Nimeä kotisilta",
-  "x-where": "ui/home_page.dart:456"
+  "x-where": "ui/home_page.dart:457"
  },
  "s0043037af2": "e.g. Warehouse bridge",
  "@s0043037af2": {
   "description": "fi: esim. Varaston kotisilta",
-  "x-where": "ui/home_page.dart:457"
+  "x-where": "ui/home_page.dart:458"
  },
  "sfef1f4b6eb": "This only changes the home bridge''s name. To rename the place \"{p0}\", use the menu: Rename place.",
  "@sfef1f4b6eb": {
   "description": "fi: Tämä vaihtaa vain kotisillan nimen. Paikan \"{p0}\" nimen vaihdat valikosta: Nimeä paikka.",
-  "x-where": "ui/home_page.dart:459",
+  "x-where": "ui/home_page.dart:460",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1157,7 +1157,7 @@
  "s63bfe449b0": "The home bridge is now called: {p0}",
  "@s63bfe449b0": {
   "description": "fi: Kotisillan nimi on nyt: {p0}",
-  "x-where": "ui/home_page.dart:468",
+  "x-where": "ui/home_page.dart:469",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1167,137 +1167,137 @@
  "s163234bfd1": "Unlink home bridge?",
  "@s163234bfd1": {
   "description": "fi: Irrota kotisilta?",
-  "x-where": "ui/home_page.dart:475"
+  "x-where": "ui/home_page.dart:476"
  },
  "sdc37e547c8": "The place, rooms and devices will remain. Remote control through this home bridge will be disconnected from this place.",
  "@sdc37e547c8": {
   "description": "fi: Paikka, huoneet ja laitteet säilyvät. Etäohjaus tämän kotisillan kautta poistuu tältä paikalta.",
-  "x-where": "ui/home_page.dart:476"
+  "x-where": "ui/home_page.dart:477"
  },
  "s809d0eb368": "Cancel",
  "@s809d0eb368": {
   "description": "fi: Peruuta",
-  "x-where": "ui/home_page.dart:482"
+  "x-where": "ui/home_page.dart:483"
  },
  "s6bd5ef719c": "Unlink",
  "@s6bd5ef719c": {
   "description": "fi: Irrota",
-  "x-where": "ui/home_page.dart:483"
+  "x-where": "ui/home_page.dart:484"
  },
  "sa2729727cd": "There are no home bridges on this account yet.",
  "@sa2729727cd": {
   "description": "fi: Tälle tilille ei ole vielä kotisiltoja.",
-  "x-where": "ui/home_page.dart:494"
+  "x-where": "ui/home_page.dart:495"
  },
  "se316c06fbe": "Choose this place’s home bridge",
  "@se316c06fbe": {
   "description": "fi: Valitse tämän paikan kotisilta",
-  "x-where": "ui/home_page.dart:500"
+  "x-where": "ui/home_page.dart:501"
  },
  "sda57de9408": "Current place",
  "@sda57de9408": {
   "description": "fi: Nykyinen paikka",
-  "x-where": "ui/home_page.dart:519"
+  "x-where": "ui/home_page.dart:520"
  },
  "s81e03bb306": "Change this place’s home bridge?",
  "@s81e03bb306": {
   "description": "fi: Vaihda paikan kotisilta?",
-  "x-where": "ui/home_page.dart:535"
+  "x-where": "ui/home_page.dart:536"
  },
  "s05812cbd24": "The selected bridge will be assigned here. The current bridge will be unlinked; rooms and devices will remain.",
  "@s05812cbd24": {
   "description": "fi: Valittu kotisilta liitetään tähän paikkaan. Nykyinen kotisilta irrotetaan, mutta huoneet ja laitteet säilyvät.",
-  "x-where": "ui/home_page.dart:536"
+  "x-where": "ui/home_page.dart:537"
  },
  "s59a1439922": "Change",
  "@s59a1439922": {
   "description": "fi: Vaihda",
-  "x-where": "ui/home_page.dart:543"
+  "x-where": "ui/home_page.dart:544"
  },
  "s3d14f5c9af": "Move the home bridge?",
  "@s3d14f5c9af": {
   "description": "fi: Vaihda kotisillan paikka?",
-  "x-where": "ui/home_page.dart:554"
+  "x-where": "ui/home_page.dart:555"
  },
  "s72f6e32de3": "The home bridge will be linked here. The old place’s rooms and devices will remain.",
  "@s72f6e32de3": {
   "description": "fi: Kotisilta liitetään tähän paikkaan. Vanhan paikan huoneet ja laitteet säilyvät.",
-  "x-where": "ui/home_page.dart:555"
+  "x-where": "ui/home_page.dart:556"
  },
  "s0f7b2c3387": "Move bridge",
  "@s0f7b2c3387": {
   "description": "fi: Vaihda paikka",
-  "x-where": "ui/home_page.dart:562"
+  "x-where": "ui/home_page.dart:563"
  },
  "s9559e8d818": "Remove or move this place’s devices first.",
  "@s9559e8d818": {
   "description": "fi: Poista ensin paikan laitteet tai siirrä ne toiseen paikkaan.",
-  "x-where": "ui/home_page.dart:575"
+  "x-where": "ui/home_page.dart:576"
  },
  "sb4e09777fe": "Delete place?",
  "@sb4e09777fe": {
   "description": "fi: Poista paikka?",
-  "x-where": "ui/home_page.dart:581"
+  "x-where": "ui/home_page.dart:582"
  },
  "sc1845eb440": "Delete",
  "@sc1845eb440": {
   "description": "fi: Poista",
-  "x-where": "ui/home_page.dart:593"
+  "x-where": "ui/home_page.dart:594"
  },
  "s625e68a44c": "This place has devices. Move or remove them first.",
  "@s625e68a44c": {
   "description": "fi: Paikkaan on lisätty laitteita. Siirrä tai poista ne ensin.",
-  "x-where": "ui/home_page.dart:600"
+  "x-where": "ui/home_page.dart:601"
  },
  "s9870674404": "Where should the device be added?",
  "@s9870674404": {
   "description": "fi: Mihin paikkaan lisätään?",
-  "x-where": "ui/home_page.dart:623"
+  "x-where": "ui/home_page.dart:624"
  },
  "s8d3da60113": "No home bridge",
  "@s8d3da60113": {
   "description": "fi: Ei kotisiltaa",
-  "x-where": "ui/home_page.dart:635"
+  "x-where": "ui/home_page.dart:636"
  },
  "s426f2aa2a9": "Home bridge linked to this place",
  "@s426f2aa2a9": {
   "description": "fi: Kotisilta yhdistetty tähän paikkaan",
-  "x-where": "ui/home_page.dart:637"
+  "x-where": "ui/home_page.dart:638"
  },
  "sb38b582dab": "Home bridge",
  "@sb38b582dab": {
   "description": "fi: Kotisilta",
-  "x-where": "ui/home_page.dart:639"
+  "x-where": "ui/home_page.dart:640"
  },
  "sdb19665380": "Which room should contain the device?",
  "@sdb19665380": {
   "description": "fi: Mihin huoneeseen lisätään?",
-  "x-where": "ui/home_page.dart:668"
+  "x-where": "ui/home_page.dart:669"
  },
  "s0b2e9ee675": "Rename room",
  "@s0b2e9ee675": {
   "description": "fi: Nimeä huone",
-  "x-where": "ui/home_page.dart:710"
+  "x-where": "ui/home_page.dart:711"
  },
  "sc1714a3f0e": "Add a room to this place first.",
  "@sc1714a3f0e": {
   "description": "fi: Lisää ensin huone tähän paikkaan.",
-  "x-where": "ui/home_page.dart:732"
+  "x-where": "ui/home_page.dart:733"
  },
  "sc7208fd916": "Choose a room to edit",
  "@sc7208fd916": {
   "description": "fi: Valitse muokattava huone",
-  "x-where": "ui/home_page.dart:741"
+  "x-where": "ui/home_page.dart:742"
  },
  "s4a56b76170": "Delete room?",
  "@s4a56b76170": {
   "description": "fi: Poistetaanko huone?",
-  "x-where": "ui/home_page.dart:779"
+  "x-where": "ui/home_page.dart:780"
  },
  "s10671afc00": "\"{p0}\" and its {p1} tiles will be deleted.",
  "@s10671afc00": {
   "description": "fi: \"{p0}\" ja sen {p1} ruutua poistetaan.",
-  "x-where": "ui/home_page.dart:780",
+  "x-where": "ui/home_page.dart:781",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1310,7 +1310,7 @@
  "sf1ec3373f8": "Room \"{p0}\" deleted",
  "@sf1ec3373f8": {
   "description": "fi: Huone \"{p0}\" poistettu",
-  "x-where": "ui/home_page.dart:797",
+  "x-where": "ui/home_page.dart:798",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1320,252 +1320,242 @@
  "safedc10c48": "All rooms",
  "@safedc10c48": {
   "description": "fi: Kaikki huoneet",
-  "x-where": "ui/home_page.dart:837"
+  "x-where": "ui/home_page.dart:838"
  },
  "s987911fbe8": "Room options",
  "@s987911fbe8": {
   "description": "fi: Huoneen asetukset",
-  "x-where": "ui/home_page.dart:870"
+  "x-where": "ui/home_page.dart:871"
  },
  "s0569a8d840": "Delete room",
  "@s0569a8d840": {
   "description": "fi: Poista huone",
-  "x-where": "ui/home_page.dart:877"
+  "x-where": "ui/home_page.dart:878"
  },
  "s0aa0298041": "Add to this dashboard",
  "@s0aa0298041": {
   "description": "fi: Lisää sisältöä näkymään",
-  "x-where": "ui/home_page.dart:909"
+  "x-where": "ui/home_page.dart:910"
  },
  "s7cf6340503": "New device with ready tiles",
  "@s7cf6340503": {
   "description": "fi: Uusi laite valmiilla ruuduilla",
-  "x-where": "ui/home_page.dart:915"
+  "x-where": "ui/home_page.dart:916"
  },
  "s6ccc421a91": "Find devices on your network or add a connection.",
  "@s6ccc421a91": {
   "description": "fi: Hae lähiverkosta tai lisää yhteys.",
-  "x-where": "ui/home_page.dart:916"
+  "x-where": "ui/home_page.dart:917"
  },
  "sb8939b24f1": "Add a card or service…",
  "@sb8939b24f1": {
   "description": "fi: Lisää kortti tai palvelu…",
-  "x-where": "ui/home_page.dart:926"
+  "x-where": "ui/home_page.dart:927"
  },
  "s7ab9bb51d7": "Heading, text, date, clock, weather, electricity price and other cards.",
  "@s7ab9bb51d7": {
   "description": "fi: Otsikko, teksti, päiväys, kello, sää, sähköhinta ja muut kortit.",
-  "x-where": "ui/home_page.dart:927"
+  "x-where": "ui/home_page.dart:928"
  },
  "s050f388323": "Device card",
  "@s050f388323": {
   "description": "fi: Laitteen kortti",
-  "x-where": "ui/home_page.dart:937"
- },
- "sb58196ac96": "no home bridge",
- "@sb58196ac96": {
-  "description": "fi: ei kotisiltaa",
-  "x-where": "ui/home_page.dart:1064"
- },
- "s2d48871069": "home bridge linked",
- "@s2d48871069": {
-  "description": "fi: kotisilta liitetty",
-  "x-where": "ui/home_page.dart:1066"
- },
- "s523188ecd8": "home bridge",
- "@s523188ecd8": {
-  "description": "fi: kotisilta",
-  "x-where": "ui/home_page.dart:1067"
+  "x-where": "ui/home_page.dart:938"
  },
  "sc52d434ee0": "rooms",
  "@sc52d434ee0": {
   "description": "fi: huonetta",
-  "x-where": "ui/home_page.dart:1070"
+  "x-where": "ui/home_page.dart:1057"
  },
  "s23baecde5b": "devices",
  "@s23baecde5b": {
   "description": "fi: laitetta",
-  "x-where": "ui/home_page.dart:1071"
- },
- "s9c1d839470": "through the bridge",
- "@s9c1d839470": {
-  "description": "fi: sillan kautta",
-  "x-where": "ui/home_page.dart:1072"
+  "x-where": "ui/home_page.dart:1058"
  },
  "s8ba049e95d": "no place",
  "@s8ba049e95d": {
   "description": "fi: ei paikkaa",
-  "x-where": "ui/home_page.dart:1077"
+  "x-where": "ui/home_page.dart:1064"
  },
  "s93b7a5a590": "Expand sidebar",
  "@s93b7a5a590": {
   "description": "fi: Avaa sivuvalikko",
-  "x-where": "ui/home_page.dart:1116"
+  "x-where": "ui/home_page.dart:1103"
  },
  "sbb14cf86c8": "Collapse sidebar",
  "@sbb14cf86c8": {
   "description": "fi: Kutista sivuvalikko",
-  "x-where": "ui/home_page.dart:1116"
+  "x-where": "ui/home_page.dart:1103"
  },
  "s996225913a": "PLACES",
  "@s996225913a": {
   "description": "fi: PAIKAT",
-  "x-where": "ui/home_page.dart:1127"
+  "x-where": "ui/home_page.dart:1119"
  },
  "s752fce05a3": "All places",
  "@s752fce05a3": {
   "description": "fi: Kaikki paikat",
-  "x-where": "ui/home_page.dart:1141"
+  "x-where": "ui/home_page.dart:1133"
+ },
+ "s6c6f7f82d9": "You are here",
+ "@s6c6f7f82d9": {
+  "description": "fi: Olet täällä",
+  "x-where": "ui/home_page.dart:1155"
  },
  "s4629a1695c": "Menu",
  "@s4629a1695c": {
   "description": "fi: Valikko",
-  "x-where": "ui/home_page.dart:1172"
+  "x-where": "ui/home_page.dart:1176"
+ },
+ "s0cafc42d3f": "Place status and devices…",
+ "@s0cafc42d3f": {
+  "description": "fi: Paikan tila ja laitteet…",
+  "x-where": "ui/home_page.dart:1198"
  },
  "se6271a13a5": "Add devices to this place",
  "@se6271a13a5": {
   "description": "fi: Lisää laitteita tähän paikkaan",
-  "x-where": "ui/home_page.dart:1188"
+  "x-where": "ui/home_page.dart:1203"
  },
  "s4079d62344": "Rename home bridge (bridge name only)",
  "@s4079d62344": {
   "description": "fi: Nimeä kotisilta (vain sillan nimi)",
-  "x-where": "ui/home_page.dart:1195"
+  "x-where": "ui/home_page.dart:1210"
  },
  "sd04d0c5e00": "Unlink home bridge",
  "@sd04d0c5e00": {
   "description": "fi: Irrota kotisilta",
-  "x-where": "ui/home_page.dart:1206"
+  "x-where": "ui/home_page.dart:1221"
  },
  "s6201e453a8": "Delete empty place",
  "@s6201e453a8": {
   "description": "fi: Poista tyhjä paikka",
-  "x-where": "ui/home_page.dart:1207"
+  "x-where": "ui/home_page.dart:1222"
  },
  "sa3870937a3": "SUMMARY",
  "@sa3870937a3": {
   "description": "fi: YHTEENVETO",
-  "x-where": "ui/home_page.dart:1229"
+  "x-where": "ui/home_page.dart:1244"
  },
  "s3c7f9134ea": "Places",
  "@s3c7f9134ea": {
   "description": "fi: Paikkoja",
-  "x-where": "ui/home_page.dart:1232"
+  "x-where": "ui/home_page.dart:1247"
  },
  "sc58908eea2": "Rooms",
  "@sc58908eea2": {
   "description": "fi: Huoneita",
-  "x-where": "ui/home_page.dart:1233"
+  "x-where": "ui/home_page.dart:1248"
  },
  "sdd571b590b": "Devices",
  "@sdd571b590b": {
   "description": "fi: Laitteita",
-  "x-where": "ui/home_page.dart:1234"
+  "x-where": "ui/home_page.dart:1249"
  },
  "sab1c3db144": "Cards",
  "@sab1c3db144": {
   "description": "fi: Kortteja",
-  "x-where": "ui/home_page.dart:1235"
+  "x-where": "ui/home_page.dart:1250"
  },
  "sf39bff5a77": "HOME BRIDGES",
  "@sf39bff5a77": {
   "description": "fi: KOTISILLAT",
-  "x-where": "ui/home_page.dart:1242"
+  "x-where": "ui/home_page.dart:1257"
  },
  "s2d9a143578": "No home bridges. A home bridge is a device that controls your home remotely – it is not a place.",
  "@s2d9a143578": {
   "description": "fi: Ei kotisiltoja. Kotisilta on laite, joka ohjaa kodin laitteita etänä – se ei ole paikka.",
-  "x-where": "ui/home_page.dart:1248"
+  "x-where": "ui/home_page.dart:1263"
  },
  "s2acab0eccd": "Done",
  "@s2acab0eccd": {
   "description": "fi: Valmis",
-  "x-where": "ui/home_page.dart:1351"
+  "x-where": "ui/home_page.dart:1366"
  },
  "sd44c35f2c1": "Add a place",
  "@sd44c35f2c1": {
   "description": "fi: Lisää paikka",
-  "x-where": "ui/home_page.dart:1367"
+  "x-where": "ui/home_page.dart:1382"
  },
  "s78d94155f1": "Connections",
  "@s78d94155f1": {
   "description": "fi: Yhteydet",
-  "x-where": "ui/home_page.dart:1368"
+  "x-where": "ui/home_page.dart:1383"
  },
  "s49de879696": "Energy",
  "@s49de879696": {
   "description": "fi: Energia",
-  "x-where": "ui/home_page.dart:1370"
+  "x-where": "ui/home_page.dart:1385"
  },
  "se9ca7cb470": "Automations",
  "@se9ca7cb470": {
   "description": "fi: Automaatiot",
-  "x-where": "ui/home_page.dart:1371"
+  "x-where": "ui/home_page.dart:1386"
  },
  "s798f7b2876": "Smart heating",
  "@s798f7b2876": {
   "description": "fi: Älykäs lämmitys",
-  "x-where": "ui/home_page.dart:1372"
+  "x-where": "ui/home_page.dart:1387"
  },
  "s41bb837a83": "Notifications and reminders",
  "@s41bb837a83": {
   "description": "fi: Ilmoitukset ja muistutukset",
-  "x-where": "ui/home_page.dart:1373"
+  "x-where": "ui/home_page.dart:1388"
  },
  "s2b6f77fa62": "Logs and trends",
  "@s2b6f77fa62": {
   "description": "fi: Lokit ja trendit",
-  "x-where": "ui/home_page.dart:1374"
+  "x-where": "ui/home_page.dart:1389"
  },
  "s1da81fd6c3": "Settings",
  "@s1da81fd6c3": {
   "description": "fi: Asetukset",
-  "x-where": "ui/home_page.dart:1375"
+  "x-where": "ui/home_page.dart:1390"
  },
  "s0dd3c31c39": "This place has no rooms yet.",
  "@s0dd3c31c39": {
   "description": "fi: Tässä kohteessa ei ole huoneita.",
-  "x-where": "ui/home_page.dart:1385"
+  "x-where": "ui/home_page.dart:1400"
  },
  "s59622d792b": "Rename",
  "@s59622d792b": {
   "description": "fi: Nimeä",
-  "x-where": "ui/home_page.dart:1452"
+  "x-where": "ui/home_page.dart:1467"
  },
  "sddb03e2dc9": "Edit room",
  "@sddb03e2dc9": {
   "description": "fi: Muokkaa huonetta",
-  "x-where": "ui/home_page.dart:1500"
+  "x-where": "ui/home_page.dart:1515"
  },
  "s71af34b8e9": "Empty dashboard",
  "@s71af34b8e9": {
   "description": "fi: Tyhjä näkymä",
-  "x-where": "ui/home_page.dart:1621"
+  "x-where": "ui/home_page.dart:1636"
  },
  "s6a210970eb": "Your device tiles appear here: temperatures, switches, cameras and shortcuts. Start by adding a device.",
  "@s6a210970eb": {
   "description": "fi: Täällä näkyvät laitteidesi ruudut: lämpötilat, kytkimet, kamerat ja pikakomennot. Aloita lisäämällä laite.",
-  "x-where": "ui/home_page.dart:1626"
+  "x-where": "ui/home_page.dart:1641"
  },
  "sf806d71a4a": "Add a device or card",
  "@sf806d71a4a": {
   "description": "fi: Lisää laite tai kortti",
-  "x-where": "ui/home_page.dart:1645"
+  "x-where": "ui/home_page.dart:1660"
  },
  "sbe81083b31": "Card options",
  "@sbe81083b31": {
   "description": "fi: Kortin asetukset",
-  "x-where": "ui/home_page.dart:1957"
+  "x-where": "ui/home_page.dart:1972"
  },
  "sf67e0d5752": "Delete tile?",
  "@sf67e0d5752": {
   "description": "fi: Poistetaanko ruutu?",
-  "x-where": "ui/home_page.dart:2073"
+  "x-where": "ui/home_page.dart:2088"
  },
  "s97f46743e0": "Tile \"{p0}\" deleted",
  "@s97f46743e0": {
   "description": "fi: Ruutu \"{p0}\" poistettu",
-  "x-where": "ui/home_page.dart:2082",
+  "x-where": "ui/home_page.dart:2097",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1575,42 +1565,42 @@
  "sb727b512bb": "Card",
  "@sb727b512bb": {
   "description": "fi: Kortti",
-  "x-where": "ui/home_page.dart:2132"
+  "x-where": "ui/home_page.dart:2147"
  },
  "scdb37d7c2d": "Move up",
  "@scdb37d7c2d": {
   "description": "fi: Siirrä ylös",
-  "x-where": "ui/home_page.dart:2161"
+  "x-where": "ui/home_page.dart:2176"
  },
  "sf307048730": "Move down",
  "@sf307048730": {
   "description": "fi: Siirrä alas",
-  "x-where": "ui/home_page.dart:2168"
+  "x-where": "ui/home_page.dart:2183"
  },
  "s50d6f0a49a": "Card look",
  "@s50d6f0a49a": {
   "description": "fi: Kortin ulkoasu",
-  "x-where": "ui/home_page.dart:2182"
+  "x-where": "ui/home_page.dart:2197"
  },
  "s9eba4fc115": "Delete card",
  "@s9eba4fc115": {
   "description": "fi: Poista kortti",
-  "x-where": "ui/home_page.dart:2188"
+  "x-where": "ui/home_page.dart:2203"
  },
  "sbeef9a7f21": "Move",
  "@sbeef9a7f21": {
   "description": "fi: Siirrä",
-  "x-where": "ui/home_page.dart:2233"
+  "x-where": "ui/home_page.dart:2248"
  },
  "sdb0cb19db6": "Move left",
  "@sdb0cb19db6": {
   "description": "fi: Siirrä vasemmalle",
-  "x-where": "ui/home_page.dart:2249"
+  "x-where": "ui/home_page.dart:2264"
  },
  "s5570ed5144": "Move right",
  "@s5570ed5144": {
   "description": "fi: Siirrä oikealle",
-  "x-where": "ui/home_page.dart:2255"
+  "x-where": "ui/home_page.dart:2270"
  },
  "sc3abd09cd9": "Custom colour",
  "@sc3abd09cd9": {
@@ -2599,6 +2589,61 @@
  "@s6659f500d5": {
   "description": "fi: Avaa koko Molaplan",
   "x-where": "ui/tile_view_page.dart:100"
+ },
+ "sb541f903b8": "On the local network",
+ "@sb541f903b8": {
+  "description": "fi: Lähiverkossa",
+  "x-where": "ui/tile_route_badge.dart:48"
+ },
+ "s4fca2cec44": "Via the home bridge (remote)",
+ "@s4fca2cec44": {
+  "description": "fi: Kotisillan kautta (etänä)",
+  "x-where": "ui/tile_route_badge.dart:52"
+ },
+ "s692dc52a33": "Via the {p0} home bridge (remote)",
+ "@s692dc52a33": {
+  "description": "fi: Kotisillan {p0} kautta (etänä)",
+  "x-where": "ui/tile_route_badge.dart:53",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s6cbec9e8f6": "Cloud",
+ "@s6cbec9e8f6": {
+  "description": "fi: Pilvi",
+  "x-where": "ui/tile_route_badge.dart:55"
+ },
+ "s1f8cf57b2c": "No connection",
+ "@s1f8cf57b2c": {
+  "description": "fi: Ei yhteyttä",
+  "x-where": "ui/tile_route_badge.dart:57"
+ },
+ "sfe043d712c": "Direct connection (local network)",
+ "@sfe043d712c": {
+  "description": "fi: Suora yhteys (lähiverkko)",
+  "x-where": "ui/tile_route_badge.dart:76"
+ },
+ "s0a0c1cf4ed": "Via the home bridge",
+ "@s0a0c1cf4ed": {
+  "description": "fi: Kotisillan kautta",
+  "x-where": "ui/tile_route_badge.dart:80"
+ },
+ "s1aa85b575d": "Via the {p0} home bridge",
+ "@s1aa85b575d": {
+  "description": "fi: Kotisillan {p0} kautta",
+  "x-where": "ui/tile_route_badge.dart:81",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s3ad52b09d2": "Bridge",
+ "@s3ad52b09d2": {
+  "description": "fi: Kotisilta",
+  "x-where": "ui/tile_route_badge.dart:126"
  },
  "s3ac2079668": "Everything",
  "@s3ac2079668": {
@@ -4401,107 +4446,107 @@
  "s876c7230a2": "Add a device",
  "@s876c7230a2": {
   "description": "fi: Lisää laite",
-  "x-where": "ui/template_gallery.dart:120"
+  "x-where": "ui/template_gallery.dart:118"
  },
  "sa252f06bff": "Pick your device brand. Molaplan finds it and creates the tiles.",
  "@sa252f06bff": {
   "description": "fi: Valitse laitteesi merkki. Molaplan etsii sen ja tekee ruudut valmiiksi.",
-  "x-where": "ui/template_gallery.dart:272"
+  "x-where": "ui/template_gallery.dart:281"
  },
  "s5b3b5e5a24": "Search brand or device (e.g. Shelly, Hue, IKEA)",
  "@s5b3b5e5a24": {
   "description": "fi: Hae merkkiä tai laitetta (esim. Shelly, Hue, IKEA)",
-  "x-where": "ui/template_gallery.dart:290"
+  "x-where": "ui/template_gallery.dart:299"
  },
  "s8dd653c36b": "Cloud services",
  "@s8dd653c36b": {
   "description": "fi: Pilvipalvelut",
-  "x-where": "ui/template_gallery.dart:308"
+  "x-where": "ui/template_gallery.dart:317"
  },
  "sa427be10c9": "Find and connect automatically",
  "@sa427be10c9": {
   "description": "fi: Löydä ja yhdistä automaattisesti",
-  "x-where": "ui/template_gallery.dart:317"
+  "x-where": "ui/template_gallery.dart:326"
  },
  "s6f4cc0844f": "Coming – how to use it today",
  "@s6f4cc0844f": {
   "description": "fi: Tulossa – näin käytät nyt",
-  "x-where": "ui/template_gallery.dart:378"
+  "x-where": "ui/template_gallery.dart:387"
  },
  "s846ee3bc67": "Other devices",
  "@s846ee3bc67": {
   "description": "fi: Muut laitteet",
-  "x-where": "ui/template_gallery.dart:391"
+  "x-where": "ui/template_gallery.dart:400"
  },
  "sdeadd78d47": "Thermostat heating cooling",
  "@sdeadd78d47": {
   "description": "fi: Termostaatti lämmitys jäähdytys",
-  "x-where": "ui/template_gallery.dart:406"
+  "x-where": "ui/template_gallery.dart:415"
  },
  "s48264cfe32": "Thermostat",
  "@s48264cfe32": {
   "description": "fi: Termostaatti",
-  "x-where": "ui/template_gallery.dart:414"
+  "x-where": "ui/template_gallery.dart:423"
  },
  "s641a848754": "Keeps the temperature you want: controls relays or a heat pump from a thermometer. Can save with spot prices.",
  "@s641a848754": {
   "description": "fi: Pitää lämmön halutussa: ohjaa releitä tai lämpöpumppua lämpömittarin mukaan. Voi säästää pörssisähköllä.",
-  "x-where": "ui/template_gallery.dart:415"
+  "x-where": "ui/template_gallery.dart:424"
  },
  "s94493d01ca": "Weather forecast temperature rain wind",
  "@s94493d01ca": {
   "description": "fi: Sääennuste sää lämpötila sade tuuli",
-  "x-where": "ui/template_gallery.dart:428"
+  "x-where": "ui/template_gallery.dart:437"
  },
  "s262f9527aa": "Weather forecast",
  "@s262f9527aa": {
   "description": "fi: Sääennuste",
-  "x-where": "ui/template_gallery.dart:435"
+  "x-where": "ui/template_gallery.dart:444"
  },
  "scb3570338f": "Weather now and hourly: temperature, rain and wind at your home. No device needed.",
  "@scb3570338f": {
   "description": "fi: Sää nyt ja tunneittain: lämpötila, sade ja tuuli kotisi sijainnista. Ei vaadi laitetta.",
-  "x-where": "ui/template_gallery.dart:436"
+  "x-where": "ui/template_gallery.dart:445"
  },
  "s2a9b6fedd9": "Can''t find your brand?",
  "@s2a9b6fedd9": {
   "description": "fi: Etkö löydä merkkiäsi?",
-  "x-where": "ui/template_gallery.dart:446"
+  "x-where": "ui/template_gallery.dart:455"
  },
  "scfc7244d06": "Husqvarna, Zigbee, Tuya, heat pumps… see how to use them today.",
  "@scfc7244d06": {
   "description": "fi: Husqvarna, Zigbee, Tuya, Netatmo, lämpöpumput… katso miten ne toimivat jo nyt.",
-  "x-where": "ui/template_gallery.dart:447"
+  "x-where": "ui/template_gallery.dart:456"
  },
  "sf7b77783e5": "Other (manual setup)",
  "@sf7b77783e5": {
   "description": "fi: Muu laite (oma asetus)",
-  "x-where": "ui/template_gallery.dart:479"
+  "x-where": "ui/template_gallery.dart:488"
  },
  "sc168355ee6": "Other device (advanced)",
  "@sc168355ee6": {
   "description": "fi: Muu laite (edistynyt)",
-  "x-where": "ui/template_gallery.dart:480"
+  "x-where": "ui/template_gallery.dart:489"
  },
  "s3022f72ece": "All connection types.",
  "@s3022f72ece": {
   "description": "fi: Kaikki yhteystyypit: HTTP, MQTT, Modbus, WebSocket, TCP, UDP.",
-  "x-where": "ui/template_gallery.dart:482"
+  "x-where": "ui/template_gallery.dart:491"
  },
  "s2d1d488d6d": "For technical users.",
  "@s2d1d488d6d": {
   "description": "fi: Teknisille käyttäjille. Vaatii edistyneet asetukset.",
-  "x-where": "ui/template_gallery.dart:487"
+  "x-where": "ui/template_gallery.dart:496"
  },
  "s6f1c11270c": "Contains example settings",
  "@s6f1c11270c": {
   "description": "fi: Sisältää esimerkkiasetuksia",
-  "x-where": "ui/template_gallery.dart:548"
+  "x-where": "ui/template_gallery.dart:566"
  },
  "s4f55f417b1": "The device has {p0} relays",
  "@s4f55f417b1": {
   "description": "fi: Laitteessa on {p0} relettä",
-  "x-where": "ui/template_gallery.dart:644",
+  "x-where": "ui/template_gallery.dart:662",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -4511,22 +4556,22 @@
  "sab3ebba17a": "The device has 1 relay",
  "@sab3ebba17a": {
   "description": "fi: Laitteessa on 1 rele",
-  "x-where": "ui/template_gallery.dart:645"
+  "x-where": "ui/template_gallery.dart:663"
  },
  "sfa48c40832": "energy metering",
  "@sfa48c40832": {
   "description": "fi: energiamittaus",
-  "x-where": "ui/template_gallery.dart:646"
+  "x-where": "ui/template_gallery.dart:664"
  },
  "sc8d1abbd21": "Tile name",
  "@sc8d1abbd21": {
   "description": "fi: Ruudun nimi",
-  "x-where": "ui/template_gallery.dart:664"
+  "x-where": "ui/template_gallery.dart:682"
  },
  "s1ea8fe913b": "Address: {p0}",
  "@s1ea8fe913b": {
   "description": "fi: Osoite: {p0}",
-  "x-where": "ui/template_gallery.dart:728",
+  "x-where": "ui/template_gallery.dart:737",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -4536,22 +4581,22 @@
  "s16dc13070c": "Home Assistant uses a self-signed certificate. It was accepted because the address is on the home network.",
  "@s16dc13070c": {
   "description": "fi: Home Assistant käyttää itse allekirjoitettua varmennetta. Se hyväksyttiin, koska osoite on kotiverkossa.",
-  "x-where": "ui/template_gallery.dart:730"
+  "x-where": "ui/template_gallery.dart:739"
  },
  "sd531eb2fc2": "Home Assistant was not found automatically. Type the address you open it with (e.g. http://192.168.1.20:8123 or the Nabu Casa address).",
  "@sd531eb2fc2": {
   "description": "fi: Home Assistantia ei löytynyt automaattisesti. Kirjoita osoite, jolla avaat sen selaimessa (esim. http://192.168.1.20:812",
-  "x-where": "ui/template_gallery.dart:782"
+  "x-where": "ui/template_gallery.dart:791"
  },
  "s7def041e83": "Found Home Assistants:",
  "@s7def041e83": {
   "description": "fi: Löydetyt Home Assistantit:",
-  "x-where": "ui/template_gallery.dart:787"
+  "x-where": "ui/template_gallery.dart:796"
  },
  "s2967a37e01": "Found: {p0} – {p1}",
  "@s2967a37e01": {
   "description": "fi: Löytyi: {p0} – {p1}",
-  "x-where": "ui/template_gallery.dart:812",
+  "x-where": "ui/template_gallery.dart:821",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -4564,57 +4609,57 @@
  "scaaedab161": "WebSocket port (1–65535)",
  "@scaaedab161": {
   "description": "fi: WebSocket-portti (1–65535)",
-  "x-where": "ui/template_gallery.dart:825"
+  "x-where": "ui/template_gallery.dart:834"
  },
  "s43370d968c": "Fill in first",
  "@s43370d968c": {
   "description": "fi: Täytä ensin",
-  "x-where": "ui/template_gallery.dart:847"
+  "x-where": "ui/template_gallery.dart:856"
  },
  "s8f4c0baf1a": "No devices found automatically. Type the address yourself – find it in your router or the device app.",
  "@s8f4c0baf1a": {
   "description": "fi: Laitteita ei löytynyt automaattisesti. Kirjoita osoite itse – sen löydät reitittimen laitelistasta tai laitteen omasta s",
-  "x-where": "ui/template_gallery.dart:943"
+  "x-where": "ui/template_gallery.dart:952"
  },
  "s104238f11e": "Found devices – pick yours:",
  "@s104238f11e": {
   "description": "fi: Löydetyt laitteet – valitse omasi:",
-  "x-where": "ui/template_gallery.dart:948"
+  "x-where": "ui/template_gallery.dart:957"
  },
  "sd5f9dce947": "Search is not available on this network.",
  "@sd5f9dce947": {
   "description": "fi: Haku ei ole käytettävissä tässä verkossa.",
-  "x-where": "ui/template_gallery.dart:963"
+  "x-where": "ui/template_gallery.dart:972"
  },
  "s26abc57d91": "Teach remote buttons?",
  "@s26abc57d91": {
   "description": "fi: Opetetaanko kaukosäätimen napit?",
-  "x-where": "ui/template_gallery.dart:1045"
+  "x-where": "ui/template_gallery.dart:1054"
  },
  "sc709f38633": "Basic control works already. You can also teach other remote buttons, e.g. \"Turbo\".",
  "@sc709f38633": {
   "description": "fi: Perusohjaus (virta, lämpö, tila) toimii jo. Voit lisäksi opettaa kaukosäätimen muita nappeja, esim. \"Turbo\" tai \"Hiljain",
-  "x-where": "ui/template_gallery.dart:1047"
+  "x-where": "ui/template_gallery.dart:1056"
  },
  "s6cac83dd5e": "Not now",
  "@s6cac83dd5e": {
   "description": "fi: Ei nyt",
-  "x-where": "ui/template_gallery.dart:1054"
+  "x-where": "ui/template_gallery.dart:1063"
  },
  "s97ea2eeb11": "Teach now",
  "@s97ea2eeb11": {
   "description": "fi: Opeta nyt",
-  "x-where": "ui/template_gallery.dart:1058"
+  "x-where": "ui/template_gallery.dart:1067"
  },
  "s09cfb7b2a1": "Device added",
  "@s09cfb7b2a1": {
   "description": "fi: Laite lisätty",
-  "x-where": "ui/template_gallery.dart:1079"
+  "x-where": "ui/template_gallery.dart:1088"
  },
  "sda9574390f": "Device and {p0} tiles added",
  "@sda9574390f": {
   "description": "fi: Laite ja {p0} ruutua lisätty",
-  "x-where": "ui/template_gallery.dart:1080",
+  "x-where": "ui/template_gallery.dart:1089",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -4624,262 +4669,262 @@
  "sd51ee1ec8d": "Preset settings are examples. Check them against your device manual before relying on them.",
  "@sd51ee1ec8d": {
   "description": "fi: Valmiit asetukset ovat esimerkkejä. Tarkista ne laitteesi ohjeesta ennen kuin luotat arvoihin.",
-  "x-where": "ui/template_gallery.dart:1141"
+  "x-where": "ui/template_gallery.dart:1150"
  },
  "s2e99b59497": "IR is one-way: the heat pump does not confirm. Molaplan always sends the whole state and shows what it sent. Teach other remote buttons later: Connections → blaster → \"Teach a new command\".",
  "@s2e99b59497": {
   "description": "fi: IR on yksisuuntainen: lämpöpumppu ei kerro takaisin, menikö komento perille. Molaplan lähettää aina koko tilan (virta, t",
-  "x-where": "ui/template_gallery.dart:1154"
+  "x-where": "ui/template_gallery.dart:1163"
  },
  "s0dd21e026c": "Guide and automatic search",
  "@s0dd21e026c": {
   "description": "fi: Ohje ja automaattinen haku",
-  "x-where": "ui/template_gallery.dart:1169"
+  "x-where": "ui/template_gallery.dart:1178"
  },
  "se3ef5a5658": "Scan Modbus",
  "@se3ef5a5658": {
   "description": "fi: Skannaa Modbus",
-  "x-where": "ui/template_gallery.dart:1194"
+  "x-where": "ui/template_gallery.dart:1203"
  },
  "s810014ca02": "Import a Home Assistant modbus.yaml",
  "@s810014ca02": {
   "description": "fi: Tuo Home Assistantin modbus.yaml",
-  "x-where": "ui/template_gallery.dart:1207"
+  "x-where": "ui/template_gallery.dart:1216"
  },
  "s695a011cc1": "Searching…",
  "@s695a011cc1": {
   "description": "fi: Etsitään…",
-  "x-where": "ui/template_gallery.dart:1226"
+  "x-where": "ui/template_gallery.dart:1235"
  },
  "s47d409fddd": "Search network",
  "@s47d409fddd": {
   "description": "fi: Etsi verkosta",
-  "x-where": "ui/template_gallery.dart:1227"
+  "x-where": "ui/template_gallery.dart:1236"
  },
  "s5d31b3c227": "Tailscale, Nabu Casa and other remote addresses. The token is asked only once.",
  "@s5d31b3c227": {
   "description": "fi: Tailscale, Nabu Casa ja muut etäosoitteet. Tunnus kysytään vain kerran.",
-  "x-where": "ui/template_gallery.dart:1237"
+  "x-where": "ui/template_gallery.dart:1246"
  },
  "sa62eebe6bd": "Detect relays",
  "@sa62eebe6bd": {
   "description": "fi: Tunnista releet",
-  "x-where": "ui/template_gallery.dart:1288"
+  "x-where": "ui/template_gallery.dart:1297"
  },
  "s7196b72140": "⚠ No native Modbus TCP – an RS485 → TCP gateway is needed.",
  "@s7196b72140": {
   "description": "fi: ⚠ Tässä koneessa ei ole Modbus TCP:tä – tarvitset RS485 → Modbus TCP -muuntimen.",
-  "x-where": "ui/template_gallery.dart:1299"
+  "x-where": "ui/template_gallery.dart:1308"
  },
  "s2e8ba44677": "Source",
  "@s2e8ba44677": {
   "description": "fi: Lähde",
-  "x-where": "ui/template_gallery.dart:1304"
+  "x-where": "ui/template_gallery.dart:1313"
  },
  "sceb8e47d07": "Test connection",
  "@sceb8e47d07": {
   "description": "fi: Testaa yhteys",
-  "x-where": "ui/template_gallery.dart:1313"
+  "x-where": "ui/template_gallery.dart:1322"
  },
  "s02ce5f4a01": "Works!",
  "@s02ce5f4a01": {
   "description": "fi: Toimii!",
-  "x-where": "ui/template_gallery.dart:1324"
+  "x-where": "ui/template_gallery.dart:1333"
  },
  "sb9e9e55164": "These tiles will be created",
  "@sb9e9e55164": {
   "description": "fi: Nämä ruudut luodaan",
-  "x-where": "ui/template_gallery.dart:1332"
+  "x-where": "ui/template_gallery.dart:1341"
  },
  "s1cb2891ef2": "Fill in the fields marked with * to see the tiles.",
  "@s1cb2891ef2": {
   "description": "fi: Täytä tähdellä (*) merkityt kentät, niin näet ruudut.",
-  "x-where": "ui/template_gallery.dart:1342"
+  "x-where": "ui/template_gallery.dart:1351"
  },
  "s504861ee78": "No ready tiles – you can add them later with the pencil button.",
  "@s504861ee78": {
   "description": "fi: Ei valmiita ruutuja – voit lisätä ne myöhemmin kynä-painikkeesta.",
-  "x-where": "ui/template_gallery.dart:1351"
+  "x-where": "ui/template_gallery.dart:1360"
  },
  "s1094266d4c": "Shows a value",
  "@s1094266d4c": {
   "description": "fi: Näyttää arvon",
-  "x-where": "ui/template_gallery.dart:1384"
+  "x-where": "ui/template_gallery.dart:1393"
  },
  "sf6ae3f3323": "On/off switch",
  "@sf6ae3f3323": {
   "description": "fi: Kytkin päälle/pois",
-  "x-where": "ui/template_gallery.dart:1385"
+  "x-where": "ui/template_gallery.dart:1394"
  },
  "s20dad69675": "Button",
  "@s20dad69675": {
   "description": "fi: Painike",
-  "x-where": "ui/template_gallery.dart:1386"
+  "x-where": "ui/template_gallery.dart:1395"
  },
  "s0e9f94df05": "Slider",
  "@s0e9f94df05": {
   "description": "fi: Säädin",
-  "x-where": "ui/template_gallery.dart:1387"
+  "x-where": "ui/template_gallery.dart:1396"
  },
  "s109b454866": "Camera view",
  "@s109b454866": {
   "description": "fi: Kamerakuva",
-  "x-where": "ui/template_gallery.dart:1388"
+  "x-where": "ui/template_gallery.dart:1397"
  },
  "s37153e0e80": "Advanced settings",
  "@s37153e0e80": {
   "description": "fi: Edistyneet asetukset",
-  "x-where": "ui/template_gallery.dart:1421"
+  "x-where": "ui/template_gallery.dart:1430"
  },
  "s0ca55a9cae": "Other devices use technical settings (HTTP, MQTT, Modbus…). If your brand is listed, use it instead.\n\nTurn on advanced settings? You can turn them off in Settings.",
  "@s0ca55a9cae": {
   "description": "fi: Muu laite liitetään teknisillä asetuksilla (HTTP, MQTT, Modbus…). Jos laitteesi merkki löytyy listasta, käytä sitä – se ",
-  "x-where": "ui/template_gallery.dart:1423"
+  "x-where": "ui/template_gallery.dart:1432"
  },
  "s9630135746": "Turn on",
  "@s9630135746": {
   "description": "fi: Ota käyttöön",
-  "x-where": "ui/template_gallery.dart:1434"
+  "x-where": "ui/template_gallery.dart:1443"
  },
  "sbcdff8f72a": "Which camera do you have?",
  "@sbcdff8f72a": {
   "description": "fi: Mikä kamera sinulla on?",
-  "x-where": "ui/template_gallery.dart:1455"
+  "x-where": "ui/template_gallery.dart:1464"
  },
  "s67bf18fb6f": "Other camera (ONVIF)",
  "@s67bf18fb6f": {
   "description": "fi: Muu kamera (ONVIF)",
-  "x-where": "ui/template_gallery.dart:1463"
+  "x-where": "ui/template_gallery.dart:1472"
  },
  "sdbbc24198f": "Which heat pump do you have?",
  "@sdbbc24198f": {
   "description": "fi: Mikä lämpöpumppu sinulla on?",
-  "x-where": "ui/template_gallery.dart:1487"
+  "x-where": "ui/template_gallery.dart:1496"
  },
  "sdfd0407af6": "Verify – no official vendor document.",
  "@sdfd0407af6": {
   "description": "fi: Tarkista asetukset – ei valmistajan virallista dokumenttia.",
-  "x-where": "ui/template_gallery.dart:1500"
+  "x-where": "ui/template_gallery.dart:1509"
  },
  "s5562a66892": "No Wi-Fi – IR blaster (any brand)",
  "@s5562a66892": {
   "description": "fi: Ei wifiä – IR-ohjain (mikä tahansa merkki)",
-  "x-where": "ui/template_gallery.dart:1514"
+  "x-where": "ui/template_gallery.dart:1523"
  },
  "sc6411a9010": "A Tasmota or ESPHome IR blaster (e.g. Athom IR & RF) sends the full state like the remote. You can also teach your own commands.",
  "@sc6411a9010": {
   "description": "fi: Tasmota- tai ESPHome-IR-lähetin (esim. Athom IR & RF) lähettää koko tilan kuten kaukosäädin. Voit myös opettaa omia kome",
-  "x-where": "ui/template_gallery.dart:1516"
+  "x-where": "ui/template_gallery.dart:1525"
  },
  "s6cce12c7e3": "Service port (ESPHome)",
  "@s6cce12c7e3": {
   "description": "fi: Huoltoliitäntä (ESPHome)",
-  "x-where": "ui/template_gallery.dart:1527"
+  "x-where": "ui/template_gallery.dart:1536"
  },
  "s0d3bc6d125": "An ESP on the indoor unit connector, two-way.",
  "@s0d3bc6d125": {
   "description": "fi: ESP sisäyksikön liittimeen, kaksisuuntainen.",
-  "x-where": "ui/template_gallery.dart:1529"
+  "x-where": "ui/template_gallery.dart:1538"
  },
  "s8275426406": "Via Home Assistant",
  "@s8275426406": {
   "description": "fi: Home Assistantin kautta",
-  "x-where": "ui/template_gallery.dart:1536"
+  "x-where": "ui/template_gallery.dart:1545"
  },
  "s5b10465c5b": "If you already have Home Assistant.",
  "@s5b10465c5b": {
   "description": "fi: Jos sinulla on jo Home Assistant.",
-  "x-where": "ui/template_gallery.dart:1538"
+  "x-where": "ui/template_gallery.dart:1547"
  },
  "s417228f48f": "Other brands – why not yet",
  "@s417228f48f": {
   "description": "fi: Muut merkit – miksi ei vielä",
-  "x-where": "ui/template_gallery.dart:1546"
+  "x-where": "ui/template_gallery.dart:1555"
  },
  "se50e28a0e4": "The devices are controlled on your home network without the cloud. The first time, their local keys are fetched with your own free Tuya developer account (about 10 minutes, only once).",
  "@se50e28a0e4": {
   "description": "fi: Laitteita ohjataan kotiverkossa ilman pilveä. Ensimmäisellä kerralla tarvitaan laitteiden paikalliset avaimet, jotka hae",
-  "x-where": "ui/template_gallery.dart:1580"
+  "x-where": "ui/template_gallery.dart:1589"
  },
  "sb35b23dbdd": "Fetch the keys with my own Tuya account (recommended)",
  "@sb35b23dbdd": {
   "description": "fi: Hae avaimet omalla Tuya-tunnuksella (suositus)",
-  "x-where": "ui/template_gallery.dart:1591"
+  "x-where": "ui/template_gallery.dart:1600"
  },
  "sbc29869e30": "All Wi-Fi devices of the app at once.",
  "@sbc29869e30": {
   "description": "fi: Kaikki sovelluksen wifi-laitteet kerralla.",
-  "x-where": "ui/template_gallery.dart:1598"
+  "x-where": "ui/template_gallery.dart:1607"
  },
  "s2f57241369": "I already have the local key",
  "@s2f57241369": {
   "description": "fi: Minulla on jo paikallinen avain",
-  "x-where": "ui/template_gallery.dart:1606"
+  "x-where": "ui/template_gallery.dart:1615"
  },
  "sf4a309c04a": "One device: address, ID and key.",
  "@sf4a309c04a": {
   "description": "fi: Yksi laite: osoite, tunnus ja avain.",
-  "x-where": "ui/template_gallery.dart:1608"
+  "x-where": "ui/template_gallery.dart:1617"
  },
  "sd551537404": "Verify the readings – no official vendor document.",
  "@sd551537404": {
   "description": "fi: Tarkista lukemat – ei valmistajan virallista dokumenttia.",
-  "x-where": "ui/template_gallery.dart:1646"
+  "x-where": "ui/template_gallery.dart:1655"
  },
  "sa1a45de0f2": "Local – recommended",
  "@sa1a45de0f2": {
   "description": "fi: Paikallinen – suositus",
-  "x-where": "ui/template_gallery.dart:1671"
+  "x-where": "ui/template_gallery.dart:1680"
  },
  "se8b35fb9e9": "Cloud – optional",
  "@se8b35fb9e9": {
   "description": "fi: Pilvi – valinnainen",
-  "x-where": "ui/template_gallery.dart:1679"
+  "x-where": "ui/template_gallery.dart:1688"
  },
  "s95216a7a5e": "Others – why not yet",
  "@s95216a7a5e": {
   "description": "fi: Muut – miksi ei vielä",
-  "x-where": "ui/template_gallery.dart:1685"
+  "x-where": "ui/template_gallery.dart:1694"
  },
  "sc52321f275": "Which inverter do you have?",
  "@sc52321f275": {
   "description": "fi: Mikä invertteri sinulla on?",
-  "x-where": "ui/template_gallery.dart:1702"
+  "x-where": "ui/template_gallery.dart:1711"
  },
  "s862002ac64": "Production, grid import/export and battery charge as tiles and for automations. A local connection updates in seconds and needs no cloud.",
  "@s862002ac64": {
   "description": "fi: Tuotanto, verkosta osto/myynti ja akun varaus ruutuihin ja automaatioihin. Paikallinen yhteys päivittyy sekunneissa eikä",
-  "x-where": "ui/template_gallery.dart:1702"
+  "x-where": "ui/template_gallery.dart:1711"
  },
  "sa5f3da9152": "Which charger do you have?",
  "@sa5f3da9152": {
   "description": "fi: Mikä laturi sinulla on?",
-  "x-where": "ui/template_gallery.dart:1715"
+  "x-where": "ui/template_gallery.dart:1724"
  },
  "sdeb1f4332e": "Status, charging on/off, power and current limit. Automations: charge on solar surplus or in the cheapest hours.",
  "@sdeb1f4332e": {
   "description": "fi: Tila, lataus päälle/pois, teho ja virtaraja. Automaatiot: lataa aurinkosähkön ylijäämällä tai halvimpina tunteina.",
-  "x-where": "ui/template_gallery.dart:1715"
+  "x-where": "ui/template_gallery.dart:1724"
  },
  "se5084a149d": "Which TV or device?",
  "@se5084a149d": {
   "description": "fi: Mikä televisio tai laite?",
-  "x-where": "ui/template_gallery.dart:1728"
+  "x-where": "ui/template_gallery.dart:1737"
  },
  "s512db00a17": "Status, power, volume, mute, channels and playback as tiles and for automations – straight over the home network, no cloud and no Home Assistant. Android TV and Google TV: Chromecast (status and volume) or the remote (keys, channels, power).",
  "@s512db00a17": {
   "description": "fi: Tila, virta, äänenvoimakkuus, mykistys, kanavat ja toisto ruutuihin ja automaatioihin – suoraan kotiverkossa, ilman pilv",
-  "x-where": "ui/template_gallery.dart:1728"
+  "x-where": "ui/template_gallery.dart:1737"
  },
  "s4719631e05": "This place has no home bridge: the device search uses this device''s network. Cloud services (e.g. Shelly Cloud) work without a bridge.",
  "@s4719631e05": {
   "description": "fi: Tällä paikalla ei ole kotisiltaa: laitehaku käyttää tämän laitteen verkkoa. Pilvipalvelut (esim. Shelly Cloud) toimivat ",
-  "x-where": "ui/template_gallery.dart:1757"
+  "x-where": "ui/template_gallery.dart:1765"
  },
  "sf10f0b296e": "Home bridge:  – the device search also uses its network. Cloud services (e.g. Shelly Cloud) work without a bridge too.",
  "@sf10f0b296e": {
   "description": "fi: Kotisilta: {p0} – laitehaku käyttää myös sen verkkoa. Pilvipalvelut (esim. Shelly Cloud) toimivat myös ilman siltaa.",
-  "x-where": "ui/template_gallery.dart:1762",
+  "x-where": "ui/template_gallery.dart:1770",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -4889,7 +4934,7 @@
  "se79e1eec0c": "Adding to",
  "@se79e1eec0c": {
   "description": "fi: Lisätään",
-  "x-where": "ui/template_gallery.dart:1772"
+  "x-where": "ui/template_gallery.dart:1780"
  },
  "sca7e088857": "Electricity price",
  "@sca7e088857": {
@@ -5372,6 +5417,239 @@
  "@sb86dc1b7bf": {
   "description": "fi: Kokeile",
   "x-where": "ui/reminder_pages.dart:901"
+ },
+ "s1426d504f5": "You are at: {p0} (local network)",
+ "@s1426d504f5": {
+  "description": "fi: Olet nyt: {p0} (lähiverkko)",
+  "x-where": "ui/place_status.dart:17",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s637d7a6159": "The browser controls every place remotely",
+ "@s637d7a6159": {
+  "description": "fi: Selain ohjaa kaikkia paikkoja etänä",
+  "x-where": "ui/place_status.dart:19"
+ },
+ "s0aecaea00a": "Location unsure – several places look like the same network",
+ "@s0aecaea00a": {
+  "description": "fi: Sijainti ei varma – useampi paikka näyttää samalta verkolta",
+  "x-where": "ui/place_status.dart:20"
+ },
+ "sc8ad5d544b": "Checking which network you are on…",
+ "@sc8ad5d544b": {
+  "description": "fi: Tarkistetaan, missä verkossa olet…",
+  "x-where": "ui/place_status.dart:21"
+ },
+ "se9ccd71dd8": "You are not on any place’s local network",
+ "@se9ccd71dd8": {
+  "description": "fi: Et ole minkään paikan lähiverkossa",
+  "x-where": "ui/place_status.dart:22"
+ },
+ "s523188ecd8": "home bridge",
+ "@s523188ecd8": {
+  "description": "fi: kotisilta",
+  "x-where": "ui/place_status.dart:32"
+ },
+ "s08ed2bae0d": "home bridge {p0}",
+ "@s08ed2bae0d": {
+  "description": "fi: kotisilta {p0}",
+  "x-where": "ui/place_status.dart:32",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "sa4603df092": "Home bridge {p0}",
+ "@sa4603df092": {
+  "description": "fi: Kotisilta {p0}",
+  "x-where": "ui/place_status.dart:34",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "sb58196ac96": "no home bridge",
+ "@sb58196ac96": {
+  "description": "fi: ei kotisiltaa",
+  "x-where": "ui/place_status.dart:37"
+ },
+ "s4019a442d9": "on this network",
+ "@s4019a442d9": {
+  "description": "fi: tässä verkossa",
+  "x-where": "ui/place_status.dart:38"
+ },
+ "s8198756966": "in another place",
+ "@s8198756966": {
+  "description": "fi: toisessa paikassa",
+  "x-where": "ui/place_status.dart:39"
+ },
+ "s40d85b5c13": "location unknown",
+ "@s40d85b5c13": {
+  "description": "fi: sijainti ei tiedossa",
+  "x-where": "ui/place_status.dart:40"
+ },
+ "sc0037abc06": "local",
+ "@sc0037abc06": {
+  "description": "fi: lähiverkossa",
+  "x-where": "ui/place_status.dart:52"
+ },
+ "s01ce0d25bf": "via bridge",
+ "@s01ce0d25bf": {
+  "description": "fi: kotisillan kautta",
+  "x-where": "ui/place_status.dart:53"
+ },
+ "s3166c0583a": "cloud",
+ "@s3166c0583a": {
+  "description": "fi: pilvessä",
+  "x-where": "ui/place_status.dart:54"
+ },
+ "sf71af783e6": "no connection",
+ "@sf71af783e6": {
+  "description": "fi: ei yhteyttä",
+  "x-where": "ui/place_status.dart:55"
+ },
+ "s294ed6ade0": "Add another place first.",
+ "@s294ed6ade0": {
+  "description": "fi: Lisää ensin toinen paikka.",
+  "x-where": "ui/place_status.dart:104"
+ },
+ "s0c44fa7453": "Move to another place",
+ "@s0c44fa7453": {
+  "description": "fi: Siirrä toiseen paikkaan",
+  "x-where": "ui/place_status.dart:111"
+ },
+ "s9426ee079a": "The device and its cards move. Remote access then uses the new place’s home bridge (if it has one).",
+ "@s9426ee079a": {
+  "description": "fi: Laite ja sen kortit siirtyvät. Etäyhteys käyttää sen jälkeen uuden paikan kotisiltaa (jos sillä on sellainen).",
+  "x-where": "ui/place_status.dart:116"
+ },
+ "s8d735aad28": "Which room?",
+ "@s8d735aad28": {
+  "description": "fi: Mihin huoneeseen?",
+  "x-where": "ui/place_status.dart:145"
+ },
+ "sc8053e4f06": "Moved to {p0} ({p1} cards)",
+ "@sc8053e4f06": {
+  "description": "fi: Siirretty paikkaan {p0} ({p1} korttia)",
+  "x-where": "ui/place_status.dart:162",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   }
+  }
+ },
+ "s4d7804dc1d": "the place’s devices answer directly",
+ "@s4d7804dc1d": {
+  "description": "fi: paikan laitteet vastaavat suoraan",
+  "x-where": "ui/place_status.dart:187"
+ },
+ "sd876c5e1a3": "saved network (router) matches",
+ "@sd876c5e1a3": {
+  "description": "fi: tallennettu verkko (reititin) täsmää",
+  "x-where": "ui/place_status.dart:188"
+ },
+ "sa2d62756c9": "address range matches",
+ "@sa2d62756c9": {
+  "description": "fi: osoitealue täsmää",
+  "x-where": "ui/place_status.dart:189"
+ },
+ "s8f7bbfd1c3": "this device is the place’s home bridge",
+ "@s8f7bbfd1c3": {
+  "description": "fi: tämä laite on paikan kotisilta",
+  "x-where": "ui/place_status.dart:190"
+ },
+ "se70fbd7f41": "several places match",
+ "@se70fbd7f41": {
+  "description": "fi: useampi paikka täsmää",
+  "x-where": "ui/place_status.dart:191"
+ },
+ "sb0a345d81e": "the browser cannot see the local network",
+ "@sb0a345d81e": {
+  "description": "fi: selain ei näe lähiverkkoa",
+  "x-where": "ui/place_status.dart:192"
+ },
+ "s5a9ab9984a": "no saved network matches",
+ "@s5a9ab9984a": {
+  "description": "fi: mikään tallennettu verkko ei täsmää",
+  "x-where": "ui/place_status.dart:193"
+ },
+ "sa122f7609e": "checking the network",
+ "@sa122f7609e": {
+  "description": "fi: verkkoa tarkistetaan",
+  "x-where": "ui/place_status.dart:194"
+ },
+ "s241d1940da": "No devices in this place yet.",
+ "@s241d1940da": {
+  "description": "fi: Tässä paikassa ei ole vielä laitteita.",
+  "x-where": "ui/place_status.dart:213"
+ },
+ "s7529a27e1d": "Move to another place…",
+ "@s7529a27e1d": {
+  "description": "fi: Siirrä toiseen paikkaan…",
+  "x-where": "ui/place_status.dart:237"
+ },
+ "sa88977641d": "Detection",
+ "@sa88977641d": {
+  "description": "fi: Tunnistus",
+  "x-where": "ui/place_status.dart:250"
+ },
+ "s323dd45ea2": "Place’s saved network",
+ "@s323dd45ea2": {
+  "description": "fi: Paikan tallennettu verkko",
+  "x-where": "ui/place_status.dart:253"
+ },
+ "sfff1104dc0": "router",
+ "@sfff1104dc0": {
+  "description": "fi: reititin",
+  "x-where": "ui/place_status.dart:255"
+ },
+ "s9669a07c88": "This device’s network",
+ "@s9669a07c88": {
+  "description": "fi: Tämän laitteen verkko",
+  "x-where": "ui/place_status.dart:261"
+ },
+ "sfbc99bfe41": "A place learns its network when one of its devices answers directly. You can also mark the current network for this place.",
+ "@sfbc99bfe41": {
+  "description": "fi: Paikka oppii verkkonsa itse, kun sen laite vastaa suoraan. Voit myös merkitä nykyisen verkon tälle paikalle.",
+  "x-where": "ui/place_status.dart:268"
+ },
+ "s89588f83d2": "I am at this place now – remember network",
+ "@s89588f83d2": {
+  "description": "fi: Olen nyt tässä paikassa – muista verkko",
+  "x-where": "ui/place_status.dart:281"
+ },
+ "s696ddb08f6": "Forget saved network",
+ "@s696ddb08f6": {
+  "description": "fi: Unohda tallennettu verkko",
+  "x-where": "ui/place_status.dart:286"
+ },
+ "s132b0b8c61": "Devices are controlled on the place’s local network (or via the cloud).",
+ "@s132b0b8c61": {
+  "description": "fi: Laitteita ohjataan, kun olet paikan lähiverkossa (tai pilven kautta).",
+  "x-where": "ui/place_status.dart:298"
+ },
+ "scd98e43229": "You are on the same network: devices are controlled directly, the bridge is only a fallback.",
+ "@scd98e43229": {
+  "description": "fi: Olet samassa verkossa: laitteita ohjataan suoraan, silta on vain varalla.",
+  "x-where": "ui/place_status.dart:299"
+ },
+ "sb14a8a63fa": "This place’s devices are controlled remotely via the home bridge.",
+ "@sb14a8a63fa": {
+  "description": "fi: Tämän paikan laitteet ohjataan etänä kotisillan kautta.",
+  "x-where": "ui/place_status.dart:300"
+ },
+ "s28b96c0e67": "Known once a device answers.",
+ "@s28b96c0e67": {
+  "description": "fi: Selviää, kun laite vastaa.",
+  "x-where": "ui/place_status.dart:301"
  },
  "s2ad22696ca": "Language",
  "@s2ad22696ca": {
@@ -5876,12 +6154,12 @@
  "s12c2f8e6e4": "Home network only",
  "@s12c2f8e6e4": {
   "description": "fi: Vain kotiverkossa",
-  "x-where": "ui/tile_widget.dart:110"
+  "x-where": "ui/tile_widget.dart:113"
  },
  "s5f7c464e6d": "at {p0}",
  "@s5f7c464e6d": {
   "description": "fi: klo {p0}",
-  "x-where": "ui/tile_widget.dart:145",
+  "x-where": "ui/tile_widget.dart:148",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -5891,7 +6169,7 @@
  "s21b64ae0a7": "{p0} only works on the home network. The tile returns to normal by itself when you are home again.",
  "@s21b64ae0a7": {
   "description": "fi: {p0} toimii vain kotiverkossa. Ruutu palaa normaaliksi itsestään, kun olet taas kotona.",
-  "x-where": "ui/tile_widget.dart:193",
+  "x-where": "ui/tile_widget.dart:199",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -5901,82 +6179,82 @@
  "s6b1a8249de": "Last state",
  "@s6b1a8249de": {
   "description": "fi: Viimeisin tila",
-  "x-where": "ui/tile_widget.dart:203"
+  "x-where": "ui/tile_widget.dart:209"
  },
  "s56650a18d5": "Make it work remotely ›",
  "@s56650a18d5": {
   "description": "fi: Tee etäkäyttöiseksi ›",
-  "x-where": "ui/tile_widget.dart:221"
+  "x-where": "ui/tile_widget.dart:227"
  },
  "sa0d8c62e5a": "No command configured",
  "@sa0d8c62e5a": {
   "description": "fi: Komentoa ei ole määritetty",
-  "x-where": "ui/tile_widget.dart:395"
+  "x-where": "ui/tile_widget.dart:410"
  },
  "s1e5d696a26": "Run this command?",
  "@s1e5d696a26": {
   "description": "fi: Suoritetaanko komento?",
-  "x-where": "ui/tile_widget.dart:403"
+  "x-where": "ui/tile_widget.dart:418"
  },
  "sa5ee6618a3": "change PIN",
  "@sa5ee6618a3": {
   "description": "fi: vaihda PIN-koodi",
-  "x-where": "ui/tile_widget.dart:445"
+  "x-where": "ui/tile_widget.dart:460"
  },
  "s66f8ce67ed": "enter PIN",
  "@s66f8ce67ed": {
   "description": "fi: syötä PIN-koodi",
-  "x-where": "ui/tile_widget.dart:446"
+  "x-where": "ui/tile_widget.dart:461"
  },
  "sb7b0c97cfa": "The device needs its PIN for every command and status request. Enter it once here.",
  "@sb7b0c97cfa": {
   "description": "fi: Laite tarvitsee PIN-koodin jokaiseen komentoon ja tilakyselyyn. Syötä se kerran tässä.",
-  "x-where": "ui/tile_widget.dart:454"
+  "x-where": "ui/tile_widget.dart:469"
  },
  "s1df6e2eaa7": "PIN",
  "@s1df6e2eaa7": {
   "description": "fi: PIN",
-  "x-where": "ui/tile_widget.dart:468"
+  "x-where": "ui/tile_widget.dart:483"
  },
  "sb52d5c0b5b": "The browser never stores the PIN. It is asked again the next time you open the page.",
  "@sb52d5c0b5b": {
   "description": "fi: Selaimessa PIN-koodia ei tallenneta. Se kysytään uudelleen, kun avaat sivun seuraavan kerran.",
-  "x-where": "ui/tile_widget.dart:476"
+  "x-where": "ui/tile_widget.dart:491"
  },
  "secab66c046": "Remember on this device",
  "@secab66c046": {
   "description": "fi: Muista tällä laitteella",
-  "x-where": "ui/tile_widget.dart:489"
+  "x-where": "ui/tile_widget.dart:504"
  },
  "s2a15ea2eab": "Stored encrypted on this device only – not in the account or on other devices. Off = asked again when the app restarts.",
  "@s2a15ea2eab": {
   "description": "fi: Tallennetaan salattuna vain tähän laitteeseen – ei tilille eikä muille laitteille. Pois päältä = kysytään taas, kun sove",
-  "x-where": "ui/tile_widget.dart:491"
+  "x-where": "ui/tile_widget.dart:506"
  },
  "sdfc012fb4e": "PIN code",
  "@sdfc012fb4e": {
   "description": "fi: PIN-koodi",
-  "x-where": "ui/tile_widget.dart:547"
+  "x-where": "ui/tile_widget.dart:562"
  },
  "s10bf4eab8e": "Stored encrypted on this device only. By default the PIN is not stored.",
  "@s10bf4eab8e": {
   "description": "fi: Tallennetaan suojattuna vain tähän laitteeseen. Oletuksena PIN-koodia ei tallenneta.",
-  "x-where": "ui/tile_widget.dart:571"
+  "x-where": "ui/tile_widget.dart:586"
  },
  "s912ea5d2ec": "Send",
  "@s912ea5d2ec": {
   "description": "fi: Lähetä",
-  "x-where": "ui/tile_widget.dart:586"
+  "x-where": "ui/tile_widget.dart:601"
  },
  "s856418521a": "No commands configured",
  "@s856418521a": {
   "description": "fi: Komentoja ei ole määritetty",
-  "x-where": "ui/tile_widget.dart:601"
+  "x-where": "ui/tile_widget.dart:616"
  },
  "sb0ba67e677": "Ran at {p0}",
  "@sb0ba67e677": {
   "description": "fi: Ajettu klo {p0}",
-  "x-where": "ui/tile_widget.dart:637",
+  "x-where": "ui/tile_widget.dart:652",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -5986,7 +6264,7 @@
  "sdfa66ee201": "{p0}: sent",
  "@sdfa66ee201": {
   "description": "fi: {p0}: lähetetty",
-  "x-where": "ui/tile_widget.dart:647",
+  "x-where": "ui/tile_widget.dart:662",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -5996,97 +6274,97 @@
  "s12fc3810a5": "Sent – waiting for the reply…",
  "@s12fc3810a5": {
   "description": "fi: Lähetetty – odotetaan vastausta…",
-  "x-where": "ui/tile_widget.dart:711"
+  "x-where": "ui/tile_widget.dart:726"
  },
  "sd1c7d49360": "Reply at",
  "@sd1c7d49360": {
   "description": "fi: Vastaus klo",
-  "x-where": "ui/tile_widget.dart:728"
+  "x-where": "ui/tile_widget.dart:743"
  },
  "s29fae6a0e8": "Price control on",
  "@s29fae6a0e8": {
   "description": "fi: Hintaohjaus käytössä",
-  "x-where": "ui/tile_widget.dart:765"
+  "x-where": "ui/tile_widget.dart:800"
  },
  "sbfe79d1f5f": "Updated",
  "@sbfe79d1f5f": {
   "description": "fi: Päivitetty",
-  "x-where": "ui/tile_widget.dart:767"
+  "x-where": "ui/tile_widget.dart:802"
  },
  "s71f145905e": "Shortcut / share",
  "@s71f145905e": {
   "description": "fi: Pikakomento / jaa",
-  "x-where": "ui/tile_widget.dart:786"
+  "x-where": "ui/tile_widget.dart:821"
  },
  "sff8f7a1947": "Add log / trend",
  "@sff8f7a1947": {
   "description": "fi: Lisää loki / trendi",
-  "x-where": "ui/tile_widget.dart:798"
+  "x-where": "ui/tile_widget.dart:833"
  },
  "se893c16dba": "Log / trend",
  "@se893c16dba": {
   "description": "fi: Loki / trendi",
-  "x-where": "ui/tile_widget.dart:799"
+  "x-where": "ui/tile_widget.dart:834"
  },
  "s459297a847": "Card style and groups",
  "@s459297a847": {
   "description": "fi: Kortin tyyli ja ryhmittely",
-  "x-where": "ui/tile_widget.dart:810"
+  "x-where": "ui/tile_widget.dart:858"
  },
  "s46d0983ce8": "Add to home screen",
  "@s46d0983ce8": {
   "description": "fi: Lisää aloitusnäytölle",
-  "x-where": "ui/tile_widget.dart:819"
+  "x-where": "ui/tile_widget.dart:867"
  },
  "s59d55f8882": "Rename",
  "@s59d55f8882": {
   "description": "fi: Nimeä uudelleen",
-  "x-where": "ui/tile_widget.dart:826"
+  "x-where": "ui/tile_widget.dart:874"
  },
  "s84ada1ae69": "Change PIN",
  "@s84ada1ae69": {
   "description": "fi: Vaihda PIN",
-  "x-where": "ui/tile_widget.dart:838"
+  "x-where": "ui/tile_widget.dart:886"
  },
  "s25580038cb": "Saved PIN removed",
  "@s25580038cb": {
   "description": "fi: Tallennettu PIN poistettu",
-  "x-where": "ui/tile_widget.dart:846"
+  "x-where": "ui/tile_widget.dart:894"
  },
  "sf50c488b24": "Forget saved PIN",
  "@sf50c488b24": {
   "description": "fi: Unohda tallennettu PIN",
-  "x-where": "ui/tile_widget.dart:848"
+  "x-where": "ui/tile_widget.dart:896"
  },
  "safe0429a90": "Price control",
  "@safe0429a90": {
   "description": "fi: Hintaohjaus",
-  "x-where": "ui/tile_widget.dart:857"
+  "x-where": "ui/tile_widget.dart:905"
  },
  "sf3d644dd4c": "Learn a remote button",
  "@sf3d644dd4c": {
   "description": "fi: Opettele kaukosäätimen nappi",
-  "x-where": "ui/tile_widget.dart:866"
+  "x-where": "ui/tile_widget.dart:914"
  },
  "sfb1a18d11f": "Refresh",
  "@sfb1a18d11f": {
   "description": "fi: Päivitä",
-  "x-where": "ui/tile_widget.dart:873"
+  "x-where": "ui/tile_widget.dart:921"
  },
  "s723b55b036": "Add another room or area to this place first.",
  "@s723b55b036": {
   "description": "fi: Lisää ensin toinen huone tai alue tähän paikkaan.",
-  "x-where": "ui/tile_widget.dart:889"
+  "x-where": "ui/tile_widget.dart:940"
  },
  "sd829c1a6a6": "Move to room or area",
  "@sd829c1a6a6": {
   "description": "fi: Siirrä huoneeseen tai alueelle",
-  "x-where": "ui/tile_widget.dart:895"
+  "x-where": "ui/tile_widget.dart:951"
  },
  "sc4aba195b6": "Device moved to {p0}.",
  "@sc4aba195b6": {
   "description": "fi: Laite siirretty huoneeseen {p0}.",
-  "x-where": "ui/tile_widget.dart:916",
+  "x-where": "ui/tile_widget.dart:974",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -6096,127 +6374,117 @@
  "s4729724405": "Edit this card to add tasks.",
  "@s4729724405": {
   "description": "fi: Muokkaa korttia ja lisää tehtäviä.",
-  "x-where": "ui/tile_widget.dart:1038"
+  "x-where": "ui/tile_widget.dart:1099"
  },
  "s5f03cc5d83": "Edit the card to add an image URL.",
  "@s5f03cc5d83": {
   "description": "fi: Lisää kuvan URL muokkaamalla korttia.",
-  "x-where": "ui/tile_widget.dart:1118"
+  "x-where": "ui/tile_widget.dart:1183"
  },
  "sfe4dbbafc2": "The image URL is invalid.",
  "@sfe4dbbafc2": {
   "description": "fi: Kuvan URL-osoite ei kelpaa.",
-  "x-where": "ui/tile_widget.dart:1120"
+  "x-where": "ui/tile_widget.dart:1185"
  },
  "s218225f47e": "The image could not be loaded.",
  "@s218225f47e": {
   "description": "fi: Kuvaa ei voitu ladata.",
-  "x-where": "ui/tile_widget.dart:1126"
+  "x-where": "ui/tile_widget.dart:1191"
  },
  "sc5e1f66b16": "Open link",
  "@sc5e1f66b16": {
   "description": "fi: Avaa linkki",
-  "x-where": "ui/tile_widget.dart:1144"
+  "x-where": "ui/tile_widget.dart:1208"
  },
  "sd55fd2eeea": "Image",
  "@sd55fd2eeea": {
   "description": "fi: Kuva",
-  "x-where": "ui/tile_widget.dart:1155"
+  "x-where": "ui/tile_widget.dart:1219"
  },
  "secbf1ba9ed": "Edit this card and enter a valid page address.",
  "@secbf1ba9ed": {
   "description": "fi: Muokkaa korttia ja lisää kelvollinen sivun osoite.",
-  "x-where": "ui/tile_widget.dart:1178"
+  "x-where": "ui/tile_widget.dart:1249"
  },
  "s7addcb5fae": "The page opens in a browser in the app.",
  "@s7addcb5fae": {
   "description": "fi: Sivu avataan selaimessa sovelluksessa.",
-  "x-where": "ui/tile_widget.dart:1187"
+  "x-where": "ui/tile_widget.dart:1266"
  },
  "s02eab40b60": "Open page in browser",
  "@s02eab40b60": {
   "description": "fi: Avaa sivu selaimessa",
-  "x-where": "ui/tile_widget.dart:1188"
+  "x-where": "ui/tile_widget.dart:1267"
  },
  "s8ca6c020d1": "Edit this card to add events. Home Assistant calendars are not imported here automatically yet.",
  "@s8ca6c020d1": {
   "description": "fi: Lisää tapahtumat muokkaamalla korttia. Home Assistant -kalentereita ei vielä tuoda tähän automaattisesti.",
-  "x-where": "ui/tile_widget.dart:1209"
+  "x-where": "ui/tile_widget.dart:1288"
  },
  "s8eb9398d15": "Edit this card and add location coordinates.",
  "@s8eb9398d15": {
   "description": "fi: Muokkaa korttia ja lisää sijainnin koordinaatit.",
-  "x-where": "ui/tile_widget.dart:1236"
+  "x-where": "ui/tile_widget.dart:1329"
  },
  "sc44667a870": "The map opens in a browser in the app.",
  "@sc44667a870": {
   "description": "fi: Kartta avataan selaimessa sovelluksessa.",
-  "x-where": "ui/tile_widget.dart:1246"
+  "x-where": "ui/tile_widget.dart:1348"
  },
  "s34ba4b8f79": "Open map",
  "@s34ba4b8f79": {
   "description": "fi: Avaa kartta",
-  "x-where": "ui/tile_widget.dart:1247"
+  "x-where": "ui/tile_widget.dart:1349"
  },
  "s9930a72f1e": "Edit this card and choose devices to show.",
  "@s9930a72f1e": {
   "description": "fi: Muokkaa korttia ja valitse tähän laitteita.",
-  "x-where": "ui/tile_widget.dart:1281"
+  "x-where": "ui/tile_widget.dart:1386"
  },
  "seb538f6048": "None of the selected devices are on.",
  "@seb538f6048": {
   "description": "fi: Mikään valittu laite ei ole päällä.",
-  "x-where": "ui/tile_widget.dart:1302"
+  "x-where": "ui/tile_widget.dart:1409"
  },
  "sd87a333062": "None of the selected devices are off.",
  "@sd87a333062": {
   "description": "fi: Mikään valittu laite ei ole pois päältä.",
-  "x-where": "ui/tile_widget.dart:1303"
+  "x-where": "ui/tile_widget.dart:1410"
  },
  "sd298cecc7c": "Edit this card and choose devices.",
  "@sd298cecc7c": {
   "description": "fi: Muokkaa korttia ja valitse laitteet.",
-  "x-where": "ui/tile_widget.dart:1354"
+  "x-where": "ui/tile_widget.dart:1463"
  },
  "s33a927ac5a": "Edit this card and choose buttons.",
  "@s33a927ac5a": {
   "description": "fi: Muokkaa korttia ja valitse painikkeet.",
-  "x-where": "ui/tile_widget.dart:1377"
+  "x-where": "ui/tile_widget.dart:1492"
  },
  "s285003d742": "Edit this card to add cards to the group.",
  "@s285003d742": {
   "description": "fi: Muokkaa korttia ja lisää tähän kortteja.",
-  "x-where": "ui/tile_widget.dart:1421"
+  "x-where": "ui/tile_widget.dart:1539"
  },
  "sbb9e9b1229": "Enter PIN",
  "@sbb9e9b1229": {
   "description": "fi: Syötä PIN",
-  "x-where": "ui/tile_widget.dart:1773"
+  "x-where": "ui/tile_widget.dart:1901"
  },
  "s243ba3c098": "Device menu",
  "@s243ba3c098": {
   "description": "fi: Laitteen valikko",
-  "x-where": "ui/tile_widget.dart:1830"
+  "x-where": "ui/tile_widget.dart:1961"
  },
  "s240e177b63": "Move to room/area",
  "@s240e177b63": {
   "description": "fi: Siirrä huoneeseen/alueelle",
-  "x-where": "ui/tile_widget.dart:1845"
- },
- "s5b1d3bce4d": "Via home bridge",
- "@s5b1d3bce4d": {
-  "description": "fi: Kotisillan kautta",
-  "x-where": "ui/tile_widget.dart:1854"
- },
- "s3ad52b09d2": "Bridge",
- "@s3ad52b09d2": {
-  "description": "fi: Kotisilta",
-  "x-where": "ui/tile_widget.dart:1869"
+  "x-where": "ui/tile_widget.dart:1992"
  },
  "se38a9bb2ed": "Last",
  "@se38a9bb2ed": {
   "description": "fi: Viimeksi",
-  "x-where": "ui/tile_widget.dart:2013"
+  "x-where": "ui/tile_widget.dart:2142"
  },
  "s8e3624e844": "Zoom in",
  "@s8e3624e844": {
@@ -6800,11 +7068,6 @@
    }
   }
  },
- "s1f8cf57b2c": "No connection",
- "@s1f8cf57b2c": {
-  "description": "fi: Ei yhteyttä",
-  "x-where": "ui/sensor_tile.dart:85"
- },
  "s84819cca05": "Last alarm {p0}",
  "@s84819cca05": {
   "description": "fi: Viim. hälytys {p0}",
@@ -6848,47 +7111,47 @@
  "s81e0c3084b": "Could not read the light – control may still work.",
  "@s81e0c3084b": {
   "description": "fi: Valon tilaa ei saatu – säätö voi silti toimia.",
-  "x-where": "ui/light_sheet.dart:198"
+  "x-where": "ui/light_sheet.dart:199"
  },
  "s7400a53ab2": "Colour",
  "@s7400a53ab2": {
   "description": "fi: Väri",
-  "x-where": "ui/light_sheet.dart:213"
+  "x-where": "ui/light_sheet.dart:214"
  },
  "s09aec1d642": "White",
  "@s09aec1d642": {
   "description": "fi: Valkoinen",
-  "x-where": "ui/light_sheet.dart:218"
+  "x-where": "ui/light_sheet.dart:219"
  },
  "s16ff3849c9": "Colour temperature",
  "@s16ff3849c9": {
   "description": "fi: Värilämpötila",
-  "x-where": "ui/light_sheet.dart:248"
+  "x-where": "ui/light_sheet.dart:249"
  },
  "sf117c88d83": "Warm",
  "@sf117c88d83": {
   "description": "fi: Lämmin",
-  "x-where": "ui/light_sheet.dart:268"
+  "x-where": "ui/light_sheet.dart:269"
  },
  "secb1232aad": "Cool",
  "@secb1232aad": {
   "description": "fi: Kylmä",
-  "x-where": "ui/light_sheet.dart:269"
+  "x-where": "ui/light_sheet.dart:270"
  },
  "sb2fa876c32": "Brightness",
  "@sb2fa876c32": {
   "description": "fi: Kirkkaus",
-  "x-where": "ui/light_sheet.dart:275"
+  "x-where": "ui/light_sheet.dart:276"
  },
  "s34cc93ca61": "Favourites",
  "@s34cc93ca61": {
   "description": "fi: Suosikit",
-  "x-where": "ui/light_sheet.dart:294"
+  "x-where": "ui/light_sheet.dart:295"
  },
  "sdc485831ad": "Long-press to remove",
  "@sdc485831ad": {
   "description": "fi: Pitkä painallus poistaa",
-  "x-where": "ui/light_sheet.dart:302"
+  "x-where": "ui/light_sheet.dart:303"
  },
  "sf5bfc4217c": "Which Home Assistant?",
  "@sf5bfc4217c": {
@@ -12780,11 +13043,6 @@
   "description": "fi: Luo uusi paikka",
   "x-where": "ui/network_scan.dart:236"
  },
- "s8d735aad28": "Which room?",
- "@s8d735aad28": {
-  "description": "fi: Mihin huoneeseen?",
-  "x-where": "ui/network_scan.dart:264"
- },
  "s61151fb9b9": "Create a room",
  "@s61151fb9b9": {
   "description": "fi: Luo uusi huone",
@@ -13199,107 +13457,107 @@
  "s7f308d40c8": "Heating",
  "@s7f308d40c8": {
   "description": "fi: Lämmittää",
-  "x-where": "ui/climate_tile.dart:20"
+  "x-where": "ui/climate_tile.dart:21"
  },
  "s41de361b3e": "Cooling",
  "@s41de361b3e": {
   "description": "fi: Jäähdyttää",
-  "x-where": "ui/climate_tile.dart:21"
+  "x-where": "ui/climate_tile.dart:22"
  },
  "s4f7ccb7138": "Drying",
  "@s4f7ccb7138": {
   "description": "fi: Kuivaa",
-  "x-where": "ui/climate_tile.dart:23"
+  "x-where": "ui/climate_tile.dart:24"
  },
  "s9b2398228e": "Fan",
  "@s9b2398228e": {
   "description": "fi: Puhaltaa",
-  "x-where": "ui/climate_tile.dart:24"
+  "x-where": "ui/climate_tile.dart:25"
  },
  "s533177c689": "Idle",
  "@s533177c689": {
   "description": "fi: Odottaa",
-  "x-where": "ui/climate_tile.dart:25"
+  "x-where": "ui/climate_tile.dart:26"
  },
  "sa3e8beed42": "Heat",
  "@sa3e8beed42": {
   "description": "fi: Lämmitys",
-  "x-where": "ui/climate_tile.dart:29"
+  "x-where": "ui/climate_tile.dart:30"
  },
  "s6c9668fbd9": "Cool",
  "@s6c9668fbd9": {
   "description": "fi: Jäähdytys",
-  "x-where": "ui/climate_tile.dart:30"
+  "x-where": "ui/climate_tile.dart:31"
  },
  "s9db8aefc43": "Dry",
  "@s9db8aefc43": {
   "description": "fi: Kuivaus",
-  "x-where": "ui/climate_tile.dart:32"
+  "x-where": "ui/climate_tile.dart:33"
  },
  "s0117dea8bc": "Fan",
  "@s0117dea8bc": {
   "description": "fi: Puhallus",
-  "x-where": "ui/climate_tile.dart:33"
+  "x-where": "ui/climate_tile.dart:34"
  },
  "sb680eb3021": "Quiet",
  "@sb680eb3021": {
   "description": "fi: Hiljainen",
-  "x-where": "ui/climate_tile.dart:55"
+  "x-where": "ui/climate_tile.dart:56"
  },
  "s4299eb9d18": "Low",
  "@s4299eb9d18": {
   "description": "fi: Pieni",
-  "x-where": "ui/climate_tile.dart:56"
+  "x-where": "ui/climate_tile.dart:57"
  },
  "s90ba0c57d4": "Medium-low",
  "@s90ba0c57d4": {
   "description": "fi: Pieni–keski",
-  "x-where": "ui/climate_tile.dart:57"
+  "x-where": "ui/climate_tile.dart:58"
  },
  "s0cb68026a7": "Medium",
  "@s0cb68026a7": {
   "description": "fi: Keski",
-  "x-where": "ui/climate_tile.dart:58"
+  "x-where": "ui/climate_tile.dart:59"
  },
  "s9c5e4ed5cb": "Medium-high",
  "@s9c5e4ed5cb": {
   "description": "fi: Keski–suuri",
-  "x-where": "ui/climate_tile.dart:59"
+  "x-where": "ui/climate_tile.dart:60"
  },
  "s688b92a62f": "High",
  "@s688b92a62f": {
   "description": "fi: Suuri",
-  "x-where": "ui/climate_tile.dart:60"
+  "x-where": "ui/climate_tile.dart:61"
  },
  "sb1ef6ab439": "Turbo",
  "@sb1ef6ab439": {
   "description": "fi: Turbo",
-  "x-where": "ui/climate_tile.dart:61"
+  "x-where": "ui/climate_tile.dart:62"
  },
  "s339446ffe7": "Outdoor",
  "@s339446ffe7": {
   "description": "fi: Ulkona",
-  "x-where": "ui/climate_tile.dart:158"
+  "x-where": "ui/climate_tile.dart:161"
  },
  "s018d2e08f4": "Fan",
  "@s018d2e08f4": {
   "description": "fi: Puhallin",
-  "x-where": "ui/climate_tile.dart:207"
+  "x-where": "ui/climate_tile.dart:210"
  },
  "s11a7c24b38": "No reading",
  "@s11a7c24b38": {
   "description": "fi: Ei lukemaa",
-  "x-where": "ui/climate_tile.dart:333"
+  "x-where": "ui/climate_tile.dart:337"
  },
  "s79bbbe6195": "curve",
  "@s79bbbe6195": {
   "description": "fi: käyrä",
-  "x-where": "ui/climate_tile.dart:369"
+  "x-where": "ui/climate_tile.dart:373"
  },
  "s28b7c227f0": "set",
  "@s28b7c227f0": {
   "description": "fi: asetus",
-  "x-where": "ui/climate_tile.dart:369"
+  "x-where": "ui/climate_tile.dart:373"
  },
  "s306729fe62": "No prices",
  "@s306729fe62": {
@@ -13544,42 +13802,77 @@
  "s2adc3a77ed": "Choose connection type",
  "@s2adc3a77ed": {
   "description": "fi: Valitse yhteystyyppi",
-  "x-where": "ui/connections_page.dart:64"
+  "x-where": "ui/connections_page.dart:70"
+ },
+ "s8c292ab8fd": "you are here",
+ "@s8c292ab8fd": {
+  "description": "fi: olet täällä",
+  "x-where": "ui/connections_page.dart:131"
+ },
+ "sdcac116f68": "No place",
+ "@sdcac116f68": {
+  "description": "fi: Ei paikkaa",
+  "x-where": "ui/connections_page.dart:140"
+ },
+ "s1326842771": "{p0} selected",
+ "@s1326842771": {
+  "description": "fi: Valittu {p0}",
+  "x-where": "ui/connections_page.dart:156",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s3076c8175a": "Select",
+ "@s3076c8175a": {
+  "description": "fi: Valitse",
+  "x-where": "ui/connections_page.dart:167"
  },
  "sc6d89693a5": "No connections yet. Add a device or service, e.g. ventilation unit (Modbus), Home Assistant or a camera.",
  "@sc6d89693a5": {
   "description": "fi: Ei yhteyksiä vielä. Lisää laite tai palvelu, esim. IV-kone (Modbus), Home Assistant tai kamera.",
-  "x-where": "ui/connections_page.dart:102"
+  "x-where": "ui/connections_page.dart:206"
+ },
+ "sade8753e68": "Remove Molaplan''s user from the unit?",
+ "@sade8753e68": {
+  "description": "fi: Poistetaanko Molaplanin käyttäjä laitteesta?",
+  "x-where": "ui/connections_page.dart:363"
+ },
+ "sf130a5695a": "Only Molaplan''s own user is removed and one slot is freed. Phones in the Smart M-Air app are not touched. Afterwards Molaplan can only read the unit until it registers again with the first control.",
+ "@sf130a5695a": {
+  "description": "fi: Vain Molaplanin oma käyttäjä poistetaan ja yksi paikka vapautuu. Smart M-Air -sovelluksen puhelimia ei poisteta. Poiston",
+  "x-where": "ui/connections_page.dart:364"
  },
  "s07c82cb0af": "Required field",
  "@s07c82cb0af": {
   "description": "fi: Pakollinen kenttä",
-  "x-where": "ui/connections_page.dart:221"
+  "x-where": "ui/connections_page.dart:418"
  },
  "see3fd4862d": "The same topic twice?",
  "@see3fd4862d": {
   "description": "fi: Sama kanava kahdesti?",
-  "x-where": "ui/connections_page.dart:233"
+  "x-where": "ui/connections_page.dart:430"
  },
  "sb80a9b6813": "The command topic and the reply topic are the same. Most devices (e.g. the camera surveillance panel) listen on their own command topic and answer on your notification topic – then commands never arrive. Save anyway?",
  "@sb80a9b6813": {
   "description": "fi: Komentokanava ja Vastauskanava ovat samat. Useimmat laitteet (esim. kameravalvonnan paneeli) kuuntelevat komentoja omall",
-  "x-where": "ui/connections_page.dart:234"
+  "x-where": "ui/connections_page.dart:431"
  },
  "s70f720de6d": "Save anyway",
  "@s70f720de6d": {
   "description": "fi: Tallenna silti",
-  "x-where": "ui/connections_page.dart:239"
+  "x-where": "ui/connections_page.dart:436"
  },
  "sf702cf0ac6": "Delete connection?",
  "@sf702cf0ac6": {
   "description": "fi: Poistetaanko yhteys?",
-  "x-where": "ui/connections_page.dart:263"
+  "x-where": "ui/connections_page.dart:460"
  },
  "s6b83de0ab9": "{p0} tiles use this connection and will stop working.",
  "@s6b83de0ab9": {
   "description": "fi: {p0} ruutua käyttää tätä yhteyttä, ne lakkaavat toimimasta.",
-  "x-where": "ui/connections_page.dart:265",
+  "x-where": "ui/connections_page.dart:462",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -13589,37 +13882,42 @@
  "sccd1325381": "The connection will be removed from this device.",
  "@sccd1325381": {
   "description": "fi: Yhteys poistetaan tältä laitteelta.",
-  "x-where": "ui/connections_page.dart:270"
+  "x-where": "ui/connections_page.dart:467"
  },
  "sd2a6c2f91d": "Tailscale, Nabu Casa and other remote addresses. The token is stored on this connection.",
  "@sd2a6c2f91d": {
   "description": "fi: Tailscale, Nabu Casa ja muut etäosoitteet. Tunnus on tallennettu tähän yhteyteen.",
-  "x-where": "ui/connections_page.dart:331"
+  "x-where": "ui/connections_page.dart:576"
  },
  "s57a2b4c869": "Add entities",
  "@s57a2b4c869": {
   "description": "fi: Lisää entiteettejä",
-  "x-where": "ui/connections_page.dart:358"
+  "x-where": "ui/connections_page.dart:603"
  },
  "s837e0fc5e6": "IR is one-way: the heat pump does not confirm commands. Tiles show the last sent state.",
  "@s837e0fc5e6": {
   "description": "fi: IR on yksisuuntainen: lämpöpumppu ei kerro takaisin, menikö komento perille. Ruuduissa näkyy viimeksi lähetetty tila.",
-  "x-where": "ui/connections_page.dart:398"
+  "x-where": "ui/connections_page.dart:643"
  },
  "sf1ffb49d9c": "Import the pump''s register list (CSV)",
  "@sf1ffb49d9c": {
   "description": "fi: Tuo pumpun rekisterilista (CSV)",
-  "x-where": "ui/connections_page.dart:438"
+  "x-where": "ui/connections_page.dart:683"
+ },
+ "s48ab7baef8": "Remove Molaplan''s user from the unit",
+ "@s48ab7baef8": {
+  "description": "fi: Poista Molaplanin käyttäjä laitteesta",
+  "x-where": "ui/connections_page.dart:695"
  },
  "s09737988fd": "Connection works!",
  "@s09737988fd": {
   "description": "fi: Yhteys toimii!",
-  "x-where": "ui/connections_page.dart:444"
+  "x-where": "ui/connections_page.dart:706"
  },
  "s0a972aa85e": "Passwords and tokens are stored in the device''s secure storage.",
  "@s0a972aa85e": {
   "description": "fi: Salasanat ja tokenit tallennetaan laitteen suojattuun tallennustilaan.",
-  "x-where": "ui/connections_page.dart:453"
+  "x-where": "ui/connections_page.dart:715"
  },
  "s23d13274b5": "today {p0}",
  "@s23d13274b5": {
@@ -15174,12 +15472,12 @@
  "sd24649df81": "The browser cannot reach devices on your home network",
  "@sd24649df81": {
   "description": "fi: Selain ei pääse kotiverkon laitteisiin",
-  "x-where": "ui/add_device_wizard.dart:59"
+  "x-where": "ui/add_device_wizard.dart:62"
  },
  "s634ae3a263": "A web page cannot search for or open connections to devices on your home network (e.g. {p0}). Use the Molaplan Windows or Android app on the home network, or set up the home bridge – then search and control go through a device at home.",
  "@s634ae3a263": {
   "description": "fi: Verkkosivu ei voi etsiä eikä avata yhteyttä kotiverkon laitteisiin (esim. {p0}). Käytä Molaplan Windows- tai Android-sov",
-  "x-where": "ui/add_device_wizard.dart:63",
+  "x-where": "ui/add_device_wizard.dart:66",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15189,12 +15487,12 @@
  "s55d52c5ae1": "This device is not on Wi-Fi",
  "@s55d52c5ae1": {
   "description": "fi: Tämä laite ei ole yhteydessä wifiin",
-  "x-where": "ui/add_device_wizard.dart:69"
+  "x-where": "ui/add_device_wizard.dart:72"
  },
  "s9a4dece965": "Connect this device to your home Wi-Fi (the one {p0} uses). Or, if you are away, set up the home bridge so the search runs on a device at home.",
  "@s9a4dece965": {
   "description": "fi: Yhdistä tämä laite kodin wifiin (samaan, jossa {p0} on). Tai jos olet kodin ulkopuolella, ota käyttöön kotisilta – sillo",
-  "x-where": "ui/add_device_wizard.dart:70",
+  "x-where": "ui/add_device_wizard.dart:73",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15204,12 +15502,12 @@
  "s3972820cd6": "Could not reach the device",
  "@s3972820cd6": {
   "description": "fi: Laitetta ei tavoitettu",
-  "x-where": "ui/add_device_wizard.dart:77"
+  "x-where": "ui/add_device_wizard.dart:80"
  },
  "s0f480abb4a": "Could not reach the device at {p0}",
  "@s0f480abb4a": {
   "description": "fi: Laitetta ei tavoitettu osoitteesta {p0}",
-  "x-where": "ui/add_device_wizard.dart:78",
+  "x-where": "ui/add_device_wizard.dart:81",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15219,7 +15517,7 @@
  "sa82143ee02": "1. Check that {p0} is powered.\n2. This device (or the home bridge) must be on the same Wi-Fi.\n3. Check the address – it can change. Tap \"Back\" and search again.",
  "@sa82143ee02": {
   "description": "fi: 1. Tarkista että {p0} on päällä (valo palaa).\n2. Tämän laitteen (tai kotisillan) pitää olla samassa wifissä kuin {p1}.\n3",
-  "x-where": "ui/add_device_wizard.dart:82",
+  "x-where": "ui/add_device_wizard.dart:85",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15232,12 +15530,12 @@
  "sd4d7ad1bab": "A different device answered",
  "@sd4d7ad1bab": {
   "description": "fi: Osoitteessa on jokin muu laite",
-  "x-where": "ui/add_device_wizard.dart:88"
+  "x-where": "ui/add_device_wizard.dart:91"
  },
  "s49a0fab5c2": "The device at that address is not {p0}. Check the address. The technical details show what answered.",
  "@s49a0fab5c2": {
   "description": "fi: Osoitteesta vastasi laite, joka ei ole {p0}. Tarkista osoite ja kokeile uudelleen. Tarkempi syy näkyy teknisissä tiedois",
-  "x-where": "ui/add_device_wizard.dart:89",
+  "x-where": "ui/add_device_wizard.dart:92",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15247,22 +15545,22 @@
  "sdac5622fa8": "The device asks for a password",
  "@sdac5622fa8": {
   "description": "fi: Laite pyytää salasanaa",
-  "x-where": "ui/add_device_wizard.dart:95"
+  "x-where": "ui/add_device_wizard.dart:98"
  },
  "sbf9ee8aaec": "A password is set on the device. Type it below and tap \"Connect\".",
  "@sbf9ee8aaec": {
   "description": "fi: Olet asettanut laitteeseen salasanan. Kirjoita se alle ja paina \"Yhdistä\".",
-  "x-where": "ui/add_device_wizard.dart:96"
+  "x-where": "ui/add_device_wizard.dart:99"
  },
  "s9e22388413": "One more detail is needed",
  "@s9e22388413": {
   "description": "fi: Tarvitaan vielä yksi tieto",
-  "x-where": "ui/add_device_wizard.dart:102"
+  "x-where": "ui/add_device_wizard.dart:105"
  },
  "sc8702d4da2": "{p0} does not tell this by itself. Type it below and tap \"Connect\".",
  "@sc8702d4da2": {
   "description": "fi: {p0} ei kerro tätä itse. Kirjoita se alle ja paina \"Yhdistä\".",
-  "x-where": "ui/add_device_wizard.dart:103",
+  "x-where": "ui/add_device_wizard.dart:106",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15272,92 +15570,92 @@
  "s83f57c7c24": "Wrong password",
  "@s83f57c7c24": {
   "description": "fi: Salasana ei kelpaa",
-  "x-where": "ui/add_device_wizard.dart:109"
+  "x-where": "ui/add_device_wizard.dart:112"
  },
  "s32e85a0ba2": "Check the password (case matters). You can change it in the device app.",
  "@s32e85a0ba2": {
   "description": "fi: Tarkista salasana (isot ja pienet kirjaimet). Sen voi vaihtaa laitteen omasta sovelluksesta.",
-  "x-where": "ui/add_device_wizard.dart:110"
+  "x-where": "ui/add_device_wizard.dart:113"
  },
  "sb1d36bfdd3": "The button was not pressed in time",
  "@sb1d36bfdd3": {
   "description": "fi: Painiketta ei painettu ajoissa",
-  "x-where": "ui/add_device_wizard.dart:116"
+  "x-where": "ui/add_device_wizard.dart:119"
  },
  "sc994f6ec6e": "Tap \"Try again\" and then press the button right away.",
  "@sc994f6ec6e": {
   "description": "fi: Paina \"Yritä uudelleen\" ja paina sitten painiketta heti.",
-  "x-where": "ui/add_device_wizard.dart:117"
+  "x-where": "ui/add_device_wizard.dart:120"
  },
  "s663202243e": "Nothing to control was found",
  "@s663202243e": {
   "description": "fi: Laitteelta ei löytynyt ohjattavaa",
-  "x-where": "ui/add_device_wizard.dart:123"
+  "x-where": "ui/add_device_wizard.dart:126"
  },
  "sb03997d94b": "The device answered but has no switches or lights. For the cloud, type the Device ID.",
  "@sb03997d94b": {
   "description": "fi: Laite vastasi, mutta siinä ei ollut kytkimiä tai valoja. Jos käytät pilveä, kirjoita laitteen tunnus (Device ID) käsin.",
-  "x-where": "ui/add_device_wizard.dart:124"
+  "x-where": "ui/add_device_wizard.dart:127"
  },
  "se6e01118ac": "Camera found, but not its video address",
  "@se6e01118ac": {
   "description": "fi: Kamera löytyi, mutta videon osoitetta ei löytynyt",
-  "x-where": "ui/add_device_wizard.dart:130"
+  "x-where": "ui/add_device_wizard.dart:133"
  },
  "sca994210fb": "The camera answered but did not tell its video address, and none of the usual RTSP addresses worked with this login. Check that RTSP/ONVIF is on in the camera app, or pick the brand below and tap \"Connect\".",
  "@sca994210fb": {
   "description": "fi: Kamera vastasi, mutta ei kertonut videokuvan osoitetta, eikä yksikään yleisistä RTSP-osoitteista toiminut tällä tunnukse",
-  "x-where": "ui/add_device_wizard.dart:134"
+  "x-where": "ui/add_device_wizard.dart:137"
  },
  "s869571042f": "Cloud key or server not accepted",
  "@s869571042f": {
   "description": "fi: Pilviavain tai palvelin ei kelpaa",
-  "x-where": "ui/add_device_wizard.dart:140"
+  "x-where": "ui/add_device_wizard.dart:143"
  },
  "sab1763c592": "Copy the key and server again from the Shelly app (User settings → Authorization cloud key).",
  "@sab1763c592": {
   "description": "fi: Kopioi avain ja palvelimen osoite uudelleen Shelly-sovelluksesta (Käyttäjäasetukset → Authorization cloud key).",
-  "x-where": "ui/add_device_wizard.dart:144"
+  "x-where": "ui/add_device_wizard.dart:147"
  },
  "s855ffbfd24": "Could not reach the cloud",
  "@s855ffbfd24": {
   "description": "fi: Pilveen ei saatu yhteyttä",
-  "x-where": "ui/add_device_wizard.dart:150"
+  "x-where": "ui/add_device_wizard.dart:153"
  },
  "s739d569a9c": "Check the internet connection.",
  "@s739d569a9c": {
   "description": "fi: Tarkista nettiyhteys ja yritä uudelleen.",
-  "x-where": "ui/add_device_wizard.dart:151"
+  "x-where": "ui/add_device_wizard.dart:154"
  },
  "sc96a3502b5": "Too many requests",
  "@sc96a3502b5": {
   "description": "fi: Liian monta pyyntöä",
-  "x-where": "ui/add_device_wizard.dart:157"
+  "x-where": "ui/add_device_wizard.dart:160"
  },
  "sed917dc2a2": "The cloud limits requests. Wait a moment.",
  "@sed917dc2a2": {
   "description": "fi: Pilvi rajoittaa pyyntöjä. Odota hetki ja yritä uudelleen.",
-  "x-where": "ui/add_device_wizard.dart:158"
+  "x-where": "ui/add_device_wizard.dart:161"
  },
  "s516dbdd784": "The home bridge is out of date",
  "@s516dbdd784": {
   "description": "fi: Kotisilta on vanha versio",
-  "x-where": "ui/add_device_wizard.dart:164"
+  "x-where": "ui/add_device_wizard.dart:167"
  },
  "s70089507bf": "Update Molaplan on the bridge (Settings → Check for updates).",
  "@s70089507bf": {
   "description": "fi: Päivitä kotisillan Molaplan (Asetukset → Tarkista päivitykset) ja yritä uudelleen.",
-  "x-where": "ui/add_device_wizard.dart:165"
+  "x-where": "ui/add_device_wizard.dart:168"
  },
  "s496aaf125a": "The device answers, but the ONVIF port is closed",
  "@s496aaf125a": {
   "description": "fi: Laite vastaa, mutta ONVIF-portti on kiinni",
-  "x-where": "ui/add_device_wizard.dart:172"
+  "x-where": "ui/add_device_wizard.dart:175"
  },
  "scfbd591df7": "The device answers, but the ONVIF port is closed (tried ports {p0})",
  "@scfbd591df7": {
   "description": "fi: Laite vastaa, mutta ONVIF-portti on kiinni (yritettiin portteja {p0})",
-  "x-where": "ui/add_device_wizard.dart:176",
+  "x-where": "ui/add_device_wizard.dart:179",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15367,42 +15665,57 @@
  "s8be90444f0": "Check the camera''s ONVIF port and type it if needed (Tapo: 2020). Tapo app → camera → Advanced settings → Camera account: create a user and password there (not your Tapo cloud login).",
  "@s8be90444f0": {
   "description": "fi: Tarkista kameran ONVIF-portti ja kirjoita se tarvittaessa (Tapo: 2020). Tapo-sovellus → kamera → Lisäasetukset → Kameran",
-  "x-where": "ui/add_device_wizard.dart:180"
+  "x-where": "ui/add_device_wizard.dart:183"
  },
  "s7e11595f9e": "The home bridge is off",
  "@s7e11595f9e": {
   "description": "fi: Kotisilta ei ole päällä",
-  "x-where": "ui/add_device_wizard.dart:186"
+  "x-where": "ui/add_device_wizard.dart:189"
  },
  "scc1918f2dc": "Check that the bridge at home is on, Molaplan is open and it has internet.",
  "@scc1918f2dc": {
   "description": "fi: Tarkista että kotona oleva kotisilta (tabletti tai PC) on päällä, Molaplan on auki ja sillä on netti.",
-  "x-where": "ui/add_device_wizard.dart:187"
+  "x-where": "ui/add_device_wizard.dart:190"
+ },
+ "s196dc905cd": "Connected to the device, but the reply could not be read",
+ "@s196dc905cd": {
+  "description": "fi: Laitteeseen saatiin yhteys, mutta vastausta ei voitu lukea",
+  "x-where": "ui/add_device_wizard.dart:196"
+ },
+ "s58e1cd95ac": "The connection to the {p0} device opened, but the reply was missing or unexpected. Try again. The technical details show the exact reason.",
+ "@s58e1cd95ac": {
+  "description": "fi: Yhteys {p0}-laitteeseen avautui, mutta vastaus puuttui tai oli odottamaton. Yritä uudelleen. Tarkempi syy näkyy teknisis",
+  "x-where": "ui/add_device_wizard.dart:200",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
  },
  "se11f9b5084": "Could not connect to the device",
  "@se11f9b5084": {
   "description": "fi: Laitteeseen ei saatu yhteyttä",
-  "x-where": "ui/add_device_wizard.dart:193"
+  "x-where": "ui/add_device_wizard.dart:206"
  },
  "s979376dca6": "Check the address and that the device is on, then try again. The technical details show the exact reason.",
  "@s979376dca6": {
   "description": "fi: Tarkista osoite ja että laite on päällä, ja yritä uudelleen. Tarkempi syy näkyy teknisissä tiedoissa.",
-  "x-where": "ui/add_device_wizard.dart:194"
+  "x-where": "ui/add_device_wizard.dart:207"
  },
  "sce6d01c270": "Type the address first",
  "@sce6d01c270": {
   "description": "fi: Kirjoita ensin osoite",
-  "x-where": "ui/add_device_wizard.dart:396"
+  "x-where": "ui/add_device_wizard.dart:438"
  },
  "s65bbf3cab4": "Check the address",
  "@s65bbf3cab4": {
   "description": "fi: Tarkista osoite",
-  "x-where": "ui/add_device_wizard.dart:413"
+  "x-where": "ui/add_device_wizard.dart:455"
  },
  "sb711cc1ce2": "{p0} is not a home network address. They usually start with 192.168. – check it again in the {p1} app.",
  "@sb711cc1ce2": {
   "description": "fi: {p0} ei ole kotiverkon osoite. Kotiverkon osoitteet alkavat yleensä 192.168. – katso osoite uudelleen {p1}-sovelluksesta",
-  "x-where": "ui/add_device_wizard.dart:415",
+  "x-where": "ui/add_device_wizard.dart:457",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15415,7 +15728,7 @@
  "se60794c266": "Did you mean {p0}?",
  "@se60794c266": {
   "description": "fi: Tarkoititko {p0}?",
-  "x-where": "ui/add_device_wizard.dart:422",
+  "x-where": "ui/add_device_wizard.dart:464",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15425,17 +15738,17 @@
  "s264fda2dee": "I''ll fix it",
  "@s264fda2dee": {
   "description": "fi: Korjaan itse",
-  "x-where": "ui/add_device_wizard.dart:427"
+  "x-where": "ui/add_device_wizard.dart:469"
  },
  "s0a6098ac78": "Try anyway",
  "@s0a6098ac78": {
   "description": "fi: Kokeile silti",
-  "x-where": "ui/add_device_wizard.dart:431"
+  "x-where": "ui/add_device_wizard.dart:473"
  },
  "sc1039f5cf6": "Use {p0}",
  "@sc1039f5cf6": {
   "description": "fi: Käytä {p0}",
-  "x-where": "ui/add_device_wizard.dart:437",
+  "x-where": "ui/add_device_wizard.dart:479",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15445,12 +15758,12 @@
  "s20f777bfef": "The address is on another network",
  "@s20f777bfef": {
   "description": "fi: Osoite on eri verkossa",
-  "x-where": "ui/add_device_wizard.dart:459"
+  "x-where": "ui/add_device_wizard.dart:501"
  },
  "sbb1730fa00": "Address {p0} is not on the same network as this device ({p1}.x). Usually this device is on a different Wi-Fi than {p2}.\n\nJoin the same Wi-Fi, or set up the home bridge.",
  "@sbb1730fa00": {
   "description": "fi: Osoite {p0} ei ole samassa verkossa kuin tämä laite ({p1}.x). Yleensä se tarkoittaa, että tämä laite on eri wifissä kuin",
-  "x-where": "ui/add_device_wizard.dart:466",
+  "x-where": "ui/add_device_wizard.dart:508",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15469,17 +15782,17 @@
  "s8947447763": "The address is on a different network than this device – the camera is reached through the home bridge.",
  "@s8947447763": {
   "description": "fi: Osoite on eri verkossa kuin tämä laite – yhteys kameran kanssa tehdään kotisillan kautta.",
-  "x-where": "ui/add_device_wizard.dart:492"
+  "x-where": "ui/add_device_wizard.dart:534"
  },
  "s915c9a0db3": "Pick at least one",
  "@s915c9a0db3": {
   "description": "fi: Valitse vähintään yksi",
-  "x-where": "ui/add_device_wizard.dart:637"
+  "x-where": "ui/add_device_wizard.dart:684"
  },
  "sb160156a36": "Add: {p0}",
  "@sb160156a36": {
   "description": "fi: Lisää: {p0}",
-  "x-where": "ui/add_device_wizard.dart:665",
+  "x-where": "ui/add_device_wizard.dart:712",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15489,42 +15802,42 @@
  "s43d448a950": "Add to home view",
  "@s43d448a950": {
   "description": "fi: Lisää kotinäkymään",
-  "x-where": "ui/add_device_wizard.dart:738"
+  "x-where": "ui/add_device_wizard.dart:785"
  },
  "sd890121a57": "Show home view",
  "@sd890121a57": {
   "description": "fi: Näytä kotinäkymä",
-  "x-where": "ui/add_device_wizard.dart:746"
+  "x-where": "ui/add_device_wizard.dart:793"
  },
  "sb1717cc67c": "A) Without a home bridge",
  "@sb1717cc67c": {
   "description": "fi: A) Ilman kotisiltaa",
-  "x-where": "ui/add_device_wizard.dart:832"
+  "x-where": "ui/add_device_wizard.dart:879"
  },
  "s2082568a23": "Use Shelly Cloud (no bridge)",
  "@s2082568a23": {
   "description": "fi: Käytä Shelly Cloudia (ei kotisiltaa)",
-  "x-where": "ui/add_device_wizard.dart:838"
+  "x-where": "ui/add_device_wizard.dart:885"
  },
  "s5080d486b8": "Best if no device always stays at home – e.g. your tablet travels with you. Control goes via Shelly''s own cloud. You need a key from the Shelly app (we show where).",
  "@s5080d486b8": {
   "description": "fi: Paras, jos mikään laite ei ole aina kotona – esim. kun tabletti kulkee mukanasi. Ohjaus kulkee Shellyn oman pilven kautt",
-  "x-where": "ui/add_device_wizard.dart:843"
+  "x-where": "ui/add_device_wizard.dart:890"
  },
  "s82985d5078": "B) Through a home bridge",
  "@s82985d5078": {
   "description": "fi: B) Kotisillan kautta",
-  "x-where": "ui/add_device_wizard.dart:854"
+  "x-where": "ui/add_device_wizard.dart:901"
  },
  "s78aec2034d": "How will you control your home when away?",
  "@s78aec2034d": {
   "description": "fi: Miten ohjaat kotia muualta?",
-  "x-where": "ui/add_device_wizard.dart:861"
+  "x-where": "ui/add_device_wizard.dart:908"
  },
  "s03b3c3b3c8": "A home bridge is a device that ALWAYS stays at home, switched on and on the same Wi-Fi as {p0} – e.g. an old phone, tablet or PC. Your other devices reach it over the internet (encrypted, no port forwarding). A device you carry around is not a good bridge.",
  "@s03b3c3b3c8": {
   "description": "fi: Kotisilta on laite, joka on AINA kotona, päällä ja samassa wifissä kuin {p0} – esim. vanha puhelin, tabletti tai PC. Muu",
-  "x-where": "ui/add_device_wizard.dart:866",
+  "x-where": "ui/add_device_wizard.dart:913",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15534,32 +15847,32 @@
  "s688d1308d7": "As you are signed in, the home connection reaches all your devices automatically.",
  "@s688d1308d7": {
   "description": "fi: Koska olet kirjautunut, kotiyhteys siirtyy kaikille laitteillesi automaattisesti.",
-  "x-where": "ui/add_device_wizard.dart:872"
+  "x-where": "ui/add_device_wizard.dart:919"
  },
  "sfe11a829aa": "Optional: make this device the bridge (only for a device that stays on at home)",
  "@sfe11a829aa": {
   "description": "fi: Valinnainen: tee tästä laitteesta kotisilta (vain aina päällä olevalle kotilaitteelle)",
-  "x-where": "ui/add_device_wizard.dart:882"
+  "x-where": "ui/add_device_wizard.dart:929"
  },
  "s1b9f4ae6d5": "The bridge is on another device – connect to it",
  "@s1b9f4ae6d5": {
   "description": "fi: Kotisilta on jo toisella laitteella – yhdistä siihen",
-  "x-where": "ui/add_device_wizard.dart:900"
+  "x-where": "ui/add_device_wizard.dart:947"
  },
  "s13d739b710": "Scan the bridge QR code. Devices are then found through the bridge, even when you are away.",
  "@s13d739b710": {
   "description": "fi: Skannaa kotisillan QR-koodi. Sen jälkeen laitteet haetaan kotisillan kautta, vaikka olisit muualla.",
-  "x-where": "ui/add_device_wizard.dart:905"
+  "x-where": "ui/add_device_wizard.dart:952"
  },
  "sda6a1e50e9": "Skip for now – add on the home network (remote access can be set up later)",
  "@sda6a1e50e9": {
   "description": "fi: Ohita nyt – lisään laitteen kotiverkossa (etäyhteyden voi ottaa käyttöön myöhemmin)",
-  "x-where": "ui/add_device_wizard.dart:927"
+  "x-where": "ui/add_device_wizard.dart:974"
  },
  "s6f326a48f9": "Finding: {p0}",
  "@s6f326a48f9": {
   "description": "fi: Etsitään: {p0}",
-  "x-where": "ui/add_device_wizard.dart:985",
+  "x-where": "ui/add_device_wizard.dart:1032",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15569,92 +15882,87 @@
  "sd621d69823": "A browser cannot search its own network, so the search goes through the home bridge (works away from home too).",
  "@sd621d69823": {
   "description": "fi: Selain ei voi etsiä laitteita omasta verkostaan, joten haku tehdään kotisillan kautta (toimii myös kodin ulkopuolella).",
-  "x-where": "ui/add_device_wizard.dart:988"
+  "x-where": "ui/add_device_wizard.dart:1035"
  },
  "s6989f8d0c7": "A browser cannot search the home network. Use the Windows or Android app, set up the home bridge, or type the device address.",
  "@s6989f8d0c7": {
   "description": "fi: Selain ei voi etsiä laitteita kotiverkosta. Käytä Windows- tai Android-sovellusta, ota kotisilta käyttöön tai kirjoita l",
-  "x-where": "ui/add_device_wizard.dart:993"
+  "x-where": "ui/add_device_wizard.dart:1040"
  },
  "s0ae25246a7": "Searching both on this device''s Wi-Fi and through the home bridge (works away from home too). Tap yours.",
  "@s0ae25246a7": {
   "description": "fi: Etsin sekä tämän laitteen wifistä että kotisillan kautta (toimii myös kodin ulkopuolella). Napauta omaasi.",
-  "x-where": "ui/add_device_wizard.dart:999"
+  "x-where": "ui/add_device_wizard.dart:1046"
  },
  "saa8c9298e3": "Looking on this device''s Wi-Fi. Tap yours.",
  "@saa8c9298e3": {
   "description": "fi: Etsin laitteita tämän laitteen wifistä. Napauta omaasi.",
-  "x-where": "ui/add_device_wizard.dart:1004"
+  "x-where": "ui/add_device_wizard.dart:1051"
  },
  "sf7eb5738cc": "On this network",
  "@sf7eb5738cc": {
   "description": "fi: Tässä verkossa",
-  "x-where": "ui/add_device_wizard.dart:1014"
+  "x-where": "ui/add_device_wizard.dart:1061"
  },
  "sf35976eff1": "Through the home bridge",
  "@sf35976eff1": {
   "description": "fi: Kotisillan kautta",
-  "x-where": "ui/add_device_wizard.dart:1014"
+  "x-where": "ui/add_device_wizard.dart:1061"
  },
  "sda2b4c9721": "Open Wi-Fi settings",
  "@sda2b4c9721": {
   "description": "fi: Avaa wifi-asetukset",
-  "x-where": "ui/add_device_wizard.dart:1035"
+  "x-where": "ui/add_device_wizard.dart:1082"
  },
  "sc93d9cc14b": "Connected – search again",
  "@sc93d9cc14b": {
   "description": "fi: Yhdistin – etsi uudelleen",
-  "x-where": "ui/add_device_wizard.dart:1042"
+  "x-where": "ui/add_device_wizard.dart:1089"
  },
  "s13f0596b74": "Searching… (about 5 seconds)",
  "@s13f0596b74": {
   "description": "fi: Etsitään… (noin 5 sekuntia)",
-  "x-where": "ui/add_device_wizard.dart:1068"
+  "x-where": "ui/add_device_wizard.dart:1115"
  },
  "sa8cf19feed": "on this network and via the home bridge",
  "@sa8cf19feed": {
   "description": "fi: tässä verkossa ja kotisillan kautta",
-  "x-where": "ui/add_device_wizard.dart:1094"
- },
- "s4019a442d9": "on this network",
- "@s4019a442d9": {
-  "description": "fi: tässä verkossa",
-  "x-where": "ui/add_device_wizard.dart:1100"
+  "x-where": "ui/add_device_wizard.dart:1141"
  },
  "sa616ab181e": "Type the address",
  "@sa616ab181e": {
   "description": "fi: Kirjoita osoite itse",
-  "x-where": "ui/add_device_wizard.dart:1140"
+  "x-where": "ui/add_device_wizard.dart:1187"
  },
  "sb439b8abc3": "Or type the address",
  "@sb439b8abc3": {
   "description": "fi: Tai kirjoita osoite itse",
-  "x-where": "ui/add_device_wizard.dart:1149"
+  "x-where": "ui/add_device_wizard.dart:1196"
  },
  "scf487a3699": "Where do I find it?",
  "@scf487a3699": {
   "description": "fi: Mistä löydän sen?",
-  "x-where": "ui/add_device_wizard.dart:1176"
+  "x-where": "ui/add_device_wizard.dart:1223"
  },
  "s9b9b0d01a2": " (optional)",
  "@s9b9b0d01a2": {
   "description": "fi:  (vapaaehtoinen)",
-  "x-where": "ui/add_device_wizard.dart:1198"
+  "x-where": "ui/add_device_wizard.dart:1245"
  },
  "s7acc8096d2": "Sign in and approve",
  "@s7acc8096d2": {
   "description": "fi: Kirjaudu ja hyväksy",
-  "x-where": "ui/add_device_wizard.dart:1225"
+  "x-where": "ui/add_device_wizard.dart:1272"
  },
  "sa2ffc9d3a6": "Open the sign-in page",
  "@sa2ffc9d3a6": {
   "description": "fi: Avaa kirjautumissivu",
-  "x-where": "ui/add_device_wizard.dart:1239"
+  "x-where": "ui/add_device_wizard.dart:1286"
  },
  "s43118959d5": "{p0} s left",
  "@s43118959d5": {
   "description": "fi: Aikaa jäljellä {p0} s",
-  "x-where": "ui/add_device_wizard.dart:1251",
+  "x-where": "ui/add_device_wizard.dart:1298",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15664,52 +15972,52 @@
  "s0a7134d0e3": "Press the button now",
  "@s0a7134d0e3": {
   "description": "fi: Paina painiketta nyt",
-  "x-where": "ui/add_device_wizard.dart:1262"
+  "x-where": "ui/add_device_wizard.dart:1309"
  },
  "s46c87a553f": "Sign in to the camera",
  "@s46c87a553f": {
   "description": "fi: Kirjaudu kameraan",
-  "x-where": "ui/add_device_wizard.dart:1327"
+  "x-where": "ui/add_device_wizard.dart:1378"
  },
  "sf11edd7621": "System password",
  "@sf11edd7621": {
   "description": "fi: Järjestelmän salasana",
-  "x-where": "ui/add_device_wizard.dart:1332"
+  "x-where": "ui/add_device_wizard.dart:1383"
  },
  "se4095d7d95": "Device password",
  "@se4095d7d95": {
   "description": "fi: Laitteen salasana",
-  "x-where": "ui/add_device_wizard.dart:1377"
+  "x-where": "ui/add_device_wizard.dart:1428"
  },
  "s117fa4a840": "Add anyway as an ONVIF/RTSP camera",
  "@s117fa4a840": {
   "description": "fi: Lisää silti ONVIF/RTSP-kamerana",
-  "x-where": "ui/add_device_wizard.dart:1433"
+  "x-where": "ui/add_device_wizard.dart:1484"
  },
  "s8f610a3bb2": "I am away from home",
  "@s8f610a3bb2": {
   "description": "fi: Olen kodin ulkopuolella",
-  "x-where": "ui/add_device_wizard.dart:1449"
+  "x-where": "ui/add_device_wizard.dart:1500"
  },
  "sb629592b4b": "Camera brand",
  "@sb629592b4b": {
   "description": "fi: Kameran merkki",
-  "x-where": "ui/add_device_wizard.dart:1487"
+  "x-where": "ui/add_device_wizard.dart:1538"
  },
  "se3aa0f7164": "RTSP address",
  "@se3aa0f7164": {
   "description": "fi: RTSP-osoite",
-  "x-where": "ui/add_device_wizard.dart:1514"
+  "x-where": "ui/add_device_wizard.dart:1565"
  },
  "s722ac06c6d": "Without the login – the user and password are added automatically.",
  "@s722ac06c6d": {
   "description": "fi: Ilman tunnusta – käyttäjä ja salasana lisätään itse.",
-  "x-where": "ui/add_device_wizard.dart:1516"
+  "x-where": "ui/add_device_wizard.dart:1567"
  },
  "s77ec7b376b": "Found: {p0}",
  "@s77ec7b376b": {
   "description": "fi: Löytyi: {p0}",
-  "x-where": "ui/add_device_wizard.dart:1563",
+  "x-where": "ui/add_device_wizard.dart:1614",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15719,27 +16027,27 @@
  "sac4debdb9c": "Pick what goes on the home view and name them.",
  "@sac4debdb9c": {
   "description": "fi: Valitse mitkä tulevat kotinäkymään ja anna niille nimet (esim. Lämmitys, Ulkovalot).",
-  "x-where": "ui/add_device_wizard.dart:1564"
+  "x-where": "ui/add_device_wizard.dart:1615"
  },
  "sa4c212af58": "Add to place and room",
  "@sa4c212af58": {
   "description": "fi: Lisää paikkaan ja huoneeseen",
-  "x-where": "ui/add_device_wizard.dart:1576"
+  "x-where": "ui/add_device_wizard.dart:1627"
  },
  "s029600085e": "Devices are added to a Molaplan room. Home Assistant areas are not created here automatically.",
  "@s029600085e": {
   "description": "fi: Laitteet lisätään Molaplanin huoneeseen. Home Assistantin alueita ei luoda tänne automaattisesti.",
-  "x-where": "ui/add_device_wizard.dart:1577"
+  "x-where": "ui/add_device_wizard.dart:1628"
  },
  "sfe5661e401": "Select none",
  "@sfe5661e401": {
   "description": "fi: Poista valinnat",
-  "x-where": "ui/add_device_wizard.dart:1647"
+  "x-where": "ui/add_device_wizard.dart:1698"
  },
  "s2618555da0": "Select all ({p0})",
  "@s2618555da0": {
   "description": "fi: Valitse kaikki ({p0})",
-  "x-where": "ui/add_device_wizard.dart:1648",
+  "x-where": "ui/add_device_wizard.dart:1699",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15749,17 +16057,17 @@
  "s86c3f92546": "Also add brightness / power",
  "@s86c3f92546": {
   "description": "fi: Lisää myös kirkkaus / teho",
-  "x-where": "ui/add_device_wizard.dart:1743"
+  "x-where": "ui/add_device_wizard.dart:1794"
  },
  "s91571486e4": "Also show power (W)",
  "@s91571486e4": {
   "description": "fi: Näytä myös teho (W)",
-  "x-where": "ui/add_device_wizard.dart:1748"
+  "x-where": "ui/add_device_wizard.dart:1799"
  },
  "sf86536db42": "Done! {p0} tiles added",
  "@sf86536db42": {
   "description": "fi: Valmis! {p0} ruutua lisätty",
-  "x-where": "ui/add_device_wizard.dart:1762",
+  "x-where": "ui/add_device_wizard.dart:1813",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -15769,22 +16077,22 @@
  "sbfaea66122": "The tiles work at home and away through the cloud – nothing else to do.",
  "@sbfaea66122": {
   "description": "fi: Ruudut toimivat kotona ja kodin ulkopuolella pilven kautta – mitään muuta ei tarvitse tehdä.",
-  "x-where": "ui/add_device_wizard.dart:1769"
+  "x-where": "ui/add_device_wizard.dart:1820"
  },
  "se7c68b3bed": "The tiles work at home and away through the home bridge – nothing else to do.",
  "@se7c68b3bed": {
   "description": "fi: Ruudut toimivat kotona ja kodin ulkopuolella kotisillan kautta – mitään muuta ei tarvitse tehdä.",
-  "x-where": "ui/add_device_wizard.dart:1774"
+  "x-where": "ui/add_device_wizard.dart:1825"
  },
  "sdd0d3eb5bf": "The tiles work on this network. Remote control can use the device’s own cloud service or a reachable remote address. A home bridge is only needed for devices that require local network access; that bridge must stay on at the site.",
  "@sdd0d3eb5bf": {
   "description": "fi: Ruudut toimivat nyt tässä verkossa. Etäohjaus onnistuu laitteen omalla pilvipalvelulla tai etäosoitteella. Kotisilta tar",
-  "x-where": "ui/add_device_wizard.dart:1779"
+  "x-where": "ui/add_device_wizard.dart:1830"
  },
  "s85493f09d6": "Remote access: cloud, address or bridge",
  "@s85493f09d6": {
   "description": "fi: Etäkäyttö: pilvi, osoite tai kotisilta",
-  "x-where": "ui/add_device_wizard.dart:1794"
+  "x-where": "ui/add_device_wizard.dart:1845"
  },
  "s4de5ee4441": "import",
  "@s4de5ee4441": {
@@ -17108,6 +17416,32 @@
  "@s1e02f457b4": {
   "description": "fi: Toimii sovelluksessa tai kotisillan kautta",
   "x-where": "core/http_client.dart:21"
+ },
+ "sce2939b924": "version unknown",
+ "@sce2939b924": {
+  "description": "fi: versio tuntematon",
+  "x-where": "remote/route_blame.dart:63"
+ },
+ "sd4823d1d1b": "older than v0.20.67, reports no version",
+ "@sd4823d1d1b": {
+  "description": "fi: vanhempi kuin v0.20.67, ei ilmoita versiota",
+  "x-where": "remote/route_blame.dart:65"
+ },
+ "sd42e5dc462": "The home bridge {p0}({p1}) is out of date – update it (v{p2} or newer) and try again.",
+ "@sd42e5dc462": {
+  "description": "fi: Kotisilta {p0}({p1}) on vanha versio – päivitä silta (v{p2} tai uudempi) ja yritä uudelleen.",
+  "x-where": "remote/route_blame.dart:73",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   },
+   "p1": {
+    "type": "String"
+   },
+   "p2": {
+    "type": "String"
+   }
+  }
  },
  "s8f2ee89c28": "No data",
  "@s8f2ee89c28": {
@@ -22975,325 +23309,345 @@
   "description": "fi: Midea: laite ei lähettänyt tilatietoa",
   "x-where": "heatpumps/midea_lan.dart:769"
  },
+ "s6e52ec32fd": "Connected to the device (port {p0} is open), but it did not send a readable reply",
+ "@s6e52ec32fd": {
+  "description": "fi: Laitteeseen saatiin yhteys (portti {p0} auki), mutta se ei lähettänyt luettavaa vastausta",
+  "x-where": "heatpumps/mhi_http.dart:193",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s3931034349": "Connected, but sending failed",
+ "@s3931034349": {
+  "description": "fi: Laitteeseen saatiin yhteys, mutta lähetys epäonnistui",
+  "x-where": "heatpumps/mhi_http.dart:224"
+ },
  "s6d21845355": "Find it in your router''s device list or the maker''s app (device info).",
  "@s6d21845355": {
   "description": "fi: Löytyy reitittimen laitelistasta tai valmistajan sovelluksesta (laitteen tiedot).",
-  "x-where": "heatpumps/hp_providers.dart:342"
+  "x-where": "heatpumps/hp_providers.dart:331"
  },
  "s2a9d28aac1": "This unit (V3) needs a per-device token and key. Enter them, or enter your own Midea NetHome Plus account (e-mail and password) and Molaplan fetches them once from the Midea cloud. If the account was rejected, check the details. The token and key never go to Molaplan''s servers.",
  "@s2a9d28aac1": {
   "description": "fi: Tämä laite (V3) tarvitsee laitekohtaisen tokenin ja keyn. Syötä ne, tai syötä oma Midea NetHome Plus -tilisi (sähköposti",
-  "x-where": "heatpumps/hp_providers.dart:352"
+  "x-where": "heatpumps/hp_providers.dart:341"
  },
  "s0fa435dd3b": "Inventor air conditioner (INVmate II, local)",
  "@s0fa435dd3b": {
   "description": "fi: Inventor ilmalämpöpumppu (INVmate II, paikallinen)",
-  "x-where": "heatpumps/hp_providers.dart:353"
+  "x-where": "heatpumps/hp_providers.dart:342"
  },
  "s355759f7fd": "Inventor air conditioners controlled with the INVmate II app (Wi-Fi module EU-OSK105 or similar). The same Midea LAN protocol also works for Midea, Comfee and other Midea-built units. Local, no cloud.",
  "@s355759f7fd": {
   "description": "fi: Inventor-ilmalämpöpumput, joita ohjataan INVmate II -sovelluksella (wifi-moduuli EU-OSK105 tms.). Sama Midea LAN -protok",
-  "x-where": "heatpumps/hp_providers.dart:353"
+  "x-where": "heatpumps/hp_providers.dart:342"
  },
  "sfe4d46ec2d": "The unit''s IP from your router''s device list (often named \"midea_ac_…\"). The search normally finds it by itself.",
  "@sfe4d46ec2d": {
   "description": "fi: Laitteen IP-osoite reitittimen laitelistasta (nimi usein \"midea_ac_…\"). Haku löytää sen yleensä itse.",
-  "x-where": "heatpumps/hp_providers.dart:353"
+  "x-where": "heatpumps/hp_providers.dart:342"
  },
  "s08091212d0": "Newer units (V3) need a per-device token and key. If you do not have them, enter your own Midea NetHome Plus account below and they are fetched once.",
  "@s08091212d0": {
   "description": "fi: Uudemmat laitteet (V3) tarvitsevat laitekohtaisen tokenin ja keyn. Jos et tiedä niitä, kirjoita alle oma Midea NetHome P",
-  "x-where": "heatpumps/hp_providers.dart:368"
+  "x-where": "heatpumps/hp_providers.dart:357"
  },
  "s0866bdcde6": "The token''s partner.",
  "@s0866bdcde6": {
   "description": "fi: Tokenin pari.",
-  "x-where": "heatpumps/hp_providers.dart:378"
+  "x-where": "heatpumps/hp_providers.dart:367"
  },
  "se0474ca270": "A free account in the NetHome Plus app (Midea). Used only to fetch the token and key once; the password is not stored.",
  "@se0474ca270": {
   "description": "fi: Ilmainen tili NetHome Plus -sovelluksessa (Midea). Käytetään vain tokenin ja keyn hakuun kerran; salasanaa ei tallenneta",
-  "x-where": "heatpumps/hp_providers.dart:388"
+  "x-where": "heatpumps/hp_providers.dart:377"
  },
  "sc69d2abc31": "Only to fetch the keys. Not saved in the connection.",
  "@sc69d2abc31": {
   "description": "fi: Vain avainten hakuun. Ei tallennu laitteen asetuksiin.",
-  "x-where": "heatpumps/hp_providers.dart:396"
+  "x-where": "heatpumps/hp_providers.dart:385"
  },
  "scea357a8db": "The unit''s local key (16 characters) is needed – type it, or fill in the Access ID and Secret of your own free Tuya developer project and the key is fetched once. If the key was rejected, check it and the device id. The key never goes to Molaplan''s servers.",
  "@scea357a8db": {
   "description": "fi: Tarvitaan laitteen paikallinen avain (local key, 16 merkkiä) – kirjoita se, tai täytä oman ilmaisen Tuya-kehittäjäprojek",
-  "x-where": "heatpumps/hp_providers.dart:503"
+  "x-where": "heatpumps/hp_providers.dart:492"
  },
  "s1737dca975": "Inventor air conditioner (Inventor Control, local)",
  "@s1737dca975": {
   "description": "fi: Inventor ilmalämpöpumppu (Inventor Control, paikallinen)",
-  "x-where": "heatpumps/hp_providers.dart:504"
+  "x-where": "heatpumps/hp_providers.dart:493"
  },
  "s568208217c": "Inventor air conditioners controlled with the Inventor Control app (e.g. Leon, Legend, Comfort, Supreme, Vero). The app is Tuya-based; control on your home network without the cloud. Needs the unit''s local key once.",
  "@s568208217c": {
   "description": "fi: Inventor-ilmalämpöpumput, joita ohjataan Inventor Control -sovelluksella (malleja mm. Leon, Legend, Comfort, Supreme, Ve",
-  "x-where": "heatpumps/hp_providers.dart:504"
+  "x-where": "heatpumps/hp_providers.dart:493"
  },
  "s0ef75068ac": "The unit''s IP from your router''s device list. The search normally finds it by itself.",
  "@s0ef75068ac": {
   "description": "fi: Laitteen IP-osoite reitittimen laitelistasta. Haku löytää sen yleensä itse.",
-  "x-where": "heatpumps/hp_providers.dart:504"
+  "x-where": "heatpumps/hp_providers.dart:493"
  },
  "s7455130634": "A 16-character key. If you do not have it, fill in your own Tuya developer project below and it is fetched once. The newest Inventor Control units cannot always be linked to the Tuya app – then the key has to be obtained another way (see docs/INVENTOR.md).",
  "@s7455130634": {
   "description": "fi: 16 merkin avain. Jos et tiedä sitä, täytä alla oma Tuya-kehittäjäprojektisi tunnukset, niin se haetaan kerran. Uusimmat ",
-  "x-where": "heatpumps/hp_providers.dart:519"
+  "x-where": "heatpumps/hp_providers.dart:508"
  },
  "s4b053856e0": "Filled in automatically when the unit was found on the network.",
  "@s4b053856e0": {
   "description": "fi: Täytetään automaattisesti, jos laite löytyi verkosta.",
-  "x-where": "heatpumps/hp_providers.dart:529"
+  "x-where": "heatpumps/hp_providers.dart:518"
  },
  "s3761f46313": "3.3, 3.4 or 3.5. If left empty all are tried.",
  "@s3761f46313": {
   "description": "fi: 3.3, 3.4 tai 3.5. Jos jätät tyhjäksi, kokeillaan kaikki.",
-  "x-where": "heatpumps/hp_providers.dart:537"
+  "x-where": "heatpumps/hp_providers.dart:526"
  },
  "s5b0069af62": "Your own free Tuya developer project (iot.tuya.com → Cloud → Create Cloud Project → Devices → Link App Account). Use the Tuya Smart / Smart Life app the unit was added to.",
  "@s5b0069af62": {
   "description": "fi: Oma ilmainen Tuya-kehittäjäprojekti (iot.tuya.com → Cloud → Create Cloud Project → Devices → Link App Account). Sovelluk",
-  "x-where": "heatpumps/hp_providers.dart:546"
+  "x-where": "heatpumps/hp_providers.dart:535"
  },
  "s96dbe019ed": "From the same project page. Not saved.",
  "@s96dbe019ed": {
   "description": "fi: Samalta projektin sivulta. Ei tallennu.",
-  "x-where": "heatpumps/hp_providers.dart:554"
+  "x-where": "heatpumps/hp_providers.dart:543"
  },
  "s1573c32bab": "The project''s data center, usually eu in Europe.",
  "@s1573c32bab": {
   "description": "fi: Projektin data center, Euroopassa yleensä eu.",
-  "x-where": "heatpumps/hp_providers.dart:555"
+  "x-where": "heatpumps/hp_providers.dart:544"
  },
  "s18e2dce10d": "The pump did not answer with the defaults (port 502, Modbus address 1, both Modbus TCP and transparent RTU). Check the converter''s IP and type below the converter''s port, the pump''s Modbus address (DIP switches of the hydraulic module) and mode if they differ. RS-485: A/B to the wired controller''s H1/H2 terminals, 9600 baud, 8 data bits, no parity, 1 stop bit.",
  "@s18e2dce10d": {
   "description": "fi: Pumppu ei vastannut oletusasetuksilla (portti 502, Modbus-osoite 1, sekä Modbus TCP että läpinäkyvä RTU). Tarkista muunt",
-  "x-where": "heatpumps/hp_providers.dart:648"
+  "x-where": "heatpumps/hp_providers.dart:637"
  },
  "s3d0c432194": "Inventor air-to-water heat pump (Modbus RS-485)",
  "@s3d0c432194": {
   "description": "fi: Inventor ilma-vesilämpöpumppu (Modbus RS-485)",
-  "x-where": "heatpumps/hp_providers.dart:649"
+  "x-where": "heatpumps/hp_providers.dart:638"
  },
  "s299d1b40fe": "Inventor air-to-water heat pumps (monoblock series and hydro modules). Control through the RS-485 port (H1/H2) of the pump''s wired controller with a cheap RS-485–Ethernet/Wi-Fi converter: mode, setpoint, hot water, water and outdoor temperature. Local, no cloud.",
  "@s299d1b40fe": {
   "description": "fi: Inventor-ilma-vesilämpöpumput (monoblock-sarjat ja hydromoduulit). Ohjaus pumpun langallisen ohjaimen RS-485-liitännän (",
-  "x-where": "heatpumps/hp_providers.dart:649"
+  "x-where": "heatpumps/hp_providers.dart:638"
  },
  "s158de9d34a": "IP of the RS-485–Modbus converter (e.g. Waveshare, Elfin EW11, USR-TCP232). It cannot be searched – type the address.",
  "@s158de9d34a": {
   "description": "fi: RS-485–Modbus-muuntimen IP-osoite (esim. Waveshare, Elfin EW11, USR-TCP232). Sitä ei löydy haulla – kirjoita osoite.",
-  "x-where": "heatpumps/hp_providers.dart:649"
+  "x-where": "heatpumps/hp_providers.dart:638"
  },
  "sbe411b8e53": "The converter''s Modbus port, usually 502 (some use 8899 or 23).",
  "@sbe411b8e53": {
   "description": "fi: Muuntimen Modbus-portti, yleensä 502 (joillain 8899 tai 23).",
-  "x-where": "heatpumps/hp_providers.dart:664"
+  "x-where": "heatpumps/hp_providers.dart:653"
  },
  "s1f7582a270": "The address set with the DIP switches of the hydraulic module, default 1.",
  "@s1f7582a270": {
   "description": "fi: Sama kuin hydromoduulin DIP-kytkimillä asetettu osoite, oletus 1.",
-  "x-where": "heatpumps/hp_providers.dart:673"
+  "x-where": "heatpumps/hp_providers.dart:662"
  },
  "sa51903d6fa": "Leave empty: both Modbus TCP and transparent RTU are tried. Set the converter to 9600 baud, 8 data bits, no parity, 1 stop bit.",
  "@sa51903d6fa": {
   "description": "fi: Jätä tyhjäksi: kokeillaan sekä Modbus TCP että läpinäkyvä RTU. Muuntimen asetus 9600 baud, 8 databittiä, ei pariteettia,",
-  "x-where": "heatpumps/hp_providers.dart:682"
+  "x-where": "heatpumps/hp_providers.dart:671"
  },
  "s4a91d07711": "Daikin (Wi-Fi, local)",
  "@s4a91d07711": {
   "description": "fi: Daikin (wifi, paikallinen)",
-  "x-where": "heatpumps/hp_providers.dart:723"
+  "x-where": "heatpumps/hp_providers.dart:712"
  },
  "s8e339844a9": "Daikin with a Wi-Fi adapter (BRP069, BRP072C, Airbase). Works without the cloud; found on the network.",
  "@s8e339844a9": {
   "description": "fi: Daikin-ilmalämpöpumppu wifi-ohjaimella (BRP069, BRP072C, Airbase). Toimii ilman pilveä, haetaan verkosta.",
-  "x-where": "heatpumps/hp_providers.dart:723"
+  "x-where": "heatpumps/hp_providers.dart:712"
  },
  "sdb368f83d9": "Newer BRP072C adapters: the 13-digit key is on the adapter sticker. Older ones need none.",
  "@sdb368f83d9": {
   "description": "fi: Uudemmissa BRP072C-ohjaimissa 13-numeroinen avain on ohjaimen tarrassa. Vanhemmat eivät tarvitse sitä.",
-  "x-where": "heatpumps/hp_providers.dart:734"
+  "x-where": "heatpumps/hp_providers.dart:723"
  },
  "s2089a88d1f": "Mitsubishi Heavy (Smart M-Air, local)",
  "@s2089a88d1f": {
   "description": "fi: Mitsubishi Heavy (Smart M-Air, paikallinen)",
-  "x-where": "heatpumps/hp_providers.dart:746"
+  "x-where": "heatpumps/hp_providers.dart:735"
  },
  "se19c918d2d": "MHI heat pump with the WF-RAC Wi-Fi module (Smart M-Air app). Local control, no cloud.",
  "@se19c918d2d": {
   "description": "fi: MHI-ilmalämpöpumppu WF-RAC-wifimoduulilla (Smart M-Air -sovellus). Paikallinen ohjaus ilman pilveä.",
-  "x-where": "heatpumps/hp_providers.dart:746"
+  "x-where": "heatpumps/hp_providers.dart:735"
  },
  "s050c379c67": "Mitsubishi Electric (MELCloud)",
  "@s050c379c67": {
   "description": "fi: Mitsubishi Electric (MELCloud)",
-  "x-where": "heatpumps/hp_providers.dart:758"
+  "x-where": "heatpumps/hp_providers.dart:747"
  },
  "sc24b0de42d": "Air-to-air and Ecodan air-to-water pumps through your MELCloud account, from anywhere.",
  "@sc24b0de42d": {
   "description": "fi: Ilmalämpöpumput ja Ecodan-ilma-vesipumput MELCloud-tilin kautta, mistä tahansa.",
-  "x-where": "heatpumps/hp_providers.dart:758"
+  "x-where": "heatpumps/hp_providers.dart:747"
  },
  "s41d69e699d": "Same as in the MELCloud app.",
  "@s41d69e699d": {
   "description": "fi: Sama kuin MELCloud-sovelluksessa.",
-  "x-where": "heatpumps/hp_providers.dart:768"
+  "x-where": "heatpumps/hp_providers.dart:757"
  },
  "s339fd47e4a": "Toshiba (Home AC Control)",
  "@s339fd47e4a": {
   "description": "fi: Toshiba (Home AC Control)",
-  "x-where": "heatpumps/hp_providers.dart:772"
+  "x-where": "heatpumps/hp_providers.dart:761"
  },
  "sa8405bf705": "Toshiba Wi-Fi heat pumps through your Toshiba Home AC Control account.",
  "@sa8405bf705": {
   "description": "fi: Toshiban wifi-ilmalämpöpumput Toshiba Home AC Control -tilin kautta.",
-  "x-where": "heatpumps/hp_providers.dart:772"
+  "x-where": "heatpumps/hp_providers.dart:761"
  },
  "s703279c03e": "Same as in the Toshiba app.",
  "@s703279c03e": {
   "description": "fi: Sama kuin Toshiba Home AC Control -sovelluksessa.",
-  "x-where": "heatpumps/hp_providers.dart:782"
+  "x-where": "heatpumps/hp_providers.dart:771"
  },
  "sf71a945a1d": "Samsung (SmartThings)",
  "@sf71a945a1d": {
   "description": "fi: Samsung (SmartThings)",
-  "x-where": "heatpumps/hp_providers.dart:786"
+  "x-where": "heatpumps/hp_providers.dart:775"
  },
  "se26b321a29": "Samsung Wi-Fi heat pumps through the official SmartThings API.",
  "@se26b321a29": {
   "description": "fi: Samsungin wifi-ilmalämpöpumput SmartThingsin virallisen rajapinnan kautta.",
-  "x-where": "heatpumps/hp_providers.dart:786"
+  "x-where": "heatpumps/hp_providers.dart:775"
  },
  "s550793ea4a": "Create one at account.smartthings.com/tokens with the Devices scopes. Note: Samsung limits new tokens to 24 hours.",
  "@s550793ea4a": {
   "description": "fi: Luo osoitteessa account.smartthings.com/tokens: valitse \"Devices\" (lue ja ohjaa). Huom: Samsung rajoittaa uudet tunnukse",
-  "x-where": "heatpumps/hp_providers.dart:796"
+  "x-where": "heatpumps/hp_providers.dart:785"
  },
  "sf7aed9c9e0": "Hitachi (airCloud Go)",
  "@sf7aed9c9e0": {
   "description": "fi: Hitachi (airCloud Go)",
-  "x-where": "heatpumps/hp_providers.dart:806"
+  "x-where": "heatpumps/hp_providers.dart:795"
  },
  "se2f1cb488d": "Hitachi heat pumps through your airCloud Go account.",
  "@se2f1cb488d": {
   "description": "fi: Hitachin ilmalämpöpumput airCloud Go -tilin kautta.",
-  "x-where": "heatpumps/hp_providers.dart:806"
+  "x-where": "heatpumps/hp_providers.dart:795"
  },
  "sb33215fa8b": "NIBE (myUplink cloud)",
  "@sb33215fa8b": {
   "description": "fi: NIBE (myUplink-pilvi)",
-  "x-where": "heatpumps/hp_providers.dart:821"
+  "x-where": "heatpumps/hp_providers.dart:810"
  },
  "s2e3665e309": "NIBE ground-source and exhaust-air pumps through the official myUplink API (also CTC, Høiax…).",
  "@s2e3665e309": {
   "description": "fi: NIBE-maalämpö- ja poistoilmapumput myUplinkin virallisen rajapinnan kautta (myös CTC, Høiax…).",
-  "x-where": "heatpumps/hp_providers.dart:821"
+  "x-where": "heatpumps/hp_providers.dart:810"
  },
  "sf2e635afad": "Sign in at dev.myuplink.com → Applications → Create. Copy the Client Identifier.",
  "@sf2e635afad": {
   "description": "fi: Kirjaudu dev.myuplink.com → Applications → Create (Callback URL voi olla esim. https://molaplan.com). Kopioi Client Iden",
-  "x-where": "heatpumps/hp_providers.dart:831"
+  "x-where": "heatpumps/hp_providers.dart:820"
  },
  "s9db9eb22f8": "From the same page.",
  "@s9db9eb22f8": {
   "description": "fi: Samalta sivulta.",
-  "x-where": "heatpumps/hp_providers.dart:838"
+  "x-where": "heatpumps/hp_providers.dart:827"
  },
  "s412987475c": "NIBE S-series (Modbus TCP, local)",
  "@s412987475c": {
   "description": "fi: NIBE S-sarja (Modbus TCP, paikallinen)",
-  "x-where": "heatpumps/hp_providers.dart:841"
+  "x-where": "heatpumps/hp_providers.dart:830"
  },
  "s3fc8f4ce0d": "S1155, S1255, SMO S40… Enable Modbus TCP in the pump menu 7.5.9. No cloud.",
  "@s3fc8f4ce0d": {
   "description": "fi: S1155, S1255, SMO S40… Ota Modbus TCP käyttöön pumpun valikosta 7.5.9. Ei pilveä.",
-  "x-where": "heatpumps/hp_providers.dart:841"
+  "x-where": "heatpumps/hp_providers.dart:830"
  },
  "s9b15cf6f63": "The pump''s IP: menu 3.1.13 (Connections) or your router''s device list.",
  "@s9b15cf6f63": {
   "description": "fi: Pumpun IP-osoite: valikko 3.1.13 (Yhteydet) tai reitittimen laitelista.",
-  "x-where": "heatpumps/hp_providers.dart:841"
+  "x-where": "heatpumps/hp_providers.dart:830"
  },
  "s29ed152759": "NIBE F-series + MODBUS 40 (local)",
  "@s29ed152759": {
   "description": "fi: NIBE F-sarja + MODBUS 40 (paikallinen)",
-  "x-where": "heatpumps/hp_providers.dart:853"
+  "x-where": "heatpumps/hp_providers.dart:842"
  },
  "sa723788d3c": "F-series / SMO with the MODBUS 40 accessory and an RS485→TCP gateway. Verify the registers.",
  "@sa723788d3c": {
   "description": "fi: F1145/F1155/F1255/F750/SMO + MODBUS 40 -lisävaruste ja RS485→TCP-muunnin. Tarkista rekisterit.",
-  "x-where": "heatpumps/hp_providers.dart:853"
+  "x-where": "heatpumps/hp_providers.dart:842"
  },
  "sb001c51087": "IP address of the RS485→Modbus TCP gateway.",
  "@sb001c51087": {
   "description": "fi: RS485→Modbus TCP -muuntimen IP-osoite.",
-  "x-where": "heatpumps/hp_providers.dart:853"
+  "x-where": "heatpumps/hp_providers.dart:842"
  },
  "sde4b0f4525": "Thermia (Modbus TCP, local)",
  "@sde4b0f4525": {
   "description": "fi: Thermia (Modbus TCP, paikallinen)",
-  "x-where": "heatpumps/hp_providers.dart:866"
+  "x-where": "heatpumps/hp_providers.dart:855"
  },
  "s9280f807a6": "Thermia Atlas, Calibra, Diplomat Inverter, Mega (Genesis). Modbus TCP: Settings → BMS.",
  "@s9280f807a6": {
   "description": "fi: Thermia Atlas, Calibra, Diplomat Inverter, Mega (Genesis). Modbus TCP: Asetukset → BMS.",
-  "x-where": "heatpumps/hp_providers.dart:866"
+  "x-where": "heatpumps/hp_providers.dart:855"
  },
  "scab35073e8": "The pump''s IP address (display or router).",
  "@scab35073e8": {
   "description": "fi: Pumpun IP-osoite (näytöltä tai reitittimestä).",
-  "x-where": "heatpumps/hp_providers.dart:866"
+  "x-where": "heatpumps/hp_providers.dart:855"
  },
  "s6ad1f33b9a": "Bosch / Buderus heating (KM200 gateway, local)",
  "@s6ad1f33b9a": {
   "description": "fi: Bosch / Buderus lämmitys (KM200-yhdyskäytävä, paikallinen)",
-  "x-where": "heatpumps/hp_providers.dart:879"
+  "x-where": "heatpumps/hp_providers.dart:868"
  },
  "sd3415a288c": "Boilers and heat pumps with a Logamatic web KM50/KM100/KM200/KM300 gateway (Bosch, Buderus, Junkers, IVT). Local, no cloud, no fees.",
  "@sd3415a288c": {
   "description": "fi: Kaasu-/öljykattilat ja lämpöpumput, joissa on Logamatic web KM50/KM100/KM200/KM300 -yhdyskäytävä (Bosch, Buderus, Junker",
-  "x-where": "heatpumps/hp_providers.dart:879"
+  "x-where": "heatpumps/hp_providers.dart:868"
  },
  "s87ab70204b": "The KM gateway''s IP from your router''s device list (often named \"KM200\" or its serial).",
  "@s87ab70204b": {
   "description": "fi: KM-yhdyskäytävän IP-osoite reitittimen laitelistasta (nimi usein \"KM200\" tai sarjanumero).",
-  "x-where": "heatpumps/hp_providers.dart:879"
+  "x-where": "heatpumps/hp_providers.dart:868"
  },
  "s85e666e6d0": "On the gateway sticker or in the boiler menu: Info → Internet → Login data.",
  "@s85e666e6d0": {
   "description": "fi: Yhdyskäytävän tarrassa tai lämmityslaitteen valikossa: Info → Internet → Kirjautumistiedot.",
-  "x-where": "heatpumps/hp_providers.dart:893"
+  "x-where": "heatpumps/hp_providers.dart:882"
  },
  "s7af1e0507c": "The password you set in the maker''s app (MyDevice, EasyControl or the Buderus app).",
  "@s7af1e0507c": {
   "description": "fi: Salasana, jonka asetit valmistajan sovelluksessa (MyDevice, EasyControl tai Buderus-sovellus).",
-  "x-where": "heatpumps/hp_providers.dart:902"
+  "x-where": "heatpumps/hp_providers.dart:891"
  },
  "s6b99f7c0e5": "Daikin, Mitsubishi, Toshiba, Samsung, Hitachi, NIBE, Thermia, Inventor – or any with an IR remote.",
  "@s6b99f7c0e5": {
   "description": "fi: Daikin, Mitsubishi, Toshiba, Samsung, Hitachi, NIBE, Thermia, Inventor – tai mikä tahansa IR-kaukosäätimellä.",
-  "x-where": "heatpumps/hp_providers.dart:920"
+  "x-where": "heatpumps/hp_providers.dart:909"
+ },
+ "s70498fb840": "This device does not use a user registration.",
+ "@s70498fb840": {
+  "description": "fi: Tämä laite ei käytä käyttäjärekisteröintiä.",
+  "x-where": "heatpumps/hp_model.dart:166"
  },
  "s9622976fd3": "No units found",
  "@s9622976fd3": {
   "description": "fi: Ei laitteita",
-  "x-where": "heatpumps/hp_model.dart:166"
+  "x-where": "heatpumps/hp_model.dart:170"
  },
  "sa93876ac9d": "unit(s)",
  "@sa93876ac9d": {
   "description": "fi: laitetta",
-  "x-where": "heatpumps/hp_model.dart:168"
+  "x-where": "heatpumps/hp_model.dart:172"
  },
  "sf3d77f10b9": "too many requests",
  "@sf3d77f10b9": {
   "description": "fi: liian monta pyyntöä",
-  "x-where": "heatpumps/hp_model.dart:192"
+  "x-where": "heatpumps/hp_model.dart:196"
  },
  "s2c5094f4e4": "Mode \"{p0}\" is not available on this pump",
  "@s2c5094f4e4": {
@@ -23665,20 +24019,25 @@
   "description": "fi: Asetusarvo",
   "x-where": "heatpumps/hp_driver.dart:357"
  },
+ "s0168d5fa0c": "Remove Molaplan''s user from the unit (MHI)",
+ "@s0168d5fa0c": {
+  "description": "fi: Poista Molaplanin käyttäjä laitteesta (MHI)",
+  "x-where": "heatpumps/hp_driver.dart:361"
+ },
  "sc8c47b547a": "Setting key (only \"Other setting\")",
  "@sc8c47b547a": {
   "description": "fi: Asetuksen tunnus (vain \"Muu asetus\")",
-  "x-where": "heatpumps/hp_driver.dart:366"
+  "x-where": "heatpumps/hp_driver.dart:367"
  },
  "s679e5f90c2": "E.g. dhw_set (hot water setpoint) or dhw_power (hot water heating on/off).",
  "@s679e5f90c2": {
   "description": "fi: Esim. dhw_set (käyttöveden lämpötila) tai dhw_power (käyttöveden lämmitys päälle/pois).",
-  "x-where": "heatpumps/hp_driver.dart:366"
+  "x-where": "heatpumps/hp_driver.dart:367"
  },
  "s6478b264c0": "Heat pump \"{p0}\" is no longer in the account",
  "@s6478b264c0": {
   "description": "fi: Lämpöpumppua \"{p0}\" ei löydy enää tililtä",
-  "x-where": "heatpumps/hp_driver.dart:397",
+  "x-where": "heatpumps/hp_driver.dart:398",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -23688,82 +24047,82 @@
  "s4937d259b8": "Setpoint missing",
  "@s4937d259b8": {
   "description": "fi: Asetusarvo puuttuu",
-  "x-where": "heatpumps/hp_driver.dart:453"
+  "x-where": "heatpumps/hp_driver.dart:456"
  },
  "sbd33d78695": "Setting key or value missing",
  "@sbd33d78695": {
   "description": "fi: Asetuksen tunnus tai arvo puuttuu",
-  "x-where": "heatpumps/hp_driver.dart:465"
+  "x-where": "heatpumps/hp_driver.dart:468"
  },
  "s10f42a9a20": "curve offset",
  "@s10f42a9a20": {
   "description": "fi: käyrän siirto",
-  "x-where": "heatpumps/hp_driver.dart:539"
+  "x-where": "heatpumps/hp_driver.dart:542"
  },
  "s3795df7c35": "Hot water setpoint",
  "@s3795df7c35": {
   "description": "fi: Käyttöveden tavoite",
-  "x-where": "heatpumps/hp_driver.dart:556"
+  "x-where": "heatpumps/hp_driver.dart:559"
  },
  "sf5a30e3b51": "Water setpoint",
  "@sf5a30e3b51": {
   "description": "fi: Menoveden tavoite",
-  "x-where": "heatpumps/hp_driver.dart:557"
+  "x-where": "heatpumps/hp_driver.dart:560"
  },
  "s8b6dbf3df6": "Hot water on",
  "@s8b6dbf3df6": {
   "description": "fi: Käyttövesi päällä",
-  "x-where": "heatpumps/hp_driver.dart:580"
+  "x-where": "heatpumps/hp_driver.dart:583"
  },
  "s620c04d73e": "Supply",
  "@s620c04d73e": {
   "description": "fi: Menovesi",
-  "x-where": "heatpumps/hp_driver.dart:599"
+  "x-where": "heatpumps/hp_driver.dart:602"
  },
  "s922f77d2f1": "Return",
  "@s922f77d2f1": {
   "description": "fi: Paluuvesi",
-  "x-where": "heatpumps/hp_driver.dart:600"
+  "x-where": "heatpumps/hp_driver.dart:603"
  },
  "sbfee72daca": "Hot water",
  "@sbfee72daca": {
   "description": "fi: Käyttövesi",
-  "x-where": "heatpumps/hp_driver.dart:601"
+  "x-where": "heatpumps/hp_driver.dart:604"
  },
  "s0be9e35521": "Brine in",
  "@s0be9e35521": {
   "description": "fi: Keruuliuos sisään",
-  "x-where": "heatpumps/hp_driver.dart:602"
+  "x-where": "heatpumps/hp_driver.dart:605"
  },
  "s3a0d796501": "Brine out",
  "@s3a0d796501": {
   "description": "fi: Keruuliuos ulos",
-  "x-where": "heatpumps/hp_driver.dart:603"
+  "x-where": "heatpumps/hp_driver.dart:606"
  },
  "s23bbe9b4ed": "Degree minutes",
  "@s23bbe9b4ed": {
   "description": "fi: Astetminuutit",
-  "x-where": "heatpumps/hp_driver.dart:604"
+  "x-where": "heatpumps/hp_driver.dart:607"
  },
  "s3ca74f3ef8": "Compressor",
  "@s3ca74f3ef8": {
   "description": "fi: Kompressori",
-  "x-where": "heatpumps/hp_driver.dart:605"
+  "x-where": "heatpumps/hp_driver.dart:608"
  },
  "s79f91561d9": "Burner modulation",
  "@s79f91561d9": {
   "description": "fi: Polttimen teho",
-  "x-where": "heatpumps/hp_driver.dart:607"
+  "x-where": "heatpumps/hp_driver.dart:610"
  },
  "s447ce92cd0": "Water flow",
  "@s447ce92cd0": {
   "description": "fi: Vesivirtaus",
-  "x-where": "heatpumps/hp_driver.dart:608"
+  "x-where": "heatpumps/hp_driver.dart:611"
  },
  "s54fd87bce8": "Heating capacity",
  "@s54fd87bce8": {
   "description": "fi: Lämpöteho",
-  "x-where": "heatpumps/hp_driver.dart:609"
+  "x-where": "heatpumps/hp_driver.dart:612"
  },
  "sc272460629": "Enter the gateway password and your own password",
  "@sc272460629": {
@@ -23810,15 +24169,45 @@
   "description": "fi: lämmityspiiriä",
   "x-where": "heatpumps/km200.dart:225"
  },
- "s31ec8d716e": "The unit''s account table is full. Remove an old phone in the Smart M-Air app and try again.",
- "@s31ec8d716e": {
-  "description": "fi: Ilmastointilaitteen käyttäjätaulukko on täynnä. Poista vanha puhelin Smart M-Air -sovelluksesta ja yritä uudelleen.",
-  "x-where": "heatpumps/mhi_wfrac.dart:224"
+ "seb68d6c90c": "The device answered, but the reply could not be read",
+ "@seb68d6c90c": {
+  "description": "fi: Laite vastasi, mutta vastausta ei voitu lukea",
+  "x-where": "heatpumps/mhi_wfrac.dart:270"
+ },
+ "scb0809994d": "The unit did not confirm the removal (result {p0}). Nothing was changed.",
+ "@scb0809994d": {
+  "description": "fi: Laite ei vahvistanut käyttäjän poistoa (tulos {p0}). Mitään ei muutettu.",
+  "x-where": "heatpumps/mhi_wfrac.dart:365",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "scffd7f145d": "Molaplan''s user was removed from the unit.",
+ "@scffd7f145d": {
+  "description": "fi: Molaplanin käyttäjä poistettu laitteesta.",
+  "x-where": "heatpumps/mhi_wfrac.dart:372"
+ },
+ "s24a5209532": "The device answered but did not report an airconId.",
+ "@s24a5209532": {
+  "description": "fi: Laite vastasi, mutta ei ilmoittanut tunnusta (airconId).",
+  "x-where": "heatpumps/mhi_wfrac.dart:382"
  },
  "sbaecc9fbed": "The unit is busy (another app) – try in a minute.",
  "@sbaecc9fbed": {
   "description": "fi: Laite on varattu (toinen sovellus ohjaa) – yritä minuutin päästä.",
-  "x-where": "heatpumps/mhi_wfrac.dart:306"
+  "x-where": "heatpumps/mhi_wfrac.dart:457"
+ },
+ "sa140ef139e": "The unit''s account table is full, so Molaplan can only read the state, not control it. The unit never frees slots itself and never replaces an old one. Free one slot: remove this unit in the Smart M-Air app on a phone you no longer need (each Smart M-Air account can only remove itself; phones sharing one account use one slot in total), then try again. If no slot can be freed (e.g. an old phone is gone), the Wi-Fi module has to be reset and set up again from scratch with the Smart M-Air app: per the manufacturer''s manual the reset button is held for at least 3 seconds (this clears every slot and the Wi-Fi settings). Molaplan uses only one slot per unit from now on.",
+ "@sa140ef139e": {
+  "description": "fi: Ilmastointilaitteen käyttäjätaulukko on täynnä{p0}, joten Molaplan voi vain lukea tilaa, ei säätää. Laite ei vapauta pai",
+  "x-where": "heatpumps/mhi_wfrac.dart:482",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
  },
  "s8a182c3f94": "1 device hidden – not available in the browser",
  "@s8a182c3f94": {
@@ -23893,7 +24282,7 @@
  "sb9964cfb3b": "Power {p0}",
  "@sb9964cfb3b": {
   "description": "fi: Teho {p0}",
-  "x-where": "state/app_state.dart:2328",
+  "x-where": "state/app_state.dart:2679",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -23903,7 +24292,7 @@
  "s08d04d58a9": "Channel {p0}",
  "@s08d04d58a9": {
   "description": "fi: Kanava {p0}",
-  "x-where": "state/app_state.dart:2329",
+  "x-where": "state/app_state.dart:2680",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -24208,12 +24597,12 @@
  "sb662db81d8": "The address looks incomplete. Use four numbers with dots, e.g. 192.168.1.50.",
  "@sb662db81d8": {
   "description": "fi: Osoite näyttää vajaalta. Muoto on neljä numeroa pisteillä, esim. 192.168.1.50.",
-  "x-where": "devices/provider.dart:469"
+  "x-where": "devices/provider.dart:508"
  },
  "s738ecfe2bc": " Did you mean {p0}?",
  "@s738ecfe2bc": {
   "description": "fi:  Tarkoititko {p0}?",
-  "x-where": "devices/provider.dart:475",
+  "x-where": "devices/provider.dart:514",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -24223,7 +24612,7 @@
  "s06e738bf27": "This is not a home network address (they usually start with 192.168.).{p0}",
  "@s06e738bf27": {
   "description": "fi: Tämä ei ole kotiverkon osoite (kotiverkon osoitteet alkavat yleensä 192.168.).{p0}",
-  "x-where": "devices/provider.dart:476",
+  "x-where": "devices/provider.dart:515",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -24233,7 +24622,7 @@
  "sbae99909c4": "Note: this device is on {p0}.x – the device may be on another Wi-Fi.",
  "@sbae99909c4": {
   "description": "fi: Huom: tämä laite on verkossa {p0}.x – laite ei ehkä ole samassa wifissä.",
-  "x-where": "devices/provider.dart:483",
+  "x-where": "devices/provider.dart:522",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -25804,47 +26193,47 @@
  "s5a212ded88": "Glass",
  "@s5a212ded88": {
   "description": "fi: Lasi",
-  "x-where": "dashboard/dash_style.dart:56"
+  "x-where": "dashboard/dash_style.dart:129"
  },
  "se27aea3679": "Accent",
  "@se27aea3679": {
   "description": "fi: Korostettu",
-  "x-where": "dashboard/dash_style.dart:57"
+  "x-where": "dashboard/dash_style.dart:130"
  },
  "s497121dfc1": "Outline",
  "@s497121dfc1": {
   "description": "fi: Reunaviiva",
-  "x-where": "dashboard/dash_style.dart:58"
+  "x-where": "dashboard/dash_style.dart:131"
  },
  "sc9d198aa37": "Flat",
  "@sc9d198aa37": {
   "description": "fi: Tasainen",
-  "x-where": "dashboard/dash_style.dart:59"
+  "x-where": "dashboard/dash_style.dart:132"
  },
  "s1c17451189": "Centered",
  "@s1c17451189": {
   "description": "fi: Keskitetty",
-  "x-where": "dashboard/dash_style.dart:63"
+  "x-where": "dashboard/dash_style.dart:136"
  },
  "s77332c81f1": "Spread out",
  "@s77332c81f1": {
   "description": "fi: Tasaa väleillä",
-  "x-where": "dashboard/dash_style.dart:65"
+  "x-where": "dashboard/dash_style.dart:138"
  },
  "s7232b807c9": "Gradient",
  "@s7232b807c9": {
   "description": "fi: Liukuväri",
-  "x-where": "dashboard/dash_style.dart:71"
+  "x-where": "dashboard/dash_style.dart:144"
  },
  "s80e6b07e6b": "None",
  "@s80e6b07e6b": {
   "description": "fi: Ei taustaa",
-  "x-where": "dashboard/dash_style.dart:72"
+  "x-where": "dashboard/dash_style.dart:145"
  },
  "s17f2bb6261": "Palette",
  "@s17f2bb6261": {
   "description": "fi: Paletin tausta",
-  "x-where": "dashboard/dash_style.dart:73"
+  "x-where": "dashboard/dash_style.dart:146"
  },
  "s8f1ef59761": "Weather (set your home location)",
  "@s8f1ef59761": {

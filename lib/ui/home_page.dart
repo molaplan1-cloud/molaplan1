@@ -26,6 +26,7 @@ import '../state/remote_state.dart' show OwnBridge;
 import 'account_nudge.dart';
 import 'add_sheet.dart';
 import 'app_scope.dart';
+import 'place_status.dart';
 import 'heating_view.dart';
 import 'remote_pages.dart';
 import 'connections_page.dart';
@@ -1046,19 +1047,17 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     // R771 (t368u): a place line and a bridge line are different things: "Paikka: huoneet · laitteet ·
     // kotisilta" and "Silta → paikka".
     String placeSummary(PlaceConfig p) {
-      final bridge = st.ownBridges.where((b) => b.home == p.bridgeHome).firstOrNull;
-      final bridgeText = p.bridgeHome == null
-          ? tx(context, 'ei kotisiltaa', 'no home bridge')
-          : bridge == null
-              ? tx(context, 'kotisilta liitetty', 'home bridge linked')
-              : '${tx(context, 'kotisilta', 'home bridge')} ${bridge.name}';
+      // MPL-34: the bridge line says where the bridge is; devices are counted by live route.
+      final bridgeText = bridgeWhereText(context, st, p, inline: true);
+      final routes = routeCountsText(context, st, p);
       // A saved bridgeHome on a device is only the fallback for when the LAN is unreachable.
       // The place line names the assigned home bridge; it must not say devices are "through
       // the bridge" just because that fallback is configured.
       return '${st.placeName(p)}: '
           '${placeRooms(p).length} ${tx(context, 'huonetta', 'rooms')} · '
           '${placeDeviceCount(p)} ${tx(context, 'laitetta', 'devices')} · '
-          '$bridgeText';
+          '$bridgeText'
+          '${routes.isEmpty ? '' : '\n  $routes'}';
     }
     String bridgeSummary(OwnBridge b) {
       final places = st.placesOfBridge(b.home);
@@ -1109,6 +1108,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
               ],
             ),
           ),
+          if (!compact)
+            const Padding(
+              padding: EdgeInsets.fromLTRB(12, 0, 12, 4),
+              child: WhereAmIBanner(dense: true),
+            ),
           if (!compact) Padding(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
             child: Text(
@@ -1144,6 +1148,18 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       leading: const Icon(Icons.home_work_outlined),
                       title: compact ? null : Text(st.placeName(p), overflow: TextOverflow.ellipsis),
+                      subtitle: compact
+                          ? null
+                          : Text(
+                              [
+                                if (st.currentPlace?.id == p.id) tx(context, 'Olet täällä', 'You are here'),
+                                if (p.bridgeHome != null) bridgeWhereText(context, st, p),
+                              ].join(' · '),
+                              key: ValueKey('place-bridge-${p.id}'),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
                       trailing: compact ? null : Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -1159,6 +1175,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                       key: ValueKey('nav-place-menu-${p.id}'),
                       tooltip: tx(context, 'Valikko', 'Menu'),
                       onSelected: (v) {
+                        if (v == 'status') {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => PlaceStatusPage(placeId: p.id)),
+                          );
+                        }
                         if (v == 'add-devices') {
                           setState(() => _viewFilter = 'place:${p.id}');
                           _addDevice();
@@ -1170,6 +1192,11 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                         if (v == 'delete') _deletePlace(p);
                       },
                       itemBuilder: (_) => [
+                        PopupMenuItem(
+                          key: ValueKey('place-status-${p.id}'),
+                          value: 'status',
+                          child: Text(tx(context, 'Paikan tila ja laitteet…', 'Place status and devices…')),
+                        ),
                         PopupMenuItem(
                           key: ValueKey('add-devices-place-${p.id}'),
                           value: 'add-devices',

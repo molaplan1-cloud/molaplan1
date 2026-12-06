@@ -863,22 +863,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s050f388323 => 'Laitteen kortti';
 
   @override
-  String get sb58196ac96 => 'ei kotisiltaa';
-
-  @override
-  String get s2d48871069 => 'kotisilta liitetty';
-
-  @override
-  String get s523188ecd8 => 'kotisilta';
-
-  @override
   String get sc52d434ee0 => 'huonetta';
 
   @override
   String get s23baecde5b => 'laitetta';
-
-  @override
-  String get s9c1d839470 => 'sillan kautta';
 
   @override
   String get s8ba049e95d => 'ei paikkaa';
@@ -896,7 +884,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s752fce05a3 => 'Kaikki paikat';
 
   @override
+  String get s6c6f7f82d9 => 'Olet täällä';
+
+  @override
   String get s4629a1695c => 'Valikko';
+
+  @override
+  String get s0cafc42d3f => 'Paikan tila ja laitteet…';
 
   @override
   String get se6271a13a5 => 'Lisää laitteita tähän paikkaan';
@@ -1662,6 +1656,37 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s6659f500d5 => 'Avaa koko Molaplan';
+
+  @override
+  String get sb541f903b8 => 'Lähiverkossa';
+
+  @override
+  String get s4fca2cec44 => 'Kotisillan kautta (etänä)';
+
+  @override
+  String s692dc52a33(String p0) {
+    return 'Kotisillan $p0 kautta (etänä)';
+  }
+
+  @override
+  String get s6cbec9e8f6 => 'Pilvi';
+
+  @override
+  String get s1f8cf57b2c => 'Ei yhteyttä';
+
+  @override
+  String get sfe043d712c => 'Suora yhteys (lähiverkko)';
+
+  @override
+  String get s0a0c1cf4ed => 'Kotisillan kautta';
+
+  @override
+  String s1aa85b575d(String p0) {
+    return 'Kotisillan $p0 kautta';
+  }
+
+  @override
+  String get s3ad52b09d2 => 'Kotisilta';
 
   @override
   String get s3ac2079668 => 'Kaikki';
@@ -3352,6 +3377,146 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sb86dc1b7bf => 'Kokeile';
 
   @override
+  String s1426d504f5(String p0) {
+    return 'Olet nyt: $p0 (lähiverkko)';
+  }
+
+  @override
+  String get s637d7a6159 => 'Selain ohjaa kaikkia paikkoja etänä';
+
+  @override
+  String get s0aecaea00a =>
+      'Sijainti ei varma – useampi paikka näyttää samalta verkolta';
+
+  @override
+  String get sc8ad5d544b => 'Tarkistetaan, missä verkossa olet…';
+
+  @override
+  String get se9ccd71dd8 => 'Et ole minkään paikan lähiverkossa';
+
+  @override
+  String get s523188ecd8 => 'kotisilta';
+
+  @override
+  String s08ed2bae0d(String p0) {
+    return 'kotisilta $p0';
+  }
+
+  @override
+  String sa4603df092(String p0) {
+    return 'Kotisilta $p0';
+  }
+
+  @override
+  String get sb58196ac96 => 'ei kotisiltaa';
+
+  @override
+  String get s4019a442d9 => 'tässä verkossa';
+
+  @override
+  String get s8198756966 => 'toisessa paikassa';
+
+  @override
+  String get s40d85b5c13 => 'sijainti ei tiedossa';
+
+  @override
+  String get sc0037abc06 => 'lähiverkossa';
+
+  @override
+  String get s01ce0d25bf => 'kotisillan kautta';
+
+  @override
+  String get s3166c0583a => 'pilvessä';
+
+  @override
+  String get sf71af783e6 => 'ei yhteyttä';
+
+  @override
+  String get s294ed6ade0 => 'Lisää ensin toinen paikka.';
+
+  @override
+  String get s0c44fa7453 => 'Siirrä toiseen paikkaan';
+
+  @override
+  String get s9426ee079a =>
+      'Laite ja sen kortit siirtyvät. Etäyhteys käyttää sen jälkeen uuden paikan kotisiltaa (jos sillä on sellainen).';
+
+  @override
+  String get s8d735aad28 => 'Mihin huoneeseen?';
+
+  @override
+  String sc8053e4f06(String p0, String p1) {
+    return 'Siirretty paikkaan $p0 ($p1 korttia)';
+  }
+
+  @override
+  String get s4d7804dc1d => 'paikan laitteet vastaavat suoraan';
+
+  @override
+  String get sd876c5e1a3 => 'tallennettu verkko (reititin) täsmää';
+
+  @override
+  String get sa2d62756c9 => 'osoitealue täsmää';
+
+  @override
+  String get s8f7bbfd1c3 => 'tämä laite on paikan kotisilta';
+
+  @override
+  String get se70fbd7f41 => 'useampi paikka täsmää';
+
+  @override
+  String get sb0a345d81e => 'selain ei näe lähiverkkoa';
+
+  @override
+  String get s5a9ab9984a => 'mikään tallennettu verkko ei täsmää';
+
+  @override
+  String get sa122f7609e => 'verkkoa tarkistetaan';
+
+  @override
+  String get s241d1940da => 'Tässä paikassa ei ole vielä laitteita.';
+
+  @override
+  String get s7529a27e1d => 'Siirrä toiseen paikkaan…';
+
+  @override
+  String get sa88977641d => 'Tunnistus';
+
+  @override
+  String get s323dd45ea2 => 'Paikan tallennettu verkko';
+
+  @override
+  String get sfff1104dc0 => 'reititin';
+
+  @override
+  String get s9669a07c88 => 'Tämän laitteen verkko';
+
+  @override
+  String get sfbc99bfe41 =>
+      'Paikka oppii verkkonsa itse, kun sen laite vastaa suoraan. Voit myös merkitä nykyisen verkon tälle paikalle.';
+
+  @override
+  String get s89588f83d2 => 'Olen nyt tässä paikassa – muista verkko';
+
+  @override
+  String get s696ddb08f6 => 'Unohda tallennettu verkko';
+
+  @override
+  String get s132b0b8c61 =>
+      'Laitteita ohjataan, kun olet paikan lähiverkossa (tai pilven kautta).';
+
+  @override
+  String get scd98e43229 =>
+      'Olet samassa verkossa: laitteita ohjataan suoraan, silta on vain varalla.';
+
+  @override
+  String get sb14a8a63fa =>
+      'Tämän paikan laitteet ohjataan etänä kotisillan kautta.';
+
+  @override
+  String get s28b96c0e67 => 'Selviää, kun laite vastaa.';
+
+  @override
   String get s2ad22696ca => 'Kieli';
 
   @override
@@ -3871,12 +4036,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s240e177b63 => 'Siirrä huoneeseen/alueelle';
 
   @override
-  String get s5b1d3bce4d => 'Kotisillan kautta';
-
-  @override
-  String get s3ad52b09d2 => 'Kotisilta';
-
-  @override
   String get se38a9bb2ed => 'Viimeksi';
 
   @override
@@ -4236,9 +4395,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String s9cf8aec76a(String p0) {
     return 'Tieto $p0 vanha';
   }
-
-  @override
-  String get s1f8cf57b2c => 'Ei yhteyttä';
 
   @override
   String s84819cca05(String p0) {
@@ -7873,9 +8029,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s938e71a95c => 'Luo uusi paikka';
 
   @override
-  String get s8d735aad28 => 'Mihin huoneeseen?';
-
-  @override
   String get s61151fb9b9 => 'Luo uusi huone';
 
   @override
@@ -8356,8 +8509,29 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s2adc3a77ed => 'Valitse yhteystyyppi';
 
   @override
+  String get s8c292ab8fd => 'olet täällä';
+
+  @override
+  String get sdcac116f68 => 'Ei paikkaa';
+
+  @override
+  String s1326842771(String p0) {
+    return 'Valittu $p0';
+  }
+
+  @override
+  String get s3076c8175a => 'Valitse';
+
+  @override
   String get sc6d89693a5 =>
       'Ei yhteyksiä vielä. Lisää laite tai palvelu, esim. IV-kone (Modbus), Home Assistant tai kamera.';
+
+  @override
+  String get sade8753e68 => 'Poistetaanko Molaplanin käyttäjä laitteesta?';
+
+  @override
+  String get sf130a5695a =>
+      'Vain Molaplanin oma käyttäjä poistetaan ja yksi paikka vapautuu. Smart M-Air -sovelluksen puhelimia ei poisteta. Poiston jälkeen Molaplan ei voi säätää laitetta (vain lukea), kunnes se rekisteröityy uudelleen ensimmäisellä säädöllä.';
 
   @override
   String get s07c82cb0af => 'Pakollinen kenttä';
@@ -8396,6 +8570,9 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sf1ffb49d9c => 'Tuo pumpun rekisterilista (CSV)';
+
+  @override
+  String get s48ab7baef8 => 'Poista Molaplanin käyttäjä laitteesta';
 
   @override
   String get s09737988fd => 'Yhteys toimii!';
@@ -9486,6 +9663,15 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tarkista että kotona oleva kotisilta (tabletti tai PC) on päällä, Molaplan on auki ja sillä on netti.';
 
   @override
+  String get s196dc905cd =>
+      'Laitteeseen saatiin yhteys, mutta vastausta ei voitu lukea';
+
+  @override
+  String s58e1cd95ac(String p0) {
+    return 'Yhteys $p0-laitteeseen avautui, mutta vastaus puuttui tai oli odottamaton. Yritä uudelleen. Tarkempi syy näkyy teknisissä tiedoissa.';
+  }
+
+  @override
   String get se11f9b5084 => 'Laitteeseen ei saatu yhteyttä';
 
   @override
@@ -9624,9 +9810,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sa8cf19feed => 'tässä verkossa ja kotisillan kautta';
-
-  @override
-  String get s4019a442d9 => 'tässä verkossa';
 
   @override
   String get sa616ab181e => 'Kirjoita osoite itse';
@@ -10565,6 +10748,17 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s1e02f457b4 => 'Toimii sovelluksessa tai kotisillan kautta';
+
+  @override
+  String get sce2939b924 => 'versio tuntematon';
+
+  @override
+  String get sd4823d1d1b => 'vanhempi kuin v0.20.67, ei ilmoita versiota';
+
+  @override
+  String sd42e5dc462(String p0, String p1, String p2) {
+    return 'Kotisilta $p0($p1) on vanha versio – päivitä silta (v$p2 tai uudempi) ja yritä uudelleen.';
+  }
 
   @override
   String get s8f2ee89c28 => 'Ei tietoa';
@@ -14114,6 +14308,15 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s01f1dab4e3 => 'Midea: laite ei lähettänyt tilatietoa';
 
   @override
+  String s6e52ec32fd(String p0) {
+    return 'Laitteeseen saatiin yhteys (portti $p0 auki), mutta se ei lähettänyt luettavaa vastausta';
+  }
+
+  @override
+  String get s3931034349 =>
+      'Laitteeseen saatiin yhteys, mutta lähetys epäonnistui';
+
+  @override
   String get s6d21845355 =>
       'Löytyy reitittimen laitelistasta tai valmistajan sovelluksesta (laitteen tiedot).';
 
@@ -14337,6 +14540,9 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get s6b99f7c0e5 =>
       'Daikin, Mitsubishi, Toshiba, Samsung, Hitachi, NIBE, Thermia, Inventor – tai mikä tahansa IR-kaukosäätimellä.';
+
+  @override
+  String get s70498fb840 => 'Tämä laite ei käytä käyttäjärekisteröintiä.';
 
   @override
   String get s9622976fd3 => 'Ei laitteita';
@@ -14590,6 +14796,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sba2eb6d9b9 => 'Asetusarvo';
 
   @override
+  String get s0168d5fa0c => 'Poista Molaplanin käyttäjä laitteesta (MHI)';
+
+  @override
   String get sc8c47b547a => 'Asetuksen tunnus (vain \"Muu asetus\")';
 
   @override
@@ -14678,12 +14887,28 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s4159d585e2 => 'lämmityspiiriä';
 
   @override
-  String get s31ec8d716e =>
-      'Ilmastointilaitteen käyttäjätaulukko on täynnä. Poista vanha puhelin Smart M-Air -sovelluksesta ja yritä uudelleen.';
+  String get seb68d6c90c => 'Laite vastasi, mutta vastausta ei voitu lukea';
+
+  @override
+  String scb0809994d(String p0) {
+    return 'Laite ei vahvistanut käyttäjän poistoa (tulos $p0). Mitään ei muutettu.';
+  }
+
+  @override
+  String get scffd7f145d => 'Molaplanin käyttäjä poistettu laitteesta.';
+
+  @override
+  String get s24a5209532 =>
+      'Laite vastasi, mutta ei ilmoittanut tunnusta (airconId).';
 
   @override
   String get sbaecc9fbed =>
       'Laite on varattu (toinen sovellus ohjaa) – yritä minuutin päästä.';
+
+  @override
+  String sa140ef139e(String p0) {
+    return 'Ilmastointilaitteen käyttäjätaulukko on täynnä$p0, joten Molaplan voi vain lukea tilaa, ei säätää. Laite ei vapauta paikkoja itse eikä korvaa vanhaa uudella. Vapauta yksi paikka: poista tämä ilmastointilaite Smart M-Air -sovelluksesta puhelimessa, jota et enää tarvitse (jokainen Smart M-Air -tili voi poistaa vain itsensä; samaa tiliä käyttävät puhelimet vievät yhteensä yhden paikan), ja yritä sitten uudelleen. Jos paikkaa ei saa vapautettua (esim. vanha puhelin on poissa käytöstä), laitteen WLAN-moduuli pitää nollata ja ottaa käyttöön alusta Smart M-Air -sovelluksella: valmistajan ohjeen mukaan nollauspainiketta pidetään pohjassa vähintään 3 sekuntia (tämä poistaa kaikki paikat ja Wi-Fi-asetukset). Molaplan käyttää jatkossa vain yhtä paikkaa per laite.';
+  }
 
   @override
   String get s8a182c3f94 => '1 laite piilotettu – ei käytettävissä selaimessa';

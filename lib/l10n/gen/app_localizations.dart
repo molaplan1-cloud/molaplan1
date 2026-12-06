@@ -1658,24 +1658,6 @@ abstract class AppLocalizations {
   /// **'Device card'**
   String get s050f388323;
 
-  /// fi: ei kotisiltaa
-  ///
-  /// In en, this message translates to:
-  /// **'no home bridge'**
-  String get sb58196ac96;
-
-  /// fi: kotisilta liitetty
-  ///
-  /// In en, this message translates to:
-  /// **'home bridge linked'**
-  String get s2d48871069;
-
-  /// fi: kotisilta
-  ///
-  /// In en, this message translates to:
-  /// **'home bridge'**
-  String get s523188ecd8;
-
   /// fi: huonetta
   ///
   /// In en, this message translates to:
@@ -1687,12 +1669,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'devices'**
   String get s23baecde5b;
-
-  /// fi: sillan kautta
-  ///
-  /// In en, this message translates to:
-  /// **'through the bridge'**
-  String get s9c1d839470;
 
   /// fi: ei paikkaa
   ///
@@ -1724,11 +1700,23 @@ abstract class AppLocalizations {
   /// **'All places'**
   String get s752fce05a3;
 
+  /// fi: Olet täällä
+  ///
+  /// In en, this message translates to:
+  /// **'You are here'**
+  String get s6c6f7f82d9;
+
   /// fi: Valikko
   ///
   /// In en, this message translates to:
   /// **'Menu'**
   String get s4629a1695c;
+
+  /// fi: Paikan tila ja laitteet…
+  ///
+  /// In en, this message translates to:
+  /// **'Place status and devices…'**
+  String get s0cafc42d3f;
 
   /// fi: Lisää laitteita tähän paikkaan
   ///
@@ -3127,6 +3115,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open full Molaplan'**
   String get s6659f500d5;
+
+  /// fi: Lähiverkossa
+  ///
+  /// In en, this message translates to:
+  /// **'On the local network'**
+  String get sb541f903b8;
+
+  /// fi: Kotisillan kautta (etänä)
+  ///
+  /// In en, this message translates to:
+  /// **'Via the home bridge (remote)'**
+  String get s4fca2cec44;
+
+  /// fi: Kotisillan {p0} kautta (etänä)
+  ///
+  /// In en, this message translates to:
+  /// **'Via the {p0} home bridge (remote)'**
+  String s692dc52a33(String p0);
+
+  /// fi: Pilvi
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud'**
+  String get s6cbec9e8f6;
+
+  /// fi: Ei yhteyttä
+  ///
+  /// In en, this message translates to:
+  /// **'No connection'**
+  String get s1f8cf57b2c;
+
+  /// fi: Suora yhteys (lähiverkko)
+  ///
+  /// In en, this message translates to:
+  /// **'Direct connection (local network)'**
+  String get sfe043d712c;
+
+  /// fi: Kotisillan kautta
+  ///
+  /// In en, this message translates to:
+  /// **'Via the home bridge'**
+  String get s0a0c1cf4ed;
+
+  /// fi: Kotisillan {p0} kautta
+  ///
+  /// In en, this message translates to:
+  /// **'Via the {p0} home bridge'**
+  String s1aa85b575d(String p0);
+
+  /// fi: Kotisilta
+  ///
+  /// In en, this message translates to:
+  /// **'Bridge'**
+  String get s3ad52b09d2;
 
   /// fi: Kaikki
   ///
@@ -6146,6 +6188,258 @@ abstract class AppLocalizations {
   /// **'Test'**
   String get sb86dc1b7bf;
 
+  /// fi: Olet nyt: {p0} (lähiverkko)
+  ///
+  /// In en, this message translates to:
+  /// **'You are at: {p0} (local network)'**
+  String s1426d504f5(String p0);
+
+  /// fi: Selain ohjaa kaikkia paikkoja etänä
+  ///
+  /// In en, this message translates to:
+  /// **'The browser controls every place remotely'**
+  String get s637d7a6159;
+
+  /// fi: Sijainti ei varma – useampi paikka näyttää samalta verkolta
+  ///
+  /// In en, this message translates to:
+  /// **'Location unsure – several places look like the same network'**
+  String get s0aecaea00a;
+
+  /// fi: Tarkistetaan, missä verkossa olet…
+  ///
+  /// In en, this message translates to:
+  /// **'Checking which network you are on…'**
+  String get sc8ad5d544b;
+
+  /// fi: Et ole minkään paikan lähiverkossa
+  ///
+  /// In en, this message translates to:
+  /// **'You are not on any place’s local network'**
+  String get se9ccd71dd8;
+
+  /// fi: kotisilta
+  ///
+  /// In en, this message translates to:
+  /// **'home bridge'**
+  String get s523188ecd8;
+
+  /// fi: kotisilta {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'home bridge {p0}'**
+  String s08ed2bae0d(String p0);
+
+  /// fi: Kotisilta {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Home bridge {p0}'**
+  String sa4603df092(String p0);
+
+  /// fi: ei kotisiltaa
+  ///
+  /// In en, this message translates to:
+  /// **'no home bridge'**
+  String get sb58196ac96;
+
+  /// fi: tässä verkossa
+  ///
+  /// In en, this message translates to:
+  /// **'on this network'**
+  String get s4019a442d9;
+
+  /// fi: toisessa paikassa
+  ///
+  /// In en, this message translates to:
+  /// **'in another place'**
+  String get s8198756966;
+
+  /// fi: sijainti ei tiedossa
+  ///
+  /// In en, this message translates to:
+  /// **'location unknown'**
+  String get s40d85b5c13;
+
+  /// fi: lähiverkossa
+  ///
+  /// In en, this message translates to:
+  /// **'local'**
+  String get sc0037abc06;
+
+  /// fi: kotisillan kautta
+  ///
+  /// In en, this message translates to:
+  /// **'via bridge'**
+  String get s01ce0d25bf;
+
+  /// fi: pilvessä
+  ///
+  /// In en, this message translates to:
+  /// **'cloud'**
+  String get s3166c0583a;
+
+  /// fi: ei yhteyttä
+  ///
+  /// In en, this message translates to:
+  /// **'no connection'**
+  String get sf71af783e6;
+
+  /// fi: Lisää ensin toinen paikka.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another place first.'**
+  String get s294ed6ade0;
+
+  /// fi: Siirrä toiseen paikkaan
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another place'**
+  String get s0c44fa7453;
+
+  /// fi: Laite ja sen kortit siirtyvät. Etäyhteys käyttää sen jälkeen uuden paikan kotisiltaa (jos sillä on sellainen).
+  ///
+  /// In en, this message translates to:
+  /// **'The device and its cards move. Remote access then uses the new place’s home bridge (if it has one).'**
+  String get s9426ee079a;
+
+  /// fi: Mihin huoneeseen?
+  ///
+  /// In en, this message translates to:
+  /// **'Which room?'**
+  String get s8d735aad28;
+
+  /// fi: Siirretty paikkaan {p0} ({p1} korttia)
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {p0} ({p1} cards)'**
+  String sc8053e4f06(String p0, String p1);
+
+  /// fi: paikan laitteet vastaavat suoraan
+  ///
+  /// In en, this message translates to:
+  /// **'the place’s devices answer directly'**
+  String get s4d7804dc1d;
+
+  /// fi: tallennettu verkko (reititin) täsmää
+  ///
+  /// In en, this message translates to:
+  /// **'saved network (router) matches'**
+  String get sd876c5e1a3;
+
+  /// fi: osoitealue täsmää
+  ///
+  /// In en, this message translates to:
+  /// **'address range matches'**
+  String get sa2d62756c9;
+
+  /// fi: tämä laite on paikan kotisilta
+  ///
+  /// In en, this message translates to:
+  /// **'this device is the place’s home bridge'**
+  String get s8f7bbfd1c3;
+
+  /// fi: useampi paikka täsmää
+  ///
+  /// In en, this message translates to:
+  /// **'several places match'**
+  String get se70fbd7f41;
+
+  /// fi: selain ei näe lähiverkkoa
+  ///
+  /// In en, this message translates to:
+  /// **'the browser cannot see the local network'**
+  String get sb0a345d81e;
+
+  /// fi: mikään tallennettu verkko ei täsmää
+  ///
+  /// In en, this message translates to:
+  /// **'no saved network matches'**
+  String get s5a9ab9984a;
+
+  /// fi: verkkoa tarkistetaan
+  ///
+  /// In en, this message translates to:
+  /// **'checking the network'**
+  String get sa122f7609e;
+
+  /// fi: Tässä paikassa ei ole vielä laitteita.
+  ///
+  /// In en, this message translates to:
+  /// **'No devices in this place yet.'**
+  String get s241d1940da;
+
+  /// fi: Siirrä toiseen paikkaan…
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another place…'**
+  String get s7529a27e1d;
+
+  /// fi: Tunnistus
+  ///
+  /// In en, this message translates to:
+  /// **'Detection'**
+  String get sa88977641d;
+
+  /// fi: Paikan tallennettu verkko
+  ///
+  /// In en, this message translates to:
+  /// **'Place’s saved network'**
+  String get s323dd45ea2;
+
+  /// fi: reititin
+  ///
+  /// In en, this message translates to:
+  /// **'router'**
+  String get sfff1104dc0;
+
+  /// fi: Tämän laitteen verkko
+  ///
+  /// In en, this message translates to:
+  /// **'This device’s network'**
+  String get s9669a07c88;
+
+  /// fi: Paikka oppii verkkonsa itse, kun sen laite vastaa suoraan. Voit myös merkitä nykyisen verkon tälle paikalle.
+  ///
+  /// In en, this message translates to:
+  /// **'A place learns its network when one of its devices answers directly. You can also mark the current network for this place.'**
+  String get sfbc99bfe41;
+
+  /// fi: Olen nyt tässä paikassa – muista verkko
+  ///
+  /// In en, this message translates to:
+  /// **'I am at this place now – remember network'**
+  String get s89588f83d2;
+
+  /// fi: Unohda tallennettu verkko
+  ///
+  /// In en, this message translates to:
+  /// **'Forget saved network'**
+  String get s696ddb08f6;
+
+  /// fi: Laitteita ohjataan, kun olet paikan lähiverkossa (tai pilven kautta).
+  ///
+  /// In en, this message translates to:
+  /// **'Devices are controlled on the place’s local network (or via the cloud).'**
+  String get s132b0b8c61;
+
+  /// fi: Olet samassa verkossa: laitteita ohjataan suoraan, silta on vain varalla.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the same network: devices are controlled directly, the bridge is only a fallback.'**
+  String get scd98e43229;
+
+  /// fi: Tämän paikan laitteet ohjataan etänä kotisillan kautta.
+  ///
+  /// In en, this message translates to:
+  /// **'This place’s devices are controlled remotely via the home bridge.'**
+  String get sb14a8a63fa;
+
+  /// fi: Selviää, kun laite vastaa.
+  ///
+  /// In en, this message translates to:
+  /// **'Known once a device answers.'**
+  String get s28b96c0e67;
+
   /// fi: Kieli
   ///
   /// In en, this message translates to:
@@ -7070,18 +7364,6 @@ abstract class AppLocalizations {
   /// **'Move to room/area'**
   String get s240e177b63;
 
-  /// fi: Kotisillan kautta
-  ///
-  /// In en, this message translates to:
-  /// **'Via home bridge'**
-  String get s5b1d3bce4d;
-
-  /// fi: Kotisilta
-  ///
-  /// In en, this message translates to:
-  /// **'Bridge'**
-  String get s3ad52b09d2;
-
   /// fi: Viimeksi
   ///
   /// In en, this message translates to:
@@ -7699,12 +7981,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'State is {p0} old'**
   String s9cf8aec76a(String p0);
-
-  /// fi: Ei yhteyttä
-  ///
-  /// In en, this message translates to:
-  /// **'No connection'**
-  String get s1f8cf57b2c;
 
   /// fi: Viim. hälytys {p0}
   ///
@@ -14277,12 +14553,6 @@ abstract class AppLocalizations {
   /// **'Create a place'**
   String get s938e71a95c;
 
-  /// fi: Mihin huoneeseen?
-  ///
-  /// In en, this message translates to:
-  /// **'Which room?'**
-  String get s8d735aad28;
-
   /// fi: Luo uusi huone
   ///
   /// In en, this message translates to:
@@ -15129,11 +15399,47 @@ abstract class AppLocalizations {
   /// **'Choose connection type'**
   String get s2adc3a77ed;
 
+  /// fi: olet täällä
+  ///
+  /// In en, this message translates to:
+  /// **'you are here'**
+  String get s8c292ab8fd;
+
+  /// fi: Ei paikkaa
+  ///
+  /// In en, this message translates to:
+  /// **'No place'**
+  String get sdcac116f68;
+
+  /// fi: Valittu {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} selected'**
+  String s1326842771(String p0);
+
+  /// fi: Valitse
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get s3076c8175a;
+
   /// fi: Ei yhteyksiä vielä. Lisää laite tai palvelu, esim. IV-kone (Modbus), Home Assistant tai kamera.
   ///
   /// In en, this message translates to:
   /// **'No connections yet. Add a device or service, e.g. ventilation unit (Modbus), Home Assistant or a camera.'**
   String get sc6d89693a5;
+
+  /// fi: Poistetaanko Molaplanin käyttäjä laitteesta?
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Molaplan\'\'s user from the unit?'**
+  String get sade8753e68;
+
+  /// fi: Vain Molaplanin oma käyttäjä poistetaan ja yksi paikka vapautuu. Smart M-Air -sovelluksen puhelimia ei poisteta. Poiston
+  ///
+  /// In en, this message translates to:
+  /// **'Only Molaplan\'\'s own user is removed and one slot is freed. Phones in the Smart M-Air app are not touched. Afterwards Molaplan can only read the unit until it registers again with the first control.'**
+  String get sf130a5695a;
 
   /// fi: Pakollinen kenttä
   ///
@@ -15200,6 +15506,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Import the pump\'\'s register list (CSV)'**
   String get sf1ffb49d9c;
+
+  /// fi: Poista Molaplanin käyttäjä laitteesta
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Molaplan\'\'s user from the unit'**
+  String get s48ab7baef8;
 
   /// fi: Yhteys toimii!
   ///
@@ -17195,6 +17507,18 @@ abstract class AppLocalizations {
   /// **'Check that the bridge at home is on, Molaplan is open and it has internet.'**
   String get scc1918f2dc;
 
+  /// fi: Laitteeseen saatiin yhteys, mutta vastausta ei voitu lukea
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to the device, but the reply could not be read'**
+  String get s196dc905cd;
+
+  /// fi: Yhteys {p0}-laitteeseen avautui, mutta vastaus puuttui tai oli odottamaton. Yritä uudelleen. Tarkempi syy näkyy teknisis
+  ///
+  /// In en, this message translates to:
+  /// **'The connection to the {p0} device opened, but the reply was missing or unexpected. Try again. The technical details show the exact reason.'**
+  String s58e1cd95ac(String p0);
+
   /// fi: Laitteeseen ei saatu yhteyttä
   ///
   /// In en, this message translates to:
@@ -17422,12 +17746,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'on this network and via the home bridge'**
   String get sa8cf19feed;
-
-  /// fi: tässä verkossa
-  ///
-  /// In en, this message translates to:
-  /// **'on this network'**
-  String get s4019a442d9;
 
   /// fi: Kirjoita osoite itse
   ///
@@ -19096,6 +19414,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Works in the app or through a home bridge'**
   String get s1e02f457b4;
+
+  /// fi: versio tuntematon
+  ///
+  /// In en, this message translates to:
+  /// **'version unknown'**
+  String get sce2939b924;
+
+  /// fi: vanhempi kuin v0.20.67, ei ilmoita versiota
+  ///
+  /// In en, this message translates to:
+  /// **'older than v0.20.67, reports no version'**
+  String get sd4823d1d1b;
+
+  /// fi: Kotisilta {p0}({p1}) on vanha versio – päivitä silta (v{p2} tai uudempi) ja yritä uudelleen.
+  ///
+  /// In en, this message translates to:
+  /// **'The home bridge {p0}({p1}) is out of date – update it (v{p2} or newer) and try again.'**
+  String sd42e5dc462(String p0, String p1, String p2);
 
   /// fi: Ei tietoa
   ///
@@ -25091,6 +25427,18 @@ abstract class AppLocalizations {
   /// **'Midea: the device sent no state'**
   String get s01f1dab4e3;
 
+  /// fi: Laitteeseen saatiin yhteys (portti {p0} auki), mutta se ei lähettänyt luettavaa vastausta
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to the device (port {p0} is open), but it did not send a readable reply'**
+  String s6e52ec32fd(String p0);
+
+  /// fi: Laitteeseen saatiin yhteys, mutta lähetys epäonnistui
+  ///
+  /// In en, this message translates to:
+  /// **'Connected, but sending failed'**
+  String get s3931034349;
+
   /// fi: Löytyy reitittimen laitelistasta tai valmistajan sovelluksesta (laitteen tiedot).
   ///
   /// In en, this message translates to:
@@ -25456,6 +25804,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Daikin, Mitsubishi, Toshiba, Samsung, Hitachi, NIBE, Thermia, Inventor – or any with an IR remote.'**
   String get s6b99f7c0e5;
+
+  /// fi: Tämä laite ei käytä käyttäjärekisteröintiä.
+  ///
+  /// In en, this message translates to:
+  /// **'This device does not use a user registration.'**
+  String get s70498fb840;
 
   /// fi: Ei laitteita
   ///
@@ -25907,6 +26261,12 @@ abstract class AppLocalizations {
   /// **'Setpoint'**
   String get sba2eb6d9b9;
 
+  /// fi: Poista Molaplanin käyttäjä laitteesta (MHI)
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Molaplan\'\'s user from the unit (MHI)'**
+  String get s0168d5fa0c;
+
   /// fi: Asetuksen tunnus (vain "Muu asetus")
   ///
   /// In en, this message translates to:
@@ -26075,17 +26435,41 @@ abstract class AppLocalizations {
   /// **'heating circuit(s)'**
   String get s4159d585e2;
 
-  /// fi: Ilmastointilaitteen käyttäjätaulukko on täynnä. Poista vanha puhelin Smart M-Air -sovelluksesta ja yritä uudelleen.
+  /// fi: Laite vastasi, mutta vastausta ei voitu lukea
   ///
   /// In en, this message translates to:
-  /// **'The unit\'\'s account table is full. Remove an old phone in the Smart M-Air app and try again.'**
-  String get s31ec8d716e;
+  /// **'The device answered, but the reply could not be read'**
+  String get seb68d6c90c;
+
+  /// fi: Laite ei vahvistanut käyttäjän poistoa (tulos {p0}). Mitään ei muutettu.
+  ///
+  /// In en, this message translates to:
+  /// **'The unit did not confirm the removal (result {p0}). Nothing was changed.'**
+  String scb0809994d(String p0);
+
+  /// fi: Molaplanin käyttäjä poistettu laitteesta.
+  ///
+  /// In en, this message translates to:
+  /// **'Molaplan\'\'s user was removed from the unit.'**
+  String get scffd7f145d;
+
+  /// fi: Laite vastasi, mutta ei ilmoittanut tunnusta (airconId).
+  ///
+  /// In en, this message translates to:
+  /// **'The device answered but did not report an airconId.'**
+  String get s24a5209532;
 
   /// fi: Laite on varattu (toinen sovellus ohjaa) – yritä minuutin päästä.
   ///
   /// In en, this message translates to:
   /// **'The unit is busy (another app) – try in a minute.'**
   String get sbaecc9fbed;
+
+  /// fi: Ilmastointilaitteen käyttäjätaulukko on täynnä{p0}, joten Molaplan voi vain lukea tilaa, ei säätää. Laite ei vapauta pai
+  ///
+  /// In en, this message translates to:
+  /// **'The unit\'\'s account table is full, so Molaplan can only read the state, not control it. The unit never frees slots itself and never replaces an old one. Free one slot: remove this unit in the Smart M-Air app on a phone you no longer need (each Smart M-Air account can only remove itself; phones sharing one account use one slot in total), then try again. If no slot can be freed (e.g. an old phone is gone), the Wi-Fi module has to be reset and set up again from scratch with the Smart M-Air app: per the manufacturer\'\'s manual the reset button is held for at least 3 seconds (this clears every slot and the Wi-Fi settings). Molaplan uses only one slot per unit from now on.'**
+  String sa140ef139e(String p0);
 
   /// fi: 1 laite piilotettu – ei käytettävissä selaimessa
   ///

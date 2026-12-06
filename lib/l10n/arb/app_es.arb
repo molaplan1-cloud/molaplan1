@@ -850,7 +850,7 @@
  "@s050f388323": {
   "x-mt": true
  },
- "sb58196ac96": "sin puente doméstico",
+ "sc52d434ee0": "habitaciones",
  "s23baecde5b": "dispositivos",
  "@s23baecde5b": {
   "x-mt": true
@@ -863,7 +863,9 @@
  "sbb14cf86c8": "Contraer menú lateral",
  "s996225913a": "LUGARES",
  "s752fce05a3": "Todos los lugares",
+ "s6c6f7f82d9": "Estás aquí",
  "s4629a1695c": "Menú",
+ "s0cafc42d3f": "Estado del lugar y dispositivos…",
  "se6271a13a5": "Añadir dispositivos a este lugar",
  "s4079d62344": "Renombrar el puente doméstico (solo el nombre del puente)",
  "sd04d0c5e00": "Unlink puente casero",
@@ -880,6 +882,10 @@
  "sdd571b590b": "Dispositivos",
  "sab1c3db144": "Tarjetas",
  "sf39bff5a77": "PUENTES DOMÉSTICOS",
+ "s2d9a143578": "No hay puentes caseros. Un puente casero es un dispositivo que controla tu hogar de forma remota – no es un lugar.",
+ "@s2d9a143578": {
+  "x-mt": true
+ },
  "s2acab0eccd": "Listo",
  "sd44c35f2c1": "Añadir lugar",
  "s78d94155f1": "Conexiones",
@@ -1348,6 +1354,24 @@
  "s1af2f8cc38": "La ficha no está en este navegador. Inicia sesión con la cuenta con la que se creó.",
  "sb9b069da26": "Abrir Molaplan",
  "s6659f500d5": "Abrir Molaplan completo",
+ "sb541f903b8": "En la red local",
+ "s4fca2cec44": "Por el puente doméstico (remoto)",
+ "s692dc52a33": "Por el puente doméstico {p0} (remoto)",
+ "s6cbec9e8f6": "Nube",
+ "s1f8cf57b2c": "Sin conexión",
+ "sfe043d712c": "Conexión directa (red local)",
+ "@sfe043d712c": {
+  "x-mt": true
+ },
+ "s0a0c1cf4ed": "Via el puente casero",
+ "@s0a0c1cf4ed": {
+  "x-mt": true
+ },
+ "s1aa85b575d": "Via el puente de la casa {p0}",
+ "@s1aa85b575d": {
+  "x-mt": true
+ },
+ "s3ad52b09d2": "Puente",
  "s3ac2079668": "Todo",
  "sc45a6d2e30": "Nada",
  "s08541d02f1": "Solo armado/desarmado y alarmas",
@@ -2564,6 +2588,14 @@
  "@s512db00a17": {
   "x-mt": true
  },
+ "s4719631e05": "Este lugar no tiene puente de inicio: la búsqueda de dispositivos utiliza la red de este dispositivo. Los servicios en la nube (por ejemplo, Shelly Cloud) funcionan sin un puente.",
+ "@s4719631e05": {
+  "x-mt": true
+ },
+ "sf10f0b296e": "Puente de inicio: – la búsqueda de dispositivos también utiliza su red. Los servicios de nube (por ejemplo, Shelly Cloud) funcionan sin un puente también.",
+ "@sf10f0b296e": {
+  "x-mt": true
+ },
  "se79e1eec0c": "Añadiendo a",
  "sca7e088857": "Precio de la electricidad",
  "s83f816fbe3": "Electricidad excepcionalmente costosa",
@@ -2854,6 +2886,48 @@
  "@sb86dc1b7bf": {
   "x-mt": true
  },
+ "s1426d504f5": "Estás en: {p0} (red local)",
+ "s637d7a6159": "El navegador controla todos los lugares de forma remota",
+ "s0aecaea00a": "Ubicación dudosa: varios lugares parecen la misma red",
+ "sc8ad5d544b": "Comprobando en qué red estás…",
+ "se9ccd71dd8": "No estás en la red local de ningún lugar",
+ "s523188ecd8": "puente doméstico",
+ "s08ed2bae0d": "puente doméstico {p0}",
+ "sa4603df092": "Puente doméstico {p0}",
+ "sb58196ac96": "sin puente doméstico",
+ "s4019a442d9": "en esta red",
+ "s8198756966": "en otro lugar",
+ "s40d85b5c13": "ubicación desconocida",
+ "sc0037abc06": "locales",
+ "s01ce0d25bf": "por el puente",
+ "s3166c0583a": "nube",
+ "sf71af783e6": "sin conexión",
+ "s294ed6ade0": "Añade primero otro lugar.",
+ "s0c44fa7453": "Mover a otro lugar",
+ "s9426ee079a": "El dispositivo y sus tarjetas se mueven. El acceso remoto usará después el puente doméstico del nuevo lugar (si tiene uno).",
+ "s8d735aad28": "¿Qué habitación?",
+ "sc8053e4f06": "Movido a {p0} ({p1} tarjetas)",
+ "s4d7804dc1d": "los dispositivos del lugar responden directamente",
+ "sd876c5e1a3": "la red guardada (router) coincide",
+ "sa2d62756c9": "el rango de direcciones coincide",
+ "s8f7bbfd1c3": "este dispositivo es el puente doméstico del lugar",
+ "se70fbd7f41": "coinciden varios lugares",
+ "sb0a345d81e": "el navegador no ve la red local",
+ "s5a9ab9984a": "ninguna red guardada coincide",
+ "sa122f7609e": "comprobando la red",
+ "s241d1940da": "Todavía no hay dispositivos en este lugar.",
+ "s7529a27e1d": "Mover a otro lugar…",
+ "sa88977641d": "Detección",
+ "s323dd45ea2": "Red guardada del lugar",
+ "sfff1104dc0": "router",
+ "s9669a07c88": "Red de este dispositivo",
+ "sfbc99bfe41": "Un lugar aprende su red cuando uno de sus dispositivos responde directamente. También puedes marcar la red actual para este lugar.",
+ "s89588f83d2": "Estoy en este lugar ahora: recordar la red",
+ "s696ddb08f6": "Olvidar la red guardada",
+ "s132b0b8c61": "Los dispositivos se controlan en la red local del lugar (o por la nube).",
+ "scd98e43229": "Estás en la misma red: los dispositivos se controlan directamente; el puente es solo un respaldo.",
+ "sb14a8a63fa": "Los dispositivos de este lugar se controlan de forma remota por el puente doméstico.",
+ "s28b96c0e67": "Se sabrá cuando responda un dispositivo.",
  "s2ad22696ca": "Idioma",
  "s7efc5653d2": "Idioma del dispositivo",
  "sf1b5d0ffa6": "La contraseña no coincide. Introduzca la contraseña de su cuenta.",
@@ -3350,14 +3424,6 @@
  "@s240e177b63": {
   "x-mt": true
  },
- "s5b1d3bce4d": "Via home bridge",
- "@s5b1d3bce4d": {
-  "x-mt": true
- },
- "s3ad52b09d2": "Puente",
- "@s3ad52b09d2": {
-  "x-mt": true
- },
  "se38a9bb2ed": "El último",
  "@se38a9bb2ed": {
   "x-mt": true
@@ -3731,7 +3797,6 @@
   "x-mt": true
  },
  "s9cf8aec76a": "El estado tiene {p0} de antigüedad",
- "s1f8cf57b2c": "Sin conexión",
  "s84819cca05": "Última alarma {p0}",
  "@s84819cca05": {
   "x-mt": true
@@ -6541,11 +6606,39 @@
  "@secbc1cfea3": {
   "x-mt": true
  },
+ "sa21950b5c9": "No hay lugar – asignar el puente a un lugar desde el menú",
+ "@sa21950b5c9": {
+  "x-mt": true
+ },
+ "s98512d16b5": "Esto sólo cambia el nombre del puente casero. Renombrar un lugar del menú lateral en la página principal.",
+ "@s98512d16b5": {
+  "x-mt": true
+ },
+ "s96ee64d738": "¿A qué lugar está asignado {p0}?",
+ "@s96ee64d738": {
+  "x-mt": true
+ },
+ "sabdc2f9997": "Este puente ya está asignado aquí",
+ "@sabdc2f9997": {
+  "x-mt": true
+ },
+ "s4afedde8a6": "Otro puente es asignado – será reemplazado",
+ "@s4afedde8a6": {
+  "x-mt": true
+ },
+ "sbd413d9347": "{p0} se asigna ahora a {p1}.",
+ "@sbd413d9347": {
+  "x-mt": true
+ },
  "s356b6d4d13": "Puentes caseros",
  "@s356b6d4d13": {
   "x-mt": true
  },
  "s57117babe8": "Actualizar",
+ "sa268f778fe": "Un puente casero es un dispositivo que controla su hogar de forma remota – no es un lugar. Cada puente se asigna a un lugar. Abierto = utilizar ese hogar en este dispositivo. Actualización = instalar el último Molaplan en el puente.",
+ "@sa268f778fe": {
+  "x-mt": true
+ },
  "s9b2c8181e4": "este dispositivo",
  "@s9b2c8181e4": {
   "x-mt": true
@@ -7071,10 +7164,6 @@
  "@s938e71a95c": {
   "x-mt": true
  },
- "s8d735aad28": "¿Qué habitación?",
- "@s8d735aad28": {
-  "x-mt": true
- },
  "s61151fb9b9": "Crear una habitación",
  "@s61151fb9b9": {
   "x-mt": true
@@ -7492,8 +7581,20 @@
  "@s2adc3a77ed": {
   "x-mt": true
  },
+ "s8c292ab8fd": "estás aquí",
+ "sdcac116f68": "Sin lugar",
+ "s1326842771": "{p0} seleccionados",
+ "s3076c8175a": "Seleccionar",
  "sc6d89693a5": "No hay conexiones todavía. Agregue un dispositivo o servicio, por ejemplo unidad de ventilación (Modbus), Asistente de casa o una cámara.",
  "@sc6d89693a5": {
+  "x-mt": true
+ },
+ "sade8753e68": "¿Retirar al usuario de Molaplan de la unidad?",
+ "@sade8753e68": {
+  "x-mt": true
+ },
+ "sf130a5695a": "Sólo el propio usuario de Molaplan se retira y se libera una ranura. Los teléfonos en la aplicación Smart M-Air no se tocan. Después Molaplan sólo puede leer la unidad hasta que se registra de nuevo con el primer control.",
+ "@sf130a5695a": {
   "x-mt": true
  },
  "s07c82cb0af": "Campo obligatorio",
@@ -7529,6 +7630,10 @@
  },
  "sf1ffb49d9c": "Importar la lista de registro de la bomba (CSV)",
  "@sf1ffb49d9c": {
+  "x-mt": true
+ },
+ "s48ab7baef8": "Eliminar el usuario de Molaplan de la unidad",
+ "@s48ab7baef8": {
   "x-mt": true
  },
  "s09737988fd": "¡La conexión funciona!",
@@ -8484,6 +8589,14 @@
  "@scc1918f2dc": {
   "x-mt": true
  },
+ "s196dc905cd": "Conectado al dispositivo, pero no se puede leer la respuesta",
+ "@s196dc905cd": {
+  "x-mt": true
+ },
+ "s58e1cd95ac": "La conexión con el dispositivo {p0} abrió, pero la respuesta desapareció o inesperada. Inténtelo de nuevo. Los detalles técnicos muestran la razón exacta.",
+ "@s58e1cd95ac": {
+  "x-mt": true
+ },
  "se11f9b5084": "No se pudo conectar con el dispositivo",
  "s979376dca6": "Compruebe la dirección y que el dispositivo está encendido, luego vuelva a intentarlo. Los detalles técnicos muestran la razón exacta.",
  "@s979376dca6": {
@@ -8616,10 +8729,6 @@
  },
  "sa8cf19feed": "en esta red y a través del puente casero",
  "@sa8cf19feed": {
-  "x-mt": true
- },
- "s4019a442d9": "en esta red",
- "@s4019a442d9": {
   "x-mt": true
  },
  "sa616ab181e": "Introduzca la dirección",
@@ -9399,6 +9508,18 @@
  "s53a891e670": "Comprueba la dirección y los ajustes e inténtalo de nuevo. Los detalles técnicos muestran el motivo exacto.",
  "s1e02f457b4": "Funciona en la aplicación o a través de un puente casero",
  "@s1e02f457b4": {
+  "x-mt": true
+ },
+ "sce2939b924": "versión desconocida",
+ "@sce2939b924": {
+  "x-mt": true
+ },
+ "sd4823d1d1b": "más viejo que v0.20.67, reporta ninguna versión",
+ "@sd4823d1d1b": {
+  "x-mt": true
+ },
+ "sd42e5dc462": "El puente de casa {p0}({p1}) está fuera de la fecha – actualizarlo (v{p2} o más reciente) e intentarlo de nuevo.",
+ "@sd42e5dc462": {
   "x-mt": true
  },
  "s8f2ee89c28": "Sin datos",
@@ -12887,6 +13008,14 @@
  "@s01f1dab4e3": {
   "x-mt": true
  },
+ "s6e52ec32fd": "Conectado al dispositivo (port {p0} está abierto), pero no envió una respuesta legible",
+ "@s6e52ec32fd": {
+  "x-mt": true
+ },
+ "s3931034349": "Conectado, pero el envío falló",
+ "@s3931034349": {
+  "x-mt": true
+ },
  "s6d21845355": "Encuéntrelo en la lista de dispositivos de su router o en la aplicación del fabricante (información del dispositivo).",
  "@s6d21845355": {
   "x-mt": true
@@ -13117,6 +13246,10 @@
  },
  "s6b99f7c0e5": "Daikin, Mitsubishi, Toshiba, Samsung, Hitachi, NIBE, Thermia, Inventor, o cualquiera con un control remoto IR.",
  "@s6b99f7c0e5": {
+  "x-mt": true
+ },
+ "s70498fb840": "Este dispositivo no utiliza un registro de usuario.",
+ "@s70498fb840": {
   "x-mt": true
  },
  "s9622976fd3": "No hay unidades encontradas",
@@ -13410,6 +13543,10 @@
  "@sba2eb6d9b9": {
   "x-mt": true
  },
+ "s0168d5fa0c": "Eliminar el usuario de Molaplan de la unidad (MHI)",
+ "@s0168d5fa0c": {
+  "x-mt": true
+ },
  "sc8c47b547a": "Configuración de la llave (sólo \"Otro ajuste\")",
  "@sc8c47b547a": {
   "x-mt": true
@@ -13510,12 +13647,28 @@
  "@s4159d585e2": {
   "x-mt": true
  },
- "s31ec8d716e": "La mesa de cuenta de la unidad está llena. Retire un teléfono antiguo en la aplicación Smart M-Air e inténtelo de nuevo.",
- "@s31ec8d716e": {
+ "seb68d6c90c": "El dispositivo respondió, pero la respuesta no podía leerse",
+ "@seb68d6c90c": {
+  "x-mt": true
+ },
+ "scb0809994d": "La unidad no confirmó la eliminación (result {p0}). Nada fue cambiado.",
+ "@scb0809994d": {
+  "x-mt": true
+ },
+ "scffd7f145d": "El usuario de Molaplan fue eliminado de la unidad.",
+ "@scffd7f145d": {
+  "x-mt": true
+ },
+ "s24a5209532": "El dispositivo respondió pero no reportó un airconId.",
+ "@s24a5209532": {
   "x-mt": true
  },
  "sbaecc9fbed": "La unidad está ocupada (otra aplicación) – intente en un minuto.",
  "@sbaecc9fbed": {
+  "x-mt": true
+ },
+ "sa140ef139e": "La tabla de cuenta de la unidad está llena, por lo que Molaplan sólo puede leer el estado, no controlarlo. La unidad nunca libera ranuras en sí mismo y nunca reemplaza a uno antiguo. Una ranura gratuita: eliminar esta unidad en la aplicación Smart M-Air en un teléfono que ya no necesita (cada cuenta Smart M-Air puede eliminarse; los teléfonos que comparten una cuenta utilizan una ranura en total), y luego probar de nuevo.",
+ "@sa140ef139e": {
   "x-mt": true
  },
  "s8a182c3f94": "1 recuadro oculto – no disponible en el navegador",
@@ -14809,62 +14962,6 @@
  },
  "s93cc7b53b6": "Una vista de luz fresca: calefacción, luces, calibres y el precio de la electricidad.",
  "@s93cc7b53b6": {
-  "x-mt": true
- },
- "s2d48871069": "puente de inicio conectado",
- "@s2d48871069": {
-  "x-mt": true
- },
- "s523188ecd8": "casa puente",
- "@s523188ecd8": {
-  "x-mt": true
- },
- "sc52d434ee0": "habitaciones",
- "@sc52d434ee0": {
-  "x-mt": true
- },
- "s9c1d839470": "a través del puente",
- "@s9c1d839470": {
-  "x-mt": true
- },
- "s2d9a143578": "No hay puentes caseros. Un puente casero es un dispositivo que controla tu hogar de forma remota – no es un lugar.",
- "@s2d9a143578": {
-  "x-mt": true
- },
- "s4719631e05": "Este lugar no tiene puente de inicio: la búsqueda de dispositivos utiliza la red de este dispositivo. Los servicios en la nube (por ejemplo, Shelly Cloud) funcionan sin un puente.",
- "@s4719631e05": {
-  "x-mt": true
- },
- "sf10f0b296e": "Puente de inicio: – la búsqueda de dispositivos también utiliza su red. Los servicios de nube (por ejemplo, Shelly Cloud) funcionan sin un puente también.",
- "@sf10f0b296e": {
-  "x-mt": true
- },
- "sa21950b5c9": "No hay lugar – asignar el puente a un lugar desde el menú",
- "@sa21950b5c9": {
-  "x-mt": true
- },
- "s98512d16b5": "Esto sólo cambia el nombre del puente casero. Renombrar un lugar del menú lateral en la página principal.",
- "@s98512d16b5": {
-  "x-mt": true
- },
- "s96ee64d738": "¿A qué lugar está asignado {p0}?",
- "@s96ee64d738": {
-  "x-mt": true
- },
- "sabdc2f9997": "Este puente ya está asignado aquí",
- "@sabdc2f9997": {
-  "x-mt": true
- },
- "s4afedde8a6": "Otro puente es asignado – será reemplazado",
- "@s4afedde8a6": {
-  "x-mt": true
- },
- "sbd413d9347": "{p0} se asigna ahora a {p1}.",
- "@sbd413d9347": {
-  "x-mt": true
- },
- "sa268f778fe": "Un puente casero es un dispositivo que controla su hogar de forma remota – no es un lugar. Cada puente se asigna a un lugar. Abierto = utilizar ese hogar en este dispositivo. Actualización = instalar el último Molaplan en el puente.",
- "@sa268f778fe": {
   "x-mt": true
  }
 }

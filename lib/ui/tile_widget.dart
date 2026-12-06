@@ -38,6 +38,8 @@ import 'motion.dart';
 import 'theme.dart';
 import 'tile_status.dart';
 import 'tile_route_badge.dart';
+import 'place_status.dart' show showMoveToPlaceDialog;
+import '../remote/router.dart' show LiveRoute;
 import '../core/plat.dart';
 import 'web_info.dart';
 import 'embedded_web_frame.dart';
@@ -764,6 +766,18 @@ class _TileWidgetState extends State<TileWidget> {
     return tr == 'http' || tr == 'mqtt' ? null : c;
   }
 
+  /// The connections this card controls (for "Siirrä toiseen paikkaan…").
+  Set<String> _moveConnectionIds() => {
+    if (t.connectionId != null && t.connectionId!.isNotEmpty) t.connectionId!,
+    if (t.connectionId == null)
+      for (final c in [
+        if (t.onCommand != null) t.onCommand!,
+        if (t.offCommand != null) t.offCommand!,
+        ...t.commands,
+      ])
+        if (c.connectionId.isNotEmpty) c.connectionId,
+  };
+
   void _details() {
     showDialog<void>(
       context: context,
@@ -819,6 +833,19 @@ class _TileWidgetState extends State<TileWidget> {
                     ? tx(context, 'Lisää loki / trendi', 'Add log / trend')
                     : tx(context, 'Loki / trendi', 'Log / trend'),
               ),
+            ),
+          if (widget.dashboard != null &&
+              _moveConnectionIds().isNotEmpty &&
+              AppScope.read(context).config.places.any((p) => p.id != widget.dashboard!.placeId))
+            TextButton(
+              key: const ValueKey('tile-move-place'),
+              onPressed: () async {
+                Navigator.pop(c);
+                if (context.mounted) {
+                  await showMoveToPlaceDialog(context, _moveConnectionIds(), fromPlaceId: widget.dashboard!.placeId);
+                }
+              },
+              child: Text(tx(context, 'Siirrä toiseen paikkaan…', 'Move to another place…')),
             ),
           if (widget.dashboard != null)
             TextButton.icon(
@@ -1903,6 +1930,15 @@ class _TileWidgetState extends State<TileWidget> {
         !(widget.control && st.viewLocked) &&
         room != null &&
         st.config.dashboards.any((candidate) => candidate.placeId == room.placeId && candidate.id != room.id);
+    // MPL-34: a device card can move to another place (its connection and every card of it).
+    final moveIds = _moveConnectionIds();
+    final canMoveToPlace =
+        !widget.editing &&
+        !widget.nested &&
+        !(widget.control && st.viewLocked) &&
+        room != null &&
+        moveIds.isNotEmpty &&
+        st.config.places.where((p) => p.id != room.placeId).isNotEmpty;
     return Material(
       type: MaterialType.transparency,
       child: InkWell(
@@ -1919,7 +1955,7 @@ class _TileWidgetState extends State<TileWidget> {
                   children: [
                     Icon(iconForValue(t, r.value), size: compact ? 18 : 22, color: accent ?? cs.onSurfaceVariant),
                     const Spacer(),
-                    if (canMoveToRoom)
+                    if (canMoveToRoom || canMoveToPlace)
                       PopupMenuButton<String>(
                         key: ValueKey('tile-menu-${t.id}'),
                         tooltip: tx(context, 'Laitteen valikko', 'Device menu'),
@@ -1928,9 +1964,25 @@ class _TileWidgetState extends State<TileWidget> {
                         iconSize: 18,
                         onSelected: (action) {
                           if (action == 'move-room') _moveToRoom();
+                          if (action == 'move-place') {
+                            showMoveToPlaceDialog(context, moveIds, fromPlaceId: room.placeId);
+                          }
                         },
                         itemBuilder: (menu) => [
-                          PopupMenuItem(
+                          if (canMoveToPlace)
+                            PopupMenuItem(
+                              key: ValueKey('tile-menu-move-place-${t.id}'),
+                              value: 'move-place',
+                              child: Row(
+                                children: [
+                                  const Icon(Icons.home_work_outlined),
+                                  const SizedBox(width: 10),
+                                  Text(tx(menu, 'Siirrä toiseen paikkaan…', 'Move to another place…')),
+                                ],
+                              ),
+                            ),
+                          if (canMoveToRoom)
+                            PopupMenuItem(
                             key: ValueKey('tile-menu-move-room-${t.id}'),
                             value: 'move-room',
                             child: Row(
@@ -1943,7 +1995,7 @@ class _TileWidgetState extends State<TileWidget> {
                           ),
                         ],
                       ),
-                    if (route != null)
+                    if (route != null && route != LiveRoute.none)
                       TileRouteBadge(
                         key: ValueKey('tile-route-${t.id}'),
                         route: route,

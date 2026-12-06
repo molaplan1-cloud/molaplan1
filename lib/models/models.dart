@@ -643,22 +643,54 @@ int _lerpArgb(int a, int b, double f) {
 /// A named physical site. [bridgeHome] links it to a home bridge when one is available;
 /// sites controlled through a cloud API or a reachable address do not need a bridge.
 class PlaceConfig {
-  PlaceConfig({String? id, required this.name, this.bridgeHome}) : id = id ?? newId();
+  PlaceConfig({
+    String? id,
+    required this.name,
+    this.bridgeHome,
+    List<String>? lanNets,
+    this.lanGateway,
+    this.lanSsid,
+  }) : id = id ?? newId(),
+       lanNets = lanNets ?? [];
   String id;
   String name;
   String? bridgeHome;
+
+  /// MPL-34 "Missä olen": the place's network fingerprint – private /24 prefixes
+  /// ("192.168.8"), the default gateway and the Wi-Fi name when the platform tells them.
+  /// Learned when this place's devices answer on this device's own LAN, or set by hand.
+  List<String> lanNets;
+  String? lanGateway;
+  String? lanSsid;
+
+  bool get hasLanFingerprint => lanNets.isNotEmpty || lanGateway != null || lanSsid != null;
 
   Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,
     if (bridgeHome != null) 'bridgeHome': bridgeHome,
+    if (hasLanFingerprint)
+      'lan': {
+        if (lanNets.isNotEmpty) 'nets': lanNets,
+        'gateway': ?lanGateway,
+        'ssid': ?lanSsid,
+      },
   };
 
-  factory PlaceConfig.fromJson(Map<String, dynamic> j) => PlaceConfig(
-    id: j['id'] as String?,
-    name: (j['name'] ?? '') as String,
-    bridgeHome: j['bridgeHome'] as String?,
-  );
+  factory PlaceConfig.fromJson(Map<String, dynamic> j) {
+    final lan = j['lan'] is Map ? j['lan'] as Map : const {};
+    return PlaceConfig(
+      id: j['id'] as String?,
+      name: (j['name'] ?? '') as String,
+      bridgeHome: j['bridgeHome'] as String?,
+      lanNets: [
+        for (final n in (lan['nets'] is List ? lan['nets'] as List : const []))
+          if (n is String && n.isNotEmpty) n,
+      ],
+      lanGateway: lan['gateway'] is String ? lan['gateway'] as String : null,
+      lanSsid: lan['ssid'] is String ? lan['ssid'] as String : null,
+    );
+  }
 }
 
 class Dashboard {
@@ -898,6 +930,10 @@ class AppConfig {
   /// lib/account/tombstones.dart. A deleted item stays deleted on every device and after a restart.
   Map<String, int> deleted;
 
+  /// MPL-34: where a moved card belongs ("t:`<tileId>`" → "`<roomId>`@`<ms>`"). Synced, so a merge or an
+  /// older device that still holds the card in its previous room cannot bring it back there.
+  Map<String, String> moved;
+
   AppConfig({
     List<ConnectionConfig>? connections,
     List<Dashboard>? dashboards,
@@ -940,8 +976,10 @@ class AppConfig {
     this.homeStrip = true,
     List<LogDef>? logs,
     Map<String, int>? deleted,
+    Map<String, String>? moved,
   }) : logs = logs ?? [],
        deleted = deleted ?? {},
+       moved = moved ?? {},
        accountStyle = accountStyle ?? {},
        deviceStyle = deviceStyle ?? {},
        automation = automation ?? AutomationSettings(),
@@ -1004,6 +1042,7 @@ class AppConfig {
     if (!energy.isEmpty) 'energy': energy.toJson(),
     if (logs.isNotEmpty) 'logs': [for (final l in logs) l.toJson()],
     if (deleted.isNotEmpty) 'deleted': deleted,
+    if (moved.isNotEmpty) 'moved': moved,
   };
 
   factory AppConfig.fromJson(Map<String, dynamic> j) {
@@ -1081,6 +1120,11 @@ class AppConfig {
         if (j['deleted'] is Map)
           for (final e in (j['deleted'] as Map).entries)
             if (e.value is num) '${e.key}': (e.value as num).toInt(),
+      },
+      moved: {
+        if (j['moved'] is Map)
+          for (final e in (j['moved'] as Map).entries)
+            if (e.value is String) '${e.key}': e.value as String,
       },
     );
   }
