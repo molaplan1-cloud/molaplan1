@@ -5,6 +5,42 @@ library;
 const ilpModes = ['heat', 'cool', 'dry', 'fan', 'auto'];
 const ilpFans = ['auto', 'min', 'low', 'medium', 'high', 'max'];
 
+/// Vertical louver choices (firmware `vane`): auto = swing, off = the unit's own position.
+const ilpVanes = ['auto', 'highest', 'high', 'middle', 'low', 'lowest', 'off'];
+
+/// Horizontal louver choices (firmware `hvane`).
+const ilpHVanes = [
+  'auto',
+  'leftmax',
+  'left',
+  'middle',
+  'right',
+  'rightmax',
+  'off',
+];
+
+(String, String) ilpVaneText(String v) => switch (v) {
+  'auto' => ('Heilutus', 'Swing'),
+  'highest' => ('Ylin', 'Top'),
+  'high' => ('Ylä', 'Upper'),
+  'middle' => ('Keski', 'Middle'),
+  'low' => ('Ala', 'Lower'),
+  'lowest' => ('Alin', 'Bottom'),
+  'off' => ('Pysäytetty', 'Fixed'),
+  _ => (v, v),
+};
+
+(String, String) ilpHVaneText(String v) => switch (v) {
+  'auto' => ('Heilutus', 'Swing'),
+  'leftmax' => ('Vasen ääri', 'Far left'),
+  'left' => ('Vasen', 'Left'),
+  'middle' => ('Keski', 'Middle'),
+  'right' => ('Oikea', 'Right'),
+  'rightmax' => ('Oikea ääri', 'Far right'),
+  'off' => ('Pysäytetty', 'Fixed'),
+  _ => (v, v),
+};
+
 /// Common IR protocols (IRremoteESP8266 names) for "Lämpöpumpun merkki" under Edistyneet.
 const ilpBrands = <(String, String)>[
   ('MITSUBISHI_HEAVY_152', 'Mitsubishi Heavy (SRK/ZS, 152-bit)'),
@@ -63,14 +99,38 @@ const ilpWiredBrands = <(String, String)>[
 
 (String, String) ilpFaultText(String code) => switch (code) {
   'no_wifi' => ('Ei Wi-Fi-yhteyttä', 'No Wi-Fi connection'),
-  'no_cloud' => ('Ei yhteyttä Molaplan-palveluun', 'No connection to the Molaplan service'),
-  'sensor' => ('Lämpötila-anturi ei vastaa', 'The temperature sensor does not answer'),
-  'ir' => ('Lämpöpumpun merkkiä ei ole valittu (Edistyneet)', 'Heat pump brand not chosen (Advanced)'),
-  'hp_comm' => ('Lämpöpumpun ohjauskäsky ei mennyt perille', 'The command did not reach the heat pump'),
-  'hp_link' => ('Ei yhteyttä sisäyksikköön (tarkista johdotus ja merkki)', 'No connection to the indoor unit (check the wiring and brand)'),
-  'hp_error' => ('Sisäyksikkö ilmoittaa vikakoodin', 'The indoor unit reports a fault code'),
-  'frost' => ('Huonelämpö alle jäätymisrajan', 'Room temperature below freezing limit'),
-  'overheat' => ('Huonelämpö poikkeuksellisen korkea', 'Room temperature unusually high'),
+  'no_cloud' => (
+    'Ei yhteyttä Molaplan-palveluun',
+    'No connection to the Molaplan service',
+  ),
+  'sensor' => (
+    'Lämpötila-anturi ei vastaa',
+    'The temperature sensor does not answer',
+  ),
+  'ir' => (
+    'Lämpöpumpun merkkiä ei ole valittu (Edistyneet)',
+    'Heat pump brand not chosen (Advanced)',
+  ),
+  'hp_comm' => (
+    'Lämpöpumpun ohjauskäsky ei mennyt perille',
+    'The command did not reach the heat pump',
+  ),
+  'hp_link' => (
+    'Ei yhteyttä sisäyksikköön (tarkista johdotus ja merkki)',
+    'No connection to the indoor unit (check the wiring and brand)',
+  ),
+  'hp_error' => (
+    'Sisäyksikkö ilmoittaa vikakoodin',
+    'The indoor unit reports a fault code',
+  ),
+  'frost' => (
+    'Huonelämpö alle jäätymisrajan',
+    'Room temperature below freezing limit',
+  ),
+  'overheat' => (
+    'Huonelämpö poikkeuksellisen korkea',
+    'Room temperature unusually high',
+  ),
   'clock' => ('Laitteen kello ei ole ajassa', 'The device clock is not set'),
   _ => ('Vika: $code', 'Fault: $code'),
 };
@@ -91,6 +151,11 @@ class IlpStatus {
     this.nameKnown = false,
     this.variant = 'ir',
     this.vane = '',
+    this.hvane = '',
+    this.vaneCap = 'pos',
+    this.hvaneCap = false,
+    this.seq = 0,
+    this.src = '',
     this.hpLink,
     this.outdoor,
     this.compressorHz,
@@ -118,6 +183,17 @@ class IlpStatus {
   final String variant;
   final String vane;
 
+  /// Horizontal louver position ('' = unknown / not supported).
+  final String hvane;
+
+  /// What the louver controls can do on this unit: `none`, `swing` (on/off only) or `pos` (positions).
+  final String vaneCap;
+  final bool hvaneCap;
+
+  /// Last change ordering the device applied (ms, sender's clock) and who made it (app / lan / unit).
+  final int seq;
+  final String src;
+
   /// Wired variant only: the link to the indoor unit and what the unit itself reports.
   final bool? hpLink;
   final double? outdoor;
@@ -131,7 +207,12 @@ class IlpStatus {
 
   factory IlpStatus.fromJson(Map<String, dynamic> j) {
     final ts = j['ts'];
-    final hp = j['hp'] is Map ? (j['hp'] as Map).cast<String, dynamic>() : const <String, dynamic>{};
+    final caps = j['caps'] is Map
+        ? (j['caps'] as Map).cast<String, dynamic>()
+        : const <String, dynamic>{};
+    final hp = j['hp'] is Map
+        ? (j['hp'] as Map).cast<String, dynamic>()
+        : const <String, dynamic>{};
     return IlpStatus(
       power: j['power'] == true,
       mode: ilpModes.contains(j['mode']) ? j['mode'] as String : 'heat',
@@ -147,6 +228,15 @@ class IlpStatus {
       nameKnown: j.containsKey('name'),
       variant: j['variant'] == 'wired' ? 'wired' : 'ir',
       vane: '${j['vane'] ?? ''}',
+      hvane: '${j['hvane'] ?? ''}',
+      vaneCap:
+          caps['vane'] is String &&
+              const ['none', 'swing', 'pos'].contains(caps['vane'])
+          ? caps['vane'] as String
+          : 'pos',
+      hvaneCap: caps['hvane'] == true,
+      seq: (j['seq'] as num?)?.toInt() ?? 0,
+      src: '${j['src'] ?? ''}',
       hpLink: hp['link'] is bool ? hp['link'] as bool : null,
       outdoor: (hp['outdoor'] as num?)?.toDouble(),
       compressorHz: (hp['compHz'] as num?)?.toDouble(),
@@ -154,11 +244,21 @@ class IlpStatus {
       defrost: hp['defrost'] == true,
       hpError: '${hp['error'] ?? ''}',
       // Only a real wall-clock time (the device sends uptime until its clock is set).
-      ts: ts is num && ts > 1700000000000 ? DateTime.fromMillisecondsSinceEpoch(ts.toInt()) : null,
+      ts: ts is num && ts > 1700000000000
+          ? DateTime.fromMillisecondsSinceEpoch(ts.toInt())
+          : null,
     );
   }
 
-  IlpStatus copyWith({bool? power, String? mode, double? setpoint, String? fan, bool? swing}) => IlpStatus(
+  IlpStatus copyWith({
+    bool? power,
+    String? mode,
+    double? setpoint,
+    String? fan,
+    bool? swing,
+    String? vane,
+    String? hvane,
+  }) => IlpStatus(
     power: power ?? this.power,
     mode: mode ?? this.mode,
     setpoint: setpoint ?? this.setpoint,
@@ -172,7 +272,12 @@ class IlpStatus {
     name: name,
     nameKnown: nameKnown,
     variant: variant,
-    vane: vane,
+    vane: vane ?? this.vane,
+    hvane: hvane ?? this.hvane,
+    vaneCap: vaneCap,
+    hvaneCap: hvaneCap,
+    seq: seq,
+    src: src,
     hpLink: hpLink,
     outdoor: outdoor,
     compressorHz: compressorHz,
@@ -231,6 +336,7 @@ class IlpDiag {
   int get busOk => _i('bus_ok');
   int get busBad => _i('bus_bad');
   int get busTo => _i('bus_to');
+  int get busIdle => _i('bus_idle');
   int? get spiMaxUs => raw['spi_max_us'] == null ? null : _i('spi_max_us');
   int? get spiCpuPct => raw['spi_cpu_pct'] == null ? null : _i('spi_cpu_pct');
   bool get wifi => _b('wifi');
@@ -238,7 +344,10 @@ class IlpDiag {
   List<Map<String, dynamic>> get log {
     final v = raw['log'];
     if (v is! List) return const [];
-    return [for (final e in v) if (e is Map) Map<String, dynamic>.from(e)];
+    return [
+      for (final e in v)
+        if (e is Map) Map<String, dynamic>.from(e),
+    ];
   }
 
   /// Plain-Finnish verdict for the Wi-Fi signal.
@@ -254,10 +363,14 @@ class IlpDiag {
     final b = StringBuffer()
       ..writeln('fw=$fw board=$board up=${upS}s reset=$reset')
       ..writeln('heap=$heap min=$heapMin loop_max_ms=$loopMaxMs')
-      ..writeln('wifi=$wifi rssi=$rssi (${r.$1}) ch=$ch bssid8=$bssid8 downs=$wifiDown reason=$wifiReason')
+      ..writeln(
+        'wifi=$wifi rssi=$rssi (${r.$1}) ch=$ch bssid8=$bssid8 downs=$wifiDown reason=$wifiReason',
+      )
       ..writeln('mqtt=$mqtt downs=$mqttDown err=$mqttErr')
-      ..writeln('bus ok=$busOk bad=$busBad timeouts=$busTo'
-          '${spiMaxUs != null ? ' spi_max_us=$spiMaxUs cpu=$spiCpuPct%' : ''}');
+      ..writeln(
+        'bus ok=$busOk bad=$busBad timeouts=$busTo idle=$busIdle'
+        '${spiMaxUs != null ? ' spi_max_us=$spiMaxUs cpu=$spiCpuPct%' : ''}',
+      );
     for (final e in log) {
       b.writeln('  +${e['ms']} ${e['k']} ${e['d']}');
     }

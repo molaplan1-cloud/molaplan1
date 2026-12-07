@@ -111,6 +111,24 @@ void test_cn105() {
   TEST_ASSERT_EQUAL_HEX8(0x07, out[12]);  // SWING
   TEST_ASSERT_EQUAL_HEX8(cn105Checksum(out.data(), 21), out[21]);
   TEST_ASSERT_FALSE(d->pending());
+  // horizontal louver (wide vane): packet[18] code + flag bit 0 of packet[7]
+  Cmd h;
+  h.hvane = "left";
+  d->set(h);
+  out = tickOut(*d, 9000);
+  TEST_ASSERT_EQUAL(22, (int)out.size());
+  TEST_ASSERT_EQUAL_HEX8(0x02, out[18]);
+  TEST_ASSERT_EQUAL_HEX8(0x01, out[7] & 0x01);
+  TEST_ASSERT_EQUAL_HEX8(cn105Checksum(out.data(), 21), out[21]);
+  // and the unit reports it back (info 0x02: widevane in data[10])
+  std::vector<uint8_t> info(22, 0);
+  const uint8_t hd[] = {0xFC, 0x62, 0x01, 0x30, 0x10, 0x02};
+  memcpy(info.data(), hd, 6);
+  info[10] = 0x04;  // heat? (mode byte irrelevant here)
+  info[15] = 0x04;  // widevane ">"
+  info[21] = cn105Checksum(info.data(), 21);
+  feed(*d, info, 9500);
+  EQS(d->state().hvane, "right");
 }
 
 // ---------------------------------------------------------------- Panasonic CN-CNT

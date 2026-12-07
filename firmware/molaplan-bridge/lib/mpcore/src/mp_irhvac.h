@@ -17,9 +17,10 @@ struct IrState {
   double temp = 22;
   std::string fan = "auto";
   std::string vane = "off";  // "auto" = swing
+  std::string hvane = "off";  // horizontal louver: off auto leftmax left middle right rightmax
   int64_t sentAtMs = 0;      // when it was last sent (0 = never)
 
-  /// what = power|temp|mode|fan|swing|vane. False + [err] on a bad value (nothing changes).
+  /// what = power|temp|mode|fan|swing|vane|hswing|hvane. False + [err] on a bad value (nothing changes).
   bool apply(const std::string& what, JsonVariantConst value, std::string& err);
   /// Tasmota IRhvac JSON (the same names IRremoteESP8266's IRac uses).
   std::string irhvac(const std::string& vendor, const std::string& model = "") const;

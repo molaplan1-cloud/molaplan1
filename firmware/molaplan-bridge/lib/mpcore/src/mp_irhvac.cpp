@@ -9,6 +9,7 @@ namespace mp {
 const char* const kIrModes[6] = {"off", "auto", "heat", "cool", "dry", "fan"};
 const char* const kIrFans[6] = {"auto", "min", "low", "medium", "high", "max"};
 const char* const kIrVanes[7] = {"auto", "off", "highest", "high", "middle", "low", "lowest"};
+const char* const kIrHVanes[7] = {"off", "auto", "leftmax", "left", "middle", "right", "rightmax"};
 
 template <size_t N>
 static int indexOf(const char* const (&list)[N], const std::string& v) {
@@ -85,6 +86,15 @@ bool IrState::apply(const std::string& what, JsonVariantConst v, std::string& er
       }
       n.vane = f;
     }
+  } else if (what == "hswing") {
+    n.hvane = truthy(v) ? "auto" : "off";
+  } else if (what == "hvane") {
+    std::string f = lower(valueText(v));
+    if (indexOf(kIrHVanes, f) < 0) {
+      err = "hvane: " + f;
+      return false;
+    }
+    n.hvane = f;
   } else {
     err = "set: " + what;
     return false;
@@ -109,7 +119,7 @@ std::string IrState::irhvac(const std::string& vendor, const std::string& model)
   else d["Temp"] = temp;
   d["FanSpeed"] = cap(fan);
   d["SwingV"] = cap(vane);
-  d["SwingH"] = "Off";
+  d["SwingH"] = cap(hvane);
   std::string out;
   serializeJson(d, out);
   return out;
@@ -162,6 +172,7 @@ void IrState::toJson(JsonObject o) const {
   o["temp"] = temp;
   o["fan"] = fan;
   o["vane"] = vane;
+  o["hvane"] = hvane;
   o["sentAt"] = sentAtMs;
 }
 
@@ -171,6 +182,7 @@ void IrState::fromJson(JsonObjectConst o) {
   temp = o["temp"] | 22.0;
   fan = o["fan"] | "auto";
   vane = o["vane"] | "off";
+  hvane = o["hvane"] | "off";
   sentAtMs = o["sentAt"] | (int64_t)0;
 }
 

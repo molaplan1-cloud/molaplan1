@@ -30,6 +30,7 @@ struct State {
   double setpoint = NAN;   // °C
   std::string fan;         // auto min low medium high max
   std::string vane;        // auto(=swing) off highest high middle low lowest, "" = unknown
+  std::string hvane;       // horizontal: auto off leftmax left middle right rightmax, "" = unknown / not supported
   double room = NAN;       // °C, the unit's own return-air sensor
   double outdoor = NAN;    // °C
   double compressorHz = NAN;
@@ -41,9 +42,11 @@ struct State {
 /// A change request; empty / NAN / -1 fields stay as they are.
 struct Cmd {
   int power = -1;
-  std::string mode, fan, vane;
+  std::string mode, fan, vane, hvane;
   double setpoint = NAN;
-  bool empty() const { return power < 0 && mode.empty() && fan.empty() && vane.empty() && isnan(setpoint); }
+  bool empty() const {
+    return power < 0 && mode.empty() && fan.empty() && vane.empty() && hvane.empty() && isnan(setpoint);
+  }
 };
 
 enum class Bus { uart, mhi_spi };
@@ -99,6 +102,9 @@ struct BrandInfo {
   const char* connector;   // on the indoor unit
   bool unitGives5V;        // the connector itself has a usable +5 V (no step-down needed)
   const char* confidence;  // high / medium / low (see docs)
+  /// Louver capabilities shown in the app: vane 0 none, 1 swing on/off only, 2 fixed positions + swing; hvane = horizontal.
+  int vane;
+  bool hvane;
 };
 extern const BrandInfo kBrands[];
 extern const size_t kBrandCount;

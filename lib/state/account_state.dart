@@ -5,6 +5,8 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart'
+    show AppLifecycleState, WidgetsBinding, WidgetsBindingObserver;
 
 import '../account/supabase_api.dart';
 import '../account/vault.dart';
@@ -20,13 +22,19 @@ abstract class SyncHost {
   Map<String, Map<String, String>> syncSecrets();
 
   /// Replaces the synced part of the local setup. [secrets] is null while the vault is locked.
-  Future<void> applySynced(Map<String, dynamic> config, Map<String, Map<String, String>>? secrets);
+  Future<void> applySynced(
+    Map<String, dynamic> config,
+    Map<String, Map<String, String>>? secrets,
+  );
 
   /// Uploads/downloads files referenced by the config (tile background images). Best effort.
   Future<void> syncFiles(AccountApi api, Session s);
 
   /// Adds the account's homes/devices to this device's own (first sign-in, "merge both").
-  Future<void> mergeSynced(Map<String, dynamic> config, Map<String, Map<String, String>>? secrets);
+  Future<void> mergeSynced(
+    Map<String, dynamic> config,
+    Map<String, Map<String, String>>? secrets,
+  );
 
   bool get hasLocalSetup;
 
@@ -57,7 +65,11 @@ enum SyncStatus { off, syncing, ok, offline, error }
 enum FirstSyncChoice { uploadLocal, useAccount, merge }
 
 class PendingFirstSync {
-  PendingFirstSync({required this.localHas, required this.remoteHas, required this.row});
+  PendingFirstSync({
+    required this.localHas,
+    required this.remoteHas,
+    required this.row,
+  });
   final bool localHas;
   final bool remoteHas;
   final SyncRow? row;
@@ -66,8 +78,12 @@ class PendingFirstSync {
 /// Molaplan account: sign-in, sync of the setup between the user's devices (PC, tablet,
 /// phone) and the end-to-end encrypted vault for secrets and the home connection.
 class AccountState extends ChangeNotifier {
-  AccountState({required this.store, required this.host, AccountApi? api, this.kdfIterations = defaultIterations})
-    : api = api ?? AccountApi();
+  AccountState({
+    required this.store,
+    required this.host,
+    AccountApi? api,
+    this.kdfIterations = defaultIterations,
+  }) : api = api ?? AccountApi();
 
   final SecretStore store;
   final SyncHost host;
@@ -79,7 +95,7 @@ class AccountState extends ChangeNotifier {
 
   /// Off by default (tests); main() turns on background sync.
   bool autoSync = false;
-  static const pollEvery = Duration(seconds: 60);
+  static const pollEvery = Duration(seconds: 30);
   static const pushDelay = Duration(seconds: 2);
 
   Session? session;
@@ -134,7 +150,9 @@ class AccountState extends ChangeNotifier {
       final raw = await store.read(storageKey);
       if (raw == null) return;
       final j = Map<String, dynamic>.from(jsonDecode(raw) as Map);
-      session = Session.fromJson(Map<String, dynamic>.from(j['session'] as Map));
+      session = Session.fromJson(
+        Map<String, dynamic>.from(j['session'] as Map),
+      );
       lastRev = (j['rev'] as num?)?.toInt();
       lastHash = j['hash'] as String?;
       localChangedAt = (j['changed'] as num?)?.toInt();
@@ -156,14 +174,19 @@ class AccountState extends ChangeNotifier {
 
   Future<void> _saveBase() async {
     try {
-      await store.write(baseKey, jsonEncode({'c': host.syncConfig(), 's': host.syncSecrets()}));
+      await store.write(
+        baseKey,
+        jsonEncode({'c': host.syncConfig(), 's': host.syncSecrets()}),
+      );
     } catch (_) {}
   }
 
   Future<Map<String, dynamic>?> _readBase() async {
     try {
       final raw = await store.read(baseKey);
-      return raw == null ? null : Map<String, dynamic>.from(jsonDecode(raw) as Map);
+      return raw == null
+          ? null
+          : Map<String, dynamic>.from(jsonDecode(raw) as Map);
     } catch (_) {
       return null;
     }
@@ -188,7 +211,13 @@ class AccountState extends ChangeNotifier {
     _poll?.cancel();
     if (!autoSync) return;
     _poll = Timer.periodic(pollEvery, (_) => unawaited(syncNow(quiet: true)));
+    // t410u: coming back to the app / browser tab pulls the account's latest changes at once, so a
+    // change made on another device shows here without waiting for the next poll.
+    _focus ??= _FocusPull(() => unawaited(syncNow(quiet: true)));
+    WidgetsBinding.instance.addObserver(_focus!);
   }
+
+  _FocusPull? _focus;
 
   void _set(SyncStatus s, [Object? err]) {
     status = s;
@@ -223,7 +252,8 @@ class AccountState extends ChangeNotifier {
     await _afterSignIn(s, password: password);
   }
 
-  Future<void> sendCode(String email, {bool create = false}) => api.sendCode(email.trim(), create: create);
+  Future<void> sendCode(String email, {bool create = false}) =>
+      api.sendCode(email.trim(), create: create);
 
   Future<void> signInWithCode(String email, String code) async {
     final s = await api.verifyCode(email.trim(), code);
@@ -235,13 +265,21 @@ class AccountState extends ChangeNotifier {
   /// "Unohdin salasanan": code from the email + a new password.
   /// If this device does not hold the account key, the saved device passwords cannot be
   /// recovered: a new vault is made from what this device has ([resetVault]).
-  Future<void> recoverWithCode(String email, String code, String newPassword) async {
+  Future<void> recoverWithCode(
+    String email,
+    String code,
+    String newPassword,
+  ) async {
     final s = await api.verifyCode(email.trim(), code, type: 'recovery');
     await api.setPassword(s, newPassword);
     await _afterSignIn(s, password: newPassword, resetIfLocked: true);
   }
 
-  Future<void> _afterSignIn(Session s, {String? password, bool resetIfLocked = false}) async {
+  Future<void> _afterSignIn(
+    Session s, {
+    String? password,
+    bool resetIfLocked = false,
+  }) async {
     final changedUser = session?.userId != s.userId;
     session = s;
     sessionEnded = false;
@@ -260,15 +298,30 @@ class AccountState extends ChangeNotifier {
         } on WrongVaultPassword {
           if (resetIfLocked) {
             _key = newAccountKey();
-            keyWrap = await wrapAccountKey(_key!, password, s.userId, iter: kdfIterations);
+            keyWrap = await wrapAccountKey(
+              _key!,
+              password,
+              s.userId,
+              iter: kdfIterations,
+            );
           }
         }
       } else if (_key != null && password != null && resetIfLocked) {
-        keyWrap = await wrapAccountKey(_key!, password, s.userId, iter: kdfIterations); // new password, same key
+        keyWrap = await wrapAccountKey(
+          _key!,
+          password,
+          s.userId,
+          iter: kdfIterations,
+        ); // new password, same key
       }
     } else if (password != null) {
       _key ??= newAccountKey();
-      keyWrap = await wrapAccountKey(_key!, password, s.userId, iter: kdfIterations);
+      keyWrap = await wrapAccountKey(
+        _key!,
+        password,
+        s.userId,
+        iter: kdfIterations,
+      );
     }
     if (_key != null) await store.write(keyStorage(s.userId), b64(_key!));
     needsUnlock = row?.vault != null && _key == null;
@@ -282,7 +335,11 @@ class AccountState extends ChangeNotifier {
       // New or empty account: this device's setup moves into it (nothing to choose).
       await _upload(row);
     } else if (localHas && lastRev == null) {
-      pendingFirstSync = PendingFirstSync(localHas: true, remoteHas: true, row: row);
+      pendingFirstSync = PendingFirstSync(
+        localHas: true,
+        remoteHas: true,
+        row: row,
+      );
     } else {
       await _adopt(row);
     }
@@ -294,7 +351,9 @@ class AccountState extends ChangeNotifier {
 
   static bool _hasSetup(Map<String, dynamic> c) =>
       ((c['connections'] as List?) ?? const []).isNotEmpty ||
-      ((c['dashboards'] as List?) ?? const []).any((d) => ((d as Map)['tiles'] as List? ?? const []).isNotEmpty);
+      ((c['dashboards'] as List?) ?? const []).any(
+        (d) => ((d as Map)['tiles'] as List? ?? const []).isNotEmpty,
+      );
 
   /// The user's answer to [pendingFirstSync]. [null] = keep this device out of sync (signs out).
   Future<void> resolveFirstSync(FirstSyncChoice? choice) async {
@@ -342,7 +401,12 @@ class AccountState extends ChangeNotifier {
     final s = session!;
     _key = newAccountKey();
     await store.write(keyStorage(s.userId), b64(_key!));
-    _pendingWrap = await wrapAccountKey(_key!, password, s.userId, iter: kdfIterations);
+    _pendingWrap = await wrapAccountKey(
+      _key!,
+      password,
+      s.userId,
+      iter: kdfIterations,
+    );
     needsUnlock = false;
     lastHash = null;
     await syncNow();
@@ -357,7 +421,12 @@ class AccountState extends ChangeNotifier {
       await store.write(keyStorage(s.userId), b64(_key!));
     }
     if (_key != null) {
-      _pendingWrap = await wrapAccountKey(_key!, newPassword, s.userId, iter: kdfIterations);
+      _pendingWrap = await wrapAccountKey(
+        _key!,
+        newPassword,
+        s.userId,
+        iter: kdfIterations,
+      );
       lastHash = null;
       await syncNow();
     }
@@ -411,7 +480,8 @@ class AccountState extends ChangeNotifier {
     if (!signedIn || pendingFirstSync != null) return;
     localChangedAt = DateTime.now().millisecondsSinceEpoch;
     _push?.cancel();
-    if (autoSync) _push = Timer(pushDelay, () => unawaited(syncNow(quiet: true)));
+    if (autoSync)
+      _push = Timer(pushDelay, () => unawaited(syncNow(quiet: true)));
   }
 
   Future<Session> _fresh() async {
@@ -421,7 +491,8 @@ class AccountState extends ChangeNotifier {
       try {
         s = await api.refresh(s.refresh);
       } on AccountError catch (e) {
-        if (e.problem == AccountProblem.sessionExpired || e.problem == AccountProblem.server) {
+        if (e.problem == AccountProblem.sessionExpired ||
+            e.problem == AccountProblem.server) {
           // Refresh token gone (signed out elsewhere / account deleted): back to local mode.
           await signOut(expired: true);
           lastError = e;
@@ -472,7 +543,11 @@ class AccountState extends ChangeNotifier {
             if (host.canRestorePlaces(row.config)) _forcePush = true;
           }
         }
-        final dirty = hash != lastHash || _pendingWrap != null || _ownBridgeStale || _forcePush;
+        final dirty =
+            hash != lastHash ||
+            _pendingWrap != null ||
+            _ownBridgeStale ||
+            _forcePush;
         if (rev == null) {
           await _upload(null);
           break;
@@ -491,7 +566,10 @@ class AccountState extends ChangeNotifier {
           // t246u: never upload this device's whole config over newer account changes – only
           // what changed here since the last sync goes on top of the account's version.
           if (!await _mergeInto(row)) {
-            await _adopt(row, keepLocalMarks: true); // no base known: the account wins, deletions stay
+            await _adopt(
+              row,
+              keepLocalMarks: true,
+            ); // no base known: the account wins, deletions stay
             if (_pendingWrap == null && !_ownBridgeStale && !_forcePush) break;
             continue;
           }
@@ -520,7 +598,12 @@ class AccountState extends ChangeNotifier {
       lastSync = DateTime.now();
       _set(SyncStatus.ok);
     } on AccountError catch (e) {
-      _set(e.problem == AccountProblem.offline ? SyncStatus.offline : SyncStatus.error, e);
+      _set(
+        e.problem == AccountProblem.offline
+            ? SyncStatus.offline
+            : SyncStatus.error,
+        e,
+      );
       if (!quiet) rethrow;
     } catch (e) {
       _set(SyncStatus.error, e);
@@ -538,7 +621,8 @@ class AccountState extends ChangeNotifier {
 
   /// The account's bridges for the UI, sorted by name.
   List<Map<String, dynamic>> get accountBridges =>
-      vaultBridges.values.toList()..sort((a, b) => '${a['name']}'.compareTo('${b['name']}'));
+      vaultBridges.values.toList()
+        ..sort((a, b) => '${a['name']}'.compareTo('${b['name']}'));
 
   /// Removes a disabled bridge's stale account listing. Its home data and connections are separate.
   Future<bool> forgetBridgeRegistration(String home) async {
@@ -576,7 +660,8 @@ class AccountState extends ChangeNotifier {
       ..clear()
       ..addAll({
         for (final e in b.entries)
-          if (e.value is Map) '${e.key}': Map<String, dynamic>.from(e.value as Map),
+          if (e.value is Map)
+            '${e.key}': Map<String, dynamic>.from(e.value as Map),
       });
   }
 
@@ -587,10 +672,12 @@ class AccountState extends ChangeNotifier {
     } catch (_) {}
     if (own == null) return;
     final have = vaultBridges[own['home']];
-    if (have == null || jsonEncode(have) != jsonEncode(own)) _ownBridgeStale = true;
+    if (have == null || jsonEncode(have) != jsonEncode(own))
+      _ownBridgeStale = true;
   }
 
-  Future<String> _localHash() async => sha256Hex(jsonEncode({'c': host.syncConfig(), 'v': await _vaultData()}));
+  Future<String> _localHash() async =>
+      sha256Hex(jsonEncode({'c': host.syncConfig(), 'v': await _vaultData()}));
 
   Future<void> _upload(SyncRow? row) async {
     final s = await _fresh();
@@ -631,7 +718,9 @@ class AccountState extends ChangeNotifier {
     if (v == null) return null;
     return {
       for (final e in ((v['secrets'] as Map?) ?? const {}).entries)
-        '${e.key}': {for (final x in (e.value as Map).entries) '${x.key}': '${x.value}'},
+        '${e.key}': {
+          for (final x in (e.value as Map).entries) '${x.key}': '${x.value}',
+        },
     };
   }
 
@@ -658,7 +747,10 @@ class AccountState extends ChangeNotifier {
     var config = row.config;
     final remoteMarks = parseTombstones(config[tombstoneField]);
     if (keepLocalMarks) {
-      final marks = unionTombstones(remoteMarks, parseTombstones(host.syncConfig()[tombstoneField]));
+      final marks = unionTombstones(
+        remoteMarks,
+        parseTombstones(host.syncConfig()[tombstoneField]),
+      );
       if (tombstoneFingerprint(marks) != tombstoneFingerprint(remoteMarks)) {
         config = {...config, tombstoneField: marks};
         _forcePush = true; // the account learns this device's deletions
@@ -672,7 +764,10 @@ class AccountState extends ChangeNotifier {
         ? null
         : {
             for (final e in ((v['secrets'] as Map?) ?? const {}).entries)
-              '${e.key}': {for (final x in (e.value as Map).entries) '${x.key}': '${x.value}'},
+              '${e.key}': {
+                for (final x in (e.value as Map).entries)
+                  '${x.key}': '${x.value}',
+              },
           };
     await host.applySynced(config, secrets);
     await _useHome(v);
@@ -696,11 +791,16 @@ class AccountState extends ChangeNotifier {
         ? null
         : {
             for (final e in ((v['secrets'] as Map?) ?? const {}).entries)
-              '${e.key}': {for (final x in (e.value as Map).entries) '${x.key}': '${x.value}'},
+              '${e.key}': {
+                for (final x in (e.value as Map).entries)
+                  '${x.key}': '${x.value}',
+              },
           };
     // R780 (t371): an edit made here never keeps a device that was deleted elsewhere (or the other
     // way round) alive: the merged deletion marks take the item out of the result.
-    final merged = Map<String, dynamic>.from(merge3(base['c'], host.syncConfig(), row.config) as Map);
+    final merged = Map<String, dynamic>.from(
+      merge3(base['c'], host.syncConfig(), row.config) as Map,
+    );
     final marks = pruneTombstones(parseTombstones(merged[tombstoneField]));
     if (marks.isEmpty) {
       merged.remove(tombstoneField);
@@ -708,14 +808,19 @@ class AccountState extends ChangeNotifier {
       merged[tombstoneField] = marks;
     }
     final cfg = applyTombstones(merged).config;
-    final sec = remoteSecrets == null ? null : merge3(base['s'], host.syncSecrets(), remoteSecrets) as Map?;
+    final sec = remoteSecrets == null
+        ? null
+        : merge3(base['s'], host.syncSecrets(), remoteSecrets) as Map?;
     await host.applySynced(
       Map<String, dynamic>.from(cfg as Map),
       sec == null
           ? null
           : {
               for (final e in sec.entries)
-                '${e.key}': {for (final x in (e.value as Map).entries) '${x.key}': '${x.value}'},
+                '${e.key}': {
+                  for (final x in (e.value as Map).entries)
+                    '${x.key}': '${x.value}',
+                },
             },
     );
     await _useHome(v);
@@ -760,5 +865,15 @@ class AccountState extends ChangeNotifier {
     _poll?.cancel();
     _push?.cancel();
     super.dispose();
+  }
+}
+
+/// Pulls (and pushes) when the app returns to the foreground.
+class _FocusPull with WidgetsBindingObserver {
+  _FocusPull(this.onResume);
+  final void Function() onResume;
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) onResume();
   }
 }

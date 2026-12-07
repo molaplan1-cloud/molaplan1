@@ -21,7 +21,7 @@ static SemaphoreHandle_t lock = nullptr;
 static TaskHandle_t spiTask = nullptr;
 static volatile bool spiStop = false;
 static uint32_t startedAt = 0;
-static volatile uint32_t spiTimeouts = 0, spiMaxUs = 0, spiBusyUs = 0, spiWindowStart = 0;
+static volatile uint32_t spiNoStart = 0, spiTimeouts = 0, spiMaxUs = 0, spiBusyUs = 0, spiWindowStart = 0;
 static volatile int spiLast = 0;  // last spiReadFrame result (0 ok, -3/-4 timeout)
 static const ilp::PinMap& B = ilp::buildPins();
 struct Pins {
@@ -75,14 +75,14 @@ static int spiReadFrame(uint8_t* mosi, const uint8_t* miso, size_t n) {
   while (high < 6) {
     high = digitalRead(pins.sck) ? high + 1 : 0;
     vTaskDelay(1);
-    if (millis() - t0 > 2000) return -3;  // SCK stuck low: not connected?
+    if (millis() - t0 > 2000) return -6;  // SCK stuck low: not connected?
   }
   for (size_t byte = 0; byte < n; byte++) {
     uint8_t in = 0;
     for (uint8_t bit = 0; bit < 8; bit++) {
       uint32_t t = micros(), limit = byte == 0 && bit == 0 ? 80000 : 2000;  // the first edge starts the frame
       while (digitalRead(pins.sck))  // falling edge: put our bit out
-        if (micros() - t > limit) return -4;
+        if (micros() - t > limit) return byte == 0 && bit == 0 ? -5 : -4;  // -5: no frame started (idle bus)
       digitalWrite(pins.miso, (miso[byte] >> bit) & 1);
       t = micros();
       while (!digitalRead(pins.sck))  // rising edge: sample the unit's bit
@@ -118,8 +118,11 @@ static void spiLoop(void*) {
       xSemaphoreGive(lock);
       vTaskDelay(pdMS_TO_TICKS(25));  // frames come every ~40 ms: leave the CPU to the rest meanwhile
     } else {
-      spiTimeouts++;
-      vTaskDelay(pdMS_TO_TICKS(r == -3 ? 200 : 5));
+      // -5: no frame started within 80 ms (idle bus, normal between the unit's bursts) is counted apart from
+      // real misses in the middle of a frame (-3 / -4: an edge was not seen in time) – t413u.
+      if (r == -5) spiNoStart++;
+      else spiTimeouts++;
+      vTaskDelay(pdMS_TO_TICKS(r == -6 ? 200 : r == -3 ? 10 : 5));
     }
   }
   spiTask = nullptr;
@@ -149,7 +152,8 @@ void wiredDiag(JsonObject o) {
   }
   o["bus_ok"] = ok;
   o["bus_bad"] = bad;
-  o["bus_to"] = spiTimeouts;
+  o["bus_to"] = spiTimeouts;  // misses inside a frame only
+  o["bus_idle"] = spiNoStart;  // no frame started within 80 ms
   o["spi_last"] = (int)spiLast;
   if (spi) {
     o["spi_max_us"] = spiMaxUs;

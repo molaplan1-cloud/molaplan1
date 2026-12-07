@@ -27,6 +27,8 @@ const mp::BoardProfile* board = &kBuildBoard;
 static uint32_t restartAt = 0;
 static mp::ButtonTracker button;
 static ilp::Cooldown cooldown(3000);
+static ilp::SeqGate seqGate;  // last change wins across clients (commands carry seq = sender ms)
+static std::string lastSrc;   // who made the last change: app / lan / unit (remote or panel of the heat pump)
 static ilp::ChangeTracker changes(5000);
 static bool statusRequested = false;
 static Preferences prefs;
@@ -141,7 +143,15 @@ static ilp::Snapshot snapshot() {
   if (in.wired) {
     in.irConfigured = in.irConfigured && wiredActive();
     if (wiredSnapshot(unit, unitLink)) {
-      if (!wiredSetAt || millis() - wiredSetAt > 6000) ilp::adoptUnit(unit, thermo);
+      if (!wiredSetAt || millis() - wiredSetAt > 6000) {
+        // The unit is the truth: a change made with its own remote / wired panel is adopted and published.
+        const mp::IrState before = thermo.st;
+        ilp::adoptUnit(unit, thermo);
+        const mp::IrState& a = thermo.st;
+        if (before.power != a.power || before.mode != a.mode || before.fan != a.fan || before.vane != a.vane ||
+            before.hvane != a.hvane || fabs(before.temp - a.temp) > 0.01)
+          lastSrc = "unit";
+      }
     }
     else unit = hpw::State(), unitLink = false;
     in.hpLink = unitLink;
@@ -154,6 +164,7 @@ static ilp::Snapshot snapshot() {
   s.mode = thermo.st.mode;
   s.fan = thermo.st.fan;
   s.vane = thermo.st.vane;
+  s.hvane = thermo.st.hvane;
   s.setpoint = thermo.st.temp;
   s.room = in.room;
   s.outdoor = unit.outdoor;
@@ -166,7 +177,7 @@ static ilp::Snapshot snapshot() {
 void statusNow(JsonObject out) {
   ilp::Snapshot s = snapshot();
   ilp::statusJson(out, thermo, s, MP_FW_VERSION, WiFi.status() == WL_CONNECTED ? WiFi.RSSI() : 0, nowMs(),
-                  thermo.wired() ? &unit : nullptr, unitLink);
+                  thermo.wired() ? &unit : nullptr, unitLink, seqGate.last(), lastSrc);
   out["board"] = ilp::buildPins().id;
   out["name"] = deviceName();  // always present: tells the app this firmware understands a name-only config
 }
@@ -185,6 +196,13 @@ void handleCommand(JsonObjectConst cmd, JsonObject res, bool local) {
     res["ok"] = true;
     return;
   }
+  if (c == "set" && !seqGate.accept(cmd["seq"].is<uint64_t>() ? cmd["seq"].as<uint64_t>() : 0)) {
+    // An older command (another client was faster): refuse and re-publish what the device really has.
+    res["ok"] = false;
+    res["error"] = "stale";
+    requestStatus();
+    return;
+  }
   uint32_t now = millis();
   if (!cooldown.take(now)) {
     res["ok"] = false;
@@ -200,6 +218,7 @@ void handleCommand(JsonObjectConst cmd, JsonObject res, bool local) {
       res["error"] = err;
       return;
     }
+    lastSrc = local ? "lan" : "app";
     saveThermo();
     if (thermo.wired()) wiredSetAt = millis() | 1;
     bool sent = thermo.wired() ? wiredSet(ilp::wiredCmd(cmd, thermo), err) : irSend(err);
@@ -263,7 +282,7 @@ static void publishLoop() {
   statusRequested = false;
   JsonDocument d;
   ilp::statusJson(d.to<JsonObject>(), thermo, s, MP_FW_VERSION, WiFi.RSSI(), nowMs(), thermo.wired() ? &unit : nullptr,
-                  unitLink);
+                  unitLink, seqGate.last(), lastSrc);
   d["board"] = ilp::buildPins().id;
   std::string js;
   serializeJson(d, js);

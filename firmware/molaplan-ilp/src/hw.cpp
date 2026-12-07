@@ -101,7 +101,7 @@ bool irSend(std::string& err) {
   s.degrees = st.temp;
   s.fanspeed = IRac::strToFanspeed(st.fan.c_str());
   s.swingv = IRac::strToSwingV(st.vane.c_str());
-  s.swingh = stdAc::swingh_t::kOff;
+  s.swingh = IRac::strToSwingH(st.hvane.c_str());
   s.quiet = s.turbo = s.econo = s.filter = s.clean = s.beep = false;
   s.light = true;
   s.sleep = -1;

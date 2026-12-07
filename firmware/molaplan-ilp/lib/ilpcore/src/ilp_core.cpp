@@ -154,7 +154,7 @@ const char* const kUserModes[5] = {"heat", "cool", "dry", "fan", "auto"};
 
 bool applySet(JsonObjectConst cmd, Thermo& t, std::string& err, bool& changed) {
   mp::IrState n = t.st;
-  static const char* const fields[] = {"mode", "power", "temp", "fan", "swing", "vane"};  // mode first: it switches on
+  static const char* const fields[] = {"mode", "power", "temp", "fan", "swing", "vane", "hswing", "hvane"};  // mode first: it switches on
   for (const char* f : fields) {
     JsonVariantConst v = cmd[f];
     if (v.isNull()) continue;
@@ -170,7 +170,7 @@ bool applySet(JsonObjectConst cmd, Thermo& t, std::string& err, bool& changed) {
     if (!n.apply(f, v, err)) return false;
   }
   changed = n.power != t.st.power || n.mode != t.st.mode || fabs(n.temp - t.st.temp) > 0.01 || n.fan != t.st.fan ||
-            n.vane != t.st.vane;
+            n.vane != t.st.vane || n.hvane != t.st.hvane;
   t.st = n;
   return true;
 }
@@ -216,6 +216,7 @@ hpw::Cmd wiredCmd(JsonObjectConst cmd, const Thermo& t) {
   if (!cmd["temp"].isNull()) c.setpoint = t.st.temp;
   if (!cmd["fan"].isNull()) c.fan = t.st.fan;
   if (!cmd["swing"].isNull() || !cmd["vane"].isNull()) c.vane = t.st.vane;
+  if (!cmd["hswing"].isNull() || !cmd["hvane"].isNull()) c.hvane = t.st.hvane;
   return c;
 }
 
@@ -226,12 +227,13 @@ void adoptUnit(const hpw::State& u, Thermo& t) {
   if (!isnan(u.setpoint)) t.st.temp = u.setpoint;
   if (!u.fan.empty()) t.st.fan = u.fan;
   if (!u.vane.empty()) t.st.vane = u.vane;
+  if (!u.hvane.empty()) t.st.hvane = u.hvane;
 }
 
 bool ChangeTracker::shouldPublish(const Snapshot& s, uint32_t now, bool requested) {
   if (have_ && now - at_ < min_) return false;
   if (requested || !have_) return true;
-  if (s.power != last_.power || s.mode != last_.mode || s.fan != last_.fan || s.vane != last_.vane ||
+  if (s.power != last_.power || s.mode != last_.mode || s.fan != last_.fan || s.vane != last_.vane || s.hvane != last_.hvane ||
       s.faults != last_.faults || s.hpError != last_.hpError)
     return true;
   if (isnan(s.outdoor) != isnan(last_.outdoor) || (!isnan(s.outdoor) && fabs(s.outdoor - last_.outdoor) >= 1)) return true;
@@ -248,8 +250,15 @@ void ChangeTracker::published(const Snapshot& s, uint32_t now) {
   at_ = now;
 }
 
+bool SeqGate::accept(uint64_t seq) {
+  if (seq == 0) return true;  // old clients: apply in arrival order
+  if (seq < last_) return false;
+  last_ = seq;
+  return true;
+}
+
 void statusJson(JsonObject o, const Thermo& t, const Snapshot& s, const std::string& fw, int rssi, int64_t ts,
-                const hpw::State* unit, bool hpLink) {
+                const hpw::State* unit, bool hpLink, uint64_t seq, const std::string& src) {
   o["v"] = 1;
   o["fw"] = fw;
   o["power"] = t.st.power;
@@ -258,6 +267,22 @@ void statusJson(JsonObject o, const Thermo& t, const Snapshot& s, const std::str
   o["fan"] = t.st.fan;
   o["swing"] = t.st.vane == "auto";
   o["vane"] = t.st.vane;
+  o["hvane"] = t.st.hvane;
+  {
+    // What the louver controls can do for this unit (the app hides what is not supported).
+    int vcap = 2;
+    bool hcap = true;  // IR: the remote protocol decides, IRremoteESP8266 ignores what it lacks
+    if (t.wired()) {
+      const hpw::BrandInfo* bi = hpw::brandInfo(t.brand);
+      vcap = bi ? bi->vane : 0;
+      hcap = bi ? bi->hvane : false;
+    }
+    JsonObject caps = o["caps"].to<JsonObject>();
+    caps["vane"] = vcap == 0 ? "none" : (vcap == 1 ? "swing" : "pos");
+    caps["hvane"] = hcap;
+  }
+  o["seq"] = (double)seq;
+  if (!src.empty()) o["src"] = src;
   if (!isnan(s.room)) o["room"] = round(s.room * 10) / 10.0;
   else o["room"] = nullptr;
   o["variant"] = t.variant;

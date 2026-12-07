@@ -77,6 +77,7 @@ interface Att {
   will?: { topic: string; payload: string; retain: boolean };
   clean?: boolean;     // DISCONNECT received
   bad: number;         // ACL violations
+  chk?: number;        // last ownership check (ms); survives hibernation, the token does not
 }
 
 interface Info {
@@ -333,6 +334,7 @@ export class Device extends DurableObject<Env> {
       a.role = "user";
       a.uid = uid;
       a.bucket = { tokens: 5, at: Date.now() };
+      a.chk = Date.now();
       this.tokens.set(ws, { token: c.password, checked: Date.now() });
     } else {
       return fail(4, "unknown user");
@@ -389,11 +391,17 @@ export class Device extends DurableObject<Env> {
     }
     // User command.
     const t = this.tokens.get(ws);
-    if (!t) { ws.close(4001, "login again"); return false; }  // woke from hibernation: re-login
-    if (now - t.checked > RECHECK_MS) {
+    if (!t) {
+      // Woke from hibernation (the Durable Object sleeps between messages, the in-memory token is gone).
+      // The login itself is remembered in the socket attachment: a command within the re-check window is
+      // accepted as is (no dropped link, t413u); only an older login has to sign in again.
+      if (now - (a.chk ?? a.at) > RECHECK_MS) { ws.close(4001, "login again"); return false; }
+    } else if (now - t.checked > RECHECK_MS) {
       const uid = await this.ownerFor(t.token);
       if (uid !== undefined && uid !== a.uid) { ws.close(4003, "not owner"); return false; }
       t.checked = now;
+      a.chk = now;
+      this.save(ws, a);
     }
     if (!take(a.bucket, now, 5, 2000) || (await limited(this.env.CMD_LIMIT, `u:${a.uid}`))) {
       this.save(ws, a);

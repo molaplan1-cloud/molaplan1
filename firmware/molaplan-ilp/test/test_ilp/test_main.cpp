@@ -151,6 +151,50 @@ void test_status_json() {
   TEST_ASSERT_TRUE(d["secret"].isNull());
 }
 
+void test_louver_and_seq() {
+  Thermo t;
+  t.brand = "DAIKIN";
+  JsonDocument d;
+  std::string err;
+  bool changed = false;
+  deserializeJson(d, R"({"cmd":"set","vane":"low","hvane":"leftmax"})");
+  TEST_ASSERT_TRUE(applySet(d.as<JsonObjectConst>(), t, err, changed));
+  TEST_ASSERT_TRUE(changed);
+  EQS(t.st.vane, "low");
+  EQS(t.st.hvane, "leftmax");
+  JsonDocument bad;
+  deserializeJson(bad, R"({"cmd":"set","hvane":"sideways"})");
+  TEST_ASSERT_FALSE(applySet(bad.as<JsonObjectConst>(), t, err, changed));
+  EQS(t.st.hvane, "leftmax");  // a bad value changes nothing
+  deserializeJson(d, R"({"cmd":"set","hswing":true})");
+  TEST_ASSERT_TRUE(applySet(d.as<JsonObjectConst>(), t, err, changed));
+  EQS(t.st.hvane, "auto");
+  // louver change is a real change for the tracker
+  Snapshot a, b;
+  a.setpoint = b.setpoint = 21;
+  b.hvane = "left";
+  ChangeTracker c(0);
+  c.published(a, 0);
+  TEST_ASSERT_TRUE(c.shouldPublish(b, 10));
+  // status carries louver state, capabilities, seq and source
+  Snapshot s;
+  JsonDocument o;
+  statusJson(o.to<JsonObject>(), t, s, "1.2.3", -60, 1, nullptr, false, 1700000000123ULL, "unit");
+  EQS(o["hvane"].as<std::string>(), "auto");
+  EQS(o["caps"]["vane"].as<std::string>(), "pos");
+  TEST_ASSERT_TRUE(o["caps"]["hvane"].as<bool>());
+  EQS(o["src"].as<std::string>(), "unit");
+  TEST_ASSERT_TRUE(o["seq"].as<double>() > 1.6e12);
+  // last change wins: older seq is refused, equal/newer applies, 0 (old clients) always applies
+  SeqGate g;
+  TEST_ASSERT_TRUE(g.accept(100));
+  TEST_ASSERT_FALSE(g.accept(99));
+  TEST_ASSERT_TRUE(g.accept(100));
+  TEST_ASSERT_TRUE(g.accept(0));
+  TEST_ASSERT_TRUE(g.accept(101));
+  TEST_ASSERT_EQUAL(101, (int)g.last());
+}
+
 void test_ota_message_differs_from_bridge() {
   std::string m = otaMessageIlp("1.0.1", 10001, 1000, std::string(64, 'a'));
   TEST_ASSERT_TRUE(m.rfind("molaplan-ilp-ota|v1|", 0) == 0);
@@ -166,6 +210,7 @@ int main(int, char**) {
   RUN_TEST(test_commands);
   RUN_TEST(test_change_tracker);
   RUN_TEST(test_status_json);
+  RUN_TEST(test_louver_and_seq);
   RUN_TEST(test_ota_message_differs_from_bridge);
   return UNITY_END();
 }

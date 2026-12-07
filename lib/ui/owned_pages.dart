@@ -21,8 +21,10 @@ import '../owned/wifi_setup.dart';
 import '../state/app_state.dart' show AppState;
 import 'account_page.dart';
 import 'app_scope.dart';
+import 'ilp_controls.dart';
 
-bool get _canScan => !Plat.isWeb && !Plat.isWindows && !Plat.isLinux && !Plat.isMacOS;
+bool get _canScan =>
+    !Plat.isWeb && !Plat.isWindows && !Plat.isLinux && !Plat.isMacOS;
 
 String _two(int n) => n.toString().padLeft(2, '0');
 String _when(BuildContext context, DateTime t) {
@@ -65,31 +67,51 @@ class _OwnedDevicesPageState extends State<OwnedDevicesPage> {
   Widget build(BuildContext context) {
     final st = AppScope.read(context);
     return Scaffold(
-      appBar: AppBar(title: Text(tx(context, 'Ostetut Molaplan-laitteet', 'Bought Molaplan devices'))),
+      appBar: AppBar(
+        title: Text(
+          tx(context, 'Ostetut Molaplan-laitteet', 'Bought Molaplan devices'),
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           if (!st.account.signedIn) ...[
-            Text(tx(
-              context,
-              'Ostettu laite liitetään Molaplan-tiliin, jotta voit ohjata sitä myös kodin ulkopuolelta. Kirjaudu tai luo tili ensin.',
-              'A bought device is linked to your Molaplan account so you can control it away from home too. Sign in or create an account first.',
-            )),
+            Text(
+              tx(
+                context,
+                'Ostettu laite liitetään Molaplan-tiliin, jotta voit ohjata sitä myös kodin ulkopuolelta. Kirjaudu tai luo tili ensin.',
+                'A bought device is linked to your Molaplan account so you can control it away from home too. Sign in or create an account first.',
+              ),
+            ),
             const SizedBox(height: 12),
             FilledButton(
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AccountPage(startWithCode: true))),
-              child: Text(tx(context, 'Kirjaudu tai luo tili', 'Sign in or create an account')),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const AccountPage(startWithCode: true),
+                ),
+              ),
+              child: Text(
+                tx(
+                  context,
+                  'Kirjaudu tai luo tili',
+                  'Sign in or create an account',
+                ),
+              ),
             ),
           ] else ...[
-            if (store.loading && store.devices.isEmpty) const Center(child: CircularProgressIndicator()),
+            if (store.loading && store.devices.isEmpty)
+              const Center(child: CircularProgressIndicator()),
             if (!store.loading && store.devices.isEmpty)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: Text(tx(
-                  context,
-                  'Sinulla ei vielä ole ostettuja Molaplan-laitteita. Lisää laite laitteen tarrassa olevalla lunastuskoodilla.',
-                  'You have no bought Molaplan devices yet. Add one with the claim code on the device label.',
-                )),
+                child: Text(
+                  tx(
+                    context,
+                    'Sinulla ei vielä ole ostettuja Molaplan-laitteita. Lisää laite laitteen tarrassa olevalla lunastuskoodilla.',
+                    'You have no bought Molaplan devices yet. Add one with the claim code on the device label.',
+                  ),
+                ),
               ),
             for (final d in store.devices)
               Card(
@@ -98,18 +120,32 @@ class _OwnedDevicesPageState extends State<OwnedDevicesPage> {
                   leading: const Icon(Icons.thermostat),
                   title: Text(d.displayName),
                   subtitle: Text(
-                    d.isIlp ? tx(context, 'Ilmalämpöpumpun ohjain · ${d.shortName}', 'Heat pump controller · ${d.shortName}') : d.shortName,
+                    d.isIlp
+                        ? tx(
+                            context,
+                            'Ilmalämpöpumpun ohjain · ${d.shortName}',
+                            'Heat pump controller · ${d.shortName}',
+                          )
+                        : d.shortName,
                   ),
                   trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => IlpPage(device: d))),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => IlpPage(device: d)),
+                  ),
                 ),
               ),
             const SizedBox(height: 12),
             FilledButton.icon(
               key: const ValueKey('owned-add'),
               icon: const Icon(Icons.add),
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ClaimDevicePage())),
-              label: Text(tx(context, 'Lisää ostettu laite', 'Add a bought device')),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ClaimDevicePage()),
+              ),
+              label: Text(
+                tx(context, 'Lisää ostettu laite', 'Add a bought device'),
+              ),
             ),
           ],
         ],
@@ -120,7 +156,12 @@ class _OwnedDevicesPageState extends State<OwnedDevicesPage> {
 
 /// "Lisää ostettu laite": QR or typed claim code → linked to this account (R799).
 class ClaimDevicePage extends StatefulWidget {
-  const ClaimDevicePage({super.key, this.initialCode, this.returnDevice = false, this.expectId});
+  const ClaimDevicePage({
+    super.key,
+    this.initialCode,
+    this.returnDevice = false,
+    this.expectId,
+  });
   final String? initialCode;
 
   /// Pop with the claimed [OwnedDevice] instead of opening the heat pump view (LAN scan / tile picker).
@@ -133,7 +174,11 @@ class ClaimDevicePage extends StatefulWidget {
 }
 
 class _ClaimDevicePageState extends State<ClaimDevicePage> {
-  late final code = TextEditingController(text: widget.initialCode == null ? '' : prettyClaimCode(widget.initialCode!));
+  late final code = TextEditingController(
+    text: widget.initialCode == null
+        ? ''
+        : prettyClaimCode(widget.initialCode!),
+  );
   final name = TextEditingController();
   bool busy = false;
   ClaimProblem? problem;
@@ -146,7 +191,10 @@ class _ClaimDevicePageState extends State<ClaimDevicePage> {
   }
 
   Future<void> _scan() async {
-    final v = await Navigator.push<String>(context, MaterialPageRoute(builder: (_) => const _ClaimScanPage()));
+    final v = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(builder: (_) => const _ClaimScanPage()),
+    );
     if (v == null || !mounted) return;
     final c = parseClaimCode(v);
     setState(() {
@@ -166,7 +214,9 @@ class _ClaimDevicePageState extends State<ClaimDevicePage> {
       busy = true;
       problem = null;
     });
-    final r = await OwnedStore.instance.api(st).claim(c, name: name.text.trim());
+    final r = await OwnedStore.instance
+        .api(st)
+        .claim(c, name: name.text.trim());
     if (!mounted) return;
     if (!r.ok) {
       setState(() {
@@ -177,45 +227,77 @@ class _ClaimDevicePageState extends State<ClaimDevicePage> {
     }
     await OwnedStore.instance.refresh(st);
     if (!mounted) return;
-    final d = OwnedStore.instance.byId(r.id) ?? OwnedDevice(id: r.id, model: r.model, name: r.name);
+    final d =
+        OwnedStore.instance.byId(r.id) ??
+        OwnedDevice(id: r.id, model: r.model, name: r.name);
     if (widget.returnDevice) {
       Navigator.pop(context, d);
       return;
     }
-    unawaited(Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => IlpPage(device: d, justClaimed: true))));
+    unawaited(
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => IlpPage(device: d, justClaimed: true),
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final st = AppScope.read(context);
     return Scaffold(
-      appBar: AppBar(title: Text(tx(context, 'Lisää ostettu laite', 'Add a bought device'))),
+      appBar: AppBar(
+        title: Text(tx(context, 'Lisää ostettu laite', 'Add a bought device')),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text(tx(
-            context,
-            'Lunastuskoodi on laitteen tarrassa ja pakkauksessa. Koodi toimii kerran: laite liitetään tähän tiliin, eikä kukaan muu voi sen jälkeen ohjata sitä.',
-            'The claim code is on the device label and box. It works once: the device is linked to this account and nobody else can control it after that.',
-          )),
+          Text(
+            tx(
+              context,
+              'Lunastuskoodi on laitteen tarrassa ja pakkauksessa. Koodi toimii kerran: laite liitetään tähän tiliin, eikä kukaan muu voi sen jälkeen ohjata sitä.',
+              'The claim code is on the device label and box. It works once: the device is linked to this account and nobody else can control it after that.',
+            ),
+          ),
           const SizedBox(height: 16),
           if (!st.account.signedIn) ...[
-            Text(tx(context, 'Kirjaudu ensin Molaplan-tiliin tai luo uusi tili.', 'Sign in to your Molaplan account or create one first.')),
+            Text(
+              tx(
+                context,
+                'Kirjaudu ensin Molaplan-tiliin tai luo uusi tili.',
+                'Sign in to your Molaplan account or create one first.',
+              ),
+            ),
             const SizedBox(height: 12),
             FilledButton(
               key: const ValueKey('claim-signin'),
               onPressed: () async {
-                await Navigator.push(context, MaterialPageRoute(builder: (_) => const AccountPage(startWithCode: true)));
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const AccountPage(startWithCode: true),
+                  ),
+                );
                 if (mounted) setState(() {});
               },
-              child: Text(tx(context, 'Kirjaudu tai luo tili', 'Sign in or create an account')),
+              child: Text(
+                tx(
+                  context,
+                  'Kirjaudu tai luo tili',
+                  'Sign in or create an account',
+                ),
+              ),
             ),
           ] else ...[
             if (_canScan)
               OutlinedButton.icon(
                 icon: const Icon(Icons.qr_code_scanner),
                 onPressed: busy ? null : _scan,
-                label: Text(tx(context, 'Lue tarran QR-koodi', 'Scan the label QR code')),
+                label: Text(
+                  tx(context, 'Lue tarran QR-koodi', 'Scan the label QR code'),
+                ),
               ),
             const SizedBox(height: 12),
             TextField(
@@ -242,7 +324,11 @@ class _ClaimDevicePageState extends State<ClaimDevicePage> {
             if (problem != null) ...[
               const SizedBox(height: 12),
               Text(
-                tx(context, claimProblemText(problem!).$1, claimProblemText(problem!).$2),
+                tx(
+                  context,
+                  claimProblemText(problem!).$1,
+                  claimProblemText(problem!).$2,
+                ),
                 key: const ValueKey('claim-error'),
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
@@ -252,8 +338,18 @@ class _ClaimDevicePageState extends State<ClaimDevicePage> {
               key: const ValueKey('claim-submit'),
               onPressed: busy ? null : _claim,
               child: busy
-                  ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                  : Text(tx(context, 'Liitä laite tiliin', 'Link the device to my account')),
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(
+                      tx(
+                        context,
+                        'Liitä laite tiliin',
+                        'Link the device to my account',
+                      ),
+                    ),
             ),
           ],
         ],
@@ -272,10 +368,22 @@ class _ClaimScanPageState extends State<_ClaimScanPage> {
   bool _done = false;
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(tx(context, 'Osoita kameralla tarran QR-koodia', 'Point the camera at the label QR code'))),
+    appBar: AppBar(
+      title: Text(
+        tx(
+          context,
+          'Osoita kameralla tarran QR-koodia',
+          'Point the camera at the label QR code',
+        ),
+      ),
+    ),
     body: MobileScanner(
       onDetect: (cap) {
-        final v = cap.barcodes.map((b) => b.rawValue).whereType<String>().where((s) => parseClaimCode(s) != null).firstOrNull;
+        final v = cap.barcodes
+            .map((b) => b.rawValue)
+            .whereType<String>()
+            .where((s) => parseClaimCode(s) != null)
+            .firstOrNull;
         if (v != null && !_done) {
           _done = true;
           Navigator.pop(context, v);
@@ -285,7 +393,11 @@ class _ClaimScanPageState extends State<_ClaimScanPage> {
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Text(
-            tx(context, 'Kameraa ei voi käyttää. Kirjoita koodi käsin.', 'Cannot use the camera. Type the code instead.'),
+            tx(
+              context,
+              'Kameraa ei voi käyttää. Kirjoita koodi käsin.',
+              'Cannot use the camera. Type the code instead.',
+            ),
             textAlign: TextAlign.center,
           ),
         ),
@@ -297,7 +409,12 @@ class _ClaimScanPageState extends State<_ClaimScanPage> {
 /// The dedicated heat pump view (R805): dial + setpoint, mode, fan, power, room temperature,
 /// online / offline, faults and last update. Fine-tuning is under "Edistyneet".
 class IlpPage extends StatefulWidget {
-  const IlpPage({super.key, required this.device, this.justClaimed = false, this.controller});
+  const IlpPage({
+    super.key,
+    required this.device,
+    this.justClaimed = false,
+    this.controller,
+  });
   final OwnedDevice device;
   final bool justClaimed;
 
@@ -339,7 +456,12 @@ class _IlpPageState extends State<IlpPage> {
   void _changed() {
     // The account's name wins; make sure the device stores the same one (mDNS / LAN scan, t400u).
     final s = c.status;
-    if (!_nameSynced && s != null && s.nameKnown && c.state == IlpLinkState.connected && d.name.trim().isNotEmpty && s.name != d.name.trim()) {
+    if (!_nameSynced &&
+        s != null &&
+        s.nameKnown &&
+        c.state == IlpLinkState.connected &&
+        d.name.trim().isNotEmpty &&
+        s.name != d.name.trim()) {
       _nameSynced = true;
       c.setName(d.name);
     }
@@ -357,7 +479,11 @@ class _IlpPageState extends State<IlpPage> {
   Widget build(BuildContext context) {
     final s = c.status;
     final theme = Theme.of(context);
-    final online = c.state == IlpLinkState.connected && !c.deviceSettledOffline && (c.deviceOnline == true || (c.deviceOnline == false && !c.deviceSettledOffline));
+    final online =
+        c.state == IlpLinkState.connected &&
+        !c.deviceSettledOffline &&
+        (c.deviceOnline == true ||
+            (c.deviceOnline == false && !c.deviceSettledOffline));
     var (badgeFi, badgeEn, kind) = c.linkBadge;
     if (kind == 'offline') {
       final seen = c.lastSeen ?? d.lastSeen;
@@ -384,10 +510,19 @@ class _IlpPageState extends State<IlpPage> {
             children: [
               Icon(Icons.circle, size: 12, color: badgeColor),
               const SizedBox(width: 6),
-              Expanded(child: Text(tx(context, badgeFi, badgeEn), key: const ValueKey('ilp-online'))),
+              Expanded(
+                child: Text(
+                  tx(context, badgeFi, badgeEn),
+                  key: const ValueKey('ilp-online'),
+                ),
+              ),
               if (c.lastUpdate != null)
                 Text(
-                  tx(context, 'Päivitetty ${_when(context, c.lastUpdate!)}', 'Updated ${_when(context, c.lastUpdate!)}'),
+                  tx(
+                    context,
+                    'Päivitetty ${_when(context, c.lastUpdate!)}',
+                    'Updated ${_when(context, c.lastUpdate!)}',
+                  ),
                   key: const ValueKey('ilp-updated'),
                   style: theme.textTheme.bodySmall,
                 ),
@@ -418,7 +553,9 @@ class _IlpPageState extends State<IlpPage> {
               for (final m in ilpModes)
                 ChoiceChip(
                   key: ValueKey('ilp-mode-$m'),
-                  label: Text(tx(context, ilpModeText(m).$1, ilpModeText(m).$2)),
+                  label: Text(
+                    tx(context, ilpModeText(m).$1, ilpModeText(m).$2),
+                  ),
                   selected: s?.mode == m && (s?.power ?? false),
                   onSelected: online && s != null ? (_) => c.setMode(m) : null,
                 ),
@@ -428,41 +565,163 @@ class _IlpPageState extends State<IlpPage> {
           DropdownButtonFormField<String>(
             key: const ValueKey('ilp-fan'),
             initialValue: ilpFans.contains(s?.fan) ? s!.fan : 'auto',
-            decoration: InputDecoration(labelText: tx(context, 'Puhallin', 'Fan'), border: const OutlineInputBorder()),
+            decoration: InputDecoration(
+              labelText: tx(context, 'Puhallin', 'Fan'),
+              border: const OutlineInputBorder(),
+            ),
             items: [
-              for (final f in ilpFans) DropdownMenuItem(value: f, child: Text(tx(context, ilpFanText(f).$1, ilpFanText(f).$2))),
+              for (final f in ilpFans)
+                DropdownMenuItem(
+                  value: f,
+                  child: Text(tx(context, ilpFanText(f).$1, ilpFanText(f).$2)),
+                ),
             ],
-            onChanged: online && s != null ? (v) => v == null ? null : c.setFan(v) : null,
+            onChanged: online && s != null
+                ? (v) => v == null ? null : c.setFan(v)
+                : null,
           ),
+          if (s != null &&
+              (ilpVaneOptions(s).isNotEmpty ||
+                  ilpHVaneOptions(s).isNotEmpty)) ...[
+            const SizedBox(height: 12),
+            Text(
+              tx(context, 'Ilmavirran suunta', 'Airflow direction'),
+              style: theme.textTheme.titleSmall,
+            ),
+            const SizedBox(height: 6),
+            if (ilpVaneOptions(s).isNotEmpty)
+              DropdownButtonFormField<String>(
+                key: ValueKey('ilp-vane-${s.vane}'),
+                initialValue: ilpVaneOptions(s).contains(s.vane)
+                    ? s.vane
+                    : null,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: tx(context, 'Ylös / alas', 'Up / down'),
+                  border: const OutlineInputBorder(),
+                  prefixIcon: const Icon(Icons.swap_vert),
+                ),
+                items: [
+                  for (final v in ilpVaneOptions(s))
+                    DropdownMenuItem(
+                      value: v,
+                      child: Text(
+                        tx(context, ilpVaneText(v).$1, ilpVaneText(v).$2),
+                      ),
+                    ),
+                ],
+                onChanged: online
+                    ? (v) => v == null ? null : c.setVane(v)
+                    : null,
+              ),
+            if (ilpHVaneOptions(s).isNotEmpty) ...[
+              const SizedBox(height: 10),
+              DropdownButtonFormField<String>(
+                key: ValueKey('ilp-hvane-${s.hvane}'),
+                initialValue: ilpHVaneOptions(s).contains(s.hvane)
+                    ? s.hvane
+                    : null,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  labelText: tx(context, 'Vasen / oikea', 'Left / right'),
+                  border: const OutlineInputBorder(),
+                  prefixIcon: const Icon(Icons.swap_horiz),
+                ),
+                items: [
+                  for (final v in ilpHVaneOptions(s))
+                    DropdownMenuItem(
+                      value: v,
+                      child: Text(
+                        tx(context, ilpHVaneText(v).$1, ilpHVaneText(v).$2),
+                      ),
+                    ),
+                ],
+                onChanged: online
+                    ? (v) => v == null ? null : c.setHVane(v)
+                    : null,
+              ),
+            ],
+          ],
+          if (s != null && !s.wired)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text(
+                tx(
+                  context,
+                  'IR-versio lähettää vain käskyjä: se ei kuule kaukosäädintä, joten kaukosäätimellä tehty muutos ei näy täällä ennen kuin teet muutoksen sovelluksella. Johdotettu versio lukee yksikön todellisen tilan ja päivittää kaikki laitteesi automaattisesti.',
+                  'The IR variant only sends commands: it cannot hear the remote control, so a change made with the remote does not show here until you change something in the app. The wired variant reads the unit\'s real state and updates all your devices automatically.',
+                ),
+                key: const ValueKey('ilp-ir-note'),
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
           if (c.notice != null) ...[
             const SizedBox(height: 12),
-            Text(tx(context, c.notice!.$1, c.notice!.$2), style: TextStyle(color: theme.colorScheme.error)),
+            Text(
+              tx(context, c.notice!.$1, c.notice!.$2),
+              style: TextStyle(color: theme.colorScheme.error),
+            ),
           ],
           if (s != null && s.wired) _UnitInfo(status: s),
           const SizedBox(height: 16),
-          Text(tx(context, 'Vikatilanteet', 'Faults'), style: theme.textTheme.titleSmall),
+          Text(
+            tx(context, 'Vikatilanteet', 'Faults'),
+            style: theme.textTheme.titleSmall,
+          ),
           const SizedBox(height: 6),
           if (s == null)
             Text(tx(context, 'Ei tietoa vielä.', 'No information yet.'))
           else if (faults.isEmpty)
-            Row(children: [
-              const Icon(Icons.check_circle, color: Colors.green, size: 18),
-              const SizedBox(width: 6),
-              Text(tx(context, 'Ei vikoja', 'No faults'), key: const ValueKey('ilp-nofaults')),
-            ])
+            Row(
+              children: [
+                const Icon(Icons.check_circle, color: Colors.green, size: 18),
+                const SizedBox(width: 6),
+                Text(
+                  tx(context, 'Ei vikoja', 'No faults'),
+                  key: const ValueKey('ilp-nofaults'),
+                ),
+              ],
+            )
           else
             for (final f in faults)
               Card(
                 color: theme.colorScheme.errorContainer,
                 child: ListTile(
                   key: ValueKey('ilp-fault-$f'),
-                  leading: Icon(Icons.warning_amber, color: theme.colorScheme.onErrorContainer),
-                  title: Text(tx(context, ilpFaultText(f).$1, ilpFaultText(f).$2)),
-                  subtitle: f == 'hp_error' && s.hpError.isNotEmpty ? Text(tx(context, 'Koodi ${s.hpError}', 'Code ${s.hpError}')) : null,
+                  leading: Icon(
+                    Icons.warning_amber,
+                    color: theme.colorScheme.onErrorContainer,
+                  ),
+                  title: Text(
+                    tx(context, ilpFaultText(f).$1, ilpFaultText(f).$2),
+                  ),
+                  subtitle: f == 'hp_error' && s.hpError.isNotEmpty
+                      ? Text(
+                          tx(
+                            context,
+                            'Koodi ${s.hpError}',
+                            'Code ${s.hpError}',
+                          ),
+                        )
+                      : null,
                 ),
               ),
           const SizedBox(height: 16),
-          _Advanced(controller: c, device: d, onRenamed: (n) => setState(() => d = OwnedDevice(id: d.id, model: d.model, name: n, notifyTopic: d.notifyTopic, claimedAt: d.claimedAt, fw: d.fw, lastSeen: d.lastSeen))),
+          _Advanced(
+            controller: c,
+            device: d,
+            onRenamed: (n) => setState(
+              () => d = OwnedDevice(
+                id: d.id,
+                model: d.model,
+                name: n,
+                notifyTopic: d.notifyTopic,
+                claimedAt: d.claimedAt,
+                fw: d.fw,
+                lastSeen: d.lastSeen,
+              ),
+            ),
+          ),
         ],
       ),
     );
@@ -478,12 +737,28 @@ class _UnitInfo extends StatelessWidget {
     final s = status;
     String n(double v) => v.toStringAsFixed(1).replaceAll('.', ',');
     final rows = <(String, String)>[
-      (tx(context, 'Yhteys sisäyksikköön', 'Indoor unit link'), s.hpLink == true ? tx(context, 'Kunnossa', 'OK') : tx(context, 'Ei vastausta', 'No answer')),
-      if (s.outdoor != null) (tx(context, 'Ulkolämpötila', 'Outdoor temperature'), '${n(s.outdoor!)} °C'),
-      if (s.compressorHz != null) (tx(context, 'Kompressori', 'Compressor'), '${n(s.compressorHz!)} Hz'),
-      if (s.running != null) (tx(context, 'Käynnissä', 'Running'), s.running! ? tx(context, 'Kyllä', 'Yes') : tx(context, 'Ei', 'No')),
-      if (s.defrost) (tx(context, 'Sulatus', 'Defrost'), tx(context, 'Käynnissä', 'On')),
-      if (s.hpError.isNotEmpty) (tx(context, 'Vikakoodi', 'Fault code'), s.hpError),
+      (
+        tx(context, 'Yhteys sisäyksikköön', 'Indoor unit link'),
+        s.hpLink == true
+            ? tx(context, 'Kunnossa', 'OK')
+            : tx(context, 'Ei vastausta', 'No answer'),
+      ),
+      if (s.outdoor != null)
+        (
+          tx(context, 'Ulkolämpötila', 'Outdoor temperature'),
+          '${n(s.outdoor!)} °C',
+        ),
+      if (s.compressorHz != null)
+        (tx(context, 'Kompressori', 'Compressor'), '${n(s.compressorHz!)} Hz'),
+      if (s.running != null)
+        (
+          tx(context, 'Käynnissä', 'Running'),
+          s.running! ? tx(context, 'Kyllä', 'Yes') : tx(context, 'Ei', 'No'),
+        ),
+      if (s.defrost)
+        (tx(context, 'Sulatus', 'Defrost'), tx(context, 'Käynnissä', 'On')),
+      if (s.hpError.isNotEmpty)
+        (tx(context, 'Vikakoodi', 'Fault code'), s.hpError),
     ];
     return Card(
       key: const ValueKey('ilp-unit'),
@@ -493,12 +768,20 @@ class _UnitInfo extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(tx(context, 'Sisäyksikkö', 'Indoor unit'), style: Theme.of(context).textTheme.titleSmall),
+            Text(
+              tx(context, 'Sisäyksikkö', 'Indoor unit'),
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
             const SizedBox(height: 6),
             for (final r in rows)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Row(children: [Expanded(child: Text(r.$1)), Text(r.$2)]),
+                child: Row(
+                  children: [
+                    Expanded(child: Text(r.$1)),
+                    Text(r.$2),
+                  ],
+                ),
               ),
           ],
         ),
@@ -514,22 +797,30 @@ class _SetupHint extends StatelessWidget {
   Widget build(BuildContext context) => Card(
     child: Padding(
       padding: const EdgeInsets.all(12),
-      child: Text(tx(
-        context,
-        'Laite on nyt liitetty tiliisi. Kytke se virtaan lämpöpumpun lähelle. Jos laite ei vielä ole kodin Wi-Fi-verkossa, '
-            'liity puhelimella tai tietokoneella verkkoon ${device.shortName} (salasana on tarran asetuskoodi) ja valitse kodin verkko '
-            'avautuvalta sivulta. Voit antaa Wi-Fi-tiedot myös kohdasta Edistyneet › Wi-Fi-asetus.',
-        'The device is now linked to your account. Plug it in near the heat pump. If it is not on your home Wi-Fi yet, join the '
-            'network ${device.shortName} with your phone or computer (the password is the setup code on the label) and choose your '
-            'home network on the page that opens. You can also give the Wi-Fi details under Advanced › Wi-Fi setup.',
-      )),
+      child: Text(
+        tx(
+          context,
+          'Laite on nyt liitetty tiliisi. Kytke se virtaan lämpöpumpun lähelle. Jos laite ei vielä ole kodin Wi-Fi-verkossa, '
+              'liity puhelimella tai tietokoneella verkkoon ${device.shortName} (salasana on tarran asetuskoodi) ja valitse kodin verkko '
+              'avautuvalta sivulta. Voit antaa Wi-Fi-tiedot myös kohdasta Edistyneet › Wi-Fi-asetus.',
+          'The device is now linked to your account. Plug it in near the heat pump. If it is not on your home Wi-Fi yet, join the '
+              'network ${device.shortName} with your phone or computer (the password is the setup code on the label) and choose your '
+              'home network on the page that opens. You can also give the Wi-Fi details under Advanced › Wi-Fi setup.',
+        ),
+      ),
     ),
   );
 }
 
 /// Thermostat dial: arc 16–31 °C, big setpoint, room temperature, − / + buttons (0.5 °C steps).
 class _Dial extends StatelessWidget {
-  const _Dial({required this.setpoint, required this.room, required this.power, required this.enabled, required this.onChanged});
+  const _Dial({
+    required this.setpoint,
+    required this.room,
+    required this.power,
+    required this.enabled,
+    required this.onChanged,
+  });
   final double setpoint;
   final double? room;
   final bool power, enabled;
@@ -539,24 +830,38 @@ class _Dial extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final color = power ? theme.colorScheme.primary : theme.disabledColor;
-    String fmt(double v) => v.toStringAsFixed(v.truncateToDouble() == v ? 0 : 1).replaceAll('.', ',');
+    String fmt(double v) => v
+        .toStringAsFixed(v.truncateToDouble() == v ? 0 : 1)
+        .replaceAll('.', ',');
     return Column(
       children: [
         SizedBox(
           width: 220,
           height: 220,
           child: CustomPaint(
-            painter: _ArcPainter((setpoint - 16) / 15, color, theme.colorScheme.surfaceContainerHighest),
+            painter: _ArcPainter(
+              (setpoint - 16) / 15,
+              color,
+              theme.colorScheme.surfaceContainerHighest,
+            ),
             child: Center(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('${fmt(setpoint)} °C', key: const ValueKey('ilp-setpoint'), style: theme.textTheme.displaySmall?.copyWith(color: color)),
+                  Text(
+                    '${fmt(setpoint)} °C',
+                    key: const ValueKey('ilp-setpoint'),
+                    style: theme.textTheme.displaySmall?.copyWith(color: color),
+                  ),
                   const SizedBox(height: 4),
                   Text(
                     room == null
                         ? tx(context, 'Huone: –', 'Room: –')
-                        : tx(context, 'Huone: ${fmt(room!)} °C', 'Room: ${fmt(room!)} °C'),
+                        : tx(
+                            context,
+                            'Huone: ${fmt(room!)} °C',
+                            'Room: ${fmt(room!)} °C',
+                          ),
                     key: const ValueKey('ilp-room'),
                   ),
                 ],
@@ -571,7 +876,9 @@ class _Dial extends StatelessWidget {
               key: const ValueKey('ilp-minus'),
               iconSize: 32,
               tooltip: tx(context, 'Viileämmäksi', 'Cooler'),
-              onPressed: enabled && setpoint > 16 ? () => onChanged(setpoint - 0.5) : null,
+              onPressed: enabled && setpoint > 16
+                  ? () => onChanged(setpoint - 0.5)
+                  : null,
               icon: const Icon(Icons.remove),
             ),
             const SizedBox(width: 32),
@@ -579,7 +886,9 @@ class _Dial extends StatelessWidget {
               key: const ValueKey('ilp-plus'),
               iconSize: 32,
               tooltip: tx(context, 'Lämpimämmäksi', 'Warmer'),
-              onPressed: enabled && setpoint < 31 ? () => onChanged(setpoint + 0.5) : null,
+              onPressed: enabled && setpoint < 31
+                  ? () => onChanged(setpoint + 0.5)
+                  : null,
               icon: const Icon(Icons.add),
             ),
           ],
@@ -602,7 +911,13 @@ class _ArcPainter extends CustomPainter {
       ..strokeWidth = 14
       ..strokeCap = StrokeCap.round;
     canvas.drawArc(r, start, sweep, false, p..color = track);
-    canvas.drawArc(r, start, sweep * f.clamp(0.0, 1.0), false, p..color = color);
+    canvas.drawArc(
+      r,
+      start,
+      sweep * f.clamp(0.0, 1.0),
+      false,
+      p..color = color,
+    );
   }
 
   @override
@@ -611,7 +926,11 @@ class _ArcPainter extends CustomPainter {
 
 /// "Edistyneet" (R805): brand, swing, name, Wi-Fi from the app, firmware, notifications, release.
 class _Advanced extends StatelessWidget {
-  const _Advanced({required this.controller, required this.device, required this.onRenamed});
+  const _Advanced({
+    required this.controller,
+    required this.device,
+    required this.onRenamed,
+  });
   final IlpController controller;
   final OwnedDevice device;
   final ValueChanged<String> onRenamed;
@@ -620,7 +939,10 @@ class _Advanced extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = controller;
     final s = c.status;
-    final online = c.state == IlpLinkState.connected && !c.deviceSettledOffline && c.deviceOnline != null;
+    final online =
+        c.state == IlpLinkState.connected &&
+        !c.deviceSettledOffline &&
+        c.deviceOnline != null;
     final brands = s?.wired == true ? ilpWiredBrands : ilpBrands;
     return ExpansionTile(
       key: const ValueKey('ilp-advanced'),
@@ -631,9 +953,20 @@ class _Advanced extends StatelessWidget {
           key: ValueKey('ilp-variant-${s?.variant ?? ''}'),
           initialValue: s?.variant ?? 'ir',
           isExpanded: true,
-          decoration: InputDecoration(labelText: tx(context, 'Laitteen versio', 'Device variant'), border: const OutlineInputBorder()),
-          items: [for (final v in ilpVariants) DropdownMenuItem(value: v.$1, child: Text(tx(context, v.$2, v.$3)))],
-          onChanged: online && s != null ? (v) => v == null || v == s.variant ? null : c.setVariant(v) : null,
+          decoration: InputDecoration(
+            labelText: tx(context, 'Laitteen versio', 'Device variant'),
+            border: const OutlineInputBorder(),
+          ),
+          items: [
+            for (final v in ilpVariants)
+              DropdownMenuItem(
+                value: v.$1,
+                child: Text(tx(context, v.$2, v.$3)),
+              ),
+          ],
+          onChanged: online && s != null
+              ? (v) => v == null || v == s.variant ? null : c.setVariant(v)
+              : null,
         ),
         const SizedBox(height: 12),
         KeyedSubtree(
@@ -643,10 +976,19 @@ class _Advanced extends StatelessWidget {
             initialValue: brands.any((b) => b.$1 == s?.brand) ? s!.brand : null,
             isExpanded: true,
             decoration: InputDecoration(
-              labelText: s?.wired == true ? tx(context, 'Sisäyksikön liitäntä (merkki)', 'Indoor unit connector (brand)') : tx(context, 'Lämpöpumpun merkki', 'Heat pump brand'),
+              labelText: s?.wired == true
+                  ? tx(
+                      context,
+                      'Sisäyksikön liitäntä (merkki)',
+                      'Indoor unit connector (brand)',
+                    )
+                  : tx(context, 'Lämpöpumpun merkki', 'Heat pump brand'),
               border: const OutlineInputBorder(),
             ),
-            items: [for (final b in brands) DropdownMenuItem(value: b.$1, child: Text(b.$2))],
+            items: [
+              for (final b in brands)
+                DropdownMenuItem(value: b.$1, child: Text(b.$2)),
+            ],
             onChanged: online ? (v) => v == null ? null : c.setBrand(v) : null,
           ),
         ),
@@ -665,17 +1007,44 @@ class _Advanced extends StatelessWidget {
             key: const ValueKey('ilp-wifi'),
             leading: const Icon(Icons.wifi),
             title: Text(tx(context, 'Wi-Fi-asetus', 'Wi-Fi setup')),
-            subtitle: Text(tx(context, 'Liity ensin laitteen verkkoon ${device.shortName}', 'Join the device network ${device.shortName} first')),
-            onTap: () => showDialog<void>(context: context, builder: (_) => _WifiDialog(device: device)),
+            subtitle: Text(
+              tx(
+                context,
+                'Liity ensin laitteen verkkoon ${device.shortName}',
+                'Join the device network ${device.shortName} first',
+              ),
+            ),
+            onTap: () => showDialog<void>(
+              context: context,
+              builder: (_) => _WifiDialog(device: device),
+            ),
           ),
         ListTile(
           leading: const Icon(Icons.system_update),
-          title: Text(tx(context, 'Päivitä laiteohjelmisto', 'Update the firmware')),
-          subtitle: Text(tx(context, 'Versio ${s?.fw.isNotEmpty == true ? s!.fw : (device.fw ?? '–')}', 'Version ${s?.fw.isNotEmpty == true ? s!.fw : (device.fw ?? '–')}')),
+          title: Text(
+            tx(context, 'Päivitä laiteohjelmisto', 'Update the firmware'),
+          ),
+          subtitle: Text(
+            tx(
+              context,
+              'Versio ${s?.fw.isNotEmpty == true ? s!.fw : (device.fw ?? '–')}',
+              'Version ${s?.fw.isNotEmpty == true ? s!.fw : (device.fw ?? '–')}',
+            ),
+          ),
           onTap: online
               ? () {
                   c.updateFirmware();
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tx(context, 'Laite hakee uusimman version, jos sellainen on.', 'The device fetches the latest version if there is one.'))));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        tx(
+                          context,
+                          'Laite hakee uusimman version, jos sellainen on.',
+                          'The device fetches the latest version if there is one.',
+                        ),
+                      ),
+                    ),
+                  );
                 }
               : null,
         ),
@@ -684,8 +1053,16 @@ class _Advanced extends StatelessWidget {
           key: const ValueKey('ilp-diag'),
           leading: const Icon(Icons.monitor_heart_outlined),
           title: Text(tx(context, 'Diagnostiikka', 'Diagnostics')),
-          subtitle: Text(tx(context, 'Yhteys, muisti ja tapahtumat', 'Link, memory and events')),
-          onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => _DiagPage(controller: c))),
+          subtitle: Text(
+            tx(
+              context,
+              'Yhteys, muisti ja tapahtumat',
+              'Link, memory and events',
+            ),
+          ),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => _DiagPage(controller: c)),
+          ),
         ),
         ListTile(
           leading: const Icon(Icons.refresh),
@@ -694,14 +1071,26 @@ class _Advanced extends StatelessWidget {
         ),
         ListTile(
           key: const ValueKey('ilp-release'),
-          leading: Icon(Icons.link_off, color: Theme.of(context).colorScheme.error),
+          leading: Icon(
+            Icons.link_off,
+            color: Theme.of(context).colorScheme.error,
+          ),
           title: Text(tx(context, 'Vapauta laite', 'Release the device')),
-          subtitle: Text(tx(context, 'Esim. myyntiä varten: laite irrotetaan tilistäsi.', 'E.g. before selling: the device is unlinked from your account.')),
+          subtitle: Text(
+            tx(
+              context,
+              'Esim. myyntiä varten: laite irrotetaan tilistäsi.',
+              'E.g. before selling: the device is unlinked from your account.',
+            ),
+          ),
           onTap: () => _release(context),
         ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          child: Text('ID ${device.id}', style: Theme.of(context).textTheme.bodySmall),
+          child: Text(
+            'ID ${device.id}',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         ),
       ],
     );
@@ -716,8 +1105,14 @@ class _Advanced extends StatelessWidget {
         title: Text(tx(ctx, 'Nimeä uudelleen', 'Rename')),
         content: TextField(controller: ctl, autofocus: true, maxLength: 60),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tx(ctx, 'Peruuta', 'Cancel'))),
-          FilledButton(onPressed: () => Navigator.pop(ctx, ctl.text.trim()), child: Text(tx(ctx, 'Tallenna', 'Save'))),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(tx(ctx, 'Peruuta', 'Cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, ctl.text.trim()),
+            child: Text(tx(ctx, 'Tallenna', 'Save')),
+          ),
         ],
       ),
     );
@@ -730,7 +1125,17 @@ class _Advanced extends StatelessWidget {
       unawaited(OwnedStore.instance.refresh(st));
     } catch (_) {
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tx(context, 'Nimen tallennus epäonnistui.', 'Saving the name failed.'))));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              tx(
+                context,
+                'Nimen tallennus epäonnistui.',
+                'Saving the name failed.',
+              ),
+            ),
+          ),
+        );
       }
     }
   }
@@ -741,15 +1146,20 @@ class _Advanced extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(tx(ctx, 'Vapautetaanko laite?', 'Release the device?')),
-        content: Text(tx(
-          ctx,
-          'Laite irrotetaan tilistäsi, etkä voi enää ohjata sitä. Tarran vanha koodi lakkaa toimimasta; saat uuden kertakäyttöisen '
-              'koodin, jonka voit antaa uudelle omistajalle. Laitteen tehdasasetusten palautus ei vapauta laitetta.',
-          'The device is unlinked from your account and you can no longer control it. The old label code stops working; you get a '
-              'new one-time code to give to the new owner. Resetting the device does not release it.',
-        )),
+        content: Text(
+          tx(
+            ctx,
+            'Laite irrotetaan tilistäsi, etkä voi enää ohjata sitä. Tarran vanha koodi lakkaa toimimasta; saat uuden kertakäyttöisen '
+                'koodin, jonka voit antaa uudelle omistajalle. Laitteen tehdasasetusten palautus ei vapauta laitetta.',
+            'The device is unlinked from your account and you can no longer control it. The old label code stops working; you get a '
+                'new one-time code to give to the new owner. Resetting the device does not release it.',
+          ),
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tx(ctx, 'Peruuta', 'Cancel'))),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(tx(ctx, 'Peruuta', 'Cancel')),
+          ),
           FilledButton(
             key: const ValueKey('ilp-release-confirm'),
             onPressed: () => Navigator.pop(ctx, true),
@@ -765,7 +1175,17 @@ class _Advanced extends StatelessWidget {
     } catch (_) {}
     if (!context.mounted) return;
     if (code == null) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tx(context, 'Vapautus epäonnistui. Yritä uudelleen.', 'Releasing failed. Try again.'))));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            tx(
+              context,
+              'Vapautus epäonnistui. Yritä uudelleen.',
+              'Releasing failed. Try again.',
+            ),
+          ),
+        ),
+      );
       return;
     }
     await showDialog<void>(
@@ -776,14 +1196,31 @@ class _Advanced extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(tx(ctx, 'Uusi lunastuskoodi uudelle omistajalle (näytetään vain nyt):', 'New claim code for the new owner (shown only now):')),
+            Text(
+              tx(
+                ctx,
+                'Uusi lunastuskoodi uudelle omistajalle (näytetään vain nyt):',
+                'New claim code for the new owner (shown only now):',
+              ),
+            ),
             const SizedBox(height: 8),
-            SelectableText(prettyClaimCode(code!), key: const ValueKey('ilp-new-code'), style: Theme.of(ctx).textTheme.headlineSmall),
+            SelectableText(
+              prettyClaimCode(code!),
+              key: const ValueKey('ilp-new-code'),
+              style: Theme.of(ctx).textTheme.headlineSmall,
+            ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Clipboard.setData(ClipboardData(text: prettyClaimCode(code!))), child: Text(tx(ctx, 'Kopioi', 'Copy'))),
-          FilledButton(onPressed: () => Navigator.pop(ctx), child: Text(tx(ctx, 'Valmis', 'Done'))),
+          TextButton(
+            onPressed: () =>
+                Clipboard.setData(ClipboardData(text: prettyClaimCode(code!))),
+            child: Text(tx(ctx, 'Kopioi', 'Copy')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: Text(tx(ctx, 'Valmis', 'Done')),
+          ),
         ],
       ),
     );
@@ -808,26 +1245,42 @@ class _NotifyTileState extends State<_NotifyTile> {
       return ListTile(
         key: const ValueKey('ilp-push'),
         leading: const Icon(Icons.notifications_active),
-        title: Text(tx(context, 'Ilmoitukset tähän selaimeen', 'Notifications to this browser')),
-        subtitle: Text(msgFi == null
-            ? tx(context, 'Vioista ja yhteyden katkeamisesta. iPhonessa lisää Molaplan ensin Koti-valikkoon.', 'About faults and lost connection. On iPhone add Molaplan to the Home Screen first.')
-            : tx(context, msgFi!, msgEn!)),
+        title: Text(
+          tx(
+            context,
+            'Ilmoitukset tähän selaimeen',
+            'Notifications to this browser',
+          ),
+        ),
+        subtitle: Text(
+          msgFi == null
+              ? tx(
+                  context,
+                  'Vioista ja yhteyden katkeamisesta. iPhonessa lisää Molaplan ensin Koti-valikkoon.',
+                  'About faults and lost connection. On iPhone add Molaplan to the Home Screen first.',
+                )
+              : tx(context, msgFi!, msgEn!),
+        ),
         onTap: _webPush,
       );
     }
     return ListTile(
       leading: const Icon(Icons.notifications),
       title: Text(tx(context, 'Ilmoitukset', 'Notifications')),
-      subtitle: Text(tx(
-        context,
-        Plat.isAndroid
-            ? 'Vioista ja yhteyden katkeamisesta ilmoitetaan tässä sovelluksessa.'
-            : 'Vioista ja yhteyden katkeamisesta voi ilmoittaa ntfy-sovellus: kopioi tilausosoite.',
-        Plat.isAndroid
-            ? 'Faults and lost connection are notified in this app.'
-            : 'The ntfy app can notify you about faults and lost connection: copy the subscription address.',
-      )),
-      onTap: topic == null || Plat.isAndroid ? null : () => Clipboard.setData(ClipboardData(text: '$ntfyServer/$topic')),
+      subtitle: Text(
+        tx(
+          context,
+          Plat.isAndroid
+              ? 'Vioista ja yhteyden katkeamisesta ilmoitetaan tässä sovelluksessa.'
+              : 'Vioista ja yhteyden katkeamisesta voi ilmoittaa ntfy-sovellus: kopioi tilausosoite.',
+          Plat.isAndroid
+              ? 'Faults and lost connection are notified in this app.'
+              : 'The ntfy app can notify you about faults and lost connection: copy the subscription address.',
+        ),
+      ),
+      onTap: topic == null || Plat.isAndroid
+          ? null
+          : () => Clipboard.setData(ClipboardData(text: '$ntfyServer/$topic')),
     );
   }
 
@@ -837,17 +1290,37 @@ class _NotifyTileState extends State<_NotifyTile> {
       msgFi = fi;
       msgEn = en;
     });
-    if (!webPushSupported) return say('Tämä selain ei tue ilmoituksia.', 'This browser does not support notifications.');
+    if (!webPushSupported)
+      return say(
+        'Tämä selain ei tue ilmoituksia.',
+        'This browser does not support notifications.',
+      );
     try {
       final r = await http.get(Uri.parse('https://mqtt.molaplan.com/v1/vapid'));
       final key = (jsonDecode(r.body) as Map)['key'] as String?;
-      if (key == null || key.isEmpty) return say('Ilmoituspalvelu ei ole käytössä.', 'The notification service is not available.');
+      if (key == null || key.isEmpty)
+        return say(
+          'Ilmoituspalvelu ei ole käytössä.',
+          'The notification service is not available.',
+        );
       final sub = await webPushSubscribe(key);
-      if (sub == null) return say('Ilmoituksia ei sallittu.', 'Notifications were not allowed.');
-      await OwnedStore.instance.api(st).addPushSubscription(sub.$1, sub.$2, sub.$3);
-      say('Ilmoitukset tulevat nyt tähän selaimeen.', 'Notifications now come to this browser.');
+      if (sub == null)
+        return say(
+          'Ilmoituksia ei sallittu.',
+          'Notifications were not allowed.',
+        );
+      await OwnedStore.instance
+          .api(st)
+          .addPushSubscription(sub.$1, sub.$2, sub.$3);
+      say(
+        'Ilmoitukset tulevat nyt tähän selaimeen.',
+        'Notifications now come to this browser.',
+      );
     } catch (_) {
-      say('Ilmoitusten käyttöönotto epäonnistui.', 'Turning on notifications failed.');
+      say(
+        'Ilmoitusten käyttöönotto epäonnistui.',
+        'Turning on notifications failed.',
+      );
     }
   }
 }
@@ -860,7 +1333,9 @@ class _WifiDialog extends StatefulWidget {
 }
 
 class _WifiDialogState extends State<_WifiDialog> {
-  final code = TextEditingController(), ssid = TextEditingController(), pass = TextEditingController();
+  final code = TextEditingController(),
+      ssid = TextEditingController(),
+      pass = TextEditingController();
   bool busy = false;
   WifiSetupResult? result;
 
@@ -876,10 +1351,22 @@ class _WifiDialogState extends State<_WifiDialog> {
   Widget build(BuildContext context) {
     final (fi, en) = switch (result) {
       null => ('', ''),
-      WifiSetupResult.ok => ('Tallennettu. Laite liittyy nyt kodin verkkoon – palaa omaan verkkoosi.', 'Saved. The device now joins your home network – go back to your own network.'),
-      WifiSetupResult.wrongCode => ('Asetuskoodi oli väärin.', 'The setup code was wrong.'),
-      WifiSetupResult.notReachable => ('Laitetta ei tavoitettu. Liity ensin verkkoon ${widget.device.shortName}.', 'Could not reach the device. Join the network ${widget.device.shortName} first.'),
-      WifiSetupResult.rejected => ('Laite ei hyväksynyt tietoja.', 'The device did not accept the details.'),
+      WifiSetupResult.ok => (
+        'Tallennettu. Laite liittyy nyt kodin verkkoon – palaa omaan verkkoosi.',
+        'Saved. The device now joins your home network – go back to your own network.',
+      ),
+      WifiSetupResult.wrongCode => (
+        'Asetuskoodi oli väärin.',
+        'The setup code was wrong.',
+      ),
+      WifiSetupResult.notReachable => (
+        'Laitetta ei tavoitettu. Liity ensin verkkoon ${widget.device.shortName}.',
+        'Could not reach the device. Join the network ${widget.device.shortName} first.',
+      ),
+      WifiSetupResult.rejected => (
+        'Laite ei hyväksynyt tietoja.',
+        'The device did not accept the details.',
+      ),
     };
     return AlertDialog(
       title: Text(tx(context, 'Wi-Fi-asetus', 'Wi-Fi setup')),
@@ -887,26 +1374,65 @@ class _WifiDialogState extends State<_WifiDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(tx(
-              context,
-              'Pidä laitteen painiketta pohjassa 3 sekuntia, jos sen oma verkko ${widget.device.shortName} ei näy. Liity siihen ja täytä tiedot.',
-              'Hold the device button for 3 seconds if its own network ${widget.device.shortName} is not visible. Join it and fill in the details.',
-            )),
-            TextField(controller: code, obscureText: true, keyboardType: TextInputType.number, decoration: InputDecoration(labelText: tx(context, 'Asetuskoodi (tarrasta)', 'Setup code (label)'))),
-            TextField(controller: ssid, decoration: InputDecoration(labelText: tx(context, 'Kodin Wi-Fi-verkon nimi', 'Home Wi-Fi name'))),
-            TextField(controller: pass, obscureText: true, decoration: InputDecoration(labelText: tx(context, 'Wi-Fi-salasana', 'Wi-Fi password'))),
-            if (result != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(tx(context, fi, en))),
+            Text(
+              tx(
+                context,
+                'Pidä laitteen painiketta pohjassa 3 sekuntia, jos sen oma verkko ${widget.device.shortName} ei näy. Liity siihen ja täytä tiedot.',
+                'Hold the device button for 3 seconds if its own network ${widget.device.shortName} is not visible. Join it and fill in the details.',
+              ),
+            ),
+            TextField(
+              controller: code,
+              obscureText: true,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(
+                labelText: tx(
+                  context,
+                  'Asetuskoodi (tarrasta)',
+                  'Setup code (label)',
+                ),
+              ),
+            ),
+            TextField(
+              controller: ssid,
+              decoration: InputDecoration(
+                labelText: tx(
+                  context,
+                  'Kodin Wi-Fi-verkon nimi',
+                  'Home Wi-Fi name',
+                ),
+              ),
+            ),
+            TextField(
+              controller: pass,
+              obscureText: true,
+              decoration: InputDecoration(
+                labelText: tx(context, 'Wi-Fi-salasana', 'Wi-Fi password'),
+              ),
+            ),
+            if (result != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(tx(context, fi, en)),
+              ),
           ],
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: Text(tx(context, 'Sulje', 'Close'))),
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(tx(context, 'Sulje', 'Close')),
+        ),
         FilledButton(
           onPressed: busy
               ? null
               : () async {
                   setState(() => busy = true);
-                  final r = await sendWifiToDevice(setupCode: code.text, ssid: ssid.text.trim(), password: pass.text);
+                  final r = await sendWifiToDevice(
+                    setupCode: code.text,
+                    ssid: ssid.text.trim(),
+                    password: pass.text,
+                  );
                   if (mounted) {
                     setState(() {
                       busy = false;
@@ -926,7 +1452,10 @@ void openPendingClaim(BuildContext context, AppState st) {
   final c = pendingClaimCode;
   if (c == null) return;
   pendingClaimCode = null;
-  Navigator.push(context, MaterialPageRoute(builder: (_) => ClaimDevicePage(initialCode: c)));
+  Navigator.push(
+    context,
+    MaterialPageRoute(builder: (_) => ClaimDevicePage(initialCode: c)),
+  );
 }
 
 /// Diagnostics of one owned device (snapshot over MQTT `diag`, event log, copy).
@@ -965,13 +1494,20 @@ class _DiagPageState extends State<_DiagPage> {
       appBar: AppBar(
         title: Text(tx(context, 'Diagnostiikka', 'Diagnostics')),
         actions: [
-          TextButton(onPressed: c.state == IlpLinkState.connected ? c.requestDiag : null, child: Text(tx(context, 'Päivitä', 'Refresh'))),
+          TextButton(
+            onPressed: c.state == IlpLinkState.connected ? c.requestDiag : null,
+            child: Text(tx(context, 'Päivitä', 'Refresh')),
+          ),
           TextButton(
             onPressed: d == null
                 ? null
                 : () {
                     Clipboard.setData(ClipboardData(text: d.asText()));
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tx(context, 'Kopioitu', 'Copied'))));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(tx(context, 'Kopioitu', 'Copied')),
+                      ),
+                    );
                   },
             child: Text(tx(context, 'Kopioi', 'Copy')),
           ),
@@ -983,28 +1519,96 @@ class _DiagPageState extends State<_DiagPage> {
           if (flaps > 0)
             ListTile(
               leading: const Icon(Icons.sync_problem, color: Colors.orange),
-              title: Text(tx(context, 'Yhteys katkeilee', 'Connection is flapping')),
-              subtitle: Text(tx(context, '$flaps katkosta tällä istunnolla', '$flaps drops this session')),
+              title: Text(
+                tx(context, 'Yhteys katkeilee', 'Connection is flapping'),
+              ),
+              subtitle: Text(
+                tx(
+                  context,
+                  '$flaps katkosta tällä istunnolla',
+                  '$flaps drops this session',
+                ),
+              ),
             ),
           if (d == null)
-            Padding(padding: const EdgeInsets.all(24), child: Text(tx(context, 'Ei vielä diagnostiikkatietoja. Paina Päivitä, kun laite on yhteydessä.', 'No diagnostics yet. Tap Refresh when the device is online.')))
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                tx(
+                  context,
+                  'Ei vielä diagnostiikkatietoja. Paina Päivitä, kun laite on yhteydessä.',
+                  'No diagnostics yet. Tap Refresh when the device is online.',
+                ),
+              ),
+            )
           else ...[
             _row(context, 'Laiteohjelmisto', 'Firmware', d.fw),
             _row(context, 'Kortti', 'Board', d.board),
             _row(context, 'Käyntiaika', 'Uptime', '${d.upS} s'),
             _row(context, 'Käynnistyksen syy', 'Reset reason', d.reset),
-            _row(context, 'Vapaa muisti', 'Free heap', '${d.heap} / min ${d.heapMin}'),
-            _row(context, 'Wi-Fi', 'Wi-Fi', d.wifi ? 'RSSI ${d.rssi} dBm (${tx(context, d.rssiVerdict.$1, d.rssiVerdict.$2)}), kanava ${d.ch}' : tx(context, 'ei yhteyttä', 'no connection')),
-            _row(context, 'Wi-Fi-katkot', 'Wi-Fi drops', '${d.wifiDown} (syy ${d.wifiReason})'),
-            _row(context, 'MQTT', 'MQTT', d.mqtt ? tx(context, 'yhteydessä', 'connected') : tx(context, 'katkennut', 'down')),
-            _row(context, 'MQTT-katkot', 'MQTT drops', '${d.mqttDown} (virhe ${d.mqttErr})'),
-            _row(context, 'Silmukan viive (max)', 'Loop max latency', '${d.loopMaxMs} ms'),
-            _row(context, 'Väylä', 'Bus', 'ok ${d.busOk}, virhe ${d.busBad}, aikakatkaisu ${d.busTo}'
-                '${d.spiMaxUs != null ? ', SPI max ${d.spiMaxUs} µs, CPU ${d.spiCpuPct ?? 0} %' : ''}'),
+            _row(
+              context,
+              'Vapaa muisti',
+              'Free heap',
+              '${d.heap} / min ${d.heapMin}',
+            ),
+            _row(
+              context,
+              'Wi-Fi',
+              'Wi-Fi',
+              d.wifi
+                  ? 'RSSI ${d.rssi} dBm (${tx(context, d.rssiVerdict.$1, d.rssiVerdict.$2)}), kanava ${d.ch}'
+                  : tx(context, 'ei yhteyttä', 'no connection'),
+            ),
+            _row(
+              context,
+              'Wi-Fi-katkot',
+              'Wi-Fi drops',
+              '${d.wifiDown} (syy ${d.wifiReason})',
+            ),
+            _row(
+              context,
+              'MQTT',
+              'MQTT',
+              d.mqtt
+                  ? tx(context, 'yhteydessä', 'connected')
+                  : tx(context, 'katkennut', 'down'),
+            ),
+            _row(
+              context,
+              'MQTT-katkot',
+              'MQTT drops',
+              '${d.mqttDown} (virhe ${d.mqttErr})',
+            ),
+            _row(
+              context,
+              'Silmukan viive (max)',
+              'Loop max latency',
+              '${d.loopMaxMs} ms',
+            ),
+            _row(
+              context,
+              'Väylä',
+              'Bus',
+              'ok ${d.busOk}, virhe ${d.busBad}, aikakatkaisu ${d.busTo}, tyhjä ${d.busIdle}'
+                  '${d.spiMaxUs != null ? ', SPI max ${d.spiMaxUs} µs, CPU ${d.spiCpuPct ?? 0} %' : ''}',
+            ),
             const SizedBox(height: 16),
-            Text(tx(context, 'Tapahtumat', 'Events'), style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              tx(context, 'Tapahtumat', 'Events'),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             if (d.log.isEmpty)
-              Padding(padding: const EdgeInsets.only(top: 8), child: Text(tx(context, 'Ei tapahtumia puskurissa.', 'No events in the buffer.')))
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  tx(
+                    context,
+                    'Ei tapahtumia puskurissa.',
+                    'No events in the buffer.',
+                  ),
+                ),
+              )
             else
               for (final e in d.log.reversed)
                 ListTile(
@@ -1019,6 +1623,10 @@ class _DiagPageState extends State<_DiagPage> {
   }
 
   Widget _row(BuildContext context, String fi, String en, String value) {
-    return ListTile(dense: true, title: Text(tx(context, fi, en)), subtitle: Text(value));
+    return ListTile(
+      dense: true,
+      title: Text(tx(context, fi, en)),
+      subtitle: Text(value),
+    );
   }
 }

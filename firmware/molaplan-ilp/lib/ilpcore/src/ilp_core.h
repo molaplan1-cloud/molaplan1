@@ -111,7 +111,7 @@ bool applyConfig(JsonObjectConst cmd, Thermo& t, std::string& err);
 
 struct Snapshot {
   bool power = false;
-  std::string mode, fan, vane;
+  std::string mode, fan, vane, hvane;
   double outdoor = NAN, compressorHz = NAN;
   std::string hpError;
   double setpoint = NAN, room = NAN;
@@ -132,10 +132,22 @@ class ChangeTracker {
   uint32_t at_ = 0;
 };
 
+/// Last-change-wins across clients (t409u): commands carry `seq` (the sender's wall-clock ms). A command older than
+/// the last applied one is refused ("stale") and the device re-publishes its authoritative state instead.
+class SeqGate {
+ public:
+  bool accept(uint64_t seq);
+  uint64_t last() const { return last_; }
+
+ private:
+  uint64_t last_ = 0;
+};
+
 /// Status JSON published retained on mp/<id>/state and shown by the local page.
 /// [unit] = what a wired unit reports (null for IR / not yet known).
 void statusJson(JsonObject o, const Thermo& t, const Snapshot& s, const std::string& fw, int rssi, int64_t ts,
-                const hpw::State* unit = nullptr, bool hpLink = false);
+                const hpw::State* unit = nullptr, bool hpLink = false, uint64_t seq = 0,
+                const std::string& src = "");
 
 // ------------------------------------------------------------------ signed OTA (separate product key text)
 std::string otaMessageIlp(const std::string& version, uint32_t code, uint32_t size, const std::string& sha256);

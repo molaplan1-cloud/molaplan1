@@ -32,7 +32,8 @@ const molaplanProducts = <String, MolaplanProduct>{
 };
 
 MolaplanProduct molaplanProduct(String? type) =>
-    molaplanProducts[type == null || type.isEmpty ? 'ilp' : type] ?? molaplanProducts['ilp']!;
+    molaplanProducts[type == null || type.isEmpty ? 'ilp' : type] ??
+    molaplanProducts['ilp']!;
 
 /// Last 4 hex of a 16-char device id, upper case (F692).
 String molaplanShortId(String id) {
@@ -81,7 +82,8 @@ class MolaplanLanInfo {
 
   final String type, fw, id, board, name, short;
 
-  String get shortId => (short.isNotEmpty ? short : molaplanShortId(id)).toUpperCase();
+  String get shortId =>
+      (short.isNotEmpty ? short : molaplanShortId(id)).toUpperCase();
 
   static MolaplanLanInfo? tryParse(Object? j) {
     if (j is! Map) return null;
@@ -106,22 +108,43 @@ class MolaplanLanInfo {
     final type = (txt['type'] ?? '').trim();
     final id = (txt['id'] ?? '').trim();
     if (type.isEmpty || id.isEmpty) return null;
-    return tryParse({'type': type, 'id': id, 'fw': txt['fw'] ?? '', 'board': txt['board'] ?? '', 'name': txt['name'] ?? ''});
+    return tryParse({
+      'type': type,
+      'id': id,
+      'fw': txt['fw'] ?? '',
+      'board': txt['board'] ?? '',
+      'name': txt['name'] ?? '',
+    });
   }
 }
 
 /// Dashboard tile for an owned Molaplan device of [type].
-TileConfig molaplanTileFor({required String id, String type = 'ilp', String accountName = '', String deviceName = ''}) {
+TileConfig molaplanTileFor({
+  required String id,
+  String type = 'ilp',
+  String accountName = '',
+  String deviceName = '',
+}) {
   return TileConfig(
     type: TileType.value,
-    title: molaplanDisplayName(accountName: accountName, deviceName: deviceName, id: id, type: type),
+    title: molaplanDisplayName(
+      accountName: accountName,
+      deviceName: deviceName,
+      id: id,
+      type: type,
+    ),
     icon: 'ac_unit',
     colSpan: 2,
-    rowSpan: 2,
-    read: {'card': 'molaplan', 'type': type.isEmpty ? 'ilp' : type, 'deviceId': id},
+    rowSpan: 3,
+    read: {
+      'card': 'molaplan',
+      'type': type.isEmpty ? 'ilp' : type,
+      'deviceId': id,
+    },
   );
 }
 
 bool isMolaplanTile(TileConfig t) => t.read['card'] == 'molaplan';
 
-String? molaplanTileDeviceId(TileConfig t) => isMolaplanTile(t) ? '${t.read['deviceId'] ?? ''}' : null;
+String? molaplanTileDeviceId(TileConfig t) =>
+    isMolaplanTile(t) ? '${t.read['deviceId'] ?? ''}' : null;

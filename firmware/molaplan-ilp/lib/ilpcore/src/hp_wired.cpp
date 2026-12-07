@@ -13,6 +13,7 @@ void Driver::set(const Cmd& c) {
   if (!c.mode.empty()) want_.mode = c.mode;
   if (!c.fan.empty()) want_.fan = c.fan;
   if (!c.vane.empty()) want_.vane = c.vane;
+  if (!c.hvane.empty()) want_.hvane = c.hvane;
   if (!isnan(c.setpoint)) want_.setpoint = c.setpoint;
 }
 
@@ -130,6 +131,14 @@ class Cn105 : public Driver {
       p[12] = kMeVane[v];
       p[6] |= 0x10;
     }
+    // Wide vane (horizontal): packet[18], flag packet[7] bit 0 (SwiCago/HeatPump layout).
+    static const char* const hnames[] = {"leftmax", "left", "middle", "right", "rightmax", "auto"};
+    static const uint8_t hcodes[] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x0C};
+    int hv = idxOf(hnames, want_.hvane);
+    if (hv >= 0) {
+      p[18] = hcodes[hv];
+      p[7] |= 0x01;
+    }
     p[21] = cn105Checksum(p.data(), 21);
     return p;
   }
@@ -168,6 +177,12 @@ class Cn105 : public Driver {
           if (kMeFan[i] == d[6]) st_.fan = kMeFanName[i];
         for (size_t i = 0; i < sizeof kMeVane; i++)
           if (kMeVane[i] == d[7]) st_.vane = kMeVaneName[i];
+        {
+          static const char* const hnames[] = {"leftmax", "left", "middle", "right", "rightmax", "auto"};
+          static const uint8_t hcodes[] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x0C};
+          for (size_t i = 0; i < sizeof hcodes; i++)
+            if (hcodes[i] == (d[10] & 0x0F)) st_.hvane = hnames[i];
+        }
         st_.known = true;
         break;
       }
@@ -1079,13 +1094,13 @@ class Toshiba : public Driver {
 
 // ------------------------------------------------------------------ registry
 const BrandInfo kBrands[] = {
-    {"mitsubishi_cn105", "Mitsubishi Electric (CN105)", "CN105, JST PAP-05V-S", false, "high"},
-    {"panasonic_cnt", "Panasonic (CN-CNT)", "CN-CNT, JST PAP-05V-S", true, "medium"},
-    {"mhi_spi", "Mitsubishi Heavy (CNS)", "CNS, JST XHP-5", false, "medium"},
-    {"midea", "Midea ja rinnakkaismerkit (USB-portti)", "USB-A (5 V UART)", true, "medium"},
-    {"daikin_s21", "Daikin (S21)", "S21, JST EHR-5", false, "medium"},
-    {"toshiba", "Toshiba (CN22)", "CN22, JST PAP-05V-S", true, "low"},
-    {"gree", "Gree / Sinclair (Wi-Fi-moduulin liitin)", "4-napainen moduuliliitin", true, "low"},
+    {"mitsubishi_cn105", "Mitsubishi Electric (CN105)", "CN105, JST PAP-05V-S", false, "high", 2, true},
+    {"panasonic_cnt", "Panasonic (CN-CNT)", "CN-CNT, JST PAP-05V-S", true, "medium", 2, false},
+    {"mhi_spi", "Mitsubishi Heavy (CNS)", "CNS, JST XHP-5", false, "medium", 2, false},
+    {"midea", "Midea ja rinnakkaismerkit (USB-portti)", "USB-A (5 V UART)", true, "medium", 2, false},
+    {"daikin_s21", "Daikin (S21)", "S21, JST EHR-5", false, "medium", 1, false},
+    {"toshiba", "Toshiba (CN22)", "CN22, JST PAP-05V-S", true, "low", 2, false},
+    {"gree", "Gree / Sinclair (Wi-Fi-moduulin liitin)", "4-napainen moduuliliitin", true, "low", 2, false},
 };
 const size_t kBrandCount = sizeof(kBrands) / sizeof(kBrands[0]);
 
