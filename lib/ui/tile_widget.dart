@@ -1,3 +1,5 @@
+import '../owned/molaplan_product.dart';
+import 'molaplan_tile.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -988,6 +990,7 @@ class _TileWidgetState extends State<TileWidget> {
   }
 
   Widget _build(BuildContext context) {
+    if (isMolaplanTile(t)) return MolaplanTile(tile: t, editing: widget.editing);
     if (t.read['card'] is String) return _contentCard(context);
     // t144u: 0,5-size tiles get a compact variant (icon + value, one button, a mini toggle).
     if (isLogViewTile(t)) return LogTileView(tile: t, editing: widget.editing); // R486

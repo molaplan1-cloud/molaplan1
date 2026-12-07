@@ -120,8 +120,14 @@ class _OwnedDevicesPageState extends State<OwnedDevicesPage> {
 
 /// "Lisää ostettu laite": QR or typed claim code → linked to this account (R799).
 class ClaimDevicePage extends StatefulWidget {
-  const ClaimDevicePage({super.key, this.initialCode});
+  const ClaimDevicePage({super.key, this.initialCode, this.returnDevice = false, this.expectId});
   final String? initialCode;
+
+  /// Pop with the claimed [OwnedDevice] instead of opening the heat pump view (LAN scan / tile picker).
+  final bool returnDevice;
+
+  /// The device the user picked in the LAN list (shown in the hint; a different claimed id is still accepted).
+  final String? expectId;
   @override
   State<ClaimDevicePage> createState() => _ClaimDevicePageState();
 }
@@ -172,6 +178,10 @@ class _ClaimDevicePageState extends State<ClaimDevicePage> {
     await OwnedStore.instance.refresh(st);
     if (!mounted) return;
     final d = OwnedStore.instance.byId(r.id) ?? OwnedDevice(id: r.id, model: r.model, name: r.name);
+    if (widget.returnDevice) {
+      Navigator.pop(context, d);
+      return;
+    }
     unawaited(Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => IlpPage(device: d, justClaimed: true))));
   }
 
@@ -325,7 +335,14 @@ class _IlpPageState extends State<IlpPage> {
     c.addListener(_changed);
   }
 
+  bool _nameSynced = false;
   void _changed() {
+    // The account's name wins; make sure the device stores the same one (mDNS / LAN scan, t400u).
+    final s = c.status;
+    if (!_nameSynced && s != null && s.nameKnown && c.state == IlpLinkState.connected && d.name.trim().isNotEmpty && s.name != d.name.trim()) {
+      _nameSynced = true;
+      c.setName(d.name);
+    }
     if (mounted) setState(() {});
   }
 
@@ -708,6 +725,7 @@ class _Advanced extends StatelessWidget {
     if (v == null) return;
     try {
       await OwnedStore.instance.api(st).rename(device.id, v);
+      if (controller.status?.nameKnown == true) controller.setName(v);
       onRenamed(v);
       unawaited(OwnedStore.instance.refresh(st));
     } catch (_) {

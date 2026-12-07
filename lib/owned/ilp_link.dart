@@ -390,6 +390,9 @@ class IlpController extends ChangeNotifier {
   void setVariant(String variant) => _publish({'cmd': 'config', 'variant': variant, 'brand': ''});
   void refresh() => _publish({'cmd': 'status'});
   void requestDiag() => _publish({'cmd': 'diag_log'});
+
+  /// Customer-chosen name, stored on the device too (NVS, mDNS TXT, /api/info) – t400u.
+  void setName(String name) => _publish({'cmd': 'config', 'name': name.trim()});
   void updateFirmware() => _publish({'cmd': 'ota'});
 
   @override

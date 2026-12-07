@@ -87,6 +87,8 @@ class IlpStatus {
     this.rssi,
     this.fw = '',
     this.brand = '',
+    this.name = '',
+    this.nameKnown = false,
     this.variant = 'ir',
     this.vane = '',
     this.hpLink,
@@ -107,6 +109,12 @@ class IlpStatus {
   final int? rssi;
   final String fw;
   final String brand;
+
+  /// Name stored on the device (set from the app).
+  final String name;
+
+  /// True when the firmware reports a `name` field at all (older firmware would misread a name-only config).
+  final bool nameKnown;
   final String variant;
   final String vane;
 
@@ -135,6 +143,8 @@ class IlpStatus {
       rssi: (j['rssi'] as num?)?.toInt(),
       fw: '${j['fw'] ?? ''}',
       brand: '${j['brand'] ?? ''}',
+      name: '${j['name'] ?? ''}',
+      nameKnown: j.containsKey('name'),
       variant: j['variant'] == 'wired' ? 'wired' : 'ir',
       vane: '${j['vane'] ?? ''}',
       hpLink: hp['link'] is bool ? hp['link'] as bool : null,
@@ -159,6 +169,8 @@ class IlpStatus {
     rssi: rssi,
     fw: fw,
     brand: brand,
+    name: name,
+    nameKnown: nameKnown,
     variant: variant,
     vane: vane,
     hpLink: hpLink,

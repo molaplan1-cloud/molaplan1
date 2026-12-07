@@ -10,10 +10,13 @@ import '../devices/find.dart';
 import '../devices/registry.dart';
 import '../devices/scanner.dart';
 import '../models/models.dart';
+import '../owned/molaplan_product.dart';
+import '../owned/owned_store.dart';
 import '../templates/device_templates.dart';
 import 'add_device_wizard.dart';
 import 'app_scope.dart';
 import 'modbus_scan_page.dart';
+import 'molaplan_tile.dart';
 import 'template_gallery.dart';
 import 'web_info.dart';
 
@@ -72,6 +75,10 @@ String scanKindLabel(BuildContext context, ScanHit h) => switch (h.kind) {
   'camera' => '${tx(context, 'Kamera', 'Camera')}${h.id.isEmpty || h.id == 'onvif' ? '' : ' (${_brand(h.id)})'}',
   'homekit' => tx(context, 'HomeKit-laite', 'HomeKit device'),
   'airthings' => 'Airthings',
+  'molaplan' => (() {
+    final p = molaplanProduct(h.model);
+    return '${tx(context, p.nameFi, p.nameEn)} ${molaplanShortId(h.id)}';
+  })(),
   _ => tx(context, 'Tuntematon laite', 'Unknown device'),
 };
 
@@ -130,6 +137,14 @@ String scanTitle(BuildContext context, ScanHit h, Map<String, String> own) {
   if (h.role == 'router') {
     return tx(context, 'Reititin / hotspot', 'Router / hotspot') + (best.isEmpty ? '' : ' ($best)');
   }
+  if (h.kind == 'molaplan') {
+    // t400u: the customer's name – the account's for an owned device, else the one stored on the device.
+    final owned = OwnedStore.instance.byId(h.id)?.name;
+    final lbl = scanKindLabel(context, h);
+    final n = molaplanDisplayName(accountName: owned, deviceName: h.names['Molaplan'], id: h.id, type: h.model);
+    // The default fallback is in Finnish; show the localised label instead.
+    return n == molaplanFallbackName(h.id, type: h.model) ? lbl : n;
+  }
   if (h.known) return h.name.isNotEmpty ? h.name : scanKindLabel(context, h);
   if (best.isNotEmpty) return best;
   if (h.hint == 'ntfy_panel') return tx(context, 'Valvontapaneeli', 'Security panel');
@@ -138,7 +153,8 @@ String scanTitle(BuildContext context, ScanHit h, Map<String, String> own) {
   return t.isNotEmpty ? t : scanKindLabel(context, h);
 }
 
-IconData scanIcon(String kind) => switch (kind) {
+IconData scanIcon(String kind, [String model = '']) => switch (kind) {
+  'molaplan' => molaplanProduct(model).icon,
   'camera' => Icons.videocam_outlined,
   'hue' => Icons.lightbulb_outline,
   'dirigera' => Icons.hub_outlined,
@@ -288,6 +304,7 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
   Future<void> _add(ScanHit h) async {
     final flow = h.addFlow;
     if (flow == null) return;
+    if (flow.$1 == 'molaplan') return _addMolaplan(h, flow.$2);
     final dashboard = await _targetRoom(h);
     if (dashboard == null || !mounted) return;
     Widget? page;
@@ -313,6 +330,23 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
     }
     final ok = await Navigator.push<bool>(context, MaterialPageRoute(builder: (_) => page!));
     if (ok == true) widget.onAdded?.call(flow.$1 == 'provider');
+  }
+
+  /// t399u: a Molaplan device from the LAN list → (sign in +) claim if needed → the tile for its firmware type.
+  Future<void> _addMolaplan(ScanHit h, String type) async {
+    final st = AppScope.read(context);
+    final dev = await ensureOwnedMolaplanDevice(context, id: h.id, type: type);
+    if (dev == null || !mounted) return;
+    final dashboard = await _targetRoom(h);
+    if (dashboard == null || !mounted) return;
+    final added = await addMolaplanTileFor(st, dashboard, dev);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(added
+          ? tx(context, 'Kortti lisätty: ${dev.displayName}', 'Card added: ${dev.displayName}')
+          : tx(context, 'Kortti on jo tässä näkymässä.', 'The card is already on this dashboard.')),
+    ));
+    if (added) widget.onAdded?.call(false);
   }
 
   Future<void> _addNtfy(ScanHit h) async {
@@ -411,7 +445,7 @@ class _NetworkScanCardState extends State<NetworkScanCard> {
     final line = ListTile(
       key: ValueKey('scan-hit-${h.ip}'),
       leading: Icon(
-        h.known ? scanIcon(h.kind) : deviceTypeIcon(h.role == 'self' ? h.type : (h.role.isEmpty ? h.type : 'router')),
+        h.known ? scanIcon(h.kind, h.model) : deviceTypeIcon(h.role == 'self' ? h.type : (h.role.isEmpty ? h.type : 'router')),
       ),
       title: Text(scanTitle(context, h, own), key: ValueKey('scan-title-${h.ip}')),
       subtitle: _details(context, h, adv),

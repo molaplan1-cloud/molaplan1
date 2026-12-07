@@ -1188,6 +1188,12 @@ class AppLocalizationsSv extends AppLocalizations {
       'Enheten hämtar den senaste versionen om det finns en.';
 
   @override
+  String get s35ec9fb90c => 'Diagnostik';
+
+  @override
+  String get s7de0c412c6 => 'Länk, minne och händelser';
+
+  @override
   String get sfb63ff31ad => 'Få status nu';
 
   @override
@@ -1270,6 +1276,39 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s7edbc8741c => 'Skicka till enheten';
+
+  @override
+  String get sfb1a18d11f => 'Uppdatera';
+
+  @override
+  String get sd9762f0556 => 'Kopierat';
+
+  @override
+  String get sc33624b31f => 'Anslutning är flapping';
+
+  @override
+  String s9a0acfb4c0(String p0) {
+    return '$p0 släpper denna session';
+  }
+
+  @override
+  String get sa207918c78 =>
+      'Ingen diagnostik ännu. Tap Refresh när enheten är online.';
+
+  @override
+  String get sf71af783e6 => 'ingen anslutning';
+
+  @override
+  String get s4515f7921e => 'ansluten';
+
+  @override
+  String get s74a2f29233 => 'ner';
+
+  @override
+  String get sf38dea1121 => 'Händelser';
+
+  @override
+  String get sbbef8b82b7 => 'Inga händelser i bufferten.';
 
   @override
   String get sc51b1e0dc0 => 'Vad vill du lägga till?';
@@ -1972,9 +2011,6 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get sc871df3444 =>
       'Som standard skrivs lyckade hämtningar bara till loggen (Loggar och trender → Datahämtningar). En avisering skickas om en hämtning fortsätter att misslyckas.';
-
-  @override
-  String get sd9762f0556 => 'Kopierat';
 
   @override
   String get s703e5ec00e => 'Länken kopierad';
@@ -3664,9 +3700,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s3166c0583a => 'moln';
 
   @override
-  String get sf71af783e6 => 'ingen anslutning';
-
-  @override
   String get s294ed6ade0 => 'Lägg först till en annan plats.';
 
   @override
@@ -4071,6 +4104,22 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s95f80e9bdf => 'Fix';
 
   @override
+  String s3a94f02338(String p0) {
+    return 'Rum $p0 °C';
+  }
+
+  @override
+  String s6eb245d1b3(String p0) {
+    return '$p0 fel';
+  }
+
+  @override
+  String get s8f4eabe125 => 'Välj en enhet';
+
+  @override
+  String get s8b3eac9524 => 'Kortet är redan på denna vy.';
+
+  @override
   String get s12c2f8e6e4 => 'Endast hemnätverket';
 
   @override
@@ -4183,9 +4232,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sf3d644dd4c => 'Lär in en fjärrkontrollknapp';
-
-  @override
-  String get sfb1a18d11f => 'Uppdatera';
 
   @override
   String get s723b55b036 =>
@@ -5605,9 +5651,6 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get s8136103ea0 =>
       'Du kan få koordinater från en karttjänst. Platsen är inte härledd från en enhet.';
-
-  @override
-  String get sf38dea1121 => 'Händelser';
 
   @override
   String get sfc8151ffc9 => 'En händelse per rad i formatet YYYY-MM-DD | namn.';
@@ -8277,6 +8320,11 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s61151fb9b9 => 'Skapa ett rum';
+
+  @override
+  String sde74e2f79f(String p0) {
+    return 'Kort tillsatt: $p0';
+  }
 
   @override
   String get s23f4820db7 => 'Inte kontrollerbar ännu';
@@ -11127,11 +11175,14 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get s63a29bd5c4 => 'Molaplan värmepump';
+
+  @override
   String get sfb55b4ba61 =>
       'Koden erkändes inte. Kontrollera anspråkskoden på enhetsetiketten (10 tecken, t.ex. ABCD-EFGH-23).';
 
   @override
-  String get s9fa0c19c3e =>
+  String get s5c3509b474 =>
       'Den här enheten är redan kopplad till ett annat konto. Den tidigare ägaren måste släppa den i Molaplan först.';
 
   @override
@@ -11264,6 +11315,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String s3582892646(String p0) {
     return 'fel: $p0';
   }
+
+  @override
+  String get s808669f61f => 'Bra bra bra';
+
+  @override
+  String get s954bde05db => 'Mycket svag - passa en antenn';
 
   @override
   String get s8f2ee89c28 => 'Inga data';

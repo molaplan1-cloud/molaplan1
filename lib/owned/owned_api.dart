@@ -91,7 +91,7 @@ class ClaimResult {
     'The code was not recognised. Check the claim code on the device label (10 characters, e.g. ABCD-EFGH-23).',
   ),
   ClaimProblem.alreadyClaimed => (
-    'Laite on jo liitetty toiseen tiliin. Edellisen omistajan pitää ensin vapauttaa se Molaplanissa.',
+    'Laite kuuluu toiselle tilille. Edellisen omistajan pitää ensin vapauttaa se Molaplanissa.',
     'This device is already linked to another account. The previous owner must release it in Molaplan first.',
   ),
   ClaimProblem.rateLimited => (

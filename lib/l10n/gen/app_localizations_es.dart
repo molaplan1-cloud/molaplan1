@@ -1199,6 +1199,12 @@ class AppLocalizationsEs extends AppLocalizations {
       'El dispositivo marca la última versión si hay una.';
 
   @override
+  String get s35ec9fb90c => 'Diagnósticos';
+
+  @override
+  String get s7de0c412c6 => 'Enlace, memoria y eventos';
+
+  @override
   String get sfb63ff31ad => 'Obtenga el estado ahora';
 
   @override
@@ -1281,6 +1287,39 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get s7edbc8741c => 'Enviar al dispositivo';
+
+  @override
+  String get sfb1a18d11f => 'Actualizar';
+
+  @override
+  String get sd9762f0556 => 'Copiado';
+
+  @override
+  String get sc33624b31f => 'La conexión está llenando';
+
+  @override
+  String s9a0acfb4c0(String p0) {
+    return '$p0 drops this session';
+  }
+
+  @override
+  String get sa207918c78 =>
+      'No hay diagnóstico todavía. Pulsa Refresh cuando el dispositivo está en línea.';
+
+  @override
+  String get sf71af783e6 => 'sin conexión';
+
+  @override
+  String get s4515f7921e => 'conectado';
+
+  @override
+  String get s74a2f29233 => 'abajo';
+
+  @override
+  String get sf38dea1121 => 'Eventos';
+
+  @override
+  String get sbbef8b82b7 => 'No hay eventos en el búfer.';
 
   @override
   String get sc51b1e0dc0 => '¿Qué quieres añadir?';
@@ -1989,9 +2028,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sc871df3444 =>
       'Por defecto, las consultas correctas solo se escriben en el registro (Registros y tendencias → Consultas de datos). Se envía una notificación si una consulta sigue fallando.';
-
-  @override
-  String get sd9762f0556 => 'Copiado';
 
   @override
   String get s703e5ec00e => 'Enlace copiado';
@@ -3699,9 +3735,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get s3166c0583a => 'nube';
 
   @override
-  String get sf71af783e6 => 'sin conexión';
-
-  @override
   String get s294ed6ade0 => 'Añade primero otro lugar.';
 
   @override
@@ -4109,6 +4142,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get s95f80e9bdf => 'Corrección';
 
   @override
+  String s3a94f02338(String p0) {
+    return 'Habitación $p0 °C';
+  }
+
+  @override
+  String s6eb245d1b3(String p0) {
+    return '$p0 fallas';
+  }
+
+  @override
+  String get s8f4eabe125 => 'Elija un dispositivo';
+
+  @override
+  String get s8b3eac9524 => 'La tarjeta ya está en esta vista.';
+
+  @override
   String get s12c2f8e6e4 => 'Solo en la red de casa';
 
   @override
@@ -4221,9 +4270,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sf3d644dd4c => 'Aprender un botón del mando';
-
-  @override
-  String get sfb1a18d11f => 'Actualizar';
 
   @override
   String get s723b55b036 =>
@@ -5661,9 +5707,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get s8136103ea0 =>
       'Usted puede obtener coordenadas de un servicio de mapa. La ubicación no se infiere de un dispositivo.';
-
-  @override
-  String get sf38dea1121 => 'Eventos';
 
   @override
   String get sfc8151ffc9 => 'Un evento por línea en el formato YYYY-MM-DD .';
@@ -8353,6 +8396,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get s61151fb9b9 => 'Crear una habitación';
+
+  @override
+  String sde74e2f79f(String p0) {
+    return 'Tarjeta añadida: $p0';
+  }
 
   @override
   String get s23f4820db7 => 'no controlable todavía';
@@ -11226,12 +11274,15 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get s63a29bd5c4 => 'Bomba de calor Molaplan';
+
+  @override
   String get sfb55b4ba61 =>
       'El código no fue reconocido. Compruebe el código de reclamación en la etiqueta del dispositivo (10 caracteres, por ejemplo ABCD-EFGH-23).';
 
   @override
-  String get s9fa0c19c3e =>
-      'Este dispositivo ya está vinculado a otra cuenta. El anterior propietario debe liberarlo en Molaplan primero.';
+  String get s5c3509b474 =>
+      'Este dispositivo ya está vinculado a otra cuenta. El propietario anterior debe liberarlo en Molaplan primero.';
 
   @override
   String get s71ee5516cd => 'Espera 15 minutos y vuelve a intentarlo.';
@@ -11364,6 +11415,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String s3582892646(String p0) {
     return 'Fault: $p0';
   }
+
+  @override
+  String get s808669f61f => 'Bien';
+
+  @override
+  String get s954bde05db => 'muy débil – encajar en una antena';
 
   @override
   String get s8f2ee89c28 => 'Sin datos';

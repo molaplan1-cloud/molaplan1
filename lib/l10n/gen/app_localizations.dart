@@ -2276,6 +2276,18 @@ abstract class AppLocalizations {
   /// **'The device fetches the latest version if there is one.'**
   String get s820b5e9e19;
 
+  /// fi: Diagnostiikka
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get s35ec9fb90c;
+
+  /// fi: Yhteys, muisti ja tapahtumat
+  ///
+  /// In en, this message translates to:
+  /// **'Link, memory and events'**
+  String get s7de0c412c6;
+
   /// fi: Hae tila nyt
   ///
   /// In en, this message translates to:
@@ -2425,6 +2437,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send to the device'**
   String get s7edbc8741c;
+
+  /// fi: Päivitä
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get sfb1a18d11f;
+
+  /// fi: Kopioitu
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get sd9762f0556;
+
+  /// fi: Yhteys katkeilee
+  ///
+  /// In en, this message translates to:
+  /// **'Connection is flapping'**
+  String get sc33624b31f;
+
+  /// fi: {p0} katkosta tällä istunnolla
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} drops this session'**
+  String s9a0acfb4c0(String p0);
+
+  /// fi: Ei vielä diagnostiikkatietoja. Paina Päivitä, kun laite on yhteydessä.
+  ///
+  /// In en, this message translates to:
+  /// **'No diagnostics yet. Tap Refresh when the device is online.'**
+  String get sa207918c78;
+
+  /// fi: ei yhteyttä
+  ///
+  /// In en, this message translates to:
+  /// **'no connection'**
+  String get sf71af783e6;
+
+  /// fi: yhteydessä
+  ///
+  /// In en, this message translates to:
+  /// **'connected'**
+  String get s4515f7921e;
+
+  /// fi: katkennut
+  ///
+  /// In en, this message translates to:
+  /// **'down'**
+  String get s74a2f29233;
+
+  /// fi: Tapahtumat
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get sf38dea1121;
+
+  /// fi: Ei tapahtumia puskurissa.
+  ///
+  /// In en, this message translates to:
+  /// **'No events in the buffer.'**
+  String get sbbef8b82b7;
 
   /// fi: Mitä lisätään?
   ///
@@ -3697,12 +3769,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'By default, successful fetches are written only to the log (Logs and trends → Data fetches). A notification is sent if a fetch keeps failing.'**
   String get sc871df3444;
-
-  /// fi: Kopioitu
-  ///
-  /// In en, this message translates to:
-  /// **'Copied'**
-  String get sd9762f0556;
 
   /// fi: Linkki kopioitu
   ///
@@ -6710,12 +6776,6 @@ abstract class AppLocalizations {
   /// **'cloud'**
   String get s3166c0583a;
 
-  /// fi: ei yhteyttä
-  ///
-  /// In en, this message translates to:
-  /// **'no connection'**
-  String get sf71af783e6;
-
   /// fi: Lisää ensin toinen paikka.
   ///
   /// In en, this message translates to:
@@ -7430,6 +7490,30 @@ abstract class AppLocalizations {
   /// **'Fix'**
   String get s95f80e9bdf;
 
+  /// fi: Huone {p0} °C
+  ///
+  /// In en, this message translates to:
+  /// **'Room {p0} °C'**
+  String s3a94f02338(String p0);
+
+  /// fi: {p0} vikaa
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} faults'**
+  String s6eb245d1b3(String p0);
+
+  /// fi: Valitse laite
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a device'**
+  String get s8f4eabe125;
+
+  /// fi: Kortti on jo tässä näkymässä.
+  ///
+  /// In en, this message translates to:
+  /// **'The card is already on this dashboard.'**
+  String get s8b3eac9524;
+
   /// fi: Vain kotiverkossa
   ///
   /// In en, this message translates to:
@@ -7633,12 +7717,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Learn a remote button'**
   String get sf3d644dd4c;
-
-  /// fi: Päivitä
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh'**
-  String get sfb1a18d11f;
 
   /// fi: Lisää ensin toinen huone tai alue tähän paikkaan.
   ///
@@ -10171,12 +10249,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can get coordinates from a map service. The location is not inferred from a device.'**
   String get s8136103ea0;
-
-  /// fi: Tapahtumat
-  ///
-  /// In en, this message translates to:
-  /// **'Events'**
-  String get sf38dea1121;
 
   /// fi: Yksi tapahtuma riville muodossa VVVV-KK-PP | nimi.
   ///
@@ -15002,6 +15074,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create a room'**
   String get s61151fb9b9;
+
+  /// fi: Kortti lisätty: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Card added: {p0}'**
+  String sde74e2f79f(String p0);
 
   /// fi: ei vielä ohjattavissa
   ///
@@ -20057,17 +20135,23 @@ abstract class AppLocalizations {
   /// **'The device did not accept the change: {p0}'**
   String s1cc38dc53e(String p0);
 
+  /// fi: Molaplan ilmalämpöpumppu
+  ///
+  /// In en, this message translates to:
+  /// **'Molaplan heat pump'**
+  String get s63a29bd5c4;
+
   /// fi: Koodia ei tunnistettu. Tarkista lunastuskoodi laitteen tarrasta (10 merkkiä, esim. ABCD-EFGH-23).
   ///
   /// In en, this message translates to:
   /// **'The code was not recognised. Check the claim code on the device label (10 characters, e.g. ABCD-EFGH-23).'**
   String get sfb55b4ba61;
 
-  /// fi: Laite on jo liitetty toiseen tiliin. Edellisen omistajan pitää ensin vapauttaa se Molaplanissa.
+  /// fi: Laite kuuluu toiselle tilille. Edellisen omistajan pitää ensin vapauttaa se Molaplanissa.
   ///
   /// In en, this message translates to:
   /// **'This device is already linked to another account. The previous owner must release it in Molaplan first.'**
-  String get s9fa0c19c3e;
+  String get s5c3509b474;
 
   /// fi: Liian monta yritystä. Odota 15 minuuttia ja yritä uudelleen.
   ///
@@ -20320,6 +20404,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fault: {p0}'**
   String s3582892646(String p0);
+
+  /// fi: hyvä
+  ///
+  /// In en, this message translates to:
+  /// **'good'**
+  String get s808669f61f;
+
+  /// fi: erittäin heikko – lisää antenni
+  ///
+  /// In en, this message translates to:
+  /// **'very weak – fit an antenna'**
+  String get s954bde05db;
 
   /// fi: Ei tietoa
   ///

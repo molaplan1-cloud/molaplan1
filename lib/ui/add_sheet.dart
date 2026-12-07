@@ -4,6 +4,7 @@
 library;
 
 
+import 'molaplan_tile.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../devices/registry.dart';
@@ -112,6 +113,13 @@ class _ServiceTile {
 }
 
 const _serviceTiles = [
+  _ServiceTile(
+    'molaplan_ilp', Icons.ac_unit, Color(0xFFE0703C),
+    'Molaplan ilmalämpöpumppu', 'Molaplan heat pump',
+    'Oma Molaplan-ohjain: asetus- ja huonelämpö, tila, virta, vika ja yhteys – napauta avataksesi ohjauksen.',
+    'Your Molaplan controller: set and room temperature, mode, power, fault and connection – tap to open the controls.',
+    group: 'device',
+  ),
   _ServiceTile(
     'entity', Icons.sensors_outlined, Color(0xFF8FA8C7),
     'Entiteetti / sensori', 'Entity / sensor',
@@ -526,6 +534,8 @@ Future<List<String>> showServiceTileSheet(
           ),
         ),
       );
+    case 'molaplan_ilp':
+      await addMolaplanTile(context, d);
     case 'price':
       await template('electricity_price');
     case 'weather':

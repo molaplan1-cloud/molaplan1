@@ -2,7 +2,7 @@
 /// and which dashboard tile they get. New firmware types register here (R819 / t399u, t400u).
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/models.dart';
 

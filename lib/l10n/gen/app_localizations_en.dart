@@ -1187,6 +1187,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'The device fetches the latest version if there is one.';
 
   @override
+  String get s35ec9fb90c => 'Diagnostics';
+
+  @override
+  String get s7de0c412c6 => 'Link, memory and events';
+
+  @override
   String get sfb63ff31ad => 'Get the status now';
 
   @override
@@ -1269,6 +1275,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s7edbc8741c => 'Send to the device';
+
+  @override
+  String get sfb1a18d11f => 'Refresh';
+
+  @override
+  String get sd9762f0556 => 'Copied';
+
+  @override
+  String get sc33624b31f => 'Connection is flapping';
+
+  @override
+  String s9a0acfb4c0(String p0) {
+    return '$p0 drops this session';
+  }
+
+  @override
+  String get sa207918c78 =>
+      'No diagnostics yet. Tap Refresh when the device is online.';
+
+  @override
+  String get sf71af783e6 => 'no connection';
+
+  @override
+  String get s4515f7921e => 'connected';
+
+  @override
+  String get s74a2f29233 => 'down';
+
+  @override
+  String get sf38dea1121 => 'Events';
+
+  @override
+  String get sbbef8b82b7 => 'No events in the buffer.';
 
   @override
   String get sc51b1e0dc0 => 'What do you want to add?';
@@ -1972,9 +2011,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sc871df3444 =>
       'By default, successful fetches are written only to the log (Logs and trends → Data fetches). A notification is sent if a fetch keeps failing.';
-
-  @override
-  String get sd9762f0556 => 'Copied';
 
   @override
   String get s703e5ec00e => 'Link copied';
@@ -3662,9 +3698,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s3166c0583a => 'cloud';
 
   @override
-  String get sf71af783e6 => 'no connection';
-
-  @override
   String get s294ed6ade0 => 'Add another place first.';
 
   @override
@@ -4067,6 +4100,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s95f80e9bdf => 'Fix';
 
   @override
+  String s3a94f02338(String p0) {
+    return 'Room $p0 °C';
+  }
+
+  @override
+  String s6eb245d1b3(String p0) {
+    return '$p0 faults';
+  }
+
+  @override
+  String get s8f4eabe125 => 'Choose a device';
+
+  @override
+  String get s8b3eac9524 => 'The card is already on this dashboard.';
+
+  @override
   String get s12c2f8e6e4 => 'Home network only';
 
   @override
@@ -4179,9 +4228,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sf3d644dd4c => 'Learn a remote button';
-
-  @override
-  String get sfb1a18d11f => 'Refresh';
 
   @override
   String get s723b55b036 => 'Add another room or area to this place first.';
@@ -5594,9 +5640,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get s8136103ea0 =>
       'You can get coordinates from a map service. The location is not inferred from a device.';
-
-  @override
-  String get sf38dea1121 => 'Events';
 
   @override
   String get sfc8151ffc9 =>
@@ -8264,6 +8307,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s61151fb9b9 => 'Create a room';
+
+  @override
+  String sde74e2f79f(String p0) {
+    return 'Card added: $p0';
+  }
 
   @override
   String get s23f4820db7 => 'not controllable yet';
@@ -11109,11 +11157,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get s63a29bd5c4 => 'Molaplan heat pump';
+
+  @override
   String get sfb55b4ba61 =>
       'The code was not recognised. Check the claim code on the device label (10 characters, e.g. ABCD-EFGH-23).';
 
   @override
-  String get s9fa0c19c3e =>
+  String get s5c3509b474 =>
       'This device is already linked to another account. The previous owner must release it in Molaplan first.';
 
   @override
@@ -11244,6 +11295,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String s3582892646(String p0) {
     return 'Fault: $p0';
   }
+
+  @override
+  String get s808669f61f => 'good';
+
+  @override
+  String get s954bde05db => 'very weak – fit an antenna';
 
   @override
   String get s8f2ee89c28 => 'No data';

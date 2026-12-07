@@ -1193,6 +1193,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s820b5e9e19 => 'Laite hakee uusimman version, jos sellainen on.';
 
   @override
+  String get s35ec9fb90c => 'Diagnostiikka';
+
+  @override
+  String get s7de0c412c6 => 'Yhteys, muisti ja tapahtumat';
+
+  @override
   String get sfb63ff31ad => 'Hae tila nyt';
 
   @override
@@ -1274,6 +1280,39 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s7edbc8741c => 'Lähetä laitteelle';
+
+  @override
+  String get sfb1a18d11f => 'Päivitä';
+
+  @override
+  String get sd9762f0556 => 'Kopioitu';
+
+  @override
+  String get sc33624b31f => 'Yhteys katkeilee';
+
+  @override
+  String s9a0acfb4c0(String p0) {
+    return '$p0 katkosta tällä istunnolla';
+  }
+
+  @override
+  String get sa207918c78 =>
+      'Ei vielä diagnostiikkatietoja. Paina Päivitä, kun laite on yhteydessä.';
+
+  @override
+  String get sf71af783e6 => 'ei yhteyttä';
+
+  @override
+  String get s4515f7921e => 'yhteydessä';
+
+  @override
+  String get s74a2f29233 => 'katkennut';
+
+  @override
+  String get sf38dea1121 => 'Tapahtumat';
+
+  @override
+  String get sbbef8b82b7 => 'Ei tapahtumia puskurissa.';
 
   @override
   String get sc51b1e0dc0 => 'Mitä lisätään?';
@@ -1978,9 +2017,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get sc871df3444 =>
       'Oletuksena onnistuneet haut merkitään vain lokiin (Lokit ja trendit → Tietohaut). Ilmoitus tulee, jos haku epäonnistuu toistuvasti.';
-
-  @override
-  String get sd9762f0556 => 'Kopioitu';
 
   @override
   String get s703e5ec00e => 'Linkki kopioitu';
@@ -3670,9 +3706,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s3166c0583a => 'pilvessä';
 
   @override
-  String get sf71af783e6 => 'ei yhteyttä';
-
-  @override
   String get s294ed6ade0 => 'Lisää ensin toinen paikka.';
 
   @override
@@ -4078,6 +4111,22 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s95f80e9bdf => 'Korjaa';
 
   @override
+  String s3a94f02338(String p0) {
+    return 'Huone $p0 °C';
+  }
+
+  @override
+  String s6eb245d1b3(String p0) {
+    return '$p0 vikaa';
+  }
+
+  @override
+  String get s8f4eabe125 => 'Valitse laite';
+
+  @override
+  String get s8b3eac9524 => 'Kortti on jo tässä näkymässä.';
+
+  @override
   String get s12c2f8e6e4 => 'Vain kotiverkossa';
 
   @override
@@ -4190,9 +4239,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sf3d644dd4c => 'Opettele kaukosäätimen nappi';
-
-  @override
-  String get sfb1a18d11f => 'Päivitä';
 
   @override
   String get s723b55b036 => 'Lisää ensin toinen huone tai alue tähän paikkaan.';
@@ -5613,9 +5659,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get s8136103ea0 =>
       'Voit hakea koordinaatit karttapalvelusta. Sijaintia ei päätellä laitteesta.';
-
-  @override
-  String get sf38dea1121 => 'Tapahtumat';
 
   @override
   String get sfc8151ffc9 =>
@@ -8284,6 +8327,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s61151fb9b9 => 'Luo uusi huone';
+
+  @override
+  String sde74e2f79f(String p0) {
+    return 'Kortti lisätty: $p0';
+  }
 
   @override
   String get s23f4820db7 => 'ei vielä ohjattavissa';
@@ -11136,12 +11184,15 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get s63a29bd5c4 => 'Molaplan ilmalämpöpumppu';
+
+  @override
   String get sfb55b4ba61 =>
       'Koodia ei tunnistettu. Tarkista lunastuskoodi laitteen tarrasta (10 merkkiä, esim. ABCD-EFGH-23).';
 
   @override
-  String get s9fa0c19c3e =>
-      'Laite on jo liitetty toiseen tiliin. Edellisen omistajan pitää ensin vapauttaa se Molaplanissa.';
+  String get s5c3509b474 =>
+      'Laite kuuluu toiselle tilille. Edellisen omistajan pitää ensin vapauttaa se Molaplanissa.';
 
   @override
   String get s71ee5516cd =>
@@ -11273,6 +11324,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String s3582892646(String p0) {
     return 'Vika: $p0';
   }
+
+  @override
+  String get s808669f61f => 'hyvä';
+
+  @override
+  String get s954bde05db => 'erittäin heikko – lisää antenni';
 
   @override
   String get s8f2ee89c28 => 'Ei tietoa';

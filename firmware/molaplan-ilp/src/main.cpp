@@ -168,7 +168,7 @@ void statusNow(JsonObject out) {
   ilp::statusJson(out, thermo, s, MP_FW_VERSION, WiFi.status() == WL_CONNECTED ? WiFi.RSSI() : 0, nowMs(),
                   thermo.wired() ? &unit : nullptr, unitLink);
   out["board"] = ilp::buildPins().id;
-  if (!deviceName().empty()) out["name"] = deviceName();
+  out["name"] = deviceName();  // always present: tells the app this firmware understands a name-only config
 }
 
 void handleCommand(JsonObjectConst cmd, JsonObject res, bool local) {

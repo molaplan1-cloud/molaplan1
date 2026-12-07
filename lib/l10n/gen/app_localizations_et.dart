@@ -1188,6 +1188,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s820b5e9e19 => 'Seade tõmbab uusima versiooni, kui see on olemas.';
 
   @override
+  String get s35ec9fb90c => 'Diagnostika';
+
+  @override
+  String get s7de0c412c6 => 'Link, mälu ja sündmused';
+
+  @override
   String get sfb63ff31ad => 'Võta staatus kohe';
 
   @override
@@ -1269,6 +1275,39 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s7edbc8741c => 'Saada seadmesse';
+
+  @override
+  String get sfb1a18d11f => 'Värskenda';
+
+  @override
+  String get sd9762f0556 => 'Kopeeritud';
+
+  @override
+  String get sc33624b31f => 'Ühendus on lehvimas';
+
+  @override
+  String s9a0acfb4c0(String p0) {
+    return '$p0 katkestab seansi';
+  }
+
+  @override
+  String get sa207918c78 =>
+      'Diagnoosi veel pole. Puuduta värskendust, kui seade on võrgus.';
+
+  @override
+  String get sf71af783e6 => 'ühendus puudub';
+
+  @override
+  String get s4515f7921e => 'ühendatud';
+
+  @override
+  String get s74a2f29233 => 'alla';
+
+  @override
+  String get sf38dea1121 => 'Sündmused';
+
+  @override
+  String get sbbef8b82b7 => 'Puhver ei sisalda sündmusi.';
 
   @override
   String get sc51b1e0dc0 => 'Mida sa lisada tahad?';
@@ -1969,9 +2008,6 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get sc871df3444 =>
       'Vaikimisi kirjutatakse õnnestunud päringud ainult logisse (Logid ja trendid → Andmepäringud). Teade saadetakse, kui päring ebaõnnestub korduvalt.';
-
-  @override
-  String get sd9762f0556 => 'Kopeeritud';
 
   @override
   String get s703e5ec00e => 'Link kopeeritud';
@@ -3657,9 +3693,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s3166c0583a => 'pilves';
 
   @override
-  String get sf71af783e6 => 'ühendus puudub';
-
-  @override
   String get s294ed6ade0 => 'Lisa kõigepealt teine koht.';
 
   @override
@@ -4063,6 +4096,22 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s95f80e9bdf => 'Fix';
 
   @override
+  String s3a94f02338(String p0) {
+    return 'Ruum $p0 °C';
+  }
+
+  @override
+  String s6eb245d1b3(String p0) {
+    return '$p0 vead';
+  }
+
+  @override
+  String get s8f4eabe125 => 'Seadme valimine';
+
+  @override
+  String get s8b3eac9524 => 'Kaart on juba selles vaates.';
+
+  @override
   String get s12c2f8e6e4 => 'Ainult koduvõrgus';
 
   @override
@@ -4175,9 +4224,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sf3d644dd4c => 'Õpeta puldi nupp';
-
-  @override
-  String get sfb1a18d11f => 'Värskenda';
 
   @override
   String get s723b55b036 =>
@@ -5595,9 +5641,6 @@ class AppLocalizationsEt extends AppLocalizations {
   @override
   String get s8136103ea0 =>
       'Koordinaadid saab hankida kaarditeenusest. Asukohta ei tuletata seadmest.';
-
-  @override
-  String get sf38dea1121 => 'Sündmused';
 
   @override
   String get sfc8151ffc9 =>
@@ -8267,6 +8310,11 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s61151fb9b9 => 'Luua ruum';
+
+  @override
+  String sde74e2f79f(String p0) {
+    return 'Lisatud kaart: $p0';
+  }
 
   @override
   String get s23f4820db7 => 'ei ole veel kontrollitav';
@@ -11109,11 +11157,14 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
+  String get s63a29bd5c4 => 'Molaplan soojuspump';
+
+  @override
   String get sfb55b4ba61 =>
       'Koodi ei tuvastatud. Kontrolli nõudekoodi seadme sildil (10 märki, nt ABCD- EFGH- 23).';
 
   @override
-  String get s9fa0c19c3e =>
+  String get s5c3509b474 =>
       'See seade on juba seotud teise kontoga. Eelmine omanik peab selle esmalt Molaplanis välja andma.';
 
   @override
@@ -11245,6 +11296,12 @@ class AppLocalizationsEt extends AppLocalizations {
   String s3582892646(String p0) {
     return 'Viga: $p0';
   }
+
+  @override
+  String get s808669f61f => 'hea';
+
+  @override
+  String get s954bde05db => 'väga nõrk – mahutab antenni';
 
   @override
   String get s8f2ee89c28 => 'Andmed puuduvad';

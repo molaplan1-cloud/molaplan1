@@ -1023,13 +1023,49 @@
  "@sb50466077c": {
   "x-mt": true
  },
+ "s98ad460285": "Kood {p0}",
+ "@s98ad460285": {
+  "x-mt": true
+ },
+ "s5227bb4936": "Siseruumide üksuse link",
+ "@s5227bb4936": {
+  "x-mt": true
+ },
  "sdd90bda342": "OK",
+ "se46f75322f": "Vastust pole",
+ "@se46f75322f": {
+  "x-mt": true
+ },
  "sb74370fc1e": "Välistemperatuur",
  "s3ca74f3ef8": "Kompressor",
  "@s3ca74f3ef8": {
   "x-mt": true
  },
+ "s98dc1e70b1": "Jooksmine",
+ "@s98dc1e70b1": {
+  "x-mt": true
+ },
+ "sf9f886eba3": "Jah",
+ "@sf9f886eba3": {
+  "x-mt": true
+ },
+ "sb96fdd03c3": "Ei",
+ "@sb96fdd03c3": {
+  "x-mt": true
+ },
+ "s08ae8cc6b6": "Sulatamine",
+ "@s08ae8cc6b6": {
+  "x-mt": true
+ },
  "s6b6864481a": "Sees",
+ "s41ae1438a9": "Veakood",
+ "@s41ae1438a9": {
+  "x-mt": true
+ },
+ "s1befe73b7d": "Siseseade",
+ "@s1befe73b7d": {
+  "x-mt": true
+ },
  "s3905da83d1": "Seade on nüüd seotud sinu kontoga. Ühenda see soojuspumba lähedusse. Kui see pole veel sinu kodus Wi-Fi, siis liitu võrguga {p0} telefoni või arvutiga (parool on seadistuskood sildil) ja vali avaneval leheküljel oma koduvõrk. Wi-Fi üksikasju saab anda ka jaotises Advanced › Wi-Fi seadistus.",
  "@s3905da83d1": {
   "x-mt": true
@@ -1051,6 +1087,14 @@
   "x-mt": true
  },
  "sf4caddf894": "Täpsemalt",
+ "s3f9c8c0c36": "Seadme variant",
+ "@s3f9c8c0c36": {
+  "x-mt": true
+ },
+ "sc2ff18437a": "Siseseadme pistik (kaubamärk)",
+ "@sc2ff18437a": {
+  "x-mt": true
+ },
  "safc7f1325c": "Soojuspumba kaubamärk",
  "s303e36247f": "Õõtsumine",
  "s59d55f8882": "Nimeta ümber",
@@ -1163,6 +1207,13 @@
  "s1e593aeca2": "Sulge",
  "s7edbc8741c": "Saada seadmesse",
  "@s7edbc8741c": {
+  "x-mt": true
+ },
+ "sfb1a18d11f": "Värskenda",
+ "sd9762f0556": "Kopeeritud",
+ "sf71af783e6": "ühendus puudub",
+ "sf38dea1121": "Sündmused",
+ "@sf38dea1121": {
   "x-mt": true
  },
  "sc51b1e0dc0": "Mida sa lisada tahad?",
@@ -1599,7 +1650,6 @@
  "s6b8c0469dc": "Salvestatud sellesse rakendusse",
  "scafc63f250": "Teavita ka siis, kui andmepäring õnnestub",
  "sc871df3444": "Vaikimisi kirjutatakse õnnestunud päringud ainult logisse (Logid ja trendid → Andmepäringud). Teade saadetakse, kui päring ebaõnnestub korduvalt.",
- "sd9762f0556": "Kopeeritud",
  "s703e5ec00e": "Link kopeeritud",
  "s3bfcb448ea": "Ava link",
  "s5794ae95b6": "Otsetee ja avakuva",
@@ -3115,7 +3165,6 @@
  "sc0037abc06": "kohtvõrgus",
  "s01ce0d25bf": "silla kaudu",
  "s3166c0583a": "pilves",
- "sf71af783e6": "ühendus puudub",
  "s294ed6ade0": "Lisa kõigepealt teine koht.",
  "s0c44fa7453": "Teisalda teise kohta",
  "s9426ee079a": "Seade ja selle kaardid teisaldatakse. Kaugjuurdepääs kasutab seejärel uue koha kodusilda (kui see on olemas).",
@@ -3539,7 +3588,6 @@
  },
  "safe0429a90": "Hinnajuhtimine",
  "sf3d644dd4c": "Õpeta puldi nupp",
- "sfb1a18d11f": "Värskenda",
  "s723b55b036": "Lisage sellele kohale kõigepealt teine ruum või ala.",
  "@s723b55b036": {
   "x-mt": true
@@ -4743,10 +4791,6 @@
  },
  "s8136103ea0": "Koordinaadid saab hankida kaarditeenusest. Asukohta ei tuletata seadmest.",
  "@s8136103ea0": {
-  "x-mt": true
- },
- "sf38dea1121": "Sündmused",
- "@sf38dea1121": {
   "x-mt": true
  },
  "sfc8151ffc9": "Üks sündmus rea kohta vormingus AAAA-KK-PP  ⁇  nimi.",
@@ -9907,10 +9951,6 @@
  "@sfb55b4ba61": {
   "x-mt": true
  },
- "s9fa0c19c3e": "See seade on juba seotud teise kontoga. Eelmine omanik peab selle esmalt Molaplanis välja andma.",
- "@s9fa0c19c3e": {
-  "x-mt": true
- },
  "s71ee5516cd": "Liiga palju katseid, oota 15 minutit ja proovi uuesti.",
  "@s71ee5516cd": {
   "x-mt": true
@@ -9988,6 +10028,34 @@
  "@sd74157038b": {
   "x-mt": true
  },
+ "sfa00975688": "Mitsubishi Electric (CN105)",
+ "@sfa00975688": {
+  "x-mt": true
+ },
+ "s13469e0642": "Panasonic (CN-CNT)",
+ "@s13469e0642": {
+  "x-mt": true
+ },
+ "s46f53898da": "Mitsubishi Heavy (CNS)",
+ "@s46f53898da": {
+  "x-mt": true
+ },
+ "sb18d18cb4a": "Midea ja rinnakkaismerkit (USB)",
+ "@sb18d18cb4a": {
+  "x-mt": true
+ },
+ "s7856b6f817": "Daikin (S21)",
+ "@s7856b6f817": {
+  "x-mt": true
+ },
+ "sf3b111faf7": "Toshiba (CN22)",
+ "@sf3b111faf7": {
+  "x-mt": true
+ },
+ "sd671a35a71": "Gree / Sinclair",
+ "@sd671a35a71": {
+  "x-mt": true
+ },
  "s9a1c9036fa": "Ventilaator",
  "s43c9b88580": "Auto",
  "s05b591248a": "Vaikseim",
@@ -10016,6 +10084,14 @@
  },
  "s4e866c27fb": "Käsk ei jõudnud soojuspumbani",
  "@s4e866c27fb": {
+  "x-mt": true
+ },
+ "s1f7ede5ecf": "Siseseadmega ei ole ühendust (kontrollige juhtmestikku ja kaubamärki)",
+ "@s1f7ede5ecf": {
+  "x-mt": true
+ },
+ "s745679c260": "Siseseade teatab veakoodist",
+ "@s745679c260": {
   "x-mt": true
  },
  "s1a958e60a2": "Toatemperatuur alla külmumispiiri",
@@ -15588,84 +15664,72 @@
  "@s93cc7b53b6": {
   "x-mt": true
  },
- "s98ad460285": "Kood {p0}",
- "@s98ad460285": {
+ "s35ec9fb90c": "Diagnostika",
+ "@s35ec9fb90c": {
   "x-mt": true
  },
- "s5227bb4936": "Siseruumide üksuse link",
- "@s5227bb4936": {
+ "s7de0c412c6": "Link, mälu ja sündmused",
+ "@s7de0c412c6": {
   "x-mt": true
  },
- "se46f75322f": "Vastust pole",
- "@se46f75322f": {
+ "sc33624b31f": "Ühendus on lehvimas",
+ "@sc33624b31f": {
   "x-mt": true
  },
- "s98dc1e70b1": "Jooksmine",
- "@s98dc1e70b1": {
+ "s9a0acfb4c0": "{p0} katkestab seansi",
+ "@s9a0acfb4c0": {
   "x-mt": true
  },
- "sf9f886eba3": "Jah",
- "@sf9f886eba3": {
+ "sa207918c78": "Diagnoosi veel pole. Puuduta värskendust, kui seade on võrgus.",
+ "@sa207918c78": {
   "x-mt": true
  },
- "sb96fdd03c3": "Ei",
- "@sb96fdd03c3": {
+ "s4515f7921e": "ühendatud",
+ "@s4515f7921e": {
   "x-mt": true
  },
- "s08ae8cc6b6": "Sulatamine",
- "@s08ae8cc6b6": {
+ "s74a2f29233": "alla",
+ "@s74a2f29233": {
   "x-mt": true
  },
- "s41ae1438a9": "Veakood",
- "@s41ae1438a9": {
+ "sbbef8b82b7": "Puhver ei sisalda sündmusi.",
+ "@sbbef8b82b7": {
   "x-mt": true
  },
- "s1befe73b7d": "Siseseade",
- "@s1befe73b7d": {
+ "s3a94f02338": "Ruum {p0} °C",
+ "@s3a94f02338": {
   "x-mt": true
  },
- "s3f9c8c0c36": "Seadme variant",
- "@s3f9c8c0c36": {
+ "s6eb245d1b3": "{p0} vead",
+ "@s6eb245d1b3": {
   "x-mt": true
  },
- "sc2ff18437a": "Siseseadme pistik (kaubamärk)",
- "@sc2ff18437a": {
+ "s8f4eabe125": "Seadme valimine",
+ "@s8f4eabe125": {
   "x-mt": true
  },
- "sfa00975688": "Mitsubishi Electric (CN105)",
- "@sfa00975688": {
+ "s8b3eac9524": "Kaart on juba selles vaates.",
+ "@s8b3eac9524": {
   "x-mt": true
  },
- "s13469e0642": "Panasonic (CN-CNT)",
- "@s13469e0642": {
+ "sde74e2f79f": "Lisatud kaart: {p0}",
+ "@sde74e2f79f": {
   "x-mt": true
  },
- "s46f53898da": "Mitsubishi Heavy (CNS)",
- "@s46f53898da": {
+ "s63a29bd5c4": "Molaplan soojuspump",
+ "@s63a29bd5c4": {
   "x-mt": true
  },
- "sb18d18cb4a": "Midea ja rinnakkaismerkit (USB)",
- "@sb18d18cb4a": {
+ "s5c3509b474": "See seade on juba seotud teise kontoga. Eelmine omanik peab selle esmalt Molaplanis välja andma.",
+ "@s5c3509b474": {
   "x-mt": true
  },
- "s7856b6f817": "Daikin (S21)",
- "@s7856b6f817": {
+ "s808669f61f": "hea",
+ "@s808669f61f": {
   "x-mt": true
  },
- "sf3b111faf7": "Toshiba (CN22)",
- "@sf3b111faf7": {
-  "x-mt": true
- },
- "sd671a35a71": "Gree / Sinclair",
- "@sd671a35a71": {
-  "x-mt": true
- },
- "s1f7ede5ecf": "Siseseadmega ei ole ühendust (kontrollige juhtmestikku ja kaubamärki)",
- "@s1f7ede5ecf": {
-  "x-mt": true
- },
- "s745679c260": "Siseseade teatab veakoodist",
- "@s745679c260": {
+ "s954bde05db": "väga nõrk – mahutab antenni",
+ "@s954bde05db": {
   "x-mt": true
  }
 }

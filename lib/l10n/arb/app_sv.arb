@@ -1023,13 +1023,49 @@
  "@sb50466077c": {
   "x-mt": true
  },
+ "s98ad460285": "Kod {p0}",
+ "@s98ad460285": {
+  "x-mt": true
+ },
+ "s5227bb4936": "Inomhus enhet länk",
+ "@s5227bb4936": {
+  "x-mt": true
+ },
  "sdd90bda342": "OK",
+ "se46f75322f": "Inget svar",
+ "@se46f75322f": {
+  "x-mt": true
+ },
  "sb74370fc1e": "Utomhustemperatur",
  "s3ca74f3ef8": "Kompressor",
  "@s3ca74f3ef8": {
   "x-mt": true
  },
+ "s98dc1e70b1": "Running",
+ "@s98dc1e70b1": {
+  "x-mt": true
+ },
+ "sf9f886eba3": "Ja ja ja ja ja ja ja ja",
+ "@sf9f886eba3": {
+  "x-mt": true
+ },
+ "sb96fdd03c3": "Inget nej",
+ "@sb96fdd03c3": {
+  "x-mt": true
+ },
+ "s08ae8cc6b6": "Defrost",
+ "@s08ae8cc6b6": {
+  "x-mt": true
+ },
  "s6b6864481a": "På",
+ "s41ae1438a9": "Felkod",
+ "@s41ae1438a9": {
+  "x-mt": true
+ },
+ "s1befe73b7d": "Inomhusenhet",
+ "@s1befe73b7d": {
+  "x-mt": true
+ },
  "s3905da83d1": "Enheten är nu kopplad till ditt konto. Anslut det i nära värmepumpen. Om det inte finns på ditt hem Wi-Fi ännu, gå med i nätverket {p0} med din telefon eller dator (lösenordet är installationskoden på etiketten) och välj ditt hemnätverk på sidan som öppnas. Du kan också ge Wi-Fi-detaljer under Avancerad › Wi-Fi-installation.",
  "@s3905da83d1": {
   "x-mt": true
@@ -1051,6 +1087,14 @@
   "x-mt": true
  },
  "sf4caddf894": "Avancerat",
+ "s3f9c8c0c36": "Device variant",
+ "@s3f9c8c0c36": {
+  "x-mt": true
+ },
+ "sc2ff18437a": "Inomhusenhetskontakt (varumärke)",
+ "@sc2ff18437a": {
+  "x-mt": true
+ },
  "safc7f1325c": "Värmepumpens märke",
  "s303e36247f": "Svängning",
  "s59d55f8882": "Byt namn",
@@ -1163,6 +1207,13 @@
  "s1e593aeca2": "Stäng",
  "s7edbc8741c": "Skicka till enheten",
  "@s7edbc8741c": {
+  "x-mt": true
+ },
+ "sfb1a18d11f": "Uppdatera",
+ "sd9762f0556": "Kopierat",
+ "sf71af783e6": "ingen anslutning",
+ "sf38dea1121": "Händelser",
+ "@sf38dea1121": {
   "x-mt": true
  },
  "sc51b1e0dc0": "Vad vill du lägga till?",
@@ -1599,7 +1650,6 @@
  "s6b8c0469dc": "Sparat i den här appen",
  "scafc63f250": "Meddela också när en datahämtning lyckas",
  "sc871df3444": "Som standard skrivs lyckade hämtningar bara till loggen (Loggar och trender → Datahämtningar). En avisering skickas om en hämtning fortsätter att misslyckas.",
- "sd9762f0556": "Kopierat",
  "s703e5ec00e": "Länken kopierad",
  "s3bfcb448ea": "Öppna länken",
  "s5794ae95b6": "Genväg och hemskärm",
@@ -3115,7 +3165,6 @@
  "sc0037abc06": "lokalt",
  "s01ce0d25bf": "via bron",
  "s3166c0583a": "moln",
- "sf71af783e6": "ingen anslutning",
  "s294ed6ade0": "Lägg först till en annan plats.",
  "s0c44fa7453": "Flytta till en annan plats",
  "s9426ee079a": "Enheten och dess kort flyttas. Fjärråtkomst använder sedan den nya platsens hembro (om den har en).",
@@ -3539,7 +3588,6 @@
  },
  "safe0429a90": "Prisstyrning",
  "sf3d644dd4c": "Lär in en fjärrkontrollknapp",
- "sfb1a18d11f": "Uppdatera",
  "s723b55b036": "Lägg till ett annat rum eller område till denna plats först.",
  "@s723b55b036": {
   "x-mt": true
@@ -4731,10 +4779,6 @@
  },
  "s8136103ea0": "Du kan få koordinater från en karttjänst. Platsen är inte härledd från en enhet.",
  "@s8136103ea0": {
-  "x-mt": true
- },
- "sf38dea1121": "Händelser",
- "@sf38dea1121": {
   "x-mt": true
  },
  "sfc8151ffc9": "En händelse per rad i formatet YYYY-MM-DD | namn.",
@@ -9883,10 +9927,6 @@
  "@sfb55b4ba61": {
   "x-mt": true
  },
- "s9fa0c19c3e": "Den här enheten är redan kopplad till ett annat konto. Den tidigare ägaren måste släppa den i Molaplan först.",
- "@s9fa0c19c3e": {
-  "x-mt": true
- },
  "s71ee5516cd": "För många försök. Vänta 15 minuter och försök igen.",
  "@s71ee5516cd": {
   "x-mt": true
@@ -9964,6 +10004,34 @@
  "@sd74157038b": {
   "x-mt": true
  },
+ "sfa00975688": "Mitsubishi Electric (CN105)",
+ "@sfa00975688": {
+  "x-mt": true
+ },
+ "s13469e0642": "Panasonic (CN-CNT)",
+ "@s13469e0642": {
+  "x-mt": true
+ },
+ "s46f53898da": "Mitsubishi Heavy (CNS)",
+ "@s46f53898da": {
+  "x-mt": true
+ },
+ "sb18d18cb4a": "Midea ja rinnakkaismerkit (USB)",
+ "@sb18d18cb4a": {
+  "x-mt": true
+ },
+ "s7856b6f817": "Daikin (S21)",
+ "@s7856b6f817": {
+  "x-mt": true
+ },
+ "sf3b111faf7": "Toshiba (CN22)",
+ "@sf3b111faf7": {
+  "x-mt": true
+ },
+ "sd671a35a71": "Gree / Sinclair",
+ "@sd671a35a71": {
+  "x-mt": true
+ },
  "s9a1c9036fa": "Fläkt",
  "s43c9b88580": "Auto",
  "s05b591248a": "Quietest",
@@ -9992,6 +10060,14 @@
  },
  "s4e866c27fb": "Kommandot nådde inte värmepumpen",
  "@s4e866c27fb": {
+  "x-mt": true
+ },
+ "s1f7ede5ecf": "Ingen anslutning till inomhusenheten (kontrollera ledningarna och varumärket)",
+ "@s1f7ede5ecf": {
+  "x-mt": true
+ },
+ "s745679c260": "Inomhusenheten rapporterar en felkod",
+ "@s745679c260": {
   "x-mt": true
  },
  "s1a958e60a2": "Rumstemperatur under frysgräns",
@@ -15543,84 +15619,72 @@
  "@s93cc7b53b6": {
   "x-mt": true
  },
- "s98ad460285": "Kod {p0}",
- "@s98ad460285": {
+ "s35ec9fb90c": "Diagnostik",
+ "@s35ec9fb90c": {
   "x-mt": true
  },
- "s5227bb4936": "Inomhus enhet länk",
- "@s5227bb4936": {
+ "s7de0c412c6": "Länk, minne och händelser",
+ "@s7de0c412c6": {
   "x-mt": true
  },
- "se46f75322f": "Inget svar",
- "@se46f75322f": {
+ "sc33624b31f": "Anslutning är flapping",
+ "@sc33624b31f": {
   "x-mt": true
  },
- "s98dc1e70b1": "Running",
- "@s98dc1e70b1": {
+ "s9a0acfb4c0": "{p0} släpper denna session",
+ "@s9a0acfb4c0": {
   "x-mt": true
  },
- "sf9f886eba3": "Ja ja ja ja ja ja ja ja",
- "@sf9f886eba3": {
+ "sa207918c78": "Ingen diagnostik ännu. Tap Refresh när enheten är online.",
+ "@sa207918c78": {
   "x-mt": true
  },
- "sb96fdd03c3": "Inget nej",
- "@sb96fdd03c3": {
+ "s4515f7921e": "ansluten",
+ "@s4515f7921e": {
   "x-mt": true
  },
- "s08ae8cc6b6": "Defrost",
- "@s08ae8cc6b6": {
+ "s74a2f29233": "ner",
+ "@s74a2f29233": {
   "x-mt": true
  },
- "s41ae1438a9": "Felkod",
- "@s41ae1438a9": {
+ "sbbef8b82b7": "Inga händelser i bufferten.",
+ "@sbbef8b82b7": {
   "x-mt": true
  },
- "s1befe73b7d": "Inomhusenhet",
- "@s1befe73b7d": {
+ "s3a94f02338": "Rum {p0} °C",
+ "@s3a94f02338": {
   "x-mt": true
  },
- "s3f9c8c0c36": "Device variant",
- "@s3f9c8c0c36": {
+ "s6eb245d1b3": "{p0} fel",
+ "@s6eb245d1b3": {
   "x-mt": true
  },
- "sc2ff18437a": "Inomhusenhetskontakt (varumärke)",
- "@sc2ff18437a": {
+ "s8f4eabe125": "Välj en enhet",
+ "@s8f4eabe125": {
   "x-mt": true
  },
- "sfa00975688": "Mitsubishi Electric (CN105)",
- "@sfa00975688": {
+ "s8b3eac9524": "Kortet är redan på denna vy.",
+ "@s8b3eac9524": {
   "x-mt": true
  },
- "s13469e0642": "Panasonic (CN-CNT)",
- "@s13469e0642": {
+ "sde74e2f79f": "Kort tillsatt: {p0}",
+ "@sde74e2f79f": {
   "x-mt": true
  },
- "s46f53898da": "Mitsubishi Heavy (CNS)",
- "@s46f53898da": {
+ "s63a29bd5c4": "Molaplan värmepump",
+ "@s63a29bd5c4": {
   "x-mt": true
  },
- "sb18d18cb4a": "Midea ja rinnakkaismerkit (USB)",
- "@sb18d18cb4a": {
+ "s5c3509b474": "Den här enheten är redan kopplad till ett annat konto. Den tidigare ägaren måste släppa den i Molaplan först.",
+ "@s5c3509b474": {
   "x-mt": true
  },
- "s7856b6f817": "Daikin (S21)",
- "@s7856b6f817": {
+ "s808669f61f": "Bra bra bra",
+ "@s808669f61f": {
   "x-mt": true
  },
- "sf3b111faf7": "Toshiba (CN22)",
- "@sf3b111faf7": {
-  "x-mt": true
- },
- "sd671a35a71": "Gree / Sinclair",
- "@sd671a35a71": {
-  "x-mt": true
- },
- "s1f7ede5ecf": "Ingen anslutning till inomhusenheten (kontrollera ledningarna och varumärket)",
- "@s1f7ede5ecf": {
-  "x-mt": true
- },
- "s745679c260": "Inomhusenheten rapporterar en felkod",
- "@s745679c260": {
+ "s954bde05db": "Mycket svag - passa en antenn",
+ "@s954bde05db": {
   "x-mt": true
  }
 }
