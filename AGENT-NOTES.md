@@ -389,3 +389,12 @@ v0.20.24 (t335u–t337u, R599, R660–R664, R670–R677, R680–R687): energy fl
 - OTA: manifest `board` + `sig2` (v2 message with board), sign_ota.py `--board`; ota.cpp checks board, sig2 and the image header chip id.
 - C3 pins: UART1 D6/GPIO21 TX, D7/GPIO20 RX; MHI SCK GPIO3 (D1), MOSI GPIO4 (D2), MISO GPIO5 (D3); IR GPIO10 (D10); SHT3x/DS18B20 GPIO6/7; button GPIO9; no LED.
 - provision.py `--board`; docs johdotus.md (+ two wiring PNGs), osaluettelo.md, tehdasohje.md. Untested on hardware.
+
+## v0.20.79 (t395u–t403u)
+- ROOT CAUSE of 'Yhdistetään…' forever on the web: `Random().nextInt(1 << 32)` in `IlpController._connectOnce` (client id) → RangeError in JS (`1 << 32 == 0`). Never use shifts ≥ 32 in app code that runs on the web. Regression guard in test/owned_test.dart.
+- Real-browser proof kit (box): `/workspace/molaplan-tools/e2e-remote/` (setup.sh creates a throwaway user + device via sbq.sh/Management API, run.mjs raw MQTT in WebKit/Chromium, run2.mjs the app's compiled client from src/main.dart built with `flutter build web --target … --dart-define=E/P/D`, cleanup.sh deletes the test rows). Playwright WebKit on the box needs extra libs extracted from debs into `/workspace/molaplan-tools/webkit-libs` (copied into `~/.cache/ms-playwright/webkit-*/minibrowser-wpe/lib`) and `GIO_MODULE_DIR=…/webkit-libs/gio PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=1 GIO_USE_PROXY_RESOLVER=dummy`.
+- Cloudflare edge does NOT advertise RFC 8441 (`SETTINGS_ENABLE_CONNECT_PROTOCOL=0`), so browsers use HTTP/1.1 WebSocket upgrades to mqtt.molaplan.com; the Worker's `Upgrade: websocket` check is fine.
+- Broker deploy goes to the MOLAPLAN Cloudflare account only: `bash -lc 'CLOUDFLARE_API_TOKEN="$MOLAPLAN_CLOUDFLARE_TOKEN" CLOUDFLARE_ACCOUNT_ID=289dfd5c3dad74a2c9632406634f1e80 npx wrangler deploy'` in mqtt-broker/. The default env token is another account (a deploy there creates a stray worker and cannot attach mqtt.molaplan.com).
+- Firmware 1.2.1: src/diag.cpp + lib/ilpcore/src/ilp_diag.*; `[hb]` heartbeat; `mp/<id>/diag`; `/diag`, `/api/diag`, `/api/info` (public: type, board, fw, id, short, name, claimed, ap, setup, wifi_up). Device name: NVS `dname`, config cmd `{name}`, mDNS `_molaplan._tcp` TXT.
+- App: lib/owned/molaplan_product.dart (type → product/tile registry), lib/ui/molaplan_tile.dart (MolaplanTile, ensureOwnedMolaplanDevice, addMolaplanTile[For]), network_scan.dart `_addMolaplan`, ClaimDevicePage(returnDevice).
+

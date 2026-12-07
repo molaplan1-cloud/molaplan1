@@ -30,6 +30,28 @@ asetettuna **yli 5 V:n** jännitteelle. Liian suuri jännite rikkoo ESP32:n heti
 
 Merkit, joiden liitäntä antaa itse 5 V:n, eivät tarvitse step-down-moduulia (taulukko alla).
 
+## ⚠️ Mittaa napaisuus ensin – älä luota johdon väriin
+
+Eri valmistajien ja eri sukupolvien liittimissä johtojen värit ja nastajärjestys vaihtelevat, eikä sama väri
+tarkoita samaa napaa. **Väärin päin kytketty syöttö (12 V ja maa vaihdettu) rikkoo step-down-moduulin tai ESP32:n.**
+
+1. Mittaa liittimestä yleismittarilla ennen kuin liität mitään: musta mittapiikki maahan (GND-nasta), punainen
+   syöttönastaan. Näytön pitää olla **positiivinen** (esim. +12 V). Jos se on negatiivinen, nastat ovat toisin päin.
+2. Mitsubishi Heavy CNS: nasta 1 = 12 V (→ step-downin IN+), nasta 5 = GND. Muiden merkkien nastat: ks. merkkikohtainen osio.
+3. Kytke ensin vain step-down-moduuli ja mittaa sen lähtö (5,0 V, ks. yllä). Liitä ESP32 vasta sen jälkeen.
+4. Suositus: lisää 12 V:n syöttöön **suojadiodi** (Schottky SS34 tai 1N5819, katodi kohti step-downia) ja
+   **palautuva sulake** (polyfuse, esim. 0,5–1 A). Diodi estää väärän napaisuuden, sulake rajoittaa oikosulkuvirran.
+   Diodi pudottaa jännitettä noin 0,3–0,5 V; LM2596:n tulo sietää sen.
+
+### Jos kytkit napaisuuden väärin
+
+- Irrota syöttö heti. Älä kytke uudelleen ennen kuin napaisuus on mitattu.
+- Tunnustele varovasti (virrat irrotettuna): onko LM2596 tai ESP32 kuuma tai haiseeko palaneelta? Jos on, vaihda osa.
+- Jos laite ei enää käynnisty, mittaa step-downin lähtö erikseen irrotettuna: 5,0 V = moduuli ehjä, vika on ESP32:ssa
+  tai tasomuuntimessa. Tasomuunnin kestää väärän napaisuuden huonosti – vaihda myös se, jos laite ei toimi.
+- Liitännän sisäyksikön puoli on yleensä suojattu, mutta jos sisäyksikkö ei käynnisty, älä yritä korjata sitä itse:
+  ota yhteys huoltoon.
+
 ## Yleinen kytkentä
 
 ```

@@ -22,6 +22,7 @@ static TaskHandle_t spiTask = nullptr;
 static volatile bool spiStop = false;
 static uint32_t startedAt = 0;
 static volatile uint32_t spiTimeouts = 0, spiMaxUs = 0, spiBusyUs = 0, spiWindowStart = 0;
+static volatile int spiLast = 0;  // last spiReadFrame result (0 ok, -3/-4 timeout)
 static const ilp::PinMap& B = ilp::buildPins();
 struct Pins {
   int rx = B.hpRx, tx = B.hpTx, sck = B.mhiSck, mosi = B.mhiMosi, miso = B.mhiMiso;
@@ -89,7 +90,10 @@ static int spiReadFrame(uint8_t* mosi, const uint8_t* miso, size_t n) {
       if (digitalRead(pins.mosi)) in |= 1 << bit;
     }
     mosi[byte] = in;
-    taskYIELD();  // let Wi-Fi / LwIP run between bytes (single-core C3)
+    // Do not taskYIELD() here. The unit is the clock master; the next falling edge can come
+    // within a few hundred microseconds. A yield (and certainly Wi-Fi at a higher priority)
+    // missed those edges on 1.2.1 and the app reported "Ei vastausta" / hp_link (t403u).
+    // Leave the CPU only between frames (vTaskDelay below).
   }
   return 0;
 }
@@ -104,6 +108,7 @@ static void spiLoop(void*) {
   while (!spiStop) {
     uint32_t t0 = micros();
     int r = spiReadFrame(mosi, miso, n);
+    spiLast = r;
     uint32_t dt = micros() - t0;
     if (dt > spiMaxUs) spiMaxUs = dt;
     spiBusyUs += dt;
@@ -145,6 +150,7 @@ void wiredDiag(JsonObject o) {
   o["bus_ok"] = ok;
   o["bus_bad"] = bad;
   o["bus_to"] = spiTimeouts;
+  o["spi_last"] = (int)spiLast;
   if (spi) {
     o["spi_max_us"] = spiMaxUs;
     uint32_t win = spiWindowStart ? millis() - spiWindowStart : 0;

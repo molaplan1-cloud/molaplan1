@@ -37,7 +37,7 @@ const PinMap kXiaoC3Pins = {
     /*button*/ 9, true, /*led*/ -1, false,  // BOOT button
     /*hpUart*/ 1, /*rx*/ 20, /*tx*/ 21,   // UART1 on D7 / D6
     /*sck*/ 3, /*mosi*/ 4, /*miso*/ 5,    // D1 / D2 / D3
-    /*mhiCore*/ 0, /*mhiPrio*/ 1,         // single core: same as the loop (1), well below Wi-Fi / LwIP
+    /*mhiCore*/ 0, /*mhiPrio*/ 3,         // single core: above the loop, below Wi-Fi (1.2.1 prio 1 starved the SCK poll)
     bit(3) | bit(4) | bit(5) | bit(6) | bit(7) | bit(10) | bit(20) | bit(21),
     0,
 };
