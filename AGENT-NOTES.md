@@ -398,3 +398,13 @@ v0.20.24 (t335u–t337u, R599, R660–R664, R670–R677, R680–R687): energy fl
 - Firmware 1.2.1: src/diag.cpp + lib/ilpcore/src/ilp_diag.*; `[hb]` heartbeat; `mp/<id>/diag`; `/diag`, `/api/diag`, `/api/info` (public: type, board, fw, id, short, name, claimed, ap, setup, wifi_up). Device name: NVS `dname`, config cmd `{name}`, mDNS `_molaplan._tcp` TXT.
 - App: lib/owned/molaplan_product.dart (type → product/tile registry), lib/ui/molaplan_tile.dart (MolaplanTile, ensureOwnedMolaplanDevice, addMolaplanTile[For]), network_scan.dart `_addMolaplan`, ClaimDevicePage(returnDevice).
 
+## v0.20.81 (t413u–t415u, R827–R832) – shipped: link badge + broker logs; deferred: tile, louver, sync, smart heating
+Shipped: broker/worker observability sampling (R827), app link grace + broker hibernation fix (R828).
+Branch `wip/t409u-tile-louver-sync` (pushed, tests pass, NOT released; it was formatted with `dart format` on a few files –
+re-check the diff, the repo style is not default dart format; never run `dart format lib test` over the repo):
+- `lib/ui/ilp_controls.dart` + `lib/ui/molaplan_tile.dart`: compact tile with direct controls; `molaplan_discovery_test` has layout tests (200x150 … 560x700, light/dark) and control tests (use `tester.pump(Duration)` – controller timers live in fake async).
+- louver: firmware `hvane` (mp_irhvac, hp_wired State/Cmd, CN105 widevane, ilp_core caps/seq/src, `SeqGate`), app `ilp_model`/`ilp_link` (`setVane/setHVane`, `seq`, `stale` notice), `IlpPage` dropdowns, IR-limitation note. Firmware version bump to 1.2.3 and OTA manifests NOT done (needs `platformio.ini fw_version`, tag, CI).
+- firmware bus counters: `bus_to` = misses inside a frame, `bus_idle` = no frame start in 80 ms (the 20 % 'timeouts' Enn saw are mostly idle waits); mid-frame -3 retry delay 200 → 10 ms (hardware-untested).
+- sync: `account_state.dart` pull on resume + 30 s poll; `test/molaplan_sync_t410_test.dart` (delete on A, stale B stays deleted).
+To release: cherry-pick/merge the branch, bump app 0.20.82 / fw 1.2.3, `pio test -e native`, `flutter analyze`, full `flutter test`, tag, CI, deploy web.
+R832 smart heating plan: find the heating program runner (`lib/energy/smart_heating.dart`: `HeatingPlanSettings`, `swing` clamp 0.5–4.0 in `fromJson` → raise the cap, e.g. 8 °C, and the UI slider); make settings per connection/tile (key by device id, default = global), add the ILP as a target: runner calls `IlpController.setSetpoint` through the same MQTT path (needs a headless controller per device, token via `account.freshSession`), store `manualUntil` when a non-runner command is seen (device state `src` != runner) and show 'Käsiasetus voimassa seuraavaan vaiheeseen asti' in the tile/page.

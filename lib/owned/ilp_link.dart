@@ -161,8 +161,10 @@ class IlpController extends ChangeNotifier {
   (String, String, String) get linkBadge {
     if (state == IlpLinkState.connecting) return ('Yhdistetään palvelimeen', 'Connecting to the service', 'connecting');
     if (state == IlpLinkState.notOwner) return ('Ei käyttöoikeutta', 'No access', 'notOwner');
-    if (state == IlpLinkState.noConnection) return ('Ei yhteyttä palveluun', 'No connection to the service', 'noConnection');
-    if (state == IlpLinkState.connected) {
+    // A link that just dropped and is being re-opened is not shown as "no connection" (t413u): the
+    // badge keeps the device's last known state for [linkGrace] while the app reconnects.
+    if (state == IlpLinkState.noConnection && !_inGrace) return ('Ei yhteyttä palveluun', 'No connection to the service', 'noConnection');
+    if (state == IlpLinkState.connected || state == IlpLinkState.noConnection) {
       if (linkFlapping) return ('Yhteys katkeilee', 'Connection is flapping', 'flapping');
       if (deviceOnline == true || (deviceOnline == false && !_settledOffline)) {
         return ('Yhteydessä', 'Online', 'online');
@@ -172,6 +174,12 @@ class IlpController extends ChangeNotifier {
     }
     return ('Yhdistetään palvelimeen', 'Connecting to the service', 'connecting');
   }
+
+  /// How long a dropped app link may be hidden while it reconnects.
+  static const linkGrace = Duration(seconds: 12);
+  DateTime? _lostAt;
+  Timer? _graceTimer;
+  bool get _inGrace => _lostAt != null && DateTime.now().difference(_lostAt!) < linkGrace;
 
   Future<void> start() async {
     _closed = false;
@@ -229,6 +237,7 @@ class IlpController extends ChangeNotifier {
       return;
     }
     _tries = 0;
+    _lostAt = null;
     state = IlpLinkState.connected;
     _subs
       ..forEach((s) => s.cancel())
@@ -237,7 +246,17 @@ class IlpController extends ChangeNotifier {
     _subs.add(t.disconnected.listen((_) {
       if (_closed) return;
       // Do not sit on "Yhdistetään…" between retries — show the error and retry in the background.
-      _tries++;
+      // A link that was up until now is re-opened at once and the badge holds for [linkGrace].
+      if (state == IlpLinkState.connected) {
+        _lostAt = DateTime.now();
+        _tries = 0;
+        _graceTimer?.cancel();
+        _graceTimer = Timer(linkGrace + const Duration(milliseconds: 200), () {
+          if (!_closed) notifyListeners();
+        });
+      } else {
+        _tries++;
+      }
       state = IlpLinkState.noConnection;
       notifyListeners();
       _scheduleRetry();
@@ -256,7 +275,7 @@ class IlpController extends ChangeNotifier {
 
   void _scheduleRetry() {
     _retry?.cancel();
-    final s = [3, 5, 10, 30, 60][min(_tries, 4)];
+    final s = _inGrace && _tries == 0 ? 1 : [3, 5, 10, 30, 60][min(_tries, 4)];
     _retry = Timer(Duration(seconds: s), () {
       _t?.close();
       unawaited(_connect());
@@ -402,6 +421,7 @@ class IlpController extends ChangeNotifier {
     _sendTimer?.cancel();
     _debounceTimer?.cancel();
     _offlineHoldTimer?.cancel();
+    _graceTimer?.cancel();
     for (final s in _subs) {
       s.cancel();
     }

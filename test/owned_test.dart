@@ -33,6 +33,7 @@ class FakeTransport implements IlpTransport {
   @override
   Stream<void> get disconnected => _down.stream;
   void deliver(String t, String p) => _msgs.add((t, p));
+  void drop() => _down.add(null);
   @override
   Future<bool> connect(String url, String clientId, String username, String password) async {
     this.url = url;
@@ -216,6 +217,22 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 300));
       expect(t.published.length, 2);
       expect(jsonDecode(t.published.last.$2), {'cmd': 'set', 'mode': 'cool', 'fan': 'high'});
+      c.dispose();
+    });
+
+    test('t413u: a dropped app link is re-opened at once and the badge does not flash "no connection"', () async {
+      final c = make();
+      await c.start();
+      t.deliver('mp/$id/online', '1');
+      await Future<void>.delayed(Duration.zero);
+      expect(c.linkBadge.$3, 'online');
+      t.drop();
+      await Future<void>.delayed(Duration.zero);
+      expect(c.state, IlpLinkState.noConnection);
+      expect(c.linkBadge.$3, 'online', reason: 'held during the grace time');
+      await Future<void>.delayed(const Duration(milliseconds: 1300));
+      expect(c.state, IlpLinkState.connected, reason: 'reconnected after about a second');
+      expect(c.linkBadge.$3, 'online');
       c.dispose();
     });
 

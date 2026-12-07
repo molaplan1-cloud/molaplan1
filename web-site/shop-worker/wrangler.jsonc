@@ -21,7 +21,7 @@
     "not_found_handling": "none",
     "run_worker_first": ["/tilaa/api/*", "/en/order*"]
   },
-  "observability": { "enabled": true },
+  "observability": { "enabled": true, "head_sampling_rate": 0.05, "logs": { "enabled": true, "head_sampling_rate": 0.05, "invocation_logs": false } },
   "send_email": [{ "name": "EMAIL" }],
   "ratelimits": [
     { "name": "ORDER_LIMIT", "namespace_id": "4201", "simple": { "limit": 5, "period": 60 } },

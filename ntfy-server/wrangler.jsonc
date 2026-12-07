@@ -5,7 +5,7 @@
   "compatibility_date": "2026-11-25",
   "workers_dev": true,
   "routes": [{ "pattern": "ntfy.molaplan.com", "custom_domain": true }],
-  "observability": { "enabled": true },
+  "observability": { "enabled": true, "head_sampling_rate": 0.05, "logs": { "enabled": true, "head_sampling_rate": 0.05, "invocation_logs": false } },
   "vars": {
     "BASE_URL": "https://ntfy.molaplan.com",
     "UPSTREAM_BASE_URL": "https://ntfy.sh",
