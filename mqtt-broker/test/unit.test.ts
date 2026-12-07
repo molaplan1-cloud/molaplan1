@@ -54,7 +54,7 @@ test("topic matching", () => {
 });
 
 test("ACL: device publishes state/resp/online only on its own topics", () => {
-  for (const l of ["state", "resp", "online"]) assert.ok(canPublish("device", A, `mp/${A}/${l}`));
+  for (const l of ["state", "resp", "online", "diag"]) assert.ok(canPublish("device", A, `mp/${A}/${l}`));
   assert.ok(!canPublish("device", A, `mp/${A}/cmd`));
   assert.ok(!canPublish("device", A, `mp/${B}/state`));
   assert.ok(!canPublish("device", A, `mp/${A}/state/x`));
@@ -66,6 +66,9 @@ test("ACL: a user only commands its own device and never reads commands", () => 
   assert.ok(!canPublish("user", A, `mp/${A}/state`));
   assert.ok(!canPublish("user", A, `mp/${B}/cmd`));
   assert.ok(canRead("user", A, `mp/${A}/state`));
+  assert.ok(canRead("user", A, `mp/${A}/diag`));
+  assert.ok(!canPublish("user", A, `mp/${A}/diag`));
+  assert.ok(canSubscribe("user", A, `mp/${A}/diag`));
   assert.ok(!canRead("user", A, `mp/${A}/cmd`));
   assert.ok(!canRead("device", A, `mp/${A}/state`));
   assert.ok(canRead("device", A, `mp/${A}/cmd`));

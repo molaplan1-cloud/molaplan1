@@ -3,12 +3,15 @@
 // needs a session from the setup code (PinGuard: 5 tries, then a growing lock). The code is never logged.
 //
 //   GET  /             the page (ui_html.h)
-//   GET  /api/info     {id, fw, ap, setup, wifi, wifi_up, cloud}
+//   GET  /api/info     public: {type, board, fw, id (full), short, name, claimed, ap, setup, wifi_up}
+//                      no secrets, no setup code, no Wi-Fi password, no home SSID
 //   POST /api/login    {pin} → {ok, token} | {ok:false, error:"bad_pin"|"locked", wait}
 //   GET  /api/state    status + faults_text + network            (x-token)
 //   POST /api/cmd      the same JSON commands as over MQTT       (x-token)
 //   GET  /api/scan     {networks:[{ssid,rssi,secure}]}           (x-token)
 //   POST /api/wifi     {ssid, pass[, code]}                      (x-token, or the code in the body: app setup)
+//   GET  /diag        diagnostics HTML (same session as the page)
+//   GET  /api/diag    diagnostics JSON + event log                (x-token)
 #include <DNSServer.h>
 #include <WebServer.h>
 #include <WiFi.h>
@@ -81,13 +84,17 @@ static bool body(JsonDocument& d) { return !deserializeJson(d, server.arg("plain
 
 static void onInfo() {
   JsonDocument d;
-  d["id"] = ident.id;
+  const std::string& id = ident.id;
+  d["type"] = "ilp";
+  d["board"] = ilp::buildPins().id;
   d["fw"] = MP_FW_VERSION;
-  d["ap"] = ilp::apSsid(ident.id);
+  d["id"] = id;  // 16 hex; needed to match an owned device. Not a secret (on the label).
+  d["short"] = id.size() >= 4 ? id.substr(id.size() - 4) : id;
+  d["name"] = deviceName();
+  d["claimed"] = provisioned();  // factory-provisioned; cloud owner is checked by the app
+  d["ap"] = ilp::apSsid(id);     // local page title; same as Molaplan-XXXX
   d["setup"] = ap;
-  d["wifi"] = wifiSsid();
   d["wifi_up"] = wifiUp();
-  d["cloud"] = cloudUp();
   sendJson(200, d);
 }
 
@@ -207,6 +214,25 @@ void webBegin() {
   server.on("/api/cmd", HTTP_POST, onCmd);
   server.on("/api/scan", HTTP_GET, onScan);
   server.on("/api/wifi", HTTP_POST, onWifi);
+  server.on("/api/diag", HTTP_GET, [] {
+    if (!need()) return;
+    JsonDocument d;
+    diagFill(d.to<JsonObject>(), true);
+    sendJson(200, d);
+  });
+  server.on("/diag", HTTP_GET, [] {
+    if (!need()) return;
+    JsonDocument d;
+    diagFill(d.to<JsonObject>(), true);
+    std::string body;
+    serializeJsonPretty(d, body);
+    std::string html = "<!doctype html><meta charset=utf-8><title>Molaplan diagnostiikka</title>"
+                       "<pre style='font:14px/1.4 monospace;padding:12px'>";
+    html += body;
+    html += "</pre>";
+    server.sendHeader("Cache-Control", "no-store");
+    server.send(200, "text/html; charset=utf-8", html.c_str());
+  });
   server.onNotFound([] {
     if (ap) {  // captive portal: unknown URLs (phone connectivity checks) land on the page
       server.sendHeader("Location", "http://192.168.4.1/");

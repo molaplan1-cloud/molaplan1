@@ -4,6 +4,7 @@
 library;
 
 import '../account/supabase_api.dart';
+import 'molaplan_product.dart';
 
 /// The Molaplan device broker (MQTT over WebSocket); one URL per device: `<base><deviceId>`.
 const mqttBrokerBase = 'wss://mqtt.molaplan.com/mqtt/';
@@ -56,9 +57,10 @@ class OwnedDevice {
   final String? fw;
   final DateTime? lastSeen;
 
-  /// "Molaplan-AB12" – the same as the device's setup network.
+  /// "Molaplan-AB12" – the same as the device's setup network (SSID).
   String get shortName => 'Molaplan-${id.length >= 4 ? id.substring(id.length - 4).toUpperCase() : id}';
-  String get displayName => name.trim().isEmpty ? shortName : name.trim();
+  /// Customer-chosen name, else "Molaplan ilmalämpöpumppu F692" (type-specific fallback).
+  String get displayName => molaplanDisplayName(accountName: name, id: id, type: model);
   bool get isIlp => model == 'ilp';
 
   factory OwnedDevice.fromJson(Map<String, dynamic> j) => OwnedDevice(

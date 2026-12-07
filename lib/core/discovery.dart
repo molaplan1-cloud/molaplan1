@@ -60,6 +60,7 @@ bool deviceMatchesTemplate(FoundDevice d, String templateId) {
 const _lock = MethodChannel('molaplan/multicast');
 
 const _txtServices = {
+  '_molaplan._tcp',
   '_home-assistant._tcp',
   '_ewelink._tcp',
   '_device-info._tcp',

@@ -100,8 +100,9 @@ const RECHECK_MS = 10 * 60_000;           // ownership re-check for commands
 const OFFLINE_NOTIFY_MS = 5 * 60_000;
 const FAULT_REPEAT_MS = 6 * 3600_000;
 const SWEEP_MS = 5 * 60_000;
+const KEEP_SWEEP_MS = 30_000;  // check device keepalive often enough for 1.5× keepalive
 const MAX_USER_SOCKETS = 8;
-const MAX_PAYLOAD = 2048;
+const MAX_PAYLOAD = 8192;  // diag snapshot + a short event log
 
 export class Device extends DurableObject<Env> {
   private buf = new Map<WebSocket, Uint8Array>();
@@ -443,7 +444,13 @@ export class Device extends DurableObject<Env> {
         else next = Math.min(next, a.at + 30_000);
         continue;
       }
-      if (a.role === "device" && now - a.seen > a.ka * 1500) { w.close(4000, "keepalive"); await this.closed(w); continue; }
+      if (a.role === "device") {
+        // MQTT 3.1.1: 1.5 × keepalive (ka is seconds, compared in ms). Sweep at least every 30 s so a
+        // dead client is noticed near that deadline, not up to SWEEP_MS (5 min) later.
+        const due = a.seen + a.ka * 1500;
+        if (now > due) { w.close(4000, "keepalive"); await this.closed(w); continue; }
+        next = Math.min(next, due, now + KEEP_SWEEP_MS);
+      }
       if (a.role === "user" && now - a.at > USER_MAX_AGE_MS) { w.close(4001, "login again"); continue; }
       next = Math.min(next, now + SWEEP_MS);
     }

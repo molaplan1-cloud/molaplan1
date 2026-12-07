@@ -16,6 +16,7 @@ import 'identify.dart';
 import 'ha_setup.dart';
 import 'onvif.dart';
 import 'provider.dart';
+import '../owned/molaplan_product.dart';
 
 class ScanHit {
   ScanHit({
@@ -129,6 +130,7 @@ class ScanHit {
     'esphome' => ('template', 'esphome'),
     'homeassistant' => ('template', 'homeassistant'),
     'airthings' => ('template', 'airthings'),
+    'molaplan' => ('molaplan', model.isEmpty ? 'ilp' : model),
     _ => null,
   };
 
@@ -233,6 +235,7 @@ const scanServices = [
   '_esphomelib._tcp',
   '_home-assistant._tcp',
   '_http._tcp',
+  '_molaplan._tcp',
   '_onvif._tcp',
   // Only for names / types (phones, computers, printers, TVs).
   '_device-info._tcp',
@@ -284,6 +287,12 @@ ScanHit? nameHitFromMdns(FoundDevice d, Map<String, String> txt) {
   }
   h.addName('mDNS', d.host);
   h.model = txt['model'] ?? txt['md'] ?? txt['am'] ?? txt['product'] ?? '';
+  final mp = MolaplanLanInfo.fromTxt(txt);
+  if (d.service.startsWith('_molaplan') || mp != null) {
+    applyMolaplanHit(h, mp ?? MolaplanLanInfo(type: 'ilp', fw: txt['fw'] ?? '', id: txt['id'] ?? d.label, name: txt['name'] ?? ''));
+  } else if (looksMolaplanHost(d.host) || looksMolaplanHost(d.label)) {
+    h.addName('mDNS', d.host);
+  }
   if (d.service.startsWith('_home-assistant')) {
     h
       ..kind = 'homeassistant'
@@ -303,6 +312,7 @@ ScanHit? hitFromMdns(FoundDevice d) {
   final l = label.toLowerCase();
   final s = d.service;
   final (kind, id, port) = switch (s) {
+    _ when s.startsWith('_molaplan') => ('molaplan', '', d.port == 80 ? null : d.port),
     _ when s.startsWith('_shelly') || l.startsWith('shelly') => ('shelly', label, null),
     _ when s.startsWith('_ewelink') => (
       'sonoff',
@@ -753,6 +763,31 @@ Future<void> identifyHits(Map<String, ScanHit> all, List<String> locals, Map<Str
 
 String _cap(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 
+void applyMolaplanHit(ScanHit h, MolaplanLanInfo info, {String? accountName}) {
+  h.kind = 'molaplan';
+  h.id = info.id;
+  h.model = info.type;
+  if (h.port == 0) h.port = null;
+  h.name = molaplanDisplayName(accountName: accountName, deviceName: info.name, id: info.id, type: info.type);
+  if (info.name.trim().isNotEmpty) h.addName('Molaplan', info.name.trim());
+}
+
+Future<MolaplanLanInfo?> fetchMolaplanInfo(HttpClient c, String ip, {int port = 80}) async {
+  try {
+    final req = await c.getUrl(Uri.parse('http://$ip${port == 80 ? '' : ':$port'}/api/info')).timeout(const Duration(milliseconds: 1200));
+    req.headers.set('accept', 'application/json');
+    final res = await req.close().timeout(const Duration(milliseconds: 1200));
+    if (res.statusCode != 200) {
+      await res.drain<void>();
+      return null;
+    }
+    final body = await res.transform(utf8.decoder).join();
+    return MolaplanLanInfo.tryParse(jsonDecode(body));
+  } catch (_) {
+    return null;
+  }
+}
+
 Future<void> _identifyOne(HttpClient c, ScanHit h) async {
   await Future.wait([
     reverseName(h.ip).then((n) => h.addName('PTR', n)),
@@ -771,4 +806,11 @@ Future<void> _identifyOne(HttpClient c, ScanHit h) async {
     if (!h.known && (h.ports.contains(443) || h.ports.contains(8443)))
       tlsCommonName(h.ip, h.ports.contains(443) ? 443 : 8443).then((n) => h.addName('TLS', n)),
   ]);
+  final names = [h.name, h.bestName, ...h.names.values];
+  final hostish = names.any(looksMolaplanHost) || h.kind == 'molaplan' ||
+      names.any((n) => n.toLowerCase().contains('molaplan'));
+  if (hostish || (h.hint == 'esp' && (h.ports.contains(80) || h.port == 80))) {
+    final info = await fetchMolaplanInfo(c, h.ip, port: (h.port == null || h.port == 0) ? 80 : h.port!);
+    if (info != null) applyMolaplanHit(h, info);
+  }
 }

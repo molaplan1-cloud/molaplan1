@@ -21,6 +21,7 @@ Session _session() => Session(access: 'tok', refresh: 'r', expiresAt: DateTime.n
 
 class FakeTransport implements IlpTransport {
   bool ok = true;
+  bool hang = false;
   String? user, pass, url;
   final subs = <String>[];
   final published = <(String, String)>[];
@@ -36,6 +37,7 @@ class FakeTransport implements IlpTransport {
     this.url = url;
     user = username;
     pass = password;
+    if (hang) return Completer<bool>().future;
     return ok;
   }
 
@@ -241,6 +243,93 @@ void main() {
       expect(t.user, isNull);
       c.dispose();
     });
+
+    test('a hung broker connect times out to a clear error, not a spinning Yhdistetään', () async {
+      t = FakeTransport()..hang = true;
+      final c = IlpController(
+        id: id,
+        token: () async => 'tok',
+        transport: () => t,
+        connectTimeout: const Duration(milliseconds: 40),
+        offlineHold: const Duration(milliseconds: 80),
+      );
+      final started = c.start();
+      // Let the timeout fire.
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      expect(c.state, IlpLinkState.noConnection);
+      expect(c.linkBadge.$1, 'Ei yhteyttä palveluun');
+      await started;
+      c.dispose();
+    });
+
+    test('broker connected but device LWT 0 shows last seen, not Yhdistetään', () async {
+      final seen = DateTime(2026, 12, 7, 18, 5);
+      t = FakeTransport();
+      final c = IlpController(
+        id: id,
+        token: () async => 'tok',
+        transport: () => t,
+        lastSeen: seen,
+        offlineHold: Duration.zero,
+      );
+      await c.start();
+      t.deliver('mp/$id/online', '0');
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(c.state, IlpLinkState.connected);
+      expect(c.linkBadge.$3, 'offline');
+      expect(c.linkBadge.$1, 'Laite ei ole yhteydessä');
+      expect(c.lastSeen, seen);
+      c.dispose();
+    });
+
+    test('diag snapshot is stored; diag_log is requested', () async {
+      final c = make();
+      await c.start();
+      t.deliver('mp/$id/diag', jsonEncode({
+        'fw': '1.2.1', 'board': 'xiao-c3', 'rssi': -80, 'wifi': true, 'mqtt': true,
+        'log': [{'ms': 10, 'k': 'wifi', 'd': 'up'}],
+      }));
+      await Future<void>.delayed(Duration.zero);
+      expect(c.diag!.fw, '1.2.1');
+      expect(c.diag!.rssiVerdict.$1, contains('erittäin heikko'));
+      expect(c.diag!.log, isNotEmpty);
+      t.published.clear();
+      c.requestDiag();
+      expect(jsonDecode(t.published.last.$2), {'cmd': 'diag_log'});
+      c.dispose();
+    });
+
+    test('short flaps are debounced and counted; badge says yhteys katkeilee', () async {
+      t = FakeTransport();
+      final c = IlpController(
+        id: id,
+        token: () async => 'tok',
+        transport: () => t,
+        cooldown: const Duration(milliseconds: 300),
+        debounce: const Duration(milliseconds: 100),
+        offlineHold: const Duration(milliseconds: 80),
+      );
+      await c.start();
+      t.deliver('mp/$id/online', '1');
+      await Future<void>.delayed(Duration.zero);
+      expect(c.linkBadge.$1, 'Yhteydessä');
+      t.deliver('mp/$id/online', '0');
+      await Future<void>.delayed(Duration.zero);
+      expect(c.deviceOnline, isFalse);
+      expect(c.deviceSettledOffline, isFalse);
+      expect(c.linkBadge.$1, 'Yhteydessä');
+      t.deliver('mp/$id/online', '1');
+      t.deliver('mp/$id/online', '0');
+      await Future<void>.delayed(Duration.zero);
+      expect(c.flapCount, 2);
+      expect(c.linkFlapping, isTrue);
+      expect(c.linkBadge.$1, 'Yhteys katkeilee');
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(c.deviceSettledOffline, isTrue);
+      // Flapping still wins over settled offline.
+      expect(c.linkBadge.$1, 'Yhteys katkeilee');
+      c.dispose();
+    });
   });
 
   test('Wi-Fi from the app: code + network to the device setup page', () async {
@@ -267,7 +356,7 @@ void main() {
     addTearDown(tester.view.reset);
     final st = await appState(tester);
     final t = FakeTransport();
-    final c = IlpController(id: id, token: () async => 'tok', transport: () => t);
+    final c = IlpController(id: id, token: () async => 'tok', transport: () => t, offlineHold: const Duration(milliseconds: 30));
     await tester.runAsync(c.start);
     await tester.pumpWidget(host(st, IlpPage(device: OwnedDevice(id: id, model: 'ilp', name: 'Olohuone'), controller: c)));
     t.deliver('mp/$id/online', '1');
@@ -290,7 +379,10 @@ void main() {
     t.deliver('mp/$id/online', '0');
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
     await tester.pump();
-    expect(find.text('Laite ei ole yhteydessä'), findsOneWidget);
+    expect(find.text('Yhteydessä'), findsOneWidget, reason: 'a short drop is debounced');
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pump();
+    expect(find.textContaining('Laite ei ole yhteydessä'), findsOneWidget);
     final plus = tester.widget<IconButton>(find.byKey(const ValueKey('ilp-plus')));
     expect(plus.onPressed, isNull, reason: 'no commands to an offline device');
     c.dispose();

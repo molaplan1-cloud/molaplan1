@@ -21,6 +21,7 @@ static SemaphoreHandle_t lock = nullptr;
 static TaskHandle_t spiTask = nullptr;
 static volatile bool spiStop = false;
 static uint32_t startedAt = 0;
+static volatile uint32_t spiTimeouts = 0, spiMaxUs = 0, spiBusyUs = 0, spiWindowStart = 0;
 static const ilp::PinMap& B = ilp::buildPins();
 struct Pins {
   int rx = B.hpRx, tx = B.hpTx, sck = B.mhiSck, mosi = B.mhiMosi, miso = B.mhiMiso;
@@ -88,6 +89,7 @@ static int spiReadFrame(uint8_t* mosi, const uint8_t* miso, size_t n) {
       if (digitalRead(pins.mosi)) in |= 1 << bit;
     }
     mosi[byte] = in;
+    taskYIELD();  // let Wi-Fi / LwIP run between bytes (single-core C3)
   }
   return 0;
 }
@@ -98,19 +100,57 @@ static void spiLoop(void*) {
   xSemaphoreTake(lock, portMAX_DELAY);
   drv->spiFrame(mosi, 0, miso, millis());  // builds the first reply
   xSemaphoreGive(lock);
+  if (!spiWindowStart) spiWindowStart = millis();
   while (!spiStop) {
+    uint32_t t0 = micros();
     int r = spiReadFrame(mosi, miso, n);
+    uint32_t dt = micros() - t0;
+    if (dt > spiMaxUs) spiMaxUs = dt;
+    spiBusyUs += dt;
     if (r == 0) {
       xSemaphoreTake(lock, portMAX_DELAY);
       drv->spiFrame(mosi, n, miso, millis());
       xSemaphoreGive(lock);
       vTaskDelay(pdMS_TO_TICKS(25));  // frames come every ~40 ms: leave the CPU to the rest meanwhile
     } else {
+      spiTimeouts++;
       vTaskDelay(pdMS_TO_TICKS(r == -3 ? 200 : 5));
     }
   }
   spiTask = nullptr;
   vTaskDelete(nullptr);
+}
+
+void wiredBusCounts(uint32_t& ok, uint32_t& err) {
+  ok = 0;
+  err = spiTimeouts;
+  if (lock && drv) {
+    xSemaphoreTake(lock, portMAX_DELAY);
+    ok = drv->framesOk();
+    err += drv->framesBad();
+    xSemaphoreGive(lock);
+  }
+}
+
+void wiredDiag(JsonObject o) {
+  uint32_t ok = 0, bad = 0;
+  bool spi = false;
+  if (lock && drv) {
+    xSemaphoreTake(lock, portMAX_DELAY);
+    ok = drv->framesOk();
+    bad = drv->framesBad();
+    spi = drv->bus() == hpw::Bus::mhi_spi;
+    xSemaphoreGive(lock);
+  }
+  o["bus_ok"] = ok;
+  o["bus_bad"] = bad;
+  o["bus_to"] = spiTimeouts;
+  if (spi) {
+    o["spi_max_us"] = spiMaxUs;
+    uint32_t win = spiWindowStart ? millis() - spiWindowStart : 0;
+    if (win > 0) o["spi_cpu_pct"] = (int)((spiBusyUs / 1000) * 100 / win);
+    o["spi_win_s"] = win / 1000;
+  }
 }
 
 // ------------------------------------------------------------------ public

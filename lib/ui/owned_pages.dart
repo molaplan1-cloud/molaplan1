@@ -310,6 +310,7 @@ class _IlpPageState extends State<IlpPage> {
       final st = AppScope.read(context);
       c = IlpController(
         id: d.id,
+        lastSeen: d.lastSeen,
         token: () async {
           if (!st.account.signedIn) return null;
           try {
@@ -339,13 +340,21 @@ class _IlpPageState extends State<IlpPage> {
   Widget build(BuildContext context) {
     final s = c.status;
     final theme = Theme.of(context);
-    final online = c.state == IlpLinkState.connected && c.deviceOnline == true;
-    final (badgeFi, badgeEn, badgeColor) = switch (c.state) {
-      IlpLinkState.connecting => ('Yhdistetään…', 'Connecting…', Colors.grey),
-      IlpLinkState.notOwner => ('Ei käyttöoikeutta', 'No access', theme.colorScheme.error),
-      IlpLinkState.noConnection => ('Ei yhteyttä palveluun', 'No connection to the service', theme.colorScheme.error),
-      IlpLinkState.connected =>
-        c.deviceOnline == false ? ('Laite ei ole yhteydessä', 'Device offline', theme.colorScheme.error) : (c.deviceOnline == true ? ('Yhteydessä', 'Online', Colors.green) : ('Odotetaan laitetta…', 'Waiting for the device…', Colors.grey)),
+    final online = c.state == IlpLinkState.connected && !c.deviceSettledOffline && (c.deviceOnline == true || (c.deviceOnline == false && !c.deviceSettledOffline));
+    var (badgeFi, badgeEn, kind) = c.linkBadge;
+    if (kind == 'offline') {
+      final seen = c.lastSeen ?? d.lastSeen;
+      if (seen != null) {
+        final w = _when(context, seen);
+        badgeFi = 'Laite ei ole yhteydessä (viimeksi nähty $w)';
+        badgeEn = 'Device is offline (last seen $w)';
+      }
+    }
+    final badgeColor = switch (kind) {
+      'online' => Colors.green,
+      'flapping' => Colors.orange,
+      'offline' || 'notOwner' || 'noConnection' => theme.colorScheme.error,
+      _ => Colors.grey,
     };
     final faults = s?.faults ?? const <String>[];
     return Scaffold(
@@ -594,7 +603,7 @@ class _Advanced extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = controller;
     final s = c.status;
-    final online = c.state == IlpLinkState.connected && c.deviceOnline == true;
+    final online = c.state == IlpLinkState.connected && !c.deviceSettledOffline && c.deviceOnline != null;
     final brands = s?.wired == true ? ilpWiredBrands : ilpBrands;
     return ExpansionTile(
       key: const ValueKey('ilp-advanced'),
@@ -654,6 +663,13 @@ class _Advanced extends StatelessWidget {
               : null,
         ),
         _NotifyTile(device: device),
+        ListTile(
+          key: const ValueKey('ilp-diag'),
+          leading: const Icon(Icons.monitor_heart_outlined),
+          title: Text(tx(context, 'Diagnostiikka', 'Diagnostics')),
+          subtitle: Text(tx(context, 'Yhteys, muisti ja tapahtumat', 'Link, memory and events')),
+          onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => _DiagPage(controller: c))),
+        ),
         ListTile(
           leading: const Icon(Icons.refresh),
           title: Text(tx(context, 'Hae tila nyt', 'Get the status now')),
@@ -893,4 +909,98 @@ void openPendingClaim(BuildContext context, AppState st) {
   if (c == null) return;
   pendingClaimCode = null;
   Navigator.push(context, MaterialPageRoute(builder: (_) => ClaimDevicePage(initialCode: c)));
+}
+
+/// Diagnostics of one owned device (snapshot over MQTT `diag`, event log, copy).
+class _DiagPage extends StatefulWidget {
+  const _DiagPage({required this.controller});
+  final IlpController controller;
+  @override
+  State<_DiagPage> createState() => _DiagPageState();
+}
+
+class _DiagPageState extends State<_DiagPage> {
+  late final IlpController c = widget.controller;
+
+  @override
+  void initState() {
+    super.initState();
+    c.addListener(_changed);
+    if (c.state == IlpLinkState.connected) c.requestDiag();
+  }
+
+  @override
+  void dispose() {
+    c.removeListener(_changed);
+    super.dispose();
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final d = c.diag;
+    final flaps = c.flapCount;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(tx(context, 'Diagnostiikka', 'Diagnostics')),
+        actions: [
+          TextButton(onPressed: c.state == IlpLinkState.connected ? c.requestDiag : null, child: Text(tx(context, 'Päivitä', 'Refresh'))),
+          TextButton(
+            onPressed: d == null
+                ? null
+                : () {
+                    Clipboard.setData(ClipboardData(text: d.asText()));
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tx(context, 'Kopioitu', 'Copied'))));
+                  },
+            child: Text(tx(context, 'Kopioi', 'Copy')),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          if (flaps > 0)
+            ListTile(
+              leading: const Icon(Icons.sync_problem, color: Colors.orange),
+              title: Text(tx(context, 'Yhteys katkeilee', 'Connection is flapping')),
+              subtitle: Text(tx(context, '$flaps katkosta tällä istunnolla', '$flaps drops this session')),
+            ),
+          if (d == null)
+            Padding(padding: const EdgeInsets.all(24), child: Text(tx(context, 'Ei vielä diagnostiikkatietoja. Paina Päivitä, kun laite on yhteydessä.', 'No diagnostics yet. Tap Refresh when the device is online.')))
+          else ...[
+            _row(context, 'Laiteohjelmisto', 'Firmware', d.fw),
+            _row(context, 'Kortti', 'Board', d.board),
+            _row(context, 'Käyntiaika', 'Uptime', '${d.upS} s'),
+            _row(context, 'Käynnistyksen syy', 'Reset reason', d.reset),
+            _row(context, 'Vapaa muisti', 'Free heap', '${d.heap} / min ${d.heapMin}'),
+            _row(context, 'Wi-Fi', 'Wi-Fi', d.wifi ? 'RSSI ${d.rssi} dBm (${tx(context, d.rssiVerdict.$1, d.rssiVerdict.$2)}), kanava ${d.ch}' : tx(context, 'ei yhteyttä', 'no connection')),
+            _row(context, 'Wi-Fi-katkot', 'Wi-Fi drops', '${d.wifiDown} (syy ${d.wifiReason})'),
+            _row(context, 'MQTT', 'MQTT', d.mqtt ? tx(context, 'yhteydessä', 'connected') : tx(context, 'katkennut', 'down')),
+            _row(context, 'MQTT-katkot', 'MQTT drops', '${d.mqttDown} (virhe ${d.mqttErr})'),
+            _row(context, 'Silmukan viive (max)', 'Loop max latency', '${d.loopMaxMs} ms'),
+            _row(context, 'Väylä', 'Bus', 'ok ${d.busOk}, virhe ${d.busBad}, aikakatkaisu ${d.busTo}'
+                '${d.spiMaxUs != null ? ', SPI max ${d.spiMaxUs} µs, CPU ${d.spiCpuPct ?? 0} %' : ''}'),
+            const SizedBox(height: 16),
+            Text(tx(context, 'Tapahtumat', 'Events'), style: Theme.of(context).textTheme.titleMedium),
+            if (d.log.isEmpty)
+              Padding(padding: const EdgeInsets.only(top: 8), child: Text(tx(context, 'Ei tapahtumia puskurissa.', 'No events in the buffer.')))
+            else
+              for (final e in d.log.reversed)
+                ListTile(
+                  dense: true,
+                  title: Text('${e['k'] ?? ''}  ${e['d'] ?? ''}'),
+                  subtitle: Text('+${e['ms'] ?? 0} ms'),
+                ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _row(BuildContext context, String fi, String en, String value) {
+    return ListTile(dense: true, title: Text(tx(context, fi, en)), subtitle: Text(value));
+  }
 }

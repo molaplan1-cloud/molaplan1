@@ -19,6 +19,9 @@ bool provisioned();
 std::string load(const char* key);
 void save(const char* key, const std::string& value);
 void factoryReset();             // Wi-Fi + settings; the identity (and ownership) stay
+const std::string& deviceName();  // customer-chosen name (NVS), empty if unset
+bool setDeviceName(const std::string& n);
+void mdnsRefresh();               // advertise _molaplan._tcp (hostname stays molaplan-xxxx)
 void requestRestart(uint32_t afterMs = 800);
 int64_t nowMs();
 bool clockSet();
@@ -46,6 +49,8 @@ bool wiredSnapshot(hpw::State& st, bool& link);
 bool wiredLinkExpected();
 bool wiredSet(const hpw::Cmd& c, std::string& err);
 bool wiredPinsSet(JsonObjectConst pins, std::string& err);
+void wiredDiag(JsonObject out);
+void wiredBusCounts(uint32_t& ok, uint32_t& err);
 
 // ------------------------------------------------------------------ net.cpp (Wi-Fi, SNTP, MQTT over WSS)
 bool wifiConfigured();
@@ -58,6 +63,7 @@ bool cloudUp();
 uint32_t cloudDownMs();
 void mqttPublishState(const std::string& json);
 void mqttPublishResp(const std::string& json);
+void mqttPublishDiag(const std::string& json);
 std::string brokerUrl();
 
 // ------------------------------------------------------------------ web.cpp (AP setup + local thermostat page)
@@ -66,6 +72,17 @@ void webLoop();
 void apStart(uint32_t forMs);
 void apStop();
 bool apActive();
+
+// ------------------------------------------------------------------ diag.cpp
+void diagBegin();
+void diagLoop();
+void diagNote(const char* kind, const char* detail);
+void diagWifiDown(int reason);
+void diagWifiUp();
+void diagMqttDown(int err);
+void diagMqttUp();
+void diagFill(JsonObject o, bool withLog);
+void diagPublish(bool withLog);
 
 // ------------------------------------------------------------------ ota.cpp
 void otaBootCheck();

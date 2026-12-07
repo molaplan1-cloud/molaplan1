@@ -179,8 +179,76 @@ class IlpTopics {
   String get state => 'mp/$id/state';
   String get online => 'mp/$id/online';
   String get resp => 'mp/$id/resp';
+  String get diag => 'mp/$id/diag';
   String get all => 'mp/$id/#';
 }
 
 final _idRe = RegExp(r'^[0-9a-f]{16}$');
 bool validDeviceId(String id) => _idRe.hasMatch(id);
+
+/// A diagnostics snapshot from `mp/<id>/diag` or a `diag_log` command reply (R819).
+class IlpDiag {
+  IlpDiag(this.raw);
+  final Map<String, dynamic> raw;
+
+  static IlpDiag? tryParse(Object? j) {
+    if (j is! Map) return null;
+    final m = Map<String, dynamic>.from(j);
+    if (m['fw'] == null && m['rssi'] == null && m['log'] == null) return null;
+    return IlpDiag(m);
+  }
+
+  int _i(String k) => (raw[k] as num?)?.toInt() ?? 0;
+  bool _b(String k) => raw[k] == true;
+  String _s(String k) => '${raw[k] ?? ''}';
+
+  String get fw => _s('fw');
+  String get board => _s('board');
+  String get reset => _s('reset');
+  int get upS => _i('up_s');
+  int get heap => _i('heap');
+  int get heapMin => _i('heap_min');
+  int get rssi => _i('rssi');
+  int get ch => _i('ch');
+  int get bssid8 => _i('bssid8');
+  int get wifiDown => _i('wifi_down');
+  int get wifiReason => _i('wifi_reason');
+  int get mqttDown => _i('mqtt_down');
+  int get mqttErr => _i('mqtt_err');
+  int get loopMaxMs => _i('loop_max_ms');
+  int get busOk => _i('bus_ok');
+  int get busBad => _i('bus_bad');
+  int get busTo => _i('bus_to');
+  int? get spiMaxUs => raw['spi_max_us'] == null ? null : _i('spi_max_us');
+  int? get spiCpuPct => raw['spi_cpu_pct'] == null ? null : _i('spi_cpu_pct');
+  bool get wifi => _b('wifi');
+  bool get mqtt => _b('mqtt');
+  List<Map<String, dynamic>> get log {
+    final v = raw['log'];
+    if (v is! List) return const [];
+    return [for (final e in v) if (e is Map) Map<String, dynamic>.from(e)];
+  }
+
+  /// Plain-Finnish verdict for the Wi-Fi signal.
+  (String, String) get rssiVerdict {
+    if (!wifi) return ('ei yhteyttä', 'no connection');
+    if (rssi >= -65) return ('hyvä', 'good');
+    if (rssi >= -75) return ('heikko', 'weak');
+    return ('erittäin heikko – lisää antenni', 'very weak – fit an antenna');
+  }
+
+  String asText() {
+    final r = rssiVerdict;
+    final b = StringBuffer()
+      ..writeln('fw=$fw board=$board up=${upS}s reset=$reset')
+      ..writeln('heap=$heap min=$heapMin loop_max_ms=$loopMaxMs')
+      ..writeln('wifi=$wifi rssi=$rssi (${r.$1}) ch=$ch bssid8=$bssid8 downs=$wifiDown reason=$wifiReason')
+      ..writeln('mqtt=$mqtt downs=$mqttDown err=$mqttErr')
+      ..writeln('bus ok=$busOk bad=$busBad timeouts=$busTo'
+          '${spiMaxUs != null ? ' spi_max_us=$spiMaxUs cpu=$spiCpuPct%' : ''}');
+    for (final e in log) {
+      b.writeln('  +${e['ms']} ${e['k']} ${e['d']}');
+    }
+    return b.toString();
+  }
+}

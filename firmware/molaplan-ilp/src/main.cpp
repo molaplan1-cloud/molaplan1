@@ -33,13 +33,37 @@ static Preferences prefs;
 
 bool provisioned() { return ident.valid(); }
 
+// Preferences.begin(..., true) logs "nvs_open failed: NOT_FOUND" if the namespace does not exist
+// yet. Create it once in read-write mode so later read-only opens stay quiet.
+static bool mpilpReady = false;
+static void ensureMpIlp() {
+  if (mpilpReady) return;
+  prefs.begin("mpilp", false);
+  prefs.end();
+  mpilpReady = true;
+}
 std::string load(const char* key) {
+  ensureMpIlp();
   prefs.begin("mpilp", true);
-  String v = prefs.getString(key, "");
+  // isKey: a missing key (e.g. ota_prev before the first update) must not log nvs_get_str NOT_FOUND
+  String v = prefs.isKey(key) ? prefs.getString(key, "") : "";
   prefs.end();
   return v.c_str();
 }
+
+static std::string dname;
+const std::string& deviceName() { return dname; }
+bool setDeviceName(const std::string& n) {
+  if (n.size() > 60) return false;
+  for (unsigned char c : n)
+    if (c < 32) return false;
+  dname = n;
+  save("dname", n);
+  mdnsRefresh();
+  return true;
+}
 void save(const char* key, const std::string& value) {
+  ensureMpIlp();
   prefs.begin("mpilp", false);
   prefs.putString(key, value.c_str());
   prefs.end();
@@ -144,6 +168,7 @@ void statusNow(JsonObject out) {
   ilp::statusJson(out, thermo, s, MP_FW_VERSION, WiFi.status() == WL_CONNECTED ? WiFi.RSSI() : 0, nowMs(),
                   thermo.wired() ? &unit : nullptr, unitLink);
   out["board"] = ilp::buildPins().id;
+  if (!deviceName().empty()) out["name"] = deviceName();
 }
 
 void handleCommand(JsonObjectConst cmd, JsonObject res, bool local) {
@@ -151,6 +176,12 @@ void handleCommand(JsonObjectConst cmd, JsonObject res, bool local) {
   if (cmd["id"].is<const char*>() || cmd["id"].is<long>()) res["id"] = cmd["id"];
   if (c == "status") {
     requestStatus();
+    res["ok"] = true;
+    return;
+  }
+  if (c == "diag_log") {
+    diagPublish(true);
+    diagFill(res, true);
     res["ok"] = true;
     return;
   }
@@ -180,23 +211,34 @@ void handleCommand(JsonObjectConst cmd, JsonObject res, bool local) {
     }
     requestStatus();
   } else if (c == "config") {
-    if (!ilp::applyConfig(cmd, thermo, err)) {
-      res["ok"] = false;
-      res["error"] = err;
-      return;
+    if (!cmd["name"].isNull()) {
+      if (!setDeviceName(cmd["name"] | "")) {
+        res["ok"] = false;
+        res["error"] = "name";
+        return;
+      }
     }
-    if (!cmd["pins"].isNull() && !wiredPinsSet(cmd["pins"].as<JsonObjectConst>(), err)) {
-      res["ok"] = false;
-      res["error"] = err;
-      return;
-    }
-    std::string b = cmd["board"] | "";
+    const bool hw = !cmd["variant"].isNull() || !cmd["brand"].isNull() || !cmd["model"].isNull() ||
+                    !cmd["pins"].isNull() || !cmd["board"].isNull();
+    if (hw) {
+      if (!ilp::applyConfig(cmd, thermo, err)) {
+        res["ok"] = false;
+        res["error"] = err;
+        return;
+      }
+      if (!cmd["pins"].isNull() && !wiredPinsSet(cmd["pins"].as<JsonObjectConst>(), err)) {
+        res["ok"] = false;
+        res["error"] = err;
+        return;
+      }
+      std::string b = cmd["board"] | "";
 #if defined(MP_BOARD_XIAO_C3)
-    b.clear();  // one board profile on this build
+      b.clear();  // one board profile on this build
 #endif
-    if (!b.empty()) save("board", b);
-    saveThermo();
-    wiredBegin();  // starts / stops / switches the wired driver
+      if (!b.empty()) save("board", b);
+      saveThermo();
+      wiredBegin();  // starts / stops / switches the wired driver
+    }
     res["ok"] = true;
     requestStatus();
   } else if (c == "ota") {
@@ -324,6 +366,9 @@ void setup() {
 #endif
   delay(50);
   Serial.printf("\nMolaplan ILP %s\n", MP_FW_VERSION);
+  ensureMpIlp();
+  dname = load("dname");
+  diagBegin();
   otaBootCheck();
   loadIdentity();
 #if !defined(MP_BOARD_XIAO_C3)
@@ -355,6 +400,7 @@ void loop() {
     netLoop();
     webLoop();
     publishLoop();
+    diagLoop();
     otaLoop();
     if (cloudUp() && millis() > 60000) otaMarkHealthy();
   }

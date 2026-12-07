@@ -50,9 +50,13 @@ class MqttIlpTransport implements IlpTransport {
     c.connectionMessage = MqttConnectMessage().withClientIdentifier(clientId).startClean();
     _c = c;
     try {
-      final s = await c.connect(username, password);
+      // mqtt_client does not time out the WebSocket handshake (only the CONNACK wait
+      // after the socket is open). Safari on cellular can stall on WSS; bound the whole
+      // attempt so the UI cannot sit on "Yhdistetään…" forever.
+      final s = await c.connect(username, password).timeout(const Duration(seconds: 12));
       if (s?.state != MqttConnectionState.connected) return false;
     } catch (_) {
+      try { c.disconnect(); } catch (_) {}
       return false;
     }
     _sub = c.updates?.listen((events) {
@@ -100,6 +104,9 @@ class IlpController extends ChangeNotifier {
     this.base = mqttBrokerBase,
     this.cooldown = const Duration(milliseconds: 3200),
     this.debounce = const Duration(milliseconds: 1200),
+    this.offlineHold = const Duration(seconds: 8),
+    this.connectTimeout = const Duration(seconds: 12),
+    this.lastSeen,
   }) : _newTransport = transport ?? MqttIlpTransport.new,
        topics = IlpTopics(id);
 
@@ -108,6 +115,10 @@ class IlpController extends ChangeNotifier {
   final IlpTransport Function() _newTransport;
   final String base;
   final Duration cooldown, debounce;
+  /// How long a drop must last before the badge shows "offline" (short flaps stay hidden).
+  final Duration offlineHold;
+  /// Bound for token fetch + MQTT connect (the browser client has no handshake timeout).
+  final Duration connectTimeout;
   final IlpTopics topics;
 
   IlpTransport? _t;
@@ -115,6 +126,14 @@ class IlpController extends ChangeNotifier {
   IlpStatus? status;
   bool? deviceOnline;
   DateTime? lastUpdate;
+  /// Last time we knew the device was on the broker, or the account's last_seen.
+  DateTime? lastSeen;
+  IlpDiag? diag;
+  /// Online-to-offline transitions in this session (for the "yhteys katkeilee" badge).
+  int flapCount = 0;
+  final List<DateTime> _drops = [];
+  Timer? _offlineHoldTimer;
+  bool _settledOffline = false;
 
   /// Last command problem in plain Finnish / English (null = none).
   (String, String)? notice;
@@ -127,6 +146,33 @@ class IlpController extends ChangeNotifier {
   @visibleForTesting
   final sent = <Map<String, dynamic>>[];
 
+  /// Whether the device has been offline long enough to treat it as down (commands, badge).
+  bool get deviceSettledOffline => deviceOnline == false && _settledOffline;
+
+  /// Recent drops (2+ in 60 s) mean the badge should say the link is flapping, not blink.
+  bool get linkFlapping {
+    final now = DateTime.now();
+    final n = _drops.where((t) => now.difference(t) <= const Duration(seconds: 60)).length;
+    return n >= 2;
+  }
+
+  /// Finnish / English badge for the connection indicator. [kind] is connecting / notOwner /
+  /// noConnection / flapping / online / offline / waiting.
+  (String, String, String) get linkBadge {
+    if (state == IlpLinkState.connecting) return ('Yhdistetään palvelimeen', 'Connecting to the service', 'connecting');
+    if (state == IlpLinkState.notOwner) return ('Ei käyttöoikeutta', 'No access', 'notOwner');
+    if (state == IlpLinkState.noConnection) return ('Ei yhteyttä palveluun', 'No connection to the service', 'noConnection');
+    if (state == IlpLinkState.connected) {
+      if (linkFlapping) return ('Yhteys katkeilee', 'Connection is flapping', 'flapping');
+      if (deviceOnline == true || (deviceOnline == false && !_settledOffline)) {
+        return ('Yhteydessä', 'Online', 'online');
+      }
+      if (deviceOnline == false) return ('Laite ei ole yhteydessä', 'Device is offline', 'offline');
+      return ('Odotetaan laitetta…', 'Waiting for the device…', 'waiting');
+    }
+    return ('Yhdistetään palvelimeen', 'Connecting to the service', 'connecting');
+  }
+
   Future<void> start() async {
     _closed = false;
     await _connect();
@@ -136,7 +182,15 @@ class IlpController extends ChangeNotifier {
     if (_closed) return;
     state = IlpLinkState.connecting;
     notifyListeners();
-    final tok = await token();
+    String? tok;
+    try {
+      tok = await token().timeout(connectTimeout);
+    } on TimeoutException {
+      tok = null;
+      // A hung token refresh is a service problem, not "not the owner".
+      _failConnect();
+      return;
+    }
     if (tok == null) {
       state = IlpLinkState.notOwner;
       notifyListeners();
@@ -145,18 +199,20 @@ class IlpController extends ChangeNotifier {
     final t = _newTransport();
     _t = t;
     final clientId = 'app-${Random().nextInt(1 << 32).toRadixString(16)}';
-    final ok = await t.connect('$base$id', clientId, 'user', tok);
+    bool ok = false;
+    try {
+      ok = await t.connect('$base$id', clientId, 'user', tok).timeout(connectTimeout);
+    } on TimeoutException {
+      t.close();
+      ok = false;
+    }
     if (_closed) {
       t.close();
       return;
     }
     if (!ok) {
       t.close();
-      _tries++;
-      // Refused right away twice in a row with a fresh token = not this user's device.
-      state = _tries >= 3 ? IlpLinkState.noConnection : IlpLinkState.connecting;
-      notifyListeners();
-      _scheduleRetry();
+      _failConnect();
       return;
     }
     _tries = 0;
@@ -167,13 +223,22 @@ class IlpController extends ChangeNotifier {
     _subs.add(t.messages.listen(_onMessage));
     _subs.add(t.disconnected.listen((_) {
       if (_closed) return;
-      state = IlpLinkState.connecting;
+      // Do not sit on "Yhdistetään…" between retries — show the error and retry in the background.
+      _tries++;
+      state = IlpLinkState.noConnection;
       notifyListeners();
       _scheduleRetry();
     }));
     t.subscribe(topics.all);
     _publish({'cmd': 'status'});
     notifyListeners();
+  }
+
+  void _failConnect() {
+    _tries++;
+    state = IlpLinkState.noConnection;
+    notifyListeners();
+    _scheduleRetry();
   }
 
   void _scheduleRetry() {
@@ -195,7 +260,22 @@ class IlpController extends ChangeNotifier {
         if (_pending.isNotEmpty) status = _optimistic(status!);
       } catch (_) {}
     } else if (topic == topics.online) {
-      deviceOnline = text.trim() == '1';
+      final up = text.trim() == '1';
+      _onOnline(up);
+    } else if (topic == topics.diag) {
+      try {
+        final parsed = IlpDiag.tryParse(jsonDecode(text));
+        if (parsed != null) {
+          // Keep a previously fetched event log if this snapshot has none.
+          if (parsed.log.isEmpty && diag != null && diag!.log.isNotEmpty) {
+            final m = Map<String, dynamic>.from(parsed.raw);
+            m['log'] = diag!.log;
+            diag = IlpDiag(m);
+          } else {
+            diag = parsed;
+          }
+        }
+      } catch (_) {}
     } else if (topic == topics.resp) {
       try {
         final j = Map<String, dynamic>.from(jsonDecode(text) as Map);
@@ -213,10 +293,34 @@ class IlpController extends ChangeNotifier {
           }
         } else {
           notice = null;
+          final parsed = IlpDiag.tryParse(j);
+          if (parsed != null && (parsed.log.isNotEmpty || parsed.fw.isNotEmpty)) diag = parsed;
         }
       } catch (_) {}
     }
     notifyListeners();
+  }
+
+  void _onOnline(bool up) {
+    final was = deviceOnline;
+    deviceOnline = up;
+    if (up) {
+      _offlineHoldTimer?.cancel();
+      _settledOffline = false;
+      lastSeen = DateTime.now();
+    } else {
+      if (was == true) {
+        flapCount++;
+        _drops.add(DateTime.now());
+      }
+      _offlineHoldTimer?.cancel();
+      _offlineHoldTimer = Timer(offlineHold, () {
+        if (deviceOnline == false) {
+          _settledOffline = true;
+          notifyListeners();
+        }
+      });
+    }
   }
 
   IlpStatus _optimistic(IlpStatus s) => s.copyWith(
@@ -272,6 +376,7 @@ class IlpController extends ChangeNotifier {
   /// Hardware variant (IR / wired); the brand is chosen again for the new variant.
   void setVariant(String variant) => _publish({'cmd': 'config', 'variant': variant, 'brand': ''});
   void refresh() => _publish({'cmd': 'status'});
+  void requestDiag() => _publish({'cmd': 'diag_log'});
   void updateFirmware() => _publish({'cmd': 'ota'});
 
   @override
@@ -280,6 +385,7 @@ class IlpController extends ChangeNotifier {
     _retry?.cancel();
     _sendTimer?.cancel();
     _debounceTimer?.cancel();
+    _offlineHoldTimer?.cancel();
     for (final s in _subs) {
       s.cancel();
     }

@@ -5,16 +5,17 @@
 //   mp/<id>/resp    device → owner (command result)
 //   mp/<id>/state   device → owner (retained JSON status incl. faults)
 //   mp/<id>/online  broker/device → owner (retained "1" / "0", LWT)
+//   mp/<id>/diag    device → owner (retained diagnostics snapshot; event log is a field or a cmd reply)
 import { matches, validFilter } from "./mqtt.ts";
 
 export type Role = "device" | "user";
 export const DEVICE_ID_RE = /^[0-9a-f]{16}$/;
 
-const DEVICE_PUB = ["state", "resp", "online"];
+const DEVICE_PUB = ["state", "resp", "online", "diag"];
 const USER_PUB = ["cmd"];
 const DEVICE_READ = ["cmd"];
-const USER_READ = ["state", "resp", "online"];
-export const RETAINED = ["state", "online"];
+const USER_READ = ["state", "resp", "online", "diag"];
+export const RETAINED = ["state", "online", "diag"];
 
 function leaf(id: string, topic: string): string | null {
   const pre = `mp/${id}/`;

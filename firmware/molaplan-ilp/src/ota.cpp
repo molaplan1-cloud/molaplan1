@@ -129,6 +129,7 @@ bool otaLatest(std::string& err, JsonObject info) {
 
 static void download() {
   busy = true;
+  diagNote("ota", pending.version.c_str());
   const esp_partition_t* run = esp_ota_get_running_partition();
   WiFiClientSecure tls;
   tls.setInsecure();  // the image is checked against the signed SHA-256
@@ -138,11 +139,13 @@ static void download() {
   if (!http.begin(tls, pending.url.c_str()) || http.GET() != 200) {
     http.end();
     busy = false;
+    diagNote("ota", "fetch fail");
     return;
   }
   if (!Update.begin(pending.size, U_FLASH)) {
     http.end();
     busy = false;
+    diagNote("ota", "flash fail");
     return;
   }
   mbedtls_sha256_context sha;
@@ -178,10 +181,12 @@ static void download() {
   if (!hdrChecked || got != pending.size || mp::hex(digest, 32) != pending.sha256 || !Update.end(false)) {
     Update.abort();
     busy = false;
+    diagNote("ota", "verify fail");
     return;
   }
   save("ota_prev", run->label);
   save("ota_boots", "0");
+  diagNote("ota", "ok");
   requestRestart(1000);
   busy = false;
 }

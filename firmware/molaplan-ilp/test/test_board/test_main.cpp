@@ -42,7 +42,7 @@ void test_c3_avoids_strapping_flash_and_usb_pins() {
   TEST_ASSERT_EQUAL(4, kXiaoC3Pins.mhiMosi);
   TEST_ASSERT_EQUAL(5, kXiaoC3Pins.mhiMiso);
   TEST_ASSERT_EQUAL(10, kXiaoC3Pins.irTx);
-  TEST_ASSERT_TRUE(kXiaoC3Pins.mhiPrio > 1);
+  TEST_ASSERT_TRUE(kXiaoC3Pins.mhiPrio >= 1 && kXiaoC3Pins.mhiPrio <= 2);  // at or near the loop; never above Wi-Fi
   for (int p : {2, 8, 9, 12, 18, 19, 0, 1, 11}) TEST_ASSERT_FALSE(pinUsable(kXiaoC3Pins, p, false));
 }
 
