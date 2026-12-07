@@ -1,6 +1,8 @@
 // Signed firmware updates (A/B slots, ../molaplan-bridge/partitions_ab.csv). The manifest is signed with
-// the release key; the signed text starts "molaplan-ilp-ota|v1|" so a home-bridge image can never be
-// installed here. Image size + SHA-256 are checked before switching; a new image that keeps failing
+// the release key; the signed text is "molaplan-ilp-ota|v2|<board>|…" so a home-bridge image can never be
+// installed here and an image of another board (classic ESP32 ⇄ XIAO ESP32-C3) is refused: the manifest's
+// "board" must equal this build's board id, the signature covers it (field "sig2"; the legacy "sig" of the
+// classic manifest only serves devices older than 1.2.0), and the image header's chip id is checked too. Image size + SHA-256 are checked before switching; a new image that keeps failing
 // before it reaches the cloud rolls back after 3 boots.
 #include <HTTPClient.h>
 #include <Update.h>
@@ -15,8 +17,10 @@ extern "C" bool verifyRollbackLater() { return true; }
 
 namespace app {
 
-static const char* kLatest =
-    "https://github.com/molaplan1-cloud/molaplan1/releases/latest/download/molaplan-ilp-esp32.manifest.json";
+static std::string latestUrl() {
+  return std::string("https://github.com/molaplan1-cloud/molaplan1/releases/latest/download/molaplan-ilp-") +
+         ilp::buildPins().id + ".manifest.json";
+}
 static bool busy = false, healthy = false, havePending = false;
 static mp::OtaManifest pending;
 
@@ -45,14 +49,18 @@ void otaMarkHealthy() {
   }
 }
 
-static bool verify(const mp::OtaManifest& m, std::string& err) {
+static bool verify(const mp::OtaManifest& m, const std::string& board, const std::string& sig2, std::string& err) {
   mp::Bytes pub, sig;
   mp::unb64url(mp::kOtaPublicKeyB64, pub);
-  if (!mp::unb64url(m.sig, sig)) {
+  if (board != ilp::buildPins().id) {
+    err = "firmware is for another board (" + board + ")";
+    return false;
+  }
+  if (!mp::unb64url(sig2, sig)) {
     err = "bad signature";
     return false;
   }
-  std::string msg = ilp::otaMessageIlp(m.version, m.code, m.size, m.sha256);
+  std::string msg = ilp::otaMessageIlpBoard(board, m.version, m.code, m.size, m.sha256);
   if (!mp::ed25519Verify(pub, sig, (const uint8_t*)msg.data(), msg.size())) {
     err = "signature does not match – not a Molaplan ILP release";
     return false;
@@ -82,7 +90,10 @@ bool otaStart(JsonVariantConst manifest, std::string& err, JsonObject info) {
   if (manifest.is<const char*>()) json = manifest.as<std::string>();
   else serializeJson(manifest, json);
   mp::OtaManifest m;
-  if (!mp::parseOtaManifest(json, m, err) || !verify(m, err)) return false;
+  if (!mp::parseOtaManifest(json, m, err)) return false;
+  JsonDocument md;
+  deserializeJson(md, json);
+  if (!verify(m, md["board"] | "", md["sig2"] | "", err)) return false;
   pending = m;
   havePending = true;
   info["version"] = m.version;
@@ -96,7 +107,8 @@ bool otaLatest(std::string& err, JsonObject info) {
   HTTPClient http;
   http.setFollowRedirects(HTTPC_STRICT_FOLLOW_REDIRECTS);
   http.setTimeout(15000);
-  if (!http.begin(tls, kLatest)) {
+  std::string latest = latestUrl();
+  if (!http.begin(tls, latest.c_str())) {
     err = "no connection";
     return false;
   }
@@ -138,7 +150,9 @@ static void download() {
   mbedtls_sha256_starts(&sha, 0);
   WiFiClient* s = http.getStreamPtr();
   uint8_t buf[2048];
+  uint8_t hdr[16];
   uint32_t got = 0, idle = millis();
+  bool hdrChecked = false;
   while (got < pending.size && millis() - idle < 20000) {
     size_t n = s->available();
     if (!n) {
@@ -146,6 +160,12 @@ static void download() {
       continue;
     }
     n = s->readBytes(buf, std::min(n, sizeof buf));
+    for (size_t i = 0; i < n && got + i < sizeof hdr; i++) hdr[got + i] = buf[i];
+    if (!hdrChecked && got + n >= sizeof hdr) {  // never write an image of another chip
+      hdrChecked = true;
+      std::string herr;
+      if (!ilp::imageHeaderOk(hdr, ilp::buildPins(), herr)) break;
+    }
     mbedtls_sha256_update(&sha, buf, n);
     if (Update.write(buf, n) != n) break;
     got += n;
@@ -155,7 +175,7 @@ static void download() {
   uint8_t digest[32];
   mbedtls_sha256_finish(&sha, digest);
   mbedtls_sha256_free(&sha);
-  if (got != pending.size || mp::hex(digest, 32) != pending.sha256 || !Update.end(false)) {
+  if (!hdrChecked || got != pending.size || mp::hex(digest, 32) != pending.sha256 || !Update.end(false)) {
     Update.abort();
     busy = false;
     return;

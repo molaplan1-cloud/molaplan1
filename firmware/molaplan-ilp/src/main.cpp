@@ -16,7 +16,14 @@ namespace app {
 
 ilp::Identity ident;
 ilp::Thermo thermo;
-const mp::BoardProfile* board = &mp::kBoards[0];
+// The board of this build (compile-time pin map, lib/ilpcore/src/ilp_board.cpp). The classic ESP32 build can
+// still be switched to another mpcore board profile (config "board"); the C3 build has exactly one.
+static const ilp::PinMap& pinsOfBuild = ilp::buildPins();
+static const mp::BoardProfile kBuildBoard = {pinsOfBuild.id, pinsOfBuild.name, pinsOfBuild.irTx, -1, false, -1, -1, false,
+                                             pinsOfBuild.button, pinsOfBuild.buttonActiveLow, pinsOfBuild.led,
+                                             pinsOfBuild.ledActiveLow, pinsOfBuild.oneWire, pinsOfBuild.sda,
+                                             pinsOfBuild.scl, false};
+const mp::BoardProfile* board = &kBuildBoard;
 static uint32_t restartAt = 0;
 static mp::ButtonTracker button;
 static ilp::Cooldown cooldown(3000);
@@ -136,6 +143,7 @@ void statusNow(JsonObject out) {
   ilp::Snapshot s = snapshot();
   ilp::statusJson(out, thermo, s, MP_FW_VERSION, WiFi.status() == WL_CONNECTED ? WiFi.RSSI() : 0, nowMs(),
                   thermo.wired() ? &unit : nullptr, unitLink);
+  out["board"] = ilp::buildPins().id;
 }
 
 void handleCommand(JsonObjectConst cmd, JsonObject res, bool local) {
@@ -183,6 +191,9 @@ void handleCommand(JsonObjectConst cmd, JsonObject res, bool local) {
       return;
     }
     std::string b = cmd["board"] | "";
+#if defined(MP_BOARD_XIAO_C3)
+    b.clear();  // one board profile on this build
+#endif
     if (!b.empty()) save("board", b);
     saveThermo();
     wiredBegin();  // starts / stops / switches the wired driver
@@ -211,6 +222,7 @@ static void publishLoop() {
   JsonDocument d;
   ilp::statusJson(d.to<JsonObject>(), thermo, s, MP_FW_VERSION, WiFi.RSSI(), nowMs(), thermo.wired() ? &unit : nullptr,
                   unitLink);
+  d["board"] = ilp::buildPins().id;
   std::string js;
   serializeJson(d, js);
   mqttPublishState(js);
@@ -277,6 +289,7 @@ static void serialLoop() {
       JsonDocument d;
       d["id"] = ident.id;
       d["fw"] = MP_FW_VERSION;
+      d["board"] = ilp::buildPins().id;
       d["provisioned"] = provisioned();
       d["variant"] = thermo.variant;
       d["brand"] = thermo.brand;
@@ -306,12 +319,17 @@ using namespace app;
 
 void setup() {
   Serial.begin(115200);
+#if defined(ARDUINO_USB_CDC_ON_BOOT) && ARDUINO_USB_CDC_ON_BOOT
+  Serial.setTxTimeoutMs(0);  // USB-CDC console: never block when no computer is listening
+#endif
   delay(50);
   Serial.printf("\nMolaplan ILP %s\n", MP_FW_VERSION);
   otaBootCheck();
   loadIdentity();
+#if !defined(MP_BOARD_XIAO_C3)
   std::string b = load("board");
-  board = &mp::boardById(b.empty() ? "generic" : b);
+  if (!b.empty()) board = &mp::boardById(b);
+#endif
   if (board->led >= 0) pinMode(board->led, OUTPUT);
   if (board->button >= 0) pinMode(board->button, board->buttonActiveLow ? INPUT_PULLUP : INPUT);
   loadThermo();

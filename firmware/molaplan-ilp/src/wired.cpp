@@ -1,15 +1,18 @@
 // Variant B (wired): the ESP32 side of lib/ilpcore/hp_wired – UART with the protocol's framing,
 // or the Mitsubishi Heavy SPI bus bit-banged in its own task (the unit is the clock master).
 //
-// Default pins (ESP32 DevKit / D1 mini ESP32 / WROOM boards), changeable with
-// {"cmd":"config","pins":{"rx":16,"tx":17,"sck":18,"mosi":19,"miso":23}}:
-//   UART  RX GPIO16 ← unit TX (via level shifter), TX GPIO17 → unit RX
-//   SPI   SCK GPIO18, MOSI GPIO19 (inputs), MISO GPIO23 (output) – never GPIO12 (boot strap pin).
+// Default pins come from the board's compile-time pin map (lib/ilpcore/src/ilp_board.cpp), changeable with
+// {"cmd":"config","pins":{"rx":..,"tx":..,"sck":..,"mosi":..,"miso":..}} (only GPIOs the board marks usable):
+//   classic ESP32: UART2 RX GPIO16 ← unit TX (via level shifter), TX GPIO17; SPI SCK 18, MOSI 19, MISO 23
+//   XIAO ESP32-C3: UART1 RX GPIO20 (D7), TX GPIO21 (D6); SPI SCK GPIO5 (D3), MOSI GPIO10 (D10), MISO GPIO4 (D2)
+// The MHI CNS bus has no chip-select line, so the ESP32 SPI slave peripheral cannot frame it (not on the
+// classic chip either): it is read by polling SCK in a task – on the single-core C3 together with Wi-Fi.
 #include <HardwareSerial.h>
 
 #include <memory>
 
 #include "app.h"
+#include "ilp_board.h"
 
 namespace app {
 
@@ -18,16 +21,18 @@ static SemaphoreHandle_t lock = nullptr;
 static TaskHandle_t spiTask = nullptr;
 static volatile bool spiStop = false;
 static uint32_t startedAt = 0;
+static const ilp::PinMap& B = ilp::buildPins();
 struct Pins {
-  int rx = 16, tx = 17, sck = 18, mosi = 19, miso = 23;
+  int rx = B.hpRx, tx = B.hpTx, sck = B.mhiSck, mosi = B.mhiMosi, miso = B.mhiMiso;
 };
 static Pins pins;
+#if defined(MP_BOARD_XIAO_C3)
+static HardwareSerial& hpSerial = Serial1;  // UART1 (UART0 stays free: the console is USB-CDC)
+#else
+static HardwareSerial& hpSerial = Serial2;
+#endif
 
-static bool pinOk(int p, bool output) {
-  if (p < 0 || p > 39 || (p >= 6 && p <= 11) || p == 12) return false;  // flash pins, strap pin 12
-  if (output && p >= 34) return false;                                    // input-only pins
-  return true;
-}
+static bool pinOk(int p, bool output) { return ilp::pinUsable(B, p, output); }
 
 bool wiredPinsSet(JsonObjectConst p, std::string& err) {
   Pins n = pins;
@@ -114,7 +119,7 @@ void wiredStop() {
     spiStop = true;
     for (int i = 0; i < 50 && spiTask; i++) delay(10);
   }
-  Serial2.end();
+  hpSerial.end();
   if (lock) xSemaphoreTake(lock, portMAX_DELAY);
   drv.reset();
   if (lock) xSemaphoreGive(lock);
@@ -131,7 +136,7 @@ void wiredBegin() {
   if (d->bus() == hpw::Bus::uart) {
     hpw::UartCfg c = d->uart();
     uint32_t cfg = c.parity == 'E' ? (c.stopBits == 2 ? SERIAL_8E2 : SERIAL_8E1) : (c.stopBits == 2 ? SERIAL_8N2 : SERIAL_8N1);
-    Serial2.begin(c.baud, cfg, pins.rx, pins.tx);
+    hpSerial.begin(c.baud, cfg, pins.rx, pins.tx);
     xSemaphoreTake(lock, portMAX_DELAY);
     drv = std::move(d);
     xSemaphoreGive(lock);
@@ -143,7 +148,7 @@ void wiredBegin() {
     drv = std::move(d);
     xSemaphoreGive(lock);
     spiStop = false;
-    xTaskCreatePinnedToCore(spiLoop, "mhi_spi", 4096, nullptr, 2, &spiTask, 1);
+    xTaskCreatePinnedToCore(spiLoop, "mhi_spi", 4096, nullptr, 2, &spiTask, B.mhiCore);
   }
   Serial.printf("[wired] %s on rx %d tx %d\n", thermo.brand.c_str(), pins.rx, pins.tx);
 }
@@ -153,10 +158,10 @@ void wiredLoop() {
   uint32_t now = millis();
   std::vector<uint8_t> out;
   xSemaphoreTake(lock, portMAX_DELAY);
-  while (Serial2.available()) drv->rx((uint8_t)Serial2.read(), now);
+  while (hpSerial.available()) drv->rx((uint8_t)hpSerial.read(), now);
   drv->tick(now, out);
   xSemaphoreGive(lock);
-  if (!out.empty()) Serial2.write(out.data(), out.size());
+  if (!out.empty()) hpSerial.write(out.data(), out.size());
 }
 
 bool wiredActive() { return (bool)drv; }

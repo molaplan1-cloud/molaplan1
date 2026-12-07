@@ -40,8 +40,9 @@ void hwBegin() {
     Wire.begin(board->sda, board->scl);
     Wire.beginTransmission(0x44);
     shtFound = Wire.endTransmission() == 0;
+    if (!shtFound) Wire.end();  // give the pads back (a DS18B20 may use the SDA pad)
   }
-  if (board->oneWire >= 0) {
+  if (!shtFound && board->oneWire >= 0) {  // the DS18B20 may share the SDA pad (XIAO C3): I²C is tried first
     ow.reset(new OneWire(board->oneWire));
     dallas.reset(new DallasTemperature(ow.get()));
     dallas->begin();

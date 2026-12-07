@@ -5,6 +5,7 @@
 
 #include <string>
 
+#include "ilp_board.h"
 #include "ilp_core.h"
 #include "mp_device.h"
 
