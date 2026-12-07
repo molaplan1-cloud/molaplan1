@@ -2,6 +2,7 @@
 // traffic rules and the dedicated heat pump view.
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -22,7 +23,7 @@ Session _session() => Session(access: 'tok', refresh: 'r', expiresAt: DateTime.n
 class FakeTransport implements IlpTransport {
   bool ok = true;
   bool hang = false;
-  String? user, pass, url;
+  String? user, pass, url, clientId;
   final subs = <String>[];
   final published = <(String, String)>[];
   final _msgs = StreamController<(String, String)>.broadcast();
@@ -35,6 +36,7 @@ class FakeTransport implements IlpTransport {
   @override
   Future<bool> connect(String url, String clientId, String username, String password) async {
     this.url = url;
+    this.clientId = clientId;
     user = username;
     pass = password;
     if (hang) return Completer<bool>().future;
@@ -124,7 +126,7 @@ void main() {
         {'id': id, 'model': 'ilp', 'name': '', 'notify_topic': 'mpn-x', 'claimed_at': '2026-12-07T10:00:00Z'},
       ]);
       final l = await a.list();
-      expect(l.single.displayName, 'Molaplan-CDEF');
+      expect(l.single.displayName, 'Molaplan ilmalämpöpumppu CDEF');
       expect(l.single.notifyTopic, 'mpn-x');
       final sel = calls.single.url.queryParameters['select']!;
       expect(sel, isNot(contains('hash')));
@@ -425,5 +427,23 @@ void main() {
     await tester.pump();
     expect(find.byKey(const ValueKey('claim-signin')), findsOneWidget);
     expect(find.byKey(const ValueKey('claim-submit')), findsNothing);
+  });
+
+  test('clientId is browser-safe (no 1<<32 bound) and an unexpected connect error ends in noConnection', () async {
+    // Regression (web only): Random().nextInt(1 << 32) threw RangeError in the browser and left the
+    // view on "Yhdistetään…" forever.
+    final src = File('lib/owned/ilp_link.dart').readAsStringSync();
+    expect(RegExp(r'nextInt\(\s*1\s*<<\s*(3[2-9]|[4-9]\d)').hasMatch(src), isFalse);
+    final t = FakeTransport();
+    final c = IlpController(id: 'deadbeefdeadbeef', token: () async => 'tok', transport: () => t,
+        offlineHold: const Duration(milliseconds: 30));
+    await c.start();
+    expect(t.clientId, matches(RegExp(r'^app-[0-9a-f]{1,8}$')));
+    c.dispose();
+    final boom = IlpController(id: 'deadbeefdeadbeef', token: () async => throw StateError('boom'),
+        transport: () => FakeTransport());
+    await boom.start();
+    expect(boom.state, IlpLinkState.noConnection);
+    boom.dispose();
   });
 }

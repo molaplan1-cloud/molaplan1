@@ -179,6 +179,17 @@ class IlpController extends ChangeNotifier {
   }
 
   Future<void> _connect() async {
+    try {
+      await _connectOnce();
+    } catch (_) {
+      // Any unexpected error must end in a visible state + retry, never an endless spinner.
+      if (_closed) return;
+      _t?.close();
+      _failConnect();
+    }
+  }
+
+  Future<void> _connectOnce() async {
     if (_closed) return;
     state = IlpLinkState.connecting;
     notifyListeners();
@@ -198,7 +209,9 @@ class IlpController extends ChangeNotifier {
     }
     final t = _newTransport();
     _t = t;
-    final clientId = 'app-${Random().nextInt(1 << 32).toRadixString(16)}';
+    // NB: `1 << 32` is 0 in the browser (JS 32-bit shifts) → nextInt(0) threw a RangeError there and the
+    // view sat on "Yhdistetään…" forever (web only). Keep the bound ≤ 2^31.
+    final clientId = 'app-${Random().nextInt(0x7fffffff).toRadixString(16)}';
     bool ok = false;
     try {
       ok = await t.connect('$base$id', clientId, 'user', tok).timeout(connectTimeout);
