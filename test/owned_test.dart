@@ -142,6 +142,17 @@ void main() {
     expect(IlpStatus.fromJson({'mode': 'weird', 'ts': 12345}).mode, 'heat');
     expect(IlpStatus.fromJson({'ts': 12345}).ts, isNull, reason: 'uptime, not a clock time');
     expect(ilpFaultText('frost').$1, contains('jäätymis'));
+    final w = IlpStatus.fromJson({
+      'variant': 'wired', 'brand': 'mitsubishi_cn105', 'vane': 'middle', 'room': 21.5,
+      'hp': {'link': true, 'outdoor': -4.5, 'compHz': 26, 'running': true, 'error': '0601'},
+      'faults': ['hp_error'],
+    });
+    expect(w.wired, isTrue);
+    expect((w.hpLink, w.outdoor, w.compressorHz, w.running, w.hpError), (true, -4.5, 26.0, true, '0601'));
+    expect(IlpStatus.fromJson({'variant': 'usb'}).variant, 'ir');
+    expect(IlpStatus.fromJson({}).hpLink, isNull);
+    expect(ilpFaultText('hp_link').$1, contains('sisäyksikköön'));
+    expect(ilpWiredBrands.map((b) => b.$1), containsAll(['mitsubishi_cn105', 'panasonic_cnt', 'mhi_spi', 'midea', 'gree', 'daikin_s21', 'toshiba']));
   });
 
   group('IlpController', () {
@@ -282,6 +293,37 @@ void main() {
     expect(find.text('Laite ei ole yhteydessä'), findsOneWidget);
     final plus = tester.widget<IconButton>(find.byKey(const ValueKey('ilp-plus')));
     expect(plus.onPressed, isNull, reason: 'no commands to an offline device');
+    c.dispose();
+  });
+
+  testWidgets('ILP wired variant: indoor unit card, fault code, wired brand list', (tester) async {
+    tester.view.physicalSize = const Size(900, 2600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final st = await appState(tester);
+    final t = FakeTransport();
+    final c = IlpController(id: id, token: () async => 'tok', transport: () => t);
+    await tester.runAsync(c.start);
+    await tester.pumpWidget(host(st, IlpPage(device: OwnedDevice(id: id, model: 'ilp', name: 'Olohuone'), controller: c)));
+    t.deliver('mp/$id/online', '1');
+    t.deliver('mp/$id/state', jsonEncode({
+      'power': true, 'mode': 'heat', 'setpoint': 22, 'room': 21.5, 'variant': 'wired', 'brand': 'mhi_spi',
+      'hp': {'link': true, 'outdoor': -4.5, 'compHz': 38, 'running': true, 'error': 'E5'}, 'faults': ['hp_error'], 'ts': 1796637600000,
+    }));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('ilp-unit')), findsOneWidget);
+    expect(find.text('-4,5 °C'), findsOneWidget);
+    expect(find.text('38,0 Hz'), findsOneWidget);
+    expect(find.text('Koodi E5'), findsOneWidget);
+    await tester.tap(find.text('Edistyneet'));
+    await tester.pumpAndSettle();
+    expect(find.text('Johdotettu sisäyksikköön'), findsOneWidget);
+    expect(find.text('Mitsubishi Heavy (CNS)'), findsOneWidget);
+    t.published.clear();
+    c.setVariant('ir');
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+    expect(t.published.map((m) => jsonDecode(m.$2)), anyElement(equals({'cmd': 'config', 'variant': 'ir', 'brand': ''})));
     c.dispose();
   });
 

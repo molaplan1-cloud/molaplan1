@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "hp_wired.h"
 #include "mp_irhvac.h"
 
 namespace ilp {
@@ -19,12 +20,14 @@ struct Identity {
   std::string secret;     // 43 base64url chars (32 random bytes) – broker password, never shown
   std::string setupCode;  // 8 digits printed on the label: Wi-Fi password of the setup network and local PIN
   std::string setupHash;  // sha256 hex of setupCode – PIN checks compare hashes in constant time
+  std::string variant;    // factory default hardware variant ("ir" / "wired"), survives a factory reset
+  std::string brand;      // factory default brand / driver (may be empty)
   bool valid() const;
 };
 bool validId(const std::string& s);
 bool validSecret(const std::string& s);
 bool validSetupCode(const std::string& s);  // exactly 8 digits
-/// Factory line "MPPROV {"id":…,"secret":…,"setup":"12345678"}" → identity.
+/// Factory line "MPPROV {"id":…,"secret":…,"setup":"12345678"[,"variant":"wired","brand":"midea"]}" → identity.
 bool parseProvision(const std::string& line, Identity& out, std::string& err);
 Identity identityFromJson(const std::string& json);
 std::string identityJson(const Identity& id);
@@ -72,13 +75,17 @@ struct Inputs {
   bool sensorPresent = false;
   bool sensorOk = false;
   double room = NAN;
-  bool irConfigured = false;  // heat pump brand chosen (IR protocol)
+  bool irConfigured = false;  // heat pump brand chosen (IR protocol / wired driver)
   bool irOk = true;           // last IR send succeeded
+  bool wired = false;         // variant B: on the indoor unit's connector
+  bool hpLinkExpected = false;  // wired: past the start-up grace time
+  bool hpLink = true;         // wired: the unit answered within 30 s
+  std::string hpError;        // wired: the unit's own fault code
   bool clockSet = true;
   double frostBelow = 5;      // °C
   double overheatAbove = 35;  // °C
 };
-/// Active fault codes: no_wifi, no_cloud, sensor, ir, hp_comm, frost, overheat, clock.
+/// Active fault codes: no_wifi, no_cloud, sensor, ir, hp_comm, hp_link, hp_error, frost, overheat, clock.
 std::vector<std::string> evalFaults(const Inputs& in);
 const char* faultTextFi(const std::string& code);
 
@@ -86,18 +93,27 @@ const char* faultTextFi(const std::string& code);
 extern const char* const kUserModes[5];  // heat cool dry fan auto
 struct Thermo {
   mp::IrState st;
-  std::string brand;  // IRremoteESP8266 protocol name, e.g. "MITSUBISHI_HEAVY_152"
+  std::string variant = "ir";  // "ir" (A: IR + own sensor) or "wired" (B: indoor unit connector)
+  std::string brand;  // ir: IRremoteESP8266 protocol name, e.g. "MITSUBISHI_HEAVY_152"; wired: hpw driver id
   std::string model;
+  bool wired() const { return variant == "wired"; }
 };
+bool validVariant(const std::string& v);
+/// The wired driver change for a validated "set" command (only the fields it names).
+hpw::Cmd wiredCmd(JsonObjectConst cmd, const Thermo& t);
+/// Copy what the unit reports into the thermostat state (wired: the unit is the truth).
+void adoptUnit(const hpw::State& u, Thermo& t);
 /// {"cmd":"set","power":true,"mode":"heat","temp":21.5,"fan":"auto","swing":false} → state.
 /// Unknown fields are ignored; any bad value rejects the whole command (nothing changes).
 bool applySet(JsonObjectConst cmd, Thermo& t, std::string& err, bool& changed);
-/// {"cmd":"config","brand":"…","model":"…"}
+/// {"cmd":"config","variant":"ir|wired","brand":"…","model":"…"} – fields left out stay.
 bool applyConfig(JsonObjectConst cmd, Thermo& t, std::string& err);
 
 struct Snapshot {
   bool power = false;
-  std::string mode, fan;
+  std::string mode, fan, vane;
+  double outdoor = NAN, compressorHz = NAN;
+  std::string hpError;
   double setpoint = NAN, room = NAN;
   std::vector<std::string> faults;
 };
@@ -117,7 +133,9 @@ class ChangeTracker {
 };
 
 /// Status JSON published retained on mp/<id>/state and shown by the local page.
-void statusJson(JsonObject o, const Thermo& t, const Snapshot& s, const std::string& fw, int rssi, int64_t ts);
+/// [unit] = what a wired unit reports (null for IR / not yet known).
+void statusJson(JsonObject o, const Thermo& t, const Snapshot& s, const std::string& fw, int rssi, int64_t ts,
+                const hpw::State* unit = nullptr, bool hpLink = false);
 
 // ------------------------------------------------------------------ signed OTA (separate product key text)
 std::string otaMessageIlp(const std::string& version, uint32_t code, uint32_t size, const std::string& sha256);

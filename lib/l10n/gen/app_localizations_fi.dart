@@ -1096,6 +1096,47 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sb50466077c => 'Ei vikoja';
 
   @override
+  String s98ad460285(String p0) {
+    return 'Koodi $p0';
+  }
+
+  @override
+  String get s5227bb4936 => 'Yhteys sisäyksikköön';
+
+  @override
+  String get sdd90bda342 => 'Kunnossa';
+
+  @override
+  String get se46f75322f => 'Ei vastausta';
+
+  @override
+  String get sb74370fc1e => 'Ulkolämpötila';
+
+  @override
+  String get s3ca74f3ef8 => 'Kompressori';
+
+  @override
+  String get s98dc1e70b1 => 'Käynnissä';
+
+  @override
+  String get sf9f886eba3 => 'Kyllä';
+
+  @override
+  String get sb96fdd03c3 => 'Ei';
+
+  @override
+  String get s08ae8cc6b6 => 'Sulatus';
+
+  @override
+  String get s6b6864481a => 'Käynnissä';
+
+  @override
+  String get s41ae1438a9 => 'Vikakoodi';
+
+  @override
+  String get s1befe73b7d => 'Sisäyksikkö';
+
+  @override
   String s3905da83d1(String p0) {
     return 'Laite on nyt liitetty tiliisi. Kytke se virtaan lämpöpumpun lähelle. Jos laite ei vielä ole kodin Wi-Fi-verkossa, liity puhelimella tai tietokoneella verkkoon $p0 (salasana on tarran asetuskoodi) ja valitse kodin verkko avautuvalta sivulta. Voit antaa Wi-Fi-tiedot myös kohdasta Edistyneet › Wi-Fi-asetus.';
   }
@@ -1116,6 +1157,12 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sf4caddf894 => 'Edistyneet';
+
+  @override
+  String get s3f9c8c0c36 => 'Laitteen versio';
+
+  @override
+  String get sc2ff18437a => 'Sisäyksikön liitäntä (merkki)';
 
   @override
   String get safc7f1325c => 'Lämpöpumpun merkki';
@@ -6532,9 +6579,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sf05bf9c751 => 'Laitteen tila / arvo';
 
   @override
-  String get sb74370fc1e => 'Ulkolämpötila';
-
-  @override
   String get s585b4c519f => 'Pimeää / valoisaa';
 
   @override
@@ -11162,6 +11206,27 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sd74157038b => 'SHARP_AC';
 
   @override
+  String get sfa00975688 => 'mitsubishi_cn105';
+
+  @override
+  String get s13469e0642 => 'panasonic_cnt';
+
+  @override
+  String get s46f53898da => 'mhi_spi';
+
+  @override
+  String get sb18d18cb4a => 'midea';
+
+  @override
+  String get s7856b6f817 => 'daikin_s21';
+
+  @override
+  String get sf3b111faf7 => 'toshiba';
+
+  @override
+  String get sd671a35a71 => 'gree';
+
+  @override
   String get s9a1c9036fa => 'Tuuletus';
 
   @override
@@ -11187,6 +11252,13 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s4e866c27fb => 'Lämpöpumpun ohjauskäsky ei mennyt perille';
+
+  @override
+  String get s1f7ede5ecf =>
+      'Ei yhteyttä sisäyksikköön (tarkista johdotus ja merkki)';
+
+  @override
+  String get s745679c260 => 'Sisäyksikkö ilmoittaa vikakoodin';
 
   @override
   String get s1a958e60a2 => 'Huonelämpö alle jäätymisrajan';
@@ -15327,9 +15399,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s23bbe9b4ed => 'Astetminuutit';
-
-  @override
-  String get s3ca74f3ef8 => 'Kompressori';
 
   @override
   String get s79f91561d9 => 'Polttimen teho';

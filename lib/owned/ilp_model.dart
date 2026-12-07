@@ -25,6 +25,23 @@ const ilpBrands = <(String, String)>[
   ('SHARP_AC', 'Sharp'),
 ];
 
+/// Hardware variants: A = IR + own room sensor, B = wired to the indoor unit's service / Wi-Fi connector.
+const ilpVariants = <(String, String, String)>[
+  ('ir', 'IR-ohjaus (oma lämpöanturi)', 'IR control (own temperature sensor)'),
+  ('wired', 'Johdotettu sisäyksikköön', 'Wired to the indoor unit'),
+];
+
+/// Variant B protocol drivers (firmware lib/ilpcore/hp_wired.cpp kBrands ids).
+const ilpWiredBrands = <(String, String)>[
+  ('mitsubishi_cn105', 'Mitsubishi Electric (CN105)'),
+  ('panasonic_cnt', 'Panasonic (CN-CNT)'),
+  ('mhi_spi', 'Mitsubishi Heavy (CNS)'),
+  ('midea', 'Midea ja rinnakkaismerkit (USB)'),
+  ('daikin_s21', 'Daikin (S21)'),
+  ('toshiba', 'Toshiba (CN22)'),
+  ('gree', 'Gree / Sinclair'),
+];
+
 (String, String) ilpModeText(String m) => switch (m) {
   'heat' => ('Lämmitys', 'Heat'),
   'cool' => ('Jäähdytys', 'Cool'),
@@ -50,6 +67,8 @@ const ilpBrands = <(String, String)>[
   'sensor' => ('Lämpötila-anturi ei vastaa', 'The temperature sensor does not answer'),
   'ir' => ('Lämpöpumpun merkkiä ei ole valittu (Edistyneet)', 'Heat pump brand not chosen (Advanced)'),
   'hp_comm' => ('Lämpöpumpun ohjauskäsky ei mennyt perille', 'The command did not reach the heat pump'),
+  'hp_link' => ('Ei yhteyttä sisäyksikköön (tarkista johdotus ja merkki)', 'No connection to the indoor unit (check the wiring and brand)'),
+  'hp_error' => ('Sisäyksikkö ilmoittaa vikakoodin', 'The indoor unit reports a fault code'),
   'frost' => ('Huonelämpö alle jäätymisrajan', 'Room temperature below freezing limit'),
   'overheat' => ('Huonelämpö poikkeuksellisen korkea', 'Room temperature unusually high'),
   'clock' => ('Laitteen kello ei ole ajassa', 'The device clock is not set'),
@@ -68,6 +87,14 @@ class IlpStatus {
     this.rssi,
     this.fw = '',
     this.brand = '',
+    this.variant = 'ir',
+    this.vane = '',
+    this.hpLink,
+    this.outdoor,
+    this.compressorHz,
+    this.running,
+    this.defrost = false,
+    this.hpError = '',
     this.ts,
   });
   final bool power;
@@ -80,10 +107,23 @@ class IlpStatus {
   final int? rssi;
   final String fw;
   final String brand;
+  final String variant;
+  final String vane;
+
+  /// Wired variant only: the link to the indoor unit and what the unit itself reports.
+  final bool? hpLink;
+  final double? outdoor;
+  final double? compressorHz;
+  final bool? running;
+  final bool defrost;
+  final String hpError;
   final DateTime? ts;
+
+  bool get wired => variant == 'wired';
 
   factory IlpStatus.fromJson(Map<String, dynamic> j) {
     final ts = j['ts'];
+    final hp = j['hp'] is Map ? (j['hp'] as Map).cast<String, dynamic>() : const <String, dynamic>{};
     return IlpStatus(
       power: j['power'] == true,
       mode: ilpModes.contains(j['mode']) ? j['mode'] as String : 'heat',
@@ -95,6 +135,14 @@ class IlpStatus {
       rssi: (j['rssi'] as num?)?.toInt(),
       fw: '${j['fw'] ?? ''}',
       brand: '${j['brand'] ?? ''}',
+      variant: j['variant'] == 'wired' ? 'wired' : 'ir',
+      vane: '${j['vane'] ?? ''}',
+      hpLink: hp['link'] is bool ? hp['link'] as bool : null,
+      outdoor: (hp['outdoor'] as num?)?.toDouble(),
+      compressorHz: (hp['compHz'] as num?)?.toDouble(),
+      running: hp['running'] is bool ? hp['running'] as bool : null,
+      defrost: hp['defrost'] == true,
+      hpError: '${hp['error'] ?? ''}',
       // Only a real wall-clock time (the device sends uptime until its clock is set).
       ts: ts is num && ts > 1700000000000 ? DateTime.fromMillisecondsSinceEpoch(ts.toInt()) : null,
     );
@@ -111,6 +159,14 @@ class IlpStatus {
     rssi: rssi,
     fw: fw,
     brand: brand,
+    variant: variant,
+    vane: vane,
+    hpLink: hpLink,
+    outdoor: outdoor,
+    compressorHz: compressorHz,
+    running: running,
+    defrost: defrost,
+    hpError: hpError,
     ts: ts,
   );
 }

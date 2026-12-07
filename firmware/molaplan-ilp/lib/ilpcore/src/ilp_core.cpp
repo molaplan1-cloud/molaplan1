@@ -20,6 +20,7 @@ bool validSetupCode(const std::string& s) { return s.size() == 8 && allIn(s, "01
 bool Identity::valid() const { return validId(id) && validSecret(secret) && validSetupCode(setupCode) && setupHash.size() == 64; }
 
 bool parseProvision(const std::string& line, Identity& out, std::string& err) {
+  err.clear();
   const std::string pre = "MPPROV ";
   if (line.rfind(pre, 0) != 0) {
     err = "not a provisioning line";
@@ -31,14 +32,20 @@ bool parseProvision(const std::string& line, Identity& out, std::string& err) {
     return false;
   }
   std::string id = d["id"] | "", secret = d["secret"] | "", setup = d["setup"] | "";
+  std::string variant = d["variant"] | "ir", brand = d["brand"] | "";
   if (!validId(id)) err = "bad id";
   else if (!validSecret(secret)) err = "bad secret";
   else if (!validSetupCode(setup)) err = "bad setup code";
+  else if (!validVariant(variant)) err = "bad variant";
+  else if (variant == "wired" && !brand.empty() && !hpw::validBrand(brand)) err = "bad brand";
+  else if (brand.size() > 40) err = "bad brand";
   if (!err.empty()) return false;
   out.id = id;
   out.secret = secret;
   out.setupCode = setup;
   out.setupHash = mp::sha256Hex(setup);
+  out.variant = variant;
+  out.brand = brand;
   return true;
 }
 
@@ -50,6 +57,9 @@ Identity identityFromJson(const std::string& json) {
   i.secret = d["secret"] | "";
   i.setupCode = d["code"] | "";
   if (validSetupCode(i.setupCode)) i.setupHash = mp::sha256Hex(i.setupCode);
+  i.variant = d["variant"] | "ir";
+  if (!validVariant(i.variant)) i.variant = "ir";
+  i.brand = d["brand"] | "";
   return i;
 }
 
@@ -58,6 +68,8 @@ std::string identityJson(const Identity& i) {
   d["id"] = i.id;
   d["secret"] = i.secret;
   d["code"] = i.setupCode;
+  if (!i.variant.empty() && i.variant != "ir") d["variant"] = i.variant;
+  if (!i.brand.empty()) d["brand"] = i.brand;
   std::string s;
   serializeJson(d, s);
   return s;
@@ -110,10 +122,14 @@ std::vector<std::string> evalFaults(const Inputs& in) {
   std::vector<std::string> f;
   if (in.wifiConfigured && !in.wifiUp) f.push_back("no_wifi");
   if (in.wifiUp && !in.cloudUp && in.cloudDownMs >= 120000) f.push_back("no_cloud");
-  bool roomOk = in.sensorPresent && in.sensorOk && !isnan(in.room) && in.room > -40 && in.room < 85;
-  if (!roomOk) f.push_back("sensor");
+  bool roomOk = !isnan(in.room) && in.room > -40 && in.room < 85 && (in.wired || (in.sensorPresent && in.sensorOk));
+  // wired: the unit's own sensor counts; only "no temperature at all" is a fault (and only once it talks)
+  if (!roomOk && (!in.wired || (in.hpLink && in.hpLinkExpected))) f.push_back("sensor");
   if (!in.irConfigured) f.push_back("ir");
-  else if (!in.irOk) f.push_back("hp_comm");
+  else if (in.wired) {
+    if (in.hpLinkExpected && !in.hpLink) f.push_back("hp_link");
+    else if (!in.hpError.empty()) f.push_back("hp_error");
+  } else if (!in.irOk) f.push_back("hp_comm");
   if (roomOk && in.room < in.frostBelow) f.push_back("frost");
   if (roomOk && in.room > in.overheatAbove) f.push_back("overheat");
   if (!in.clockSet && in.wifiUp) f.push_back("clock");
@@ -126,6 +142,8 @@ const char* faultTextFi(const std::string& c) {
   if (c == "sensor") return "Lämpötila-anturi ei vastaa";
   if (c == "ir") return "Lämpöpumpun merkkiä ei ole valittu";
   if (c == "hp_comm") return "Lämpöpumpun ohjauskäsky ei mennyt perille";
+  if (c == "hp_link") return "Ei yhteyttä sisäyksikköön (johdotus / merkki)";
+  if (c == "hp_error") return "Sisäyksikkö ilmoittaa vikakoodin";
   if (c == "frost") return "Huonelämpö alle jäätymisrajan";
   if (c == "overheat") return "Huonelämpö poikkeuksellisen korkea";
   if (c == "clock") return "Kello ei ole ajassa";
@@ -136,7 +154,7 @@ const char* const kUserModes[5] = {"heat", "cool", "dry", "fan", "auto"};
 
 bool applySet(JsonObjectConst cmd, Thermo& t, std::string& err, bool& changed) {
   mp::IrState n = t.st;
-  static const char* const fields[] = {"mode", "power", "temp", "fan", "swing"};  // mode first: it switches on
+  static const char* const fields[] = {"mode", "power", "temp", "fan", "swing", "vane"};  // mode first: it switches on
   for (const char* f : fields) {
     JsonVariantConst v = cmd[f];
     if (v.isNull()) continue;
@@ -157,8 +175,16 @@ bool applySet(JsonObjectConst cmd, Thermo& t, std::string& err, bool& changed) {
   return true;
 }
 
+bool validVariant(const std::string& v) { return v == "ir" || v == "wired"; }
+
 bool applyConfig(JsonObjectConst cmd, Thermo& t, std::string& err) {
-  std::string b = cmd["brand"] | "";
+  std::string variant = cmd["variant"].isNull() ? t.variant : (cmd["variant"] | "");
+  if (!validVariant(variant)) {
+    err = "variant";
+    return false;
+  }
+  bool hasBrand = !cmd["brand"].isNull();
+  std::string b = hasBrand ? (cmd["brand"] | "") : (variant == t.variant ? t.brand : "");
   if (b.size() > 40) {
     err = "brand";
     return false;
@@ -168,16 +194,48 @@ bool applyConfig(JsonObjectConst cmd, Thermo& t, std::string& err) {
       err = "brand";
       return false;
     }
+  if (variant == "wired" && !b.empty() && !hpw::validBrand(b)) {
+    err = "brand";
+    return false;
+  }
+  t.variant = variant;
   t.brand = b;
-  t.model = cmd["model"] | "";
+  if (!cmd["model"].isNull()) t.model = cmd["model"] | "";
   if (t.model.size() > 24) t.model.resize(24);
   return true;
+}
+
+hpw::Cmd wiredCmd(JsonObjectConst cmd, const Thermo& t) {
+  hpw::Cmd c;
+  if (!cmd["power"].isNull()) c.power = t.st.power ? 1 : 0;
+  if (!cmd["mode"].isNull()) {
+    std::string m = cmd["mode"] | "";
+    if (m == "off") c.power = 0;
+    else c.mode = t.st.mode;
+  }
+  if (!cmd["temp"].isNull()) c.setpoint = t.st.temp;
+  if (!cmd["fan"].isNull()) c.fan = t.st.fan;
+  if (!cmd["swing"].isNull() || !cmd["vane"].isNull()) c.vane = t.st.vane;
+  return c;
+}
+
+void adoptUnit(const hpw::State& u, Thermo& t) {
+  if (!u.known) return;
+  t.st.power = u.power;
+  if (!u.mode.empty()) t.st.mode = u.mode;
+  if (!isnan(u.setpoint)) t.st.temp = u.setpoint;
+  if (!u.fan.empty()) t.st.fan = u.fan;
+  if (!u.vane.empty()) t.st.vane = u.vane;
 }
 
 bool ChangeTracker::shouldPublish(const Snapshot& s, uint32_t now, bool requested) {
   if (have_ && now - at_ < min_) return false;
   if (requested || !have_) return true;
-  if (s.power != last_.power || s.mode != last_.mode || s.fan != last_.fan || s.faults != last_.faults) return true;
+  if (s.power != last_.power || s.mode != last_.mode || s.fan != last_.fan || s.vane != last_.vane ||
+      s.faults != last_.faults || s.hpError != last_.hpError)
+    return true;
+  if (isnan(s.outdoor) != isnan(last_.outdoor) || (!isnan(s.outdoor) && fabs(s.outdoor - last_.outdoor) >= 1)) return true;
+  if ((s.compressorHz > 0) != (last_.compressorHz > 0)) return true;
   if (isnan(s.setpoint) != isnan(last_.setpoint) || (!isnan(s.setpoint) && fabs(s.setpoint - last_.setpoint) > 0.01))
     return true;
   if (isnan(s.room) != isnan(last_.room)) return true;
@@ -190,7 +248,8 @@ void ChangeTracker::published(const Snapshot& s, uint32_t now) {
   at_ = now;
 }
 
-void statusJson(JsonObject o, const Thermo& t, const Snapshot& s, const std::string& fw, int rssi, int64_t ts) {
+void statusJson(JsonObject o, const Thermo& t, const Snapshot& s, const std::string& fw, int rssi, int64_t ts,
+                const hpw::State* unit, bool hpLink) {
   o["v"] = 1;
   o["fw"] = fw;
   o["power"] = t.st.power;
@@ -198,9 +257,22 @@ void statusJson(JsonObject o, const Thermo& t, const Snapshot& s, const std::str
   o["setpoint"] = t.st.temp;
   o["fan"] = t.st.fan;
   o["swing"] = t.st.vane == "auto";
+  o["vane"] = t.st.vane;
   if (!isnan(s.room)) o["room"] = round(s.room * 10) / 10.0;
   else o["room"] = nullptr;
+  o["variant"] = t.variant;
   o["brand"] = t.brand;
+  if (t.wired()) {
+    JsonObject h = o["hp"].to<JsonObject>();
+    h["link"] = hpLink;
+    if (unit) {
+      if (!isnan(unit->outdoor)) h["outdoor"] = round(unit->outdoor * 10) / 10.0;
+      if (!isnan(unit->compressorHz)) h["compHz"] = round(unit->compressorHz * 10) / 10.0;
+      if (unit->running >= 0) h["running"] = unit->running == 1;
+      if (unit->defrost) h["defrost"] = true;
+      if (!unit->error.empty()) h["error"] = unit->error;
+    }
+  }
   JsonArray f = o["faults"].to<JsonArray>();
   for (auto& c : s.faults) f.add(c);
   o["rssi"] = rssi;

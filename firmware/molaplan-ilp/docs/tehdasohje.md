@@ -19,6 +19,10 @@ Tämä ohje on myyjälle / valmistajalle. Asiakkaan ohje on tiedostossa `kayttoo
    `python3 tool/factory/provision.py --port /dev/ttyUSB0 --flash molaplan-ilp-esp32-factory.bin --out labels/`
    Windowsissa portti on esim. `COM5`. Usealle laitteelle peräkkäin lisää `--count 10`; työkalu pyytää
    kytkemään seuraavan laitteen.
+   **Laiteversio**: `--variant ir` (oletus, IR + oma lämpöanturi) tai `--variant wired` (versio B, johdotettu
+   sisäyksikköön). Versiolle B voi esiasettaa merkin: `--brand mitsubishi_cn105 | panasonic_cnt | mhi_spi |
+   midea | daikin_s21 | toshiba | gree`. Versio ja merkki tallentuvat laitteeseen (säilyvät tehdasasetuksiin
+   palautuksessa) ja tulostuvat tarraan. Ostaja voi vaihtaa merkin sovelluksessa.
 3. Työkalu
    - ohjelmoi laitteen,
    - luo laitteelle oman tunnuksen, salaisuuden, 8-numeroisen asetuskoodin ja kertakäyttöisen lunastuskoodin,

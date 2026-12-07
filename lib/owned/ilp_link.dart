@@ -267,7 +267,10 @@ class IlpController extends ChangeNotifier {
   void setPower(bool on) => _queue({'power': on});
   void setFan(String f) => _queue({'fan': f});
   void setSwing(bool on) => _queue({'swing': on});
-  void setBrand(String brand) => _publish({'cmd': 'config', 'brand': brand});
+  void setBrand(String brand) => _publish({'cmd': 'config', 'variant': status?.variant ?? 'ir', 'brand': brand});
+
+  /// Hardware variant (IR / wired); the brand is chosen again for the new variant.
+  void setVariant(String variant) => _publish({'cmd': 'config', 'variant': variant, 'brand': ''});
   void refresh() => _publish({'cmd': 'status'});
   void updateFirmware() => _publish({'cmd': 'ota'});
 

@@ -1091,6 +1091,47 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sb50466077c => 'Vigu pole';
 
   @override
+  String s98ad460285(String p0) {
+    return 'Kood $p0';
+  }
+
+  @override
+  String get s5227bb4936 => 'Siseruumide üksuse link';
+
+  @override
+  String get sdd90bda342 => 'OK';
+
+  @override
+  String get se46f75322f => 'Vastust pole';
+
+  @override
+  String get sb74370fc1e => 'Välistemperatuur';
+
+  @override
+  String get s3ca74f3ef8 => 'Kompressor';
+
+  @override
+  String get s98dc1e70b1 => 'Jooksmine';
+
+  @override
+  String get sf9f886eba3 => 'Jah';
+
+  @override
+  String get sb96fdd03c3 => 'Ei';
+
+  @override
+  String get s08ae8cc6b6 => 'Sulatamine';
+
+  @override
+  String get s6b6864481a => 'Sees';
+
+  @override
+  String get s41ae1438a9 => 'Veakood';
+
+  @override
+  String get s1befe73b7d => 'Siseseade';
+
+  @override
   String s3905da83d1(String p0) {
     return 'Seade on nüüd seotud sinu kontoga. Ühenda see soojuspumba lähedusse. Kui see pole veel sinu kodus Wi-Fi, siis liitu võrguga $p0 telefoni või arvutiga (parool on seadistuskood sildil) ja vali avaneval leheküljel oma koduvõrk. Wi-Fi üksikasju saab anda ka jaotises Advanced › Wi-Fi seadistus.';
   }
@@ -1111,6 +1152,12 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sf4caddf894 => 'Täpsemalt';
+
+  @override
+  String get s3f9c8c0c36 => 'Seadme variant';
+
+  @override
+  String get sc2ff18437a => 'Siseseadme pistik (kaubamärk)';
 
   @override
   String get safc7f1325c => 'Soojuspumba kaubamärk';
@@ -6517,9 +6564,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sf05bf9c751 => 'Seadme olek / väärtus';
 
   @override
-  String get sb74370fc1e => 'Välistemperatuur';
-
-  @override
   String get s585b4c519f => 'Tume/valgus';
 
   @override
@@ -11134,6 +11178,27 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sd74157038b => 'Sharp';
 
   @override
+  String get sfa00975688 => 'Mitsubishi Electric (CN105)';
+
+  @override
+  String get s13469e0642 => 'Panasonic (CN-CNT)';
+
+  @override
+  String get s46f53898da => 'Mitsubishi Heavy (CNS)';
+
+  @override
+  String get sb18d18cb4a => 'Midea ja rinnakkaismerkit (USB)';
+
+  @override
+  String get s7856b6f817 => 'Daikin (S21)';
+
+  @override
+  String get sf3b111faf7 => 'Toshiba (CN22)';
+
+  @override
+  String get sd671a35a71 => 'Gree / Sinclair';
+
+  @override
   String get s9a1c9036fa => 'Ventilaator';
 
   @override
@@ -11159,6 +11224,13 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s4e866c27fb => 'Käsk ei jõudnud soojuspumbani';
+
+  @override
+  String get s1f7ede5ecf =>
+      'Siseseadmega ei ole ühendust (kontrollige juhtmestikku ja kaubamärki)';
+
+  @override
+  String get s745679c260 => 'Siseseade teatab veakoodist';
 
   @override
   String get s1a958e60a2 => 'Toatemperatuur alla külmumispiiri';
@@ -15257,9 +15329,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s23bbe9b4ed => 'Kraadiminutid';
-
-  @override
-  String get s3ca74f3ef8 => 'Kompressor';
 
   @override
   String get s79f91561d9 => 'Põleti modulatsioon';

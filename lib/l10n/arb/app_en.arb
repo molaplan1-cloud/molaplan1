@@ -1735,22 +1735,92 @@
  "s44d394a223": "Faults",
  "@s44d394a223": {
   "description": "fi: Vikatilanteet",
-  "x-where": "ui/owned_pages.dart:416"
+  "x-where": "ui/owned_pages.dart:417"
  },
  "sa228542187": "No information yet.",
  "@sa228542187": {
   "description": "fi: Ei tietoa vielä.",
-  "x-where": "ui/owned_pages.dart:419"
+  "x-where": "ui/owned_pages.dart:420"
  },
  "sb50466077c": "No faults",
  "@sb50466077c": {
   "description": "fi: Ei vikoja",
-  "x-where": "ui/owned_pages.dart:424"
+  "x-where": "ui/owned_pages.dart:425"
+ },
+ "s98ad460285": "Code {p0}",
+ "@s98ad460285": {
+  "description": "fi: Koodi {p0}",
+  "x-where": "ui/owned_pages.dart:435",
+  "placeholders": {
+   "p0": {
+    "type": "String"
+   }
+  }
+ },
+ "s5227bb4936": "Indoor unit link",
+ "@s5227bb4936": {
+  "description": "fi: Yhteys sisäyksikköön",
+  "x-where": "ui/owned_pages.dart:455"
+ },
+ "sdd90bda342": "OK",
+ "@sdd90bda342": {
+  "description": "fi: Kunnossa",
+  "x-where": "ui/owned_pages.dart:455"
+ },
+ "se46f75322f": "No answer",
+ "@se46f75322f": {
+  "description": "fi: Ei vastausta",
+  "x-where": "ui/owned_pages.dart:455"
+ },
+ "sb74370fc1e": "Outdoor temperature",
+ "@sb74370fc1e": {
+  "description": "fi: Ulkolämpötila",
+  "x-where": "ui/owned_pages.dart:456"
+ },
+ "s3ca74f3ef8": "Compressor",
+ "@s3ca74f3ef8": {
+  "description": "fi: Kompressori",
+  "x-where": "ui/owned_pages.dart:457"
+ },
+ "s98dc1e70b1": "Running",
+ "@s98dc1e70b1": {
+  "description": "fi: Käynnissä",
+  "x-where": "ui/owned_pages.dart:458"
+ },
+ "sf9f886eba3": "Yes",
+ "@sf9f886eba3": {
+  "description": "fi: Kyllä",
+  "x-where": "ui/owned_pages.dart:458"
+ },
+ "sb96fdd03c3": "No",
+ "@sb96fdd03c3": {
+  "description": "fi: Ei",
+  "x-where": "ui/owned_pages.dart:458"
+ },
+ "s08ae8cc6b6": "Defrost",
+ "@s08ae8cc6b6": {
+  "description": "fi: Sulatus",
+  "x-where": "ui/owned_pages.dart:459"
+ },
+ "s6b6864481a": "On",
+ "@s6b6864481a": {
+  "description": "fi: Käynnissä",
+  "x-where": "ui/owned_pages.dart:459"
+ },
+ "s41ae1438a9": "Fault code",
+ "@s41ae1438a9": {
+  "description": "fi: Vikakoodi",
+  "x-where": "ui/owned_pages.dart:460"
+ },
+ "s1befe73b7d": "Indoor unit",
+ "@s1befe73b7d": {
+  "description": "fi: Sisäyksikkö",
+  "x-where": "ui/owned_pages.dart:470"
  },
  "s3905da83d1": "The device is now linked to your account. Plug it in near the heat pump. If it is not on your home Wi-Fi yet, join the network {p0} with your phone or computer (the password is the setup code on the label) and choose your home network on the page that opens. You can also give the Wi-Fi details under Advanced › Wi-Fi setup.",
  "@s3905da83d1": {
   "description": "fi: Laite on nyt liitetty tiliisi. Kytke se virtaan lämpöpumpun lähelle. Jos laite ei vielä ole kodin Wi-Fi-verkossa, liity ",
-  "x-where": "ui/owned_pages.dart:451",
+  "x-where": "ui/owned_pages.dart:491",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1760,12 +1830,12 @@
  "sc9ea726e1a": "Room: –",
  "@sc9ea726e1a": {
   "description": "fi: Huone: –",
-  "x-where": "ui/owned_pages.dart:492"
+  "x-where": "ui/owned_pages.dart:532"
  },
  "s6585f37293": "Room: {p0} °C",
  "@s6585f37293": {
   "description": "fi: Huone: {p0} °C",
-  "x-where": "ui/owned_pages.dart:493",
+  "x-where": "ui/owned_pages.dart:533",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1775,42 +1845,52 @@
  "s8d04ccf004": "Cooler",
  "@s8d04ccf004": {
   "description": "fi: Viileämmäksi",
-  "x-where": "ui/owned_pages.dart:507"
+  "x-where": "ui/owned_pages.dart:547"
  },
  "s243d29a2ef": "Warmer",
  "@s243d29a2ef": {
   "description": "fi: Lämpimämmäksi",
-  "x-where": "ui/owned_pages.dart:515"
+  "x-where": "ui/owned_pages.dart:555"
  },
  "sf4caddf894": "Advanced",
  "@sf4caddf894": {
   "description": "fi: Edistyneet",
-  "x-where": "ui/owned_pages.dart:561"
+  "x-where": "ui/owned_pages.dart:602"
+ },
+ "s3f9c8c0c36": "Device variant",
+ "@s3f9c8c0c36": {
+  "description": "fi: Laitteen versio",
+  "x-where": "ui/owned_pages.dart:608"
+ },
+ "sc2ff18437a": "Indoor unit connector (brand)",
+ "@sc2ff18437a": {
+  "description": "fi: Sisäyksikön liitäntä (merkki)",
+  "x-where": "ui/owned_pages.dart:620"
  },
  "safc7f1325c": "Heat pump brand",
  "@safc7f1325c": {
   "description": "fi: Lämpöpumpun merkki",
-  "x-where": "ui/owned_pages.dart:567"
+  "x-where": "ui/owned_pages.dart:620"
  },
  "s303e36247f": "Swing",
  "@s303e36247f": {
   "description": "fi: Lamellien kääntö",
-  "x-where": "ui/owned_pages.dart:572"
+  "x-where": "ui/owned_pages.dart:628"
  },
  "s59d55f8882": "Rename",
  "@s59d55f8882": {
   "description": "fi: Nimeä uudelleen",
-  "x-where": "ui/owned_pages.dart:578"
+  "x-where": "ui/owned_pages.dart:634"
  },
  "sd111b08663": "Wi-Fi setup",
  "@sd111b08663": {
   "description": "fi: Wi-Fi-asetus",
-  "x-where": "ui/owned_pages.dart:585"
+  "x-where": "ui/owned_pages.dart:641"
  },
  "see7d48750e": "Join the device network {p0} first",
  "@see7d48750e": {
   "description": "fi: Liity ensin laitteen verkkoon {p0}",
-  "x-where": "ui/owned_pages.dart:586",
+  "x-where": "ui/owned_pages.dart:642",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1820,12 +1900,12 @@
  "sa57db79096": "Update the firmware",
  "@sa57db79096": {
   "description": "fi: Päivitä laiteohjelmisto",
-  "x-where": "ui/owned_pages.dart:591"
+  "x-where": "ui/owned_pages.dart:647"
  },
  "s79e36d7ab7": "Version {p0}",
  "@s79e36d7ab7": {
   "description": "fi: Versio {p0}",
-  "x-where": "ui/owned_pages.dart:592",
+  "x-where": "ui/owned_pages.dart:648",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1835,97 +1915,97 @@
  "s820b5e9e19": "The device fetches the latest version if there is one.",
  "@s820b5e9e19": {
   "description": "fi: Laite hakee uusimman version, jos sellainen on.",
-  "x-where": "ui/owned_pages.dart:596"
+  "x-where": "ui/owned_pages.dart:652"
  },
  "sfb63ff31ad": "Get the status now",
  "@sfb63ff31ad": {
   "description": "fi: Hae tila nyt",
-  "x-where": "ui/owned_pages.dart:603"
+  "x-where": "ui/owned_pages.dart:659"
  },
  "s2f840fc20a": "Release the device",
  "@s2f840fc20a": {
   "description": "fi: Vapauta laite",
-  "x-where": "ui/owned_pages.dart:609"
+  "x-where": "ui/owned_pages.dart:665"
  },
  "s09764513bf": "E.g. before selling: the device is unlinked from your account.",
  "@s09764513bf": {
   "description": "fi: Esim. myyntiä varten: laite irrotetaan tilistäsi.",
-  "x-where": "ui/owned_pages.dart:610"
+  "x-where": "ui/owned_pages.dart:666"
  },
  "s162a85c6ef": "Save",
  "@s162a85c6ef": {
   "description": "fi: Tallenna",
-  "x-where": "ui/owned_pages.dart:631"
+  "x-where": "ui/owned_pages.dart:687"
  },
  "seffec7167d": "Saving the name failed.",
  "@seffec7167d": {
   "description": "fi: Nimen tallennus epäonnistui.",
-  "x-where": "ui/owned_pages.dart:643"
+  "x-where": "ui/owned_pages.dart:699"
  },
  "s8fc9c181fd": "Release the device?",
  "@s8fc9c181fd": {
   "description": "fi: Vapautetaanko laite?",
-  "x-where": "ui/owned_pages.dart:653"
+  "x-where": "ui/owned_pages.dart:709"
  },
  "s55a979781a": "The device is unlinked from your account and you can no longer control it. The old label code stops working; you get a new one-time code to give to the new owner. Resetting the device does not release it.",
  "@s55a979781a": {
   "description": "fi: Laite irrotetaan tilistäsi, etkä voi enää ohjata sitä. Tarran vanha koodi lakkaa toimimasta; saat uuden kertakäyttöisen ",
-  "x-where": "ui/owned_pages.dart:654"
+  "x-where": "ui/owned_pages.dart:710"
  },
  "s8082b16e73": "Release",
  "@s8082b16e73": {
   "description": "fi: Vapauta",
-  "x-where": "ui/owned_pages.dart:666"
+  "x-where": "ui/owned_pages.dart:722"
  },
  "s3e4a4495f2": "Releasing failed. Try again.",
  "@s3e4a4495f2": {
   "description": "fi: Vapautus epäonnistui. Yritä uudelleen.",
-  "x-where": "ui/owned_pages.dart:678"
+  "x-where": "ui/owned_pages.dart:734"
  },
  "s400e748403": "Device released",
  "@s400e748403": {
   "description": "fi: Laite vapautettu",
-  "x-where": "ui/owned_pages.dart:684"
+  "x-where": "ui/owned_pages.dart:740"
  },
  "sc05e7ac739": "New claim code for the new owner (shown only now):",
  "@sc05e7ac739": {
   "description": "fi: Uusi lunastuskoodi uudelle omistajalle (näytetään vain nyt):",
-  "x-where": "ui/owned_pages.dart:689"
+  "x-where": "ui/owned_pages.dart:745"
  },
  "sd6f41faa1d": "Copy",
  "@sd6f41faa1d": {
   "description": "fi: Kopioi",
-  "x-where": "ui/owned_pages.dart:695"
+  "x-where": "ui/owned_pages.dart:751"
  },
  "s568b160a01": "Notifications to this browser",
  "@s568b160a01": {
   "description": "fi: Ilmoitukset tähän selaimeen",
-  "x-where": "ui/owned_pages.dart:721"
+  "x-where": "ui/owned_pages.dart:777"
  },
  "s69231e4005": "About faults and lost connection. On iPhone add Molaplan to the Home Screen first.",
  "@s69231e4005": {
   "description": "fi: Vioista ja yhteyden katkeamisesta. iPhonessa lisää Molaplan ensin Koti-valikkoon.",
-  "x-where": "ui/owned_pages.dart:723"
+  "x-where": "ui/owned_pages.dart:779"
  },
  "s8613961a5a": "Notifications",
  "@s8613961a5a": {
   "description": "fi: Ilmoitukset",
-  "x-where": "ui/owned_pages.dart:730"
+  "x-where": "ui/owned_pages.dart:786"
  },
  "s77e3dc102b": "Saved. The device now joins your home network – go back to your own network.",
  "@s77e3dc102b": {
   "description": "fi: Tallennettu. Laite liittyy nyt kodin verkkoon – palaa omaan verkkoosi.",
-  "x-where": "ui/owned_pages.dart:789"
+  "x-where": "ui/owned_pages.dart:845"
  },
  "sb3daa4f578": "The setup code was wrong.",
  "@sb3daa4f578": {
   "description": "fi: Asetuskoodi oli väärin.",
-  "x-where": "ui/owned_pages.dart:790"
+  "x-where": "ui/owned_pages.dart:846"
  },
  "sbb942ac00a": "Could not reach the device. Join the network {p0} first.",
  "@sbb942ac00a": {
   "description": "fi: Laitetta ei tavoitettu. Liity ensin verkkoon {p0}.",
-  "x-where": "ui/owned_pages.dart:791",
+  "x-where": "ui/owned_pages.dart:847",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1935,12 +2015,12 @@
  "sc566b4b681": "The device did not accept the details.",
  "@sc566b4b681": {
   "description": "fi: Laite ei hyväksynyt tietoja.",
-  "x-where": "ui/owned_pages.dart:792"
+  "x-where": "ui/owned_pages.dart:848"
  },
  "sc51ce9ac20": "Hold the device button for 3 seconds if its own network {p0} is not visible. Join it and fill in the details.",
  "@sc51ce9ac20": {
   "description": "fi: Pidä laitteen painiketta pohjassa 3 sekuntia, jos sen oma verkko {p0} ei näy. Liity siihen ja täytä tiedot.",
-  "x-where": "ui/owned_pages.dart:800",
+  "x-where": "ui/owned_pages.dart:856",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -1950,27 +2030,27 @@
  "sb81a531db7": "Setup code (label)",
  "@sb81a531db7": {
   "description": "fi: Asetuskoodi (tarrasta)",
-  "x-where": "ui/owned_pages.dart:805"
+  "x-where": "ui/owned_pages.dart:861"
  },
  "s2413b1cdfb": "Home Wi-Fi name",
  "@s2413b1cdfb": {
   "description": "fi: Kodin Wi-Fi-verkon nimi",
-  "x-where": "ui/owned_pages.dart:806"
+  "x-where": "ui/owned_pages.dart:862"
  },
  "s9f9c574cf9": "Wi-Fi password",
  "@s9f9c574cf9": {
   "description": "fi: Wi-Fi-salasana",
-  "x-where": "ui/owned_pages.dart:807"
+  "x-where": "ui/owned_pages.dart:863"
  },
  "s1e593aeca2": "Close",
  "@s1e593aeca2": {
   "description": "fi: Sulje",
-  "x-where": "ui/owned_pages.dart:813"
+  "x-where": "ui/owned_pages.dart:869"
  },
  "s7edbc8741c": "Send to the device",
  "@s7edbc8741c": {
   "description": "fi: Lähetä laitteelle",
-  "x-where": "ui/owned_pages.dart:827"
+  "x-where": "ui/owned_pages.dart:883"
  },
  "sc51b1e0dc0": "What do you want to add?",
  "@sc51b1e0dc0": {
@@ -10561,11 +10641,6 @@
   "description": "fi: Laitteen tila / arvo",
   "x-where": "ui/automation_pages.dart:1146"
  },
- "sb74370fc1e": "Outdoor temperature",
- "@sb74370fc1e": {
-  "description": "fi: Ulkolämpötila",
-  "x-where": "ui/automation_pages.dart:1148"
- },
  "s585b4c519f": "Dark / light",
  "@s585b4c519f": {
   "description": "fi: Pimeää / valoisaa",
@@ -18127,70 +18202,115 @@
   "description": "fi: SHARP_AC",
   "x-where": "owned/ilp_model.dart:25"
  },
+ "sfa00975688": "Mitsubishi Electric (CN105)",
+ "@sfa00975688": {
+  "description": "fi: mitsubishi_cn105",
+  "x-where": "owned/ilp_model.dart:36"
+ },
+ "s13469e0642": "Panasonic (CN-CNT)",
+ "@s13469e0642": {
+  "description": "fi: panasonic_cnt",
+  "x-where": "owned/ilp_model.dart:37"
+ },
+ "s46f53898da": "Mitsubishi Heavy (CNS)",
+ "@s46f53898da": {
+  "description": "fi: mhi_spi",
+  "x-where": "owned/ilp_model.dart:38"
+ },
+ "sb18d18cb4a": "Midea ja rinnakkaismerkit (USB)",
+ "@sb18d18cb4a": {
+  "description": "fi: midea",
+  "x-where": "owned/ilp_model.dart:39"
+ },
+ "s7856b6f817": "Daikin (S21)",
+ "@s7856b6f817": {
+  "description": "fi: daikin_s21",
+  "x-where": "owned/ilp_model.dart:40"
+ },
+ "sf3b111faf7": "Toshiba (CN22)",
+ "@sf3b111faf7": {
+  "description": "fi: toshiba",
+  "x-where": "owned/ilp_model.dart:41"
+ },
+ "sd671a35a71": "Gree / Sinclair",
+ "@sd671a35a71": {
+  "description": "fi: gree",
+  "x-where": "owned/ilp_model.dart:42"
+ },
  "s9a1c9036fa": "Fan",
  "@s9a1c9036fa": {
   "description": "fi: Tuuletus",
-  "x-where": "owned/ilp_model.dart:32"
+  "x-where": "owned/ilp_model.dart:49"
  },
  "s43c9b88580": "Auto",
  "@s43c9b88580": {
   "description": "fi: Automaatti",
-  "x-where": "owned/ilp_model.dart:33"
+  "x-where": "owned/ilp_model.dart:50"
  },
  "s05b591248a": "Quietest",
  "@s05b591248a": {
   "description": "fi: Hiljaisin",
-  "x-where": "owned/ilp_model.dart:39"
+  "x-where": "owned/ilp_model.dart:56"
  },
  "s32a08cf39a": "Highest",
  "@s32a08cf39a": {
   "description": "fi: Suurin",
-  "x-where": "owned/ilp_model.dart:43"
+  "x-where": "owned/ilp_model.dart:60"
  },
  "s8641876508": "No Wi-Fi connection",
  "@s8641876508": {
   "description": "fi: Ei Wi-Fi-yhteyttä",
-  "x-where": "owned/ilp_model.dart:48"
+  "x-where": "owned/ilp_model.dart:65"
  },
  "s3aab9fccd9": "No connection to the Molaplan service",
  "@s3aab9fccd9": {
   "description": "fi: Ei yhteyttä Molaplan-palveluun",
-  "x-where": "owned/ilp_model.dart:49"
+  "x-where": "owned/ilp_model.dart:66"
  },
  "s7000ea5410": "The temperature sensor does not answer",
  "@s7000ea5410": {
   "description": "fi: Lämpötila-anturi ei vastaa",
-  "x-where": "owned/ilp_model.dart:50"
+  "x-where": "owned/ilp_model.dart:67"
  },
  "sf89bae46f1": "Heat pump brand not chosen (Advanced)",
  "@sf89bae46f1": {
   "description": "fi: Lämpöpumpun merkkiä ei ole valittu (Edistyneet)",
-  "x-where": "owned/ilp_model.dart:51"
+  "x-where": "owned/ilp_model.dart:68"
  },
  "s4e866c27fb": "The command did not reach the heat pump",
  "@s4e866c27fb": {
   "description": "fi: Lämpöpumpun ohjauskäsky ei mennyt perille",
-  "x-where": "owned/ilp_model.dart:52"
+  "x-where": "owned/ilp_model.dart:69"
+ },
+ "s1f7ede5ecf": "No connection to the indoor unit (check the wiring and brand)",
+ "@s1f7ede5ecf": {
+  "description": "fi: Ei yhteyttä sisäyksikköön (tarkista johdotus ja merkki)",
+  "x-where": "owned/ilp_model.dart:70"
+ },
+ "s745679c260": "The indoor unit reports a fault code",
+ "@s745679c260": {
+  "description": "fi: Sisäyksikkö ilmoittaa vikakoodin",
+  "x-where": "owned/ilp_model.dart:71"
  },
  "s1a958e60a2": "Room temperature below freezing limit",
  "@s1a958e60a2": {
   "description": "fi: Huonelämpö alle jäätymisrajan",
-  "x-where": "owned/ilp_model.dart:53"
+  "x-where": "owned/ilp_model.dart:72"
  },
  "se63f724268": "Room temperature unusually high",
  "@se63f724268": {
   "description": "fi: Huonelämpö poikkeuksellisen korkea",
-  "x-where": "owned/ilp_model.dart:54"
+  "x-where": "owned/ilp_model.dart:73"
  },
  "s761eada289": "The device clock is not set",
  "@s761eada289": {
   "description": "fi: Laitteen kello ei ole ajassa",
-  "x-where": "owned/ilp_model.dart:55"
+  "x-where": "owned/ilp_model.dart:74"
  },
  "s3582892646": "Fault: {p0}",
  "@s3582892646": {
   "description": "fi: Vika: {p0}",
-  "x-where": "owned/ilp_model.dart:56",
+  "x-where": "owned/ilp_model.dart:75",
   "placeholders": {
    "p0": {
     "type": "String"
@@ -24967,11 +25087,6 @@
  "@s23bbe9b4ed": {
   "description": "fi: Astetminuutit",
   "x-where": "heatpumps/hp_driver.dart:607"
- },
- "s3ca74f3ef8": "Compressor",
- "@s3ca74f3ef8": {
-  "description": "fi: Kompressori",
-  "x-where": "heatpumps/hp_driver.dart:608"
  },
  "s79f91561d9": "Burner modulation",
  "@s79f91561d9": {

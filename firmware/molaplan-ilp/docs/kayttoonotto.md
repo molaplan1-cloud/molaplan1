@@ -12,6 +12,12 @@
    Jos laitteen omaa verkkoa ei näy, pidä laitteen painiketta pohjassa 3 sekuntia.
 5. **Valitse lämpöpumpun merkki**: laitteen näkymä › Edistyneet › Lämpöpumpun merkki.
 
+**Versio B (johdotettu sisäyksikköön)**: laite kytketään IR-yhteyden sijaan sisäyksikön huolto- / Wi-Fi-liitäntään,
+ks. [johdotus.md](johdotus.md) (turvallisuusohje, merkkikohtaiset kytkennät) ja [osaluettelo.md](osaluettelo.md).
+Valitse silloin Edistyneet › Laitteen versio = Johdotettu sisäyksikköön ja sen alta sisäyksikön liitäntä (merkki).
+Laitteen näkymä näyttää lämpöpumpun oman tilan: huonelämpö sisäyksikön anturista, ulkolämpötila, kompressori,
+sulatus ja sisäyksikön vikakoodi (jos merkki kertoo ne).
+
 Valmista. Laitteen näkymässä näet asetetun lämpötilan, huonelämpötilan, tilan, puhaltimen, virran, onko laite
 yhteydessä, mahdolliset viat ja viimeisimmän päivityksen ajan. Ohjaus toimii myös kodin ulkopuolelta.
 

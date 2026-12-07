@@ -125,7 +125,11 @@ static void onState() {
   JsonObject o = d.to<JsonObject>();
   statusNow(o);
   JsonArray t = o["faults_text"].to<JsonArray>();
-  for (JsonVariantConst f : o["faults"].as<JsonArrayConst>()) t.add(ilp::faultTextFi(f.as<std::string>()));
+  for (JsonVariantConst f : o["faults"].as<JsonArrayConst>()) {
+    std::string c = f.as<std::string>(), txt = ilp::faultTextFi(c);
+    if (c == "hp_error") txt += " " + (o["hp"]["error"] | std::string(""));
+    t.add(txt);
+  }
   o["wifi"] = wifiUp() ? wifiSsid() : "";
   o["cloud"] = cloudUp();
   o["ip"] = wifiUp() ? WiFi.localIP().toString().c_str() : "";

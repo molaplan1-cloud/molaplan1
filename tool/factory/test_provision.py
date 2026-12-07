@@ -27,6 +27,17 @@ class T(unittest.TestCase):
         self.assertTrue(line.startswith("MPPROV "))
         self.assertEqual(json.loads(line[7:])["setup"], "12345678")
 
+    def test_provision_line_wired(self):
+        line = p.provision_line("0123456789abcdef", "S" * 43, "12345678", "wired", "mhi_spi")
+        d = json.loads(line[7:])
+        self.assertEqual((d["variant"], d["brand"]), ("wired", "mhi_spi"))
+        self.assertNotIn("variant", json.loads(p.provision_line("0123456789abcdef", "S" * 43, "12345678")[7:]))
+        with self.assertRaises(ValueError):
+            p.provision_line("0123456789abcdef", "S" * 43, "12345678", "wired", "nope")
+        with self.assertRaises(ValueError):
+            p.provision_line("0123456789abcdef", "S" * 43, "12345678", "usb")
+        self.assertIn("Mitsubishi Heavy", p.variant_text("wired", "mhi_spi"))
+
     def test_label(self):
         try:
             import qrcode  # noqa: F401

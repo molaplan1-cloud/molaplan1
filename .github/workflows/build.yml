@@ -198,7 +198,7 @@ jobs:
             echo "::error::BRIDGE_OTA_SIGNING_KEY missing – a release needs the signed OTA manifest"
             exit 1
           fi
-      - name: ILP device – host tests (identity, PIN, cooldown, faults, commands)
+      - name: ILP device – host tests (identity, PIN, cooldown, faults, commands, wired protocol drivers)
         working-directory: firmware/molaplan-ilp
         run: pio test -e native
       - name: ILP device – ESP32 image

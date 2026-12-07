@@ -950,19 +950,210 @@
  "@sa39e78050c": {
   "x-mt": true
  },
+ "se4efcc7301": "Dispositivos de Molaplan",
+ "@se4efcc7301": {
+  "x-mt": true
+ },
+ "sb350fd6662": "Un dispositivo comprado está vinculado a su cuenta de Molaplan para que pueda controlarlo lejos de casa también. Inicie sesión o cree una cuenta primero.",
+ "@sb350fd6662": {
+  "x-mt": true
+ },
  "s9bb545e9b3": "Inicia sesión o crea una cuenta",
+ "sce30c8a88f": "Aún no has comprado dispositivos Molaplan. Añadir uno con el código de reclamación en la etiqueta del dispositivo.",
+ "@sce30c8a88f": {
+  "x-mt": true
+ },
+ "s944a583328": "Controlador de bomba de calor · {p0}",
+ "@s944a583328": {
+  "x-mt": true
+ },
+ "sbaaca91a89": "Añadir un dispositivo comprado",
+ "@sbaaca91a89": {
+  "x-mt": true
+ },
+ "sc28c64eaa6": "El código de reclamación está en la etiqueta y caja del dispositivo. Funciona una vez: el dispositivo está conectado a esta cuenta y nadie más puede controlarlo después de eso.",
+ "@sc28c64eaa6": {
+  "x-mt": true
+ },
+ "s5231cfa4a2": "Inicie sesión en su cuenta de Molaplan o cree uno primero.",
+ "@s5231cfa4a2": {
+  "x-mt": true
+ },
+ "s3253999bd8": "Escanear el código QR de la etiqueta",
+ "@s3253999bd8": {
+  "x-mt": true
+ },
+ "sf15cc9323e": "Código de reclamación",
+ "@sf15cc9323e": {
+  "x-mt": true
+ },
  "sb3345b4d84": "Nombre (opcional)",
+ "sbd6a7d3a08": "Por ejemplo, sala de estar",
+ "@sbd6a7d3a08": {
+  "x-mt": true
+ },
+ "sb0844cd720": "Enlace el dispositivo a mi cuenta",
+ "@sb0844cd720": {
+  "x-mt": true
+ },
+ "scdd4bbb47e": "Ponga la cámara en el código QR de la etiqueta",
+ "@scdd4bbb47e": {
+  "x-mt": true
+ },
+ "se5321557e3": "No puede usar la cámara. Escriba el código en su lugar.",
+ "@se5321557e3": {
+  "x-mt": true
+ },
+ "sa18019dd7f": "Actualizado {p0}",
+ "@sa18019dd7f": {
+  "x-mt": true
+ },
  "s8e574c3313": "Potencia",
  "se995a6862d": "Modo",
  "s018d2e08f4": "Ventilador",
+ "s44d394a223": "Faults",
+ "@s44d394a223": {
+  "x-mt": true
+ },
+ "sa228542187": "Aún no hay información.",
+ "@sa228542187": {
+  "x-mt": true
+ },
+ "sb50466077c": "No hay faltas",
+ "@sb50466077c": {
+  "x-mt": true
+ },
+ "sdd90bda342": "OK",
+ "sb74370fc1e": "Temperatura exterior",
+ "s3ca74f3ef8": "Compresor",
+ "@s3ca74f3ef8": {
+  "x-mt": true
+ },
+ "s6b6864481a": "Encendido",
+ "s3905da83d1": "El dispositivo ahora está conectado a su cuenta. Enchufe cerca de la bomba de calor. Si todavía no está en su casa Wi-Fi, únase a la red {p0} con su teléfono o computadora (la contraseña es el código de configuración en la etiqueta) y elija su red de inicio en la página que se abre. También puede dar los detalles de Wi-Fi debajo de la configuración avanzada › Wi-Fi.",
+ "@s3905da83d1": {
+  "x-mt": true
+ },
+ "sc9ea726e1a": "Habitación: –",
+ "@sc9ea726e1a": {
+  "x-mt": true
+ },
+ "s6585f37293": "Habitación: {p0} °C",
+ "@s6585f37293": {
+  "x-mt": true
+ },
+ "s8d04ccf004": "Más guay",
+ "@s8d04ccf004": {
+  "x-mt": true
+ },
+ "s243d29a2ef": "Warmer",
+ "@s243d29a2ef": {
+  "x-mt": true
+ },
  "sf4caddf894": "Avanzado",
  "safc7f1325c": "Marca de la bomba de calor",
  "s303e36247f": "Oscilación",
  "s59d55f8882": "Renombrar",
+ "sd111b08663": "Configuración Wi-Fi",
+ "@sd111b08663": {
+  "x-mt": true
+ },
+ "see7d48750e": "Únete a la red de dispositivos {p0} primero",
+ "@see7d48750e": {
+  "x-mt": true
+ },
+ "sa57db79096": "Actualizar el firmware",
+ "@sa57db79096": {
+  "x-mt": true
+ },
+ "s79e36d7ab7": "Versión {p0}",
+ "@s79e36d7ab7": {
+  "x-mt": true
+ },
+ "s820b5e9e19": "El dispositivo marca la última versión si hay una.",
+ "@s820b5e9e19": {
+  "x-mt": true
+ },
+ "sfb63ff31ad": "Obtenga el estado ahora",
+ "@sfb63ff31ad": {
+  "x-mt": true
+ },
+ "s2f840fc20a": "Libera el dispositivo",
+ "@s2f840fc20a": {
+  "x-mt": true
+ },
+ "s09764513bf": "Por ejemplo, antes de vender: el dispositivo no está conectado de tu cuenta.",
+ "@s09764513bf": {
+  "x-mt": true
+ },
  "s162a85c6ef": "Guardar",
+ "seffec7167d": "Salvar el nombre falló.",
+ "@seffec7167d": {
+  "x-mt": true
+ },
+ "s8fc9c181fd": "¿Liberar el dispositivo?",
+ "@s8fc9c181fd": {
+  "x-mt": true
+ },
+ "s55a979781a": "El dispositivo está desvinculado de su cuenta y ya no puede controlarlo. El viejo código de etiquetas deja de funcionar; usted consigue un nuevo código de una sola vez para dar al nuevo propietario. Reiniciar el dispositivo no lo libera.",
+ "@s55a979781a": {
+  "x-mt": true
+ },
+ "s8082b16e73": "Liberación",
+ "@s8082b16e73": {
+  "x-mt": true
+ },
+ "s3e4a4495f2": "Dejar fracasar, intentarlo de nuevo.",
+ "@s3e4a4495f2": {
+  "x-mt": true
+ },
+ "s400e748403": "Dispositivo liberado",
+ "@s400e748403": {
+  "x-mt": true
+ },
+ "sc05e7ac739": "Nuevo código de reclamación para el nuevo propietario (shown only now):",
+ "@sc05e7ac739": {
+  "x-mt": true
+ },
  "sd6f41faa1d": "Copiar",
+ "s568b160a01": "Notificaciones a este navegador",
+ "@s568b160a01": {
+  "x-mt": true
+ },
+ "s69231e4005": "Sobre fallas y pérdida de conexión. En el iPhone añadir Molaplan a la pantalla principal primero.",
+ "@s69231e4005": {
+  "x-mt": true
+ },
  "s8613961a5a": "Notificaciones",
  "@s8613961a5a": {
+  "x-mt": true
+ },
+ "s77e3dc102b": "Guardado. El dispositivo ahora se une a su red de inicio – volver a su propia red.",
+ "@s77e3dc102b": {
+  "x-mt": true
+ },
+ "sb3daa4f578": "El código de configuración estaba equivocado.",
+ "@sb3daa4f578": {
+  "x-mt": true
+ },
+ "sbb942ac00a": "No pude llegar al dispositivo. Únete a la red {p0} primero.",
+ "@sbb942ac00a": {
+  "x-mt": true
+ },
+ "sc566b4b681": "El dispositivo no aceptó los detalles.",
+ "@sc566b4b681": {
+  "x-mt": true
+ },
+ "sc51ce9ac20": "Sostenga el botón del dispositivo durante 3 segundos si su propia red {p0} no es visible. Únete y llena los detalles.",
+ "@sc51ce9ac20": {
+  "x-mt": true
+ },
+ "sb81a531db7": "Código de configuración (etiqueta)",
+ "@sb81a531db7": {
+  "x-mt": true
+ },
+ "s2413b1cdfb": "Nombre del hogar Wi-Fi",
+ "@s2413b1cdfb": {
   "x-mt": true
  },
  "s9f9c574cf9": "Contraseña Wi-Fi",
@@ -970,6 +1161,10 @@
   "x-mt": true
  },
  "s1e593aeca2": "Cerrar",
+ "s7edbc8741c": "Enviar al dispositivo",
+ "@s7edbc8741c": {
+  "x-mt": true
+ },
  "sc51b1e0dc0": "¿Qué quieres añadir?",
  "@sc51b1e0dc0": {
   "x-mt": true
@@ -5573,7 +5768,6 @@
  "@sf05bf9c751": {
   "x-mt": true
  },
- "sb74370fc1e": "Temperatura exterior",
  "s585b4c519f": "Oscuro / luz",
  "@s585b4c519f": {
   "x-mt": true
@@ -6393,6 +6587,14 @@
  "s5f8284b98f": "Convertir este dispositivo en puente doméstico",
  "s6a95f7843b": "Este dispositivo se mantiene en casa, siempre en (cargar + Wi-Fi), y pasa comandos remotos a sus dispositivos.",
  "@s6a95f7843b": {
+  "x-mt": true
+ },
+ "s9dc8e17249": "Bought Molaplan device",
+ "@s9dc8e17249": {
+  "x-mt": true
+ },
+ "sfa3f89559b": "Un dispositivo programado, por ejemplo, un controlador de bomba de calor. Enlazarlo a tu cuenta con el código de etiqueta – también funciona lejos de casa.",
+ "@sfa3f89559b": {
   "x-mt": true
  },
  "sa949a952bf": "Añadir puente casero (dispositivo del puente Molaplan)",
@@ -9655,9 +9857,153 @@
  "@sd42e5dc462": {
   "x-mt": true
  },
+ "safe524ce9e": "Demasiados cambios – espera un momento.",
+ "@safe524ce9e": {
+  "x-mt": true
+ },
+ "s4a198253bb": "El dispositivo está fuera de línea.",
+ "@s4a198253bb": {
+  "x-mt": true
+ },
+ "s1b25eaf164": "Elija la marca de bomba de calor bajo Advanced.",
+ "@s1b25eaf164": {
+  "x-mt": true
+ },
+ "s1cc38dc53e": "El dispositivo no aceptó el cambio: {p0}",
+ "@s1cc38dc53e": {
+  "x-mt": true
+ },
+ "sfb55b4ba61": "El código no fue reconocido. Compruebe el código de reclamación en la etiqueta del dispositivo (10 caracteres, por ejemplo ABCD-EFGH-23).",
+ "@sfb55b4ba61": {
+  "x-mt": true
+ },
+ "s9fa0c19c3e": "Este dispositivo ya está vinculado a otra cuenta. El anterior propietario debe liberarlo en Molaplan primero.",
+ "@s9fa0c19c3e": {
+  "x-mt": true
+ },
+ "s71ee5516cd": "Espera 15 minutos y vuelve a intentarlo.",
+ "@s71ee5516cd": {
+  "x-mt": true
+ },
+ "s6132710570": "Inicia sesión en tu cuenta de Molaplan primero.",
+ "@s6132710570": {
+  "x-mt": true
+ },
+ "sf9c51eb58e": "No hay conexión. Compruebe la conexión a Internet.",
+ "@sf9c51eb58e": {
+  "x-mt": true
+ },
+ "s7d5cb4f975": "El servicio no contestó. Inténtalo de nuevo en breve.",
+ "@s7d5cb4f975": {
+  "x-mt": true
+ },
+ "s995ad0c742": "Mitsubishi Heavy (SRK/ZS, 152 bits)",
+ "@s995ad0c742": {
+  "x-mt": true
+ },
+ "s9187ca8f85": "Mitsubishi Heavy (88-bit)",
+ "@s9187ca8f85": {
+  "x-mt": true
+ },
+ "sd4f6b4e165": "Mitsubishi Electric",
+ "@sd4f6b4e165": {
+  "x-mt": true
+ },
+ "sf54005ea60": "Daikin",
+ "@sf54005ea60": {
+  "x-mt": true
+ },
+ "s7eb3a57b05": "Panasonic",
+ "@s7eb3a57b05": {
+  "x-mt": true
+ },
+ "sd38c0133f3": "Toshiba",
+ "@sd38c0133f3": {
+  "x-mt": true
+ },
+ "s790ae6bbb6": "Fujitsu",
+ "@s790ae6bbb6": {
+  "x-mt": true
+ },
  "s4c74fef3ee": "LG",
+ "s144b5da425": "Samsung",
+ "@s144b5da425": {
+  "x-mt": true
+ },
+ "s3c51301e0c": "Gree",
+ "@s3c51301e0c": {
+  "x-mt": true
+ },
+ "s547cdad40f": "Hitachi",
+ "@s547cdad40f": {
+  "x-mt": true
+ },
+ "s0c096edcfb": "Midea",
+ "@s0c096edcfb": {
+  "x-mt": true
+ },
+ "sec6cb20706": "Carrier",
+ "@sec6cb20706": {
+  "x-mt": true
+ },
+ "sfa99bb2871": "Electra",
+ "@sfa99bb2871": {
+  "x-mt": true
+ },
+ "sde688397c3": "Haier",
+ "@sde688397c3": {
+  "x-mt": true
+ },
+ "sd74157038b": "Sharp",
+ "@sd74157038b": {
+  "x-mt": true
+ },
  "s9a1c9036fa": "Ventilador",
  "s43c9b88580": "Auto",
+ "s05b591248a": "Quietos",
+ "@s05b591248a": {
+  "x-mt": true
+ },
+ "s32a08cf39a": "Más alto",
+ "@s32a08cf39a": {
+  "x-mt": true
+ },
+ "s8641876508": "Sin conexión Wi-Fi",
+ "@s8641876508": {
+  "x-mt": true
+ },
+ "s3aab9fccd9": "No hay conexión con el servicio Molaplan",
+ "@s3aab9fccd9": {
+  "x-mt": true
+ },
+ "s7000ea5410": "El sensor de temperatura no responde",
+ "@s7000ea5410": {
+  "x-mt": true
+ },
+ "sf89bae46f1": "Marca de bomba de calor no elegida (Advanced)",
+ "@sf89bae46f1": {
+  "x-mt": true
+ },
+ "s4e866c27fb": "El comando no llegó a la bomba de calor",
+ "@s4e866c27fb": {
+  "x-mt": true
+ },
+ "s1a958e60a2": "Temperatura ambiente inferior al límite de congelación",
+ "@s1a958e60a2": {
+  "x-mt": true
+ },
+ "se63f724268": "Temperatura ambiente inusualmente alta",
+ "@se63f724268": {
+  "x-mt": true
+ },
+ "s761eada289": "El reloj del dispositivo no está fijado",
+ "@s761eada289": {
+  "x-mt": true
+ },
+ "s3582892646": "Fault: {p0}",
+ "@s3582892646": {
+  "x-mt": true
+ },
  "s8f2ee89c28": "Sin datos",
  "sa2029e688b": "Abre Molaplan en un dispositivo donde se muestre la ficha",
  "sfdaa9523b0": "min de antigüedad",
@@ -13784,10 +14130,6 @@
  "@s23bbe9b4ed": {
   "x-mt": true
  },
- "s3ca74f3ef8": "Compresor",
- "@s3ca74f3ef8": {
-  "x-mt": true
- },
  "s79f91561d9": "Modulación de quemador",
  "@s79f91561d9": {
   "x-mt": true
@@ -15189,344 +15531,84 @@
  "@s93cc7b53b6": {
   "x-mt": true
  },
- "se4efcc7301": "Dispositivos de Molaplan",
- "@se4efcc7301": {
+ "s98ad460285": "Código {p0}",
+ "@s98ad460285": {
   "x-mt": true
  },
- "sb350fd6662": "Un dispositivo comprado está vinculado a su cuenta de Molaplan para que pueda controlarlo lejos de casa también. Inicie sesión o cree una cuenta primero.",
- "@sb350fd6662": {
+ "s5227bb4936": "Enlace de la unidad interior",
+ "@s5227bb4936": {
   "x-mt": true
  },
- "sce30c8a88f": "Aún no has comprado dispositivos Molaplan. Añadir uno con el código de reclamación en la etiqueta del dispositivo.",
- "@sce30c8a88f": {
+ "se46f75322f": "No hay respuesta",
+ "@se46f75322f": {
   "x-mt": true
  },
- "s944a583328": "Controlador de bomba de calor · {p0}",
- "@s944a583328": {
+ "s98dc1e70b1": "Corriendo",
+ "@s98dc1e70b1": {
   "x-mt": true
  },
- "sbaaca91a89": "Añadir un dispositivo comprado",
- "@sbaaca91a89": {
+ "sf9f886eba3": "Sí",
+ "@sf9f886eba3": {
   "x-mt": true
  },
- "sc28c64eaa6": "El código de reclamación está en la etiqueta y caja del dispositivo. Funciona una vez: el dispositivo está conectado a esta cuenta y nadie más puede controlarlo después de eso.",
- "@sc28c64eaa6": {
+ "sb96fdd03c3": "No",
+ "@sb96fdd03c3": {
   "x-mt": true
  },
- "s5231cfa4a2": "Inicie sesión en su cuenta de Molaplan o cree uno primero.",
- "@s5231cfa4a2": {
+ "s08ae8cc6b6": "Defrost",
+ "@s08ae8cc6b6": {
   "x-mt": true
  },
- "s3253999bd8": "Escanear el código QR de la etiqueta",
- "@s3253999bd8": {
+ "s41ae1438a9": "Código predeterminado",
+ "@s41ae1438a9": {
   "x-mt": true
  },
- "sf15cc9323e": "Código de reclamación",
- "@sf15cc9323e": {
+ "s1befe73b7d": "Unidad de interior",
+ "@s1befe73b7d": {
   "x-mt": true
  },
- "sbd6a7d3a08": "Por ejemplo, sala de estar",
- "@sbd6a7d3a08": {
+ "s3f9c8c0c36": "Variante del dispositivo",
+ "@s3f9c8c0c36": {
   "x-mt": true
  },
- "sb0844cd720": "Enlace el dispositivo a mi cuenta",
- "@sb0844cd720": {
+ "sc2ff18437a": "Conector de unidad interior (marca)",
+ "@sc2ff18437a": {
   "x-mt": true
  },
- "scdd4bbb47e": "Ponga la cámara en el código QR de la etiqueta",
- "@scdd4bbb47e": {
+ "sfa00975688": "Mitsubishi Electric (CN105)",
+ "@sfa00975688": {
   "x-mt": true
  },
- "se5321557e3": "No puede usar la cámara. Escriba el código en su lugar.",
- "@se5321557e3": {
+ "s13469e0642": "Panasonic (CN-CNT)",
+ "@s13469e0642": {
   "x-mt": true
  },
- "sa18019dd7f": "Actualizado {p0}",
- "@sa18019dd7f": {
+ "s46f53898da": "Mitsubishi Heavy (CNS)",
+ "@s46f53898da": {
   "x-mt": true
  },
- "s44d394a223": "Faults",
- "@s44d394a223": {
+ "sb18d18cb4a": "Midea ja rinnakkaismerkit (USB)",
+ "@sb18d18cb4a": {
   "x-mt": true
  },
- "sa228542187": "Aún no hay información.",
- "@sa228542187": {
+ "s7856b6f817": "Daikin (S21)",
+ "@s7856b6f817": {
   "x-mt": true
  },
- "sb50466077c": "No hay faltas",
- "@sb50466077c": {
+ "sf3b111faf7": "Toshiba (CN22)",
+ "@sf3b111faf7": {
   "x-mt": true
  },
- "s3905da83d1": "El dispositivo ahora está conectado a su cuenta. Enchufe cerca de la bomba de calor. Si todavía no está en su casa Wi-Fi, únase a la red {p0} con su teléfono o computadora (la contraseña es el código de configuración en la etiqueta) y elija su red de inicio en la página que se abre. También puede dar los detalles de Wi-Fi debajo de la configuración avanzada › Wi-Fi.",
- "@s3905da83d1": {
+ "sd671a35a71": "Gree / Sinclair",
+ "@sd671a35a71": {
   "x-mt": true
  },
- "sc9ea726e1a": "Habitación: –",
- "@sc9ea726e1a": {
+ "s1f7ede5ecf": "No hay conexión con la unidad interior (ver el cableado y la marca)",
+ "@s1f7ede5ecf": {
   "x-mt": true
  },
- "s6585f37293": "Habitación: {p0} °C",
- "@s6585f37293": {
-  "x-mt": true
- },
- "s8d04ccf004": "Más guay",
- "@s8d04ccf004": {
-  "x-mt": true
- },
- "s243d29a2ef": "Warmer",
- "@s243d29a2ef": {
-  "x-mt": true
- },
- "sd111b08663": "Configuración Wi-Fi",
- "@sd111b08663": {
-  "x-mt": true
- },
- "see7d48750e": "Únete a la red de dispositivos {p0} primero",
- "@see7d48750e": {
-  "x-mt": true
- },
- "sa57db79096": "Actualizar el firmware",
- "@sa57db79096": {
-  "x-mt": true
- },
- "s79e36d7ab7": "Versión {p0}",
- "@s79e36d7ab7": {
-  "x-mt": true
- },
- "s820b5e9e19": "El dispositivo marca la última versión si hay una.",
- "@s820b5e9e19": {
-  "x-mt": true
- },
- "sfb63ff31ad": "Obtenga el estado ahora",
- "@sfb63ff31ad": {
-  "x-mt": true
- },
- "s2f840fc20a": "Libera el dispositivo",
- "@s2f840fc20a": {
-  "x-mt": true
- },
- "s09764513bf": "Por ejemplo, antes de vender: el dispositivo no está conectado de tu cuenta.",
- "@s09764513bf": {
-  "x-mt": true
- },
- "seffec7167d": "Salvar el nombre falló.",
- "@seffec7167d": {
-  "x-mt": true
- },
- "s8fc9c181fd": "¿Liberar el dispositivo?",
- "@s8fc9c181fd": {
-  "x-mt": true
- },
- "s55a979781a": "El dispositivo está desvinculado de su cuenta y ya no puede controlarlo. El viejo código de etiquetas deja de funcionar; usted consigue un nuevo código de una sola vez para dar al nuevo propietario. Reiniciar el dispositivo no lo libera.",
- "@s55a979781a": {
-  "x-mt": true
- },
- "s8082b16e73": "Liberación",
- "@s8082b16e73": {
-  "x-mt": true
- },
- "s3e4a4495f2": "Dejar fracasar, intentarlo de nuevo.",
- "@s3e4a4495f2": {
-  "x-mt": true
- },
- "s400e748403": "Dispositivo liberado",
- "@s400e748403": {
-  "x-mt": true
- },
- "sc05e7ac739": "Nuevo código de reclamación para el nuevo propietario (shown only now):",
- "@sc05e7ac739": {
-  "x-mt": true
- },
- "s568b160a01": "Notificaciones a este navegador",
- "@s568b160a01": {
-  "x-mt": true
- },
- "s69231e4005": "Sobre fallas y pérdida de conexión. En el iPhone añadir Molaplan a la pantalla principal primero.",
- "@s69231e4005": {
-  "x-mt": true
- },
- "s77e3dc102b": "Guardado. El dispositivo ahora se une a su red de inicio – volver a su propia red.",
- "@s77e3dc102b": {
-  "x-mt": true
- },
- "sb3daa4f578": "El código de configuración estaba equivocado.",
- "@sb3daa4f578": {
-  "x-mt": true
- },
- "sbb942ac00a": "No pude llegar al dispositivo. Únete a la red {p0} primero.",
- "@sbb942ac00a": {
-  "x-mt": true
- },
- "sc566b4b681": "El dispositivo no aceptó los detalles.",
- "@sc566b4b681": {
-  "x-mt": true
- },
- "sc51ce9ac20": "Sostenga el botón del dispositivo durante 3 segundos si su propia red {p0} no es visible. Únete y llena los detalles.",
- "@sc51ce9ac20": {
-  "x-mt": true
- },
- "sb81a531db7": "Código de configuración (etiqueta)",
- "@sb81a531db7": {
-  "x-mt": true
- },
- "s2413b1cdfb": "Nombre del hogar Wi-Fi",
- "@s2413b1cdfb": {
-  "x-mt": true
- },
- "s7edbc8741c": "Enviar al dispositivo",
- "@s7edbc8741c": {
-  "x-mt": true
- },
- "s9dc8e17249": "Bought Molaplan device",
- "@s9dc8e17249": {
-  "x-mt": true
- },
- "sfa3f89559b": "Un dispositivo programado, por ejemplo, un controlador de bomba de calor. Enlazarlo a tu cuenta con el código de etiqueta – también funciona lejos de casa.",
- "@sfa3f89559b": {
-  "x-mt": true
- },
- "safe524ce9e": "Demasiados cambios – espera un momento.",
- "@safe524ce9e": {
-  "x-mt": true
- },
- "s4a198253bb": "El dispositivo está fuera de línea.",
- "@s4a198253bb": {
-  "x-mt": true
- },
- "s1b25eaf164": "Elija la marca de bomba de calor bajo Advanced.",
- "@s1b25eaf164": {
-  "x-mt": true
- },
- "s1cc38dc53e": "El dispositivo no aceptó el cambio: {p0}",
- "@s1cc38dc53e": {
-  "x-mt": true
- },
- "sfb55b4ba61": "El código no fue reconocido. Compruebe el código de reclamación en la etiqueta del dispositivo (10 caracteres, por ejemplo ABCD-EFGH-23).",
- "@sfb55b4ba61": {
-  "x-mt": true
- },
- "s9fa0c19c3e": "Este dispositivo ya está vinculado a otra cuenta. El anterior propietario debe liberarlo en Molaplan primero.",
- "@s9fa0c19c3e": {
-  "x-mt": true
- },
- "s71ee5516cd": "Espera 15 minutos y vuelve a intentarlo.",
- "@s71ee5516cd": {
-  "x-mt": true
- },
- "s6132710570": "Inicia sesión en tu cuenta de Molaplan primero.",
- "@s6132710570": {
-  "x-mt": true
- },
- "sf9c51eb58e": "No hay conexión. Compruebe la conexión a Internet.",
- "@sf9c51eb58e": {
-  "x-mt": true
- },
- "s7d5cb4f975": "El servicio no contestó. Inténtalo de nuevo en breve.",
- "@s7d5cb4f975": {
-  "x-mt": true
- },
- "s995ad0c742": "Mitsubishi Heavy (SRK/ZS, 152 bits)",
- "@s995ad0c742": {
-  "x-mt": true
- },
- "s9187ca8f85": "Mitsubishi Heavy (88-bit)",
- "@s9187ca8f85": {
-  "x-mt": true
- },
- "sd4f6b4e165": "Mitsubishi Electric",
- "@sd4f6b4e165": {
-  "x-mt": true
- },
- "sf54005ea60": "Daikin",
- "@sf54005ea60": {
-  "x-mt": true
- },
- "s7eb3a57b05": "Panasonic",
- "@s7eb3a57b05": {
-  "x-mt": true
- },
- "sd38c0133f3": "Toshiba",
- "@sd38c0133f3": {
-  "x-mt": true
- },
- "s790ae6bbb6": "Fujitsu",
- "@s790ae6bbb6": {
-  "x-mt": true
- },
- "s144b5da425": "Samsung",
- "@s144b5da425": {
-  "x-mt": true
- },
- "s3c51301e0c": "Gree",
- "@s3c51301e0c": {
-  "x-mt": true
- },
- "s547cdad40f": "Hitachi",
- "@s547cdad40f": {
-  "x-mt": true
- },
- "s0c096edcfb": "Midea",
- "@s0c096edcfb": {
-  "x-mt": true
- },
- "sec6cb20706": "Carrier",
- "@sec6cb20706": {
-  "x-mt": true
- },
- "sfa99bb2871": "Electra",
- "@sfa99bb2871": {
-  "x-mt": true
- },
- "sde688397c3": "Haier",
- "@sde688397c3": {
-  "x-mt": true
- },
- "sd74157038b": "Sharp",
- "@sd74157038b": {
-  "x-mt": true
- },
- "s05b591248a": "Quietos",
- "@s05b591248a": {
-  "x-mt": true
- },
- "s32a08cf39a": "Más alto",
- "@s32a08cf39a": {
-  "x-mt": true
- },
- "s8641876508": "Sin conexión Wi-Fi",
- "@s8641876508": {
-  "x-mt": true
- },
- "s3aab9fccd9": "No hay conexión con el servicio Molaplan",
- "@s3aab9fccd9": {
-  "x-mt": true
- },
- "s7000ea5410": "El sensor de temperatura no responde",
- "@s7000ea5410": {
-  "x-mt": true
- },
- "sf89bae46f1": "Marca de bomba de calor no elegida (Advanced)",
- "@sf89bae46f1": {
-  "x-mt": true
- },
- "s4e866c27fb": "El comando no llegó a la bomba de calor",
- "@s4e866c27fb": {
-  "x-mt": true
- },
- "s1a958e60a2": "Temperatura ambiente inferior al límite de congelación",
- "@s1a958e60a2": {
-  "x-mt": true
- },
- "se63f724268": "Temperatura ambiente inusualmente alta",
- "@se63f724268": {
-  "x-mt": true
- },
- "s761eada289": "El reloj del dispositivo no está fijado",
- "@s761eada289": {
-  "x-mt": true
- },
- "s3582892646": "Fault: {p0}",
- "@s3582892646": {
+ "s745679c260": "La unidad interior reporta un código de falla",
+ "@s745679c260": {
   "x-mt": true
  }
 }

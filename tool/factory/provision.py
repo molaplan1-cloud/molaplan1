@@ -19,6 +19,8 @@ Usage
   # several devices one after another: add --count 10 (plug the next device in when asked)
   # no token at hand: --sql registrations.sql writes the SQL to run later in the Supabase SQL editor
   # try without hardware and without registering: --dry-run --out /tmp/labels
+  # hardware variant B (on the indoor unit's connector), brand preset at the factory:
+  #   … --variant wired --brand mitsubishi_cn105      (the buyer can change the brand in the app)
 
 The account service URL/project is the Molaplan one; override with --project <ref>.
 """
@@ -38,6 +40,17 @@ PROJECT = "fhuqbzdumxlqmgibhobl"
 ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # no 0/O/1/I – the same as mp_new_code() in the database
 CLAIM_URL = "https://molaplan.com/app/?claim="
 MODELS = {"ilp": ("Molaplan ILP", "Ilmalämpöpumpun ohjain")}
+VARIANTS = {"ir": "IR-ohjaus + oma lämpöanturi", "wired": "Johdotettu sisäyksikköön"}
+# Wired drivers – the same ids as firmware/molaplan-ilp/lib/ilpcore/src/hp_wired.cpp kBrands.
+WIRED_BRANDS = {
+    "mitsubishi_cn105": "Mitsubishi Electric (CN105)",
+    "panasonic_cnt": "Panasonic (CN-CNT)",
+    "mhi_spi": "Mitsubishi Heavy (CNS)",
+    "midea": "Midea ja rinnakkaismerkit",
+    "daikin_s21": "Daikin (S21)",
+    "toshiba": "Toshiba (CN22)",
+    "gree": "Gree / Sinclair",
+}
 
 
 # ---------------------------------------------------------------- codes (unit-tested)
@@ -82,12 +95,27 @@ def register_sql(device_id: str, secret: str, claim: str, model: str) -> str:
             f"'{sha256_hex(norm_code(claim))}', '{model}');")
 
 
-def provision_line(device_id: str, secret: str, setup: str) -> str:
-    return "MPPROV " + json.dumps({"id": device_id, "secret": secret, "setup": setup}, separators=(",", ":"))
+def provision_line(device_id: str, secret: str, setup: str, variant: str = "ir", brand: str = "") -> str:
+    if variant not in VARIANTS:
+        raise ValueError("variant")
+    if variant == "wired" and brand and brand not in WIRED_BRANDS:
+        raise ValueError("brand")
+    d = {"id": device_id, "secret": secret, "setup": setup}
+    if variant != "ir":
+        d["variant"] = variant
+    if brand:
+        d["brand"] = brand
+    return "MPPROV " + json.dumps(d, separators=(",", ":"))
+
+
+def variant_text(variant: str, brand: str) -> str:
+    if variant == "wired":
+        return "Johdotettu: " + WIRED_BRANDS.get(brand, "merkki valitaan sovelluksessa")
+    return VARIANTS["ir"]
 
 
 # ---------------------------------------------------------------- label
-def make_label(out: Path, device_id: str, claim: str, setup: str, model: str) -> list:
+def make_label(out: Path, device_id: str, claim: str, setup: str, model: str, variant: str = "ir", brand: str = "") -> list:
     import qrcode
     from PIL import Image, ImageDraw, ImageFont
 
@@ -114,6 +142,7 @@ def make_label(out: Path, device_id: str, claim: str, setup: str, model: str) ->
     title, sub = MODELS.get(model, ("Molaplan", ""))
     d.text((x, 36), title, font=font(36, True), fill="black")
     d.text((x, 84), sub, font=font(24), fill="black")
+    d.text((40, 562), variant_text(variant, brand), font=font(22), fill="black")
     d.text((x, 140), "Sovelluksessa: Lisää ostettu laite", font=font(24), fill="black")
     d.text((x, 205), "Lunastuskoodi", font=font(24), fill="black")
     d.text((x, 240), pretty_claim(claim), font=font(46, True), fill="black")
@@ -196,7 +225,7 @@ def one(args, n: int):
         if args.flash:
             flash(args.port, args.flash)
             time.sleep(1.0)
-        write_identity(args.port, provision_line(device_id, secret, setup), device_id)
+        write_identity(args.port, provision_line(device_id, secret, setup, args.variant, args.brand or ""), device_id)
     sql = register_sql(device_id, secret, claim, args.model)
     if args.dry_run:
         pass
@@ -205,13 +234,13 @@ def one(args, n: int):
             f.write(sql + "\n")
     else:
         register(sql, args.project)
-    files = make_label(Path(args.out), device_id, claim, setup, args.model)
+    files = make_label(Path(args.out), device_id, claim, setup, args.model, args.variant, args.brand or "")
     log = Path(args.out) / "provisioned.csv"  # no secrets or codes here
     new = not log.exists()
     with open(log, "a") as f:
         if new:
-            f.write("time,device_id,model,registered\n")
-        f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S%z')},{device_id},{args.model},"
+            f.write("time,device_id,model,variant,brand,registered\n")
+        f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S%z')},{device_id},{args.model},{args.variant},{args.brand or ''},"
                 f"{'dry-run' if args.dry_run else ('sql-file' if args.sql else 'yes')}\n")
     del secret  # never stored on this computer
     print(f"OK {device_id}: label {files[0].name} / {files[1].name}")
@@ -222,6 +251,9 @@ def main():
     p.add_argument("--port", help="serial port of the device, e.g. /dev/ttyUSB0 or COM5")
     p.add_argument("--flash", help="factory image to flash first (molaplan-ilp-esp32-factory.bin)")
     p.add_argument("--model", default="ilp", choices=sorted(MODELS))
+    p.add_argument("--variant", default="ir", choices=sorted(VARIANTS),
+                   help="ir = IR + own sensor (A), wired = on the indoor unit's connector (B)")
+    p.add_argument("--brand", choices=sorted(WIRED_BRANDS), help="wired: preset protocol driver")
     p.add_argument("--count", type=int, default=1)
     p.add_argument("--out", default="labels")
     p.add_argument("--sql", help="append the registration SQL to this file instead of registering now")
@@ -230,6 +262,8 @@ def main():
     a = p.parse_args()
     if not a.dry_run and not a.port:
         p.error("--port is required (or --dry-run)")
+    if a.brand and a.variant != "wired":
+        p.error("--brand needs --variant wired (an IR brand is chosen in the app)")
     for n in range(a.count):
         one(a, n)
 

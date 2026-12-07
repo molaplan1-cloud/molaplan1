@@ -2102,6 +2102,84 @@ abstract class AppLocalizations {
   /// **'No faults'**
   String get sb50466077c;
 
+  /// fi: Koodi {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Code {p0}'**
+  String s98ad460285(String p0);
+
+  /// fi: Yhteys sisäyksikköön
+  ///
+  /// In en, this message translates to:
+  /// **'Indoor unit link'**
+  String get s5227bb4936;
+
+  /// fi: Kunnossa
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get sdd90bda342;
+
+  /// fi: Ei vastausta
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get se46f75322f;
+
+  /// fi: Ulkolämpötila
+  ///
+  /// In en, this message translates to:
+  /// **'Outdoor temperature'**
+  String get sb74370fc1e;
+
+  /// fi: Kompressori
+  ///
+  /// In en, this message translates to:
+  /// **'Compressor'**
+  String get s3ca74f3ef8;
+
+  /// fi: Käynnissä
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get s98dc1e70b1;
+
+  /// fi: Kyllä
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get sf9f886eba3;
+
+  /// fi: Ei
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get sb96fdd03c3;
+
+  /// fi: Sulatus
+  ///
+  /// In en, this message translates to:
+  /// **'Defrost'**
+  String get s08ae8cc6b6;
+
+  /// fi: Käynnissä
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get s6b6864481a;
+
+  /// fi: Vikakoodi
+  ///
+  /// In en, this message translates to:
+  /// **'Fault code'**
+  String get s41ae1438a9;
+
+  /// fi: Sisäyksikkö
+  ///
+  /// In en, this message translates to:
+  /// **'Indoor unit'**
+  String get s1befe73b7d;
+
   /// fi: Laite on nyt liitetty tiliisi. Kytke se virtaan lämpöpumpun lähelle. Jos laite ei vielä ole kodin Wi-Fi-verkossa, liity
   ///
   /// In en, this message translates to:
@@ -2137,6 +2215,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Advanced'**
   String get sf4caddf894;
+
+  /// fi: Laitteen versio
+  ///
+  /// In en, this message translates to:
+  /// **'Device variant'**
+  String get s3f9c8c0c36;
+
+  /// fi: Sisäyksikön liitäntä (merkki)
+  ///
+  /// In en, this message translates to:
+  /// **'Indoor unit connector (brand)'**
+  String get sc2ff18437a;
 
   /// fi: Lämpöpumpun merkki
   ///
@@ -11864,12 +11954,6 @@ abstract class AppLocalizations {
   /// **'Device state / value'**
   String get sf05bf9c751;
 
-  /// fi: Ulkolämpötila
-  ///
-  /// In en, this message translates to:
-  /// **'Outdoor temperature'**
-  String get sb74370fc1e;
-
   /// fi: Pimeää / valoisaa
   ///
   /// In en, this message translates to:
@@ -20105,6 +20189,48 @@ abstract class AppLocalizations {
   /// **'Sharp'**
   String get sd74157038b;
 
+  /// fi: mitsubishi_cn105
+  ///
+  /// In en, this message translates to:
+  /// **'Mitsubishi Electric (CN105)'**
+  String get sfa00975688;
+
+  /// fi: panasonic_cnt
+  ///
+  /// In en, this message translates to:
+  /// **'Panasonic (CN-CNT)'**
+  String get s13469e0642;
+
+  /// fi: mhi_spi
+  ///
+  /// In en, this message translates to:
+  /// **'Mitsubishi Heavy (CNS)'**
+  String get s46f53898da;
+
+  /// fi: midea
+  ///
+  /// In en, this message translates to:
+  /// **'Midea ja rinnakkaismerkit (USB)'**
+  String get sb18d18cb4a;
+
+  /// fi: daikin_s21
+  ///
+  /// In en, this message translates to:
+  /// **'Daikin (S21)'**
+  String get s7856b6f817;
+
+  /// fi: toshiba
+  ///
+  /// In en, this message translates to:
+  /// **'Toshiba (CN22)'**
+  String get sf3b111faf7;
+
+  /// fi: gree
+  ///
+  /// In en, this message translates to:
+  /// **'Gree / Sinclair'**
+  String get sd671a35a71;
+
   /// fi: Tuuletus
   ///
   /// In en, this message translates to:
@@ -20158,6 +20284,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The command did not reach the heat pump'**
   String get s4e866c27fb;
+
+  /// fi: Ei yhteyttä sisäyksikköön (tarkista johdotus ja merkki)
+  ///
+  /// In en, this message translates to:
+  /// **'No connection to the indoor unit (check the wiring and brand)'**
+  String get s1f7ede5ecf;
+
+  /// fi: Sisäyksikkö ilmoittaa vikakoodin
+  ///
+  /// In en, this message translates to:
+  /// **'The indoor unit reports a fault code'**
+  String get s745679c260;
 
   /// fi: Huonelämpö alle jäätymisrajan
   ///
@@ -27154,12 +27292,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Degree minutes'**
   String get s23bbe9b4ed;
-
-  /// fi: Kompressori
-  ///
-  /// In en, this message translates to:
-  /// **'Compressor'**
-  String get s3ca74f3ef8;
 
   /// fi: Polttimen teho
   ///

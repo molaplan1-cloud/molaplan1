@@ -1090,6 +1090,47 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sb50466077c => 'Inga fel';
 
   @override
+  String s98ad460285(String p0) {
+    return 'Kod $p0';
+  }
+
+  @override
+  String get s5227bb4936 => 'Inomhus enhet länk';
+
+  @override
+  String get sdd90bda342 => 'OK';
+
+  @override
+  String get se46f75322f => 'Inget svar';
+
+  @override
+  String get sb74370fc1e => 'Utomhustemperatur';
+
+  @override
+  String get s3ca74f3ef8 => 'Kompressor';
+
+  @override
+  String get s98dc1e70b1 => 'Running';
+
+  @override
+  String get sf9f886eba3 => 'Ja ja ja ja ja ja ja ja';
+
+  @override
+  String get sb96fdd03c3 => 'Inget nej';
+
+  @override
+  String get s08ae8cc6b6 => 'Defrost';
+
+  @override
+  String get s6b6864481a => 'På';
+
+  @override
+  String get s41ae1438a9 => 'Felkod';
+
+  @override
+  String get s1befe73b7d => 'Inomhusenhet';
+
+  @override
   String s3905da83d1(String p0) {
     return 'Enheten är nu kopplad till ditt konto. Anslut det i nära värmepumpen. Om det inte finns på ditt hem Wi-Fi ännu, gå med i nätverket $p0 med din telefon eller dator (lösenordet är installationskoden på etiketten) och välj ditt hemnätverk på sidan som öppnas. Du kan också ge Wi-Fi-detaljer under Avancerad › Wi-Fi-installation.';
   }
@@ -1110,6 +1151,12 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sf4caddf894 => 'Avancerat';
+
+  @override
+  String get s3f9c8c0c36 => 'Device variant';
+
+  @override
+  String get sc2ff18437a => 'Inomhusenhetskontakt (varumärke)';
 
   @override
   String get safc7f1325c => 'Värmepumpens märke';
@@ -6525,9 +6572,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sf05bf9c751 => 'Enhetstillstånd / värde';
 
   @override
-  String get sb74370fc1e => 'Utomhustemperatur';
-
-  @override
   String get s585b4c519f => 'Mörk / ljus';
 
   @override
@@ -11153,6 +11197,27 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sd74157038b => 'Sharp';
 
   @override
+  String get sfa00975688 => 'Mitsubishi Electric (CN105)';
+
+  @override
+  String get s13469e0642 => 'Panasonic (CN-CNT)';
+
+  @override
+  String get s46f53898da => 'Mitsubishi Heavy (CNS)';
+
+  @override
+  String get sb18d18cb4a => 'Midea ja rinnakkaismerkit (USB)';
+
+  @override
+  String get s7856b6f817 => 'Daikin (S21)';
+
+  @override
+  String get sf3b111faf7 => 'Toshiba (CN22)';
+
+  @override
+  String get sd671a35a71 => 'Gree / Sinclair';
+
+  @override
   String get s9a1c9036fa => 'Fläkt';
 
   @override
@@ -11178,6 +11243,13 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s4e866c27fb => 'Kommandot nådde inte värmepumpen';
+
+  @override
+  String get s1f7ede5ecf =>
+      'Ingen anslutning till inomhusenheten (kontrollera ledningarna och varumärket)';
+
+  @override
+  String get s745679c260 => 'Inomhusenheten rapporterar en felkod';
 
   @override
   String get s1a958e60a2 => 'Rumstemperatur under frysgräns';
@@ -15285,9 +15357,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s23bbe9b4ed => 'Examen minuter';
-
-  @override
-  String get s3ca74f3ef8 => 'Kompressor';
 
   @override
   String get s79f91561d9 => 'Burner modulering';

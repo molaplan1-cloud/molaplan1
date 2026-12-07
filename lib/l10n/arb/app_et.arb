@@ -950,19 +950,210 @@
  "@sa39e78050c": {
   "x-mt": true
  },
+ "se4efcc7301": "Ostsin Molaplani seadmed",
+ "@se4efcc7301": {
+  "x-mt": true
+ },
+ "sb350fd6662": "Ostetud seade on seotud sinu Molaplani kontoga, nii et saad seda juhtida ka kodust eemal. Logi sisse või loo esmalt konto.",
+ "@sb350fd6662": {
+  "x-mt": true
+ },
  "s9bb545e9b3": "Logi sisse või loo konto",
+ "sce30c8a88f": "Sa pole veel Molaplani seadmeid ostnud. Lisa üks nõudekoodiga seadme sildile.",
+ "@sce30c8a88f": {
+  "x-mt": true
+ },
+ "s944a583328": "Soojuspumba regulaator · {p0}",
+ "@s944a583328": {
+  "x-mt": true
+ },
+ "sbaaca91a89": "Lisa ostetud seade",
+ "@sbaaca91a89": {
+  "x-mt": true
+ },
+ "sc28c64eaa6": "Nõudekood asub seadme pealdisel ja kastil. See toimib ühe korra: seade on selle kontoga seotud ja keegi teine ei saa seda pärast seda kontrollida.",
+ "@sc28c64eaa6": {
+  "x-mt": true
+ },
+ "s5231cfa4a2": "Logige sisse oma Molaplani kontole või looge see kõigepealt.",
+ "@s5231cfa4a2": {
+  "x-mt": true
+ },
+ "s3253999bd8": "Sildi QR koodi skaneerimine",
+ "@s3253999bd8": {
+  "x-mt": true
+ },
+ "sf15cc9323e": "Nõude kood",
+ "@sf15cc9323e": {
+  "x-mt": true
+ },
  "sb3345b4d84": "Nimi (valikuline)",
+ "sbd6a7d3a08": "Nt elutuba",
+ "@sbd6a7d3a08": {
+  "x-mt": true
+ },
+ "sb0844cd720": "Ühenda seade minu kontoga",
+ "@sb0844cd720": {
+  "x-mt": true
+ },
+ "scdd4bbb47e": "Kaamera suunamine sildi QR-koodi juurde",
+ "@scdd4bbb47e": {
+  "x-mt": true
+ },
+ "se5321557e3": "Kaamera kasutamine nurjus. Kirjuta selle asemel kood.",
+ "@se5321557e3": {
+  "x-mt": true
+ },
+ "sa18019dd7f": "Uuendatud {p0}",
+ "@sa18019dd7f": {
+  "x-mt": true
+ },
  "s8e574c3313": "Võimsus",
  "se995a6862d": "Režiim",
  "s018d2e08f4": "Ventilaator",
+ "s44d394a223": "Vead",
+ "@s44d394a223": {
+  "x-mt": true
+ },
+ "sa228542187": "Infot veel pole.",
+ "@sa228542187": {
+  "x-mt": true
+ },
+ "sb50466077c": "Vigu pole",
+ "@sb50466077c": {
+  "x-mt": true
+ },
+ "sdd90bda342": "OK",
+ "sb74370fc1e": "Välistemperatuur",
+ "s3ca74f3ef8": "Kompressor",
+ "@s3ca74f3ef8": {
+  "x-mt": true
+ },
+ "s6b6864481a": "Sees",
+ "s3905da83d1": "Seade on nüüd seotud sinu kontoga. Ühenda see soojuspumba lähedusse. Kui see pole veel sinu kodus Wi-Fi, siis liitu võrguga {p0} telefoni või arvutiga (parool on seadistuskood sildil) ja vali avaneval leheküljel oma koduvõrk. Wi-Fi üksikasju saab anda ka jaotises Advanced › Wi-Fi seadistus.",
+ "@s3905da83d1": {
+  "x-mt": true
+ },
+ "sc9ea726e1a": "Ruum:",
+ "@sc9ea726e1a": {
+  "x-mt": true
+ },
+ "s6585f37293": "Ruum: {p0} °C",
+ "@s6585f37293": {
+  "x-mt": true
+ },
+ "s8d04ccf004": "Jahuti",
+ "@s8d04ccf004": {
+  "x-mt": true
+ },
+ "s243d29a2ef": "Soojem",
+ "@s243d29a2ef": {
+  "x-mt": true
+ },
  "sf4caddf894": "Täpsemalt",
  "safc7f1325c": "Soojuspumba kaubamärk",
  "s303e36247f": "Õõtsumine",
  "s59d55f8882": "Nimeta ümber",
+ "sd111b08663": "Wi-Fi seadistamine",
+ "@sd111b08663": {
+  "x-mt": true
+ },
+ "see7d48750e": "Ühendage seadmevõrk {p0} esimesena",
+ "@see7d48750e": {
+  "x-mt": true
+ },
+ "sa57db79096": "Püsivara uuendamine",
+ "@sa57db79096": {
+  "x-mt": true
+ },
+ "s79e36d7ab7": "Versioon {p0}",
+ "@s79e36d7ab7": {
+  "x-mt": true
+ },
+ "s820b5e9e19": "Seade tõmbab uusima versiooni, kui see on olemas.",
+ "@s820b5e9e19": {
+  "x-mt": true
+ },
+ "sfb63ff31ad": "Võta staatus kohe",
+ "@sfb63ff31ad": {
+  "x-mt": true
+ },
+ "s2f840fc20a": "Vabastage seade",
+ "@s2f840fc20a": {
+  "x-mt": true
+ },
+ "s09764513bf": "Nt enne müüki: seade on teie kontolt lahti ühendatud.",
+ "@s09764513bf": {
+  "x-mt": true
+ },
  "s162a85c6ef": "Salvesta",
+ "seffec7167d": "Nime salvestamine nurjus.",
+ "@seffec7167d": {
+  "x-mt": true
+ },
+ "s8fc9c181fd": "Vabastage seade?",
+ "@s8fc9c181fd": {
+  "x-mt": true
+ },
+ "s55a979781a": "Seade on sinu kontolt ühenduseta ja sa ei saa seda enam juhtida. Vana pealdisekood lakkab töötamast, saad uue ühekordse koodi, mida uuele omanikule anda. Seadme lähtestamine seda ei vabasta.",
+ "@s55a979781a": {
+  "x-mt": true
+ },
+ "s8082b16e73": "Vabasta",
+ "@s8082b16e73": {
+  "x-mt": true
+ },
+ "s3e4a4495f2": "Vabastamine ebaõnnestus, proovi uuesti.",
+ "@s3e4a4495f2": {
+  "x-mt": true
+ },
+ "s400e748403": "Vabanenud seade",
+ "@s400e748403": {
+  "x-mt": true
+ },
+ "sc05e7ac739": "Uue omaniku uus nõudekood (näidatud alles nüüd):",
+ "@sc05e7ac739": {
+  "x-mt": true
+ },
  "sd6f41faa1d": "Kopeeri",
+ "s568b160a01": "Teatised sellele brauserile",
+ "@s568b160a01": {
+  "x-mt": true
+ },
+ "s69231e4005": "Vigadest ja kaotatud ühendusest. iPhone'' is lisa esmalt Molaplan koduekraanile.",
+ "@s69231e4005": {
+  "x-mt": true
+ },
  "s8613961a5a": "Teated",
  "@s8613961a5a": {
+  "x-mt": true
+ },
+ "s77e3dc102b": "Salvestatud. Seade liitub nüüd sinu koduvõrguga – mine tagasi oma võrku.",
+ "@s77e3dc102b": {
+  "x-mt": true
+ },
+ "sb3daa4f578": "Seadistuskood oli vale.",
+ "@sb3daa4f578": {
+  "x-mt": true
+ },
+ "sbb942ac00a": "Seadmeni jõudmine nurjus. Liitu kõigepealt võrguga {p0}.",
+ "@sbb942ac00a": {
+  "x-mt": true
+ },
+ "sc566b4b681": "Seade ei aktsepteerinud detaile.",
+ "@sc566b4b681": {
+  "x-mt": true
+ },
+ "sc51ce9ac20": "Hoidke seadme nuppu 3 sekundit, kui oma võrku {p0} ei ole näha. Ühenda see ja määra üksikasjad.",
+ "@sc51ce9ac20": {
+  "x-mt": true
+ },
+ "sb81a531db7": "Seadistuskood (märgis)",
+ "@sb81a531db7": {
+  "x-mt": true
+ },
+ "s2413b1cdfb": "Kodu Wi-Fi nimi",
+ "@s2413b1cdfb": {
   "x-mt": true
  },
  "s9f9c574cf9": "Wi-Fi parool",
@@ -970,6 +1161,10 @@
   "x-mt": true
  },
  "s1e593aeca2": "Sulge",
+ "s7edbc8741c": "Saada seadmesse",
+ "@s7edbc8741c": {
+  "x-mt": true
+ },
  "sc51b1e0dc0": "Mida sa lisada tahad?",
  "@sc51b1e0dc0": {
   "x-mt": true
@@ -5579,7 +5774,6 @@
  "@sf05bf9c751": {
   "x-mt": true
  },
- "sb74370fc1e": "Välistemperatuur",
  "s585b4c519f": "Tume/valgus",
  "@s585b4c519f": {
   "x-mt": true
@@ -6408,6 +6602,14 @@
  "s5f8284b98f": "Tee sellest seadmest kodusild",
  "s6a95f7843b": "See seade jääb koju, alati sisse (laadija + Wi-Fi) ja edastab teie seadmetele kaugkäske.",
  "@s6a95f7843b": {
+  "x-mt": true
+ },
+ "s9dc8e17249": "Ostetud Molaplan seade",
+ "@s9dc8e17249": {
+  "x-mt": true
+ },
+ "sfa3f89559b": "Valmisprogrammeeritud seade, nt soojuspumba kontroller. linkige see oma kontole sildikoodiga – töötab ka kodust eemal.",
+ "@sfa3f89559b": {
   "x-mt": true
  },
  "sa949a952bf": "Kodusilla lisamine (Molaplan Bridge seade)",
@@ -9685,9 +9887,153 @@
  "@sd42e5dc462": {
   "x-mt": true
  },
+ "safe524ce9e": "Liiga palju muutusi - oodake üks hetk.",
+ "@safe524ce9e": {
+  "x-mt": true
+ },
+ "s4a198253bb": "Seade on võrgust väljas, muutus ei jõudnud kohale.",
+ "@s4a198253bb": {
+  "x-mt": true
+ },
+ "s1b25eaf164": "Valige soojuspumba kaubamärk Advanced alt.",
+ "@s1b25eaf164": {
+  "x-mt": true
+ },
+ "s1cc38dc53e": "Seade ei võtnud muudatust vastu: {p0}",
+ "@s1cc38dc53e": {
+  "x-mt": true
+ },
+ "sfb55b4ba61": "Koodi ei tuvastatud. Kontrolli nõudekoodi seadme sildil (10 märki, nt ABCD- EFGH- 23).",
+ "@sfb55b4ba61": {
+  "x-mt": true
+ },
+ "s9fa0c19c3e": "See seade on juba seotud teise kontoga. Eelmine omanik peab selle esmalt Molaplanis välja andma.",
+ "@s9fa0c19c3e": {
+  "x-mt": true
+ },
+ "s71ee5516cd": "Liiga palju katseid, oota 15 minutit ja proovi uuesti.",
+ "@s71ee5516cd": {
+  "x-mt": true
+ },
+ "s6132710570": "Logige kõigepealt sisse oma Molaplani kontole.",
+ "@s6132710570": {
+  "x-mt": true
+ },
+ "sf9c51eb58e": "Ühendus puudub. Kontrolli internetiühendust.",
+ "@sf9c51eb58e": {
+  "x-mt": true
+ },
+ "s7d5cb4f975": "Teenistus ei vastanud, proovin varsti uuesti.",
+ "@s7d5cb4f975": {
+  "x-mt": true
+ },
+ "s995ad0c742": "Mitsubishi Heavy (SRK/ZS, 152-bitine)",
+ "@s995ad0c742": {
+  "x-mt": true
+ },
+ "s9187ca8f85": "Mitsubishi Heavy (88- bitine)",
+ "@s9187ca8f85": {
+  "x-mt": true
+ },
+ "sd4f6b4e165": "Mitsubishi Electric",
+ "@sd4f6b4e165": {
+  "x-mt": true
+ },
+ "sf54005ea60": "Daikin",
+ "@sf54005ea60": {
+  "x-mt": true
+ },
+ "s7eb3a57b05": "Panasonic",
+ "@s7eb3a57b05": {
+  "x-mt": true
+ },
+ "sd38c0133f3": "Toshiba",
+ "@sd38c0133f3": {
+  "x-mt": true
+ },
+ "s790ae6bbb6": "Fujitsu",
+ "@s790ae6bbb6": {
+  "x-mt": true
+ },
  "s4c74fef3ee": "LG",
+ "s144b5da425": "Samsung",
+ "@s144b5da425": {
+  "x-mt": true
+ },
+ "s3c51301e0c": "Gree",
+ "@s3c51301e0c": {
+  "x-mt": true
+ },
+ "s547cdad40f": "Hitachi",
+ "@s547cdad40f": {
+  "x-mt": true
+ },
+ "s0c096edcfb": "Midea",
+ "@s0c096edcfb": {
+  "x-mt": true
+ },
+ "sec6cb20706": "Carrier",
+ "@sec6cb20706": {
+  "x-mt": true
+ },
+ "sfa99bb2871": "Electra",
+ "@sfa99bb2871": {
+  "x-mt": true
+ },
+ "sde688397c3": "Haier",
+ "@sde688397c3": {
+  "x-mt": true
+ },
+ "sd74157038b": "Sharp",
+ "@sd74157038b": {
+  "x-mt": true
+ },
  "s9a1c9036fa": "Ventilaator",
  "s43c9b88580": "Auto",
+ "s05b591248a": "Vaikseim",
+ "@s05b591248a": {
+  "x-mt": true
+ },
+ "s32a08cf39a": "Kõrgeim",
+ "@s32a08cf39a": {
+  "x-mt": true
+ },
+ "s8641876508": "Wi-Fi-ühendus puudub",
+ "@s8641876508": {
+  "x-mt": true
+ },
+ "s3aab9fccd9": "Ühendus Molaplani teenusega puudub",
+ "@s3aab9fccd9": {
+  "x-mt": true
+ },
+ "s7000ea5410": "Temperatuuriandur ei vasta",
+ "@s7000ea5410": {
+  "x-mt": true
+ },
+ "sf89bae46f1": "Soojuspumba kaubamärki ei valitud (täiustatud)",
+ "@sf89bae46f1": {
+  "x-mt": true
+ },
+ "s4e866c27fb": "Käsk ei jõudnud soojuspumbani",
+ "@s4e866c27fb": {
+  "x-mt": true
+ },
+ "s1a958e60a2": "Toatemperatuur alla külmumispiiri",
+ "@s1a958e60a2": {
+  "x-mt": true
+ },
+ "se63f724268": "Toatemperatuur ebatavaliselt kõrge",
+ "@se63f724268": {
+  "x-mt": true
+ },
+ "s761eada289": "Seadme kella ei ole seadistatud",
+ "@s761eada289": {
+  "x-mt": true
+ },
+ "s3582892646": "Viga: {p0}",
+ "@s3582892646": {
+  "x-mt": true
+ },
  "s8f2ee89c28": "Andmed puuduvad",
  "sa2029e688b": "Ava Molaplan seadmes, kus paan on nähtaval",
  "sfdaa9523b0": "min vana",
@@ -13838,10 +14184,6 @@
  "@s23bbe9b4ed": {
   "x-mt": true
  },
- "s3ca74f3ef8": "Kompressor",
- "@s3ca74f3ef8": {
-  "x-mt": true
- },
  "s79f91561d9": "Põleti modulatsioon",
  "@s79f91561d9": {
   "x-mt": true
@@ -15246,344 +15588,84 @@
  "@s93cc7b53b6": {
   "x-mt": true
  },
- "se4efcc7301": "Ostsin Molaplani seadmed",
- "@se4efcc7301": {
+ "s98ad460285": "Kood {p0}",
+ "@s98ad460285": {
   "x-mt": true
  },
- "sb350fd6662": "Ostetud seade on seotud sinu Molaplani kontoga, nii et saad seda juhtida ka kodust eemal. Logi sisse või loo esmalt konto.",
- "@sb350fd6662": {
+ "s5227bb4936": "Siseruumide üksuse link",
+ "@s5227bb4936": {
   "x-mt": true
  },
- "sce30c8a88f": "Sa pole veel Molaplani seadmeid ostnud. Lisa üks nõudekoodiga seadme sildile.",
- "@sce30c8a88f": {
+ "se46f75322f": "Vastust pole",
+ "@se46f75322f": {
   "x-mt": true
  },
- "s944a583328": "Soojuspumba regulaator · {p0}",
- "@s944a583328": {
+ "s98dc1e70b1": "Jooksmine",
+ "@s98dc1e70b1": {
   "x-mt": true
  },
- "sbaaca91a89": "Lisa ostetud seade",
- "@sbaaca91a89": {
+ "sf9f886eba3": "Jah",
+ "@sf9f886eba3": {
   "x-mt": true
  },
- "sc28c64eaa6": "Nõudekood asub seadme pealdisel ja kastil. See toimib ühe korra: seade on selle kontoga seotud ja keegi teine ei saa seda pärast seda kontrollida.",
- "@sc28c64eaa6": {
+ "sb96fdd03c3": "Ei",
+ "@sb96fdd03c3": {
   "x-mt": true
  },
- "s5231cfa4a2": "Logige sisse oma Molaplani kontole või looge see kõigepealt.",
- "@s5231cfa4a2": {
+ "s08ae8cc6b6": "Sulatamine",
+ "@s08ae8cc6b6": {
   "x-mt": true
  },
- "s3253999bd8": "Sildi QR koodi skaneerimine",
- "@s3253999bd8": {
+ "s41ae1438a9": "Veakood",
+ "@s41ae1438a9": {
   "x-mt": true
  },
- "sf15cc9323e": "Nõude kood",
- "@sf15cc9323e": {
+ "s1befe73b7d": "Siseseade",
+ "@s1befe73b7d": {
   "x-mt": true
  },
- "sbd6a7d3a08": "Nt elutuba",
- "@sbd6a7d3a08": {
+ "s3f9c8c0c36": "Seadme variant",
+ "@s3f9c8c0c36": {
   "x-mt": true
  },
- "sb0844cd720": "Ühenda seade minu kontoga",
- "@sb0844cd720": {
+ "sc2ff18437a": "Siseseadme pistik (kaubamärk)",
+ "@sc2ff18437a": {
   "x-mt": true
  },
- "scdd4bbb47e": "Kaamera suunamine sildi QR-koodi juurde",
- "@scdd4bbb47e": {
+ "sfa00975688": "Mitsubishi Electric (CN105)",
+ "@sfa00975688": {
   "x-mt": true
  },
- "se5321557e3": "Kaamera kasutamine nurjus. Kirjuta selle asemel kood.",
- "@se5321557e3": {
+ "s13469e0642": "Panasonic (CN-CNT)",
+ "@s13469e0642": {
   "x-mt": true
  },
- "sa18019dd7f": "Uuendatud {p0}",
- "@sa18019dd7f": {
+ "s46f53898da": "Mitsubishi Heavy (CNS)",
+ "@s46f53898da": {
   "x-mt": true
  },
- "s44d394a223": "Vead",
- "@s44d394a223": {
+ "sb18d18cb4a": "Midea ja rinnakkaismerkit (USB)",
+ "@sb18d18cb4a": {
   "x-mt": true
  },
- "sa228542187": "Infot veel pole.",
- "@sa228542187": {
+ "s7856b6f817": "Daikin (S21)",
+ "@s7856b6f817": {
   "x-mt": true
  },
- "sb50466077c": "Vigu pole",
- "@sb50466077c": {
+ "sf3b111faf7": "Toshiba (CN22)",
+ "@sf3b111faf7": {
   "x-mt": true
  },
- "s3905da83d1": "Seade on nüüd seotud sinu kontoga. Ühenda see soojuspumba lähedusse. Kui see pole veel sinu kodus Wi-Fi, siis liitu võrguga {p0} telefoni või arvutiga (parool on seadistuskood sildil) ja vali avaneval leheküljel oma koduvõrk. Wi-Fi üksikasju saab anda ka jaotises Advanced › Wi-Fi seadistus.",
- "@s3905da83d1": {
+ "sd671a35a71": "Gree / Sinclair",
+ "@sd671a35a71": {
   "x-mt": true
  },
- "sc9ea726e1a": "Ruum:",
- "@sc9ea726e1a": {
+ "s1f7ede5ecf": "Siseseadmega ei ole ühendust (kontrollige juhtmestikku ja kaubamärki)",
+ "@s1f7ede5ecf": {
   "x-mt": true
  },
- "s6585f37293": "Ruum: {p0} °C",
- "@s6585f37293": {
-  "x-mt": true
- },
- "s8d04ccf004": "Jahuti",
- "@s8d04ccf004": {
-  "x-mt": true
- },
- "s243d29a2ef": "Soojem",
- "@s243d29a2ef": {
-  "x-mt": true
- },
- "sd111b08663": "Wi-Fi seadistamine",
- "@sd111b08663": {
-  "x-mt": true
- },
- "see7d48750e": "Ühendage seadmevõrk {p0} esimesena",
- "@see7d48750e": {
-  "x-mt": true
- },
- "sa57db79096": "Püsivara uuendamine",
- "@sa57db79096": {
-  "x-mt": true
- },
- "s79e36d7ab7": "Versioon {p0}",
- "@s79e36d7ab7": {
-  "x-mt": true
- },
- "s820b5e9e19": "Seade tõmbab uusima versiooni, kui see on olemas.",
- "@s820b5e9e19": {
-  "x-mt": true
- },
- "sfb63ff31ad": "Võta staatus kohe",
- "@sfb63ff31ad": {
-  "x-mt": true
- },
- "s2f840fc20a": "Vabastage seade",
- "@s2f840fc20a": {
-  "x-mt": true
- },
- "s09764513bf": "Nt enne müüki: seade on teie kontolt lahti ühendatud.",
- "@s09764513bf": {
-  "x-mt": true
- },
- "seffec7167d": "Nime salvestamine nurjus.",
- "@seffec7167d": {
-  "x-mt": true
- },
- "s8fc9c181fd": "Vabastage seade?",
- "@s8fc9c181fd": {
-  "x-mt": true
- },
- "s55a979781a": "Seade on sinu kontolt ühenduseta ja sa ei saa seda enam juhtida. Vana pealdisekood lakkab töötamast, saad uue ühekordse koodi, mida uuele omanikule anda. Seadme lähtestamine seda ei vabasta.",
- "@s55a979781a": {
-  "x-mt": true
- },
- "s8082b16e73": "Vabasta",
- "@s8082b16e73": {
-  "x-mt": true
- },
- "s3e4a4495f2": "Vabastamine ebaõnnestus, proovi uuesti.",
- "@s3e4a4495f2": {
-  "x-mt": true
- },
- "s400e748403": "Vabanenud seade",
- "@s400e748403": {
-  "x-mt": true
- },
- "sc05e7ac739": "Uue omaniku uus nõudekood (näidatud alles nüüd):",
- "@sc05e7ac739": {
-  "x-mt": true
- },
- "s568b160a01": "Teatised sellele brauserile",
- "@s568b160a01": {
-  "x-mt": true
- },
- "s69231e4005": "Vigadest ja kaotatud ühendusest. iPhone'' is lisa esmalt Molaplan koduekraanile.",
- "@s69231e4005": {
-  "x-mt": true
- },
- "s77e3dc102b": "Salvestatud. Seade liitub nüüd sinu koduvõrguga – mine tagasi oma võrku.",
- "@s77e3dc102b": {
-  "x-mt": true
- },
- "sb3daa4f578": "Seadistuskood oli vale.",
- "@sb3daa4f578": {
-  "x-mt": true
- },
- "sbb942ac00a": "Seadmeni jõudmine nurjus. Liitu kõigepealt võrguga {p0}.",
- "@sbb942ac00a": {
-  "x-mt": true
- },
- "sc566b4b681": "Seade ei aktsepteerinud detaile.",
- "@sc566b4b681": {
-  "x-mt": true
- },
- "sc51ce9ac20": "Hoidke seadme nuppu 3 sekundit, kui oma võrku {p0} ei ole näha. Ühenda see ja määra üksikasjad.",
- "@sc51ce9ac20": {
-  "x-mt": true
- },
- "sb81a531db7": "Seadistuskood (märgis)",
- "@sb81a531db7": {
-  "x-mt": true
- },
- "s2413b1cdfb": "Kodu Wi-Fi nimi",
- "@s2413b1cdfb": {
-  "x-mt": true
- },
- "s7edbc8741c": "Saada seadmesse",
- "@s7edbc8741c": {
-  "x-mt": true
- },
- "s9dc8e17249": "Ostetud Molaplan seade",
- "@s9dc8e17249": {
-  "x-mt": true
- },
- "sfa3f89559b": "Valmisprogrammeeritud seade, nt soojuspumba kontroller. linkige see oma kontole sildikoodiga – töötab ka kodust eemal.",
- "@sfa3f89559b": {
-  "x-mt": true
- },
- "safe524ce9e": "Liiga palju muutusi - oodake üks hetk.",
- "@safe524ce9e": {
-  "x-mt": true
- },
- "s4a198253bb": "Seade on võrgust väljas, muutus ei jõudnud kohale.",
- "@s4a198253bb": {
-  "x-mt": true
- },
- "s1b25eaf164": "Valige soojuspumba kaubamärk Advanced alt.",
- "@s1b25eaf164": {
-  "x-mt": true
- },
- "s1cc38dc53e": "Seade ei võtnud muudatust vastu: {p0}",
- "@s1cc38dc53e": {
-  "x-mt": true
- },
- "sfb55b4ba61": "Koodi ei tuvastatud. Kontrolli nõudekoodi seadme sildil (10 märki, nt ABCD- EFGH- 23).",
- "@sfb55b4ba61": {
-  "x-mt": true
- },
- "s9fa0c19c3e": "See seade on juba seotud teise kontoga. Eelmine omanik peab selle esmalt Molaplanis välja andma.",
- "@s9fa0c19c3e": {
-  "x-mt": true
- },
- "s71ee5516cd": "Liiga palju katseid, oota 15 minutit ja proovi uuesti.",
- "@s71ee5516cd": {
-  "x-mt": true
- },
- "s6132710570": "Logige kõigepealt sisse oma Molaplani kontole.",
- "@s6132710570": {
-  "x-mt": true
- },
- "sf9c51eb58e": "Ühendus puudub. Kontrolli internetiühendust.",
- "@sf9c51eb58e": {
-  "x-mt": true
- },
- "s7d5cb4f975": "Teenistus ei vastanud, proovin varsti uuesti.",
- "@s7d5cb4f975": {
-  "x-mt": true
- },
- "s995ad0c742": "Mitsubishi Heavy (SRK/ZS, 152-bitine)",
- "@s995ad0c742": {
-  "x-mt": true
- },
- "s9187ca8f85": "Mitsubishi Heavy (88- bitine)",
- "@s9187ca8f85": {
-  "x-mt": true
- },
- "sd4f6b4e165": "Mitsubishi Electric",
- "@sd4f6b4e165": {
-  "x-mt": true
- },
- "sf54005ea60": "Daikin",
- "@sf54005ea60": {
-  "x-mt": true
- },
- "s7eb3a57b05": "Panasonic",
- "@s7eb3a57b05": {
-  "x-mt": true
- },
- "sd38c0133f3": "Toshiba",
- "@sd38c0133f3": {
-  "x-mt": true
- },
- "s790ae6bbb6": "Fujitsu",
- "@s790ae6bbb6": {
-  "x-mt": true
- },
- "s144b5da425": "Samsung",
- "@s144b5da425": {
-  "x-mt": true
- },
- "s3c51301e0c": "Gree",
- "@s3c51301e0c": {
-  "x-mt": true
- },
- "s547cdad40f": "Hitachi",
- "@s547cdad40f": {
-  "x-mt": true
- },
- "s0c096edcfb": "Midea",
- "@s0c096edcfb": {
-  "x-mt": true
- },
- "sec6cb20706": "Carrier",
- "@sec6cb20706": {
-  "x-mt": true
- },
- "sfa99bb2871": "Electra",
- "@sfa99bb2871": {
-  "x-mt": true
- },
- "sde688397c3": "Haier",
- "@sde688397c3": {
-  "x-mt": true
- },
- "sd74157038b": "Sharp",
- "@sd74157038b": {
-  "x-mt": true
- },
- "s05b591248a": "Vaikseim",
- "@s05b591248a": {
-  "x-mt": true
- },
- "s32a08cf39a": "Kõrgeim",
- "@s32a08cf39a": {
-  "x-mt": true
- },
- "s8641876508": "Wi-Fi-ühendus puudub",
- "@s8641876508": {
-  "x-mt": true
- },
- "s3aab9fccd9": "Ühendus Molaplani teenusega puudub",
- "@s3aab9fccd9": {
-  "x-mt": true
- },
- "s7000ea5410": "Temperatuuriandur ei vasta",
- "@s7000ea5410": {
-  "x-mt": true
- },
- "sf89bae46f1": "Soojuspumba kaubamärki ei valitud (täiustatud)",
- "@sf89bae46f1": {
-  "x-mt": true
- },
- "s4e866c27fb": "Käsk ei jõudnud soojuspumbani",
- "@s4e866c27fb": {
-  "x-mt": true
- },
- "s1a958e60a2": "Toatemperatuur alla külmumispiiri",
- "@s1a958e60a2": {
-  "x-mt": true
- },
- "se63f724268": "Toatemperatuur ebatavaliselt kõrge",
- "@se63f724268": {
-  "x-mt": true
- },
- "s761eada289": "Seadme kella ei ole seadistatud",
- "@s761eada289": {
-  "x-mt": true
- },
- "s3582892646": "Viga: {p0}",
- "@s3582892646": {
+ "s745679c260": "Siseseade teatab veakoodist",
+ "@s745679c260": {
   "x-mt": true
  }
 }

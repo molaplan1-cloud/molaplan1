@@ -70,6 +70,7 @@ void requestStatus() { statusRequested = true; }
 static void saveThermo() {
   JsonDocument d;
   thermo.st.toJson(d["st"].to<JsonObject>());
+  d["variant"] = thermo.variant;
   d["brand"] = thermo.brand;
   d["model"] = thermo.model;
   std::string s;
@@ -77,12 +78,21 @@ static void saveThermo() {
   save("thermo", s);
 }
 static void loadThermo() {
+  // Factory defaults (MPPROV variant / brand) – they also come back after a factory reset.
+  thermo.variant = ident.variant.empty() ? "ir" : ident.variant;
+  thermo.brand = ident.brand;
   JsonDocument d;
   if (deserializeJson(d, load("thermo"))) return;
   thermo.st.fromJson(d["st"].as<JsonObjectConst>());
-  thermo.brand = d["brand"] | "";
+  std::string v = d["variant"] | "";
+  if (ilp::validVariant(v)) thermo.variant = v;
+  if (!d["brand"].isNull()) thermo.brand = d["brand"] | "";
   thermo.model = d["model"] | "";
 }
+
+static hpw::State unit;
+static bool unitLink = false;
+static uint32_t wiredSetAt = 0;  // the unit's echo of an older state is ignored for a moment after a change
 
 static ilp::Snapshot snapshot() {
   ilp::Inputs in;
@@ -96,19 +106,36 @@ static ilp::Snapshot snapshot() {
   in.irConfigured = !thermo.brand.empty();
   in.irOk = irOk();
   in.clockSet = clockSet();
+  in.wired = thermo.wired();
+  if (in.wired) {
+    in.irConfigured = in.irConfigured && wiredActive();
+    if (wiredSnapshot(unit, unitLink)) {
+      if (!wiredSetAt || millis() - wiredSetAt > 6000) ilp::adoptUnit(unit, thermo);
+    }
+    else unit = hpw::State(), unitLink = false;
+    in.hpLink = unitLink;
+    in.hpLinkExpected = wiredLinkExpected();
+    in.hpError = unit.error;
+    if (!(in.sensorPresent && in.sensorOk) || isnan(in.room)) in.room = unitLink ? unit.room : NAN;  // the unit's sensor
+  }
   ilp::Snapshot s;
   s.power = thermo.st.power;
   s.mode = thermo.st.mode;
   s.fan = thermo.st.fan;
+  s.vane = thermo.st.vane;
   s.setpoint = thermo.st.temp;
   s.room = in.room;
+  s.outdoor = unit.outdoor;
+  s.compressorHz = unit.compressorHz;
+  s.hpError = unit.error;
   s.faults = ilp::evalFaults(in);
   return s;
 }
 
 void statusNow(JsonObject out) {
   ilp::Snapshot s = snapshot();
-  ilp::statusJson(out, thermo, s, MP_FW_VERSION, WiFi.status() == WL_CONNECTED ? WiFi.RSSI() : 0, nowMs());
+  ilp::statusJson(out, thermo, s, MP_FW_VERSION, WiFi.status() == WL_CONNECTED ? WiFi.RSSI() : 0, nowMs(),
+                  thermo.wired() ? &unit : nullptr, unitLink);
 }
 
 void handleCommand(JsonObjectConst cmd, JsonObject res, bool local) {
@@ -135,7 +162,9 @@ void handleCommand(JsonObjectConst cmd, JsonObject res, bool local) {
       return;
     }
     saveThermo();
-    if (!irSend(err)) {
+    if (thermo.wired()) wiredSetAt = millis() | 1;
+    bool sent = thermo.wired() ? wiredSet(ilp::wiredCmd(cmd, thermo), err) : irSend(err);
+    if (!sent) {
       res["ok"] = false;
       res["error"] = err;
     } else {
@@ -148,9 +177,15 @@ void handleCommand(JsonObjectConst cmd, JsonObject res, bool local) {
       res["error"] = err;
       return;
     }
+    if (!cmd["pins"].isNull() && !wiredPinsSet(cmd["pins"].as<JsonObjectConst>(), err)) {
+      res["ok"] = false;
+      res["error"] = err;
+      return;
+    }
     std::string b = cmd["board"] | "";
     if (!b.empty()) save("board", b);
     saveThermo();
+    wiredBegin();  // starts / stops / switches the wired driver
     res["ok"] = true;
     requestStatus();
   } else if (c == "ota") {
@@ -174,7 +209,8 @@ static void publishLoop() {
   if (!changes.shouldPublish(s, now, statusRequested)) return;
   statusRequested = false;
   JsonDocument d;
-  ilp::statusJson(d.to<JsonObject>(), thermo, s, MP_FW_VERSION, WiFi.RSSI(), nowMs());
+  ilp::statusJson(d.to<JsonObject>(), thermo, s, MP_FW_VERSION, WiFi.RSSI(), nowMs(), thermo.wired() ? &unit : nullptr,
+                  unitLink);
   std::string js;
   serializeJson(d, js);
   mqttPublishState(js);
@@ -242,6 +278,8 @@ static void serialLoop() {
       d["id"] = ident.id;
       d["fw"] = MP_FW_VERSION;
       d["provisioned"] = provisioned();
+      d["variant"] = thermo.variant;
+      d["brand"] = thermo.brand;
       d["ap"] = provisioned() ? ilp::apSsid(ident.id) : "";
       std::string s;
       serializeJson(d, s);
@@ -285,6 +323,7 @@ void setup() {
   hwBegin();
   netBegin();
   webBegin();
+  wiredBegin();
   if (!wifiConfigured()) apStart(0);  // first boot: setup network until Wi-Fi is given
 }
 
@@ -294,6 +333,7 @@ void loop() {
   if (provisioned()) {
     buttonLoop();
     hwLoop();
+    wiredLoop();
     netLoop();
     webLoop();
     publishLoop();

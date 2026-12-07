@@ -36,6 +36,16 @@ double roomTemp();
 bool irSend(std::string& err);   // sends thermo.st with thermo.brand
 bool irOk();
 
+// ------------------------------------------------------------------ wired.cpp (variant B: indoor unit connector)
+void wiredBegin();  // (re)starts the driver for thermo.brand when thermo.variant == "wired"
+void wiredStop();
+void wiredLoop();
+bool wiredActive();
+bool wiredSnapshot(hpw::State& st, bool& link);
+bool wiredLinkExpected();
+bool wiredSet(const hpw::Cmd& c, std::string& err);
+bool wiredPinsSet(JsonObjectConst pins, std::string& err);
+
 // ------------------------------------------------------------------ net.cpp (Wi-Fi, SNTP, MQTT over WSS)
 bool wifiConfigured();
 void wifiSave(const std::string& ssid, const std::string& pass);

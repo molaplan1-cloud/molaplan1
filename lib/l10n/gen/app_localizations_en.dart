@@ -1089,6 +1089,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sb50466077c => 'No faults';
 
   @override
+  String s98ad460285(String p0) {
+    return 'Code $p0';
+  }
+
+  @override
+  String get s5227bb4936 => 'Indoor unit link';
+
+  @override
+  String get sdd90bda342 => 'OK';
+
+  @override
+  String get se46f75322f => 'No answer';
+
+  @override
+  String get sb74370fc1e => 'Outdoor temperature';
+
+  @override
+  String get s3ca74f3ef8 => 'Compressor';
+
+  @override
+  String get s98dc1e70b1 => 'Running';
+
+  @override
+  String get sf9f886eba3 => 'Yes';
+
+  @override
+  String get sb96fdd03c3 => 'No';
+
+  @override
+  String get s08ae8cc6b6 => 'Defrost';
+
+  @override
+  String get s6b6864481a => 'On';
+
+  @override
+  String get s41ae1438a9 => 'Fault code';
+
+  @override
+  String get s1befe73b7d => 'Indoor unit';
+
+  @override
   String s3905da83d1(String p0) {
     return 'The device is now linked to your account. Plug it in near the heat pump. If it is not on your home Wi-Fi yet, join the network $p0 with your phone or computer (the password is the setup code on the label) and choose your home network on the page that opens. You can also give the Wi-Fi details under Advanced › Wi-Fi setup.';
   }
@@ -1109,6 +1150,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sf4caddf894 => 'Advanced';
+
+  @override
+  String get s3f9c8c0c36 => 'Device variant';
+
+  @override
+  String get sc2ff18437a => 'Indoor unit connector (brand)';
 
   @override
   String get safc7f1325c => 'Heat pump brand';
@@ -6514,9 +6561,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sf05bf9c751 => 'Device state / value';
 
   @override
-  String get sb74370fc1e => 'Outdoor temperature';
-
-  @override
   String get s585b4c519f => 'Dark / light';
 
   @override
@@ -11133,6 +11177,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sd74157038b => 'Sharp';
 
   @override
+  String get sfa00975688 => 'Mitsubishi Electric (CN105)';
+
+  @override
+  String get s13469e0642 => 'Panasonic (CN-CNT)';
+
+  @override
+  String get s46f53898da => 'Mitsubishi Heavy (CNS)';
+
+  @override
+  String get sb18d18cb4a => 'Midea ja rinnakkaismerkit (USB)';
+
+  @override
+  String get s7856b6f817 => 'Daikin (S21)';
+
+  @override
+  String get sf3b111faf7 => 'Toshiba (CN22)';
+
+  @override
+  String get sd671a35a71 => 'Gree / Sinclair';
+
+  @override
   String get s9a1c9036fa => 'Fan';
 
   @override
@@ -11158,6 +11223,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s4e866c27fb => 'The command did not reach the heat pump';
+
+  @override
+  String get s1f7ede5ecf =>
+      'No connection to the indoor unit (check the wiring and brand)';
+
+  @override
+  String get s745679c260 => 'The indoor unit reports a fault code';
 
   @override
   String get s1a958e60a2 => 'Room temperature below freezing limit';
@@ -15263,9 +15335,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s23bbe9b4ed => 'Degree minutes';
-
-  @override
-  String get s3ca74f3ef8 => 'Compressor';
 
   @override
   String get s79f91561d9 => 'Burner modulation';

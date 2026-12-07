@@ -1101,6 +1101,47 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sb50466077c => 'No hay faltas';
 
   @override
+  String s98ad460285(String p0) {
+    return 'Código $p0';
+  }
+
+  @override
+  String get s5227bb4936 => 'Enlace de la unidad interior';
+
+  @override
+  String get sdd90bda342 => 'OK';
+
+  @override
+  String get se46f75322f => 'No hay respuesta';
+
+  @override
+  String get sb74370fc1e => 'Temperatura exterior';
+
+  @override
+  String get s3ca74f3ef8 => 'Compresor';
+
+  @override
+  String get s98dc1e70b1 => 'Corriendo';
+
+  @override
+  String get sf9f886eba3 => 'Sí';
+
+  @override
+  String get sb96fdd03c3 => 'No';
+
+  @override
+  String get s08ae8cc6b6 => 'Defrost';
+
+  @override
+  String get s6b6864481a => 'Encendido';
+
+  @override
+  String get s41ae1438a9 => 'Código predeterminado';
+
+  @override
+  String get s1befe73b7d => 'Unidad de interior';
+
+  @override
   String s3905da83d1(String p0) {
     return 'El dispositivo ahora está conectado a su cuenta. Enchufe cerca de la bomba de calor. Si todavía no está en su casa Wi-Fi, únase a la red $p0 con su teléfono o computadora (la contraseña es el código de configuración en la etiqueta) y elija su red de inicio en la página que se abre. También puede dar los detalles de Wi-Fi debajo de la configuración avanzada › Wi-Fi.';
   }
@@ -1121,6 +1162,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sf4caddf894 => 'Avanzado';
+
+  @override
+  String get s3f9c8c0c36 => 'Variante del dispositivo';
+
+  @override
+  String get sc2ff18437a => 'Conector de unidad interior (marca)';
 
   @override
   String get safc7f1325c => 'Marca de la bomba de calor';
@@ -6588,9 +6635,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sf05bf9c751 => 'Estado del dispositivo / valor';
 
   @override
-  String get sb74370fc1e => 'Temperatura exterior';
-
-  @override
   String get s585b4c519f => 'Oscuro / luz';
 
   @override
@@ -11252,6 +11296,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sd74157038b => 'Sharp';
 
   @override
+  String get sfa00975688 => 'Mitsubishi Electric (CN105)';
+
+  @override
+  String get s13469e0642 => 'Panasonic (CN-CNT)';
+
+  @override
+  String get s46f53898da => 'Mitsubishi Heavy (CNS)';
+
+  @override
+  String get sb18d18cb4a => 'Midea ja rinnakkaismerkit (USB)';
+
+  @override
+  String get s7856b6f817 => 'Daikin (S21)';
+
+  @override
+  String get sf3b111faf7 => 'Toshiba (CN22)';
+
+  @override
+  String get sd671a35a71 => 'Gree / Sinclair';
+
+  @override
   String get s9a1c9036fa => 'Ventilador';
 
   @override
@@ -11277,6 +11342,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get s4e866c27fb => 'El comando no llegó a la bomba de calor';
+
+  @override
+  String get s1f7ede5ecf =>
+      'No hay conexión con la unidad interior (ver el cableado y la marca)';
+
+  @override
+  String get s745679c260 => 'La unidad interior reporta un código de falla';
 
   @override
   String get s1a958e60a2 =>
@@ -15435,9 +15507,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get s23bbe9b4ed => 'Horas de carrera';
-
-  @override
-  String get s3ca74f3ef8 => 'Compresor';
 
   @override
   String get s79f91561d9 => 'Modulación de quemador';

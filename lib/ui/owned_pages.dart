@@ -412,6 +412,7 @@ class _IlpPageState extends State<IlpPage> {
             const SizedBox(height: 12),
             Text(tx(context, c.notice!.$1, c.notice!.$2), style: TextStyle(color: theme.colorScheme.error)),
           ],
+          if (s != null && s.wired) _UnitInfo(status: s),
           const SizedBox(height: 16),
           Text(tx(context, 'Vikatilanteet', 'Faults'), style: theme.textTheme.titleSmall),
           const SizedBox(height: 6),
@@ -431,11 +432,50 @@ class _IlpPageState extends State<IlpPage> {
                   key: ValueKey('ilp-fault-$f'),
                   leading: Icon(Icons.warning_amber, color: theme.colorScheme.onErrorContainer),
                   title: Text(tx(context, ilpFaultText(f).$1, ilpFaultText(f).$2)),
+                  subtitle: f == 'hp_error' && s.hpError.isNotEmpty ? Text(tx(context, 'Koodi ${s.hpError}', 'Code ${s.hpError}')) : null,
                 ),
               ),
           const SizedBox(height: 16),
           _Advanced(controller: c, device: d, onRenamed: (n) => setState(() => d = OwnedDevice(id: d.id, model: d.model, name: n, notifyTopic: d.notifyTopic, claimedAt: d.claimedAt, fw: d.fw, lastSeen: d.lastSeen))),
         ],
+      ),
+    );
+  }
+}
+
+/// Variant B: what the indoor unit itself reports (outdoor temperature, compressor, defrost, fault code).
+class _UnitInfo extends StatelessWidget {
+  const _UnitInfo({required this.status});
+  final IlpStatus status;
+  @override
+  Widget build(BuildContext context) {
+    final s = status;
+    String n(double v) => v.toStringAsFixed(1).replaceAll('.', ',');
+    final rows = <(String, String)>[
+      (tx(context, 'Yhteys sisäyksikköön', 'Indoor unit link'), s.hpLink == true ? tx(context, 'Kunnossa', 'OK') : tx(context, 'Ei vastausta', 'No answer')),
+      if (s.outdoor != null) (tx(context, 'Ulkolämpötila', 'Outdoor temperature'), '${n(s.outdoor!)} °C'),
+      if (s.compressorHz != null) (tx(context, 'Kompressori', 'Compressor'), '${n(s.compressorHz!)} Hz'),
+      if (s.running != null) (tx(context, 'Käynnissä', 'Running'), s.running! ? tx(context, 'Kyllä', 'Yes') : tx(context, 'Ei', 'No')),
+      if (s.defrost) (tx(context, 'Sulatus', 'Defrost'), tx(context, 'Käynnissä', 'On')),
+      if (s.hpError.isNotEmpty) (tx(context, 'Vikakoodi', 'Fault code'), s.hpError),
+    ];
+    return Card(
+      key: const ValueKey('ilp-unit'),
+      margin: const EdgeInsets.only(top: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tx(context, 'Sisäyksikkö', 'Indoor unit'), style: Theme.of(context).textTheme.titleSmall),
+            const SizedBox(height: 6),
+            for (final r in rows)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Row(children: [Expanded(child: Text(r.$1)), Text(r.$2)]),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -555,18 +595,34 @@ class _Advanced extends StatelessWidget {
     final c = controller;
     final s = c.status;
     final online = c.state == IlpLinkState.connected && c.deviceOnline == true;
+    final brands = s?.wired == true ? ilpWiredBrands : ilpBrands;
     return ExpansionTile(
       key: const ValueKey('ilp-advanced'),
       tilePadding: EdgeInsets.zero,
       title: Text(tx(context, 'Edistyneet', 'Advanced')),
       children: [
         DropdownButtonFormField<String>(
-          key: const ValueKey('ilp-brand'),
-          initialValue: ilpBrands.any((b) => b.$1 == s?.brand) ? s!.brand : null,
+          key: ValueKey('ilp-variant-${s?.variant ?? ''}'),
+          initialValue: s?.variant ?? 'ir',
           isExpanded: true,
-          decoration: InputDecoration(labelText: tx(context, 'Lämpöpumpun merkki', 'Heat pump brand'), border: const OutlineInputBorder()),
-          items: [for (final b in ilpBrands) DropdownMenuItem(value: b.$1, child: Text(b.$2))],
-          onChanged: online ? (v) => v == null ? null : c.setBrand(v) : null,
+          decoration: InputDecoration(labelText: tx(context, 'Laitteen versio', 'Device variant'), border: const OutlineInputBorder()),
+          items: [for (final v in ilpVariants) DropdownMenuItem(value: v.$1, child: Text(tx(context, v.$2, v.$3)))],
+          onChanged: online && s != null ? (v) => v == null || v == s.variant ? null : c.setVariant(v) : null,
+        ),
+        const SizedBox(height: 12),
+        KeyedSubtree(
+          key: ValueKey('ilp-brand-${s?.variant ?? ''}-${s?.brand ?? ''}'),
+          child: DropdownButtonFormField<String>(
+            key: const ValueKey('ilp-brand'),
+            initialValue: brands.any((b) => b.$1 == s?.brand) ? s!.brand : null,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: s?.wired == true ? tx(context, 'Sisäyksikön liitäntä (merkki)', 'Indoor unit connector (brand)') : tx(context, 'Lämpöpumpun merkki', 'Heat pump brand'),
+              border: const OutlineInputBorder(),
+            ),
+            items: [for (final b in brands) DropdownMenuItem(value: b.$1, child: Text(b.$2))],
+            onChanged: online ? (v) => v == null ? null : c.setBrand(v) : null,
+          ),
         ),
         SwitchListTile(
           title: Text(tx(context, 'Lamellien kääntö', 'Swing')),

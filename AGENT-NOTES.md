@@ -366,3 +366,17 @@ v0.20.24 (t335u–t337u, R599, R660–R664, R670–R677, R680–R687): energy fl
 - App: `lib/owned/` (api, model, MQTT link + controller, Wi-Fi setup, web push), `lib/ui/owned_pages.dart`;
   entry points Settings › "Ostetut Molaplan-laitteet" and the remote add sheet; `?claim=CODE` deep link (ClaimLaunch).
 - Docs: firmware/molaplan-ilp/docs/tehdasohje.md, kayttoonotto.md. Untested on hardware.
+
+## v0.20.77 (t383u–t385u, R807–R811) – ILP variant B (wired to the indoor unit)
+
+- Firmware: `lib/ilpcore/src/hp_wired.{h,cpp}` = driver layer (hpw::Driver; UART rx/tick, MHI spiFrame) for
+  mitsubishi_cn105, panasonic_cnt, mhi_spi, midea, daikin_s21, toshiba, gree (registry kBrands: connector, unitGives5V,
+  confidence). `src/wired.cpp` = Serial2 / MHI bit-bang task (core 1), pins rx16 tx17 sck18 mosi19 miso23 (config "pins").
+  Thermo.variant ("ir"/"wired"); identity variant/brand from MPPROV (factory defaults, survive reset).
+  Status adds vane, variant, hp{link,outdoor,compHz,running,defrost,error}; faults hp_link / hp_error.
+  Tests: `pio test -e native` (test_ilp + test_wired; CN105 frames recorded by MitsubishiCN105ESPHome).
+- Factory: provision.py `--variant ir|wired --brand <id>`; label shows the variant.
+- App: ilpVariants / ilpWiredBrands, IlpController.setVariant, _UnitInfo card (key ilp-unit).
+- Docs: firmware/molaplan-ilp/docs/johdotus.md, osaluettelo.md (Partco API: https://partco.fi/api/service/search/<q>,
+  product URLs https://www.partco.fi/tuote/<slug>; SP-Elektroniikka price from JSON-LD). RS / Kouluelektroniikka block bots.
+- Not done: ESP32-C3 build; untested on hardware.
