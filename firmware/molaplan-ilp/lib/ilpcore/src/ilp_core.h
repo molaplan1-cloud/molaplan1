@@ -1,0 +1,125 @@
+// Molaplan ILP device (sold, pre-provisioned air-source heat pump controller) – portable rules,
+// host-tested in test/test_ilp. Everything that needs the ESP32 lives in src/.
+#pragma once
+#include <ArduinoJson.h>
+#include <math.h>
+#include <stdint.h>
+#include <string.h>
+
+#include <string>
+#include <vector>
+
+#include "mp_irhvac.h"
+
+namespace ilp {
+
+// ------------------------------------------------------------------ identity (written once at the factory)
+struct Identity {
+  std::string id;         // 16 lowercase hex
+  std::string secret;     // 43 base64url chars (32 random bytes) – broker password, never shown
+  std::string setupCode;  // 8 digits printed on the label: Wi-Fi password of the setup network and local PIN
+  std::string setupHash;  // sha256 hex of setupCode – PIN checks compare hashes in constant time
+  bool valid() const;
+};
+bool validId(const std::string& s);
+bool validSecret(const std::string& s);
+bool validSetupCode(const std::string& s);  // exactly 8 digits
+/// Factory line "MPPROV {"id":…,"secret":…,"setup":"12345678"}" → identity.
+bool parseProvision(const std::string& line, Identity& out, std::string& err);
+Identity identityFromJson(const std::string& json);
+std::string identityJson(const Identity& id);
+/// "Molaplan-AB12" – the last 4 characters of the id, upper case.
+std::string apSsid(const std::string& id);
+
+// ------------------------------------------------------------------ local PIN (= setup code on the label)
+bool checkCode(const std::string& setupHash, const std::string& code);  // constant time
+/// Wrong PINs: 5 tries, then locked 60 s, doubling up to 15 min; a right PIN resets it.
+class PinGuard {
+ public:
+  bool allowed(uint32_t nowMs) const;
+  uint32_t lockedForMs(uint32_t nowMs) const;
+  void failed(uint32_t nowMs);
+  void succeeded();
+
+ private:
+  int fails_ = 0;
+  int locks_ = 0;
+  uint32_t until_ = 0;
+  bool locked_ = false;
+};
+/// "••••••78" – never log or show a PIN in clear.
+std::string maskPin(const std::string& pin);
+
+// ------------------------------------------------------------------ command cooldown
+class Cooldown {
+ public:
+  explicit Cooldown(uint32_t ms = 3000) : ms_(ms) {}
+  bool take(uint32_t nowMs);
+  uint32_t waitMs(uint32_t nowMs) const;
+
+ private:
+  uint32_t ms_;
+  uint32_t last_ = 0;
+  bool used_ = false;
+};
+
+// ------------------------------------------------------------------ faults
+struct Inputs {
+  bool wifiConfigured = false;
+  bool wifiUp = false;
+  bool cloudUp = false;
+  uint32_t cloudDownMs = 0;   // how long the broker connection has been down
+  bool sensorPresent = false;
+  bool sensorOk = false;
+  double room = NAN;
+  bool irConfigured = false;  // heat pump brand chosen (IR protocol)
+  bool irOk = true;           // last IR send succeeded
+  bool clockSet = true;
+  double frostBelow = 5;      // °C
+  double overheatAbove = 35;  // °C
+};
+/// Active fault codes: no_wifi, no_cloud, sensor, ir, hp_comm, frost, overheat, clock.
+std::vector<std::string> evalFaults(const Inputs& in);
+const char* faultTextFi(const std::string& code);
+
+// ------------------------------------------------------------------ thermostat
+extern const char* const kUserModes[5];  // heat cool dry fan auto
+struct Thermo {
+  mp::IrState st;
+  std::string brand;  // IRremoteESP8266 protocol name, e.g. "MITSUBISHI_HEAVY_152"
+  std::string model;
+};
+/// {"cmd":"set","power":true,"mode":"heat","temp":21.5,"fan":"auto","swing":false} → state.
+/// Unknown fields are ignored; any bad value rejects the whole command (nothing changes).
+bool applySet(JsonObjectConst cmd, Thermo& t, std::string& err, bool& changed);
+/// {"cmd":"config","brand":"…","model":"…"}
+bool applyConfig(JsonObjectConst cmd, Thermo& t, std::string& err);
+
+struct Snapshot {
+  bool power = false;
+  std::string mode, fan;
+  double setpoint = NAN, room = NAN;
+  std::vector<std::string> faults;
+};
+/// Publish only on a real change (power/mode/fan/setpoint/faults, room ±0.5 °C) or on request,
+/// never more often than every [minMs].
+class ChangeTracker {
+ public:
+  explicit ChangeTracker(uint32_t minMs = 5000) : min_(minMs) {}
+  bool shouldPublish(const Snapshot& s, uint32_t nowMs, bool requested = false);
+  void published(const Snapshot& s, uint32_t nowMs);
+
+ private:
+  uint32_t min_;
+  bool have_ = false;
+  Snapshot last_;
+  uint32_t at_ = 0;
+};
+
+/// Status JSON published retained on mp/<id>/state and shown by the local page.
+void statusJson(JsonObject o, const Thermo& t, const Snapshot& s, const std::string& fw, int rssi, int64_t ts);
+
+// ------------------------------------------------------------------ signed OTA (separate product key text)
+std::string otaMessageIlp(const std::string& version, uint32_t code, uint32_t size, const std::string& sha256);
+
+}  // namespace ilp

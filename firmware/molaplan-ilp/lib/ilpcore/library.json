@@ -1,0 +1,7 @@
+{
+  "name": "ilpcore",
+  "version": "1.0.0",
+  "description": "Molaplan ILP device portable rules (identity, PIN, cooldown, faults, commands, status)",
+  "build": { "flags": ["-std=gnu++17"] },
+  "dependencies": [{ "owner": "bblanchon", "name": "ArduinoJson", "version": "^7.2.1" }]
+}

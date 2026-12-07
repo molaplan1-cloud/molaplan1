@@ -60,6 +60,16 @@ jobs:
       - uses: actions/checkout@v4
       - run: bash tool/rls_test.sh
 
+  # MPL-41: device broker (MQTT over WebSocket) – ACL, codec, Web Push unit tests + wrangler-dev end to end.
+  mqtt-broker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - working-directory: mqtt-broker
+        run: npm ci && npx tsc --noEmit && npm test && npm run test:e2e
+
   shop:
     runs-on: ubuntu-latest
     steps:
@@ -165,7 +175,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.platformio
-          key: pio-${{ runner.os }}-${{ hashFiles('firmware/molaplan-bridge/platformio.ini') }}
+          key: pio-${{ runner.os }}-${{ hashFiles('firmware/molaplan-bridge/platformio.ini', 'firmware/molaplan-ilp/platformio.ini') }}
       - name: Tools (PlatformIO, host compiler + mbedTLS for the host tests)
         run: |
           sudo apt-get update
@@ -188,6 +198,20 @@ jobs:
             echo "::error::BRIDGE_OTA_SIGNING_KEY missing – a release needs the signed OTA manifest"
             exit 1
           fi
+      - name: ILP device – host tests (identity, PIN, cooldown, faults, commands)
+        working-directory: firmware/molaplan-ilp
+        run: pio test -e native
+      - name: ILP device – ESP32 image
+        working-directory: firmware/molaplan-ilp
+        run: pio run -e esp32
+      - name: ILP device – release assets (+ signed OTA manifest on tags)
+        working-directory: firmware/molaplan-ilp
+        env:
+          BRIDGE_OTA_SIGNING_KEY: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.BRIDGE_OTA_SIGNING_KEY || '' }}
+        run: |
+          ver=$(sed -n 's/^fw_version *= *//p' platformio.ini)
+          tools/make_release.sh "$ver" "https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}"
+          cp dist/* ../molaplan-bridge/dist/
       - uses: actions/upload-artifact@v4
         with:
           name: molaplan-bridge
@@ -212,7 +236,7 @@ jobs:
           cp artifacts/molaplan-windows-x64/molaplan-windows-x64.zip dist/
           cp artifacts/molaplan-bridge/* dist/
           cp artifacts/molaplan-web/molaplan-web.zip dist/
-          (cd dist && sha256sum molaplan-android-arm64.apk molaplan-android-universal.apk molaplan-windows-x64.zip molaplan-bridge-esp32*.bin molaplan-bridge-esp32.manifest.json molaplan-web.zip > SHA256SUMS)
+          (cd dist && sha256sum molaplan-android-arm64.apk molaplan-android-universal.apk molaplan-windows-x64.zip molaplan-bridge-esp32*.bin molaplan-bridge-esp32.manifest.json molaplan-ilp-esp32*.bin $(ls molaplan-ilp-esp32.manifest.json 2>/dev/null) molaplan-web.zip > SHA256SUMS)
           cat dist/SHA256SUMS
           notes="docs/release-notes/${GITHUB_REF_NAME}.md"
           if [ -f "$notes" ]; then cp "$notes" release-notes.md; else echo "Molaplan ${GITHUB_REF_NAME}" > release-notes.md; fi
@@ -226,5 +250,8 @@ jobs:
             dist/molaplan-bridge-esp32.bin
             dist/molaplan-bridge-esp32-factory.bin
             dist/molaplan-bridge-esp32.manifest.json
+            dist/molaplan-ilp-esp32.bin
+            dist/molaplan-ilp-esp32-factory.bin
+            dist/molaplan-ilp-esp32.manifest.json
             dist/molaplan-web.zip
             dist/SHA256SUMS

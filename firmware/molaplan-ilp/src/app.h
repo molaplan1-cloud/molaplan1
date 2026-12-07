@@ -1,0 +1,67 @@
+// Molaplan ILP device – ESP32 glue around lib/ilpcore (host-tested rules) and mpcore (crypto, IR state).
+#pragma once
+#include <Arduino.h>
+#include <ArduinoJson.h>
+
+#include <string>
+
+#include "ilp_core.h"
+#include "mp_device.h"
+
+namespace app {
+
+// ------------------------------------------------------------------ main.cpp
+extern ilp::Identity ident;      // empty until the factory tool has provisioned the device
+extern ilp::Thermo thermo;
+extern const mp::BoardProfile* board;
+bool provisioned();
+std::string load(const char* key);
+void save(const char* key, const std::string& value);
+void factoryReset();             // Wi-Fi + settings; the identity (and ownership) stay
+void requestRestart(uint32_t afterMs = 800);
+int64_t nowMs();
+bool clockSet();
+/// One command from the cloud (MQTT) or the local page. Fills [res] ({"ok":…}).
+void handleCommand(JsonObjectConst cmd, JsonObject res, bool local);
+/// Current status (thermostat + faults) as JSON.
+void statusNow(JsonObject out);
+void requestStatus();
+
+// ------------------------------------------------------------------ hw.cpp (IR + sensors)
+void hwBegin();
+void hwLoop();
+bool sensorPresent();
+bool sensorOk();
+double roomTemp();
+bool irSend(std::string& err);   // sends thermo.st with thermo.brand
+bool irOk();
+
+// ------------------------------------------------------------------ net.cpp (Wi-Fi, SNTP, MQTT over WSS)
+bool wifiConfigured();
+void wifiSave(const std::string& ssid, const std::string& pass);
+std::string wifiSsid();
+void netBegin();
+void netLoop();
+bool wifiUp();
+bool cloudUp();
+uint32_t cloudDownMs();
+void mqttPublishState(const std::string& json);
+void mqttPublishResp(const std::string& json);
+std::string brokerUrl();
+
+// ------------------------------------------------------------------ web.cpp (AP setup + local thermostat page)
+void webBegin();
+void webLoop();
+void apStart(uint32_t forMs);
+void apStop();
+bool apActive();
+
+// ------------------------------------------------------------------ ota.cpp
+void otaBootCheck();
+void otaMarkHealthy();
+bool otaBusy();
+bool otaStart(JsonVariantConst manifest, std::string& err, JsonObject info);
+bool otaLatest(std::string& err, JsonObject info);  // fetches the latest signed manifest
+void otaLoop();
+
+}  // namespace app

@@ -1,0 +1,308 @@
+// Molaplan ILP device: identity, settings, button, LED, commands, status publishing.
+//
+// Factory: an unprovisioned device listens on the USB serial port for one line
+//   MPPROV {"id":"<16 hex>","secret":"<43 base64url>","setup":"<8 digits>"}
+// (tool/factory/provision.py), stores it in its own NVS namespace and answers "MPPROV OK <id>".
+// "MPINFO" prints {"id","fw","provisioned"} – never the secret or the setup code.
+#include <Preferences.h>
+#include <WiFi.h>
+#include <sys/time.h>
+
+#include <deque>
+
+#include "app.h"
+
+namespace app {
+
+ilp::Identity ident;
+ilp::Thermo thermo;
+const mp::BoardProfile* board = &mp::kBoards[0];
+static uint32_t restartAt = 0;
+static mp::ButtonTracker button;
+static ilp::Cooldown cooldown(3000);
+static ilp::ChangeTracker changes(5000);
+static bool statusRequested = false;
+static Preferences prefs;
+
+bool provisioned() { return ident.valid(); }
+
+std::string load(const char* key) {
+  prefs.begin("mpilp", true);
+  String v = prefs.getString(key, "");
+  prefs.end();
+  return v.c_str();
+}
+void save(const char* key, const std::string& value) {
+  prefs.begin("mpilp", false);
+  prefs.putString(key, value.c_str());
+  prefs.end();
+}
+void factoryReset() {
+  prefs.begin("mpilp", false);
+  prefs.clear();
+  prefs.end();
+}
+static void loadIdentity() {
+  prefs.begin("mpid", true);
+  ident = ilp::identityFromJson(prefs.getString("id", "").c_str());
+  prefs.end();
+}
+static bool saveIdentity(const ilp::Identity& i) {
+  prefs.begin("mpid", false);
+  bool ok = prefs.putString("id", ilp::identityJson(i).c_str()) > 0;
+  prefs.end();
+  return ok;
+}
+
+void requestRestart(uint32_t afterMs) { restartAt = millis() + afterMs; }
+bool clockSet() {
+  struct timeval tv;
+  gettimeofday(&tv, nullptr);
+  return tv.tv_sec > 1700000000;
+}
+int64_t nowMs() {
+  struct timeval tv;
+  gettimeofday(&tv, nullptr);
+  return tv.tv_sec > 1700000000 ? (int64_t)tv.tv_sec * 1000 + tv.tv_usec / 1000 : (int64_t)millis();
+}
+void requestStatus() { statusRequested = true; }
+
+static void saveThermo() {
+  JsonDocument d;
+  thermo.st.toJson(d["st"].to<JsonObject>());
+  d["brand"] = thermo.brand;
+  d["model"] = thermo.model;
+  std::string s;
+  serializeJson(d, s);
+  save("thermo", s);
+}
+static void loadThermo() {
+  JsonDocument d;
+  if (deserializeJson(d, load("thermo"))) return;
+  thermo.st.fromJson(d["st"].as<JsonObjectConst>());
+  thermo.brand = d["brand"] | "";
+  thermo.model = d["model"] | "";
+}
+
+static ilp::Snapshot snapshot() {
+  ilp::Inputs in;
+  in.wifiConfigured = wifiConfigured();
+  in.wifiUp = wifiUp();
+  in.cloudUp = cloudUp();
+  in.cloudDownMs = cloudDownMs();
+  in.sensorPresent = sensorPresent();
+  in.sensorOk = sensorOk();
+  in.room = roomTemp();
+  in.irConfigured = !thermo.brand.empty();
+  in.irOk = irOk();
+  in.clockSet = clockSet();
+  ilp::Snapshot s;
+  s.power = thermo.st.power;
+  s.mode = thermo.st.mode;
+  s.fan = thermo.st.fan;
+  s.setpoint = thermo.st.temp;
+  s.room = in.room;
+  s.faults = ilp::evalFaults(in);
+  return s;
+}
+
+void statusNow(JsonObject out) {
+  ilp::Snapshot s = snapshot();
+  ilp::statusJson(out, thermo, s, MP_FW_VERSION, WiFi.status() == WL_CONNECTED ? WiFi.RSSI() : 0, nowMs());
+}
+
+void handleCommand(JsonObjectConst cmd, JsonObject res, bool local) {
+  std::string c = cmd["cmd"] | "";
+  if (cmd["id"].is<const char*>() || cmd["id"].is<long>()) res["id"] = cmd["id"];
+  if (c == "status") {
+    requestStatus();
+    res["ok"] = true;
+    return;
+  }
+  uint32_t now = millis();
+  if (!cooldown.take(now)) {
+    res["ok"] = false;
+    res["error"] = "cooldown";
+    res["wait"] = cooldown.waitMs(now);
+    return;
+  }
+  std::string err;
+  if (c == "set") {
+    bool changed = false;
+    if (!ilp::applySet(cmd, thermo, err, changed)) {
+      res["ok"] = false;
+      res["error"] = err;
+      return;
+    }
+    saveThermo();
+    if (!irSend(err)) {
+      res["ok"] = false;
+      res["error"] = err;
+    } else {
+      res["ok"] = true;
+    }
+    requestStatus();
+  } else if (c == "config") {
+    if (!ilp::applyConfig(cmd, thermo, err)) {
+      res["ok"] = false;
+      res["error"] = err;
+      return;
+    }
+    std::string b = cmd["board"] | "";
+    if (!b.empty()) save("board", b);
+    saveThermo();
+    res["ok"] = true;
+    requestStatus();
+  } else if (c == "ota") {
+    bool ok = cmd["manifest"].isNull() ? otaLatest(err, res) : otaStart(cmd["manifest"], err, res);
+    res["ok"] = ok;
+    if (!ok) res["error"] = err;
+  } else if (c == "restart") {
+    res["ok"] = true;
+    requestRestart(1000);
+  } else {
+    res["ok"] = false;
+    res["error"] = "unknown command";
+  }
+  (void)local;
+}
+
+static void publishLoop() {
+  if (!cloudUp()) return;
+  ilp::Snapshot s = snapshot();
+  uint32_t now = millis();
+  if (!changes.shouldPublish(s, now, statusRequested)) return;
+  statusRequested = false;
+  JsonDocument d;
+  ilp::statusJson(d.to<JsonObject>(), thermo, s, MP_FW_VERSION, WiFi.RSSI(), nowMs());
+  std::string js;
+  serializeJson(d, js);
+  mqttPublishState(js);
+  changes.published(s, now);
+}
+
+static void ledWrite(bool on) {
+  if (board->led < 0) return;
+  digitalWrite(board->led, (on != board->ledActiveLow) ? HIGH : LOW);
+}
+static void ledLoop() {
+  uint32_t now = millis();
+  uint32_t held = button.heldMs(now);
+  if (held >= 10000) return ledWrite(true);
+  if (held >= 3000) return ledWrite((now % 200) < 100);
+  mp::LedState s = !provisioned() ? mp::LedState::error
+                   : otaBusy()    ? mp::LedState::updating
+                   : apActive()   ? mp::LedState::provisioning
+                   : cloudUp()    ? mp::LedState::online
+                   : wifiUp()     ? mp::LedState::offline
+                                  : mp::LedState::connecting;
+  ledWrite(mp::ledOn(s, now));
+}
+
+static void buttonLoop() {
+  if (board->button < 0) return;
+  static uint32_t lastRead = 0, rawSince = 0;
+  static bool stable = false, raw = false;
+  uint32_t now = millis();
+  if (now - lastRead < 10) return;
+  lastRead = now;
+  bool level = digitalRead(board->button) == HIGH;
+  bool pressed = board->buttonActiveLow ? !level : level;
+  if (pressed != raw) {
+    raw = pressed;
+    rawSince = now;
+  }
+  if (now - rawSince >= 40) stable = raw;
+  switch (button.update(stable, now)) {
+    case mp::ButtonEvent::shortPress: requestStatus(); break;
+    case mp::ButtonEvent::provisioning:
+      Serial.println("[button] Wi-Fi setup mode");
+      apStart(15 * 60000);
+      break;
+    case mp::ButtonEvent::factoryReset:
+      Serial.println("[button] factory reset (Wi-Fi and settings; ownership stays)");
+      factoryReset();
+      requestRestart(300);
+      break;
+    default: break;
+  }
+}
+
+static void serialLoop() {
+  static std::string line;
+  while (Serial.available()) {
+    char ch = (char)Serial.read();
+    if (ch == '\r') continue;
+    if (ch != '\n') {
+      if (line.size() < 512) line += ch;
+      continue;
+    }
+    if (line == "MPINFO") {
+      JsonDocument d;
+      d["id"] = ident.id;
+      d["fw"] = MP_FW_VERSION;
+      d["provisioned"] = provisioned();
+      d["ap"] = provisioned() ? ilp::apSsid(ident.id) : "";
+      std::string s;
+      serializeJson(d, s);
+      Serial.printf("MPINFO %s\n", s.c_str());
+    } else if (line.rfind("MPPROV ", 0) == 0) {
+      ilp::Identity i;
+      std::string err;
+      if (provisioned()) Serial.println("MPPROV ERR already provisioned");
+      else if (!ilp::parseProvision(line, i, err)) Serial.printf("MPPROV ERR %s\n", err.c_str());
+      else if (!saveIdentity(i)) Serial.println("MPPROV ERR nvs");
+      else {
+        ident = i;
+        Serial.printf("MPPROV OK %s\n", i.id.c_str());
+        requestRestart(500);
+      }
+    }
+    line.clear();  // the line held a secret: never echo or keep it
+  }
+}
+
+}  // namespace app
+
+using namespace app;
+
+void setup() {
+  Serial.begin(115200);
+  delay(50);
+  Serial.printf("\nMolaplan ILP %s\n", MP_FW_VERSION);
+  otaBootCheck();
+  loadIdentity();
+  std::string b = load("board");
+  board = &mp::boardById(b.empty() ? "generic" : b);
+  if (board->led >= 0) pinMode(board->led, OUTPUT);
+  if (board->button >= 0) pinMode(board->button, board->buttonActiveLow ? INPUT_PULLUP : INPUT);
+  loadThermo();
+  if (!provisioned()) {
+    Serial.println("not provisioned – waiting for the factory tool (MPPROV …)");
+    return;
+  }
+  Serial.printf("device %s, board %s\n", ident.id.c_str(), board->id);
+  hwBegin();
+  netBegin();
+  webBegin();
+  if (!wifiConfigured()) apStart(0);  // first boot: setup network until Wi-Fi is given
+}
+
+void loop() {
+  serialLoop();
+  ledLoop();
+  if (provisioned()) {
+    buttonLoop();
+    hwLoop();
+    netLoop();
+    webLoop();
+    publishLoop();
+    otaLoop();
+    if (cloudUp() && millis() > 60000) otaMarkHealthy();
+  }
+  if (restartAt && (int32_t)(millis() - restartAt) >= 0) {
+    delay(100);
+    ESP.restart();
+  }
+  delay(2);
+}
