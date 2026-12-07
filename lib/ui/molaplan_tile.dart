@@ -289,8 +289,9 @@ Future<bool> addMolaplanTileFor(
   Dashboard dashboard,
   OwnedDevice device,
 ) async {
-  if (dashboard.tiles.any((t) => molaplanTileDeviceId(t) == device.id))
+  if (dashboard.tiles.any((t) => molaplanTileDeviceId(t) == device.id)) {
     return false;
+  }
   await st.upsertTile(
     dashboard,
     molaplanTileFor(

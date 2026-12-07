@@ -12,7 +12,6 @@ import 'package:molaplan/models/models.dart';
 import 'package:molaplan/owned/ilp_link.dart';
 import 'package:molaplan/owned/molaplan_product.dart';
 import 'package:molaplan/owned/owned_api.dart';
-import 'package:molaplan/owned/owned_store.dart';
 import 'package:molaplan/ui/account_page.dart';
 import 'package:molaplan/ui/molaplan_tile.dart';
 import 'package:molaplan/ui/template_gallery.dart';
