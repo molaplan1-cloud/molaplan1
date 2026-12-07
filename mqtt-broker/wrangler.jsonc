@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "molaplan-mqtt",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-25",
+  "workers_dev": true,
+  "routes": [{ "pattern": "mqtt.molaplan.com", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "vars": {
+    "SUPABASE_URL": "https://fhuqbzdumxlqmgibhobl.supabase.co",
+    "SUPABASE_KEY": "sb_publishable_37EfuCKp5F9x5AieZH3qvA__oP-Z82a",
+    "NTFY_URL": "https://ntfy.molaplan.com"
+  },
+  // VAPID_PUBLIC (var) and VAPID_PRIVATE (secret) are set with `wrangler secret put`.
+  "ratelimits": [
+    { "name": "CONNECT_LIMIT", "namespace_id": "4111", "simple": { "limit": 20, "period": 60 } },
+    { "name": "CMD_LIMIT", "namespace_id": "4112", "simple": { "limit": 30, "period": 60 } },
+    { "name": "AUTH_LIMIT", "namespace_id": "4113", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "durable_objects": { "bindings": [{ "name": "DEVICE", "class_name": "Device" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Device"] }]
+}
