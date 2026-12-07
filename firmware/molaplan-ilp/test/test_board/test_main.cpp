@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "ilp_board.h"
+#include "mp_crypto.h"
 
 using namespace ilp;
 
@@ -70,6 +71,19 @@ void test_ota_message_binds_the_board() {
   TEST_ASSERT_TRUE(c3 != cl);
 }
 
+// Vector made by ../molaplan-bridge/tools/sign_ota.py --product ilp --board xiao-c3 (seed 0x07 × 32, image "test image").
+void test_signed_manifest_vector_binds_board() {
+  mp::Bytes pub, sig;
+  TEST_ASSERT_TRUE(mp::unb64url("6kpsY-KcUgq-9VB7Ey7F-ZVHdq6-vnuSQh7qaRRG0iw", pub));
+  TEST_ASSERT_TRUE(mp::unb64url(
+      "PgmXa6IaEAXvHuFzTNxxUXdbKJMDX45Uq8NFlQeABo3QrtVnMvS2fUZobc6onD1APM7J_vTLY1HWEdyBjoAWCA", sig));
+  std::string sha = "1187327c6d0f0b0b19b33ab211a549023aa9a41f359c6d0a827d7bd99f8d5994";
+  std::string ok = otaMessageIlpBoard("xiao-c3", "1.2.0", 10200, 10, sha);
+  std::string other = otaMessageIlpBoard("esp32", "1.2.0", 10200, 10, sha);
+  TEST_ASSERT_TRUE(mp::ed25519Verify(pub, sig, (const uint8_t*)ok.data(), ok.size()));
+  TEST_ASSERT_FALSE(mp::ed25519Verify(pub, sig, (const uint8_t*)other.data(), other.size()));
+}
+
 void test_image_header_chip_check() {
   uint8_t h[16] = {0xE9, 3, 2, 0x20, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0};  // ESP32-C3 image
   std::string err;
@@ -90,6 +104,7 @@ int main(int, char**) {
   RUN_TEST(test_c3_pins_do_not_collide);
   RUN_TEST(test_classic_pins_unchanged);
   RUN_TEST(test_ota_message_binds_the_board);
+  RUN_TEST(test_signed_manifest_vector_binds_board);
   RUN_TEST(test_image_header_chip_check);
   return UNITY_END();
 }

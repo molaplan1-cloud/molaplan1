@@ -19,6 +19,7 @@ Usage
   # several devices one after another: add --count 10 (plug the next device in when asked)
   # no token at hand: --sql registrations.sql writes the SQL to run later in the Supabase SQL editor
   # try without hardware and without registering: --dry-run --out /tmp/labels
+  # Seeed XIAO ESP32-C3 instead of the classic ESP32: --board xiao-c3 with dist/molaplan-ilp-xiao-c3-factory.bin
   # hardware variant B (on the indoor unit's connector), brand preset at the factory:
   #   … --variant wired --brand mitsubishi_cn105      (the buyer can change the brand in the app)
 
@@ -40,6 +41,11 @@ PROJECT = "fhuqbzdumxlqmgibhobl"
 ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # no 0/O/1/I – the same as mp_new_code() in the database
 CLAIM_URL = "https://molaplan.com/app/?claim="
 MODELS = {"ilp": ("Molaplan ILP", "Ilmalämpöpumpun ohjain")}
+# Boards (firmware env → release artifact molaplan-ilp-<board>[-factory].bin; the factory image is flashed at 0x0).
+BOARDS = {
+    "esp32": ("esp32", "ESP32 (WROOM-32)"),
+    "xiao-c3": ("esp32c3", "Seeed XIAO ESP32-C3"),
+}
 VARIANTS = {"ir": "IR-ohjaus + oma lämpöanturi", "wired": "Johdotettu sisäyksikköön"}
 # Wired drivers – the same ids as firmware/molaplan-ilp/lib/ilpcore/src/hp_wired.cpp kBrands.
 WIRED_BRANDS = {
@@ -108,14 +114,24 @@ def provision_line(device_id: str, secret: str, setup: str, variant: str = "ir",
     return "MPPROV " + json.dumps(d, separators=(",", ":"))
 
 
-def variant_text(variant: str, brand: str) -> str:
+def variant_text(variant: str, brand: str, board: str = "esp32") -> str:
     if variant == "wired":
-        return "Johdotettu: " + WIRED_BRANDS.get(brand, "merkki valitaan sovelluksessa")
-    return VARIANTS["ir"]
+        t = "Johdotettu: " + WIRED_BRANDS.get(brand, "merkki valitaan sovelluksessa")
+    else:
+        t = VARIANTS["ir"]
+    return t if board == "esp32" else f"{t} · {BOARDS[board][1]}"
+
+
+def check_image(image: str, board: str):
+    """The factory image must belong to the chosen board (molaplan-ilp-<board>-factory.bin)."""
+    name = os.path.basename(image)
+    if name.startswith("molaplan-ilp-") and not name.startswith(f"molaplan-ilp-{board}-"):
+        raise SystemExit(f"{name} is not the image of board '{board}' (expected molaplan-ilp-{board}-factory.bin)")
 
 
 # ---------------------------------------------------------------- label
-def make_label(out: Path, device_id: str, claim: str, setup: str, model: str, variant: str = "ir", brand: str = "") -> list:
+def make_label(out: Path, device_id: str, claim: str, setup: str, model: str, variant: str = "ir", brand: str = "",
+               board: str = "esp32") -> list:
     import qrcode
     from PIL import Image, ImageDraw, ImageFont
 
@@ -142,7 +158,7 @@ def make_label(out: Path, device_id: str, claim: str, setup: str, model: str, va
     title, sub = MODELS.get(model, ("Molaplan", ""))
     d.text((x, 36), title, font=font(36, True), fill="black")
     d.text((x, 84), sub, font=font(24), fill="black")
-    d.text((40, 562), variant_text(variant, brand), font=font(22), fill="black")
+    d.text((40, 562), variant_text(variant, brand, board), font=font(22), fill="black")
     d.text((x, 140), "Sovelluksessa: Lisää ostettu laite", font=font(24), fill="black")
     d.text((x, 205), "Lunastuskoodi", font=font(24), fill="black")
     d.text((x, 240), pretty_claim(claim), font=font(46, True), fill="black")
@@ -159,16 +175,30 @@ def make_label(out: Path, device_id: str, claim: str, setup: str, model: str, va
 
 
 # ---------------------------------------------------------------- device (serial)
-def flash(port: str, image: str):
-    print(f"Flashing {image} …")
-    subprocess.run([sys.executable, "-m", "esptool", "--chip", "esp32", "--port", port, "--baud", "460800",
+def flash(port: str, image: str, board: str = "esp32"):
+    check_image(image, board)
+    chip = BOARDS[board][0]  # the factory image is a merged image that starts at 0x0 (the C3 bootloader lives at 0x0)
+    print(f"Flashing {image} ({chip}) …")
+    subprocess.run([sys.executable, "-m", "esptool", "--chip", chip, "--port", port, "--baud", "460800",
                     "write_flash", "0x0", image], check=True)
 
 
-def write_identity(port: str, line: str, device_id: str, timeout: float = 25.0):
+def open_port(port: str, board: str, wait: float = 12.0):
+    """The C3's USB port disappears and returns while it resets: retry opening it for a while."""
     import serial
 
-    with serial.Serial(port, 115200, timeout=0.5) as s:
+    end = time.time() + (wait if board != "esp32" else 0)
+    while True:
+        try:
+            return serial.Serial(port, 115200, timeout=0.5)
+        except (serial.SerialException, OSError):
+            if time.time() >= end:
+                raise
+            time.sleep(0.5)
+
+
+def write_identity(port: str, line: str, device_id: str, timeout: float = 25.0, board: str = "esp32"):
+    with open_port(port, board) as s:
         s.dtr = False
         s.rts = True
         time.sleep(0.1)
@@ -187,6 +217,8 @@ def write_identity(port: str, line: str, device_id: str, timeout: float = 25.0):
                 text = raw.decode("utf-8", "replace").strip()
                 if text.startswith("MPINFO ") and state == "wait":
                     info = json.loads(text[7:])
+                    if info.get("board") and info["board"] != board:
+                        raise SystemExit(f"the device runs the '{info['board']}' firmware, not '{board}' (--board)")
                     if info.get("provisioned"):
                         raise SystemExit(f"This device is already provisioned (id {info.get('id')}). "
                                          "Erase the flash (esptool erase_flash) only if it was never sold.")
@@ -223,9 +255,10 @@ def one(args, n: int):
         if args.count > 1 and n > 0:
             input(f"Device {n + 1}/{args.count}: plug it in and press Enter … ")
         if args.flash:
-            flash(args.port, args.flash)
+            flash(args.port, args.flash, args.board)
             time.sleep(1.0)
-        write_identity(args.port, provision_line(device_id, secret, setup, args.variant, args.brand or ""), device_id)
+        write_identity(args.port, provision_line(device_id, secret, setup, args.variant, args.brand or ""), device_id,
+                       board=args.board)
     sql = register_sql(device_id, secret, claim, args.model)
     if args.dry_run:
         pass
@@ -234,13 +267,13 @@ def one(args, n: int):
             f.write(sql + "\n")
     else:
         register(sql, args.project)
-    files = make_label(Path(args.out), device_id, claim, setup, args.model, args.variant, args.brand or "")
+    files = make_label(Path(args.out), device_id, claim, setup, args.model, args.variant, args.brand or "", args.board)
     log = Path(args.out) / "provisioned.csv"  # no secrets or codes here
     new = not log.exists()
     with open(log, "a") as f:
         if new:
-            f.write("time,device_id,model,variant,brand,registered\n")
-        f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S%z')},{device_id},{args.model},{args.variant},{args.brand or ''},"
+            f.write("time,device_id,model,board,variant,brand,registered\n")
+        f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%S%z')},{device_id},{args.model},{args.board},{args.variant},{args.brand or ''},"
                 f"{'dry-run' if args.dry_run else ('sql-file' if args.sql else 'yes')}\n")
     del secret  # never stored on this computer
     print(f"OK {device_id}: label {files[0].name} / {files[1].name}")
@@ -249,8 +282,10 @@ def one(args, n: int):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--port", help="serial port of the device, e.g. /dev/ttyUSB0 or COM5")
-    p.add_argument("--flash", help="factory image to flash first (molaplan-ilp-esp32-factory.bin)")
+    p.add_argument("--flash", help="factory image to flash first (molaplan-ilp-<board>-factory.bin)")
     p.add_argument("--model", default="ilp", choices=sorted(MODELS))
+    p.add_argument("--board", default="esp32", choices=sorted(BOARDS),
+                   help="esp32 = classic ESP32 (default), xiao-c3 = Seeed Studio XIAO ESP32-C3")
     p.add_argument("--variant", default="ir", choices=sorted(VARIANTS),
                    help="ir = IR + own sensor (A), wired = on the indoor unit's connector (B)")
     p.add_argument("--brand", choices=sorted(WIRED_BRANDS), help="wired: preset protocol driver")

@@ -38,6 +38,19 @@ class T(unittest.TestCase):
             p.provision_line("0123456789abcdef", "S" * 43, "12345678", "usb")
         self.assertIn("Mitsubishi Heavy", p.variant_text("wired", "mhi_spi"))
 
+    def test_board_images_and_labels(self):
+        self.assertEqual(p.BOARDS["xiao-c3"][0], "esp32c3")
+        self.assertEqual(p.BOARDS["esp32"][0], "esp32")
+        p.check_image("dist/molaplan-ilp-xiao-c3-factory.bin", "xiao-c3")
+        p.check_image("dist/molaplan-ilp-esp32-factory.bin", "esp32")
+        p.check_image("custom.bin", "xiao-c3")  # unknown names are the operator's business
+        with self.assertRaises(SystemExit):
+            p.check_image("dist/molaplan-ilp-esp32-factory.bin", "xiao-c3")
+        with self.assertRaises(SystemExit):
+            p.check_image("dist/molaplan-ilp-xiao-c3-factory.bin", "esp32")
+        self.assertEqual(p.variant_text("ir", "", "esp32"), p.VARIANTS["ir"])
+        self.assertIn("XIAO ESP32-C3", p.variant_text("wired", "midea", "xiao-c3"))
+
     def test_label(self):
         try:
             import qrcode  # noqa: F401
