@@ -1,0 +1,4 @@
+qrcode>=7.4
+pillow>=10
+pyserial>=3.5
+esptool>=4.7
