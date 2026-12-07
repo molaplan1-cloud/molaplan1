@@ -1970,6 +1970,372 @@ abstract class AppLocalizations {
   /// **'Choose'**
   String get sa39e78050c;
 
+  /// fi: Ostetut Molaplan-laitteet
+  ///
+  /// In en, this message translates to:
+  /// **'Bought Molaplan devices'**
+  String get se4efcc7301;
+
+  /// fi: Ostettu laite liitetään Molaplan-tiliin, jotta voit ohjata sitä myös kodin ulkopuolelta. Kirjaudu tai luo tili ensin.
+  ///
+  /// In en, this message translates to:
+  /// **'A bought device is linked to your Molaplan account so you can control it away from home too. Sign in or create an account first.'**
+  String get sb350fd6662;
+
+  /// fi: Kirjaudu tai luo tili
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or create an account'**
+  String get s9bb545e9b3;
+
+  /// fi: Sinulla ei vielä ole ostettuja Molaplan-laitteita. Lisää laite laitteen tarrassa olevalla lunastuskoodilla.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no bought Molaplan devices yet. Add one with the claim code on the device label.'**
+  String get sce30c8a88f;
+
+  /// fi: Ilmalämpöpumpun ohjain · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Heat pump controller · {p0}'**
+  String s944a583328(String p0);
+
+  /// fi: Lisää ostettu laite
+  ///
+  /// In en, this message translates to:
+  /// **'Add a bought device'**
+  String get sbaaca91a89;
+
+  /// fi: Lunastuskoodi on laitteen tarrassa ja pakkauksessa. Koodi toimii kerran: laite liitetään tähän tiliin, eikä kukaan muu v
+  ///
+  /// In en, this message translates to:
+  /// **'The claim code is on the device label and box. It works once: the device is linked to this account and nobody else can control it after that.'**
+  String get sc28c64eaa6;
+
+  /// fi: Kirjaudu ensin Molaplan-tiliin tai luo uusi tili.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to your Molaplan account or create one first.'**
+  String get s5231cfa4a2;
+
+  /// fi: Lue tarran QR-koodi
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the label QR code'**
+  String get s3253999bd8;
+
+  /// fi: Lunastuskoodi
+  ///
+  /// In en, this message translates to:
+  /// **'Claim code'**
+  String get sf15cc9323e;
+
+  /// fi: Nimi (valinnainen)
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get sb3345b4d84;
+
+  /// fi: Esim. Olohuone
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. Living room'**
+  String get sbd6a7d3a08;
+
+  /// fi: Liitä laite tiliin
+  ///
+  /// In en, this message translates to:
+  /// **'Link the device to my account'**
+  String get sb0844cd720;
+
+  /// fi: Osoita kameralla tarran QR-koodia
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the label QR code'**
+  String get scdd4bbb47e;
+
+  /// fi: Kameraa ei voi käyttää. Kirjoita koodi käsin.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot use the camera. Type the code instead.'**
+  String get se5321557e3;
+
+  /// fi: Päivitetty {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {p0}'**
+  String sa18019dd7f(String p0);
+
+  /// fi: Virta
+  ///
+  /// In en, this message translates to:
+  /// **'Power'**
+  String get s8e574c3313;
+
+  /// fi: Tila
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get se995a6862d;
+
+  /// fi: Puhallin
+  ///
+  /// In en, this message translates to:
+  /// **'Fan'**
+  String get s018d2e08f4;
+
+  /// fi: Vikatilanteet
+  ///
+  /// In en, this message translates to:
+  /// **'Faults'**
+  String get s44d394a223;
+
+  /// fi: Ei tietoa vielä.
+  ///
+  /// In en, this message translates to:
+  /// **'No information yet.'**
+  String get sa228542187;
+
+  /// fi: Ei vikoja
+  ///
+  /// In en, this message translates to:
+  /// **'No faults'**
+  String get sb50466077c;
+
+  /// fi: Laite on nyt liitetty tiliisi. Kytke se virtaan lämpöpumpun lähelle. Jos laite ei vielä ole kodin Wi-Fi-verkossa, liity
+  ///
+  /// In en, this message translates to:
+  /// **'The device is now linked to your account. Plug it in near the heat pump. If it is not on your home Wi-Fi yet, join the network {p0} with your phone or computer (the password is the setup code on the label) and choose your home network on the page that opens. You can also give the Wi-Fi details under Advanced › Wi-Fi setup.'**
+  String s3905da83d1(String p0);
+
+  /// fi: Huone: –
+  ///
+  /// In en, this message translates to:
+  /// **'Room: –'**
+  String get sc9ea726e1a;
+
+  /// fi: Huone: {p0} °C
+  ///
+  /// In en, this message translates to:
+  /// **'Room: {p0} °C'**
+  String s6585f37293(String p0);
+
+  /// fi: Viileämmäksi
+  ///
+  /// In en, this message translates to:
+  /// **'Cooler'**
+  String get s8d04ccf004;
+
+  /// fi: Lämpimämmäksi
+  ///
+  /// In en, this message translates to:
+  /// **'Warmer'**
+  String get s243d29a2ef;
+
+  /// fi: Edistyneet
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get sf4caddf894;
+
+  /// fi: Lämpöpumpun merkki
+  ///
+  /// In en, this message translates to:
+  /// **'Heat pump brand'**
+  String get safc7f1325c;
+
+  /// fi: Lamellien kääntö
+  ///
+  /// In en, this message translates to:
+  /// **'Swing'**
+  String get s303e36247f;
+
+  /// fi: Nimeä uudelleen
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get s59d55f8882;
+
+  /// fi: Wi-Fi-asetus
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi setup'**
+  String get sd111b08663;
+
+  /// fi: Liity ensin laitteen verkkoon {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Join the device network {p0} first'**
+  String see7d48750e(String p0);
+
+  /// fi: Päivitä laiteohjelmisto
+  ///
+  /// In en, this message translates to:
+  /// **'Update the firmware'**
+  String get sa57db79096;
+
+  /// fi: Versio {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Version {p0}'**
+  String s79e36d7ab7(String p0);
+
+  /// fi: Laite hakee uusimman version, jos sellainen on.
+  ///
+  /// In en, this message translates to:
+  /// **'The device fetches the latest version if there is one.'**
+  String get s820b5e9e19;
+
+  /// fi: Hae tila nyt
+  ///
+  /// In en, this message translates to:
+  /// **'Get the status now'**
+  String get sfb63ff31ad;
+
+  /// fi: Vapauta laite
+  ///
+  /// In en, this message translates to:
+  /// **'Release the device'**
+  String get s2f840fc20a;
+
+  /// fi: Esim. myyntiä varten: laite irrotetaan tilistäsi.
+  ///
+  /// In en, this message translates to:
+  /// **'E.g. before selling: the device is unlinked from your account.'**
+  String get s09764513bf;
+
+  /// fi: Tallenna
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get s162a85c6ef;
+
+  /// fi: Nimen tallennus epäonnistui.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving the name failed.'**
+  String get seffec7167d;
+
+  /// fi: Vapautetaanko laite?
+  ///
+  /// In en, this message translates to:
+  /// **'Release the device?'**
+  String get s8fc9c181fd;
+
+  /// fi: Laite irrotetaan tilistäsi, etkä voi enää ohjata sitä. Tarran vanha koodi lakkaa toimimasta; saat uuden kertakäyttöisen
+  ///
+  /// In en, this message translates to:
+  /// **'The device is unlinked from your account and you can no longer control it. The old label code stops working; you get a new one-time code to give to the new owner. Resetting the device does not release it.'**
+  String get s55a979781a;
+
+  /// fi: Vapauta
+  ///
+  /// In en, this message translates to:
+  /// **'Release'**
+  String get s8082b16e73;
+
+  /// fi: Vapautus epäonnistui. Yritä uudelleen.
+  ///
+  /// In en, this message translates to:
+  /// **'Releasing failed. Try again.'**
+  String get s3e4a4495f2;
+
+  /// fi: Laite vapautettu
+  ///
+  /// In en, this message translates to:
+  /// **'Device released'**
+  String get s400e748403;
+
+  /// fi: Uusi lunastuskoodi uudelle omistajalle (näytetään vain nyt):
+  ///
+  /// In en, this message translates to:
+  /// **'New claim code for the new owner (shown only now):'**
+  String get sc05e7ac739;
+
+  /// fi: Kopioi
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get sd6f41faa1d;
+
+  /// fi: Ilmoitukset tähän selaimeen
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications to this browser'**
+  String get s568b160a01;
+
+  /// fi: Vioista ja yhteyden katkeamisesta. iPhonessa lisää Molaplan ensin Koti-valikkoon.
+  ///
+  /// In en, this message translates to:
+  /// **'About faults and lost connection. On iPhone add Molaplan to the Home Screen first.'**
+  String get s69231e4005;
+
+  /// fi: Ilmoitukset
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get s8613961a5a;
+
+  /// fi: Tallennettu. Laite liittyy nyt kodin verkkoon – palaa omaan verkkoosi.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The device now joins your home network – go back to your own network.'**
+  String get s77e3dc102b;
+
+  /// fi: Asetuskoodi oli väärin.
+  ///
+  /// In en, this message translates to:
+  /// **'The setup code was wrong.'**
+  String get sb3daa4f578;
+
+  /// fi: Laitetta ei tavoitettu. Liity ensin verkkoon {p0}.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach the device. Join the network {p0} first.'**
+  String sbb942ac00a(String p0);
+
+  /// fi: Laite ei hyväksynyt tietoja.
+  ///
+  /// In en, this message translates to:
+  /// **'The device did not accept the details.'**
+  String get sc566b4b681;
+
+  /// fi: Pidä laitteen painiketta pohjassa 3 sekuntia, jos sen oma verkko {p0} ei näy. Liity siihen ja täytä tiedot.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the device button for 3 seconds if its own network {p0} is not visible. Join it and fill in the details.'**
+  String sc51ce9ac20(String p0);
+
+  /// fi: Asetuskoodi (tarrasta)
+  ///
+  /// In en, this message translates to:
+  /// **'Setup code (label)'**
+  String get sb81a531db7;
+
+  /// fi: Kodin Wi-Fi-verkon nimi
+  ///
+  /// In en, this message translates to:
+  /// **'Home Wi-Fi name'**
+  String get s2413b1cdfb;
+
+  /// fi: Wi-Fi-salasana
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi password'**
+  String get s9f9c574cf9;
+
+  /// fi: Sulje
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get s1e593aeca2;
+
+  /// fi: Lähetä laitteelle
+  ///
+  /// In en, this message translates to:
+  /// **'Send to the device'**
+  String get s7edbc8741c;
+
   /// fi: Mitä lisätään?
   ///
   /// In en, this message translates to:
@@ -3044,12 +3410,6 @@ abstract class AppLocalizations {
   /// **'Sell price'**
   String get s2cc12cd50e;
 
-  /// fi: Tallenna
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get s162a85c6ef;
-
   /// fi: Haku ei onnistunut. Tarkista verkkoyhteys.
   ///
   /// In en, this message translates to:
@@ -3259,12 +3619,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Link copied'**
   String get s703e5ec00e;
-
-  /// fi: Kopioi
-  ///
-  /// In en, this message translates to:
-  /// **'Copy'**
-  String get sd6f41faa1d;
 
   /// fi: Avaa
   ///
@@ -3626,12 +3980,6 @@ abstract class AppLocalizations {
   /// **'Re-checked every 15 s until it works; this notice then disappears by itself.'**
   String get s0fc5f4d788;
 
-  /// fi: Edistyneet
-  ///
-  /// In en, this message translates to:
-  /// **'Advanced'**
-  String get sf4caddf894;
-
   /// fi: Wi-Fi/Ethernet-osoitteet
   ///
   /// In en, this message translates to:
@@ -3739,12 +4087,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Time'**
   String get s97c9304643;
-
-  /// fi: Sulje
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get s1e593aeca2;
 
   /// fi: Pois käytöstä
   ///
@@ -4411,12 +4753,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Network name'**
   String get sf48dd63b0a;
-
-  /// fi: Wi-Fi-salasana
-  ///
-  /// In en, this message translates to:
-  /// **'Wi-Fi password'**
-  String get s9f9c574cf9;
 
   /// fi: Kodin nimi
   ///
@@ -7178,12 +7514,6 @@ abstract class AppLocalizations {
   /// **'Add to home screen'**
   String get s46d0983ce8;
 
-  /// fi: Nimeä uudelleen
-  ///
-  /// In en, this message translates to:
-  /// **'Rename'**
-  String get s59d55f8882;
-
   /// fi: Vaihda PIN
   ///
   /// In en, this message translates to:
@@ -7754,12 +8084,6 @@ abstract class AppLocalizations {
   /// **'Requires an account.'**
   String get s82714aa826;
 
-  /// fi: Kirjaudu tai luo tili
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in or create an account'**
-  String get s9bb545e9b3;
-
   /// fi: Anna napille nimi, esim. "Turbo".
   ///
   /// In en, this message translates to:
@@ -7999,12 +8323,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last alarm {p0}'**
   String s84819cca05(String p0);
-
-  /// fi: Ilmoitukset
-  ///
-  /// In en, this message translates to:
-  /// **'Notifications'**
-  String get s8613961a5a;
 
   /// fi: Valitse, tuleeko tästä laitteesta push-ilmoitus ja millä tärkeydellä. Oletukset ovat rauhalliset: vain hälytys ja laitte
   ///
@@ -13167,6 +13485,18 @@ abstract class AppLocalizations {
   /// **'This device stays at home, always on (charger + Wi-Fi), and passes remote commands to your devices.'**
   String get s6a95f7843b;
 
+  /// fi: Ostettu Molaplan-laite
+  ///
+  /// In en, this message translates to:
+  /// **'Bought Molaplan device'**
+  String get s9dc8e17249;
+
+  /// fi: Valmiiksi ohjelmoitu laite, esim. ilmalämpöpumpun ohjain. Liitä se tiliisi tarran koodilla – toimii myös kodin ulkopuole
+  ///
+  /// In en, this message translates to:
+  /// **'A ready-programmed device, e.g. a heat pump controller. Link it to your account with the label code – works away from home too.'**
+  String get sfa3f89559b;
+
   /// fi: Lisää kotisilta (Molaplan Bridge -laite)
   ///
   /// In en, this message translates to:
@@ -13996,12 +14326,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Light'**
   String get sa376ec78ec;
-
-  /// fi: Virta
-  ///
-  /// In en, this message translates to:
-  /// **'Power'**
-  String get s8e574c3313;
 
   /// fi: Tuuletin
   ///
@@ -15116,12 +15440,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Outdoor'**
   String get s339446ffe7;
-
-  /// fi: Puhallin
-  ///
-  /// In en, this message translates to:
-  /// **'Fan'**
-  String get s018d2e08f4;
 
   /// fi: Ei lukemaa
   ///
@@ -19631,6 +19949,240 @@ abstract class AppLocalizations {
   /// **'The home bridge {p0}({p1}) is out of date – update it (v{p2} or newer) and try again.'**
   String sd42e5dc462(String p0, String p1, String p2);
 
+  /// fi: Liian monta muutosta – odota hetki.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many changes – wait a moment.'**
+  String get safe524ce9e;
+
+  /// fi: Laite ei ole yhteydessä. Muutos ei mennyt perille.
+  ///
+  /// In en, this message translates to:
+  /// **'The device is offline. The change did not get through.'**
+  String get s4a198253bb;
+
+  /// fi: Valitse lämpöpumpun merkki kohdasta Edistyneet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the heat pump brand under Advanced.'**
+  String get s1b25eaf164;
+
+  /// fi: Laite ei hyväksynyt muutosta: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'The device did not accept the change: {p0}'**
+  String s1cc38dc53e(String p0);
+
+  /// fi: Koodia ei tunnistettu. Tarkista lunastuskoodi laitteen tarrasta (10 merkkiä, esim. ABCD-EFGH-23).
+  ///
+  /// In en, this message translates to:
+  /// **'The code was not recognised. Check the claim code on the device label (10 characters, e.g. ABCD-EFGH-23).'**
+  String get sfb55b4ba61;
+
+  /// fi: Laite on jo liitetty toiseen tiliin. Edellisen omistajan pitää ensin vapauttaa se Molaplanissa.
+  ///
+  /// In en, this message translates to:
+  /// **'This device is already linked to another account. The previous owner must release it in Molaplan first.'**
+  String get s9fa0c19c3e;
+
+  /// fi: Liian monta yritystä. Odota 15 minuuttia ja yritä uudelleen.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait 15 minutes and try again.'**
+  String get s71ee5516cd;
+
+  /// fi: Kirjaudu ensin Molaplan-tiliin.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to your Molaplan account first.'**
+  String get s6132710570;
+
+  /// fi: Ei yhteyttä. Tarkista internetyhteys.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check the internet connection.'**
+  String get sf9c51eb58e;
+
+  /// fi: Palvelu ei vastannut. Yritä hetken päästä uudelleen.
+  ///
+  /// In en, this message translates to:
+  /// **'The service did not answer. Try again shortly.'**
+  String get s7d5cb4f975;
+
+  /// fi: MITSUBISHI_HEAVY_152
+  ///
+  /// In en, this message translates to:
+  /// **'Mitsubishi Heavy (SRK/ZS, 152-bit)'**
+  String get s995ad0c742;
+
+  /// fi: MITSUBISHI_HEAVY_88
+  ///
+  /// In en, this message translates to:
+  /// **'Mitsubishi Heavy (88-bit)'**
+  String get s9187ca8f85;
+
+  /// fi: MITSUBISHI_AC
+  ///
+  /// In en, this message translates to:
+  /// **'Mitsubishi Electric'**
+  String get sd4f6b4e165;
+
+  /// fi: DAIKIN
+  ///
+  /// In en, this message translates to:
+  /// **'Daikin'**
+  String get sf54005ea60;
+
+  /// fi: PANASONIC_AC
+  ///
+  /// In en, this message translates to:
+  /// **'Panasonic'**
+  String get s7eb3a57b05;
+
+  /// fi: TOSHIBA_AC
+  ///
+  /// In en, this message translates to:
+  /// **'Toshiba'**
+  String get sd38c0133f3;
+
+  /// fi: FUJITSU_AC
+  ///
+  /// In en, this message translates to:
+  /// **'Fujitsu'**
+  String get s790ae6bbb6;
+
+  /// fi: LG
+  ///
+  /// In en, this message translates to:
+  /// **'LG'**
+  String get s4c74fef3ee;
+
+  /// fi: SAMSUNG_AC
+  ///
+  /// In en, this message translates to:
+  /// **'Samsung'**
+  String get s144b5da425;
+
+  /// fi: GREE
+  ///
+  /// In en, this message translates to:
+  /// **'Gree'**
+  String get s3c51301e0c;
+
+  /// fi: HITACHI_AC
+  ///
+  /// In en, this message translates to:
+  /// **'Hitachi'**
+  String get s547cdad40f;
+
+  /// fi: MIDEA
+  ///
+  /// In en, this message translates to:
+  /// **'Midea'**
+  String get s0c096edcfb;
+
+  /// fi: CARRIER_AC64
+  ///
+  /// In en, this message translates to:
+  /// **'Carrier'**
+  String get sec6cb20706;
+
+  /// fi: ELECTRA_AC
+  ///
+  /// In en, this message translates to:
+  /// **'Electra'**
+  String get sfa99bb2871;
+
+  /// fi: HAIER_AC_YRW02
+  ///
+  /// In en, this message translates to:
+  /// **'Haier'**
+  String get sde688397c3;
+
+  /// fi: SHARP_AC
+  ///
+  /// In en, this message translates to:
+  /// **'Sharp'**
+  String get sd74157038b;
+
+  /// fi: Tuuletus
+  ///
+  /// In en, this message translates to:
+  /// **'Fan'**
+  String get s9a1c9036fa;
+
+  /// fi: Automaatti
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get s43c9b88580;
+
+  /// fi: Hiljaisin
+  ///
+  /// In en, this message translates to:
+  /// **'Quietest'**
+  String get s05b591248a;
+
+  /// fi: Suurin
+  ///
+  /// In en, this message translates to:
+  /// **'Highest'**
+  String get s32a08cf39a;
+
+  /// fi: Ei Wi-Fi-yhteyttä
+  ///
+  /// In en, this message translates to:
+  /// **'No Wi-Fi connection'**
+  String get s8641876508;
+
+  /// fi: Ei yhteyttä Molaplan-palveluun
+  ///
+  /// In en, this message translates to:
+  /// **'No connection to the Molaplan service'**
+  String get s3aab9fccd9;
+
+  /// fi: Lämpötila-anturi ei vastaa
+  ///
+  /// In en, this message translates to:
+  /// **'The temperature sensor does not answer'**
+  String get s7000ea5410;
+
+  /// fi: Lämpöpumpun merkkiä ei ole valittu (Edistyneet)
+  ///
+  /// In en, this message translates to:
+  /// **'Heat pump brand not chosen (Advanced)'**
+  String get sf89bae46f1;
+
+  /// fi: Lämpöpumpun ohjauskäsky ei mennyt perille
+  ///
+  /// In en, this message translates to:
+  /// **'The command did not reach the heat pump'**
+  String get s4e866c27fb;
+
+  /// fi: Huonelämpö alle jäätymisrajan
+  ///
+  /// In en, this message translates to:
+  /// **'Room temperature below freezing limit'**
+  String get s1a958e60a2;
+
+  /// fi: Huonelämpö poikkeuksellisen korkea
+  ///
+  /// In en, this message translates to:
+  /// **'Room temperature unusually high'**
+  String get se63f724268;
+
+  /// fi: Laitteen kello ei ole ajassa
+  ///
+  /// In en, this message translates to:
+  /// **'The device clock is not set'**
+  String get s761eada289;
+
+  /// fi: Vika: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Fault: {p0}'**
+  String s3582892646(String p0);
+
   /// fi: Ei tietoa
   ///
   /// In en, this message translates to:
@@ -21437,12 +21989,6 @@ abstract class AppLocalizations {
   /// **'RTSP address, light (tile)'**
   String get sa1115d4b0b;
 
-  /// fi: Tila
-  ///
-  /// In en, this message translates to:
-  /// **'Mode'**
-  String get se995a6862d;
-
   /// fi: Liikkuva kuva (MJPEG)
   ///
   /// In en, this message translates to:
@@ -22181,12 +22727,6 @@ abstract class AppLocalizations {
   /// **'Could not reach {p0}.'**
   String s120026628c(String p0);
 
-  /// fi: Automaatti
-  ///
-  /// In en, this message translates to:
-  /// **'Auto'**
-  String get s43c9b88580;
-
   /// fi: automaatti
   ///
   /// In en, this message translates to:
@@ -22894,12 +23434,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'IP of the IR blaster. For MQTT, the broker address.'**
   String get sc096a735fd;
-
-  /// fi: Lämpöpumpun merkki
-  ///
-  /// In en, this message translates to:
-  /// **'Heat pump brand'**
-  String get safc7f1325c;
 
   /// fi: Valitse ulkoyksikön tai kaukosäätimen merkki. Jos lämpöpumppu ei reagoi, kokeile "Muu" ja jotain saman merkin vaihtoehto
   ///

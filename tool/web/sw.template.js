@@ -62,3 +62,24 @@ self.addEventListener('fetch', (event) => {
     return r;
   }));
 });
+
+// MPL-41 (R803): Web Push from the Molaplan device service (faults / offline of a bought device),
+// e.g. the iPhone home-screen app. The payload is {title, body, url, tag}.
+self.addEventListener('push', (event) => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (_) { d = { body: event.data ? event.data.text() : '' }; }
+  event.waitUntil(self.registration.showNotification(d.title || 'Molaplan', {
+    body: d.body || '',
+    tag: d.tag || undefined,
+    icon: 'icons/Icon-192.png',
+    data: { url: d.url || '/app/' },
+  }));
+});
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || '/app/';
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    for (const c of list) { if ('focus' in c) { c.navigate(url).catch(() => {}); return c.focus(); } }
+    return self.clients.openWindow(url);
+  }));
+});

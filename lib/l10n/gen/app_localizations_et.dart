@@ -1016,6 +1016,214 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sa39e78050c => 'Vali';
 
   @override
+  String get se4efcc7301 => 'Ostsin Molaplani seadmed';
+
+  @override
+  String get sb350fd6662 =>
+      'Ostetud seade on seotud sinu Molaplani kontoga, nii et saad seda juhtida ka kodust eemal. Logi sisse või loo esmalt konto.';
+
+  @override
+  String get s9bb545e9b3 => 'Logi sisse või loo konto';
+
+  @override
+  String get sce30c8a88f =>
+      'Sa pole veel Molaplani seadmeid ostnud. Lisa üks nõudekoodiga seadme sildile.';
+
+  @override
+  String s944a583328(String p0) {
+    return 'Soojuspumba regulaator · $p0';
+  }
+
+  @override
+  String get sbaaca91a89 => 'Lisa ostetud seade';
+
+  @override
+  String get sc28c64eaa6 =>
+      'Nõudekood asub seadme pealdisel ja kastil. See toimib ühe korra: seade on selle kontoga seotud ja keegi teine ei saa seda pärast seda kontrollida.';
+
+  @override
+  String get s5231cfa4a2 =>
+      'Logige sisse oma Molaplani kontole või looge see kõigepealt.';
+
+  @override
+  String get s3253999bd8 => 'Sildi QR koodi skaneerimine';
+
+  @override
+  String get sf15cc9323e => 'Nõude kood';
+
+  @override
+  String get sb3345b4d84 => 'Nimi (valikuline)';
+
+  @override
+  String get sbd6a7d3a08 => 'Nt elutuba';
+
+  @override
+  String get sb0844cd720 => 'Ühenda seade minu kontoga';
+
+  @override
+  String get scdd4bbb47e => 'Kaamera suunamine sildi QR-koodi juurde';
+
+  @override
+  String get se5321557e3 =>
+      'Kaamera kasutamine nurjus. Kirjuta selle asemel kood.';
+
+  @override
+  String sa18019dd7f(String p0) {
+    return 'Uuendatud $p0';
+  }
+
+  @override
+  String get s8e574c3313 => 'Võimsus';
+
+  @override
+  String get se995a6862d => 'Režiim';
+
+  @override
+  String get s018d2e08f4 => 'Ventilaator';
+
+  @override
+  String get s44d394a223 => 'Vead';
+
+  @override
+  String get sa228542187 => 'Infot veel pole.';
+
+  @override
+  String get sb50466077c => 'Vigu pole';
+
+  @override
+  String s3905da83d1(String p0) {
+    return 'Seade on nüüd seotud sinu kontoga. Ühenda see soojuspumba lähedusse. Kui see pole veel sinu kodus Wi-Fi, siis liitu võrguga $p0 telefoni või arvutiga (parool on seadistuskood sildil) ja vali avaneval leheküljel oma koduvõrk. Wi-Fi üksikasju saab anda ka jaotises Advanced › Wi-Fi seadistus.';
+  }
+
+  @override
+  String get sc9ea726e1a => 'Ruum:';
+
+  @override
+  String s6585f37293(String p0) {
+    return 'Ruum: $p0 °C';
+  }
+
+  @override
+  String get s8d04ccf004 => 'Jahuti';
+
+  @override
+  String get s243d29a2ef => 'Soojem';
+
+  @override
+  String get sf4caddf894 => 'Täpsemalt';
+
+  @override
+  String get safc7f1325c => 'Soojuspumba kaubamärk';
+
+  @override
+  String get s303e36247f => 'Õõtsumine';
+
+  @override
+  String get s59d55f8882 => 'Nimeta ümber';
+
+  @override
+  String get sd111b08663 => 'Wi-Fi seadistamine';
+
+  @override
+  String see7d48750e(String p0) {
+    return 'Ühendage seadmevõrk $p0 esimesena';
+  }
+
+  @override
+  String get sa57db79096 => 'Püsivara uuendamine';
+
+  @override
+  String s79e36d7ab7(String p0) {
+    return 'Versioon $p0';
+  }
+
+  @override
+  String get s820b5e9e19 => 'Seade tõmbab uusima versiooni, kui see on olemas.';
+
+  @override
+  String get sfb63ff31ad => 'Võta staatus kohe';
+
+  @override
+  String get s2f840fc20a => 'Vabastage seade';
+
+  @override
+  String get s09764513bf =>
+      'Nt enne müüki: seade on teie kontolt lahti ühendatud.';
+
+  @override
+  String get s162a85c6ef => 'Salvesta';
+
+  @override
+  String get seffec7167d => 'Nime salvestamine nurjus.';
+
+  @override
+  String get s8fc9c181fd => 'Vabastage seade?';
+
+  @override
+  String get s55a979781a =>
+      'Seade on sinu kontolt ühenduseta ja sa ei saa seda enam juhtida. Vana pealdisekood lakkab töötamast, saad uue ühekordse koodi, mida uuele omanikule anda. Seadme lähtestamine seda ei vabasta.';
+
+  @override
+  String get s8082b16e73 => 'Vabasta';
+
+  @override
+  String get s3e4a4495f2 => 'Vabastamine ebaõnnestus, proovi uuesti.';
+
+  @override
+  String get s400e748403 => 'Vabanenud seade';
+
+  @override
+  String get sc05e7ac739 => 'Uue omaniku uus nõudekood (näidatud alles nüüd):';
+
+  @override
+  String get sd6f41faa1d => 'Kopeeri';
+
+  @override
+  String get s568b160a01 => 'Teatised sellele brauserile';
+
+  @override
+  String get s69231e4005 =>
+      'Vigadest ja kaotatud ühendusest. iPhone\' is lisa esmalt Molaplan koduekraanile.';
+
+  @override
+  String get s8613961a5a => 'Teated';
+
+  @override
+  String get s77e3dc102b =>
+      'Salvestatud. Seade liitub nüüd sinu koduvõrguga – mine tagasi oma võrku.';
+
+  @override
+  String get sb3daa4f578 => 'Seadistuskood oli vale.';
+
+  @override
+  String sbb942ac00a(String p0) {
+    return 'Seadmeni jõudmine nurjus. Liitu kõigepealt võrguga $p0.';
+  }
+
+  @override
+  String get sc566b4b681 => 'Seade ei aktsepteerinud detaile.';
+
+  @override
+  String sc51ce9ac20(String p0) {
+    return 'Hoidke seadme nuppu 3 sekundit, kui oma võrku $p0 ei ole näha. Ühenda see ja määra üksikasjad.';
+  }
+
+  @override
+  String get sb81a531db7 => 'Seadistuskood (märgis)';
+
+  @override
+  String get s2413b1cdfb => 'Kodu Wi-Fi nimi';
+
+  @override
+  String get s9f9c574cf9 => 'Wi-Fi parool';
+
+  @override
+  String get s1e593aeca2 => 'Sulge';
+
+  @override
+  String get s7edbc8741c => 'Saada seadmesse';
+
+  @override
   String get sc51b1e0dc0 => 'Mida sa lisada tahad?';
 
   @override
@@ -1609,9 +1817,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s2cc12cd50e => 'Müügihind';
 
   @override
-  String get s162a85c6ef => 'Salvesta';
-
-  @override
   String get s43b55c13c5 => 'Otsimine nurjus. Kontrolli ühendust.';
 
   @override
@@ -1723,9 +1928,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s703e5ec00e => 'Link kopeeritud';
-
-  @override
-  String get sd6f41faa1d => 'Kopeeri';
 
   @override
   String get s3bfcb448ea => 'Ava link';
@@ -1922,9 +2124,6 @@ class AppLocalizationsEt extends AppLocalizations {
       'Kontrollitakse uuesti iga 15 sekundi järel, kuni see töötab; see teade kaob iseenesest.';
 
   @override
-  String get sf4caddf894 => 'Täpsemalt';
-
-  @override
   String get s3e05e0efab => 'Wi-Fi/Etherneti aadressid';
 
   @override
@@ -1986,9 +2185,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s97c9304643 => 'Aeg';
-
-  @override
-  String get s1e593aeca2 => 'Sulge';
 
   @override
   String get sf5768a876d => 'Keelatud';
@@ -2386,9 +2582,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sf48dd63b0a => 'Võrgu nimi';
-
-  @override
-  String get s9f9c574cf9 => 'Wi-Fi parool';
 
   @override
   String get sc58a7d7121 => 'Kodu nimi';
@@ -3922,9 +4115,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s46d0983ce8 => 'Lisa avaekraanile';
 
   @override
-  String get s59d55f8882 => 'Nimeta ümber';
-
-  @override
   String get s84ada1ae69 => 'Muuda PIN-koodi';
 
   @override
@@ -4245,9 +4435,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get s82714aa826 => 'Nõuab kontot.';
 
   @override
-  String get s9bb545e9b3 => 'Logi sisse või loo konto';
-
-  @override
   String get sfb4df77773 => 'Anna nupule nimi.';
 
   @override
@@ -4389,9 +4576,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String s84819cca05(String p0) {
     return 'Viimane häire $p0';
   }
-
-  @override
-  String get s8613961a5a => 'Teated';
 
   @override
   String get s8814efe188 =>
@@ -7216,6 +7400,13 @@ class AppLocalizationsEt extends AppLocalizations {
       'See seade jääb koju, alati sisse (laadija + Wi-Fi) ja edastab teie seadmetele kaugkäske.';
 
   @override
+  String get s9dc8e17249 => 'Ostetud Molaplan seade';
+
+  @override
+  String get sfa3f89559b =>
+      'Valmisprogrammeeritud seade, nt soojuspumba kontroller. linkige see oma kontole sildikoodiga – töötab ka kodust eemal.';
+
+  @override
   String get sa949a952bf => 'Kodusilla lisamine (Molaplan Bridge seade)';
 
   @override
@@ -7711,9 +7902,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sa376ec78ec => 'Valgusti';
-
-  @override
-  String get s8e574c3313 => 'Võimsus';
 
   @override
   String get sa9360bdda1 => 'Ventilaator';
@@ -8337,9 +8525,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get s339446ffe7 => 'Väljas';
-
-  @override
-  String get s018d2e08f4 => 'Ventilaator';
 
   @override
   String get s11a7c24b38 => 'Näit puudub';
@@ -10865,6 +11050,131 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
+  String get safe524ce9e => 'Liiga palju muutusi - oodake üks hetk.';
+
+  @override
+  String get s4a198253bb =>
+      'Seade on võrgust väljas, muutus ei jõudnud kohale.';
+
+  @override
+  String get s1b25eaf164 => 'Valige soojuspumba kaubamärk Advanced alt.';
+
+  @override
+  String s1cc38dc53e(String p0) {
+    return 'Seade ei võtnud muudatust vastu: $p0';
+  }
+
+  @override
+  String get sfb55b4ba61 =>
+      'Koodi ei tuvastatud. Kontrolli nõudekoodi seadme sildil (10 märki, nt ABCD- EFGH- 23).';
+
+  @override
+  String get s9fa0c19c3e =>
+      'See seade on juba seotud teise kontoga. Eelmine omanik peab selle esmalt Molaplanis välja andma.';
+
+  @override
+  String get s71ee5516cd =>
+      'Liiga palju katseid, oota 15 minutit ja proovi uuesti.';
+
+  @override
+  String get s6132710570 => 'Logige kõigepealt sisse oma Molaplani kontole.';
+
+  @override
+  String get sf9c51eb58e => 'Ühendus puudub. Kontrolli internetiühendust.';
+
+  @override
+  String get s7d5cb4f975 => 'Teenistus ei vastanud, proovin varsti uuesti.';
+
+  @override
+  String get s995ad0c742 => 'Mitsubishi Heavy (SRK/ZS, 152-bitine)';
+
+  @override
+  String get s9187ca8f85 => 'Mitsubishi Heavy (88- bitine)';
+
+  @override
+  String get sd4f6b4e165 => 'Mitsubishi Electric';
+
+  @override
+  String get sf54005ea60 => 'Daikin';
+
+  @override
+  String get s7eb3a57b05 => 'Panasonic';
+
+  @override
+  String get sd38c0133f3 => 'Toshiba';
+
+  @override
+  String get s790ae6bbb6 => 'Fujitsu';
+
+  @override
+  String get s4c74fef3ee => 'LG';
+
+  @override
+  String get s144b5da425 => 'Samsung';
+
+  @override
+  String get s3c51301e0c => 'Gree';
+
+  @override
+  String get s547cdad40f => 'Hitachi';
+
+  @override
+  String get s0c096edcfb => 'Midea';
+
+  @override
+  String get sec6cb20706 => 'Carrier';
+
+  @override
+  String get sfa99bb2871 => 'Electra';
+
+  @override
+  String get sde688397c3 => 'Haier';
+
+  @override
+  String get sd74157038b => 'Sharp';
+
+  @override
+  String get s9a1c9036fa => 'Ventilaator';
+
+  @override
+  String get s43c9b88580 => 'Auto';
+
+  @override
+  String get s05b591248a => 'Vaikseim';
+
+  @override
+  String get s32a08cf39a => 'Kõrgeim';
+
+  @override
+  String get s8641876508 => 'Wi-Fi-ühendus puudub';
+
+  @override
+  String get s3aab9fccd9 => 'Ühendus Molaplani teenusega puudub';
+
+  @override
+  String get s7000ea5410 => 'Temperatuuriandur ei vasta';
+
+  @override
+  String get sf89bae46f1 => 'Soojuspumba kaubamärki ei valitud (täiustatud)';
+
+  @override
+  String get s4e866c27fb => 'Käsk ei jõudnud soojuspumbani';
+
+  @override
+  String get s1a958e60a2 => 'Toatemperatuur alla külmumispiiri';
+
+  @override
+  String get se63f724268 => 'Toatemperatuur ebatavaliselt kõrge';
+
+  @override
+  String get s761eada289 => 'Seadme kella ei ole seadistatud';
+
+  @override
+  String s3582892646(String p0) {
+    return 'Viga: $p0';
+  }
+
+  @override
   String get s8f2ee89c28 => 'Andmed puuduvad';
 
   @override
@@ -11885,9 +12195,6 @@ class AppLocalizationsEt extends AppLocalizations {
   String get sa1115d4b0b => 'RTSP aadress, valgus (kaart)';
 
   @override
-  String get se995a6862d => 'Režiim';
-
-  @override
   String get s7cf6da2822 => 'Elus (MJPEG)';
 
   @override
@@ -12331,9 +12638,6 @@ class AppLocalizationsEt extends AppLocalizations {
   }
 
   @override
-  String get s43c9b88580 => 'Auto';
-
-  @override
   String get sd3cd4220ae => 'auto';
 
   @override
@@ -12716,9 +13020,6 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get sc096a735fd => 'IR-saatja IP. MQTT puhul maakleri aadress.';
-
-  @override
-  String get safc7f1325c => 'Soojuspumba kaubamärk';
 
   @override
   String get s7675ec1754 =>

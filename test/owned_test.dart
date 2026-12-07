@@ -1,0 +1,295 @@
+// MPL-41: bought Molaplan devices – claim codes, claim / release calls, ILP status, the controller's
+// traffic rules and the dedicated heat pump view.
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart' hide Threshold;
+import 'package:molaplan/account/supabase_api.dart';
+import 'package:molaplan/owned/ilp_link.dart';
+import 'package:molaplan/owned/ilp_model.dart';
+import 'package:molaplan/owned/owned_api.dart';
+import 'package:molaplan/owned/wifi_setup.dart';
+import 'package:molaplan/sharing/tile_links.dart';
+import 'package:molaplan/ui/owned_pages.dart';
+
+import 'camera_wizard_test.dart' show appState, host;
+
+Session _session() => Session(access: 'tok', refresh: 'r', expiresAt: DateTime.now().add(const Duration(hours: 1)), userId: 'u1', email: 'a@b.c');
+
+class FakeTransport implements IlpTransport {
+  bool ok = true;
+  String? user, pass, url;
+  final subs = <String>[];
+  final published = <(String, String)>[];
+  final _msgs = StreamController<(String, String)>.broadcast();
+  final _down = StreamController<void>.broadcast();
+  @override
+  Stream<(String, String)> get messages => _msgs.stream;
+  @override
+  Stream<void> get disconnected => _down.stream;
+  void deliver(String t, String p) => _msgs.add((t, p));
+  @override
+  Future<bool> connect(String url, String clientId, String username, String password) async {
+    this.url = url;
+    user = username;
+    pass = password;
+    return ok;
+  }
+
+  @override
+  void subscribe(String filter) => subs.add(filter);
+  @override
+  void publish(String topic, String payload) => published.add((topic, payload));
+  @override
+  void close() {}
+}
+
+const id = '0123456789abcdef';
+
+void main() {
+  group('claim code', () {
+    test('typed, spaced, lower case and links', () {
+      expect(parseClaimCode('abcd-efgh-23'), 'ABCDEFGH23');
+      expect(parseClaimCode(' ABCD EFGH 23 '), 'ABCDEFGH23');
+      expect(parseClaimCode('https://molaplan.com/app/?claim=ABCD-EFGH-23'), 'ABCDEFGH23');
+      expect(parseClaimCode('molaplan://claim/ABCDEFGH23'), 'ABCDEFGH23');
+      expect(prettyClaimCode('ABCDEFGH23'), 'ABCD-EFGH-23');
+    });
+    test('rejects wrong length and letters that are not used (0, 1, I, O)', () {
+      expect(parseClaimCode('ABCDEFGH2'), isNull);
+      expect(parseClaimCode('ABCDEFGH0O'), isNull);
+      expect(parseClaimCode(''), isNull);
+      expect(parseClaimCode('https://evil.example/?x=1'), isNull);
+    });
+    test('the label link opens the claim page (consumed once)', () {
+      final l = WebLaunch.parse(Uri.parse('https://molaplan.com/app/?claim=ABCD-EFGH-23'));
+      expect(l, isA<ClaimLaunch>());
+      expect((l as ClaimLaunch).code, 'ABCDEFGH23');
+      expect(l.consumeOnce, isTrue);
+      expect(WebLaunch.parse(Uri.parse('https://molaplan.com/app/?claim=bad')), isNull);
+    });
+  });
+
+  group('OwnedDeviceApi', () {
+    late List<http.Request> calls;
+    OwnedDeviceApi apiWith(Object? Function(http.Request) reply, {int status = 200}) {
+      calls = [];
+      final client = MockClient((r) async {
+        calls.add(r);
+        return http.Response(jsonEncode(reply(r)), status, headers: {'content-type': 'application/json'});
+      });
+      return OwnedDeviceApi(AccountApi(client: client), () async => _session());
+    }
+
+    test('claim sends the normalised code to mp_claim_device', () async {
+      final a = apiWith((_) => {'ok': true, 'id': id, 'model': 'ilp', 'name': 'Olohuone'});
+      final r = await a.claim('abcd efgh 23', name: ' Olohuone ');
+      expect(r.ok, isTrue);
+      expect(r.id, id);
+      expect(calls.single.url.path, endsWith('/rpc/mp_claim_device'));
+      expect(jsonDecode(calls.single.body), {'p_code': 'ABCDEFGH23', 'p_name': 'Olohuone'});
+      expect(calls.single.headers['Authorization'] ?? calls.single.headers['authorization'], 'Bearer tok');
+    });
+    test('server answers map to problems', () async {
+      for (final (e, p) in [
+        ('bad_code', ClaimProblem.badCode),
+        ('already_claimed', ClaimProblem.alreadyClaimed),
+        ('rate_limited', ClaimProblem.rateLimited),
+        ('not_signed_in', ClaimProblem.notSignedIn),
+      ]) {
+        final r = await apiWith((_) => {'ok': false, 'error': e}).claim('ABCDEFGH23');
+        expect(r.problem, p);
+        expect(claimProblemText(p).$1, isNotEmpty);
+      }
+    });
+    test('a malformed code is refused without a call', () async {
+      final a = apiWith((_) => {'ok': true});
+      expect((await a.claim('123')).problem, ClaimProblem.badCode);
+      expect(calls, isEmpty);
+    });
+    test('release returns the new one-time code', () async {
+      final a = apiWith((_) => {'ok': true, 'code': 'ZZZZ2222YY'});
+      expect(await a.release(id), 'ZZZZ2222YY');
+      expect(jsonDecode(calls.single.body), {'p_id': id});
+      final b = apiWith((_) => {'ok': false});
+      expect(await b.release(id), isNull);
+    });
+    test('list reads only the public columns (never the hashes)', () async {
+      final a = apiWith((_) => [
+        {'id': id, 'model': 'ilp', 'name': '', 'notify_topic': 'mpn-x', 'claimed_at': '2026-12-07T10:00:00Z'},
+      ]);
+      final l = await a.list();
+      expect(l.single.displayName, 'Molaplan-CDEF');
+      expect(l.single.notifyTopic, 'mpn-x');
+      final sel = calls.single.url.queryParameters['select']!;
+      expect(sel, isNot(contains('hash')));
+      expect(sel, isNot(contains('secret')));
+    });
+  });
+
+  test('IlpStatus parses the firmware JSON', () {
+    final s = IlpStatus.fromJson({
+      'power': true, 'mode': 'cool', 'setpoint': 23.5, 'fan': 'low', 'room': 24.1,
+      'faults': ['sensor', 'frost'], 'fw': '1.0.0', 'brand': 'DAIKIN', 'ts': 1796637600000,
+    });
+    expect(s.mode, 'cool');
+    expect(s.setpoint, 23.5);
+    expect(s.faults, ['sensor', 'frost']);
+    expect(s.ts, isNotNull);
+    expect(IlpStatus.fromJson({'mode': 'weird', 'ts': 12345}).mode, 'heat');
+    expect(IlpStatus.fromJson({'ts': 12345}).ts, isNull, reason: 'uptime, not a clock time');
+    expect(ilpFaultText('frost').$1, contains('jäätymis'));
+  });
+
+  group('IlpController', () {
+    late FakeTransport t;
+    IlpController make({String? token = 'tok'}) {
+      t = FakeTransport();
+      return IlpController(
+        id: id,
+        token: () async => token,
+        transport: () => t,
+        cooldown: const Duration(milliseconds: 300),
+        debounce: const Duration(milliseconds: 100),
+      );
+    }
+
+    test('logs in as user with the access token, subscribes only this device, asks status once', () async {
+      final c = make();
+      await c.start();
+      expect(t.user, 'user');
+      expect(t.pass, 'tok');
+      expect(t.url, '$mqttBrokerBase$id');
+      expect(t.subs, ['mp/$id/#']);
+      expect(t.published, [('mp/$id/cmd', '{"cmd":"status"}')]);
+      expect(c.state, IlpLinkState.connected);
+      c.dispose();
+    });
+
+    test('state, online and last update', () async {
+      final c = make();
+      await c.start();
+      t.deliver('mp/$id/online', '1');
+      t.deliver('mp/$id/state', jsonEncode({'power': true, 'setpoint': 21, 'faults': ['ir'], 'ts': 1796637600000}));
+      await Future<void>.delayed(Duration.zero);
+      expect(c.deviceOnline, isTrue);
+      expect(c.status!.faults, ['ir']);
+      expect(c.lastUpdate, DateTime.fromMillisecondsSinceEpoch(1796637600000));
+      t.deliver('mp/$id/online', '0');
+      await Future<void>.delayed(Duration.zero);
+      expect(c.deviceOnline, isFalse);
+      c.dispose();
+    });
+
+    test('setpoint taps are debounced and merged; commands respect the cooldown', () async {
+      final c = make();
+      await c.start();
+      t.published.clear();
+      c.setSetpoint(21.5);
+      c.setSetpoint(22);
+      c.setSetpoint(22.5);
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+      expect(t.published.length, 1);
+      expect(jsonDecode(t.published.last.$2), {'cmd': 'set', 'temp': 22.5});
+      c.setMode('cool');
+      c.setFan('high');
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(t.published.length, 1, reason: 'still in the cooldown');
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      expect(t.published.length, 2);
+      expect(jsonDecode(t.published.last.$2), {'cmd': 'set', 'mode': 'cool', 'fan': 'high'});
+      c.dispose();
+    });
+
+    test('device cooldown answer → resend later; rate limit / offline → notice', () async {
+      final c = make();
+      await c.start();
+      c.setPower(true);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      final n = t.published.length;
+      t.deliver('mp/$id/resp', '{"ok":false,"error":"rate_limited"}');
+      await Future<void>.delayed(Duration.zero);
+      expect(c.notice!.$1, contains('Liian monta'));
+      t.deliver('mp/$id/resp', '{"ok":false,"error":"device_offline"}');
+      await Future<void>.delayed(Duration.zero);
+      expect(c.notice!.$1, contains('ei ole yhteydessä'));
+      t.deliver('mp/$id/resp', '{"ok":true}');
+      await Future<void>.delayed(Duration.zero);
+      expect(c.notice, isNull);
+      expect(t.published.length, n);
+      c.dispose();
+    });
+
+    test('without a session there is no connection attempt', () async {
+      final c = make(token: null);
+      await c.start();
+      expect(c.state, IlpLinkState.notOwner);
+      expect(t.user, isNull);
+      c.dispose();
+    });
+  });
+
+  test('Wi-Fi from the app: code + network to the device setup page', () async {
+    late http.Request req;
+    final ok = await sendWifiToDevice(
+      setupCode: '1234 5678',
+      ssid: 'Koti',
+      password: 'pw',
+      client: MockClient((r) async {
+        req = r;
+        return http.Response('{"ok":true}', 200);
+      }),
+    );
+    expect(ok, WifiSetupResult.ok);
+    expect(req.url.toString(), 'http://192.168.4.1/api/wifi');
+    expect(jsonDecode(req.body), {'code': '12345678', 'ssid': 'Koti', 'pass': 'pw'});
+    final bad = await sendWifiToDevice(setupCode: '0', ssid: 'x', password: 'y', client: MockClient((_) async => http.Response('', 401)));
+    expect(bad, WifiSetupResult.wrongCode);
+  });
+
+  testWidgets('ILP view: dial, room temperature, faults, offline and Edistyneet', (tester) async {
+    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final st = await appState(tester);
+    final t = FakeTransport();
+    final c = IlpController(id: id, token: () async => 'tok', transport: () => t);
+    await tester.runAsync(c.start);
+    await tester.pumpWidget(host(st, IlpPage(device: OwnedDevice(id: id, model: 'ilp', name: 'Olohuone'), controller: c)));
+    t.deliver('mp/$id/online', '1');
+    t.deliver('mp/$id/state', jsonEncode({'power': true, 'mode': 'heat', 'setpoint': 21.5, 'room': 20.3, 'faults': ['sensor'], 'ts': 1796637600000}));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+    await tester.pump();
+    expect(find.text('Olohuone'), findsOneWidget);
+    expect(find.text('21,5 °C'), findsOneWidget);
+    expect(find.text('Huone: 20,3 °C'), findsOneWidget);
+    expect(find.text('Yhteydessä'), findsOneWidget);
+    expect(find.byKey(const ValueKey('ilp-fault-sensor')), findsOneWidget);
+    expect(find.byKey(const ValueKey('ilp-updated')), findsOneWidget);
+    expect(find.text('Lämmitys'), findsOneWidget);
+    expect(find.text('Edistyneet'), findsOneWidget);
+    expect(find.text('Vapauta laite'), findsNothing, reason: 'behind Edistyneet');
+    await tester.tap(find.text('Edistyneet'));
+    await tester.pumpAndSettle();
+    expect(find.text('Vapauta laite'), findsOneWidget);
+
+    t.deliver('mp/$id/online', '0');
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+    await tester.pump();
+    expect(find.text('Laite ei ole yhteydessä'), findsOneWidget);
+    final plus = tester.widget<IconButton>(find.byKey(const ValueKey('ilp-plus')));
+    expect(plus.onPressed, isNull, reason: 'no commands to an offline device');
+    c.dispose();
+  });
+
+  testWidgets('claim page asks to sign in first', (tester) async {
+    final st = await appState(tester);
+    await tester.pumpWidget(host(st, const ClaimDevicePage(initialCode: 'ABCDEFGH23')));
+    await tester.pump();
+    expect(find.byKey(const ValueKey('claim-signin')), findsOneWidget);
+    expect(find.byKey(const ValueKey('claim-submit')), findsNothing);
+  });
+}

@@ -950,6 +950,26 @@
  "@sa39e78050c": {
   "x-mt": true
  },
+ "s9bb545e9b3": "Logga in eller skapa ett konto",
+ "sb3345b4d84": "Namn (valfritt)",
+ "s8e574c3313": "Effekt",
+ "se995a6862d": "Läge",
+ "s018d2e08f4": "Fläkt",
+ "sf4caddf894": "Avancerat",
+ "safc7f1325c": "Värmepumpens märke",
+ "s303e36247f": "Svängning",
+ "s59d55f8882": "Byt namn",
+ "s162a85c6ef": "Spara",
+ "sd6f41faa1d": "Kopiera",
+ "s8613961a5a": "Meddelanden",
+ "@s8613961a5a": {
+  "x-mt": true
+ },
+ "s9f9c574cf9": "Wi-Fi lösenord",
+ "@s9f9c574cf9": {
+  "x-mt": true
+ },
+ "s1e593aeca2": "Stäng",
  "sc51b1e0dc0": "Vad vill du lägga till?",
  "@sc51b1e0dc0": {
   "x-mt": true
@@ -1333,7 +1353,6 @@
  "s48100f1b53": "Fast pris",
  "s6cf09a3103": "Köparens marginal (dras av)",
  "s2cc12cd50e": "Försäljningspris",
- "s162a85c6ef": "Spara",
  "s43b55c13c5": "Sök misslyckades. kontrollera anslutningen.",
  "@s43b55c13c5": {
   "x-mt": true
@@ -1387,7 +1406,6 @@
  "sc871df3444": "Som standard skrivs lyckade hämtningar bara till loggen (Loggar och trender → Datahämtningar). En avisering skickas om en hämtning fortsätter att misslyckas.",
  "sd9762f0556": "Kopierat",
  "s703e5ec00e": "Länken kopierad",
- "sd6f41faa1d": "Kopiera",
  "s3bfcb448ea": "Öppna länken",
  "s5794ae95b6": "Genväg och hemskärm",
  "sd0ebbc7196": "Gör rutan \"{p0}\" till en länk, en egen ikon på hemskärmen eller en iPhone-widget. Länkar och skript innehåller aldrig PIN-kod eller lösenord – kommandon ber om bekräftelse och PIN-kod varje gång.",
@@ -1520,7 +1538,6 @@
  "@s0fc5f4d788": {
   "x-mt": true
  },
- "sf4caddf894": "Avancerat",
  "s3e05e0efab": "Wi-Fi/Ethernet-adresser",
  "@s3e05e0efab": {
   "x-mt": true
@@ -1584,7 +1601,6 @@
  "@s97c9304643": {
   "x-mt": true
  },
- "s1e593aeca2": "Stäng",
  "sf5768a876d": "Inaktiverad",
  "@sf5768a876d": {
   "x-mt": true
@@ -1964,10 +1980,6 @@
  },
  "sf48dd63b0a": "Nätverksnamn",
  "@sf48dd63b0a": {
-  "x-mt": true
- },
- "s9f9c574cf9": "Wi-Fi lösenord",
- "@s9f9c574cf9": {
   "x-mt": true
  },
  "sc58a7d7121": "Hemmets namn",
@@ -3318,7 +3330,6 @@
  "se893c16dba": "Logg / trend",
  "s459297a847": "Kortets stil och grupper",
  "s46d0983ce8": "Lägg till på startskärmen",
- "s59d55f8882": "Byt namn",
  "s84ada1ae69": "Ändra PIN",
  "@s84ada1ae69": {
   "x-mt": true
@@ -3666,7 +3677,6 @@
   "x-mt": true
  },
  "s82714aa826": "Kräver ett konto.",
- "s9bb545e9b3": "Logga in eller skapa ett konto",
  "sfb4df77773": "Ge knappen ett namn.",
  "@sfb4df77773": {
   "x-mt": true
@@ -3807,10 +3817,6 @@
  "s9cf8aec76a": "Tillståndet är {p0} gammalt",
  "s84819cca05": "Sista larmet {p0}",
  "@s84819cca05": {
-  "x-mt": true
- },
- "s8613961a5a": "Meddelanden",
- "@s8613961a5a": {
   "x-mt": true
  },
  "s8814efe188": "Välj om den här enheten ska skicka en push-avisering och med vilken prioritet. Standardvärdena är lugna: bara larm och en tyst enhet meddelar dig. Aviseringar går till ditt ntfy-ämne och visas i appen.",
@@ -4031,6 +4037,10 @@
  },
  "s2171bc4310": "Kameralösenordet saknas. Ange kamerakontoanvändarnamnet och lösenordet i kamerainställningarna igen.",
  "@s2171bc4310": {
+  "x-mt": true
+ },
+ "see8614b256": "Kameran vägrade inloggningen – kontrollera användarnamn och lösenord (kamerakontot).",
+ "@see8614b256": {
   "x-mt": true
  },
  "s5f36d79393": "Kameran känner inte till den här videoadressen (RTSP 404). Lägg till kameran igen eller skriv RTSP-adressen för hand.",
@@ -6898,7 +6908,6 @@
  },
  "s0e655a209f": "Lägg till ändå",
  "sa376ec78ec": "Lampa",
- "s8e574c3313": "Effekt",
  "sa9360bdda1": "Fläkt",
  "sc7d02fbe84": "Värmepump",
  "sfb63e3c23f": "Lås",
@@ -7446,7 +7455,6 @@
  "@s339446ffe7": {
   "x-mt": true
  },
- "s018d2e08f4": "Fläkt",
  "s11a7c24b38": "Inget värde",
  "s79bbbe6195": "kurva",
  "@s79bbbe6195": {
@@ -7647,6 +7655,10 @@
  },
  "sd2a6c2f91d": "Tailscale, Nabu Casa och andra fjärradresser. Token är sparad på den här anslutningen.",
  "s57a2b4c869": "Lägg till entiteter",
+ "s3841848d29": "Testa kamerainloggningen",
+ "@s3841848d29": {
+  "x-mt": true
+ },
  "s837e0fc5e6": "IR är envägs: värmepumpen bekräftar inte kommandon. Tiles visar det sista skickade tillståndet.",
  "@s837e0fc5e6": {
   "x-mt": true
@@ -7657,6 +7669,10 @@
  },
  "s48ab7baef8": "Ta bort Molaplans användare från enheten",
  "@s48ab7baef8": {
+  "x-mt": true
+ },
+ "s1144a1c094": "Testet gör ett inloggningsförsök till kameran. Tryck inte på det många gånger i rad: med fel inloggning kan kameran låsa kontot ett tag.",
+ "@s1144a1c094": {
   "x-mt": true
  },
  "s09737988fd": "Anslutningen fungerar!",
@@ -9645,6 +9661,9 @@
  "@sd42e5dc462": {
   "x-mt": true
  },
+ "s4c74fef3ee": "LG",
+ "s9a1c9036fa": "Fläkt",
+ "s43c9b88580": "Auto",
  "s8f2ee89c28": "Inga data",
  "sa2029e688b": "Öppna Molaplan på en enhet där rutan visas",
  "sfdaa9523b0": "min gammal",
@@ -10654,7 +10673,6 @@
  "@sa1115d4b0b": {
   "x-mt": true
  },
- "se995a6862d": "Läge",
  "s7cf6da2822": "Live (MJPEG)",
  "@s7cf6da2822": {
   "x-mt": true
@@ -11099,7 +11117,6 @@
  "@s120026628c": {
   "x-mt": true
  },
- "s43c9b88580": "Auto",
  "sd3cd4220ae": "auto auto auto auto auto",
  "@sd3cd4220ae": {
   "x-mt": true
@@ -11467,7 +11484,6 @@
  "@sc096a735fd": {
   "x-mt": true
  },
- "safc7f1325c": "Värmepumpens märke",
  "s7675ec1754": "Välj märket på enheten eller fjärrkontrollen. Om det inte reagerar, prova \"Övrigt\" med ett alternativt protokoll.",
  "@s7675ec1754": {
   "x-mt": true
@@ -13863,6 +13879,26 @@
  "@s13a91fe322": {
   "x-mt": true
  },
+ "s2341eba718": "Detta är inte en kamera.",
+ "@s2341eba718": {
+  "x-mt": true
+ },
+ "s917253e69f": "Kameran har ingen video (RTSP) adress, så inloggningen kan inte testas på detta sätt.",
+ "@s917253e69f": {
+  "x-mt": true
+ },
+ "scad019c358": "Den här enheten kan inte se kameran direkt och ingen hembro är ansluten. Anslut hembron (Fjärråtkomst) och försök igen.",
+ "@scad019c358": {
+  "x-mt": true
+ },
+ "s4187ab91fe": "Hembron svarade inte på testet. Kontrollera att hembron är på och försök igen.",
+ "@s4187ab91fe": {
+  "x-mt": true
+ },
+ "s5bca22e2a8": "Kameran ({p0}) svarade inte på den här enheten. Kontrollera adressen och att den här enheten är på samma nätverk som kameran.",
+ "@s5bca22e2a8": {
+  "x-mt": true
+ },
  "sb9964cfb3b": "Effekt {p0}",
  "s08d04d58a9": "Kanal {p0}",
  "@s08d04d58a9": {
@@ -14777,6 +14813,14 @@
  "@sec1a9b4a22": {
   "x-mt": true
  },
+ "s34e45394e3": "Kameran vägrade inloggningen – kontrollera användarnamnet och lösenordet (kamerakontot)",
+ "@s34e45394e3": {
+  "x-mt": true
+ },
+ "s021ac0fa29": " kan inte nå kameran ({p1}). Kontrollera att kameran är på och på samma nätverk som .",
+ "@s021ac0fa29": {
+  "x-mt": true
+ },
  "s1d9748f823": "Kameran känner inte till den här videoadressen (RTSP 404). Lägg till kameran igen eller skriv RTSP-adressen för hand",
  "@s1d9748f823": {
   "x-mt": true
@@ -15157,44 +15201,344 @@
  "@s93cc7b53b6": {
   "x-mt": true
  },
- "see8614b256": "Kameran vägrade inloggningen – kontrollera användarnamn och lösenord (kamerakontot).",
- "@see8614b256": {
+ "se4efcc7301": "Köpte Molaplan-enheter",
+ "@se4efcc7301": {
   "x-mt": true
  },
- "s3841848d29": "Testa kamerainloggningen",
- "@s3841848d29": {
+ "sb350fd6662": "En köpt enhet är kopplad till ditt Molaplan-konto så att du kan styra det hemifrån också. Logga in eller skapa ett konto först.",
+ "@sb350fd6662": {
   "x-mt": true
  },
- "s1144a1c094": "Testet gör ett inloggningsförsök till kameran. Tryck inte på det många gånger i rad: med fel inloggning kan kameran låsa kontot ett tag.",
- "@s1144a1c094": {
+ "sce30c8a88f": "Du har inte köpt Molaplan-enheter ännu. Lägg till en med anspråkskoden på enhetsetiketten.",
+ "@sce30c8a88f": {
   "x-mt": true
  },
- "s2341eba718": "Detta är inte en kamera.",
- "@s2341eba718": {
+ "s944a583328": "Värmepumpstyrenhet · {p0}",
+ "@s944a583328": {
   "x-mt": true
  },
- "s917253e69f": "Kameran har ingen video (RTSP) adress, så inloggningen kan inte testas på detta sätt.",
- "@s917253e69f": {
+ "sbaaca91a89": "Lägg till en köpt enhet",
+ "@sbaaca91a89": {
   "x-mt": true
  },
- "scad019c358": "Den här enheten kan inte se kameran direkt och ingen hembro är ansluten. Anslut hembron (Fjärråtkomst) och försök igen.",
- "@scad019c358": {
+ "sc28c64eaa6": "Fordringskoden är på enhetsetiketten och rutan. Den fungerar en gång: enheten är kopplad till detta konto och ingen annan kan styra det efter det.",
+ "@sc28c64eaa6": {
   "x-mt": true
  },
- "s4187ab91fe": "Hembron svarade inte på testet. Kontrollera att hembron är på och försök igen.",
- "@s4187ab91fe": {
+ "s5231cfa4a2": "Logga in på ditt Molaplan-konto eller skapa ett första.",
+ "@s5231cfa4a2": {
   "x-mt": true
  },
- "s5bca22e2a8": "Kameran ({p0}) svarade inte på den här enheten. Kontrollera adressen och att den här enheten är på samma nätverk som kameran.",
- "@s5bca22e2a8": {
+ "s3253999bd8": "Skanna etiketten QR-kod",
+ "@s3253999bd8": {
   "x-mt": true
  },
- "s34e45394e3": "Kameran vägrade inloggningen – kontrollera användarnamnet och lösenordet (kamerakontot)",
- "@s34e45394e3": {
+ "sf15cc9323e": "Kravkod",
+ "@sf15cc9323e": {
   "x-mt": true
  },
- "s021ac0fa29": " kan inte nå kameran ({p1}). Kontrollera att kameran är på och på samma nätverk som .",
- "@s021ac0fa29": {
+ "sbd6a7d3a08": "E.g. vardagsrum",
+ "@sbd6a7d3a08": {
+  "x-mt": true
+ },
+ "sb0844cd720": "Länka enheten till mitt konto",
+ "@sb0844cd720": {
+  "x-mt": true
+ },
+ "scdd4bbb47e": "Peka kameran på etiketten QR-kod",
+ "@scdd4bbb47e": {
+  "x-mt": true
+ },
+ "se5321557e3": "Kan inte använda kameran. Skriv koden istället.",
+ "@se5321557e3": {
+  "x-mt": true
+ },
+ "sa18019dd7f": "Uppdaterad {p0}",
+ "@sa18019dd7f": {
+  "x-mt": true
+ },
+ "s44d394a223": "Faults",
+ "@s44d394a223": {
+  "x-mt": true
+ },
+ "sa228542187": "Ingen information ännu.",
+ "@sa228542187": {
+  "x-mt": true
+ },
+ "sb50466077c": "Inga fel",
+ "@sb50466077c": {
+  "x-mt": true
+ },
+ "s3905da83d1": "Enheten är nu kopplad till ditt konto. Anslut det i nära värmepumpen. Om det inte finns på ditt hem Wi-Fi ännu, gå med i nätverket {p0} med din telefon eller dator (lösenordet är installationskoden på etiketten) och välj ditt hemnätverk på sidan som öppnas. Du kan också ge Wi-Fi-detaljer under Avancerad › Wi-Fi-installation.",
+ "@s3905da83d1": {
+  "x-mt": true
+ },
+ "sc9ea726e1a": "Rum: -",
+ "@sc9ea726e1a": {
+  "x-mt": true
+ },
+ "s6585f37293": "Rum: {p0} °C",
+ "@s6585f37293": {
+  "x-mt": true
+ },
+ "s8d04ccf004": "Cooler",
+ "@s8d04ccf004": {
+  "x-mt": true
+ },
+ "s243d29a2ef": "Varmare",
+ "@s243d29a2ef": {
+  "x-mt": true
+ },
+ "sd111b08663": "Wi-Fi-installation",
+ "@sd111b08663": {
+  "x-mt": true
+ },
+ "see7d48750e": "Gå med i enhetsnätverket {p0} först",
+ "@see7d48750e": {
+  "x-mt": true
+ },
+ "sa57db79096": "Uppdatera firmware",
+ "@sa57db79096": {
+  "x-mt": true
+ },
+ "s79e36d7ab7": "Version {p0}",
+ "@s79e36d7ab7": {
+  "x-mt": true
+ },
+ "s820b5e9e19": "Enheten hämtar den senaste versionen om det finns en.",
+ "@s820b5e9e19": {
+  "x-mt": true
+ },
+ "sfb63ff31ad": "Få status nu",
+ "@sfb63ff31ad": {
+  "x-mt": true
+ },
+ "s2f840fc20a": "Släpp enheten",
+ "@s2f840fc20a": {
+  "x-mt": true
+ },
+ "s09764513bf": "Till exempel innan du säljer: Enheten är olämplig från ditt konto.",
+ "@s09764513bf": {
+  "x-mt": true
+ },
+ "seffec7167d": "Att spara namnet misslyckades.",
+ "@seffec7167d": {
+  "x-mt": true
+ },
+ "s8fc9c181fd": "Släpp enheten?",
+ "@s8fc9c181fd": {
+  "x-mt": true
+ },
+ "s55a979781a": "Enheten är olämplig från ditt konto och du kan inte längre styra det. Den gamla etikettkoden slutar fungera; du får en ny engångskod för att ge till den nya ägaren. Återställning av enheten släpper inte den.",
+ "@s55a979781a": {
+  "x-mt": true
+ },
+ "s8082b16e73": "Släpp",
+ "@s8082b16e73": {
+  "x-mt": true
+ },
+ "s3e4a4495f2": "Släpp misslyckades. Försök igen.",
+ "@s3e4a4495f2": {
+  "x-mt": true
+ },
+ "s400e748403": "Device släppt",
+ "@s400e748403": {
+  "x-mt": true
+ },
+ "sc05e7ac739": "Ny anspråkskod för den nya ägaren (visas först nu):",
+ "@sc05e7ac739": {
+  "x-mt": true
+ },
+ "s568b160a01": "Meddelanden till denna webbläsare",
+ "@s568b160a01": {
+  "x-mt": true
+ },
+ "s69231e4005": "Om fel och förlorad anslutning. På iPhone lägg till Molaplan till Home Screen först.",
+ "@s69231e4005": {
+  "x-mt": true
+ },
+ "s77e3dc102b": "Saved. Enheten går nu med i ditt hemnätverk - gå tillbaka till ditt eget nätverk.",
+ "@s77e3dc102b": {
+  "x-mt": true
+ },
+ "sb3daa4f578": "Inställningskoden var fel.",
+ "@sb3daa4f578": {
+  "x-mt": true
+ },
+ "sbb942ac00a": "Kunde inte nå enheten. Gå med i nätverket {p0} först.",
+ "@sbb942ac00a": {
+  "x-mt": true
+ },
+ "sc566b4b681": "Enheten accepterade inte detaljerna.",
+ "@sc566b4b681": {
+  "x-mt": true
+ },
+ "sc51ce9ac20": "Håll enhetsknappen i 3 sekunder om det egna nätverket {p0} inte är synligt. Gå med i den och fyll i detaljerna.",
+ "@sc51ce9ac20": {
+  "x-mt": true
+ },
+ "sb81a531db7": "Inställningskod (label)",
+ "@sb81a531db7": {
+  "x-mt": true
+ },
+ "s2413b1cdfb": "Home Wi-Fi-namn",
+ "@s2413b1cdfb": {
+  "x-mt": true
+ },
+ "s7edbc8741c": "Skicka till enheten",
+ "@s7edbc8741c": {
+  "x-mt": true
+ },
+ "s9dc8e17249": "Köpte Molaplan-enhet",
+ "@s9dc8e17249": {
+  "x-mt": true
+ },
+ "sfa3f89559b": "En färdigprogrammerad enhet, t.ex. en värmepumpskontrollant. Länka den till ditt konto med etikettkoden - fungerar också hemifrån.",
+ "@sfa3f89559b": {
+  "x-mt": true
+ },
+ "safe524ce9e": "För många förändringar – vänta ett ögonblick.",
+ "@safe524ce9e": {
+  "x-mt": true
+ },
+ "s4a198253bb": "Enheten är offline. Förändringen gick inte igenom.",
+ "@s4a198253bb": {
+  "x-mt": true
+ },
+ "s1b25eaf164": "Välj värmepumpsmärket under Avancerad.",
+ "@s1b25eaf164": {
+  "x-mt": true
+ },
+ "s1cc38dc53e": "Enheten accepterade inte förändringen: {p0}",
+ "@s1cc38dc53e": {
+  "x-mt": true
+ },
+ "sfb55b4ba61": "Koden erkändes inte. Kontrollera anspråkskoden på enhetsetiketten (10 tecken, t.ex. ABCD-EFGH-23).",
+ "@sfb55b4ba61": {
+  "x-mt": true
+ },
+ "s9fa0c19c3e": "Den här enheten är redan kopplad till ett annat konto. Den tidigare ägaren måste släppa den i Molaplan först.",
+ "@s9fa0c19c3e": {
+  "x-mt": true
+ },
+ "s71ee5516cd": "För många försök. Vänta 15 minuter och försök igen.",
+ "@s71ee5516cd": {
+  "x-mt": true
+ },
+ "s6132710570": "Logga in på ditt Molaplan-konto först.",
+ "@s6132710570": {
+  "x-mt": true
+ },
+ "sf9c51eb58e": "Ingen anslutning. Kontrollera internetanslutningen.",
+ "@sf9c51eb58e": {
+  "x-mt": true
+ },
+ "s7d5cb4f975": "Tjänsten svarade inte. Försök igen inom kort.",
+ "@s7d5cb4f975": {
+  "x-mt": true
+ },
+ "s995ad0c742": "Mitsubishi Heavy (SRK/ZS, 152-bit)",
+ "@s995ad0c742": {
+  "x-mt": true
+ },
+ "s9187ca8f85": "Mitsubishi Heavy (88-bit)",
+ "@s9187ca8f85": {
+  "x-mt": true
+ },
+ "sd4f6b4e165": "Mitsubishi Electric",
+ "@sd4f6b4e165": {
+  "x-mt": true
+ },
+ "sf54005ea60": "Daikin",
+ "@sf54005ea60": {
+  "x-mt": true
+ },
+ "s7eb3a57b05": "Panasonic",
+ "@s7eb3a57b05": {
+  "x-mt": true
+ },
+ "sd38c0133f3": "Toshiba",
+ "@sd38c0133f3": {
+  "x-mt": true
+ },
+ "s790ae6bbb6": "Fujitsu",
+ "@s790ae6bbb6": {
+  "x-mt": true
+ },
+ "s144b5da425": "Samsung Samsung Samsung",
+ "@s144b5da425": {
+  "x-mt": true
+ },
+ "s3c51301e0c": "Gree",
+ "@s3c51301e0c": {
+  "x-mt": true
+ },
+ "s547cdad40f": "Hitachi",
+ "@s547cdad40f": {
+  "x-mt": true
+ },
+ "s0c096edcfb": "Midea",
+ "@s0c096edcfb": {
+  "x-mt": true
+ },
+ "sec6cb20706": "Transportör",
+ "@sec6cb20706": {
+  "x-mt": true
+ },
+ "sfa99bb2871": "Electra",
+ "@sfa99bb2871": {
+  "x-mt": true
+ },
+ "sde688397c3": "Haier",
+ "@sde688397c3": {
+  "x-mt": true
+ },
+ "sd74157038b": "Sharp",
+ "@sd74157038b": {
+  "x-mt": true
+ },
+ "s05b591248a": "Quietest",
+ "@s05b591248a": {
+  "x-mt": true
+ },
+ "s32a08cf39a": "Högsta",
+ "@s32a08cf39a": {
+  "x-mt": true
+ },
+ "s8641876508": "Ingen Wi-Fi-anslutning",
+ "@s8641876508": {
+  "x-mt": true
+ },
+ "s3aab9fccd9": "Ingen koppling till Molaplan-tjänsten",
+ "@s3aab9fccd9": {
+  "x-mt": true
+ },
+ "s7000ea5410": "Temperatursensorn svarar inte",
+ "@s7000ea5410": {
+  "x-mt": true
+ },
+ "sf89bae46f1": "Värmepumpsmärket inte valt (avancerat)",
+ "@sf89bae46f1": {
+  "x-mt": true
+ },
+ "s4e866c27fb": "Kommandot nådde inte värmepumpen",
+ "@s4e866c27fb": {
+  "x-mt": true
+ },
+ "s1a958e60a2": "Rumstemperatur under frysgräns",
+ "@s1a958e60a2": {
+  "x-mt": true
+ },
+ "se63f724268": "Rumstemperatur ovanligt hög",
+ "@se63f724268": {
+  "x-mt": true
+ },
+ "s761eada289": "Enhetsklockan är inte inställd",
+ "@s761eada289": {
+  "x-mt": true
+ },
+ "s3582892646": "fel: {p0}",
+ "@s3582892646": {
   "x-mt": true
  }
 }

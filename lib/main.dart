@@ -31,6 +31,7 @@ import 'version.dart';
 import 'prices/prices.dart';
 import 'state/app_state.dart';
 import 'state/home_launcher.dart';
+import 'owned/owned_store.dart' show pendingClaimCode;
 import 'state/storage.dart';
 import 'state/secret_store_factory.dart';
 import 'state/web_guest.dart';
@@ -109,6 +110,7 @@ Future<void> main() async {
   state.update.autoCheck = !Plat.isWeb;
   // t128u: notification taps (molaplan://tile/ID), the Windows tray, Android permission.
   await DeepLinks.init();
+  if (launch is ClaimLaunch) pendingClaimCode = launch.code;
   final link = launch?.appLink;
   if (link != null) DeepLinks.open(link);
   if (launch != null && launch.consumeOnce) replaceBrowserUrl(Uri.base.path.isEmpty ? '/' : Uri.base.path);

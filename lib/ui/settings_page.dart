@@ -1,5 +1,6 @@
 import 'connections_page.dart';
 import '../core/plat.dart';
+import 'owned_pages.dart';
 import 'ha_picker.dart';
 import 'ha_connection_flow.dart';
 import 'energy_pages.dart';
@@ -133,6 +134,17 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
               const SizedBox(height: 8),
               const SyncStatusCard(),
+              const SizedBox(height: 8),
+              // MPL-41 (R799): bought Molaplan devices (e.g. the heat pump controller).
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  key: const ValueKey('settings-owned'),
+                  onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const OwnedDevicesPage())),
+                  icon: const Icon(Icons.thermostat),
+                  label: Text(tx(context, 'Ostetut Molaplan-laitteet', 'Bought Molaplan devices')),
+                ),
+              ),
               const SizedBox(height: 8),
               Align(
                 alignment: Alignment.centerLeft,

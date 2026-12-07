@@ -36,7 +36,7 @@ from pathlib import Path
 
 PROJECT = "fhuqbzdumxlqmgibhobl"
 ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"  # no 0/O/1/I – the same as mp_new_code() in the database
-CLAIM_URL = "https://molaplan.com/app/#claim="
+CLAIM_URL = "https://molaplan.com/app/?claim="
 MODELS = {"ilp": ("Molaplan ILP", "Ilmalämpöpumpun ohjain")}
 
 

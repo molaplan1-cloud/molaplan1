@@ -113,6 +113,10 @@ List<NtfyListenTarget> ntfyListenTargets({
   if (notify != null && notify.enabled && notify.topic.trim().isNotEmpty) {
     add(notify.server, notify.topic, notify.token ?? '', 'notify');
   }
+  // MPL-41 (R803): fault / offline notices of the user's own Molaplan devices (topics only the owner reads).
+  for (final t in NtfyListen.ownedTopics) {
+    add('https://ntfy.molaplan.com', t, '', 'device');
+  }
   for (final c in connections) {
     if (c.type != 'ntfy_device') continue;
     final all = c.all;
@@ -131,6 +135,9 @@ class NtfyListen with WidgetsBindingObserver {
   static final NtfyListen instance = NtfyListen._();
 
   static bool nativeActive = false;
+
+  /// MPL-41: notification topics of the signed-in user's Molaplan devices (set by OwnedStore).
+  static List<String> ownedTopics = const [];
   static bool _observing = false;
   String? _lastJson;
 

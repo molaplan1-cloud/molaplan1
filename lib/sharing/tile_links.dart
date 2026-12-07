@@ -15,6 +15,7 @@ library;
 
 import 'dart:convert';
 import 'dart:math';
+import '../owned/owned_api.dart' show parseClaimCode;
 
 import '../energy/price_colors.dart';
 import '../l10n/l10n.dart';
@@ -154,6 +155,9 @@ sealed class WebLaunch {
     if (validTileId(q['view'])) return TileViewLaunch(q['view']!);
     if (validTileId(q['run'])) return TileRunLaunch(q['run']!);
     if (validTileId(q['tile'])) return TileOpenLaunch(q['tile']!);
+    // MPL-41 (R799): the QR link on a bought device's label.
+    final claim = parseClaimCode(q['claim'] ?? '');
+    if (q.containsKey('claim') && claim != null) return ClaimLaunch(claim);
     return null;
   }
 
@@ -162,6 +166,14 @@ sealed class WebLaunch {
 
   /// Run / open links are consumed once: the address bar is reset so a reload does nothing.
   bool get consumeOnce => false;
+}
+
+/// MPL-41: `?claim=CODE` – opens "Lisää ostettu laite" with the code filled in (never claims by itself).
+class ClaimLaunch extends WebLaunch {
+  const ClaimLaunch(this.code);
+  final String code;
+  @override
+  bool get consumeOnce => true;
 }
 
 class PriceViewLaunch extends WebLaunch {

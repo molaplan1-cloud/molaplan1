@@ -1016,6 +1016,215 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sa39e78050c => 'Välj Välj Välj Välj';
 
   @override
+  String get se4efcc7301 => 'Köpte Molaplan-enheter';
+
+  @override
+  String get sb350fd6662 =>
+      'En köpt enhet är kopplad till ditt Molaplan-konto så att du kan styra det hemifrån också. Logga in eller skapa ett konto först.';
+
+  @override
+  String get s9bb545e9b3 => 'Logga in eller skapa ett konto';
+
+  @override
+  String get sce30c8a88f =>
+      'Du har inte köpt Molaplan-enheter ännu. Lägg till en med anspråkskoden på enhetsetiketten.';
+
+  @override
+  String s944a583328(String p0) {
+    return 'Värmepumpstyrenhet · $p0';
+  }
+
+  @override
+  String get sbaaca91a89 => 'Lägg till en köpt enhet';
+
+  @override
+  String get sc28c64eaa6 =>
+      'Fordringskoden är på enhetsetiketten och rutan. Den fungerar en gång: enheten är kopplad till detta konto och ingen annan kan styra det efter det.';
+
+  @override
+  String get s5231cfa4a2 =>
+      'Logga in på ditt Molaplan-konto eller skapa ett första.';
+
+  @override
+  String get s3253999bd8 => 'Skanna etiketten QR-kod';
+
+  @override
+  String get sf15cc9323e => 'Kravkod';
+
+  @override
+  String get sb3345b4d84 => 'Namn (valfritt)';
+
+  @override
+  String get sbd6a7d3a08 => 'E.g. vardagsrum';
+
+  @override
+  String get sb0844cd720 => 'Länka enheten till mitt konto';
+
+  @override
+  String get scdd4bbb47e => 'Peka kameran på etiketten QR-kod';
+
+  @override
+  String get se5321557e3 => 'Kan inte använda kameran. Skriv koden istället.';
+
+  @override
+  String sa18019dd7f(String p0) {
+    return 'Uppdaterad $p0';
+  }
+
+  @override
+  String get s8e574c3313 => 'Effekt';
+
+  @override
+  String get se995a6862d => 'Läge';
+
+  @override
+  String get s018d2e08f4 => 'Fläkt';
+
+  @override
+  String get s44d394a223 => 'Faults';
+
+  @override
+  String get sa228542187 => 'Ingen information ännu.';
+
+  @override
+  String get sb50466077c => 'Inga fel';
+
+  @override
+  String s3905da83d1(String p0) {
+    return 'Enheten är nu kopplad till ditt konto. Anslut det i nära värmepumpen. Om det inte finns på ditt hem Wi-Fi ännu, gå med i nätverket $p0 med din telefon eller dator (lösenordet är installationskoden på etiketten) och välj ditt hemnätverk på sidan som öppnas. Du kan också ge Wi-Fi-detaljer under Avancerad › Wi-Fi-installation.';
+  }
+
+  @override
+  String get sc9ea726e1a => 'Rum: -';
+
+  @override
+  String s6585f37293(String p0) {
+    return 'Rum: $p0 °C';
+  }
+
+  @override
+  String get s8d04ccf004 => 'Cooler';
+
+  @override
+  String get s243d29a2ef => 'Varmare';
+
+  @override
+  String get sf4caddf894 => 'Avancerat';
+
+  @override
+  String get safc7f1325c => 'Värmepumpens märke';
+
+  @override
+  String get s303e36247f => 'Svängning';
+
+  @override
+  String get s59d55f8882 => 'Byt namn';
+
+  @override
+  String get sd111b08663 => 'Wi-Fi-installation';
+
+  @override
+  String see7d48750e(String p0) {
+    return 'Gå med i enhetsnätverket $p0 först';
+  }
+
+  @override
+  String get sa57db79096 => 'Uppdatera firmware';
+
+  @override
+  String s79e36d7ab7(String p0) {
+    return 'Version $p0';
+  }
+
+  @override
+  String get s820b5e9e19 =>
+      'Enheten hämtar den senaste versionen om det finns en.';
+
+  @override
+  String get sfb63ff31ad => 'Få status nu';
+
+  @override
+  String get s2f840fc20a => 'Släpp enheten';
+
+  @override
+  String get s09764513bf =>
+      'Till exempel innan du säljer: Enheten är olämplig från ditt konto.';
+
+  @override
+  String get s162a85c6ef => 'Spara';
+
+  @override
+  String get seffec7167d => 'Att spara namnet misslyckades.';
+
+  @override
+  String get s8fc9c181fd => 'Släpp enheten?';
+
+  @override
+  String get s55a979781a =>
+      'Enheten är olämplig från ditt konto och du kan inte längre styra det. Den gamla etikettkoden slutar fungera; du får en ny engångskod för att ge till den nya ägaren. Återställning av enheten släpper inte den.';
+
+  @override
+  String get s8082b16e73 => 'Släpp';
+
+  @override
+  String get s3e4a4495f2 => 'Släpp misslyckades. Försök igen.';
+
+  @override
+  String get s400e748403 => 'Device släppt';
+
+  @override
+  String get sc05e7ac739 =>
+      'Ny anspråkskod för den nya ägaren (visas först nu):';
+
+  @override
+  String get sd6f41faa1d => 'Kopiera';
+
+  @override
+  String get s568b160a01 => 'Meddelanden till denna webbläsare';
+
+  @override
+  String get s69231e4005 =>
+      'Om fel och förlorad anslutning. På iPhone lägg till Molaplan till Home Screen först.';
+
+  @override
+  String get s8613961a5a => 'Meddelanden';
+
+  @override
+  String get s77e3dc102b =>
+      'Saved. Enheten går nu med i ditt hemnätverk - gå tillbaka till ditt eget nätverk.';
+
+  @override
+  String get sb3daa4f578 => 'Inställningskoden var fel.';
+
+  @override
+  String sbb942ac00a(String p0) {
+    return 'Kunde inte nå enheten. Gå med i nätverket $p0 först.';
+  }
+
+  @override
+  String get sc566b4b681 => 'Enheten accepterade inte detaljerna.';
+
+  @override
+  String sc51ce9ac20(String p0) {
+    return 'Håll enhetsknappen i 3 sekunder om det egna nätverket $p0 inte är synligt. Gå med i den och fyll i detaljerna.';
+  }
+
+  @override
+  String get sb81a531db7 => 'Inställningskod (label)';
+
+  @override
+  String get s2413b1cdfb => 'Home Wi-Fi-namn';
+
+  @override
+  String get s9f9c574cf9 => 'Wi-Fi lösenord';
+
+  @override
+  String get s1e593aeca2 => 'Stäng';
+
+  @override
+  String get s7edbc8741c => 'Skicka till enheten';
+
+  @override
   String get sc51b1e0dc0 => 'Vad vill du lägga till?';
 
   @override
@@ -1611,9 +1820,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s2cc12cd50e => 'Försäljningspris';
 
   @override
-  String get s162a85c6ef => 'Spara';
-
-  @override
   String get s43b55c13c5 => 'Sök misslyckades. kontrollera anslutningen.';
 
   @override
@@ -1725,9 +1931,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s703e5ec00e => 'Länken kopierad';
-
-  @override
-  String get sd6f41faa1d => 'Kopiera';
 
   @override
   String get s3bfcb448ea => 'Öppna länken';
@@ -1924,9 +2127,6 @@ class AppLocalizationsSv extends AppLocalizations {
       'Re-checkade var 15: e tills det fungerar; detta meddelande försvinner sedan av sig själv.';
 
   @override
-  String get sf4caddf894 => 'Avancerat';
-
-  @override
   String get s3e05e0efab => 'Wi-Fi/Ethernet-adresser';
 
   @override
@@ -1988,9 +2188,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s97c9304643 => 'Tid';
-
-  @override
-  String get s1e593aeca2 => 'Stäng';
 
   @override
   String get sf5768a876d => 'Inaktiverad';
@@ -2388,9 +2585,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sf48dd63b0a => 'Nätverksnamn';
-
-  @override
-  String get s9f9c574cf9 => 'Wi-Fi lösenord';
 
   @override
   String get sc58a7d7121 => 'Hemmets namn';
@@ -3929,9 +4123,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s46d0983ce8 => 'Lägg till på startskärmen';
 
   @override
-  String get s59d55f8882 => 'Byt namn';
-
-  @override
   String get s84ada1ae69 => 'Ändra PIN';
 
   @override
@@ -4254,9 +4445,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get s82714aa826 => 'Kräver ett konto.';
 
   @override
-  String get s9bb545e9b3 => 'Logga in eller skapa ett konto';
-
-  @override
   String get sfb4df77773 => 'Ge knappen ett namn.';
 
   @override
@@ -4398,9 +4586,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String s84819cca05(String p0) {
     return 'Sista larmet $p0';
   }
-
-  @override
-  String get s8613961a5a => 'Meddelanden';
 
   @override
   String get s8814efe188 =>
@@ -7224,6 +7409,13 @@ class AppLocalizationsSv extends AppLocalizations {
       'Den här enheten stannar hemma, alltid på (laddare + Wi-Fi) och passerar fjärrkommandon till dina enheter.';
 
   @override
+  String get s9dc8e17249 => 'Köpte Molaplan-enhet';
+
+  @override
+  String get sfa3f89559b =>
+      'En färdigprogrammerad enhet, t.ex. en värmepumpskontrollant. Länka den till ditt konto med etikettkoden - fungerar också hemifrån.';
+
+  @override
   String get sa949a952bf => 'Lägg till hembro (Molaplan Bridge-enhet)';
 
   @override
@@ -7720,9 +7912,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sa376ec78ec => 'Lampa';
-
-  @override
-  String get s8e574c3313 => 'Effekt';
 
   @override
   String get sa9360bdda1 => 'Fläkt';
@@ -8350,9 +8539,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get s339446ffe7 => 'Utomhus';
-
-  @override
-  String get s018d2e08f4 => 'Fläkt';
 
   @override
   String get s11a7c24b38 => 'Inget värde';
@@ -10882,6 +11068,132 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get safe524ce9e => 'För många förändringar – vänta ett ögonblick.';
+
+  @override
+  String get s4a198253bb =>
+      'Enheten är offline. Förändringen gick inte igenom.';
+
+  @override
+  String get s1b25eaf164 => 'Välj värmepumpsmärket under Avancerad.';
+
+  @override
+  String s1cc38dc53e(String p0) {
+    return 'Enheten accepterade inte förändringen: $p0';
+  }
+
+  @override
+  String get sfb55b4ba61 =>
+      'Koden erkändes inte. Kontrollera anspråkskoden på enhetsetiketten (10 tecken, t.ex. ABCD-EFGH-23).';
+
+  @override
+  String get s9fa0c19c3e =>
+      'Den här enheten är redan kopplad till ett annat konto. Den tidigare ägaren måste släppa den i Molaplan först.';
+
+  @override
+  String get s71ee5516cd =>
+      'För många försök. Vänta 15 minuter och försök igen.';
+
+  @override
+  String get s6132710570 => 'Logga in på ditt Molaplan-konto först.';
+
+  @override
+  String get sf9c51eb58e =>
+      'Ingen anslutning. Kontrollera internetanslutningen.';
+
+  @override
+  String get s7d5cb4f975 => 'Tjänsten svarade inte. Försök igen inom kort.';
+
+  @override
+  String get s995ad0c742 => 'Mitsubishi Heavy (SRK/ZS, 152-bit)';
+
+  @override
+  String get s9187ca8f85 => 'Mitsubishi Heavy (88-bit)';
+
+  @override
+  String get sd4f6b4e165 => 'Mitsubishi Electric';
+
+  @override
+  String get sf54005ea60 => 'Daikin';
+
+  @override
+  String get s7eb3a57b05 => 'Panasonic';
+
+  @override
+  String get sd38c0133f3 => 'Toshiba';
+
+  @override
+  String get s790ae6bbb6 => 'Fujitsu';
+
+  @override
+  String get s4c74fef3ee => 'LG';
+
+  @override
+  String get s144b5da425 => 'Samsung Samsung Samsung';
+
+  @override
+  String get s3c51301e0c => 'Gree';
+
+  @override
+  String get s547cdad40f => 'Hitachi';
+
+  @override
+  String get s0c096edcfb => 'Midea';
+
+  @override
+  String get sec6cb20706 => 'Transportör';
+
+  @override
+  String get sfa99bb2871 => 'Electra';
+
+  @override
+  String get sde688397c3 => 'Haier';
+
+  @override
+  String get sd74157038b => 'Sharp';
+
+  @override
+  String get s9a1c9036fa => 'Fläkt';
+
+  @override
+  String get s43c9b88580 => 'Auto';
+
+  @override
+  String get s05b591248a => 'Quietest';
+
+  @override
+  String get s32a08cf39a => 'Högsta';
+
+  @override
+  String get s8641876508 => 'Ingen Wi-Fi-anslutning';
+
+  @override
+  String get s3aab9fccd9 => 'Ingen koppling till Molaplan-tjänsten';
+
+  @override
+  String get s7000ea5410 => 'Temperatursensorn svarar inte';
+
+  @override
+  String get sf89bae46f1 => 'Värmepumpsmärket inte valt (avancerat)';
+
+  @override
+  String get s4e866c27fb => 'Kommandot nådde inte värmepumpen';
+
+  @override
+  String get s1a958e60a2 => 'Rumstemperatur under frysgräns';
+
+  @override
+  String get se63f724268 => 'Rumstemperatur ovanligt hög';
+
+  @override
+  String get s761eada289 => 'Enhetsklockan är inte inställd';
+
+  @override
+  String s3582892646(String p0) {
+    return 'fel: $p0';
+  }
+
+  @override
   String get s8f2ee89c28 => 'Inga data';
 
   @override
@@ -11910,9 +12222,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sa1115d4b0b => 'RTSP-adress, ljus (kort)';
 
   @override
-  String get se995a6862d => 'Läge';
-
-  @override
   String get s7cf6da2822 => 'Live (MJPEG)';
 
   @override
@@ -12358,9 +12667,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get s43c9b88580 => 'Auto';
-
-  @override
   String get sd3cd4220ae => 'auto auto auto auto auto';
 
   @override
@@ -12742,9 +13048,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get sc096a735fd => 'IP av IR-sändaren. För MQTT, mäklaren adress.';
-
-  @override
-  String get safc7f1325c => 'Värmepumpens märke';
 
   @override
   String get s7675ec1754 =>

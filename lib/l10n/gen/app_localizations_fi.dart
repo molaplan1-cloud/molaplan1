@@ -1023,6 +1023,212 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sa39e78050c => 'Valitse';
 
   @override
+  String get se4efcc7301 => 'Ostetut Molaplan-laitteet';
+
+  @override
+  String get sb350fd6662 =>
+      'Ostettu laite liitetään Molaplan-tiliin, jotta voit ohjata sitä myös kodin ulkopuolelta. Kirjaudu tai luo tili ensin.';
+
+  @override
+  String get s9bb545e9b3 => 'Kirjaudu tai luo tili';
+
+  @override
+  String get sce30c8a88f =>
+      'Sinulla ei vielä ole ostettuja Molaplan-laitteita. Lisää laite laitteen tarrassa olevalla lunastuskoodilla.';
+
+  @override
+  String s944a583328(String p0) {
+    return 'Ilmalämpöpumpun ohjain · $p0';
+  }
+
+  @override
+  String get sbaaca91a89 => 'Lisää ostettu laite';
+
+  @override
+  String get sc28c64eaa6 =>
+      'Lunastuskoodi on laitteen tarrassa ja pakkauksessa. Koodi toimii kerran: laite liitetään tähän tiliin, eikä kukaan muu voi sen jälkeen ohjata sitä.';
+
+  @override
+  String get s5231cfa4a2 => 'Kirjaudu ensin Molaplan-tiliin tai luo uusi tili.';
+
+  @override
+  String get s3253999bd8 => 'Lue tarran QR-koodi';
+
+  @override
+  String get sf15cc9323e => 'Lunastuskoodi';
+
+  @override
+  String get sb3345b4d84 => 'Nimi (valinnainen)';
+
+  @override
+  String get sbd6a7d3a08 => 'Esim. Olohuone';
+
+  @override
+  String get sb0844cd720 => 'Liitä laite tiliin';
+
+  @override
+  String get scdd4bbb47e => 'Osoita kameralla tarran QR-koodia';
+
+  @override
+  String get se5321557e3 => 'Kameraa ei voi käyttää. Kirjoita koodi käsin.';
+
+  @override
+  String sa18019dd7f(String p0) {
+    return 'Päivitetty $p0';
+  }
+
+  @override
+  String get s8e574c3313 => 'Virta';
+
+  @override
+  String get se995a6862d => 'Tila';
+
+  @override
+  String get s018d2e08f4 => 'Puhallin';
+
+  @override
+  String get s44d394a223 => 'Vikatilanteet';
+
+  @override
+  String get sa228542187 => 'Ei tietoa vielä.';
+
+  @override
+  String get sb50466077c => 'Ei vikoja';
+
+  @override
+  String s3905da83d1(String p0) {
+    return 'Laite on nyt liitetty tiliisi. Kytke se virtaan lämpöpumpun lähelle. Jos laite ei vielä ole kodin Wi-Fi-verkossa, liity puhelimella tai tietokoneella verkkoon $p0 (salasana on tarran asetuskoodi) ja valitse kodin verkko avautuvalta sivulta. Voit antaa Wi-Fi-tiedot myös kohdasta Edistyneet › Wi-Fi-asetus.';
+  }
+
+  @override
+  String get sc9ea726e1a => 'Huone: –';
+
+  @override
+  String s6585f37293(String p0) {
+    return 'Huone: $p0 °C';
+  }
+
+  @override
+  String get s8d04ccf004 => 'Viileämmäksi';
+
+  @override
+  String get s243d29a2ef => 'Lämpimämmäksi';
+
+  @override
+  String get sf4caddf894 => 'Edistyneet';
+
+  @override
+  String get safc7f1325c => 'Lämpöpumpun merkki';
+
+  @override
+  String get s303e36247f => 'Lamellien kääntö';
+
+  @override
+  String get s59d55f8882 => 'Nimeä uudelleen';
+
+  @override
+  String get sd111b08663 => 'Wi-Fi-asetus';
+
+  @override
+  String see7d48750e(String p0) {
+    return 'Liity ensin laitteen verkkoon $p0';
+  }
+
+  @override
+  String get sa57db79096 => 'Päivitä laiteohjelmisto';
+
+  @override
+  String s79e36d7ab7(String p0) {
+    return 'Versio $p0';
+  }
+
+  @override
+  String get s820b5e9e19 => 'Laite hakee uusimman version, jos sellainen on.';
+
+  @override
+  String get sfb63ff31ad => 'Hae tila nyt';
+
+  @override
+  String get s2f840fc20a => 'Vapauta laite';
+
+  @override
+  String get s09764513bf => 'Esim. myyntiä varten: laite irrotetaan tilistäsi.';
+
+  @override
+  String get s162a85c6ef => 'Tallenna';
+
+  @override
+  String get seffec7167d => 'Nimen tallennus epäonnistui.';
+
+  @override
+  String get s8fc9c181fd => 'Vapautetaanko laite?';
+
+  @override
+  String get s55a979781a =>
+      'Laite irrotetaan tilistäsi, etkä voi enää ohjata sitä. Tarran vanha koodi lakkaa toimimasta; saat uuden kertakäyttöisen koodin, jonka voit antaa uudelle omistajalle. Laitteen tehdasasetusten palautus ei vapauta laitetta.';
+
+  @override
+  String get s8082b16e73 => 'Vapauta';
+
+  @override
+  String get s3e4a4495f2 => 'Vapautus epäonnistui. Yritä uudelleen.';
+
+  @override
+  String get s400e748403 => 'Laite vapautettu';
+
+  @override
+  String get sc05e7ac739 =>
+      'Uusi lunastuskoodi uudelle omistajalle (näytetään vain nyt):';
+
+  @override
+  String get sd6f41faa1d => 'Kopioi';
+
+  @override
+  String get s568b160a01 => 'Ilmoitukset tähän selaimeen';
+
+  @override
+  String get s69231e4005 =>
+      'Vioista ja yhteyden katkeamisesta. iPhonessa lisää Molaplan ensin Koti-valikkoon.';
+
+  @override
+  String get s8613961a5a => 'Ilmoitukset';
+
+  @override
+  String get s77e3dc102b =>
+      'Tallennettu. Laite liittyy nyt kodin verkkoon – palaa omaan verkkoosi.';
+
+  @override
+  String get sb3daa4f578 => 'Asetuskoodi oli väärin.';
+
+  @override
+  String sbb942ac00a(String p0) {
+    return 'Laitetta ei tavoitettu. Liity ensin verkkoon $p0.';
+  }
+
+  @override
+  String get sc566b4b681 => 'Laite ei hyväksynyt tietoja.';
+
+  @override
+  String sc51ce9ac20(String p0) {
+    return 'Pidä laitteen painiketta pohjassa 3 sekuntia, jos sen oma verkko $p0 ei näy. Liity siihen ja täytä tiedot.';
+  }
+
+  @override
+  String get sb81a531db7 => 'Asetuskoodi (tarrasta)';
+
+  @override
+  String get s2413b1cdfb => 'Kodin Wi-Fi-verkon nimi';
+
+  @override
+  String get s9f9c574cf9 => 'Wi-Fi-salasana';
+
+  @override
+  String get s1e593aeca2 => 'Sulje';
+
+  @override
+  String get s7edbc8741c => 'Lähetä laitteelle';
+
+  @override
   String get sc51b1e0dc0 => 'Mitä lisätään?';
 
   @override
@@ -1620,9 +1826,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s2cc12cd50e => 'Myyntihinta';
 
   @override
-  String get s162a85c6ef => 'Tallenna';
-
-  @override
   String get s43b55c13c5 => 'Haku ei onnistunut. Tarkista verkkoyhteys.';
 
   @override
@@ -1734,9 +1937,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s703e5ec00e => 'Linkki kopioitu';
-
-  @override
-  String get sd6f41faa1d => 'Kopioi';
 
   @override
   String get s3bfcb448ea => 'Avaa';
@@ -1933,9 +2133,6 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tarkistetaan itsestään 15 s välein, kunnes yhteys toimii. Ilmoitus poistuu silloin itsestään.';
 
   @override
-  String get sf4caddf894 => 'Edistyneet';
-
-  @override
   String get s3e05e0efab => 'Wi-Fi/Ethernet-osoitteet';
 
   @override
@@ -1997,9 +2194,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s97c9304643 => 'Aika';
-
-  @override
-  String get s1e593aeca2 => 'Sulje';
 
   @override
   String get sf5768a876d => 'Pois käytöstä';
@@ -2398,9 +2592,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sf48dd63b0a => 'Verkon nimi';
-
-  @override
-  String get s9f9c574cf9 => 'Wi-Fi-salasana';
 
   @override
   String get sc58a7d7121 => 'Kodin nimi';
@@ -3939,9 +4130,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s46d0983ce8 => 'Lisää aloitusnäytölle';
 
   @override
-  String get s59d55f8882 => 'Nimeä uudelleen';
-
-  @override
   String get s84ada1ae69 => 'Vaihda PIN';
 
   @override
@@ -4260,9 +4448,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get s82714aa826 => 'Vaatii tilin.';
 
   @override
-  String get s9bb545e9b3 => 'Kirjaudu tai luo tili';
-
-  @override
   String get sfb4df77773 => 'Anna napille nimi, esim. \"Turbo\".';
 
   @override
@@ -4407,9 +4592,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String s84819cca05(String p0) {
     return 'Viim. hälytys $p0';
   }
-
-  @override
-  String get s8613961a5a => 'Ilmoitukset';
 
   @override
   String get s8814efe188 =>
@@ -7236,6 +7418,13 @@ class AppLocalizationsFi extends AppLocalizations {
       'Tämä laite jää kotiin aina päälle (laturiin ja wifiin) ja välittää etänä annetut komennot kodin laitteille.';
 
   @override
+  String get s9dc8e17249 => 'Ostettu Molaplan-laite';
+
+  @override
+  String get sfa3f89559b =>
+      'Valmiiksi ohjelmoitu laite, esim. ilmalämpöpumpun ohjain. Liitä se tiliisi tarran koodilla – toimii myös kodin ulkopuolelta.';
+
+  @override
   String get sa949a952bf => 'Lisää kotisilta (Molaplan Bridge -laite)';
 
   @override
@@ -7730,9 +7919,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get sa376ec78ec => 'Valo';
-
-  @override
-  String get s8e574c3313 => 'Virta';
 
   @override
   String get sa9360bdda1 => 'Tuuletin';
@@ -8358,9 +8544,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get s339446ffe7 => 'Ulkona';
-
-  @override
-  String get s018d2e08f4 => 'Puhallin';
 
   @override
   String get s11a7c24b38 => 'Ei lukemaa';
@@ -10894,6 +11077,132 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get safe524ce9e => 'Liian monta muutosta – odota hetki.';
+
+  @override
+  String get s4a198253bb =>
+      'Laite ei ole yhteydessä. Muutos ei mennyt perille.';
+
+  @override
+  String get s1b25eaf164 => 'Valitse lämpöpumpun merkki kohdasta Edistyneet.';
+
+  @override
+  String s1cc38dc53e(String p0) {
+    return 'Laite ei hyväksynyt muutosta: $p0';
+  }
+
+  @override
+  String get sfb55b4ba61 =>
+      'Koodia ei tunnistettu. Tarkista lunastuskoodi laitteen tarrasta (10 merkkiä, esim. ABCD-EFGH-23).';
+
+  @override
+  String get s9fa0c19c3e =>
+      'Laite on jo liitetty toiseen tiliin. Edellisen omistajan pitää ensin vapauttaa se Molaplanissa.';
+
+  @override
+  String get s71ee5516cd =>
+      'Liian monta yritystä. Odota 15 minuuttia ja yritä uudelleen.';
+
+  @override
+  String get s6132710570 => 'Kirjaudu ensin Molaplan-tiliin.';
+
+  @override
+  String get sf9c51eb58e => 'Ei yhteyttä. Tarkista internetyhteys.';
+
+  @override
+  String get s7d5cb4f975 =>
+      'Palvelu ei vastannut. Yritä hetken päästä uudelleen.';
+
+  @override
+  String get s995ad0c742 => 'MITSUBISHI_HEAVY_152';
+
+  @override
+  String get s9187ca8f85 => 'MITSUBISHI_HEAVY_88';
+
+  @override
+  String get sd4f6b4e165 => 'MITSUBISHI_AC';
+
+  @override
+  String get sf54005ea60 => 'DAIKIN';
+
+  @override
+  String get s7eb3a57b05 => 'PANASONIC_AC';
+
+  @override
+  String get sd38c0133f3 => 'TOSHIBA_AC';
+
+  @override
+  String get s790ae6bbb6 => 'FUJITSU_AC';
+
+  @override
+  String get s4c74fef3ee => 'LG';
+
+  @override
+  String get s144b5da425 => 'SAMSUNG_AC';
+
+  @override
+  String get s3c51301e0c => 'GREE';
+
+  @override
+  String get s547cdad40f => 'HITACHI_AC';
+
+  @override
+  String get s0c096edcfb => 'MIDEA';
+
+  @override
+  String get sec6cb20706 => 'CARRIER_AC64';
+
+  @override
+  String get sfa99bb2871 => 'ELECTRA_AC';
+
+  @override
+  String get sde688397c3 => 'HAIER_AC_YRW02';
+
+  @override
+  String get sd74157038b => 'SHARP_AC';
+
+  @override
+  String get s9a1c9036fa => 'Tuuletus';
+
+  @override
+  String get s43c9b88580 => 'Automaatti';
+
+  @override
+  String get s05b591248a => 'Hiljaisin';
+
+  @override
+  String get s32a08cf39a => 'Suurin';
+
+  @override
+  String get s8641876508 => 'Ei Wi-Fi-yhteyttä';
+
+  @override
+  String get s3aab9fccd9 => 'Ei yhteyttä Molaplan-palveluun';
+
+  @override
+  String get s7000ea5410 => 'Lämpötila-anturi ei vastaa';
+
+  @override
+  String get sf89bae46f1 => 'Lämpöpumpun merkkiä ei ole valittu (Edistyneet)';
+
+  @override
+  String get s4e866c27fb => 'Lämpöpumpun ohjauskäsky ei mennyt perille';
+
+  @override
+  String get s1a958e60a2 => 'Huonelämpö alle jäätymisrajan';
+
+  @override
+  String get se63f724268 => 'Huonelämpö poikkeuksellisen korkea';
+
+  @override
+  String get s761eada289 => 'Laitteen kello ei ole ajassa';
+
+  @override
+  String s3582892646(String p0) {
+    return 'Vika: $p0';
+  }
+
+  @override
   String get s8f2ee89c28 => 'Ei tietoa';
 
   @override
@@ -11926,9 +12235,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sa1115d4b0b => 'RTSP-osoite, kevyt (ruutu)';
 
   @override
-  String get se995a6862d => 'Tila';
-
-  @override
   String get s7cf6da2822 => 'Liikkuva kuva (MJPEG)';
 
   @override
@@ -12380,9 +12686,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get s43c9b88580 => 'Automaatti';
-
-  @override
   String get sd3cd4220ae => 'automaatti';
 
   @override
@@ -12776,9 +13079,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get sc096a735fd =>
       'IR-lähettimen IP-osoite. Jos valitsit MQTT:n, kirjoita tähän MQTT-välittäjän osoite.';
-
-  @override
-  String get safc7f1325c => 'Lämpöpumpun merkki';
 
   @override
   String get s7675ec1754 =>

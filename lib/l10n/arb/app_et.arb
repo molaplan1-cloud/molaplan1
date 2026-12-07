@@ -950,6 +950,26 @@
  "@sa39e78050c": {
   "x-mt": true
  },
+ "s9bb545e9b3": "Logi sisse või loo konto",
+ "sb3345b4d84": "Nimi (valikuline)",
+ "s8e574c3313": "Võimsus",
+ "se995a6862d": "Režiim",
+ "s018d2e08f4": "Ventilaator",
+ "sf4caddf894": "Täpsemalt",
+ "safc7f1325c": "Soojuspumba kaubamärk",
+ "s303e36247f": "Õõtsumine",
+ "s59d55f8882": "Nimeta ümber",
+ "s162a85c6ef": "Salvesta",
+ "sd6f41faa1d": "Kopeeri",
+ "s8613961a5a": "Teated",
+ "@s8613961a5a": {
+  "x-mt": true
+ },
+ "s9f9c574cf9": "Wi-Fi parool",
+ "@s9f9c574cf9": {
+  "x-mt": true
+ },
+ "s1e593aeca2": "Sulge",
  "sc51b1e0dc0": "Mida sa lisada tahad?",
  "@sc51b1e0dc0": {
   "x-mt": true
@@ -1333,7 +1353,6 @@
  "s48100f1b53": "Fikseeritud hind",
  "s6cf09a3103": "Ostja marginaal (lahutatakse)",
  "s2cc12cd50e": "Müügihind",
- "s162a85c6ef": "Salvesta",
  "s43b55c13c5": "Otsimine nurjus. Kontrolli ühendust.",
  "@s43b55c13c5": {
   "x-mt": true
@@ -1387,7 +1406,6 @@
  "sc871df3444": "Vaikimisi kirjutatakse õnnestunud päringud ainult logisse (Logid ja trendid → Andmepäringud). Teade saadetakse, kui päring ebaõnnestub korduvalt.",
  "sd9762f0556": "Kopeeritud",
  "s703e5ec00e": "Link kopeeritud",
- "sd6f41faa1d": "Kopeeri",
  "s3bfcb448ea": "Ava link",
  "s5794ae95b6": "Otsetee ja avakuva",
  "sd0ebbc7196": "Tee paanist \"{p0}\" link, oma avakuva ikoon või iPhone''i vidin. Lingid ja skriptid ei sisalda kunagi PIN-koodi ega parooli – käsud küsivad iga kord kinnitust ja PIN-koodi.",
@@ -1520,7 +1538,6 @@
  "@s0fc5f4d788": {
   "x-mt": true
  },
- "sf4caddf894": "Täpsemalt",
  "s3e05e0efab": "Wi-Fi/Etherneti aadressid",
  "@s3e05e0efab": {
   "x-mt": true
@@ -1584,7 +1601,6 @@
  "@s97c9304643": {
   "x-mt": true
  },
- "s1e593aeca2": "Sulge",
  "sf5768a876d": "Keelatud",
  "@sf5768a876d": {
   "x-mt": true
@@ -1964,10 +1980,6 @@
  },
  "sf48dd63b0a": "Võrgu nimi",
  "@sf48dd63b0a": {
-  "x-mt": true
- },
- "s9f9c574cf9": "Wi-Fi parool",
- "@s9f9c574cf9": {
   "x-mt": true
  },
  "sc58a7d7121": "Kodu nimi",
@@ -3318,7 +3330,6 @@
  "se893c16dba": "Logi / trend",
  "s459297a847": "Kaardi stiil ja rühmitamine",
  "s46d0983ce8": "Lisa avaekraanile",
- "s59d55f8882": "Nimeta ümber",
  "s84ada1ae69": "Muuda PIN-koodi",
  "@s84ada1ae69": {
   "x-mt": true
@@ -3666,7 +3677,6 @@
   "x-mt": true
  },
  "s82714aa826": "Nõuab kontot.",
- "s9bb545e9b3": "Logi sisse või loo konto",
  "sfb4df77773": "Anna nupule nimi.",
  "@sfb4df77773": {
   "x-mt": true
@@ -3810,10 +3820,6 @@
  "s9cf8aec76a": "Olek on {p0} vana",
  "s84819cca05": "Viimane häire {p0}",
  "@s84819cca05": {
-  "x-mt": true
- },
- "s8613961a5a": "Teated",
- "@s8613961a5a": {
   "x-mt": true
  },
  "s8814efe188": "Vali, kas see seade saadab push-teavituse ja millise tähtsusega. Vaikeväärtused on vaiksed: teavituse saadab ainult häire või vaikiv seade. Teavitused lähevad sinu ntfy-teemale ja ilmuvad rakendusse.",
@@ -4034,6 +4040,10 @@
  },
  "s2171bc4310": "Kaamera parool puudub. Sisesta kaamera seadistustesse uuesti kaamera konto kasutajanimi ja parool.",
  "@s2171bc4310": {
+  "x-mt": true
+ },
+ "see8614b256": "Kaamera keeldus sisselogimisest – kontrolli kasutajanime ja parooli (kaamera kontot).",
+ "@see8614b256": {
   "x-mt": true
  },
  "s5f36d79393": "Kaamera ei tea seda videoaadressi (RTSP 404). Lisa kaamera uuesti või kirjuta RTSP aadress käsitsi.",
@@ -6910,7 +6920,6 @@
  },
  "s0e655a209f": "Lisa ikkagi",
  "sa376ec78ec": "Valgusti",
- "s8e574c3313": "Võimsus",
  "sa9360bdda1": "Ventilaator",
  "sc7d02fbe84": "Soojuspump",
  "sfb63e3c23f": "Lukustage",
@@ -7464,7 +7473,6 @@
  "@s339446ffe7": {
   "x-mt": true
  },
- "s018d2e08f4": "Ventilaator",
  "s11a7c24b38": "Näit puudub",
  "s79bbbe6195": "kõver",
  "@s79bbbe6195": {
@@ -7665,6 +7673,10 @@
  },
  "sd2a6c2f91d": "Tailscale, Nabu Casa ja muud kaugaadressid. Token on salvestatud sellele ühendusele.",
  "s57a2b4c869": "Lisa olemid",
+ "s3841848d29": "Kaamera sisselogimise testimine",
+ "@s3841848d29": {
+  "x-mt": true
+ },
  "s837e0fc5e6": "IR on ühesuunaline: soojuspump ei kinnita käske. Plaadid näitavad viimast saadetud olekut.",
  "@s837e0fc5e6": {
   "x-mt": true
@@ -7675,6 +7687,10 @@
  },
  "s48ab7baef8": "Eemalda Molaplani kasutaja seadmest",
  "@s48ab7baef8": {
+  "x-mt": true
+ },
+ "s1144a1c094": "Test teeb ühe sisselogimiskatse kaamerasse. Ära vajuta seda mitu korda järjest: vale sisselogimise korral võib kaamera konto mõneks ajaks lukustada.",
+ "@s1144a1c094": {
   "x-mt": true
  },
  "s09737988fd": "Ühendus töötab!",
@@ -9669,6 +9685,9 @@
  "@sd42e5dc462": {
   "x-mt": true
  },
+ "s4c74fef3ee": "LG",
+ "s9a1c9036fa": "Ventilaator",
+ "s43c9b88580": "Auto",
  "s8f2ee89c28": "Andmed puuduvad",
  "sa2029e688b": "Ava Molaplan seadmes, kus paan on nähtaval",
  "sfdaa9523b0": "min vana",
@@ -10687,7 +10706,6 @@
  "@sa1115d4b0b": {
   "x-mt": true
  },
- "se995a6862d": "Režiim",
  "s7cf6da2822": "Elus (MJPEG)",
  "@s7cf6da2822": {
   "x-mt": true
@@ -11144,7 +11162,6 @@
  "@s120026628c": {
   "x-mt": true
  },
- "s43c9b88580": "Auto",
  "sd3cd4220ae": "auto",
  "@sd3cd4220ae": {
   "x-mt": true
@@ -11512,7 +11529,6 @@
  "@sc096a735fd": {
   "x-mt": true
  },
- "safc7f1325c": "Soojuspumba kaubamärk",
  "s7675ec1754": "Vali seadme mark või pult. Kui see ei reageeri, proovi alternatiivse protokolliga \"Muu\".",
  "@s7675ec1754": {
   "x-mt": true
@@ -13905,6 +13921,26 @@
  "@s13a91fe322": {
   "x-mt": true
  },
+ "s2341eba718": "See pole kaamera.",
+ "@s2341eba718": {
+  "x-mt": true
+ },
+ "s917253e69f": "Kaameral ei ole video (RTSP) aadressi, seega ei saa sisselogimist sel viisil testida.",
+ "@s917253e69f": {
+  "x-mt": true
+ },
+ "scad019c358": "See seade ei näe kaamerat otse ja ükski kodusild ei ole ühendatud. Ühenda kodusild (kaugjuurdepääs) ja proovi uuesti.",
+ "@scad019c358": {
+  "x-mt": true
+ },
+ "s4187ab91fe": "Kodusild ei vastanud testile. Kontrolli, kas kodusild on sees ja proovi uuesti.",
+ "@s4187ab91fe": {
+  "x-mt": true
+ },
+ "s5bca22e2a8": "Kaamera ({p0}) ei vastanud sellelt seadmelt. Kontrolli aadressi ja seda, kas seade on kaameraga samas võrgus.",
+ "@s5bca22e2a8": {
+  "x-mt": true
+ },
  "sb9964cfb3b": "Võimsus {p0}",
  "s08d04d58a9": "Kanal {p0}",
  "@s08d04d58a9": {
@@ -14822,6 +14858,14 @@
  "@sec1a9b4a22": {
   "x-mt": true
  },
+ "s34e45394e3": "Kaamera keeldus sisselogimisest - kontrollige kasutajanime ja parooli (kaamera konto). (proovis.)",
+ "@s34e45394e3": {
+  "x-mt": true
+ },
+ "s021ac0fa29": " ei jõua kaamerani ({p1}). Kontrollige, kas kaamera on sisse lülitatud ja samas võrgus.",
+ "@s021ac0fa29": {
+  "x-mt": true
+ },
  "s1d9748f823": "Kaamera ei tea seda videoaadressi (RTSP 404). Lisa kaamera uuesti või kirjuta RTSP aadress käsitsi. (proovitud)",
  "@s1d9748f823": {
   "x-mt": true
@@ -15202,44 +15246,344 @@
  "@s93cc7b53b6": {
   "x-mt": true
  },
- "see8614b256": "Kaamera keeldus sisselogimisest – kontrolli kasutajanime ja parooli (kaamera kontot).",
- "@see8614b256": {
+ "se4efcc7301": "Ostsin Molaplani seadmed",
+ "@se4efcc7301": {
   "x-mt": true
  },
- "s3841848d29": "Kaamera sisselogimise testimine",
- "@s3841848d29": {
+ "sb350fd6662": "Ostetud seade on seotud sinu Molaplani kontoga, nii et saad seda juhtida ka kodust eemal. Logi sisse või loo esmalt konto.",
+ "@sb350fd6662": {
   "x-mt": true
  },
- "s1144a1c094": "Test teeb ühe sisselogimiskatse kaamerasse. Ära vajuta seda mitu korda järjest: vale sisselogimise korral võib kaamera konto mõneks ajaks lukustada.",
- "@s1144a1c094": {
+ "sce30c8a88f": "Sa pole veel Molaplani seadmeid ostnud. Lisa üks nõudekoodiga seadme sildile.",
+ "@sce30c8a88f": {
   "x-mt": true
  },
- "s2341eba718": "See pole kaamera.",
- "@s2341eba718": {
+ "s944a583328": "Soojuspumba regulaator · {p0}",
+ "@s944a583328": {
   "x-mt": true
  },
- "s917253e69f": "Kaameral ei ole video (RTSP) aadressi, seega ei saa sisselogimist sel viisil testida.",
- "@s917253e69f": {
+ "sbaaca91a89": "Lisa ostetud seade",
+ "@sbaaca91a89": {
   "x-mt": true
  },
- "scad019c358": "See seade ei näe kaamerat otse ja ükski kodusild ei ole ühendatud. Ühenda kodusild (kaugjuurdepääs) ja proovi uuesti.",
- "@scad019c358": {
+ "sc28c64eaa6": "Nõudekood asub seadme pealdisel ja kastil. See toimib ühe korra: seade on selle kontoga seotud ja keegi teine ei saa seda pärast seda kontrollida.",
+ "@sc28c64eaa6": {
   "x-mt": true
  },
- "s4187ab91fe": "Kodusild ei vastanud testile. Kontrolli, kas kodusild on sees ja proovi uuesti.",
- "@s4187ab91fe": {
+ "s5231cfa4a2": "Logige sisse oma Molaplani kontole või looge see kõigepealt.",
+ "@s5231cfa4a2": {
   "x-mt": true
  },
- "s5bca22e2a8": "Kaamera ({p0}) ei vastanud sellelt seadmelt. Kontrolli aadressi ja seda, kas seade on kaameraga samas võrgus.",
- "@s5bca22e2a8": {
+ "s3253999bd8": "Sildi QR koodi skaneerimine",
+ "@s3253999bd8": {
   "x-mt": true
  },
- "s34e45394e3": "Kaamera keeldus sisselogimisest - kontrollige kasutajanime ja parooli (kaamera konto). (proovis.)",
- "@s34e45394e3": {
+ "sf15cc9323e": "Nõude kood",
+ "@sf15cc9323e": {
   "x-mt": true
  },
- "s021ac0fa29": " ei jõua kaamerani ({p1}). Kontrollige, kas kaamera on sisse lülitatud ja samas võrgus.",
- "@s021ac0fa29": {
+ "sbd6a7d3a08": "Nt elutuba",
+ "@sbd6a7d3a08": {
+  "x-mt": true
+ },
+ "sb0844cd720": "Ühenda seade minu kontoga",
+ "@sb0844cd720": {
+  "x-mt": true
+ },
+ "scdd4bbb47e": "Kaamera suunamine sildi QR-koodi juurde",
+ "@scdd4bbb47e": {
+  "x-mt": true
+ },
+ "se5321557e3": "Kaamera kasutamine nurjus. Kirjuta selle asemel kood.",
+ "@se5321557e3": {
+  "x-mt": true
+ },
+ "sa18019dd7f": "Uuendatud {p0}",
+ "@sa18019dd7f": {
+  "x-mt": true
+ },
+ "s44d394a223": "Vead",
+ "@s44d394a223": {
+  "x-mt": true
+ },
+ "sa228542187": "Infot veel pole.",
+ "@sa228542187": {
+  "x-mt": true
+ },
+ "sb50466077c": "Vigu pole",
+ "@sb50466077c": {
+  "x-mt": true
+ },
+ "s3905da83d1": "Seade on nüüd seotud sinu kontoga. Ühenda see soojuspumba lähedusse. Kui see pole veel sinu kodus Wi-Fi, siis liitu võrguga {p0} telefoni või arvutiga (parool on seadistuskood sildil) ja vali avaneval leheküljel oma koduvõrk. Wi-Fi üksikasju saab anda ka jaotises Advanced › Wi-Fi seadistus.",
+ "@s3905da83d1": {
+  "x-mt": true
+ },
+ "sc9ea726e1a": "Ruum:",
+ "@sc9ea726e1a": {
+  "x-mt": true
+ },
+ "s6585f37293": "Ruum: {p0} °C",
+ "@s6585f37293": {
+  "x-mt": true
+ },
+ "s8d04ccf004": "Jahuti",
+ "@s8d04ccf004": {
+  "x-mt": true
+ },
+ "s243d29a2ef": "Soojem",
+ "@s243d29a2ef": {
+  "x-mt": true
+ },
+ "sd111b08663": "Wi-Fi seadistamine",
+ "@sd111b08663": {
+  "x-mt": true
+ },
+ "see7d48750e": "Ühendage seadmevõrk {p0} esimesena",
+ "@see7d48750e": {
+  "x-mt": true
+ },
+ "sa57db79096": "Püsivara uuendamine",
+ "@sa57db79096": {
+  "x-mt": true
+ },
+ "s79e36d7ab7": "Versioon {p0}",
+ "@s79e36d7ab7": {
+  "x-mt": true
+ },
+ "s820b5e9e19": "Seade tõmbab uusima versiooni, kui see on olemas.",
+ "@s820b5e9e19": {
+  "x-mt": true
+ },
+ "sfb63ff31ad": "Võta staatus kohe",
+ "@sfb63ff31ad": {
+  "x-mt": true
+ },
+ "s2f840fc20a": "Vabastage seade",
+ "@s2f840fc20a": {
+  "x-mt": true
+ },
+ "s09764513bf": "Nt enne müüki: seade on teie kontolt lahti ühendatud.",
+ "@s09764513bf": {
+  "x-mt": true
+ },
+ "seffec7167d": "Nime salvestamine nurjus.",
+ "@seffec7167d": {
+  "x-mt": true
+ },
+ "s8fc9c181fd": "Vabastage seade?",
+ "@s8fc9c181fd": {
+  "x-mt": true
+ },
+ "s55a979781a": "Seade on sinu kontolt ühenduseta ja sa ei saa seda enam juhtida. Vana pealdisekood lakkab töötamast, saad uue ühekordse koodi, mida uuele omanikule anda. Seadme lähtestamine seda ei vabasta.",
+ "@s55a979781a": {
+  "x-mt": true
+ },
+ "s8082b16e73": "Vabasta",
+ "@s8082b16e73": {
+  "x-mt": true
+ },
+ "s3e4a4495f2": "Vabastamine ebaõnnestus, proovi uuesti.",
+ "@s3e4a4495f2": {
+  "x-mt": true
+ },
+ "s400e748403": "Vabanenud seade",
+ "@s400e748403": {
+  "x-mt": true
+ },
+ "sc05e7ac739": "Uue omaniku uus nõudekood (näidatud alles nüüd):",
+ "@sc05e7ac739": {
+  "x-mt": true
+ },
+ "s568b160a01": "Teatised sellele brauserile",
+ "@s568b160a01": {
+  "x-mt": true
+ },
+ "s69231e4005": "Vigadest ja kaotatud ühendusest. iPhone'' is lisa esmalt Molaplan koduekraanile.",
+ "@s69231e4005": {
+  "x-mt": true
+ },
+ "s77e3dc102b": "Salvestatud. Seade liitub nüüd sinu koduvõrguga – mine tagasi oma võrku.",
+ "@s77e3dc102b": {
+  "x-mt": true
+ },
+ "sb3daa4f578": "Seadistuskood oli vale.",
+ "@sb3daa4f578": {
+  "x-mt": true
+ },
+ "sbb942ac00a": "Seadmeni jõudmine nurjus. Liitu kõigepealt võrguga {p0}.",
+ "@sbb942ac00a": {
+  "x-mt": true
+ },
+ "sc566b4b681": "Seade ei aktsepteerinud detaile.",
+ "@sc566b4b681": {
+  "x-mt": true
+ },
+ "sc51ce9ac20": "Hoidke seadme nuppu 3 sekundit, kui oma võrku {p0} ei ole näha. Ühenda see ja määra üksikasjad.",
+ "@sc51ce9ac20": {
+  "x-mt": true
+ },
+ "sb81a531db7": "Seadistuskood (märgis)",
+ "@sb81a531db7": {
+  "x-mt": true
+ },
+ "s2413b1cdfb": "Kodu Wi-Fi nimi",
+ "@s2413b1cdfb": {
+  "x-mt": true
+ },
+ "s7edbc8741c": "Saada seadmesse",
+ "@s7edbc8741c": {
+  "x-mt": true
+ },
+ "s9dc8e17249": "Ostetud Molaplan seade",
+ "@s9dc8e17249": {
+  "x-mt": true
+ },
+ "sfa3f89559b": "Valmisprogrammeeritud seade, nt soojuspumba kontroller. linkige see oma kontole sildikoodiga – töötab ka kodust eemal.",
+ "@sfa3f89559b": {
+  "x-mt": true
+ },
+ "safe524ce9e": "Liiga palju muutusi - oodake üks hetk.",
+ "@safe524ce9e": {
+  "x-mt": true
+ },
+ "s4a198253bb": "Seade on võrgust väljas, muutus ei jõudnud kohale.",
+ "@s4a198253bb": {
+  "x-mt": true
+ },
+ "s1b25eaf164": "Valige soojuspumba kaubamärk Advanced alt.",
+ "@s1b25eaf164": {
+  "x-mt": true
+ },
+ "s1cc38dc53e": "Seade ei võtnud muudatust vastu: {p0}",
+ "@s1cc38dc53e": {
+  "x-mt": true
+ },
+ "sfb55b4ba61": "Koodi ei tuvastatud. Kontrolli nõudekoodi seadme sildil (10 märki, nt ABCD- EFGH- 23).",
+ "@sfb55b4ba61": {
+  "x-mt": true
+ },
+ "s9fa0c19c3e": "See seade on juba seotud teise kontoga. Eelmine omanik peab selle esmalt Molaplanis välja andma.",
+ "@s9fa0c19c3e": {
+  "x-mt": true
+ },
+ "s71ee5516cd": "Liiga palju katseid, oota 15 minutit ja proovi uuesti.",
+ "@s71ee5516cd": {
+  "x-mt": true
+ },
+ "s6132710570": "Logige kõigepealt sisse oma Molaplani kontole.",
+ "@s6132710570": {
+  "x-mt": true
+ },
+ "sf9c51eb58e": "Ühendus puudub. Kontrolli internetiühendust.",
+ "@sf9c51eb58e": {
+  "x-mt": true
+ },
+ "s7d5cb4f975": "Teenistus ei vastanud, proovin varsti uuesti.",
+ "@s7d5cb4f975": {
+  "x-mt": true
+ },
+ "s995ad0c742": "Mitsubishi Heavy (SRK/ZS, 152-bitine)",
+ "@s995ad0c742": {
+  "x-mt": true
+ },
+ "s9187ca8f85": "Mitsubishi Heavy (88- bitine)",
+ "@s9187ca8f85": {
+  "x-mt": true
+ },
+ "sd4f6b4e165": "Mitsubishi Electric",
+ "@sd4f6b4e165": {
+  "x-mt": true
+ },
+ "sf54005ea60": "Daikin",
+ "@sf54005ea60": {
+  "x-mt": true
+ },
+ "s7eb3a57b05": "Panasonic",
+ "@s7eb3a57b05": {
+  "x-mt": true
+ },
+ "sd38c0133f3": "Toshiba",
+ "@sd38c0133f3": {
+  "x-mt": true
+ },
+ "s790ae6bbb6": "Fujitsu",
+ "@s790ae6bbb6": {
+  "x-mt": true
+ },
+ "s144b5da425": "Samsung",
+ "@s144b5da425": {
+  "x-mt": true
+ },
+ "s3c51301e0c": "Gree",
+ "@s3c51301e0c": {
+  "x-mt": true
+ },
+ "s547cdad40f": "Hitachi",
+ "@s547cdad40f": {
+  "x-mt": true
+ },
+ "s0c096edcfb": "Midea",
+ "@s0c096edcfb": {
+  "x-mt": true
+ },
+ "sec6cb20706": "Carrier",
+ "@sec6cb20706": {
+  "x-mt": true
+ },
+ "sfa99bb2871": "Electra",
+ "@sfa99bb2871": {
+  "x-mt": true
+ },
+ "sde688397c3": "Haier",
+ "@sde688397c3": {
+  "x-mt": true
+ },
+ "sd74157038b": "Sharp",
+ "@sd74157038b": {
+  "x-mt": true
+ },
+ "s05b591248a": "Vaikseim",
+ "@s05b591248a": {
+  "x-mt": true
+ },
+ "s32a08cf39a": "Kõrgeim",
+ "@s32a08cf39a": {
+  "x-mt": true
+ },
+ "s8641876508": "Wi-Fi-ühendus puudub",
+ "@s8641876508": {
+  "x-mt": true
+ },
+ "s3aab9fccd9": "Ühendus Molaplani teenusega puudub",
+ "@s3aab9fccd9": {
+  "x-mt": true
+ },
+ "s7000ea5410": "Temperatuuriandur ei vasta",
+ "@s7000ea5410": {
+  "x-mt": true
+ },
+ "sf89bae46f1": "Soojuspumba kaubamärki ei valitud (täiustatud)",
+ "@sf89bae46f1": {
+  "x-mt": true
+ },
+ "s4e866c27fb": "Käsk ei jõudnud soojuspumbani",
+ "@s4e866c27fb": {
+  "x-mt": true
+ },
+ "s1a958e60a2": "Toatemperatuur alla külmumispiiri",
+ "@s1a958e60a2": {
+  "x-mt": true
+ },
+ "se63f724268": "Toatemperatuur ebatavaliselt kõrge",
+ "@se63f724268": {
+  "x-mt": true
+ },
+ "s761eada289": "Seadme kella ei ole seadistatud",
+ "@s761eada289": {
+  "x-mt": true
+ },
+ "s3582892646": "Viga: {p0}",
+ "@s3582892646": {
   "x-mt": true
  }
 }

@@ -1015,6 +1015,215 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sa39e78050c => 'Choose';
 
   @override
+  String get se4efcc7301 => 'Bought Molaplan devices';
+
+  @override
+  String get sb350fd6662 =>
+      'A bought device is linked to your Molaplan account so you can control it away from home too. Sign in or create an account first.';
+
+  @override
+  String get s9bb545e9b3 => 'Sign in or create an account';
+
+  @override
+  String get sce30c8a88f =>
+      'You have no bought Molaplan devices yet. Add one with the claim code on the device label.';
+
+  @override
+  String s944a583328(String p0) {
+    return 'Heat pump controller · $p0';
+  }
+
+  @override
+  String get sbaaca91a89 => 'Add a bought device';
+
+  @override
+  String get sc28c64eaa6 =>
+      'The claim code is on the device label and box. It works once: the device is linked to this account and nobody else can control it after that.';
+
+  @override
+  String get s5231cfa4a2 =>
+      'Sign in to your Molaplan account or create one first.';
+
+  @override
+  String get s3253999bd8 => 'Scan the label QR code';
+
+  @override
+  String get sf15cc9323e => 'Claim code';
+
+  @override
+  String get sb3345b4d84 => 'Name (optional)';
+
+  @override
+  String get sbd6a7d3a08 => 'E.g. Living room';
+
+  @override
+  String get sb0844cd720 => 'Link the device to my account';
+
+  @override
+  String get scdd4bbb47e => 'Point the camera at the label QR code';
+
+  @override
+  String get se5321557e3 => 'Cannot use the camera. Type the code instead.';
+
+  @override
+  String sa18019dd7f(String p0) {
+    return 'Updated $p0';
+  }
+
+  @override
+  String get s8e574c3313 => 'Power';
+
+  @override
+  String get se995a6862d => 'Mode';
+
+  @override
+  String get s018d2e08f4 => 'Fan';
+
+  @override
+  String get s44d394a223 => 'Faults';
+
+  @override
+  String get sa228542187 => 'No information yet.';
+
+  @override
+  String get sb50466077c => 'No faults';
+
+  @override
+  String s3905da83d1(String p0) {
+    return 'The device is now linked to your account. Plug it in near the heat pump. If it is not on your home Wi-Fi yet, join the network $p0 with your phone or computer (the password is the setup code on the label) and choose your home network on the page that opens. You can also give the Wi-Fi details under Advanced › Wi-Fi setup.';
+  }
+
+  @override
+  String get sc9ea726e1a => 'Room: –';
+
+  @override
+  String s6585f37293(String p0) {
+    return 'Room: $p0 °C';
+  }
+
+  @override
+  String get s8d04ccf004 => 'Cooler';
+
+  @override
+  String get s243d29a2ef => 'Warmer';
+
+  @override
+  String get sf4caddf894 => 'Advanced';
+
+  @override
+  String get safc7f1325c => 'Heat pump brand';
+
+  @override
+  String get s303e36247f => 'Swing';
+
+  @override
+  String get s59d55f8882 => 'Rename';
+
+  @override
+  String get sd111b08663 => 'Wi-Fi setup';
+
+  @override
+  String see7d48750e(String p0) {
+    return 'Join the device network $p0 first';
+  }
+
+  @override
+  String get sa57db79096 => 'Update the firmware';
+
+  @override
+  String s79e36d7ab7(String p0) {
+    return 'Version $p0';
+  }
+
+  @override
+  String get s820b5e9e19 =>
+      'The device fetches the latest version if there is one.';
+
+  @override
+  String get sfb63ff31ad => 'Get the status now';
+
+  @override
+  String get s2f840fc20a => 'Release the device';
+
+  @override
+  String get s09764513bf =>
+      'E.g. before selling: the device is unlinked from your account.';
+
+  @override
+  String get s162a85c6ef => 'Save';
+
+  @override
+  String get seffec7167d => 'Saving the name failed.';
+
+  @override
+  String get s8fc9c181fd => 'Release the device?';
+
+  @override
+  String get s55a979781a =>
+      'The device is unlinked from your account and you can no longer control it. The old label code stops working; you get a new one-time code to give to the new owner. Resetting the device does not release it.';
+
+  @override
+  String get s8082b16e73 => 'Release';
+
+  @override
+  String get s3e4a4495f2 => 'Releasing failed. Try again.';
+
+  @override
+  String get s400e748403 => 'Device released';
+
+  @override
+  String get sc05e7ac739 =>
+      'New claim code for the new owner (shown only now):';
+
+  @override
+  String get sd6f41faa1d => 'Copy';
+
+  @override
+  String get s568b160a01 => 'Notifications to this browser';
+
+  @override
+  String get s69231e4005 =>
+      'About faults and lost connection. On iPhone add Molaplan to the Home Screen first.';
+
+  @override
+  String get s8613961a5a => 'Notifications';
+
+  @override
+  String get s77e3dc102b =>
+      'Saved. The device now joins your home network – go back to your own network.';
+
+  @override
+  String get sb3daa4f578 => 'The setup code was wrong.';
+
+  @override
+  String sbb942ac00a(String p0) {
+    return 'Could not reach the device. Join the network $p0 first.';
+  }
+
+  @override
+  String get sc566b4b681 => 'The device did not accept the details.';
+
+  @override
+  String sc51ce9ac20(String p0) {
+    return 'Hold the device button for 3 seconds if its own network $p0 is not visible. Join it and fill in the details.';
+  }
+
+  @override
+  String get sb81a531db7 => 'Setup code (label)';
+
+  @override
+  String get s2413b1cdfb => 'Home Wi-Fi name';
+
+  @override
+  String get s9f9c574cf9 => 'Wi-Fi password';
+
+  @override
+  String get s1e593aeca2 => 'Close';
+
+  @override
+  String get s7edbc8741c => 'Send to the device';
+
+  @override
   String get sc51b1e0dc0 => 'What do you want to add?';
 
   @override
@@ -1611,9 +1820,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s2cc12cd50e => 'Sell price';
 
   @override
-  String get s162a85c6ef => 'Save';
-
-  @override
   String get s43b55c13c5 => 'Search failed. Check the connection.';
 
   @override
@@ -1725,9 +1931,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s703e5ec00e => 'Link copied';
-
-  @override
-  String get sd6f41faa1d => 'Copy';
 
   @override
   String get s3bfcb448ea => 'Open link';
@@ -1924,9 +2127,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Re-checked every 15 s until it works; this notice then disappears by itself.';
 
   @override
-  String get sf4caddf894 => 'Advanced';
-
-  @override
   String get s3e05e0efab => 'Wi-Fi/Ethernet addresses';
 
   @override
@@ -1988,9 +2188,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s97c9304643 => 'Time';
-
-  @override
-  String get s1e593aeca2 => 'Close';
 
   @override
   String get sf5768a876d => 'Disabled';
@@ -2389,9 +2586,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sf48dd63b0a => 'Network name';
-
-  @override
-  String get s9f9c574cf9 => 'Wi-Fi password';
 
   @override
   String get sc58a7d7121 => 'Home name';
@@ -3925,9 +4119,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s46d0983ce8 => 'Add to home screen';
 
   @override
-  String get s59d55f8882 => 'Rename';
-
-  @override
   String get s84ada1ae69 => 'Change PIN';
 
   @override
@@ -4247,9 +4438,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get s82714aa826 => 'Requires an account.';
 
   @override
-  String get s9bb545e9b3 => 'Sign in or create an account';
-
-  @override
   String get sfb4df77773 => 'Give the button a name.';
 
   @override
@@ -4388,9 +4576,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String s84819cca05(String p0) {
     return 'Last alarm $p0';
   }
-
-  @override
-  String get s8613961a5a => 'Notifications';
 
   @override
   String get s8814efe188 =>
@@ -7212,6 +7397,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'This device stays at home, always on (charger + Wi-Fi), and passes remote commands to your devices.';
 
   @override
+  String get s9dc8e17249 => 'Bought Molaplan device';
+
+  @override
+  String get sfa3f89559b =>
+      'A ready-programmed device, e.g. a heat pump controller. Link it to your account with the label code – works away from home too.';
+
+  @override
   String get sa949a952bf => 'Add home bridge (Molaplan Bridge device)';
 
   @override
@@ -7707,9 +7899,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sa376ec78ec => 'Light';
-
-  @override
-  String get s8e574c3313 => 'Power';
 
   @override
   String get sa9360bdda1 => 'Fan';
@@ -8335,9 +8524,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get s339446ffe7 => 'Outdoor';
-
-  @override
-  String get s018d2e08f4 => 'Fan';
 
   @override
   String get s11a7c24b38 => 'No reading';
@@ -10864,6 +11050,130 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get safe524ce9e => 'Too many changes – wait a moment.';
+
+  @override
+  String get s4a198253bb =>
+      'The device is offline. The change did not get through.';
+
+  @override
+  String get s1b25eaf164 => 'Choose the heat pump brand under Advanced.';
+
+  @override
+  String s1cc38dc53e(String p0) {
+    return 'The device did not accept the change: $p0';
+  }
+
+  @override
+  String get sfb55b4ba61 =>
+      'The code was not recognised. Check the claim code on the device label (10 characters, e.g. ABCD-EFGH-23).';
+
+  @override
+  String get s9fa0c19c3e =>
+      'This device is already linked to another account. The previous owner must release it in Molaplan first.';
+
+  @override
+  String get s71ee5516cd => 'Too many attempts. Wait 15 minutes and try again.';
+
+  @override
+  String get s6132710570 => 'Sign in to your Molaplan account first.';
+
+  @override
+  String get sf9c51eb58e => 'No connection. Check the internet connection.';
+
+  @override
+  String get s7d5cb4f975 => 'The service did not answer. Try again shortly.';
+
+  @override
+  String get s995ad0c742 => 'Mitsubishi Heavy (SRK/ZS, 152-bit)';
+
+  @override
+  String get s9187ca8f85 => 'Mitsubishi Heavy (88-bit)';
+
+  @override
+  String get sd4f6b4e165 => 'Mitsubishi Electric';
+
+  @override
+  String get sf54005ea60 => 'Daikin';
+
+  @override
+  String get s7eb3a57b05 => 'Panasonic';
+
+  @override
+  String get sd38c0133f3 => 'Toshiba';
+
+  @override
+  String get s790ae6bbb6 => 'Fujitsu';
+
+  @override
+  String get s4c74fef3ee => 'LG';
+
+  @override
+  String get s144b5da425 => 'Samsung';
+
+  @override
+  String get s3c51301e0c => 'Gree';
+
+  @override
+  String get s547cdad40f => 'Hitachi';
+
+  @override
+  String get s0c096edcfb => 'Midea';
+
+  @override
+  String get sec6cb20706 => 'Carrier';
+
+  @override
+  String get sfa99bb2871 => 'Electra';
+
+  @override
+  String get sde688397c3 => 'Haier';
+
+  @override
+  String get sd74157038b => 'Sharp';
+
+  @override
+  String get s9a1c9036fa => 'Fan';
+
+  @override
+  String get s43c9b88580 => 'Auto';
+
+  @override
+  String get s05b591248a => 'Quietest';
+
+  @override
+  String get s32a08cf39a => 'Highest';
+
+  @override
+  String get s8641876508 => 'No Wi-Fi connection';
+
+  @override
+  String get s3aab9fccd9 => 'No connection to the Molaplan service';
+
+  @override
+  String get s7000ea5410 => 'The temperature sensor does not answer';
+
+  @override
+  String get sf89bae46f1 => 'Heat pump brand not chosen (Advanced)';
+
+  @override
+  String get s4e866c27fb => 'The command did not reach the heat pump';
+
+  @override
+  String get s1a958e60a2 => 'Room temperature below freezing limit';
+
+  @override
+  String get se63f724268 => 'Room temperature unusually high';
+
+  @override
+  String get s761eada289 => 'The device clock is not set';
+
+  @override
+  String s3582892646(String p0) {
+    return 'Fault: $p0';
+  }
+
+  @override
   String get s8f2ee89c28 => 'No data';
 
   @override
@@ -11892,9 +12202,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sa1115d4b0b => 'RTSP address, light (tile)';
 
   @override
-  String get se995a6862d => 'Mode';
-
-  @override
   String get s7cf6da2822 => 'Live (MJPEG)';
 
   @override
@@ -12340,9 +12647,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get s43c9b88580 => 'Auto';
-
-  @override
   String get sd3cd4220ae => 'auto';
 
   @override
@@ -12725,9 +13029,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sc096a735fd =>
       'IP of the IR blaster. For MQTT, the broker address.';
-
-  @override
-  String get safc7f1325c => 'Heat pump brand';
 
   @override
   String get s7675ec1754 =>

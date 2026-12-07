@@ -17,6 +17,7 @@ import 'add_bridge_page.dart';
 import 'app_scope.dart';
 import 'error_box.dart';
 import 'guides_page.dart';
+import 'owned_pages.dart';
 
 bool get canScanQr => !Plat.isWeb && !Plat.isWindows && !Plat.isLinux && !Plat.isMacOS;
 
@@ -156,6 +157,18 @@ Widget remoteChoices(BuildContext context, {bool showOthers = true}) => Column(
         if (!st.remote.bridgeOn) await st.setBridgeMode(true);
         if (context.mounted) await Navigator.push(context, MaterialPageRoute(builder: (_) => const BridgePage()));
       },
+    ),
+    // MPL-41 (R799): a ready-made Molaplan device bought from the shop (claim code on the label).
+    _ChoiceCard(
+      key: const ValueKey('remote-add-owned'),
+      icon: Icons.thermostat,
+      title: tx(context, 'Ostettu Molaplan-laite', 'Bought Molaplan device'),
+      body: tx(
+        context,
+        'Valmiiksi ohjelmoitu laite, esim. ilmalämpöpumpun ohjain. Liitä se tiliisi tarran koodilla – toimii myös kodin ulkopuolelta.',
+        'A ready-programmed device, e.g. a heat pump controller. Link it to your account with the label code – works away from home too.',
+      ),
+      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const OwnedDevicesPage())),
     ),
     // v0.8.0: a Molaplan Bridge device (ESP32 / Athom IR/RF) as the home bridge.
     if (!Plat.isWeb)

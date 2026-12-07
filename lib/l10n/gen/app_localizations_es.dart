@@ -1026,6 +1026,216 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sa39e78050c => 'Elija';
 
   @override
+  String get se4efcc7301 => 'Dispositivos de Molaplan';
+
+  @override
+  String get sb350fd6662 =>
+      'Un dispositivo comprado está vinculado a su cuenta de Molaplan para que pueda controlarlo lejos de casa también. Inicie sesión o cree una cuenta primero.';
+
+  @override
+  String get s9bb545e9b3 => 'Inicia sesión o crea una cuenta';
+
+  @override
+  String get sce30c8a88f =>
+      'Aún no has comprado dispositivos Molaplan. Añadir uno con el código de reclamación en la etiqueta del dispositivo.';
+
+  @override
+  String s944a583328(String p0) {
+    return 'Controlador de bomba de calor · $p0';
+  }
+
+  @override
+  String get sbaaca91a89 => 'Añadir un dispositivo comprado';
+
+  @override
+  String get sc28c64eaa6 =>
+      'El código de reclamación está en la etiqueta y caja del dispositivo. Funciona una vez: el dispositivo está conectado a esta cuenta y nadie más puede controlarlo después de eso.';
+
+  @override
+  String get s5231cfa4a2 =>
+      'Inicie sesión en su cuenta de Molaplan o cree uno primero.';
+
+  @override
+  String get s3253999bd8 => 'Escanear el código QR de la etiqueta';
+
+  @override
+  String get sf15cc9323e => 'Código de reclamación';
+
+  @override
+  String get sb3345b4d84 => 'Nombre (opcional)';
+
+  @override
+  String get sbd6a7d3a08 => 'Por ejemplo, sala de estar';
+
+  @override
+  String get sb0844cd720 => 'Enlace el dispositivo a mi cuenta';
+
+  @override
+  String get scdd4bbb47e => 'Ponga la cámara en el código QR de la etiqueta';
+
+  @override
+  String get se5321557e3 =>
+      'No puede usar la cámara. Escriba el código en su lugar.';
+
+  @override
+  String sa18019dd7f(String p0) {
+    return 'Actualizado $p0';
+  }
+
+  @override
+  String get s8e574c3313 => 'Potencia';
+
+  @override
+  String get se995a6862d => 'Modo';
+
+  @override
+  String get s018d2e08f4 => 'Ventilador';
+
+  @override
+  String get s44d394a223 => 'Faults';
+
+  @override
+  String get sa228542187 => 'Aún no hay información.';
+
+  @override
+  String get sb50466077c => 'No hay faltas';
+
+  @override
+  String s3905da83d1(String p0) {
+    return 'El dispositivo ahora está conectado a su cuenta. Enchufe cerca de la bomba de calor. Si todavía no está en su casa Wi-Fi, únase a la red $p0 con su teléfono o computadora (la contraseña es el código de configuración en la etiqueta) y elija su red de inicio en la página que se abre. También puede dar los detalles de Wi-Fi debajo de la configuración avanzada › Wi-Fi.';
+  }
+
+  @override
+  String get sc9ea726e1a => 'Habitación: –';
+
+  @override
+  String s6585f37293(String p0) {
+    return 'Habitación: $p0 °C';
+  }
+
+  @override
+  String get s8d04ccf004 => 'Más guay';
+
+  @override
+  String get s243d29a2ef => 'Warmer';
+
+  @override
+  String get sf4caddf894 => 'Avanzado';
+
+  @override
+  String get safc7f1325c => 'Marca de la bomba de calor';
+
+  @override
+  String get s303e36247f => 'Oscilación';
+
+  @override
+  String get s59d55f8882 => 'Renombrar';
+
+  @override
+  String get sd111b08663 => 'Configuración Wi-Fi';
+
+  @override
+  String see7d48750e(String p0) {
+    return 'Únete a la red de dispositivos $p0 primero';
+  }
+
+  @override
+  String get sa57db79096 => 'Actualizar el firmware';
+
+  @override
+  String s79e36d7ab7(String p0) {
+    return 'Versión $p0';
+  }
+
+  @override
+  String get s820b5e9e19 =>
+      'El dispositivo marca la última versión si hay una.';
+
+  @override
+  String get sfb63ff31ad => 'Obtenga el estado ahora';
+
+  @override
+  String get s2f840fc20a => 'Libera el dispositivo';
+
+  @override
+  String get s09764513bf =>
+      'Por ejemplo, antes de vender: el dispositivo no está conectado de tu cuenta.';
+
+  @override
+  String get s162a85c6ef => 'Guardar';
+
+  @override
+  String get seffec7167d => 'Salvar el nombre falló.';
+
+  @override
+  String get s8fc9c181fd => '¿Liberar el dispositivo?';
+
+  @override
+  String get s55a979781a =>
+      'El dispositivo está desvinculado de su cuenta y ya no puede controlarlo. El viejo código de etiquetas deja de funcionar; usted consigue un nuevo código de una sola vez para dar al nuevo propietario. Reiniciar el dispositivo no lo libera.';
+
+  @override
+  String get s8082b16e73 => 'Liberación';
+
+  @override
+  String get s3e4a4495f2 => 'Dejar fracasar, intentarlo de nuevo.';
+
+  @override
+  String get s400e748403 => 'Dispositivo liberado';
+
+  @override
+  String get sc05e7ac739 =>
+      'Nuevo código de reclamación para el nuevo propietario (shown only now):';
+
+  @override
+  String get sd6f41faa1d => 'Copiar';
+
+  @override
+  String get s568b160a01 => 'Notificaciones a este navegador';
+
+  @override
+  String get s69231e4005 =>
+      'Sobre fallas y pérdida de conexión. En el iPhone añadir Molaplan a la pantalla principal primero.';
+
+  @override
+  String get s8613961a5a => 'Notificaciones';
+
+  @override
+  String get s77e3dc102b =>
+      'Guardado. El dispositivo ahora se une a su red de inicio – volver a su propia red.';
+
+  @override
+  String get sb3daa4f578 => 'El código de configuración estaba equivocado.';
+
+  @override
+  String sbb942ac00a(String p0) {
+    return 'No pude llegar al dispositivo. Únete a la red $p0 primero.';
+  }
+
+  @override
+  String get sc566b4b681 => 'El dispositivo no aceptó los detalles.';
+
+  @override
+  String sc51ce9ac20(String p0) {
+    return 'Sostenga el botón del dispositivo durante 3 segundos si su propia red $p0 no es visible. Únete y llena los detalles.';
+  }
+
+  @override
+  String get sb81a531db7 => 'Código de configuración (etiqueta)';
+
+  @override
+  String get s2413b1cdfb => 'Nombre del hogar Wi-Fi';
+
+  @override
+  String get s9f9c574cf9 => 'Contraseña Wi-Fi';
+
+  @override
+  String get s1e593aeca2 => 'Cerrar';
+
+  @override
+  String get s7edbc8741c => 'Enviar al dispositivo';
+
+  @override
   String get sc51b1e0dc0 => '¿Qué quieres añadir?';
 
   @override
@@ -1626,9 +1836,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get s2cc12cd50e => 'Precio de venta';
 
   @override
-  String get s162a85c6ef => 'Guardar';
-
-  @override
   String get s43b55c13c5 => 'La búsqueda falló. Revisa la conexión.';
 
   @override
@@ -1741,9 +1948,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get s703e5ec00e => 'Enlace copiado';
-
-  @override
-  String get sd6f41faa1d => 'Copiar';
 
   @override
   String get s3bfcb448ea => 'Abrir enlace';
@@ -1941,9 +2145,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Revisó cada 15 s hasta que funciona; este aviso entonces desaparece por sí mismo.';
 
   @override
-  String get sf4caddf894 => 'Avanzado';
-
-  @override
   String get s3e05e0efab => 'Dirección de Wi-Fi/Ethernet';
 
   @override
@@ -2005,9 +2206,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get s97c9304643 => 'Hora';
-
-  @override
-  String get s1e593aeca2 => 'Cerrar';
 
   @override
   String get sf5768a876d => 'Discapacitados';
@@ -2411,9 +2609,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sf48dd63b0a => 'Nombre de la red';
-
-  @override
-  String get s9f9c574cf9 => 'Contraseña Wi-Fi';
 
   @override
   String get sc58a7d7121 => 'Nombre de la casa';
@@ -3966,9 +4161,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get s46d0983ce8 => 'Añadir a la pantalla de inicio';
 
   @override
-  String get s59d55f8882 => 'Renombrar';
-
-  @override
   String get s84ada1ae69 => 'Cambio PIN';
 
   @override
@@ -4295,9 +4487,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get s82714aa826 => 'Requiere una cuenta.';
 
   @override
-  String get s9bb545e9b3 => 'Inicia sesión o crea una cuenta';
-
-  @override
   String get sfb4df77773 => 'Dale un nombre al botón.';
 
   @override
@@ -4440,9 +4629,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String s84819cca05(String p0) {
     return 'Última alarma $p0';
   }
-
-  @override
-  String get s8613961a5a => 'Notificaciones';
 
   @override
   String get s8814efe188 =>
@@ -7294,6 +7480,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este dispositivo se mantiene en casa, siempre en (cargar + Wi-Fi), y pasa comandos remotos a sus dispositivos.';
 
   @override
+  String get s9dc8e17249 => 'Bought Molaplan device';
+
+  @override
+  String get sfa3f89559b =>
+      'Un dispositivo programado, por ejemplo, un controlador de bomba de calor. Enlazarlo a tu cuenta con el código de etiqueta – también funciona lejos de casa.';
+
+  @override
   String get sa949a952bf =>
       'Añadir puente casero (dispositivo del puente Molaplan)';
 
@@ -7795,9 +7988,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sa376ec78ec => 'Luz';
-
-  @override
-  String get s8e574c3313 => 'Potencia';
 
   @override
   String get sa9360bdda1 => 'Ventilador';
@@ -8427,9 +8617,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get s339446ffe7 => 'Outdoor';
-
-  @override
-  String get s018d2e08f4 => 'Ventilador';
 
   @override
   String get s11a7c24b38 => 'Sin lectura';
@@ -10981,6 +11168,132 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get safe524ce9e => 'Demasiados cambios – espera un momento.';
+
+  @override
+  String get s4a198253bb => 'El dispositivo está fuera de línea.';
+
+  @override
+  String get s1b25eaf164 => 'Elija la marca de bomba de calor bajo Advanced.';
+
+  @override
+  String s1cc38dc53e(String p0) {
+    return 'El dispositivo no aceptó el cambio: $p0';
+  }
+
+  @override
+  String get sfb55b4ba61 =>
+      'El código no fue reconocido. Compruebe el código de reclamación en la etiqueta del dispositivo (10 caracteres, por ejemplo ABCD-EFGH-23).';
+
+  @override
+  String get s9fa0c19c3e =>
+      'Este dispositivo ya está vinculado a otra cuenta. El anterior propietario debe liberarlo en Molaplan primero.';
+
+  @override
+  String get s71ee5516cd => 'Espera 15 minutos y vuelve a intentarlo.';
+
+  @override
+  String get s6132710570 => 'Inicia sesión en tu cuenta de Molaplan primero.';
+
+  @override
+  String get sf9c51eb58e =>
+      'No hay conexión. Compruebe la conexión a Internet.';
+
+  @override
+  String get s7d5cb4f975 =>
+      'El servicio no contestó. Inténtalo de nuevo en breve.';
+
+  @override
+  String get s995ad0c742 => 'Mitsubishi Heavy (SRK/ZS, 152 bits)';
+
+  @override
+  String get s9187ca8f85 => 'Mitsubishi Heavy (88-bit)';
+
+  @override
+  String get sd4f6b4e165 => 'Mitsubishi Electric';
+
+  @override
+  String get sf54005ea60 => 'Daikin';
+
+  @override
+  String get s7eb3a57b05 => 'Panasonic';
+
+  @override
+  String get sd38c0133f3 => 'Toshiba';
+
+  @override
+  String get s790ae6bbb6 => 'Fujitsu';
+
+  @override
+  String get s4c74fef3ee => 'LG';
+
+  @override
+  String get s144b5da425 => 'Samsung';
+
+  @override
+  String get s3c51301e0c => 'Gree';
+
+  @override
+  String get s547cdad40f => 'Hitachi';
+
+  @override
+  String get s0c096edcfb => 'Midea';
+
+  @override
+  String get sec6cb20706 => 'Carrier';
+
+  @override
+  String get sfa99bb2871 => 'Electra';
+
+  @override
+  String get sde688397c3 => 'Haier';
+
+  @override
+  String get sd74157038b => 'Sharp';
+
+  @override
+  String get s9a1c9036fa => 'Ventilador';
+
+  @override
+  String get s43c9b88580 => 'Auto';
+
+  @override
+  String get s05b591248a => 'Quietos';
+
+  @override
+  String get s32a08cf39a => 'Más alto';
+
+  @override
+  String get s8641876508 => 'Sin conexión Wi-Fi';
+
+  @override
+  String get s3aab9fccd9 => 'No hay conexión con el servicio Molaplan';
+
+  @override
+  String get s7000ea5410 => 'El sensor de temperatura no responde';
+
+  @override
+  String get sf89bae46f1 => 'Marca de bomba de calor no elegida (Advanced)';
+
+  @override
+  String get s4e866c27fb => 'El comando no llegó a la bomba de calor';
+
+  @override
+  String get s1a958e60a2 =>
+      'Temperatura ambiente inferior al límite de congelación';
+
+  @override
+  String get se63f724268 => 'Temperatura ambiente inusualmente alta';
+
+  @override
+  String get s761eada289 => 'El reloj del dispositivo no está fijado';
+
+  @override
+  String s3582892646(String p0) {
+    return 'Fault: $p0';
+  }
+
+  @override
   String get s8f2ee89c28 => 'Sin datos';
 
   @override
@@ -12019,9 +12332,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get sa1115d4b0b => 'Dirección RTSP, luz (tarjeta)';
 
   @override
-  String get se995a6862d => 'Modo';
-
-  @override
   String get s7cf6da2822 => 'Live (MJPEG)';
 
   @override
@@ -12467,9 +12777,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get s43c9b88580 => 'Auto';
-
-  @override
   String get sd3cd4220ae => 'auto';
 
   @override
@@ -12858,9 +13165,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get sc096a735fd =>
       'IP del transmisor IR. Para MQTT, la dirección del corredor.';
-
-  @override
-  String get safc7f1325c => 'Marca de la bomba de calor';
 
   @override
   String get s7675ec1754 =>

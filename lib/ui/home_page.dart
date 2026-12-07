@@ -1,5 +1,7 @@
 import '../state/net_health.dart';
 import '../state/tile_runtime.dart';
+import '../owned/owned_store.dart';
+import 'owned_pages.dart';
 import '../core/plat.dart';
 
 import '../dashboard/dash_style.dart';
@@ -79,6 +81,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       if (!mounted) return;
       final st = AppScope.read(context);
       if (st.loaded) unawaited(ensureHeatingTile(st)); // R613
+      // MPL-41: bought devices (their notification topics) and a claim link from the label QR.
+      if (st.account.signedIn) unawaited(OwnedStore.instance.refresh(st));
+      if (pendingClaimCode != null) {
+        openPendingClaim(context, st);
+        return;
+      }
       if (st.loaded &&
           !st.config.onboardingDone &&
           st.config.connections.isEmpty) {

@@ -352,3 +352,17 @@ v0.20.24 (t335u–t337u, R599, R660–R664, R670–R677, R680–R687): energy fl
 - UI: `lib/ui/heat_runner_card.dart` (HeatRunnerCard on the program page, HeatRunnerLine on the list; shown when ≥2 bridges/places, bound, or a bridge cannot run it).
 - Template 'price_weather' (`coldFactor`, `weatherSkip`, `coldSpellAhead`, `priceWeatherSkips` in smart_heating.dart; explain `skipSet/skipAvg`, `weatherSkipText`). `recommend()` is unchanged on purpose (old programs keep their rule); `suggestedHeatTemplate` marks "(suositus)" and the wizard uses it for switched direct space heaters.
 - Re-pairing is not needed for a second bridge: grants travel through the account vault (`bridgeEntry`) on sync.
+
+## v0.20.76 (MPL-41, R797–R806) – sellable ESP32 heat pump controller, claim flow, MQTT broker
+
+- No MQTT server existed (no code, no DNS, no worker), so `mqtt-broker/` (worker `molaplan-mqtt`, mqtt.molaplan.com)
+  was built: MQTT over WSS on Durable Objects; device auth via `mp_device_auth` RPC (anon), user auth = Supabase JWT +
+  RLS read of `mp_devices`. Topics `mp/<id>/{cmd,state,online,resp}`. Tests: `npm test`, `npm run test:e2e`.
+- Schema `supabase/migrations/20261207100000_mp_devices.sql` (mp_devices, mp_claim_attempts, mp_push_subs;
+  mp_factory_register / mp_claim_device / mp_release_device / mp_device_auth). RLS test in `supabase/tests/`.
+- Firmware `firmware/molaplan-ilp/` (shares bridge libs, CA roots, partitions; OTA message prefix
+  `molaplan-ilp-ota|v1|`, same signing key). Identity in NVS "mpid" survives factory reset.
+- Factory tool `tool/factory/provision.py` (hashes only to the server, codes only on the label).
+- App: `lib/owned/` (api, model, MQTT link + controller, Wi-Fi setup, web push), `lib/ui/owned_pages.dart`;
+  entry points Settings › "Ostetut Molaplan-laitteet" and the remote add sheet; `?claim=CODE` deep link (ClaimLaunch).
+- Docs: firmware/molaplan-ilp/docs/tehdasohje.md, kayttoonotto.md. Untested on hardware.
