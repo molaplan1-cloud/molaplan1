@@ -19,6 +19,13 @@ Tämä ohje on myyjälle / valmistajalle. Asiakkaan ohje on tiedostossa `kayttoo
    `python3 tool/factory/provision.py --port /dev/ttyUSB0 --flash molaplan-ilp-esp32-factory.bin --out labels/`
    Windowsissa portti on esim. `COM5`. Usealle laitteelle peräkkäin lisää `--count 10`; työkalu pyytää
    kytkemään seuraavan laitteen.
+   **Kortti**: `--board esp32` (oletus, klassinen ESP32) tai `--board xiao-c3` (Seeed Studio XIAO ESP32-C3).
+   Valitse samaa korttia vastaava tehdaskuva: `molaplan-ilp-esp32-factory.bin` tai `molaplan-ilp-xiao-c3-factory.bin`
+   (työkalu kieltäytyy väärästä kuvasta ja tarkistaa, että laite ilmoittaa saman kortin). Työkalu valitsee
+   esptoolille oikean sirun (esp32 / esp32c3) ja kirjoittaa yhdistetyn kuvan osoitteeseen 0x0 (C3:n bootloader on
+   osoitteessa 0x0, klassisen ESP32:n kuvassa 0x1000). C3 kytketään USB-C:llä; sen USB-portti katoaa hetkeksi
+   uudelleenkäynnistyksessä, ja työkalu odottaa sen paluuta. Jos kortti ei mene ohjelmointitilaan, pidä BOOT
+   painettuna, paina RESET ja vapauta BOOT. Kortti tulostuu tarraan ja `provisioned.csv`-lokiin. *Testaamatta laitteella.*
    **Laiteversio**: `--variant ir` (oletus, IR + oma lämpöanturi) tai `--variant wired` (versio B, johdotettu
    sisäyksikköön). Versiolle B voi esiasettaa merkin: `--brand mitsubishi_cn105 | panasonic_cnt | mhi_spi |
    midea | daikin_s21 | toshiba | gree`. Versio ja merkki tallentuvat laitteeseen (säilyvät tehdasasetuksiin

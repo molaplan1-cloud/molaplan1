@@ -380,3 +380,12 @@ v0.20.24 (t335u–t337u, R599, R660–R664, R670–R677, R680–R687): energy fl
 - Docs: firmware/molaplan-ilp/docs/johdotus.md, osaluettelo.md (Partco API: https://partco.fi/api/service/search/<q>,
   product URLs https://www.partco.fi/tuote/<slug>; SP-Elektroniikka price from JSON-LD). RS / Kouluelektroniikka block bots.
 - Not done: ESP32-C3 build; untested on hardware.
+
+## v0.20.78 (t386u, R812–R816) – ILP on the Seeed XIAO ESP32-C3
+
+- Board config is compile-time: `lib/ilpcore/src/ilp_board.{h,cpp}` (PinMap kEsp32Pins / kXiaoC3Pins, buildPins() by
+  `-DMP_BOARD_XIAO_C3`); env `xiao_c3` in platformio.ini (extends esp32). Both builds are in CI and `tools/make_release.sh`
+  (artifacts molaplan-ilp-<esp32|xiao-c3>*.bin). C3 factory merge: bootloader at 0x0, 80m dio.
+- OTA: manifest `board` + `sig2` (v2 message with board), sign_ota.py `--board`; ota.cpp checks board, sig2 and the image header chip id.
+- C3 pins: UART1 D6/GPIO21 TX, D7/GPIO20 RX; MHI SCK GPIO3 (D1), MOSI GPIO4 (D2), MISO GPIO5 (D3); IR GPIO10 (D10); SHT3x/DS18B20 GPIO6/7; button GPIO9; no LED.
+- provision.py `--board`; docs johdotus.md (+ two wiring PNGs), osaluettelo.md, tehdasohje.md. Untested on hardware.

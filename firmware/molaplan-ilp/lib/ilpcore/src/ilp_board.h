@@ -30,6 +30,7 @@ struct PinMap {
   int hpRx, hpTx;        // UART pins (RX ← unit TX via level shifter)
   int mhiSck, mhiMosi, mhiMiso;  // Mitsubishi Heavy CNS: SCK / MOSI are inputs, MISO is an output
   int mhiCore;           // CPU core of the SPI task (single-core chips: 0)
+  int mhiPrio;           // FreeRTOS priority of the SPI task (the Arduino loop runs at 1)
   // GPIOs that may be used for the (configurable) heat pump pins
   uint64_t usable;       // bit n = GPIO n exists, is exposed and is no flash / USB / strapping pin
   uint64_t inputOnly;    // bit n = GPIO n cannot drive an output

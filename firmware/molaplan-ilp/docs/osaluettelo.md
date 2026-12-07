@@ -1,23 +1,29 @@
 # Molaplan ILP, versio B: osaluettelo (BOM) ja hankintapaikat Suomesta
 
-Hinnat sis. ALV 25,5 %, tarkistettu kauppojen sivuilta 7.12.2026. Saatavuus muuttuu: tarkista ennen tilausta.
+Hinnat sis. ALV 25,5 %, tarkistettu kauppojen sivuilta 7.12.2026 (XIAO-kortti ja antennit tarkistettu samana päivänä). Saatavuus muuttuu: tarkista ennen tilausta.
 Kytkentäohje ja turvallisuus: [johdotus.md](johdotus.md).
 
 ## Vakio-osat (kaikki merkit)
 
 | Osa | Partco | Hinta | Saatavuus 7.12.2026 | Vaihtoehto |
 |---|---|---|---|---|
-| **Tasomuunnin** Pololu 2595, kaksisuuntainen, 4 kanavaa (1,7…18 V) | [POLOLU-2595](https://www.partco.fi/tuote/kaksisuuntainen-logiikkatasomuunnin-1-7-18v-10721) | **6,24 €** | Varastossa | SP-Elektroniikka: [kaksisuuntainen logiikkatasomuunnin](https://www.spelektroniikka.fi/p24625-kaksisuuntainen-logiikkatasomuunnin-moduuli-fi.html) 2,50 € |
+| **Tasomuunnin** Pololu 2595, kaksisuuntainen, 4 kanavaa (1,7…18 V); levyllä **ei ole GND-nastaa** (LV, L1–L4 / HV, H1–H4), yhteinen maa johdotetaan suoraan | [POLOLU-2595](https://www.partco.fi/tuote/kaksisuuntainen-logiikkatasomuunnin-1-7-18v-10721) | **6,24 €** | Varastossa | SP-Elektroniikka: [kaksisuuntainen logiikkatasomuunnin](https://www.spelektroniikka.fi/p24625-kaksisuuntainen-logiikkatasomuunnin-moduuli-fi.html) 2,50 € |
 | **Step-down** LM2596, säädettävä 1,3–35 V 2 A (vain merkit, joiden liitäntä ei anna 5 V:a) | [DSN2596](https://www.partco.fi/tuote/step-down-dc-dc-muunnin-1-3-35v-2a-lm2596-5750) | **7,70 €** | Varastossa | SP-Elektroniikka: [LM2596 1,2–30 V 3 A](https://www.spelektroniikka.fi/p23827-step-down-saadettava-dc-dc-muunnin-konvertteri-12-30v-3a-ic-piirilla-lm2596-fi.html) 4,00 € |
-| **ESP32-kortti** (klassinen ESP32, esim. WROOM-32) | [ESP32-UNO (ESP-WROOM-32)](https://www.partco.fi/tuote/arduino-esp32-kehityskortti-esp-wroom-32-2526) 27,29 € – iso; [NodeMCU ESP32](https://www.partco.fi/tuote/nodemcu-esp32-development-board-343) 18,20 € | ks. vas. | ESP32-UNO varastossa (1 kpl); NodeMCU loppu; [Cytron Maker ESP32](https://www.partco.fi/tuote/cytron-maker-esp32-kehityskortti-wifi-ja-bluetooth-yhteydellä-15142) 18,20 € tilaustuote | SP-Elektroniikka: [ESP32 WROOM-32D kehityskortti](https://www.spelektroniikka.fi/p33170-esp32-wroom-32d-kehityskortti-fi.html) 15,90 € |
+| **ESP32-kortti: Seeed Studio XIAO ESP32-C3** (suositus, pieni; U.FL-antenniliitin) | [XIAO ESP32C3](https://www.partco.fi/tuote/seeed-studio-xiao-esp32c3-357) | 10,74 € | loppu varastosta 7.12.2026 | [XIAO ESP32C3, esijuotetut nastat](https://www.partco.fi/tuote/seeed-studio-xiao-esp32c3-pre-soldered-15190) 13,18 €, tilapäisesti loppu |
+| Antenni XIAO ESP32-C3:lle (metallikuorisen sisäyksikön sisällä) | [2.4GHz Rod Antenna for XIAO ESP32C3](https://www.partco.fi/tuote/2-4ghz-rod-antenna-for-xiao-esp32c3-6707) | 6,77 € | loppu varastosta 7.12.2026 | [WiFi-antenni 2,4 GHz U.FL/IPEX 100 mm](https://www.partco.fi/tuote/wifi-antenni-2-4ghz-u-fl-ipex-100mm-2063) 4,14 €, varastossa |
+| **ESP32-kortti: klassinen ESP32** (WROOM-32) | [ESP32-UNO (ESP-WROOM-32)](https://www.partco.fi/tuote/arduino-esp32-kehityskortti-esp-wroom-32-2526) 27,29 € – iso; [NodeMCU ESP32](https://www.partco.fi/tuote/nodemcu-esp32-development-board-343) 18,20 € | ks. vas. | ESP32-UNO varastossa (1 kpl); NodeMCU loppu; [Cytron Maker ESP32](https://www.partco.fi/tuote/cytron-maker-esp32-kehityskortti-wifi-ja-bluetooth-yhteydellä-15142) 18,20 € tilaustuote | SP-Elektroniikka: [ESP32 WROOM-32D kehityskortti](https://www.spelektroniikka.fi/p33170-esp32-wroom-32d-kehityskortti-fi.html) 15,90 € |
 | Kutistesukka (eristys) | [kutistesukkasarja 100 kpl](https://www.partco.fi/tuote/kutistesukkasarja-100kpl-laatikko-7779) | 10,50 € | Varastossa | – |
 | Johdin 0,1–0,25 mm² (AWG 28–24), 5 johdinta, n. 0,5 m | yleistarvike | – | – | – |
 
 > **LM2596 on säädettävä ja tulee usein asetettuna yli 5 V:iin.** Säädä lähtö yleismittarilla **5,0 V:iin
 > ennen kuin kytket ESP32:n.** Ks. [johdotus.md](johdotus.md#️-lm2596-jännitteenalennin-säädä-50-v-ennen-esp32n-kytkemistä).
 
-> **ESP32-C3 SuperMini** (pienempi, SP-Elektroniikka: [ESP32-C3 SuperMini](https://www.spelektroniikka.fi/p29295-esp32-c3-supermini-wifi-bluetooth-kehitysalusta-fi.html)
-> 8,90 €) sopisi koteloon paremmin, mutta laiteohjelmistoa ei vielä käännetä C3:lle. Käytä klassista ESP32:ta.
+> **Tuetut kortit:** klassinen ESP32 (`molaplan-ilp-esp32*.bin`) ja **Seeed Studio XIAO ESP32-C3**
+> (`molaplan-ilp-xiao-c3*.bin`), molemmat testaamatta laitteella. Nastakartta ja kytkennät:
+> [johdotus.md](johdotus.md#seeed-studio-xiao-esp32-c3-testaamatta-laitteella). Muut C3-kortit (esim. SP-Elektroniikan
+> [ESP32-C3 SuperMini](https://www.spelektroniikka.fi/p29295-esp32-c3-supermini-wifi-bluetooth-kehitysalusta-fi.html)
+> 8,90 €) eivät ole tuettuja: niiden nastat ovat erilaiset eikä kortin laiteohjelmistoa ole käännetty niille.
+> XIAO ESP32-C3 on ulkoisella 5 V:lla ja USB:llä samanaikaisesti ei käytettävä; ks. johdotus.md.
 
 ## Merkkikohtaiset osat
 

@@ -4,7 +4,7 @@
 // Default pins come from the board's compile-time pin map (lib/ilpcore/src/ilp_board.cpp), changeable with
 // {"cmd":"config","pins":{"rx":..,"tx":..,"sck":..,"mosi":..,"miso":..}} (only GPIOs the board marks usable):
 //   classic ESP32: UART2 RX GPIO16 ← unit TX (via level shifter), TX GPIO17; SPI SCK 18, MOSI 19, MISO 23
-//   XIAO ESP32-C3: UART1 RX GPIO20 (D7), TX GPIO21 (D6); SPI SCK GPIO5 (D3), MOSI GPIO10 (D10), MISO GPIO4 (D2)
+//   XIAO ESP32-C3: UART1 RX GPIO20 (D7), TX GPIO21 (D6); SPI SCK GPIO3 (D1), MOSI GPIO4 (D2), MISO GPIO5 (D3)
 // The MHI CNS bus has no chip-select line, so the ESP32 SPI slave peripheral cannot frame it (not on the
 // classic chip either): it is read by polling SCK in a task – on the single-core C3 together with Wi-Fi.
 #include <HardwareSerial.h>
@@ -148,7 +148,7 @@ void wiredBegin() {
     drv = std::move(d);
     xSemaphoreGive(lock);
     spiStop = false;
-    xTaskCreatePinnedToCore(spiLoop, "mhi_spi", 4096, nullptr, 2, &spiTask, B.mhiCore);
+    xTaskCreatePinnedToCore(spiLoop, "mhi_spi", 4096, nullptr, B.mhiPrio, &spiTask, B.mhiCore);
   }
   Serial.printf("[wired] %s on rx %d tx %d\n", thermo.brand.c_str(), pins.rx, pins.tx);
 }
